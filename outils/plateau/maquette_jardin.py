@@ -50,8 +50,8 @@ def maquette_pavillon(m):
             m.bloc((s * 0.327, 0.30, t * 0.043), (0.016, 0.201, 0.011), NOYER, BOIS)
         for y in (0.22, 0.303, 0.374):
             m.bloc((0, y, s * 0.132), (0.666, 0.013, 0.012), OR, LAITON)
-        for y in (0.195, 0.384):
-            m.taille_douce((0, y, 0), (0.729, 0.021, 0.291), NACRE, GRÈS, coupe=0.008)
+    for y in (0.195, 0.384):
+        m.taille_douce((0, y, 0), (0.729, 0.021, 0.291), NACRE, GRÈS, coupe=0.008)
     m.bloc((0, 0.296, 0), (0.642, 0.169, 0.253), "48878d", ÉMAIL)
     f = 17.169 * r
     for s in (-1, 1):

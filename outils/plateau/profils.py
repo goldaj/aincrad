@@ -9,6 +9,16 @@ from math import cos, sin, tau, pi, hypot, acos
 from maillage import V, TAILLE, melange, GRÈS, LAITON
 
 
+def lame_pliee(m, pied, pointe, bord, dos, ton, mat, sens):
+    """Une moitié d’un motif à nervure. Toujours couper du bord vers la crête.
+
+    L’autre diagonale passerait du pied à la pointe. Elle peut superposer
+    les deux pans sur la nervure à la triangulation d’une feuille ou d’une aiguille.
+    """
+    for pan in ([pied, bord, dos], [dos, bord, pointe]):
+        m.face(pan if sens > 0 else pan[::-1], ton, mat)
+
+
 def tour(m, centre, profil, ton, mat, n, *, frontal=False, boucher=False, nuance=0.0, doux=0.68):
     """Section (hauteur, rayon) du bas au haut, ou du fond vers la rue (+Z).
 

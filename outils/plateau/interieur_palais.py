@@ -4,6 +4,7 @@ from math import cos, sin, pi, tau
 
 from interieurs_001_blender import Interieur, cercle, cadre, profil, losange, flamme
 from maillage import FER, LAITON, PLEIN, LAMPE, VITRE, GRAVURE, ARDOISE, ÉMAIL, X, Y, V
+from sertis import sertir
 
 ENCRE = "233247"
 ANCIEN = "37495c"
@@ -30,7 +31,7 @@ def sceau(o, x, y, z, r, *, sombre=False, rayons=8):
         v = V((-sin(a), cos(a), 0))
         p = V((x, y, z + 0.064))
         b = p + 0.37 * r * u
-        o.face([p + 0.145 * r * u, b - 0.107 * r * v, p + k * r * u, b + 0.107 * r * v], metal, LAITON)
+        o.face([p + 0.145 * r * u, p + k * r * u, b + 0.107 * r * v], metal, LAITON)
         o.face([p + 0.145 * r * u, b - 0.107 * r * v, p + k * r * u], DORURE, LAITON)
     for s in (-1, 1):
         a = pi * 0.62 if s < 0 else -pi * 0.38
@@ -76,8 +77,8 @@ def appui(o, x, y, z, largeur, *, n=8):
             continue
         v = u + largeur / n * 0.5
         a = largeur / n * 0.48
-        p = [(v, y + 0.38, z), (v - a, y + 0.87, z), (v, y + 1.36, z), (v + a, y + 0.87, z), (v, y + 0.38, z)]
-        o.courbe(p, 0.029, FER_BLEU, FER, n=5)
+        coins = [(v, y + 0.38, z), (v - a, y + 0.87, z), (v, y + 1.36, z), (v + a, y + 0.87, z)]
+        sertir(o, coins, 0.029, FER_BLEU, FER)
     o.bloc((x, y + 1.47, z), (largeur, 0.075, 0.19), OR, LAITON)
     o.bloc((x, y + 1.39, z), (largeur, 0.095, 0.15), FER_BLEU, FER)
 

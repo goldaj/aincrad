@@ -411,8 +411,8 @@ def vaisselier(m, w=2.43, h=2.746):
     m.bloc((0, 0.473, 0), (w - 0.019, 0.928, 0.504), CHARPENTE, BOIS)
     for s in (-1, 1):
         m.taille_douce((s * (w * 0.5 - 0.062), h * 0.5, 0.014), (0.136, h, 0.557), NOYER, BOIS)
-        for t in (0, h):
-            lame(m, (0, t + 0.061, 0.011), (w + 0.091, 0.132, 0.634), CHENE)
+    for t in (0, h):
+        lame(m, (0, t + 0.061, 0.011), (w + 0.091, 0.132, 0.634), CHENE)
     for i in range(3):
         x = w * (i - 1) * 0.309
         m.bloc((x, 0.437, 0.268), (w * 0.297, 0.652, 0.095), CHENE, BOIS)

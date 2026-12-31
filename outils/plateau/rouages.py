@@ -6,7 +6,7 @@ from math import sin, cos, pi, tau
 from maillage import BOIS, FER, LAITON, ÉMAIL, LAMPE
 from mobilier_interieur import CHENE, NOYER, OR, BRONZE, rang
 from orfevrerie_logis import astre, croissant
-from profils import cercle, tour
+from profils import cercle, tour, lame_pliee
 
 MINUIT = "203441"
 ECUME = "e2d9af"
@@ -139,16 +139,26 @@ def aiguille(m, l, ton, large=False):
     m.disque(0, -0.219 * l, 0, w * 0.82, BRONZE, LAITON, 10, w * 0.436)
     m.disque(0, -0.219 * l, 0.284 * w, w * 0.512, "76daca", ÉMAIL, 9, w * 0.227)
     for s in (-1, 1):
-        m.face(
-            [(0, 0.837 * l, -w * 0.141), (s * w, 0.871 * l, 0), (0, l, 0), (0, 0.871 * l, 0.456 * w)],
+        lame_pliee(
+            m,
+            (0, 0.837 * l, -w * 0.141),
+            (0, l, 0),
+            (s * w, 0.871 * l, 0),
+            (0, 0.871 * l, 0.456 * w),
             ton,
             LAITON,
+            s,
         )
         if large:
-            m.face(
-                [(0, 0.133 * l, 0), (s * w, 0.415 * l, 0), (0, 0.627 * l, 0), (0, 0.412 * l, 0.432 * w)],
+            lame_pliee(
+                m,
+                (0, 0.133 * l, 0),
+                (0, 0.627 * l, 0),
+                (s * w, 0.415 * l, 0),
+                (0, 0.412 * l, 0.432 * w),
                 ton,
                 LAITON,
+                s,
             )
 
 

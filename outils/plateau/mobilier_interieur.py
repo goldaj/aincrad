@@ -586,11 +586,16 @@ def tenture(m, w, h, ton, *, bord="d9af65", fleur="f2d896", branches=8, tringle=
 
     def fil(p, q, couleur=bord):
         for i in range(len(p) - 1):
-            m.face(
-                [point(*p[i], 0.006), point(*q[i], 0.006), point(*q[i + 1], 0.006), point(*p[i + 1], 0.006)],
-                couleur,
-                ÉTOFFE,
-            )
+            # Aux deux pointes, les deux bords du fil se rejoignent.
+            # Un quadrilatère replié donnerait un triangle sans aire.
+            bordure = [point(*p[i], 0.006)]
+            if max(abs(x - y) for x, y in zip(p[i], q[i])) > 1e-8:
+                bordure.append(point(*q[i], 0.006))
+            bordure.append(point(*q[i + 1], 0.006))
+            if max(abs(x - y) for x, y in zip(p[i + 1], q[i + 1])) > 1e-8:
+                bordure.append(point(*p[i + 1], 0.006))
+            if len(bordure) >= 3:
+                m.face(bordure, couleur, ÉTOFFE)
 
     def rayon(a, r):
         return r * sin(a), r * cos(a) * w / h

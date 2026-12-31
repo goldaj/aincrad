@@ -5,6 +5,7 @@ import random
 
 from maillage import X, Y, Z, BOIS, GRAVURE, GRÈS, BLOC, VITRE, PLEIN, LAITON, ÉMAIL, melange
 from fontaine import volute
+from sertis import sertir
 
 NOIR = "251e27"
 ACIER = "534b4b"
@@ -57,7 +58,7 @@ def rosace(m, centre, t, r, segments, accent):
             v = q + rayon(e) * 0.721
             points = [q + rayon(e) * 0.237, q + rayon(a + 0.136) * 0.437, v, q + rayon(b - 0.136) * 0.437]
             m.face(points, accent if not i % 2 else "6eafa4", ÉMAIL)
-            m.courbe(points + points[:1], 0.008, LAITON_DORE, LAITON, 5)
+            sertir(m, points, 0.008, LAITON_DORE)
         m.boule(q + rayon(e) * 0.972, (0.014, 0.014, 0.012), LAITON_DORE, LAITON, 8, 5)
     cadre(0.234, 0.058, 0.084, BRONZE, LAITON, 16)
     m.boule(centre + t * 0.084, (r * 0.16, r * 0.16, 0.023), accent, ÉMAIL, 16, 9)
