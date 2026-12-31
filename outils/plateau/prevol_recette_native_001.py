@@ -200,9 +200,11 @@ def objects(p,g,decorative):
         if n=="Appuis_0":continue
         if n in used:
             for i,v in enumerate(p["series"][n]):
-                x,y,z,a=vec(v,4);result.append({"id":f"{n}#{i}","mesh":n,
+                x,y,z,a=vec(v,4)
+                # Native Basis(UP,-a); toolkit camera local_ray uses right-handed +Y.
+                result.append({"id":f"{n}#{i}","mesh":n,
                    "role":"window" if n.startswith("SerieCroisee") else ("decor" if n in decorative else "furniture"),
-                   "translation":[x,y,z],"yaw":a})
+                   "translation":[x,y,z],"yaw":(-a if a!=0. else a)})
         else:result.append({"id":n,"mesh":n,"role":"architecture"})
     return result,excluded
 

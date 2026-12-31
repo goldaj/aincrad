@@ -151,3 +151,17 @@ générale de z-fighting. Somme des processus externes baseline 87,21 s,
 surcoût options réel local 0.249 s + 1.133 s (ne pas extrapoler à 19 745
 maisons). Les 14 tests passent avec la dépendance explicite, dont appel CLI
 synthétique positif et avertissements non transformés en gate.
+
+### Convention de rotation des séries (correctif diagnostic)
+
+La pose native utilise `Basis(Vector3.UP, -angle)` ; la convention locale
+du diagnostic caméra applique au contraire `yaw` dans le sens positif
+(x'=cx+sz, z'=-sx+cz). L'adaptateur doit donc transmettre `-angle`,
+sans changer l'angle zéro. Le moteur, les maillages et les plans sont inchangés.
+Le témoin synthétique utilise un GLB asymétrique translaté et des angles
+±0,65 rad : centre manqué avant, hit à 1,20 m après ; zéro inchangé.
+16 tests passent (dont les 14 précédents). [Reçu comparatif](../tests/prevol_camera_yaw_001_evidence.json) :
+E00069 mêmes octets, trois centres manqués avant et zéro après, les autres
+états identiques ; E05219 exact, 31 centres avant et après, quatre distances
+modifiées mais mêmes objets. Aucune requalification des anciens reçus,
+aucune validation native ou artistique déduite des résultats de ce diagnostic.

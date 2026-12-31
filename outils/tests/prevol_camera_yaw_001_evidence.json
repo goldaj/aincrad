@@ -1,0 +1,118 @@
+{
+  "schema": "prevol-camera-yaw-evidence/1",
+  "advisory_only": true,
+  "source_base": "246d0573dda0be10bf942cb464986a7fc9e0535f",
+  "toolkit": "ede9efb69e581d1b5059b4e688ae2e2453d10d06",
+  "adapter_sha256": "13ed0540724742676a8c645173182c1a310d4895d91739ee18dc3d3fed9ae8de",
+  "synthetic": {
+    "angles_rad": [
+      -0.65,
+      0,
+      0.65
+    ],
+    "translation": [
+      3.2,
+      0.7,
+      -2.4
+    ],
+    "asymmetric_mesh": true,
+    "nonzero_old_missed": 2,
+    "corrected_hit_distance_m": 1.199999997,
+    "zero_unchanged": true,
+    "unit_tests_passed": 16
+  },
+  "e00069": {
+    "glb_sha256": "04ff36f487b88d876f2850aa3fdab1c17d41323f087cb716f29e40c66bc8d669",
+    "plan_sha256": "1556704519a2d72b4ff1f9799dccbb2587d300951165902ffafb756056713167",
+    "before_receipt_sha256": "8c672b9b67a3b1a9affa2d5b04ff58b457f14bfab9972b9cbf1deda2468c0567",
+    "after_receipt_sha256": "b184fe1ae209bf2da509e1d32506cd57e93ab00e59710617b201d785e5ef1bcb",
+    "same_input_files": true,
+    "changed_states": [
+      "camera"
+    ],
+    "old_camera_state": {
+      "center_missed": [
+        "detail_manteau",
+        "entree",
+        "vestiaire"
+      ],
+      "declared_architecture": [],
+      "flagged": true,
+      "near_fraction_max": 0.0
+    },
+    "new_camera_state": {
+      "center_missed": [],
+      "declared_architecture": [],
+      "flagged": false,
+      "near_fraction_max": 0.0
+    }
+  },
+  "e05219": {
+    "candidate": "f627264accc5c50dcf9b313244ae0694bf7eb0a3",
+    "glb_sha256": "15fcc25661b048f0bdd9321727016524ff714eea112d46329f51404e5d7cac46",
+    "plan_sha256": "3001f9337e012a32706a2601f85a224c617d960db05dd8c5a47293ca0758f012",
+    "before_report_sha256": "4a8aacbb3dd1405e4a19bbf1a6e83b0afd5665806384b6c488a2f32d322dbd83",
+    "after_report_sha256": "f1b39433901d017e81c7c0597cfd0dc2507699d2cb916593c366f1d4d69df6ee",
+    "view_count": 31,
+    "old_missed": [],
+    "new_missed": [],
+    "changed_centers": {
+      "chaise": {
+        "before": {
+          "distance": 1.6776051082254682,
+          "material_index": "0",
+          "object_id": "SerieChaise5219_0#1",
+          "role": "furniture"
+        },
+        "after": {
+          "distance": 1.6776051082254684,
+          "material_index": "0",
+          "object_id": "SerieChaise5219_0#1",
+          "role": "furniture"
+        }
+      },
+      "detail_chaise": {
+        "before": {
+          "distance": 1.6776051082254682,
+          "material_index": "0",
+          "object_id": "SerieChaise5219_0#1",
+          "role": "furniture"
+        },
+        "after": {
+          "distance": 1.6776051082254684,
+          "material_index": "0",
+          "object_id": "SerieChaise5219_0#1",
+          "role": "furniture"
+        }
+      },
+      "detail_fauteuil": {
+        "before": {
+          "distance": 1.225275957872064,
+          "material_index": "0",
+          "object_id": "SerieFauteuil5219_0#0",
+          "role": "furniture"
+        },
+        "after": {
+          "distance": 1.2248719964966333,
+          "material_index": "0",
+          "object_id": "SerieFauteuil5219_0#0",
+          "role": "furniture"
+        }
+      },
+      "fauteuil": {
+        "before": {
+          "distance": 1.225275957872064,
+          "material_index": "0",
+          "object_id": "SerieFauteuil5219_0#0",
+          "role": "furniture"
+        },
+        "after": {
+          "distance": 1.2248719964966333,
+          "material_index": "0",
+          "object_id": "SerieFauteuil5219_0#0",
+          "role": "furniture"
+        }
+      }
+    }
+  }
+}
