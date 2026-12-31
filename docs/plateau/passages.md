@@ -1288,3 +1288,7 @@ Adresse originale 100018, intérieur non canonique, carte indépendante, accès 
 ### Fromagerie du ciel frais (E00024) — 31 décembre 2026
 
 Adresse originale 100024, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00024.md) et [recette finale](essais.md#fromagerie-du-ciel-frais-e00024--contrôle-final-du-31-décembre-2026).
+
+### Savonnerie des vergers (R1217) — 31 décembre 2026
+
+Adresse originale 201217, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r1217.md) et [recette finale](essais.md#savonnerie-des-vergers-r1217--contrôle-final-du-31-décembre-2026).

@@ -167,6 +167,20 @@
       },
       "preuve": "docs/plateau/essais.md#fromagerie-du-ciel-frais-e00024--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "c95a673a15729b8013287c108c56f19dd6545024a787f2d721c5fba9a33d7324"
+    },
+    "R1217": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/r1217.glb": "f667116461a2bed0c0c6cfec7704687b4216f6cdd0ff7d78d9fe94fcbf636b07"
+      },
+      "preuve": "docs/plateau/essais.md#savonnerie-des-vergers-r1217--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "3c8dbdf5230d64c926ac9fb9143d6c2bf22c51ca7fb1365f831057aec37226c0"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
