@@ -376,3 +376,7 @@ Sept pages textuelles et une page de titre vues le 31 décembre (pagination impr
 ## Relecture séquentielle du PDF F9 — pages 97–104
 
 Huit pages textuelles vues le 31 décembre (pagination imprimée 96–103). Prologue II au Dicey Café réel : comptoir, cuisine et salle, pluie extérieure. Les rappels concernent principalement une compétition dans Gun Gale Online et sa retransmission depuis ALO ; aucun déplacement dans le premier Aincrad ni nouveau décor situé dans le château. Ne pas transférer cette scène de café ou la localisation d'une compétition vers un étage. [Mondes](../mondes.md). **F9 104/376 ; 924 PDF locales (322 F1+330 F2+168 V5+104 F9).** Suite p.105–112.
+
+## Relecture séquentielle du PDF F9 — pages 105–112
+
+Huit pages textuelles vues le 31 décembre (pagination imprimée 104–111). **p.105–108**, souvenir d'une partie de Gun Gale Online, bâtiment partiellement effondré et bibliothèque sur un niveau inférieur, sans rattachement au château. **p.109–112**, retour au Dicey Café réel, chaise de bois, carte d'Okachimachi sur terminal et arrivée depuis la rue ; rappel d'Excaliber explicitement en ALO. Ces trois cadres ne relèvent pas de l'Aincrad initial. Aucun lieu ou dimension du château confirmé. [Mondes](../mondes.md). **F9 112/376 ; 948 PDF locales (322 F1+330 F2+184 V5+112 F9).** Suite p.113–120.
