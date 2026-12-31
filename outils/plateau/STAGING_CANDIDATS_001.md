@@ -35,6 +35,21 @@ Tout est vérifié avant les écritures. Restaurer uniquement les chemins exacts
 
 Le responsable lance ensuite **un seul import Godot** de la copie de lot (si nécessaire; laisser le moteur détecter les caches à jour), puis l'outil existant `file_qa_interieurs_001.py planifier / executer / agreger` sur cette branche propre et toutes les clefs. Ne pas dupliquer les imports ou le checkout pour chaque maison. Les rapports du banc contiennent quatre phases per maison, comptes exacts, journaux/captures, provenance et statut `revue_visuelle_requise`. Échec d'une maison ne la rend jamais publiable; un lot de staging est un lot de recherche, pas une livraison à main. Conserver les preuves, faire vérifier visuellement chaque maison indépendamment (niveau artistique, plan de chaque niveau, jour/soir, anomalies) puis traiter uniquement les candidates acceptées.
 
+### Import qui génère des remaps non suivis
+
+Si l'import Godot produit des fichiers `<cle>.glb.import` absents du staging, le responsable ajoute **uniquement** ces remaps au commit suivant de la branche QA, avant `file_qa`. Le reçu de staging initial n'est jamais réécrit. Un second reçu, séparé et lié à son SHA-256, est produit après préparation du plan QA :
+
+```powershell
+python -B outils/plateau/staging_candidats_001.py attester-import --manifest "$plan" `
+    --staging "$preuve_staging" --plan-qa "$qa_dossier/plan.json" --sortie "$preuve_import"
+```
+
+Le descendant doit être un commit direct non-merge, uniquement des créations des remaps attendus des GLB exacts (banque principale et éventuelle série) ; ni changement des plans/assets, ni modification de remaps existants, ni autre fichier/maison. Source GLB inchangée, chemin du cache local strict, type PackedScene, source/deps et destination concordantes, aucun script d'import ou extraction de matériau externe, aucun champ répété. Le reçu compare les empreintes des remaps canoniques/QA (LF ou CRLF possibles) et exige les deux empreintes du cache `.scn/.md5` consignées par la file QA, sans les re-créer ni se substituer à son contrôle d'import. Un fichier inutile ou manquant fait refuser le reçu.
+
+Pour une QA dont le plan, rapport et revue portent le SHA de ce descendant, fournir ensuite `--import-atteste "$preuve_import"` à la commande `rejouer` ci-dessous. Le reçu initial, son SHA et le reçu d'import sont revalidés ; seul le remap de la maison sélectionnée est ajouté au nouveau manifeste. Au staging isolé, son blob est relu du Git et restauré après contrôle de sa source et du chemin, avec conflit de remap existant interdit. La copie doit encore effectuer l'import/caches Godot et retester sur la base récente ; aucune réutilisation aveugle du cache ou ancienne validation. Les fichiers remap générés n'entrent pas dans les commits source producteurs.
+
+Qualification : quatre tests Git ciblés (reçu et rejeu avec restauration exacte, rejet changement runtime, rejet remap autre maison, rejet clé de remap dupliquée) ; le reçu initial conserve son SHA. Témoin réel lot de six : staging `ed88a6065be83f55411c3e725a33bb64d3e9c7ad`, descendant `f3874d4452803819132bb909bbca20fbeee587f3` ; six remaps attestés avec leurs GLB inchangés et empreintes cache QA. Aucun jeu lancé ni verdict QA présumé par l'attestation.
+
 ## Étape 3 — Rejouer une seule candidate sur main récente
 
 Créer une revue visuelle explicite, **écrite par un réviseur effectif après inspection**, pas par ce script. Elle lie le commit de staging, le rapport QA, son plan et les hash Git d'artefacts. Exemple de forme (les chaînes ne sont pas de vraies empreintes) :
