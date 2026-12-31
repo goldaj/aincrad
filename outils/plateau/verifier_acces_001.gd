@@ -218,7 +218,8 @@ func _lancer() -> void:
 	for cle:String in liste:
 		vu=cle
 		if not controle(p.interieurs.lieux.has(cle),"absent du catalogue"): continue
-		var d:Dictionary=p.interieurs.lieux[cle]
+		var d:Dictionary=p.interieurs.plan_du_lieu(cle)
+		if not controle(not d.is_empty(),"plan complet "+cle): continue
 		await etudier(cle,d)
 		if not p.actif(): await autres_portes(d)
 		print("Seuil ",cle," · ",n," contrôles cumulés, ",echecs," écarts, ",snappedf(j.distance,.01)," m à pied")
@@ -473,7 +474,7 @@ func etudier(cle:String,d:Dictionary) -> void:
 	controle(p.lanterne.visible!=etat,"lanterne")
 	p.basculer_lanterne()
 	var depart:Vector3=j.position
-	var trajet:Array=Itineraires.get(cle,[]).duplicate()
+	var trajet:Array=d.get("parcours",Itineraires.get(cle,[])).duplicate()
 	if d.get("abords",{}).has("voiles"):
 		await controle_vent(d)
 		if d.has("moulin"): trajet=parcours_helice(cle,d)

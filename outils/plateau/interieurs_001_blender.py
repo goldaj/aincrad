@@ -208,7 +208,7 @@ class Interieur:
 
     def verifier(self):
         plan = self.plan
-        assert 1000 < plan["id"] < 1100 and plan["pieces"] and plan["vues"]
+        assert (1000 < plan["id"] < 1100 or 100001 <= plan["id"] <= 399999) and plan["pieces"] and plan["vues"]
         assert abs(sum(u * u for u in plan["dehors"]) - 1) < 1e-4
         for famille in ("pieces", "murs"):
             for x, z, l, d, *_ in plan[famille]:

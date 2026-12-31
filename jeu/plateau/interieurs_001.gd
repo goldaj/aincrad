@@ -6,6 +6,12 @@ const DOSSIER := "res://art/interieurs_001/"
 const Matieres:=preload("res://rendu/matieres.gd")
 const Fenetres:=preload("res://plateau/fenetres_001.gd")
 const MATIERE := preload("res://plateau/interieurs_001.gdshader")
+const Adresses := preload("res://plateau/adresses_interieurs_001.gd")
+var adresses:=Adresses.new()
+var complements:Dictionary={}
+var derniere_cle:=""
+var dernier_plan:Dictionary={}
+
 const LIEUX := ["fer","douve","vitrail","ferme","boutique","auberge","moulin","grange","ecurie"]
 var lieux:Dictionary = {}
 var numeros:Dictionary = {}
@@ -63,13 +69,17 @@ func restituer(j:CharacterBody3D) -> void:
 	j.mobile.fov=j.camera.fov
 	focale_libre=false
 
-func installer(index:Dictionary) -> void:
+func installer(index:Dictionary,ajouts:Dictionary={}) -> void:
 	lieux.clear()
 	numeros.clear()
 	portes.clear()
 	cles.clear()
 	acces.clear()
 	passages_par_lieu.clear()
+	adresses.effacer()
+	complements.clear()
+	derniere_cle=""
+	dernier_plan={}
 	if index.get("format","")!="aincrad.interieurs/1":
 		push_error("Répertoire des intérieurs du plateau 001 indisponible")
 		return
@@ -81,6 +91,16 @@ func installer(index:Dictionary) -> void:
 			continue
 		lieux[cle]=plan
 		numeros[id]=cle
+	# Le manifeste est compact ; les plans complets restent sur disque jusqu'au choix.
+	for cle:String in ajouts:
+		var plan:Dictionary=ajouts[cle]
+		var id:=int(plan.get("id",-1))
+		if plan.get("format")!="aincrad.interieur/1" or lieux.has(cle) or numeros.has(id) or Adresses.identifiant(cle)!=id or id<100001:
+			push_error("Adresse complémentaire du 001 invalide · "+cle)
+			continue
+		lieux[cle]=plan
+		complements[cle]=true
+		numeros[id]=cle
 	var ids:Array=numeros.keys()
 	ids.sort()
 	for id:int in ids:
@@ -89,6 +109,7 @@ func installer(index:Dictionary) -> void:
 		var d:Dictionary=lieux[cle]
 		portes.append(Vector2(d.seuil[0],d.seuil[1]))
 		acces[id]=d
+		adresses.ajouter(id,Vector2(d.seuil[0],d.seuil[1]),true)
 		passages_par_lieu[cle]=[id]
 		for lien:Dictionary in d.get("issues",[]):
 			var numero:=int(lien.id)
@@ -97,6 +118,7 @@ func installer(index:Dictionary) -> void:
 				continue
 			numeros[numero]=cle
 			acces[numero]=lien
+			adresses.ajouter(numero,Vector2(lien.seuil[0],lien.seuil[1]),false)
 			passages_par_lieu[cle].append(numero)
 		for lien:Dictionary in d.get("traverses",[]):
 			var numero:=int(lien.id)
@@ -105,9 +127,31 @@ func installer(index:Dictionary) -> void:
 				continue
 			numeros[numero]=cle
 			acces[numero]=lien
+			adresses.ajouter(numero,Vector2(lien.seuil[0],lien.seuil[1]),false)
+
+func plan_du_lieu(cle:String) -> Dictionary:
+	if not lieux.has(cle): return {}
+	if not complements.has(cle): return lieux[cle]
+	if derniere_cle!=cle:
+		dernier_plan=Adresses.lire_plan(cle,lieux[cle])
+		derniere_cle=cle if not dernier_plan.is_empty() else ""
+	return dernier_plan
 
 func plan_pour(id:int) -> Dictionary:
-	return lieux[numeros[id]]
+	return plan_du_lieu(numeros.get(id,""))
+
+func reperes_dans(zone:Rect2,maximum:=0) -> Array[int]:
+	return adresses.dans(zone,true,maximum)
+
+func rechercher(texte:String) -> String:
+	var q:=texte.strip_edges().to_lower()
+	if q.is_empty(): return ""
+	if lieux.has(q): return q
+	if q.is_valid_int() and numeros.has(int(q)): return numeros[int(q)]
+	for cle:String in cles:
+		var adresse:Dictionary=lieux[cle]
+		if q in String(adresse.nom).to_lower() or q in String(adresse.rue).to_lower(): return cle
+	return ""
 
 static func point_issue(lien:Dictionary) -> Vector3:
 	var t:Array=lien.get("ancre",[0.,0.,0.])
@@ -135,7 +179,10 @@ func proche(p:Node3D, q:Vector3) -> int:
 			if absf(axe.cross(delta).y)<lien.get("largeur_sortie",2.4): return id
 		return -1
 	var ici:=Vector2(q.x,q.z)
-	for id:int in acces:
+	# Les portes mitoyennes ne dépendent plus de l'ordre des entrées du registre.
+	# La requête examine seulement les carreaux autour des huit mètres utiles.
+	var candidats:=adresses.dans(Rect2(ici-Vector2.ONE*8.01,Vector2.ONE*16.02))
+	for id:int in candidats:
 		var d:Dictionary=acces[id]
 		var ecart:=ici-Vector2(d.seuil[0],d.seuil[1])
 		if ecart.length_squared()>64.: continue
@@ -155,7 +202,7 @@ func indication(p:Node3D, id:int) -> String:
 		return "Sortir    ·    "+d.rue
 	if vue.dot(Vector3(d.dehors[0],0.,d.dehors[1]))>-.08: return ""
 	if d.has("autre_cote"): return "Franchir    ·    "+acces[int(d.autre_cote)].rue
-	return "Entrer    ·    "+plan_pour(id).nom
+	return "Entrer    ·    "+lieux[numeros[id]].nom
 
 func rejoindre(p:Node3D,id:int,sortie:=false) -> void:
 	var d:Dictionary=acces[id]
@@ -166,7 +213,7 @@ func rejoindre(p:Node3D,id:int,sortie:=false) -> void:
 	p.jeu.interface.hud.guide=null
 	p.joueur.placer(pos,angle+PI if sortie else angle,-.042)
 	p.fondu=voile
-	p.jeu.interface.hud.lieu(d.rue if sortie else plan_pour(id).nom)
+	p.jeu.interface.hud.lieu(d.rue if sortie else lieux[numeros[id]].nom)
 	if sortie:
 		p.jeu.journal.ecrire("sortie_passage",{"repere":id})
 	else:
@@ -272,6 +319,14 @@ static func ambiance(d:Dictionary) -> Environment:
 		e.glow_hdr_luminance_cap=2.516
 		e.glow_intensity=.486
 		e.fog_density=.0029
+	# Le choix artistique d'un nouvel intérieur reste local à son plan.
+	var ton:Dictionary=d.get("eclairage",{})
+	if ton.has("fond") and Color.html_is_valid(ton.fond): e.background_color=Color(ton.fond)
+	if ton.has("ambiant") and Color.html_is_valid(ton.ambiant): e.ambient_light_color=Color(ton.ambiant)
+	if ton.has("brume") and Color.html_is_valid(ton.brume): e.fog_light_color=Color(ton.brume)
+	if ton.has("energie"): e.ambient_light_energy=clampf(float(ton.energie),.1,1.2)
+	if ton.has("densite"): e.fog_density=clampf(float(ton.densite),.0,.03)
+	if ton.has("lueur"): e.glow_intensity=clampf(float(ton.lueur),.0,1.0)
 	return e
 
 static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
@@ -367,7 +422,7 @@ func entrer(p:Node3D,id:int) -> void:
 		return
 	var cle:String=numeros[id]
 	var d:=plan_pour(id)
-	if not charger_lieu(p,cle,d):
+	if d.is_empty() or not charger_lieu(p,cle,d):
 		p.dossier="res://art/passages/"
 		p.jeu.interface.hud.avis("Intérieur indisponible    ·    Vérifie les fichiers du jeu")
 		return
