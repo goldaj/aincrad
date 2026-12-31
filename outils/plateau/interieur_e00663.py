@@ -583,25 +583,50 @@ def private_bed(m):
     for i in range(7):
       x=(i-3)*.17;m.poutre((x,.58,-1.02),(x*.92,1.47-.16*abs(x)/.68,-1.02),.073,CHE,BOIS)
     m.taille_douce((0,.58,0),(1.36,.22,2.04),IVO,ÉTOFFE,k=0,coupe=.085)
-    # Couverture fermée à deux nappes et profil continu au-dessus du matelas y=.69.
-    nx,nz=24,30;grid=[];bot=[]
+    # Couverture de 14 mm, tissu continu arrondi autour des bords réels du matelas.
+    # Le gabarit externe existant du lit est préservé: x±.77, z<=1.065.
+    nx,nz=40,40;mid=[]
     for j in range(nz+1):
-      z=-.49+1.48*j/nz;row=[];low=[]
+      v=j/nz;tz=max(0.,(v-.85)/.15)
+      z=-.49+1.432*min(v/.85,1.)+.103*sin(pi*.5*tz)
+      row=[]
       for i in range(nx+1):
-        t=i/nx;x=-.65+1.30*t;y=.728+.022*sin(pi*t)+.010*cos(tau*(3*t+.095*j))*(.4+.6*sin(pi*t))+.008*sin(pi*j/nz)
-        row.append((x,y,z));low.append((x,.689,z))
-      grid.append(row);bot.append(low)
+        u=2*i/nx-1;tx=max(0.,(abs(u)-.80)/.20);sign=1 if u>=0 else -1
+        x=sign*(.665*min(abs(u)/.80,1.)+.074*sin(pi*.5*tx))
+        # Bords irréguliers millimétriques, plis centrés sur le tombé, sans damier de normales.
+        edge=max(tx,tz);x+=.004*sin(tau*v*2.35+.4)*tx;zz=z+.004*sin(tau*u*1.7+.3)*tz
+        dx=.190*(1-cos(pi*.5*tx));dz=.160*(1-cos(pi*.5*tz));drop=dx+dz-dx*dz/.20
+        waves=.021*(.5+.5*sin(16*x+2.4*zz+.7))*(.62+.38*sin(pi*v))
+        waves+=.007*(.5+.5*cos(24*zz-3*x+.6))
+        waves+=.013*edge*sin(16*zz+3*x+.8)*sin(pi*.5*edge)
+        yy=.696+waves-drop
+        row.append((x,yy,zz))
+      mid.append(row)
+    def normal(i,j):
+      X=tuple(b-a for a,b in zip(mid[j][max(0,i-1)],mid[j][min(nx,i+1)]))
+      Z=tuple(b-a for a,b in zip(mid[max(0,j-1)][i],mid[min(nz,j+1)][i]))
+      n=(Z[1]*X[2]-Z[2]*X[1],Z[2]*X[0]-Z[0]*X[2],Z[0]*X[1]-Z[1]*X[0]);l=math.sqrt(sum(v*v for v in n));assert l>1e-10
+      return tuple(v/l for v in n)
+    ns=[[normal(i,j) for i in range(nx+1)]for j in range(nz+1)]
+    # Face supérieure lissée et dessous orienté, épaisseur mesurée le long de la normale.
+    top=[[tuple(a+.007*b for a,b in zip(mid[j][i],ns[j][i]))for i in range(nx+1)]for j in range(nz+1)]
+    bot=[[tuple(a-.007*b for a,b in zip(mid[j][i],ns[j][i]))for i in range(nx+1)]for j in range(nz+1)]
     for j in range(nz):
       for i in range(nx):
-        c=OLIVE2 if (i//4+j//6)%2 else OLIVE
-        m.face([grid[j][i],grid[j+1][i],grid[j+1][i+1],grid[j][i+1]],c,ÉTOFFE)
-        m.face([bot[j][i],bot[j][i+1],bot[j+1][i+1],bot[j+1][i]],OLIVE2,ÉTOFFE)
-      for k in (0,nx):
-        q=[grid[j][k],bot[j][k],bot[j+1][k],grid[j+1][k]];m.face(list(reversed(q)) if k==0 else q,OLIVE,ÉTOFFE)
-    for j in (0,nz):
-      for i in range(nx):
-        q=[grid[j][i],grid[j][i+1],bot[j][i+1],bot[j][i]];m.face(q if j==0 else list(reversed(q)),LIN,ÉTOFFE)
-    for j in (1,nz-1):m.courbe([(x,y+.003,z)for x,y,z in grid[j]],.004,LIN,ÉTOFFE,7,lisser=True)
+        ij=[(i,j),(i,j+1),(i+1,j+1),(i+1,j)];c=OLIVE2 if (i//7+j//8)%2 else OLIVE
+        uv=[(u/nx*1.48/.65,v/nz*1.72/.65)for u,v in ij]
+        m.face([top[v][u]for u,v in ij],c,ÉTOFFE,uv=uv,normales=[ns[v][u]for u,v in ij])
+        rev=list(reversed(ij));m.face([bot[v][u]for u,v in rev],OLIVE2,ÉTOFFE,uv=list(reversed(uv)),normales=[tuple(-a for a in ns[v][u]) for u,v in rev])
+    edges=[[(i,0)for i in range(nx+1)],[(nx,j)for j in range(nz+1)],[(i,nz)for i in range(nx,-1,-1)],[(0,j)for j in range(nz,-1,-1)]]
+    for edge in edges:
+      for (i,j),(u,v) in zip(edge,edge[1:]):m.face([top[j][i],top[v][u],bot[v][u],bot[j][i]],OLIVE2,ÉTOFFE)
+      # Ourlet secondaire suit réellement les trois côtés retombants et le bord haut.
+      pts=[tuple(a+.003*b for a,b in zip(top[j][i],ns[j][i]))for i,j in edge]
+      m.courbe(pts,.0032,LIN,ÉTOFFE,8,lisser=True)
+    # Deux bandes de couture fines le long des côtés, dans le tissu plutôt qu'une plaque.
+    for i in (2,nx-2):
+      pts=[tuple(a+.0015*b for a,b in zip(top[j][i],ns[j][i]))for j in range(nz+1)]
+      m.courbe(pts,.0019,OLIVE2,ÉTOFFE,8,lisser=True)
     # Oreiller au profil arrondi, couture bord; posé à partir de y=.69 sans vide.
     with m.repere(0,0,-.70):
       c=contour_galbe(.95,.50,exposant=3.2,poire=.05,n=48);r=coquille_galbee(m,c,[(.690,.86,.84),(.713,1,1),(.792,.96,.94),(.836,.72,.68),(.844,.42,.40)],IVO,ÉTOFFE,lisser=True);fermer_dos(m,r[0],LIN,ÉTOFFE);fermer_dos(m,list(reversed(r[-1])),IVO,ÉTOFFE)
@@ -658,14 +683,23 @@ def chair_a(m):
     for x in (-.24,.24):m.poutre((x,.52,-.23),(x*.90,1.15,-.29),.084,WAL,BOIS)
     m.courbe([(-.24,1.09,-.28),(0,1.17,-.28),(.24,1.09,-.28)],.054,CHE,BOIS,16,lisser=True)
     for x in (-.12,0,.12):m.poutre((x,.56,-.23),(x,1.10,-.28),.045,CLA,BOIS)
-    m.taille_douce((0,.571,.02),(.50,.055,.49),ROUGE,ÉTOFFE,k=0,coupe=.028)
+    # Assise garnie: coussin de tissu gonflé suivant le siège, sans arêtes de bloc.
+    with m.repere(0,0,.02):
+      c=contour_galbe(.50,.48,exposant=3.0,poire=.045,n=48)
+      r=coquille_galbee(m,c,[(.548,.88,.88),(.555,.97,.97),(.568,1.,1.),(.585,.96,.96),(.597,.79,.80),(.604,.49,.50),(.607,.18,.18)],ROUGE,ÉTOFFE,lisser=True)
+      fermer_dos(m,r[0],ROUGE,ÉTOFFE);fermer_dos(m,list(reversed(r[-1])),ROUGE,ÉTOFFE)
+      m.courbe(list(r[2])+[r[2][0]],.0022,'aa5146',ÉTOFFE,9,lisser=True)
 
 def chair_b(m):
     # Trois pieds et assise ronde, tabouret privé distinct du dossier.
     for i in range(3):
       a=tau*i/3;m.poutre((.28*cos(a),.022,.28*sin(a)),(.19*cos(a),.47,.19*sin(a)),.09,WAL,BOIS)
     c=contour_galbe(.59,.56,exposant=2.0,n=40);r=coquille_galbee(m,c,[(.456,.86,.86),(.48,1.,1.),(.55,.96,.96),(.569,.88,.88)],CHE,BOIS,lisser=True);fermer_dos(m,r[0],WAL,BOIS);fermer_dos(m,list(reversed(r[-1])),CLA,BOIS)
-    m.taille_douce((0,.604,0),(.44,.070,.41),OLIVE,ÉTOFFE,k=0,coupe=.033)
+    # Coussin circulaire légèrement asymétrique adapté au tabouret rond, à sommet .639.
+    c=contour_galbe(.46,.43,exposant=2.1,poire=.035,n=48)
+    r=coquille_galbee(m,c,[(.567,.86,.86),(.575,.97,.97),(.588,1.,1.),(.608,.96,.96),(.625,.78,.79),(.636,.49,.50),(.639,.16,.16)],OLIVE,ÉTOFFE,lisser=True)
+    fermer_dos(m,r[0],OLIVE,ÉTOFFE);fermer_dos(m,list(reversed(r[-1])),OLIVE,ÉTOFFE)
+    m.courbe(list(r[2])+[r[2][0]],.0022,'87916a',ÉTOFFE,9,lisser=True)
 
 def washstand(m):
     # Petit meuble toilette, bassin véritable et serviette sur barre supportée.
