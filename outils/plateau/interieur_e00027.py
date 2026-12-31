@@ -373,10 +373,10 @@ def construire(cle=KEY):
     table_basse(d,5.48,-3.22,H)
     tapis(d,-5.95,-3.04,H,2.70,2.53,MAUVE)
     tapis(d,5.52,-2.97,H,2.72,2.91,TERRE)
-    rosace(d,3.02,H+2.28,-1.12,-pi/2,.38,MAUVE)
+    rosace(d,3.03,H+2.28,-.90,-pi/2,.29,MAUVE)
     # Dernier niveau : séjour calme et couchage, palettes différentes.
     lit(d,-6.45,-1.94,H+H2,pi,True,MAUVE)
-    commode(d,-7.45,-3.75,H+H2,-pi/2)
+    commode(d,-8.15,-3.70,H+H2,-pi/2)
     lit(d,-6.88,-8.22,H+H2,0,False,TERRE)
     placer_etagere(d,-7.86,-6.57,H+H2,-pi/2,MAUVE,1)
     lit(d,5.93,-1.88,H+H2,pi,True,TERRE)
