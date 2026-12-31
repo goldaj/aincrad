@@ -2509,3 +2509,7 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Animation** — [AJ07 15:31–16:17](../visuel/07.md#contre-lecture-de-la-forge--31-décembre-2026), 24 instants dont19 nouveaux ; sous-face boisée du plafond de l'atelier 048, une image privée intégrée au constat. **4 571 examens locaux (3 441 réguliers +1 130 ciblés),348 images privées.** Aucun tracé, cote, note, choix ou modèle modifié. Audio non lu.
 
 - **31 décembre 2026 · Jeux** — [IC1S1/5/6](../sources/integral-factor-plans.md#les-anciennes-cartes-du-1ᵉʳ--trajets-et-entrée-dhorunka), 16 captures, ancienne séparation place/commerce et trois prairies, demi-disque de l'amphithéâtre, donjon d'Horunka accessible par guide dans Tolbana. **2401 sources / 2217 URL**. Aucun nouveau tracé, note, cote, choix, média ou modèle modifié.
+
+- **31 décembre 2026 · Relecture PDF V5** — [p. 73–80](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-7380), 80/204, six pages texte et deux planches. 074 chemin prairie et double battant, roche rousse/bleutée, eau et salle rectangulaire confirmées ; pas de nouvelle mesure. **740 PDF avant F9**, planche p.73 déjà archivée via F1.
+
+- **31 décembre 2026 · Romans ultérieurs F9** — [p. 9–16](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-916), 16/376, Rulid/Gigas Cedar/Centoria exclusivement Underworld. **748 PDF locales cumulées ;16 112 éléments ODT.** Aucun média, cote, tracé, note, choix ou modèle modifié.
