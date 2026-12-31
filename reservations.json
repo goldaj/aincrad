@@ -1822,11 +1822,19 @@
           "pin": "b139f2d8e4cacc85c5a9294ddfb0ea173abdbdb5",
           "reason": "V10 corrections occupation logis et palier apres refus artistique v8, prevol 5/5, nouveau controle natif requis",
           "utc_ns": 1798731976774411600
+        },
+        {
+          "nonce": "36b4b24c9a6a4a4e955f328fff3affaf",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "5f2ebcccfbb9ce53efe605e818bf50fba88a3386",
+          "reason": "Candidate exact b139f2d8e4cacc85c5a9294ddfb0ea173abdbdb5: 714/714 native, 68/68 images, 235.23m, review favorable; main et branche integration identiques; 4 artefacts exacts, fiche validation ajoutee.",
+          "utc_ns": 1798732404928421900
         }
       ],
       "owner": "atelier-potions",
-      "pin": "b139f2d8e4cacc85c5a9294ddfb0ea173abdbdb5",
-      "status": "candidate"
+      "pin": "5f2ebcccfbb9ce53efe605e818bf50fba88a3386",
+      "status": "merged"
     },
     "e03468": {
       "history": [
