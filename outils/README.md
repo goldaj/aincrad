@@ -487,3 +487,8 @@ Pour récupérer le même GLB sans navigateur ni nouvelle préparation des image
 ### Comparer un décor jouable
 
 Les [cadrages et mesures de rendu d’Horunka](../docs/horunka/comparaison.md) reprennent les profils du jeu. Lancer `python -B outils/horunka/ressources.py` pour vérifier les empreintes des ressources extérieures. Utiliser la [procédure de fabrication](../docs/horunka/fabrication.md) après toute modification des sources Blender ou des données de quartier. Avant publication, contrôler les [chemins des scènes Blender](../docs/plateau/fabrication.md#enregistrement-des-scènes-blender) avec `python -B outils/horunka/source_blender.py`.
+
+
+### Intérieurs ordinaires : export indépendant
+
+Pour une maison ordinaire du 001, utiliser [le lanceur additif](plateau/EXPORT_INTERIEUR_ADDITIF.md), son contrat CLE/SCENE et le [registre d'adresses](../docs/atelier/interieurs-ordinaires-001.md). Préférer une source Blender et un fragment distincts, puis générer l'index depuis les fragments avec python -B outils/plateau/index_interieurs_additions.py --check après régénération. La recette seule ne justifie jamais la validation ; rejouer les contrôles du jeu et inspecter les vues avant fusion.

@@ -19,6 +19,7 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 |---|---|
 | `decors/001-lieux-emblematiques` | Lieux et cadrages du 001 intégrés à `main` dans `bc25655`. |
 | `decors/001-interieurs` | Finition du 001, ouverture des bâtiments et du donjon. Le propriétaire autorise des intégrations successives sur `main`. Prévenir le responsable du 004 à chaque lot. |
+| `dot/interieurs001` et branches de maison `dot/interieurs001-*` | Développement des intérieurs ordinaires du 001 (31 décembre). [Contrat et inventaire](docs/atelier/interieurs-ordinaires-001.md). Une adresse stable et des fichiers propres par maison ; intégrateur seul pour le manifeste, la carte et les fusions individuelles après contrôles fonctionnels et graphiques. Préserver les lieux connus et les chantiers des autres plateaux. |
 | `decors/002-reliefs` | Reliefs et parcours du 002 intégrés avec le 001. Les résultats de contrôle restent dans les fiches. |
 | `decors/003-zumfut` | Liaison 002 ↔ 003, décors du 003, tour sombre et export des trois plateaux. |
 | `cartes/003-100` | Cartes des plateaux documentés. Vérifier les fichiers nouveaux, les sources et les sorties avant publication. |
