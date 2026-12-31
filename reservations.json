@@ -1835,11 +1835,19 @@
           "owner": "architecture-interieurs",
           "reason": "Atelier de jeux de strategie et casse-tetes de voyage decoratifs, foyer et salon prive, original non canonique, Cite11 trois niveaux, aucun jeu d argent",
           "utc_ns": 1798728996979211400
+        },
+        {
+          "nonce": "89333d29edf1402cbd55e7234a3c57bf",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "f627264accc5c50dcf9b313244ae0694bf7eb0a3",
+          "reason": "V5 exact 31 views, 23 CPU frames, toolkit PR38 witnesses; native QA and independent review pending",
+          "utc_ns": 1798729894716784100
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "f627264accc5c50dcf9b313244ae0694bf7eb0a3",
+      "status": "candidate"
     },
     "l0001": {
       "history": [
