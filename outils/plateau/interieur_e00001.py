@@ -508,7 +508,7 @@ def construire(cle=CLE):
     assert cle==CLE
     d=Maison(ID,NOM,"Maison de la cité, E00001",ANCHOR,NORMAL,ambiance="auberge",recul=2.15)
     d.plan.update(court="Olivier",largeur_entree=.98,largeur_sortie=.96,portee=2.95,accueil=2.1,
-                  superpose=True, axe=[[0,0],[0,-2.1],[0,-4.25]], 
+                  superpose=True, axe=[[0,0],[0,-2.1],[0,-4.25]],
                   eclairage={"fond":"d8c6a9","ambiant":"e1d1ba","energie":.36,"brume":"c3b9a3","densite":.0027,"lueur":.38})
     architecture(d)
     table_treteaux(d)
