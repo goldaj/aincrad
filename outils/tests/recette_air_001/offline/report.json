@@ -1,0 +1,329 @@
+{
+  "schema": "aincrad.air1_offline_bench/1",
+  "real_houses": 3,
+  "synthetic_sentinels": 97,
+  "total_entries": 100,
+  "fixture_generation_s": 9.919515491999846,
+  "pack100": {
+    "index_sha256": "fbc2e07cd92b9ae7061b8cdce45cca5313d207b01cc46efe83d23d63b0f8f0ec",
+    "package_sha256": "1efec494f62694a79d587bc5256104bf0bfe160d0c909ab806d6f9c2d62839d5",
+    "package_bytes": 14523453,
+    "count": 100,
+    "synthetic_entries": 97,
+    "header_bytes": 28521,
+    "pack_s": 32.81631863599978
+  },
+  "real3": {
+    "index_sha256": "721819c37e8328c422090cd9b20d9004f78e638baeab182422cbab21de964bb4",
+    "package_sha256": "84692ab5aac70efcbe3d834d900d4b52c03741c1442f4443ad2031646cb8490c",
+    "package_bytes": 1423008,
+    "count": 3,
+    "synthetic_entries": 0,
+    "header_bytes": 1932,
+    "pack_s": 7.1373265239999455,
+    "entries": {
+      "e00003": {
+        "air_bytes": 797196,
+        "chunk_bytes": 274292
+      },
+      "e00004": {
+        "air_bytes": 1287720,
+        "chunk_bytes": 844328
+      },
+      "e00016": {
+        "air_bytes": 626423,
+        "chunk_bytes": 302456
+      }
+    }
+  },
+  "source_air_bytes": 18181783,
+  "synthetic_air_bytes": 15470444,
+  "index_open_s": 0.0006942010004422627,
+  "index_open_bytes": 28521,
+  "full_package_sha_check_s": 0.013631161000375869,
+  "cold_warm": [
+    {
+      "cle": "e00003",
+      "status": "installed",
+      "seconds": 0.41031983900029445,
+      "archive_bytes_read": 274292,
+      "air_bytes": 797196,
+      "sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513",
+      "phase": "logical_cold"
+    },
+    {
+      "cle": "e00003",
+      "status": "hit",
+      "seconds": 0.000549485001101857,
+      "archive_bytes_read": 0,
+      "air_bytes": 797196,
+      "sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513",
+      "phase": "warm"
+    },
+    {
+      "cle": "sentinel_0005",
+      "status": "installed",
+      "seconds": 0.2735345149994828,
+      "archive_bytes_read": 472080,
+      "air_bytes": 559991,
+      "sha256": "a1c87acc880e1d61e87353acee456de30eb60520427f78fe413d010f249b8772",
+      "phase": "logical_cold"
+    },
+    {
+      "cle": "sentinel_0005",
+      "status": "hit",
+      "seconds": 0.00035673900129040703,
+      "archive_bytes_read": 0,
+      "air_bytes": 559991,
+      "sha256": "a1c87acc880e1d61e87353acee456de30eb60520427f78fe413d010f249b8772",
+      "phase": "warm"
+    },
+    {
+      "cle": "e00004",
+      "status": "installed",
+      "seconds": 0.6279445079999277,
+      "archive_bytes_read": 844328,
+      "air_bytes": 1287720,
+      "sha256": "b18e6b47659928baa64c2e2142ef3ae3f8758079f9fa18e5d6ad08aa653c4b52",
+      "phase": "logical_cold"
+    },
+    {
+      "cle": "e00004",
+      "status": "hit",
+      "seconds": 0.000997840999843902,
+      "archive_bytes_read": 0,
+      "air_bytes": 1287720,
+      "sha256": "b18e6b47659928baa64c2e2142ef3ae3f8758079f9fa18e5d6ad08aa653c4b52",
+      "phase": "warm"
+    },
+    {
+      "cle": "sentinel_0050",
+      "status": "installed",
+      "seconds": 0.2711353140002757,
+      "archive_bytes_read": 472376,
+      "air_bytes": 560204,
+      "sha256": "24412627937d5067faa0ccdf0bf61b8163ce5888d9172056f48a6d7f9af01a08",
+      "phase": "logical_cold"
+    },
+    {
+      "cle": "sentinel_0050",
+      "status": "hit",
+      "seconds": 0.00038372900053218473,
+      "archive_bytes_read": 0,
+      "air_bytes": 560204,
+      "sha256": "24412627937d5067faa0ccdf0bf61b8163ce5888d9172056f48a6d7f9af01a08",
+      "phase": "warm"
+    },
+    {
+      "cle": "e00016",
+      "status": "installed",
+      "seconds": 0.22613056800037157,
+      "archive_bytes_read": 302456,
+      "air_bytes": 626423,
+      "sha256": "4fc2ead200c7ea2f84f8a9b93ed22a0689d0865a331ff738966236e921214b76",
+      "phase": "logical_cold"
+    },
+    {
+      "cle": "e00016",
+      "status": "hit",
+      "seconds": 0.00048646199866198003,
+      "archive_bytes_read": 0,
+      "air_bytes": 626423,
+      "sha256": "4fc2ead200c7ea2f84f8a9b93ed22a0689d0865a331ff738966236e921214b76",
+      "phase": "warm"
+    },
+    {
+      "cle": "sentinel_0097",
+      "status": "installed",
+      "seconds": 0.014968776000387152,
+      "archive_bytes_read": 38160,
+      "air_bytes": 46199,
+      "sha256": "ec795e61baa52669b81741e92e9dc4dc2942594cf3354c1ff4d584a6e6488181",
+      "phase": "logical_cold"
+    },
+    {
+      "cle": "sentinel_0097",
+      "status": "hit",
+      "seconds": 4.7591000111424364e-05,
+      "archive_bytes_read": 0,
+      "air_bytes": 46199,
+      "sha256": "ec795e61baa52669b81741e92e9dc4dc2942594cf3354c1ff4d584a6e6488181",
+      "phase": "warm"
+    }
+  ],
+  "restart_hit": {
+    "cle": "e00003",
+    "status": "hit",
+    "seconds": 0.0005742620014643762,
+    "archive_bytes_read": 0,
+    "air_bytes": 797196,
+    "sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513"
+  },
+  "interruption_recovery": {
+    "cle": "sentinel_0096",
+    "status": "installed",
+    "seconds": 0.0019924469997931737,
+    "archive_bytes_read": 9476,
+    "air_bytes": 11524,
+    "sha256": "4000d040bfbb6a9dc7be1dc7dce2738688b6f229256b594afbc47896dfbe000b"
+  },
+  "corruption_recovery_new_cache": {
+    "cle": "e00004",
+    "status": "installed",
+    "seconds": 0.6310624099987763,
+    "archive_bytes_read": 844328,
+    "air_bytes": 1287720,
+    "sha256": "b18e6b47659928baa64c2e2142ef3ae3f8758079f9fa18e5d6ad08aa653c4b52"
+  },
+  "negative_checks": {
+    "sentinel_default_refusal": "synthetic sentinel refused",
+    "sentinel_manifest_refusal": "sentinel cannot appear in runtime manifest",
+    "manifest_not_overwritten": "existing divergent file retained; do not overwrite",
+    "corrupt_cache_refused": "divergent cache file retained",
+    "bad_index_refused": "external index identity mismatch",
+    "bad_selected_chunk_refused": "compressed chunk hash mismatch",
+    "package_changed_after_open": "package changed; reopen with trusted index"
+  },
+  "concurrent": [
+    {
+      "cle": "sentinel_0088",
+      "status": "installed",
+      "seconds": 0.05372573900058342,
+      "archive_bytes_read": 92084,
+      "air_bytes": 108978,
+      "sha256": "7120502b796692bcbc16a9f2d0de400e8900f3ee860220650db79e182dd76e90"
+    },
+    {
+      "cle": "sentinel_0088",
+      "status": "hit_race",
+      "seconds": 0.05421076799939328,
+      "archive_bytes_read": 92084,
+      "air_bytes": 108978,
+      "sha256": "7120502b796692bcbc16a9f2d0de400e8900f3ee860220650db79e182dd76e90"
+    }
+  ],
+  "all_entries_exact": 100,
+  "all_roundtrip_s": 8.608212533999904,
+  "all_archive_bytes_read": 14523453,
+  "solid_xz100": {
+    "bytes": 13985696,
+    "decompressed_frame_bytes": 83222832,
+    "unique_blocks": 437,
+    "pack_s": 50.0442535380007,
+    "restore_all_s": 9.037174458000663,
+    "roundtrip_exact": true
+  },
+  "indexed_overhead_vs_solid_pct": 3.845049971056147,
+  "benchmark_peak_rss_kib_includes_solid": 441172,
+  "limits": "97 artificial distinct sentinels have no native geometry, no playability, no inferred throughput for city; logical cache cold/warm, no OS disk cache flushing; pure offline test.",
+  "final_verification": {
+    "entries_exact": 100,
+    "seconds": 8.886089346000517,
+    "archive_bytes_read": 14523453,
+    "index_sha256": "fbc2e07cd92b9ae7061b8cdce45cca5313d207b01cc46efe83d23d63b0f8f0ec",
+    "code_sha256": "eaca89f6519472b00fb549c7dea189c31154472045ea87b3009c74ca9cc4f68d",
+    "unit_tests_passed": 9
+  },
+  "new_process_restart": {
+    "process_seconds": 0.07936240699928021,
+    "index_bytes_read": 28521,
+    "entries": [
+      {
+        "cle": "e00003",
+        "status": "hit",
+        "seconds": 0.003890609001246048,
+        "archive_bytes_read": 0,
+        "air_bytes": 797196,
+        "sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513"
+      }
+    ],
+    "archive_bytes_read": 28521
+  },
+  "portable_real3": {
+    "index_sha256": "de6934df36cc36a6cd74ca9869e0790d2248076f21f1efde9b6f2bf5e0f5c57b",
+    "package_sha256": "16ee908b36eb9411dd19b4f8ae0e8e9203558ab30059d648853532ac606fd98f",
+    "package_bytes": 2584090,
+    "count": 3,
+    "synthetic_entries": 0,
+    "header_bytes": 1930,
+    "pack_s": 0.46955055499893206,
+    "roundtrip_exact": true,
+    "entries": [
+      {
+        "cle": "e00003",
+        "status": "installed",
+        "seconds": 0.046607972000856535,
+        "archive_bytes_read": 741704,
+        "air_bytes": 797196,
+        "sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513"
+      },
+      {
+        "cle": "e00004",
+        "status": "installed",
+        "seconds": 0.06591176099937002,
+        "archive_bytes_read": 1256824,
+        "air_bytes": 1287720,
+        "sha256": "b18e6b47659928baa64c2e2142ef3ae3f8758079f9fa18e5d6ad08aa653c4b52"
+      },
+      {
+        "cle": "e00016",
+        "status": "installed",
+        "seconds": 0.03373253700010537,
+        "archive_bytes_read": 583632,
+        "air_bytes": 626423,
+        "sha256": "4fc2ead200c7ea2f84f8a9b93ed22a0689d0865a331ff738966236e921214b76"
+      }
+    ],
+    "codec": "outer-xz; no gzip recompression"
+  },
+  "isolated_single_entry_process_memory": [
+    {
+      "codec": "raw-xz",
+      "cle": "e00003",
+      "rss_kib": 47176,
+      "restore_seconds": 0.5105991780001204,
+      "archive_entry_bytes_read": 274292,
+      "wrapper_wall_seconds": 0.6294412169991119
+    },
+    {
+      "codec": "raw-xz",
+      "cle": "e00004",
+      "rss_kib": 55168,
+      "restore_seconds": 0.7387233049994393,
+      "archive_entry_bytes_read": 844328,
+      "wrapper_wall_seconds": 0.8513615199990454
+    },
+    {
+      "codec": "raw-xz",
+      "cle": "e00016",
+      "rss_kib": 32384,
+      "restore_seconds": 0.2684268030006933,
+      "archive_entry_bytes_read": 302456,
+      "wrapper_wall_seconds": 0.3623124869991443
+    },
+    {
+      "codec": "outer-xz",
+      "cle": "e00003",
+      "rss_kib": 31860,
+      "restore_seconds": 0.0585572410000168,
+      "archive_entry_bytes_read": 741704,
+      "wrapper_wall_seconds": 0.13348101600058726
+    },
+    {
+      "codec": "outer-xz",
+      "cle": "e00004",
+      "rss_kib": 36472,
+      "restore_seconds": 0.06250865200127009,
+      "archive_entry_bytes_read": 1256824,
+      "wrapper_wall_seconds": 0.13722168499953113
+    },
+    {
+      "codec": "outer-xz",
+      "cle": "e00016",
+      "rss_kib": 23172,
+      "restore_seconds": 0.030595034000725718,
+      "archive_entry_bytes_read": 583632,
+      "wrapper_wall_seconds": 0.12447783300012816
+    }
+  ]
+}
