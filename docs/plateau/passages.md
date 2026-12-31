@@ -1264,3 +1264,7 @@ Adresse originale, porte 100001, façade Cite10 ; logis familial non canonique �
 ### Usages imaginés et identité des intérieurs ordinaires (31 décembre 2026)
 
 Le propriétaire demande de concevoir les bâtiments selon leurs futurs occupants et rôles : guildes, aventuriers, couples, familles, artisans et autres usages cohérents avec SAO. [Cadrage de fabrication et critères de revue](../atelier/usages-interieurs-001.md). Les créations restent des extrapolations non canoniques ; elles ne constituent pas encore des mécaniques du jeu final.
+
+### Atelier des Éclisses (E00010) — 31 décembre 2026
+
+Adresse originale, porte 100010, façade Cite9, atelier de luthier non canonique à trois niveaux (0 ; 3,865 ; 7,082 m), coque 16,316 × 11,343 m. Galerie d'instruments ornementaux, bois/gabarits, atelier de réparation, étage logis et réserve. E pour entrer/sortir et carte indépendante ; [fiche](../atelier/001/e00010.md), [contrôles finaux](essais.md#atelier-des-éclisses-e00010--contrôle-final-du-31-décembre-2026).

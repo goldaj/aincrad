@@ -83,6 +83,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "b696dabfc19ab6ba62ab753b07a1dc897738a0ac6eb45ac1aff284511647f10b"
+    },
+    "E00010": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00010.glb": "1ef41aabfe20b38930e3f69721bd6a7478b030eaecdddbd25ef259f1d7c977a0"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-éclisses-e00010--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "b0d1315ff49a892383cba8820c6d9152b67816710c434a73438974919cc44d95"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

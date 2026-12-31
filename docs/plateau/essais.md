@@ -2188,3 +2188,34 @@ Six maisons assemblées sur la seule branche de QA locale `f3874d44`, import com
 | E00024 | 66/68 géométrie | Repère Seconde presse et cadrage presse2 : volumes occupés ; marche et images non lancées. |
 
 Le lot est une qualification de l'outillage et des causes d'échec seulement. Les quatre revues indépendantes ont examiné les images jour/soir et les cartes. Les nouveaux octets des retouches exigent de nouveaux contrôles et une nouvelle revue ; pas de réutilisation de leur précédent verdict comme approbation. Preuves locales non publiées.
+
+## Lot de recette 001 n° 2 — 31 décembre 2026
+
+Six maisons assemblées sur la branche locale de QA `2054fa69a3712bbdd7d30772d979f0c3337cb551` (staging `24c1ee45`, six remaps attestés à l'import). Rapport complet, provenance vérifiée : SHA-256 `6b05af23c3ff1e64cf430e578095fad9f2636d459103b0c19d2ba4a6b3ac2592`. 2 829 contrôles exécutés (deux écarts marche), 196 vues réelles. Une revue indépendante favorable n'est pas encore une fusion : chaque maison favorable est réintégrée et testée séparément.
+
+| Adresse | Mesure technique | Revue / action |
+|---|---|---|
+| E00010 retouché | 540/540, 46 vues, 169,36 m | Art favorable : usage métier et habitation corrigés. |
+| E00011 retouché | 614/614, 46 vues, 232,46 m | Art favorable : forge et logis enrichis. |
+| E00024 repère corrigé | 582/582, 50 vues, 212,02 m | Art refusé : réception/logis/affinage à densifier ; reprise livrée sur sa branche, nouvelle QA requise. |
+| E00015 retouché | 743/743, 54 vues, 242,65 m | Art favorable : trames, séchage, réserve et logement différenciés. |
+| E00013 | 58/58 géométrie, marche 93/94, 27,97 m | Point `[-1.58,-7.65]` non atteint ; jour/soir non lancés. |
+| E00014 | 66/66 géométrie, marche 131/132, 151,72 m | Point `[5.92,-9.6,6.771660299]` non atteint ; jour/soir non lancés. |
+
+Instantanés partiels par maison favorable (quatre phases intégrales, provenance revérifiée, aucune extrapolation au lot) : E00010 `968359e26e39f904074a8e88939337cda23a6e4ed7d34f1213200c209e5041b0`, E00011 `7468bfe0c84362e777f4292b64d4cb91e8bf773ca26372026c50229d7c274ae0`, E00015 `52b1bff37c76a467c3d2baaaf7c4221c31c700d68ec6b8931d3163d991c72c5f`. Preuves locales non publiées. Les rejets restent hors du registre de validation ; les versions retouchées sont de nouvelles candidates.
+
+## Atelier des Éclisses E00010 — contrôle final du 31 décembre 2026
+
+Godot 4.8 Vulkan Forward+ GTX 1070, équilibré 1440 × 810 en bureau isolé, intégration isolée `d32411d0226e1eda99820bb72534a5ec928468e1`. [Fiche](../atelier/001/e00010.md) ; GLB `1ef41aabfe20b38930e3f69721bd6a7478b030eaecdddbd25ef259f1d7c977a0`, plan canonique `b0d1315ff49a892383cba8820c6d9152b67816710c434a73438974919cc44d95`. Le lot précédent est favorable à l'art après retouches ; cette recette a refait les quatre phases sur la seule maison, 540/540, 46 nouvelles vues, 169,36 m, trois cartes avec 1/2/1 volées et retour à la rue par E.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 60/60, 0 vues | `0fe63dc903553297c3da7e557e5ce3e737aaf422c8ee16bfc0022685b7fda40c` |
+| marche | 142/142, 0 vues | `ce667ce73d8b0427b6316ef63143eac60f6bc29f1b9ea5bb0437d2fc64418df0` |
+| jour | 169/169, 23 vues | `38f067f5f38fec2bf88848d4663c44122134ac15a151c34f8e486a9e34a7fa02` |
+| soir | 169/169, 23 vues | `c65beb65c19bfe4d8fff35569d8b824e74882b7bd44ddef184b7bd1d769014c3` |
+| Régression E00008 | 186/186, 334,78 m | `e4beb2d390b96109252127735b6f2bcc19f2be86e19bb7502f83af2a2aad788b` |
+
+Refus initial du flanc d'escalier nu, logement peu habité, vues lit obstruée et instruments de dos. Les retouches ajoutent plans/éclisses, chevet, lavabo, linge et tapis, orientent instruments et lit ; métier luthier non canonique, aucun fichier musical ni gameplay instrumental. Les 3 728 intersections anciennes d'adossement du mobilier au lambris restent documentées, zéro autre sur les 30 paires statiques ciblées, sans prétention d'exhaustivité. Revue indépendante des 46 nouvelles vues favorable, voir empreinte de revue ci-dessous. Aucune validation joueur, Ultra ou VR. 11 signatures primaires distinctes sélectionnées, comparaison inter-maisons sans intersection selon la méthode, pas une preuve d'absence de détails communs.
+
+Différence lot → isolé : arbre Git, moteur, profil, adresse, GLB, cache importé et voisins identiques ; remap brut LF/CRLF différent mais blob Git canonique identique. Le registre global diffère parce que seuls les lieux déjà intégrés et E00010 subsistent. Par prudence, aucun rendu antérieur n'a été compté comme nouveau : géométrie, marche, jour et soir entièrement rejoués, régression E00008 réussie. Comparaison lot/isolé `2b9c0649740855316aa9c2d14cdd1395dd54e987288fdc2199568020fe627f8c`, instantané lot `968359e26e39f904074a8e88939337cda23a6e4ed7d34f1213200c209e5041b0`, rapport isolé `91fc7976aa9b4986b70bc0165d23f3d0c030b6ee244b0da3f7d736026092433a`, plan QA isolé `655e2e0b93b93f68120bfb01700df108b5b484a427f496fb75306d5fc608bd40`, revue indépendante isolée `f45a8f1551bfc2acce1904d5f72ad9357eb36910d483c805617569442c5fb0b4`, revue batch `d0fc9462422aaf5ae1cc9411b5eeac9eefb3d9a367cc4e6f717e22fd2236cadd`. Preuves locales non publiées.

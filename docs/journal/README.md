@@ -2764,3 +2764,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00001** — Logis familial enrichi après refus artistique, parcours corrigé. [Rejeu final](../plateau/essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026) : 501/501, 38 vues, 157,74 m par visite, deux cartes distinctes, régression E00008 186/186. Revue indépendante favorable.
 
 - **Propriétaire (31 décembre 2026, 11 h 08)** — Concevoir les intérieurs en pensant à leurs usages dans le jeu final : guildes, aventuriers, couples, familles, artisans, variété et cohérence SAO. [Cadrage des usages](../atelier/usages-interieurs-001.md). Les lieux inconnus restent des créations non canoniques ; la recette graphique et technique par adresse ne change pas.
+
+- **Assistant · E00010** — Atelier de luthier retouché après refus artistique ; [rejeu final](../plateau/essais.md#atelier-des-éclisses-e00010--contrôle-final-du-31-décembre-2026) : 540/540, 46 nouvelles vues, 169,36 m, trois cartes ; régression E00008 186/186. Revue indépendante favorable.
