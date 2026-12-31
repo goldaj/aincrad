@@ -27,6 +27,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-couleurs-de-rivière-e00004--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "01fcc7457723ae4dfc234295074cce042bf840e0f8e1385455399d207fdd4670"
+    },
+    "E00002": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00002.glb": "1dc37a58eefe74aeffedbfcdd61637579f4907bf93f660dbd617184f37f63052"
+      },
+      "preuve": "docs/plateau/essais.md#officine-des-six-feuilles-e00002--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "dd158efdbfcf4a9f1f28ca793c1decac19b8aed416456219dfd8699754a4b705"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

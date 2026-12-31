@@ -1222,7 +1222,7 @@ Préserver les sources Blender éditables ou générateurs reproductibles, plans
 | Lot initial | Adresse | Identité prévue | Statut initial |
 |---|---|---|---|
 | E00001 (100001) | Cité, Cite10 | Logis familial à deux niveaux | En fabrication |
-| E00002 (100002) | Cité, Cite6 | Officine et atelier de potions | En fabrication |
+| E00002 (100002) | Cité, Cite6 | [Officine des six feuilles](#officine-des-six-feuilles-e00002--31-décembre-2026) | QA locale et graphique validée |
 | E00003 (100003) | Cité, Cite10 | [Cordonnerie du fil d'ambre](#cordonnerie-du-fil-dambre-e00003--31-décembre-2026) | QA locale et graphique validée |
 
 Le relevé LOD0 de départ associe exactement 19 753 poses ordinaires (Cite, Rue, Logette) à autant d'emprises stables ; 8 commerces déjà équipés sont hors chantier, soit 19 745 candidats pour la Cité. 488 accès ont un appui proche au contrôle planaire et demandent un essai d'approche ; les autres ne sont pas déclarés accessibles sans contrôle du jeu. L'inventaire ne prouve ni le rendu des pièces ni la complétude hors Cité. Les autres habitats du premier plateau sont à recenser après ce corpus. Ne pas prendre la présence d'un plan pour la fin d'une maison.
@@ -1238,3 +1238,9 @@ La première photographie a révélé un rideau traversant le rayon, des formes 
 ### Atelier des couleurs de rivière (E00004) — 31 décembre 2026
 
 Adresse originale `E00004`, porte 100004, façade Cite8 de la Cité du Départ, sans prétention canonique. Teinturerie et tissage sur deux niveaux, cuves creuses, rigole, séchoir, métier à tisser, échantillons, patrons et poste de rinçage. La route piétonne contourne les meubles, monte au niveau haut et revient à la porte indépendante. [Fiche de fabrication](../atelier/001/e00004.md) et source éditable dans les chemins habituels. Le premier contrôle graphique a demandé une composition plus dense et un cadrage de façade adapté à la rue ; la retouche enrichit les murs, l'îlot et les tapis sans déplacer la porte ou la façade extérieure. Le banc de vue prend désormais en compte l'intervalle libre réel. [Revue et contrôles finaux validés](essais.md#atelier-des-couleurs-de-rivière-e00004--contrôle-final-du-31-décembre-2026).
+
+### Officine des six feuilles (E00002) — 31 décembre 2026
+
+Adresse originale de la Cité du Départ, sans prétention canonique : `E00002`, identifiant 100002, façade `Cite6`, seuil (2905,300079 ; 1174,578969) m, direction extérieure (0,288530517 ; -0,957470700). Coque 19,117511 × 8,942345 m, deux niveaux, plancher haut +4,430927 m. La boutique combine un îlot de dosage, des flacons aux silhouettes distinctes, un herbier et des étagères de fioles ; l'étage abrite un alambic fictif, des échantillons botaniques et des réserves. Modèles et source éditable dans les chemins habituels, dossier [E00002](../atelier/001/e00002.md). Aucun changement du bâti extérieur ni des lieux connus. Carte séparée, changement de niveau, E à la porte et retour au seuil.
+
+La première revue a refusé la conduite d'alambic interrompue malgré les tests moteur verts. La conduite est reconstruite d'un seul trait, le foyer reçoit sa trappe, les murs reçoivent des consoles et des végétaux, l'herbier est différencié. La deuxième revue a détecté une intersection non intentionnelle entre la charpente et la nouvelle console : abaissement de la console, puis contrôle ciblé des triangles et nouvelle passe complète. [Contrôles finaux validés](essais.md#officine-des-six-feuilles-e00002--contrôle-final-du-31-décembre-2026).
