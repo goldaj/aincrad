@@ -257,7 +257,7 @@ def garniture_coffre(m,mode):
 
 def construit():
     d=Interieur(100024,"Fromagerie du ciel frais","Porte de la fromagerie",SEUIL,DEHORS,ambiance="boutique",recul=2.64)
-    d.plan.update(court="Fromagerie",superpose=True,largeur_entree=1.12,largeur_sortie=1.12,portee=3.5,accueil=1.71,regard=-.02,
+    d.plan.update(court="Fromagerie",superpose=True,largeur_entree=1.12,largeur_sortie=1.12,portee=3.5,accueil=1.71,regard=-.11,orientation_accueil=-1.47,
         eclairage={"fond":"a4b3b0","ambiant":"e0e5df","energie":.29,"brume":"a0aaa4","densite":.0024,"lueur":.32},
         axe=[[0,0],[0,-1.71],[0,-2.9],[-7.15,-2.9],[-7.15,-4.5]],
         parcours=[[0,-2.9,0],[-7.15,-2.9,0],[-7.15,-4.5,0],[-6.3,-4.5,0],[1.3,-4.5,H0],[2.25,-4.5,H0],
@@ -390,7 +390,7 @@ def construit():
          ("Seconde presse",3.75,-8.05,H0),("Volée haute",3.3,-7.65,H0),("Palier haut",-5.65,-7.65,H2),("Lit",-7.12,-3.6,H2),("Table",4.0,-5.4,H2),("Second lit",6.90,-3.75,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for n,p,q,fov in [
-        ("arrivee",(0,1.67,-1.71),(.85,1.32,-4.40),72),
+        ("arrivee",(0,1.67,-1.71),(3.979696,1.228217,-2.112503),72),
         ("etal",(-4.1,1.67,-2.67),(-4.1,1.20,-1.51),62),
         ("double_etal",(4.45,1.67,-3.05),(4.45,1.22,-1.85),64),
         ("meules",(7.20,1.67,-3.56),(8.56,1.24,-3.56),59),
