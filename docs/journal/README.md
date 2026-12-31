@@ -2588,3 +2588,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Animation** — [AJ07 16:19–17:05](../visuel/07.md#contre-lecture-de-la-forge-après-le-poste-de-frappe--31-décembre-2026), 24 instants examinés dont 19 nouveaux, contrôle des vues du foyer et étagères ; aucune nouvelle image (vues précédentes plus explicites). **4 704 examens locaux (3 441 réguliers+1 263 ciblés),351 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
+
+
+- **31 décembre 2026 · Jeux** — [012, témoignages historiques](../sources/integral-factor-plans.md#12ᵉ--répartition-et-embranchements-dans-les-témoignages-de-2019) : trois textes japonais, bifurcation, secteurs du bateau et forme approximative d'arène ; liens fiche 012, état 2019, aucune capture ni nouvelle feuille. **2425 sources /2241 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.

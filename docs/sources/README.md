@@ -755,3 +755,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **ANAGEN2018/STAIR/PATIO** — [Generalife, comparaison hors canon](../../etages/004.md) ; trois photographies effectivement examinées, notices sur l'escalier et le patio, variation de la perception de l'eau entre deux niveaux. **2422 sources /2238 URL.**
+
+
+**IFADO12B/F/D** — [Témoignages des trois journées de janvier 2019](integral-factor-plans.md#12ᵉ--répartition-et-embranchements-dans-les-témoignages-de-2019), bifurcation initiale, secteurs du bateau sur carte de jeu et arène approximative. **2425 sources /2241 URL**, pas de nouvelle feuille IFM.
