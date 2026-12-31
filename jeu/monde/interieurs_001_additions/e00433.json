@@ -2363,5 +2363,18 @@
       0,
       -1.38
     ]
-  ]
+  ],
+  "finitions_locales": {
+    "SerieVitrineCuivre_0": {
+      "couche": 23,
+      "echelle_uv": [
+        3.0,
+        2.4
+      ],
+      "albedo": 0.08,
+      "rugosite": 0.035,
+      "relief": 0.00075,
+      "variation": 0.41
+    }
+  }
 }
