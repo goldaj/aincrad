@@ -44,11 +44,31 @@
           "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058386007
+        },
+        {
+          "asset_sha256": "405561979cd3b4a31cc115ed31b4e1aaf073e807c672bbba31cf4714a3dab830",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "5ea7c54e66d36b7f0b51b2375ad77ce169b608cc81e6433dc79170a96d635309",
+          "inventory_source_commit": "223f60d06ef1845567ce0b221d80050e44cdb463",
+          "inventory_summary_sha256": "d951d43ce4ab8b9c4dfbd8d26651ddbeb81a738cb832a9dad82f9d74fb421ccf",
+          "main_pin": "cf05a5ad3453a7baad2e090da2258d1649618a80",
+          "nonce": "c29ffca7db414640b08b4cf5f290cedb",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "architecture-interieurs",
+          "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
+          "plan_sha256": "3ead0e3aedbc4d619245a0fd18878f8adcd30fe9278a6f339d030ff247ddf0a3",
+          "prior_candidate_pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "e92924d07597ba0c002c262fc42ed7830d4a9215",
+          "reason": "Reprise historique coordonnee, correction ciblee appuis et parcours explicite, preservation du metier et du style; QA native requise",
+          "refs_sha256": "497485782a74e62fdd1afe3976da2fa85f4c2ca6d4a62bae27fe1cc909f0c9d3",
+          "source_ref": "refs/heads/dot/interieurs001-blueprint-02",
+          "utc_ns": 1798745822091126300
         }
       ],
-      "owner": "unassigned",
+      "owner": "architecture-interieurs",
       "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00020": {
       "history": [
