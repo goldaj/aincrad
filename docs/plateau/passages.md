@@ -1444,3 +1444,7 @@ Adresse originale 100246, intérieur non canonique, carte indépendante, accès 
 ### Joaillerie du trèfle d'argent (E00028) — 31 décembre 2026
 
 Adresse originale 100028, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00028.md) et [recette finale](essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026).
+
+### Le brossier des passages (E00663) — 31 décembre 2026
+
+Adresse originale 100663, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00663.md) et [recette finale](essais.md#le-brossier-des-passages-e00663--contrôle-final-du-31-décembre-2026).

@@ -713,6 +713,20 @@
       },
       "preuve": "docs/plateau/essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "19e9dc675ab6e570b2029533475a5dbda4ed2ef2df9e877a7d8bde3607bc9929"
+    },
+    "E00663": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00663.glb": "2b21eca6ff07a3fc88e1fc02bc77b321ec7bac4246a7e5b438cf09200f5b6762"
+      },
+      "preuve": "docs/plateau/essais.md#le-brossier-des-passages-e00663--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "c4b0b8ebe5fba6db2569261d3520589f9fa034da3990afd7f4d4a4452f38304c"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
