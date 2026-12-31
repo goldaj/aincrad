@@ -13,3 +13,12 @@ Critères de refus et QA : dimensions/portes/volées conformes, route et station
 - Maillages distinctifs : TablePeinturePlateauxFaience, VitrineFamilialeAjoursBleus, TableRepasPiedsTournes, AtreFaienceBordsMaison, LitTeteFaiencesFlorales, PanneauxFaiencesPeintes, séries VasePeint, BolPeint et PlatPend. Peinture de faïences privée et familiale, ni mosaïque ni commerce. Motifs fleur/colline/soleil fictifs ; aucune copie d'une œuvre ni lieu canonique.
 - Rejouer : blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieur_e00031.py -- . (AGENT_TOOLKIT épinglé par PROJECT_TOOLKIT). Source E00031.blend éditable, seul fragment E00031 régénéré. E réel, appuis et revue artistique dans Godot requis.
 - SHA256 GLB e240bca3ff50c5dcbd8d1b8d0ef13011313f670149de894c49449847421bc92c ; source 5b901803f71c7276361c9b88d46f456b76f8583b58ac349073eb086ad6faab89 ; plan 7fccecd9af48915aa26884b0d8dfcb604b1ffa035a64197854662a670b0b0747.
+
+### Normalisation des artefacts texte UTF-8 / LF
+
+Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON canonique identique (égalité structurale vérifiée), seule normalisation de fin de ligne ; recette écrit désormais LF explicitement sur Windows. Aucun changement de géométrie ni de poses.
+
+- Plan brut avant : 7fccecd9af48915aa26884b0d8dfcb604b1ffa035a64197854662a670b0b0747 ; après : ef64892c9033c712a2035f74af44185904a221de61010eef9f9e8723e8d74b44.
+- Recette brute avant : 3c79cd2419b63ea2e522e0a45703e4beb88fa6a3b8a3694046be01e3bec80fd7 ; après : 608c290abecc5784ff8c03c28fa6b07748502c507ce10a71aabe5964ffa2b7fb.
+- Fiche brute avant : 9897ae8b0f4a9e2750dbad4710dea64cc0f97c2c979af23f81d16afc63c205ac (la présente section modifie la fiche).
+- SHA256 GLB e240bca3ff50c5dcbd8d1b8d0ef13011313f670149de894c49449847421bc92c ; source 5b901803f71c7276361c9b88d46f456b76f8583b58ac349073eb086ad6faab89 ; plan ef64892c9033c712a2035f74af44185904a221de61010eef9f9e8723e8d74b44.
