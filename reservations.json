@@ -1276,11 +1276,19 @@
           "pin": "289c2de74a0c85d6e18736863db5b922a2c70e58",
           "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
           "utc_ns": 1798721658058725962
+        },
+        {
+          "nonce": "487aa0d7235843aaa1647a91f7331150",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "11f1a805931692966c1304109464d81857117313",
+          "reason": "V2 native 962/962, 76 vues, marche 327.08 m; validation finale documentee dans main exact.",
+          "utc_ns": 1798721886397373800
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "289c2de74a0c85d6e18736863db5b922a2c70e58",
-      "status": "candidate"
+      "pin": "11f1a805931692966c1304109464d81857117313",
+      "status": "merged"
     },
     "e00476": {
       "history": [
