@@ -1,0 +1,60 @@
+{
+  "tag": "e00014-lot06",
+  "plan_id": 100014,
+  "plan_sha256": "1f151afb46ca7df9b232cf6c46d090a13c8feef92bc66c130eda45e141a6e755",
+  "glb_sha256": "4e818a151359c43c5f61e42e9467d207207411c0a7539c56edc4a9981c912d58",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 45,
+  "visible_lots": 44,
+  "collider_lots_hidden": 1,
+  "visible_instances": 79,
+  "series_transform_verified": 79,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 228512,
+  "setup_s": 0.8890288200000214,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.1,
+        4.804139603600267,
+        1.5120921493837503,
+        -3.464802876730614,
+        68.0,
+        0
+      ],
+      "image": "e00014-lot06-arrivee_reconstruite.png",
+      "seconds": 1.924545137000223,
+      "sha256": "f4e3082dc23c6f1967ccbb167a82cb66e525a0a5e2f9746cc7c26dc1bfb95261",
+      "bytes": 326064
+    },
+    {
+      "name": "secondaire",
+      "plan_pose": [
+        -6.5,
+        1.67,
+        -5.05,
+        -8.6,
+        1.4,
+        -5.05,
+        70,
+        0
+      ],
+      "image": "e00014-lot06-secondaire.png",
+      "seconds": 1.6749604159999762,
+      "sha256": "d45e682397e9cdeca292410b4d0bd0d039405cb47faf0d1b6e6aa5da1f27b02f",
+      "bytes": 334230
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "tag": "e00012-old",
+  "plan_id": 100012,
+  "plan_sha256": "470dc1ba8e8b50b60f614a8c766cecad943818591a5a0d309db6b775f0270919",
+  "glb_sha256": "8845d943107898bf66f43ab6f3dac80256d1f4d3ddf9a44ae9aca3dcecbd6569",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 75,
+  "visible_lots": 74,
+  "collider_lots_hidden": 1,
+  "visible_instances": 74,
+  "series_transform_verified": 74,
+  "max_native_transform_error_m": 1.0925711858167266e-06,
+  "visible_triangles_instanced": 159754,
+  "setup_s": 0.7878625819998888,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "entree",
+      "plan_pose": [
+        0,
+        1.66,
+        -0.91,
+        1.3,
+        1.52,
+        -5.75,
+        65,
+        0
+      ],
+      "image": "e00012-old-entree.png",
+      "seconds": 1.5703594100000373,
+      "sha256": "0652a0fd189b95bc37d57b80b8a9958d0c898864b96df4dcf62a9e65c5086af1",
+      "bytes": 318476
+    },
+    {
+      "name": "contact_W003",
+      "plan_pose": [
+        -2.65,
+        1.66,
+        -2.8,
+        -2.2957510548,
+        1.5,
+        -0.448,
+        60,
+        0
+      ],
+      "image": "e00012-old-contact_W003.png",
+      "seconds": 1.4153097749999688,
+      "sha256": "d4062ec8e71acaa061af56919ddc8b0537f745a92a6e600afa483bbdfd6013c4",
+      "bytes": 321161
+    }
+  ]
+}

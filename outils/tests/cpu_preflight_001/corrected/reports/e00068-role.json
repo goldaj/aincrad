@@ -1,0 +1,43 @@
+{
+  "tag": "e00068-role",
+  "plan_id": 100068,
+  "plan_sha256": "c4ae2a933e0dc1819ba5aa3897512b6b3f533ba5d10e303814707099959a0f97",
+  "glb_sha256": "3ee6db2af997fe839f0798e93a469769ea310e0d54b545d80af8a60e985cc720",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 55,
+  "series_transform_verified": 55,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 119730,
+  "setup_s": 0.4263215940000009,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "metier",
+      "plan_pose": [
+        1.68,
+        1.67,
+        -3.11,
+        3.64,
+        1.03,
+        -3.11,
+        65,
+        0
+      ],
+      "image": "e00068-role-metier.png",
+      "seconds": 1.7061627289999706,
+      "sha256": "687558bcbd2cf447075b30adfdadc068fd40225d5414e3c6065a5696a9e3f8b6",
+      "bytes": 317439
+    }
+  ]
+}

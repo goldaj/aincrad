@@ -1,0 +1,117 @@
+{
+  "entries": 42,
+  "views": 74,
+  "verified_instances": 2953,
+  "max_error": 1.3549422422404378e-06,
+  "render_s": 123.6671855179984,
+  "setup_s": 22.5923951460004,
+  "min_render_s": 1.374423170999762,
+  "max_render_s": 2.069915533999847,
+  "comparisons": [
+    {
+      "first": "e00013-before",
+      "second": "e00013-after",
+      "same_glb": true,
+      "views": [
+        {
+          "first": "arrivee_reconstruite",
+          "second": "arrivee_reconstruite",
+          "mean_abs_rgb_255": 79.80047582304526,
+          "same_pose": false,
+          "exact_pixels": false
+        },
+        {
+          "first": "secondaire_fixe",
+          "second": "secondaire_fixe",
+          "mean_abs_rgb_255": 0.0,
+          "same_pose": true,
+          "exact_pixels": true
+        }
+      ]
+    },
+    {
+      "first": "e00024-before",
+      "second": "e00024-after",
+      "same_glb": true,
+      "views": [
+        {
+          "first": "arrivee_reconstruite",
+          "second": "arrivee_reconstruite",
+          "mean_abs_rgb_255": 70.61644290123456,
+          "same_pose": false,
+          "exact_pixels": false
+        },
+        {
+          "first": "secondaire_fixe",
+          "second": "secondaire_fixe",
+          "mean_abs_rgb_255": 0.0,
+          "same_pose": true,
+          "exact_pixels": true
+        }
+      ]
+    },
+    {
+      "first": "e00109-lot06",
+      "second": "e00109-arrival-correction",
+      "same_glb": false,
+      "views": [
+        {
+          "first": "arrivee_reconstruite",
+          "second": "arrivee_reconstruite",
+          "mean_abs_rgb_255": 59.75063271604938,
+          "same_pose": false,
+          "exact_pixels": false
+        },
+        {
+          "first": "secondaire",
+          "second": "secondaire_fixe",
+          "mean_abs_rgb_255": 0.0007536008230452675,
+          "same_pose": true,
+          "exact_pixels": false
+        }
+      ]
+    },
+    {
+      "first": "e00120-lot06",
+      "second": "e00120-arrival-correction",
+      "same_glb": false,
+      "views": [
+        {
+          "first": "arrivee_reconstruite",
+          "second": "arrivee_reconstruite",
+          "mean_abs_rgb_255": 63.59810699588478,
+          "same_pose": false,
+          "exact_pixels": false
+        },
+        {
+          "first": "secondaire",
+          "second": "secondaire_fixe",
+          "mean_abs_rgb_255": 0.0007124485596707819,
+          "same_pose": true,
+          "exact_pixels": false
+        }
+      ]
+    },
+    {
+      "first": "e00012-old",
+      "second": "e00012-new",
+      "same_glb": false,
+      "views": [
+        {
+          "first": "entree",
+          "second": "entree",
+          "mean_abs_rgb_255": 0.0006044238683127572,
+          "same_pose": true,
+          "exact_pixels": false
+        },
+        {
+          "first": "contact_W003",
+          "second": "contact_W003",
+          "mean_abs_rgb_255": 6.352561728395062,
+          "same_pose": true,
+          "exact_pixels": false
+        }
+      ]
+    }
+  ]
+}
