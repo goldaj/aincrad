@@ -43,3 +43,16 @@ Le [test](../tests/test_cache_interieur_recette.py) exerce une entrée déjà co
 ## Contrôle complémentaire de diversité
 
 `outils/tests/comparer_mobilier_triangles.py` compare des lots de mobilier GLB explicitement sélectionnés par expressions régulières. E4 contre E16 : 13 × 48 comparaisons, aucune identité exacte de signatures normalisées. Voir la fiche E16. Ce test ne prouve pas l’absence de ressemblances, ni la qualité graphique; il exclut les réemplois exacts dans les lots sélectionnés.
+
+
+## Durcissement du worker (v1, compatible avec le format mais nouvelle clé de code)
+
+Le worker rehache toutes les dépendances et la version Blender une seconde fois après la compilation, avant `cache-manifest.json` et le renommage définitif. Si les entrées ne correspondent plus à la clé initiale, aucun cache n'est publié : le dossier `.partial.*` reste uniquement témoin, jamais accepté comme une entrée. Ceci est une détection de changement durable pendant compilation, pas un instantané immuable du filesystem ni une protection contre modification-restauration furtive. Pour de vraies productions concurrentes, préférer une source révisée et non modifiée pendant le worker.
+
+La référence optionnelle teste maintenant présence/absence de la banque secondaire `_series.glb` des deux côtés; si elle existe, SHA des octets, empreinte géométrique, empreinte appuis (qui peut être vide dans une banque décorative) doivent être identiques. La banque primaire exige toujours Appuis. Toute différence échoue, y compris banque secondaire absente d'un seul côté. La source `.blend` n'est pas exigée bit-identique, mais l'empreinte de sa propre sortie est conservée et vérifiée au chargement du cache; le GLB et JSON restent bit-identiques pour le témoin natif. Aucun gain qualité/graphique revendiqué.
+
+Le cache doit être un dossier dédié hors des arbres Git, de la recette, du projet source et du Toolkit (ni ancêtre ni descendant). Ne pas utiliser le cache dans le checkout, ni racine de disque. Le test synthétique `python outils/tests/test_cache_surete.py -v` exerce le rejet de dossier dans Git, le post-rehash qui empêche la publication sous une clé périmée, et la parité secondaire présente/absente/corrompue.
+
+### Verrou et récupération explicite
+
+Une seconde production refuse la clé déjà verrouillée; ne pas relancer en boucle ni écraser l'entrée. Le producteur retire son verrou dans `finally`; un arrêt brutal peut toutefois laisser `KEY.lock`. Vérifier d'abord que le processus propriétaire n'est plus actif (PID/journaux ou coordination du worker), inspecter le dossier `.partial.*` sans le déplacer, vérifier que l'entrée finale est absente ou qu'elle valide son manifeste, puis retirer **uniquement ce verrou vide** avec le chemin absolu résolu dans le cache dédié. Si l'entrée finale est invalide, garder pour diagnostic et demander une nouvelle racine de cache isolée : pas de suppression automatique, de renommage vers une clé publiée ni d'écrasement. Une interruption survenue après publication ne doit pas faire reconstruire ni remplacer une entrée intègre. La collecte de données est volontairement externe à ce worker; aucun nettoyage global implicite.

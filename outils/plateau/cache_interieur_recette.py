@@ -45,7 +45,7 @@ def native_outputs(root,cle,scene):
   if not r.is_file():raise ValueError(f'Native output missing: {r.name}')
  return {r.relative_to(root).as_posix():dict(sha256=sha(r),size=r.stat().st_size)for r in out}
 
-def glb_content(path):
+def glb_content(path,require_appuis=True):
  with path.open('rb') as f:
   magic,ver,length=struct.unpack('<4sII',f.read(12));assert magic==b'glTF' and ver==2 and length==path.stat().st_size
   ln,kind=struct.unpack('<I4s',f.read(8));assert kind==b'JSON';g=json.loads(f.read(ln))
@@ -60,7 +60,7 @@ def glb_content(path):
   if m.get('name','').startswith('Appuis'):
    for p in m['primitives']:
     collision.append({'name':m['name'],'mode':p.get('mode',4),'indices':access(p['indices']),'POSITION':access(p['attributes']['POSITION'])})
- if not collision:raise ValueError('Missing Appuis mesh')
+ if not collision and require_appuis:raise ValueError('Missing Appuis mesh')
  return dict(geometry=hashlib.sha256(canonical(relevant)+bin_data).hexdigest(),appuis=hashlib.sha256(canonical(collision)).hexdigest(),meshes=len(g['meshes']))
 
 def plan_content(path):
@@ -70,11 +70,28 @@ def parity(root,ref,cle,scene):
  glb=Path('jeu/art/interieurs_001')/f'{cle}.glb';plan=Path('jeu/monde/interieurs_001_additions')/f'{cle}.json';a,b=glb_content(root/glb),glb_content(ref/glb);p,q=plan_content(root/plan),plan_content(ref/plan)
  res=dict(glb_bytes=sha(root/glb)==sha(ref/glb),plan_bytes=sha(root/plan)==sha(ref/plan),geometry=a['geometry']==b['geometry'],appuis=a['appuis']==b['appuis'],collision_plan=p==q,geometry_digest=a['geometry'],appuis_digest=a['appuis'],meshes=a['meshes'])
  if not all(res[k] for k in ('glb_bytes','plan_bytes','geometry','appuis','collision_plan')):raise ValueError(f'Parity mismatch: {res}')
+ secondary=glb.with_name(f'{cle}_series.glb');present=[(x/secondary).is_file() for x in (root,ref)]
+ if present[0]!=present[1]:raise ValueError('Secondary bank presence mismatch')
+ res['secondary_present']=present[0]
+ if present[0]:
+  a2,b2=(glb_content(x/secondary,require_appuis=False) for x in (root,ref));res['secondary_bytes']=sha(root/secondary)==sha(ref/secondary);res['secondary_geometry']=a2['geometry']==b2['geometry'];res['secondary_appuis']=a2['appuis']==b2['appuis'];res['secondary_geometry_digest']=a2['geometry'];res['secondary_meshes']=a2['meshes']
+  if not all(res[k] for k in ('secondary_bytes','secondary_geometry','secondary_appuis')):raise ValueError(f'Secondary bank parity mismatch: {res}')
  return res
+
+def git_root(path):
+ for p in (path,*path.parents):
+  if (p/'.git').exists():return p
+ return None
+
+def validate_cache_location(cache,source,toolkit,recipe):
+ roots={source,toolkit,recipe.parent}
+ roots.update(x for x in (git_root(p) for p in list(roots)) if x is not None)
+ if any(cache==r or cache.is_relative_to(r) or r.is_relative_to(cache) for r in roots):raise ValueError('Cache must be outside source, recipe, toolkit and Git trees')
 
 def get_cached(args):
  source=args.source.resolve(strict=True);toolkit=args.toolkit.resolve(strict=True);recipe=args.recipe.resolve(strict=True);blueprint=args.blueprint.resolve(strict=True);cache=args.cache.resolve()
  if not re.fullmatch(r'e[0-9]{5}|[rl][0-9]{4}',args.cle) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{2,63}',args.scene) or not args.scene.lower().endswith(args.cle):raise ValueError('Invalid native ID')
+ validate_cache_location(cache,source,toolkit,recipe)
  if blueprint.parent!=recipe.parent or blueprint.name!=f'{args.cle}_blueprint.json':raise ValueError('Recipe blueprint must be its explicit reviewed sibling')
  total_start=time.perf_counter();manifest=dependency_manifest(source,toolkit,recipe,blueprint,args.blender,args.threads);manifest.update(cle=args.cle,scene=args.scene)
  key=hashlib.sha256(canonical(manifest)).hexdigest();cache.mkdir(parents=True,exist_ok=True);target=cache/key;start=time.perf_counter();key_seconds=start-total_start;status='hit'
@@ -94,6 +111,9 @@ def get_cached(args):
    # Exit code, independent plan address validation, native surfaces, door and
    # stair probes are enforced inside exporter. Capture result, not a QA verdict.
    summary_line=next(x for x in log.read_text(encoding='utf-8',errors='replace').splitlines() if x.startswith('BILAN_INTERIEUR_ADDITIF '));summary=json.loads(summary_line.split(' ',1)[1])
+   # Re-read every input after compilation: refuse publication under a stale key.
+   final_manifest=dependency_manifest(source,toolkit,recipe,blueprint,args.blender,args.threads);final_manifest.update(cle=args.cle,scene=args.scene)
+   if final_manifest!=manifest:raise RuntimeError('Source inputs changed during build; cache entry not published')
    evidence=dict(input=manifest,outputs=output,build_seconds=elapsed,export_summary=summary);atomic_json(tmp/'cache-manifest.json',evidence)
    if target.exists():raise RuntimeError('Another writer installed cache while lock held; no overwrite')
    os.rename(tmp,target)
