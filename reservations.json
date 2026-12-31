@@ -1296,10 +1296,18 @@
           "refs_sha256": "112189ee073eb59a2e403c98301de67f6cacea3bf88301782785cddbcfe2ccde",
           "source_ref": "refs/heads/dot/interieurs001-metiers-15",
           "utc_ns": 1798751626026079900
+        },
+        {
+          "nonce": "809c9f5ac7f543cc8969b3d3a741735d",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "fabdd29f0fd6bc9acddfcfb251c9bbcea133310c",
+          "reason": "Reprise V3 historique cibl\u00e9e, appuis et anneaux/eau/coins coplanaires corrig\u00e9s. Rejeu exact source/Blend, revue num\u00e9rique ind\u00e9pendante ee3b08e4896d674b1605df0e37be968a98d7912a7d14e7d75de57bb75099fd1b et blind favorable 11e63f37105f2ab47f366c2f815e5b7841162e7adeaa82dcd842e01425127a88. Native encore requise.",
+          "utc_ns": 1798752619665980800
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
+      "pin": "fabdd29f0fd6bc9acddfcfb251c9bbcea133310c",
       "status": "candidate"
     },
     "e00072": {
