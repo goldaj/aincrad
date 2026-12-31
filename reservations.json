@@ -669,11 +669,31 @@
           "pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058518925
+        },
+        {
+          "asset_sha256": "d95fd7d95e143282b5c338766393e47329ed4a4689c9b3ca8bf1593d0c17171b",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "0f491275bfc5944e418fa828acfcf7294f239add3f019f2d73e1f9a2549cae25",
+          "inventory_source_commit": "658d55ed1095351085dd78ee082dc23646cb599d",
+          "inventory_summary_sha256": "ea2ca18beaf91f6f74cc8a338b4959fb0a9ff65ce0180746e28e69ee23e62776",
+          "main_pin": "cf05a5ad3453a7baad2e090da2258d1649618a80",
+          "nonce": "1f0fd99d443e47c3b7773df5fa812def",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-potions",
+          "pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
+          "plan_sha256": "bb5bb14956cc3eabe5d267eddde44322a293d5b353c5a1d7523ef9574982ca60",
+          "prior_candidate_pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "058cbac0914f306354608336c242642574e85ca8",
+          "reason": "Reprise historique E41 autoris\u00e9e par coordinateur: fixations lanternes et panneaux, appuis fauteuils et lits, moule et berceau de d\u00e9coupe d\u00e9coratifs, objets sur table; arriv\u00e9e, m\u00e9tier, voie, murs conserv\u00e9s. QA native obligatoire.",
+          "refs_sha256": "57a122c01c45c12c02d8f38638ebc036f696ec7b743c00ed59522b5e0fdcac8f",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-08",
+          "utc_ns": 1798745871555020800
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-potions",
       "pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00042": {
       "history": [
