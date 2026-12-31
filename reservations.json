@@ -1604,10 +1604,18 @@
           "pin": "ac2f4655379511e46cfb2c7974f3c9f9aedab84b",
           "reason": "Candidat cinq fichiers publie: formes de cueillette fictives, capuchons sculptures, prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798732586972784000
+        },
+        {
+          "nonce": "4dc4bbb846ec4b7d992dc3f3896a15f7",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "18ceb081d818015baa0d0f8dcde23b7b74ab49ed",
+          "reason": "V5 correction couverture ciblee et controle topographie 2401/2401 avec A/B independant favorable, plan identique, native attendue.",
+          "utc_ns": 1798735230531234000
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "ac2f4655379511e46cfb2c7974f3c9f9aedab84b",
+      "pin": "18ceb081d818015baa0d0f8dcde23b7b74ab49ed",
       "status": "candidate"
     },
     "e00283": {
