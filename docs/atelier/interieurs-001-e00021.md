@@ -34,7 +34,7 @@ Vérification recette : construction native Blender 4.5.17 un fil sans réexport
 
 ## Retouche de l’accueil après prévisualisation CPU
 L’axe initial privilégiait le flanc de la volée. Nouvelle orientation native -1.374952115375 rad et vue d’entrée concordante vers atelier filet et flotteurs à droite à travers huis. Trajectoire occupant : entre, perçoit cet usage domestique, rejoint les pièces et étages documentés ; rangement et vie privée restent lisibles en second plan. Aucun changement de GLB, Blend, parcours, stations, appuis ni éclairage ; libellé de sortie propre. Ancien SHA plan a53334eebafa0624fabebaa4785d98b554c180dbe1d6e3a9626f8d03f02530dd, nouveau 2f38ee4520c1c0b2a3e4e9f394e3088d34610dde1c56e06576291b7dddb363da, SHA GLB inchangé d36da385bc79a63b62d1d8a635515e304e2fb2cc1f75841717eae8e9a4c97370. Aperçu et contrôle graphique natif nécessaires sur cette version exacte avant acceptation.
-Rejeu natif Blender source/plan exact : PLAN_REPLAY True, aucun champ inattendu. 
+Rejeu natif Blender source/plan exact : PLAN_REPLAY True, aucun champ inattendu.
 
 ### Reprise du stock historique V2 — 31 décembre 2026
 
