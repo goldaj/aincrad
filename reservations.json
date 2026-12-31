@@ -1614,10 +1614,18 @@
           "pin": "625b29c93c4e19c51e3c075adfa617bf9ffb6c78",
           "reason": "Candidat cinq fichiers publie; masques a ouvertures reelles, prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798729616874512200
+        },
+        {
+          "nonce": "781bbca9b41342e9b549e41e4468d292",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "0beed7e3d5f8e12799251eca960a10622b58c4bf",
+          "reason": "V6 cap preventif 132/132 centre et 264/264 temoins, plan exact, A/B independant favorable, QA native requise",
+          "utc_ns": 1798737425232086900
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "625b29c93c4e19c51e3c075adfa617bf9ffb6c78",
+      "pin": "0beed7e3d5f8e12799251eca960a10622b58c4bf",
       "status": "candidate"
     },
     "e00237": {
