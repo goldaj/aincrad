@@ -1589,10 +1589,18 @@
           "pin": "7dd66225387ef9af4f8e6580616bcb1411ee0d62",
           "reason": "Candidate V4 published, preflight and artist CPU exact, native QA pending",
           "utc_ns": 1798721933359474100
+        },
+        {
+          "nonce": "ea5d86ec9b094d3cbf3e35b609026fe3",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "8b77ea0fadea1658d2734e64d9800d5ed938bd1d",
+          "reason": "V7 retouche logis apr\u00e8s refus ind\u00e9pendant, 24 maillages exacts, route et stations inchang\u00e9es; pr\u00e9vol z\u00e9ro, 23 vues CPU, QA en attente",
+          "utc_ns": 1798726875366367000
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "7dd66225387ef9af4f8e6580616bcb1411ee0d62",
+      "pin": "8b77ea0fadea1658d2734e64d9800d5ed938bd1d",
       "status": "candidate"
     },
     "e01624": {
