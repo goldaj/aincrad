@@ -36,7 +36,19 @@ def gemme(m,r,h,palette=0,coupe=0):
         m.face([(0,0,0),p(j,.43,1),p(k,.43,1)],colors[(j+2)%4],ÉMAIL)
         m.face([p(j,.43,1),p(k,.43,1),p(k,.82,.62,.5)],colors[j%4],ÉMAIL)
         m.face([p(j,.43,1),p(k,.82,.62,.5),p(j,.82,.62,.5)],colors[(j+1)%4],ÉMAIL)
-        m.face([(0,.84,0),p(j,.82,.62,.5),p(k,.82,.62,.5)],colors[(j+3)%4],ÉMAIL)
+        m.face([(0,h*.84,0),p(j,.82,.62,.5),p(k,.82,.62,.5)],colors[(j+3)%4],ÉMAIL)
+def verifier_gemmes():
+    class Temoin:
+        def __init__(self):self.points=[]
+        def face(self,points,*args):self.points.extend(points)
+    for r,h in ((.018,.026),(.027,.044),(.063,.078),(.090,.116),(.12,.20)):
+        for palette in range(4):
+            for coupe in range(3):
+                m=Temoin();gemme(m,r,h,palette,coupe)
+                assert abs(max(q[1] for q in m.points)-h*.84)<1e-10
+                assert min(q[1] for q in m.points)==0
+                assert max(abs(q[0]) for q in m.points)<=r+1e-10
+                assert max(abs(q[2]) for q in m.points)<=r*1.18+1e-10
 def bague(m,palette=0,metal=OR,style=0):
     # Anneau, épaules et serti ; objet réellement tridimensionnel.
     cercle(m,(0,.059,0),(1,0,0),(0,1,0),.050,.011,metal,LAITON,24)
@@ -388,6 +400,7 @@ def construire():
       [3.48,-7.39,H],[4.446,-7.39,H],[4.446,-6.24,H],[2.56,-6.24,H],[2.56,-5.04,H],[1.94,-2.70,H],[-1.25,-2.62,H],[-2.20,-3.55,H],[-2.20,-4.42,H],[-.48,-4.42,H],[1.32,-4.42,H],[1.32,-6.15,H],[2.56,-6.24,H],[4.446,-6.24,H],[4.446,-7.39,H],[3.48,-7.39,H],[-3.48,-7.39],[-4.416,-7.39],[-4.416,-5.00],[-2.31,-4.91],[-2.77,-3.28],[-1.88,-2.14],[0,-1.10]]
     return d
 def main():
+    verifier_gemmes()
     sortie=Path(sys.argv[sys.argv.index("--")+1])
     mats=preparer();piece=construire();ident=piece.plan["id"]
     try:piece.plan["id"]=1099;piece.verifier()
