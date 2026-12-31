@@ -16,7 +16,7 @@ KEY="e00037";ID=100037;SCENE="E00037";NOM="Logis du gardien des heures"
 W,D=10.723555916,10.072275626;H,H2=3.717627085,3.219665897
 ANCHOR=(2602.116377258,1207.862675781);NORMAL=(.344806744,-.938673697)
 ETAGES=(0,H,H+H2)
-X0,X1=-W/2+.24,W/2-.24;Z0,Z1=-.15,-D+.24
+X0,X1=-W/2+.18,W/2-.18;Z0,Z1=-.15,-D+.18 # raccord 35 mm dans le mur interieur, sans deplacer les baies
 IVOIRE="e7ddc4";MAUVE="315d60";PRUNE="3c454c";PIN="c49c64";NOYER="775039";CUIVRE="bf8953";CORDE="d0b38c";LIN="e1cfae";TERRE="b57b5f";FERNOIR="44413f";PIERRE="c4b197"
 PLANCHES=("bc9b71","c4ab80","b79665","c9ac85","bfa47b")
 DALLES=("b49b87","baa58e","c5ae98","bd9d85","ac917d")
@@ -83,6 +83,9 @@ def architecture(d):
         t=abs(x-(A if y==0 else B))/(B-A)
         yy=y+.18+hh*t*.30
         m.taille_douce((x,yy,z),(.68,.35,.035),CUIR if y else PETROLE,BOIS,coupe=.015)
+        # Entretoise bois reelle, face ancienne strictement conservee.
+        ep=.1105 if y==0 and abs(x-(A+1.5))<.001 else .0875
+        m.bloc((x,yy,z-.0175-ep/2),(.42,.23,ep+.010),NOYER,BOIS)
         for k in (-1,0,1):
             m.bloc((x+k*.17,yy,z+.022),(.085,.18-.04*abs(k),.015),MIEL,BOIS)
 
@@ -112,6 +115,9 @@ def pendule(d,x,y,z,a,r,forme):
     with m.repere(x,y,z,a):
         m.taille_douce((0,0,-.045),(r*2.35,r*2.55,.09),PETROLE,BOIS,coupe=.046,k=2)
         cadran(m,r,CUIR,forme)
+        # Fixation derriere le boitier, sans changer cadran ni relief visible.
+        gap=(W/2-.215-abs(x)-.09) if abs(x)>4 else (-.195-z-.09)
+        if gap>0:m.bloc((0,0,-.09-gap/2),(.27,.34,gap+.010),NOYER,BOIS)
 def buffet(d,x,z,y,a,w,ton,usage):
     m=d.lot("BuffetsHeuresTiroirs","Mobilier")
     with place(d,m,x,z,y,w,.62,1.08,a):
@@ -276,6 +282,11 @@ def construire(cle=KEY):
         (0,-2.80,H+H2-.68,"dcf1e4",4.8,1.61),(-3.15,-4.10,H+H2-.74,"f4e3b8",4.3,1.40),
         (0,-2.78,U+H2-.75,"ffe4ba",4.8,1.55),(2.65,-7.95,U+H2-.79,"f4ddb5",4.1,1.33)]:
         suspension(d,x,z,y,y+.49,taille=.38,rayon=ray,niveau=e,teinte=t,mouvement=.38)
+        # Socles bois : capuchon visible inchange, traverse le joint calcule.
+        if (x,z) in ((-3.5,-5.24),(0,-2.78),(2.65,-7.95)):
+            bas=y+.49+.001-.005
+            sommet=(H-.306 if y<H else U+H2-.18)+.005
+            d.lot("Solives","Charpente").bloc((x,(bas+sommet)/2,z),(.32,sommet-bas,.32),NOYER,BOIS)
     stations=[("Entrée",0,-2.05,0),("Repas",-1.38,-2.53,0),("Salon",3.40,-3.80,0),("Réserve",-3.63,-6.18,0),("Poêle",-3.36,-4.55,0),("Pied de volée",-4.17,ZA,0),
       ("Palier premier",4.17,ZA,H),("Galerie",4.16,-5.82,H),("Atelier",-1.62,-2.12,H),("Sabliers",3.56,-2.88,H),("Palier deuxième",-4.17,ZB,U),("Chambre",-2.22,-2.17,U),("Repos haut",3.32,-3.33,U),("Lecture haute",3.58,-7.76,U)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
