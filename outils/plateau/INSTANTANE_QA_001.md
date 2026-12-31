@@ -17,3 +17,7 @@ Objectif : gagner du temps de coordination sans remplacer la recette native, la 
 - Un rayon de capsule moteur de 0,31 m rend certains prévols 0,218/0,225 trop permissifs. Conserver une marge de poste/repère ; le trajet moteur réel reste la décision finale.
 - Les vues d'arrivée et de zone secondaire doivent laisser déduire le type d'occupant et l'usage sans dépendre d'un titre; indiquer sa trajectoire dans la fiche de la maison. Diagnostic qualitatif utilisant les rendus existants, aucun nouveau score automatique ni réduction de la revue intégrale jour/soir.
 - Les fins de ligne de remaps `.import` peuvent signaler une différence sans modifier l'objet Git. Comparer les octets et le blob exact, puis rafraîchir uniquement l'index si les SHA concordent. Toute vraie divergence requiert une nouvelle attestation et recette.
+
+## Voie isolée initiale (alternative explicite)
+
+Voir [FINALISATION_INITIALE_001.md](FINALISATION_INITIALE_001.md) : staging d'un seul candidat directement sur la base main récente, quatre phases réelles, régression et revue graphique indépendante complètes, sans premier rendu de lot obligatoire ni preuve de rejeu revendiquée. Le mode historique reste disponible.
