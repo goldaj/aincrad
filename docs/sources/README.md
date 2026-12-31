@@ -723,3 +723,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FCAMP04** — [kujiratowa, chapitre 10](https://syosetu.org/novel/44399/10.html), texte japonais spatial lu, crossover One Piece explicite ; [004, F220](../cartes/lecteurs.md#f220--clairière-de-halte-à-louest-du-lac), clairière à l'ouest du lac uniquement dans cette fiction. **2398 sources / 2214 URL ; 218 propositions dont189 admissibles** ; aucun canon ni plan modifié.
 
 **IC1S1/IC1S5/IC1S6** — [guides de quête 2021–22](integral-factor-plans.md#les-anciennes-cartes-du-1ᵉʳ--trajets-et-entrée-dhorunka), 16 captures ciblées réellement vues, feuilles antérieures aux fusions ; accès fonctionnel Horunka depuis Tolbana, pas itinéraire vers le village. **2401 sources / 2217 URL**, aucune note ou feuille nouvelle.
+
+**IC1S3/IC1S4** — [Guides de quête 2021–22](integral-factor-plans.md#deux-itinéraires-dinitiation-et-un-étal-extérieur-au-1ᵉʳ), six captures examinées ; étal devant mur de pierre, ancienne prairie et voie boisée à garde-corps. **2403 sources / 2219 URL**, aucune feuille IFM1 nouvelle.
