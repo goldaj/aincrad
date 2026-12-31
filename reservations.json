@@ -1156,11 +1156,19 @@
           "owner": "maison-residentielle",
           "reason": "Dry-run confirmed active non-published address",
           "utc_ns": 1798721658058766292
+        },
+        {
+          "nonce": "68048f8d74fb420cbd7b65b4e92211e3",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "a3e36ea24bccdd1fb5afb3c776c56fe3ee9419a5",
+          "reason": "Coffrets a souvenirs preflight strict avant revue artiste",
+          "utc_ns": 1798721942359519500
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "a3e36ea24bccdd1fb5afb3c776c56fe3ee9419a5",
+      "status": "candidate"
     },
     "e00186": {
       "history": [
