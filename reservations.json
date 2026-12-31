@@ -1292,11 +1292,19 @@
           "owner": "maison-residentielle",
           "reason": "Logis original du couple, E00198 Cite2, habitat domestique non iconique, foyer et vie partagee; registre avant generation",
           "utc_ns": 1798724805966036400
+        },
+        {
+          "nonce": "9d4062461d394ece9902e0a079e3ecf2",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "4407f39e724619c28aade7eeed0f23289a78cf34",
+          "reason": "Maison originale du couple, V5 prevol exact, textile et foyer, revue CPU puis native requises",
+          "utc_ns": 1798725431940458900
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "4407f39e724619c28aade7eeed0f23289a78cf34",
+      "status": "candidate"
     },
     "e00224": {
       "history": [
