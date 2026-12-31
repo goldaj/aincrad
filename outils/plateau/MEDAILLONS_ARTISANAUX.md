@@ -1,0 +1,7 @@
+# Médaillons artisanaux – formes et reliefs originaux
+
+Primitive métrique Y-up fermée : rayon, épaisseur, nombre de lobes, phase, variation radiale bornée, galbe, résolution multiple de quatre. Cinq anneaux reliés par bandes en quads et deux centres triangulés. Aucune marque, représentation de cachet réel, procédé de fabrication ou mécanisme jouable. Cette primitive est purement visuelle (ornements, jetons décoratifs, plaques et essais de matière).
+
+`disque_medaillon(r,h,lobes=5,irreg=.04,phase=0,n=64,galbe=.15)` retourne les positions et faces orientées. Les coordonnées sont locales à la base du relief ; un galbe non nul peut faire varier légèrement les points bas. Pour une pose plane stricte, galbe=0. `poser_medaillon(m,origin,r,h,ton,mat,**kw)` adapte au lot natif. L'appelant choisit le matériau, les UV et le motif fictif. Ne pas dupliquer automatiquement l'ornement final d'un lieu à l'autre.
+
+`python -B test_medaillons_artisanaux.py` contrôle les arêtes orientées, volume, faces non nulles, signatures distinctes et valeurs refusées. Le benchmark fournit trois géométries, leur coût de génération en mémoire et leurs empreintes ; les temps sont indicatifs pour cette machine seulement. Les tests ne certifient ni finition visuelle, ni collision, ni texture du moteur. Pour une maison, conserver le script source exact et les tests natifs, vue d'arrivée, stations, vues macros et revue artistique indépendante.
