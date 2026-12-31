@@ -20,8 +20,8 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
 | G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
 | G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
-| V5 | SAO 1 · Aincrad V5, français | 204 pages ; [88 pages relues séquentiellement](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8188) | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
-| F9 | SAO 9 · Alicization Beginning, anglais | 376 pages ; [24 pages relues séquentiellement](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-1724) | P. 161–163 et 248, Grandum et la sonnerie des villes. Carte p. 6 exclue |
+| V5 | SAO 1 · Aincrad V5, français | 204 pages ; [128 pages relues séquentiellement](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-121128) | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
+| F9 | SAO 9 · Alicization Beginning, anglais | 376 pages ; [56 pages relues séquentiellement](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4956) | P. 161–163 et 248, Grandum et la sonnerie des villes. Carte p. 6 exclue |
 | F10 | SAO 10 · Alicization Running, anglais | 323 pages | P. 102, 209, 247, 267. Souvenirs du château et limites d’attribution. Carte p. 7 exclue |
 
 [Contrôle des 13 fichiers et concordance des trois PDF ajoutés](sources/scans.md) · [Aria, de la ferme à la falaise](sources/aria.md)
@@ -196,3 +196,6 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 **F9, p.41–48 (31 décembre).** Huit pages textuelles,48/376 ; [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4148), Underworld exclusivement. **812 PDF locales distinctes (322 F1+330 F2+112 V5+48 F9),16 112 éléments ODT.** Suite F9 p.49–56, V5 p.113–120.
 
 **V5, p.113–120 (31 décembre).** Sept pages textuelles et une planche (120/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-113120), Algade et porte ouest Grandum, souvenir non localisé. **820 PDF locales distinctes (322 F1+330 F2+120 V5+48 F9),16 112 éléments ODT.** Suite V5 p.121–128, F9 p.49–56.
+
+
+**F9, p.49–56 (31 décembre).** Huit pages textuelles (56/376) ; [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4956), grotte glaciaire Underworld exclusivement. **V5, p.121–128 (31 décembre).** Huit pages textuelles (128/204) ; [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-121128), parcours vers le labyrinthe 055. **836 PDF locales distinctes (322 F1+330 F2+128 V5+56 F9),16 112 éléments ODT.** Suite F9 p.57–64 et V5 p.129–136.

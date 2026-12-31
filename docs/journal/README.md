@@ -2549,3 +2549,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Lecteurs** — [F222](../cartes/lecteurs.md#f222--bourg-central-des-artisans-et-mines-périphériques), 060 : alternative d'un bourg d'artisans dans un secteur minier, pas de galerie ni adresse réelle ; choix existant des pluies perdues conservé. **2411 sources /2227 URL,220 propositions,191 admissibles sur99 étages.** Aucun modèle, cote, tracé, note, choix ou média modifié.
 
 - **31 décembre 2026 · Jeux** — [IC3S1/2](../sources/integral-factor-plans.md#deux-sentiers-et-la-grotte-au-3ᵉ) : neuf captures examinées, une inaccessible, deux sentiers de forêt, grotte reine-araignée, blocage temporaire. Liens directs fiche 003. **2413 sources /2229 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Romans et annexes** — [F9 p.49–56](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4956) (56/376), grotte de glace Underworld distincte ; [V5 p.121–128](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-121128) (128/204), parcours rocheux du 055 et halte, lien dans fiche. **836 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
