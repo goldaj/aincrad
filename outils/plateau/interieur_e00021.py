@@ -350,7 +350,7 @@ def construire(cle=KEY):
     table_repas(d);cuisiniere(d);table_cuisine(d);atelier_filets(d)
     # Hall : frise, accessoires et motifs, aucun placage sur une fenêtre.
     bande_flots(d,-2.87,2.08,-1.32,-pi/2,1.40,LAGON)
-    bande_flots(d,-2.87,2.14,-4.85,-pi/2,1.37,LAGON)
+    bande_flots(d,-2.87,2.10,-4.98,-pi/2,1.00,LAGON)
     bande_flots(d,2.98,2.02,-1.14,pi/2,1.22,BLEU)
     tapis(d,0,-3.16,0,2.30,4.18,LAGON)
     tapis(d,6.2,-3.33,0,3.62,3.35,BLEU)
@@ -362,8 +362,8 @@ def construire(cle=KEY):
     banc_coffre(d,6.58,-1.25,H,pi,2.98)
     table_lecture(d,6.48,-3.25,H)
     commode(d,9.60,-5.14,H,pi/2)
-    cadre_filet(d,3.36,H+2.42,-1.17,-pi/2,1.35,1.05)
-    bande_flots(d,-3.13,H+2.15,-4.86,pi/2,1.35,BLEU)
+    cadre_filet(d,3.36,H+2.05,-1.17,-pi/2,1.35,1.05)
+    bande_flots(d,-3.13,H+2.15,-4.99,pi/2,1.05,BLEU)
     tapis(d,0,-3.6,H,2.62,4.14,BLEU)
     tapis(d,6.6,-3.12,H,3.55,3.02,LAGON)
     # Éclairage zoné suffisamment lisible : lumière de travail diffuse et chaleur du foyer.
