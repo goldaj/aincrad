@@ -1579,11 +1579,19 @@
           "owner": "atelier-artisan",
           "reason": "Atelier de loupes, lunettes de lecture et lentilles polies, non canonique, distinct de la verrerie et des vitraux",
           "utc_ns": 1798723219848756200
+        },
+        {
+          "nonce": "0bc79043f6f3429595607f90f27990f0",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "5c300d9a378cb097bd454f1e0007632d0d97a0b3",
+          "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798724263212798100
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "5c300d9a378cb097bd454f1e0007632d0d97a0b3",
+      "status": "candidate"
     },
     "l0224": {
       "history": [
