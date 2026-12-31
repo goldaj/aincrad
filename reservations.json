@@ -1260,11 +1260,31 @@
           "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058577111
+        },
+        {
+          "asset_sha256": "9cae716c36b660dccc1f9f70146a5c540a8aeb270876402ed6597920d9267fa7",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "96b0f24ab39998252982d94f1ef445196c5db5ec36ac22f70057d482659684d7",
+          "inventory_source_commit": "0140250b07e02ae5b9829978399bb818d95f9463",
+          "inventory_summary_sha256": "36d31bda375a0853ae181317ecc6bcc51c2b0e6ceb2e5bed74e3d8f4a1d5ec3d",
+          "main_pin": "5bc600ecd2d35f533004c560b6db1163fe80ce94",
+          "nonce": "373c12b08cb54e50b7a9fe6c39f9c3a0",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-artisan",
+          "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
+          "plan_sha256": "174b793ef60a27a3ce8aa596a590c0758e9e85864864a72e11ce021688c9d5ea",
+          "prior_candidate_pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "c7fa59c8c88cb74f0a1a451d7b36e1ae030dbc8f",
+          "reason": "Claim exclusif du coordinateur : reprise historique cibl\u00e9e des appuis et jonctions mesur\u00e9s E70 avant QA native.",
+          "refs_sha256": "112189ee073eb59a2e403c98301de67f6cacea3bf88301782785cddbcfe2ccde",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-15",
+          "utc_ns": 1798751626026079900
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-artisan",
       "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00072": {
       "history": [
