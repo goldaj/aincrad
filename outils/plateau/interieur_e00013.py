@@ -33,6 +33,19 @@ class Maison(Interieur):
         try: super().verifier()
         finally: self.plan["id"]=ID
 
+# Une croisee nue conserve le vitrage diffus, le cadre et les ferrures.
+# Les rideaux restent reserves aux emplacements libres de meubles.
+from charpente_logis import Baie as _Baie, croisee, point
+def croisee_nue(m,w,h,typ,ton,ep):
+    croisee(m,w,h,"vue",ton,ep)
+    m.bloc((0,0,-.049),(w,h,.019),"f4d18c",VITRE)
+class Baie(_Baie):
+    def poser(self,d,origine,a,ep):
+        if self.type!="journu":
+            return super().poser(d,origine,a,ep)
+        d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,
+            croisee_nue,self.w,self.h,self.type,self.couleur,ep)
+
 def architecture(d):
     sx,sz,sy=W/16.64,D/10.24,H/3.829
     front=-.10; back=-D+.12; x=W/2-.12
@@ -46,6 +59,7 @@ def architecture(d):
                 u=-span*((i+.5)/nb-.5)
                 width=min(1.37,(16.64 if cote%2==0 else 10.24)/nb*.426)*(sx if cote%2==0 else sz)
                 typ="clos" if (i+cote*5+level*3)%11==3 else "jour"
+                if typ=="jour" and (level,cote,i) in {(0,0,4),(0,0,1),(0,2,3),(0,3,1),(1,0,3)}:typ="journu"
                 baies.append(Baie(u,width,(1.937 if level==0 else 1.548)*sy,
                     (1.481 if level==0 else 1.376)*sy,typ,
                     f"{'Avant' if cote%2==0 else 'Pignon'}{level}{typ.capitalize()}",MOUSSE))
@@ -252,7 +266,7 @@ def sechoir(d):
             cercle(m,(u,-.13,v),(1,0,0),(0,0,1),.065,.01,LIN,ÉTOFFE,14)
     # Table de réserve : boîtes, linge, petites corbeilles de collection personnelle.
     m=d.lot("TableReserveHerbes","Mobilier")
-    with place(d,m,-4.75,-8.70,0,2.5,.76,.88,0):
+    with place(d,m,-4.75,-8.50,0,2.5,.76,.88,0):
         for s in (-1,1):
             m.taille_douce((s*1.03,.44,0),(.19,.87,.67),SOMBRE,BOIS,coupe=.042)
             m.poutre((s*1.05,.42,-.22),(s*.72,.73,.22),.082,BOISCLAIR)
@@ -301,7 +315,7 @@ def table_rustique(d):
         cierge(m,-.34,.748,.25,.195,.029)
         parchemin(m,-.23,.749,-.29,w=.23,h=.15,ouvert=False,teinte=MOUSSE)
     # Deux sièges différents évitent la répétition de la première maison.
-    chaise_feuilles(d,4.73,-.78,0,pi)
+    chaise_feuilles(d,4.73,-.95,0,pi)
     chaise_feuilles(d,4.65,-3.50,0,0)
 
 def serre(d,x,z,y,a):
@@ -378,12 +392,12 @@ def chambre(d):
         m.bloc((0,.44,0),(1.47,.22,2.04),LIN,ÉTOFFE)
         for i in range(5):
             for j in range(4):
-                u=(i-2)*.286;v=(j-1.5)*.34+.24
+                u=(i-2)*.286;v=(j-1.5)*.30+.31
                 ton=(MOUSSE,TERRECUITE,LIN,VERT,OCRE)[(i+j*2)%5]
                 m.boule((u,.598,v),(.146,.068,.174),ton,ÉTOFFE,12,6)
                 m.poutre((u-.11,.665,v-.12),(u+.11,.665,v+.12),.009,BLANC,ÉTOFFE)
         for s in (-1,1):
-            m.boule((s*.39,.68,-.70),(.35,.15,.27),BLANC,ÉTOFFE,16,9)
+            m.boule((s*.39,.68,-.62),(.35,.15,.27),BLANC,ÉTOFFE,16,9)
         m.bloc((0,.86,-1.035),(1.65,.53,.14),MOUSSE,BOIS)
         for i in range(7):
             u=(i-3)*.20
@@ -422,7 +436,7 @@ def construire(cle=KEY):
         axe=[[0,0],[0,-2.04],[0,-4.6]],
         eclairage={"fond":"c0c6a9","ambiant":"e2e2c6","energie":.43,"brume":"c3ccad","densite":.0029,"lueur":.32})
     architecture(d)
-    cabinet_herbier(d,-6.22,-3.10,0,-pi/2)
+    cabinet_herbier(d,-6.02,-3.10,0,-pi/2)
     bureau(d)
     chaise_feuilles(d,-4.66,-2.08,0,0)
     herbier_mural(d,-6.92,2.50,-4.2,-pi/2,1)

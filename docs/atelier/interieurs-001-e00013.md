@@ -19,3 +19,13 @@
 - Empreintes SHA-256 : GLB `83ee0761cb74fac64eca91a4c661cfe747f7d42ee622d11b0bef89ec89a71521` (9 670 684 octets), `.blend` `4e73848531faa292e2a6f6393ad1cc4b0019873580839885636f7f1e2762386e` (1 615 480 octets), plan `b754de9890054e082c183ce145206605cba1d95ec7801130c9fdb6a31fa6986f` (14 754 octets), recette `717ef7fb8f0bc628514a8b1abd143e1746c311297e3df9df133d05da51abad16`.
 
 **À valider avant main :** compatibilité du registre additif, contrôle natif du moteur, capsule et appuis, E aller/retour, carte individuelle, examen des captures et de la qualité artistique. Aucun statut validé ni modèle extérieur, source canonique ou autre intérieur modifié.
+
+## Passe préventive de qualité géométrique — 31 décembre
+
+Le retour d'expérience des autres maisons a déclenché un audit des fenêtres et du couchage. Cinq fenêtres nues (bureau, séjour, réserve, palier et tiroirs), fauteuil avancé de 17 cm, réserve avancée de 20 cm, tiroirs avancés de 20 cm. Oreillers et patchwork déplacés sans changement de tête de lit.
+
+Les ouvertures, les cotes, le seuil, les altitudes et les coordonnées de l'extérieur restent inchangés. Variante de croisée : 5 poses « journu », vitrage conservé, encadrement et ferrures conservés, sans rideau là où le tissu pourrait recouper le mobilier. Les autres croisées gardent les rideaux et volets existants. Modèles et poses recalculés conjointement.
+
+Vérification spatiale complémentaire : sommets GLB, transformation des séries par leurs poses, projection dans les repères locaux des fenêtres, contrôle des zones des cadres/rideaux (seuil >5 sommets à l'intérieur de l'AABB de croisée, profondeur intérieure >0,12 m). Après retouches, aucun groupe de sommets non architectural ne satisfait ce critère. C'est un indice reproductible de dégagement, non une preuve complète d'absence d'intersections entre faces. Trois plans examinés : superpose=true, niveaux conformes. Pour ce plan : 995 points du parcours et 13 stations, aucune intersection du gabarit analytique avec les murs. Blender : 1088 sondes de portes, 165 sondes d'escalier, export et contrôle de surface réussis, 37 objets, 96738 triangles, contrôle des chemins source réussi. La qualité visuelle et E aller-retour restent à vérifier sur la révision exacte par le moteur.
+
+Nouvelles empreintes SHA-256 qui remplacent celles de la section précédente : GLB `0bd6f694b0063512f3605fac04a58df20dda31594e56d708840a069532e04deb`, source `c5ccefb8e973c4ccf4c10b078c772901de1e9ef2e37fd791a9a597fdd7ed639e`, plan `45dc69700e29f2db498f95d061bb6f647ca93bf5ea5996366b5d9b62814a4f85`.
