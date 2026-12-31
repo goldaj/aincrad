@@ -643,6 +643,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-gardiens-des-fontaines-e00194--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "70e4b482fcc4a21f49d58b5324e73dfe3146236d370f767fa3b3ee13141469c1"
+    },
+    "E00203": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00203.glb": "6ff980bddc9760969c754edf056ae0b306373a60c8054c84550e064b9267615e"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-histoires-du-soir-e00203--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "ce50051f756b7ce1fb89a0ca9fdc14ed7ed8d5563626356bebfc72c1f94d414f"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

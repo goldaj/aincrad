@@ -2844,3 +2844,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00190** — [Recette finale](../plateau/essais.md#maison-des-pas-sûrs-e00190--contrôle-final-du-31-décembre-2026) : 891/891, 76 nouvelles vues, 313.61 m à pied et régression E00245 174/174. Revue indépendante favorable.
 
 - **Assistant · E00194** — [Recette finale](../plateau/essais.md#maison-des-gardiens-des-fontaines-e00194--contrôle-final-du-31-décembre-2026) : 1242/1242, 90 nouvelles vues, 517.62 m à pied et régression E00190 232/232. Revue indépendante favorable.
+
+- **Assistant · E00203** — [Recette finale](../plateau/essais.md#maison-des-histoires-du-soir-e00203--contrôle-final-du-31-décembre-2026) : 764/764, 70 nouvelles vues, 210.65 m à pied et régression E00194 340/340. Revue indépendante favorable.

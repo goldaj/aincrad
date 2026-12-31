@@ -26,3 +26,7 @@ Rituel familial inventé et non canonique : après le repas, les adultes raconte
 V4 : 12 vues. Arrivée, silhouettes, rideau, coffret, repas, deux lits, jouet/carnet/souvenirs. Relecture indépendante de 8 macros : scène, tiges, rideaux plissés et anneaux lisibles, jouet enfant et carnet adulte distincts, repas garni et tasses creuses, coffre à cases. Soleil ombre déportée : contrôle de tige source traversant toile (z−.105→−.054) et disque (z−.065→−.042), engagement 11mm. Pas de flottement affirmé. V9 : six vues dont arrivée et galerie, correction plafond/lanternes/rug ; V10 : deux macros lits strictement même poses V4. Présentation CPU neutre non représentative des shaders natifs ; forme réelle améliorée, tissus drapés, coutures différentes et normales continues. Les captures auteur restent hors Git. L'intégrateur doit encore tester le rendu natif jour/soir et l’ensemble des contrôles moteur, préserver identités et cheminements.
 
 Relecture indépendante V4/V10 des quatre macros literie : préférence nette V10, plis et relief longitudinal parent, filets suivant textile ; drapé irrégulier distinct enfant et ourlet continu. Bords apparemment posés, pas de trou blanc ni traversée manifeste. Brillance satinée du CPU est réserve de shader natif, pas une conclusion matière. Prévol comparatif seulement, non autorisation de fusion.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-histoires-du-soir-e00203--contrôle-final-du-31-décembre-2026) : 764/764, 70 nouvelles vues, 210.65 m à pied, régression E00194 340/340.
