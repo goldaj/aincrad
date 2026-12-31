@@ -282,7 +282,7 @@ def tapis(d,x,z,w,l,y):
 
 def banquette(d):
     m=d.lot("BanquetteFenetre","Mobilier")
-    with place(d,m,6.25,-1.02,0,3.02,1.04,1.20,0):
+    with place(d,m,6.25,-1.02,0,3.02,1.04,1.20,pi):
         for s in (-1,1):
             m.taille_douce((s*1.39,.53,0),(.24,1.06,1.03),NOYER,BOIS,coupe=.055)
             m.boule((s*1.39,1.12,-.36),(.12,.15,.12),OR,LAITON,14,8)
@@ -392,12 +392,12 @@ def construire(cle=CLE):
     architecture(d)
     table_treteaux(d)
     foyer(d)
-    buffet(d,-7.96,-6.94,pi/2)
+    buffet(d,-7.96,-6.94,-pi/2)
     banquette(d)
     coffret(d,1.63,-1.03,0,pi)
     lit_alcove(d,-6.28,-2.1,H,grand=True,a=pi)
     coffret(d,-7.31,-6.75,H,a=-pi/2)
-    buffet(d,-7.95,-5.3,pi/2,H)
+    buffet(d,-7.95,-5.3,-pi/2,H)
     lit_alcove(d,6.48,-1.75,H,grand=False,a=pi)
     lit_alcove(d,6.50,-4.95,H,grand=False,a=0)
     coffret(d,4.36,-1.02,H,0)
