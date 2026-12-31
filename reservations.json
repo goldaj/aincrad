@@ -799,11 +799,31 @@
           "pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058525024
+        },
+        {
+          "asset_sha256": "d4ec4275bd09eef3293d14050cd5a7a066901579315f1b2843ed70aecee59fe3",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "0f491275bfc5944e418fa828acfcf7294f239add3f019f2d73e1f9a2549cae25",
+          "inventory_source_commit": "658d55ed1095351085dd78ee082dc23646cb599d",
+          "inventory_summary_sha256": "ea2ca18beaf91f6f74cc8a338b4959fb0a9ff65ce0180746e28e69ee23e62776",
+          "main_pin": "0afcfc6e6b75c7154ed5ed261a7b0a9513aa8dcb",
+          "nonce": "d953f980e0684bd299cacac47d4f372d",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-potions",
+          "pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
+          "plan_sha256": "f5aa4727ab15185de043a7bfe434df67e366a31ef218a7d9b6db1af14cf01675",
+          "prior_candidate_pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "e742b0a7c38d3cc0ba1bc1f94ed178251d763f84",
+          "reason": "Reprise coordonnee E43: corrections historiques ciblees des raccords et appuis mesures; aucune validation QA.",
+          "refs_sha256": "123a22aa49058953c1e84cdb4b172d99ba789e6b92b6b16207472390782e6103",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-13-e00043",
+          "utc_ns": 1798748108531016700
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-potions",
       "pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00044": {
       "history": [
