@@ -26,3 +26,61 @@ Documentation technique consultée : classe [FileAccess](https://docs.godotengin
 Les autres plateaux utilisent les destinations de leurs propres séries : 301–308 pour les transitions, 401–441 au 003, 501+ au 004, 601+ au 005, puis 1001–3099 pour les intérieurs historiques et leurs issues. Le nouvel espace 100001–399999 ne chevauche pas ces plages. La halte locale facultative n'était pas disponible dans les intérieurs 001 et reste inchangée : aucune préférence ou ancienne sauvegarde n'est migrée.
 
 L'export miniature Windows, avec le même filtre des fichiers hors ressources, a inclus le manifeste et un fragment synthétique. Le PCK copié seul dans un répertoire neuf (aucun fichier JSON ni projet à côté) s'est lancé en mode sans écran et a lu les deux documents. Ceci vérifie le conditionnement, pas encore l'export complet du jeu.
+
+
+## Inventaire des intérieurs ordinaires de la Cité du Départ (001)
+
+### Périmètre et reproductibilité
+
+Le dénominateur est **19 745 bâtiments** sur le commit `ddc478c0d4fb409b392c7598abfa3a6f52fedf3b` : 17 454 Cite, 603 Rue et 1 688 Logette. Les 8 adresses de métier déjà ouvertes sont conservées dans le CSV à titre d'exclusion. Les 26 entrées existantes ne sont ni recréées ni comptées dans les nouvelles réalisations. Les bâtiments particuliers, composites, reconnus ou emblématiques et les autres bourgs sont exclus. L'empreinte de la liste des origines dans le périmètre est `5bbb4478d48fd9120c6e3ec7c278a45e414aeb840386d5567192acb979c72ae2`. Un changement de la liste ou des exclusions arrête l'outil au lieu de changer silencieusement le dénominateur.
+
+Rejouer depuis une copie de travail de confiance en lecture seule :
+
+```powershell
+python -B outils/plateau/inventaire_001.py --repo . --sortie "$env:TEMP/aincrad-inventaire-001" --ref HEAD
+python -B -m unittest discover -s outils/plateau -p test_inventaire_001.py
+```
+
+`--ref` épingle les fichiers sources Git (HEAD par défaut). Le contenu de la copie de travail est comparé aux octets Git ; seules les différences de fins de lignes CRLF sont acceptées pour les textes. Le JSON distingue les SHA-256 Git et ceux du disque. Les fichiers d'ajouts non suivis sont signalés, jamais confondus avec une publication. Le CSV est stable, trié par provenance E/R/L et suffixe numérique ; les dix tests synthétiques contrôlent le matching 1 cm, l'ambiguïté, les doublons, l'empreinte de périmètre, la lecture de trois formes de fragments et la non-promotion automatique en QA.
+
+### Identifiants et emprises
+
+L'origine `E#####` est le numéro de rang de l'implantation V2, `R####` désigne un ajout de rive, `L####` un ajout Logette ; elle identifie une maison précise à travers les variations de modèle et matériaux. Un code `Cite3` ou `Rue1` est partagé par des dizaines ou des milliers de maisons et ne peut pas servir de clé. Les identifiants numériques réservés sont 100000+suffixe E, 200000+suffixe R, 300000+suffixe L ; ne pas re-numéroter ces origines. Les cinq voies de travail utilisent suffixe modulo 5 ; les tuiles géographiques de 256 m sont indicatives, pas des districts canoniques. Les coordonnées d'arrivée proviennent du binaire de placement LOD0, en mètres réels, et correspondent à 19 753/19 753 maisons dans le modèle actuel. Les dimensions sont celles de la coque extérieure, pas les mesures d'une scène intérieure déjà conçue. Les tâches peuvent avancer indépendamment sur un sous-ensemble de ces clés.
+
+### Préfiltre d'accessibilité, puis test réel
+
+Le rayon de 0,35 m et les sondes d'axe à 0,8/1,2/1,6/2/2,4/2,8/3,2 m du seuil, croisés avec les appuis extérieurs du plan, donnent 19 257 approches sans appui détecté et **488 obstacles proches**. Les 488 ne sont jamais retirés de la file. Ils sont traités comme des anomalies potentielles : contrôler la vraie collision et le terrain en jeu, rechercher la distance d'interaction et la pose de sortie utilisables depuis la rue, modifier la configuration du seuil (ou corriger le décor ordinaire sans toucher les bâtiments iconiques) si nécessaire, puis re-tester aller-retour et documenter. Une sonde plane ne prouve ni l'accessibilité de la rue, ni la géométrie finale, ni le franchissement de la carte. Les 19 257 sans appui doivent également passer les tests effectifs.
+
+### Suivi des plans et de la qualité
+
+L'outil charge le registre historique `jeu/monde/interieurs_001.json` et les fragments dans `jeu/monde/interieurs_001_additions/*.json`. Formats acceptés : plan direct `aincrad.interieur/1`, index `aincrad.interieurs/1` ou `{cle, plan}`. Toute collision de clé/ID, ID différent de l'origine stable, seuil sans emprise ou ambiguïté déclenche un échec. La simple présence d'un plan ne change jamais le nombre de maisons terminées : le CSV indique `a_faire`, `fragment_present` ou `a_controler` et une colonne QA indépendante. Le seuil d'un plan doit correspondre à la façade de cette origine avec moins de 3 cm d'écart : le recul du joueur peut changer, mais pas arbitrairement l'adresse.
+
+Le registre explicite, **non créé par l'inventaire**, peut être passé avec `--qa-registre chemin.json` (sinon `jeu/monde/interieurs_001_validation.json` s'il existe). Exemple de schéma, uniquement fictif :
+
+```json
+{
+  "format": "aincrad.qa-interieurs-001/1",
+  "validations": {
+    "E00001": {
+      "plan_sha256": "sha256 du JSON canonique UTF-8 compact et cles triees",
+      "assets_sha256": {"jeu/art/interieurs_001/exemple.glb": "sha256 du fichier valide"},
+      "checks": {"assets_graphiques": true, "collisions": true, "entree_sortie_E": true, "carte": true, "regression": true},
+      "preuve": "Lien exact vers le compte-rendu et les preuves de verification"
+    }
+  }
+}
+```
+
+Il faut un enregistrement par origine, un SHA-256 correspondant au plan exact, des empreintes de ressources encore valables, les cinq contrôles explicitement positifs, et un pointeur de preuve non vide. La modification d'un plan ou d'un asset invalide l'état QA. L'outil ne fabrique pas ces preuves et ne prétend pas refaire les tests en jeu ; `qa_valide` est la lecture d'une validation existante. La publication sur main est à vérifier indépendamment, au ref choisi. Les résultats `completed_ordinary` ne comptent que les `qa_valide` explicitement enregistrés. Pour la validation visuelle, utiliser les outils de rendu et de test Windows isolés déjà documentés dans le dépôt, garder les sources Blender éditables et comparer les angles/détails au niveau de finition des lieux iconiques.
+
+### Prochain lot possible
+
+Les origines E00005 et E00006 sont des arbres : aucune maison à produire. Les trois bâtiments E00004, E00007 et E00008 ont un toit-terrasse et aucune obstruction plane détectée, sans contrôle de marche réel.
+
+| Origine | Projet d'usage (hypothèse, non canonique) | Coque l × p (m) | Hauteurs de niveaux (m) | Seuil x,z (m) |
+|---|---|---|---|---|
+| E00004 Cite8 | Atelier couture/teinturerie, mobilier dédié, tissu et boiseries | 14,3474 × 10,0723 | 4,4004 + 3,5741 | 2708,51675 ; 1189,62566 |
+| E00007 Cite3 | Fournil de quartier, four et réserves spécifiques | 17,4628 × 12,0320 | 3,6862 + 3,1925 + 3,1925 | 2769,82452 ; 1191,82453 |
+| E00008 Cite3 | Maison d'un cartographe et relieur, rangements de plans | 20,3378 × 10,9550 | 3,7701 + 3,2651 + 3,2651 | 2593,89647 ; 1191,56738 |
+
+Ces usages sont des pistes de conception. Ils ne constituent ni des références narratives, ni des habitations terminées. Préserver la façade existante et le gabarit humain ; distinguer la mise en scène, les mesures et les vérifications.

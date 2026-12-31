@@ -271,3 +271,8 @@ Avant de produire en série, décrire ce que le visiteur devrait reconnaître **
 ```
 
 Appliquer [GOLD-R&D](../../PROJECT_TOOLKIT.md#choix-pour-aincrad) aux décisions qui dépendent d’une mesure. Le [protocole du premier raccord](apres-horunka.md#gold-rd--comment-remettre-ce-choix-à-lépreuve) donne la comparaison, les cas d’échec et les conditions de réexamen. Mesurer séparément la fluidité et la mémoire, puis juger le décor en mouvement. Essayer jusqu’à Équilibré sur le poste local, l’Ultra sur le PC choisi pour ce profil. Distinguer la stéréo simulée des essais physiques Rift CV1 et Quest 1 reliés au PC.
+
+
+## Chantier des intérieurs ordinaires (31 décembre 2026)
+
+La [production des intérieurs ordinaires](../plateau/passages.md#intérieurs-ordinaires--chantier-du-31-décembre-2026) prime sur les nouvelles lectures documentaires. Reprendre le [contrat des adresses et la méthode de validation](interieurs-ordinaires-001.md), les fragments individuels et l'inventaire vérifié avant d'attribuer une adresse. Seuls les contrôles réellement passés permettent une fusion ; les lieux connus et les chantiers des autres plateaux restent intacts.
