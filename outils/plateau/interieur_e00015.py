@@ -202,6 +202,70 @@ def lit_lin(m):
         m.poutre((x,.55,-.979),(x+.08,.79,-.979),.015,SAULE,BOIS)
         m.poutre((x,.79,-.967),(x+.08,.55,-.967),.015,CLAIR,BOIS)
 
+def panneau_tresses(m):
+    # Meuble de demonstration bas, trois echantillons de trame.
+    for x in (-1.02,1.02):
+        m.taille_douce((x,.91,0),(.13,1.82,.33),CHARGNE,BOIS,coupe=.022)
+        m.taille_douce((x,.11,0),(.23,.22,.33),BOISGRIS,BOIS,coupe=.025)
+    m.bloc((0,1.09,-.13),(2.00,1.38,.05),BOISGRIS,BOIS)
+    for j in range(3):
+        x=(j-1)*.65;m.taille_douce((x,1.17,.02),(.58,.93,.12),CHARGNE,BOIS,coupe=.022)
+        for k in range(9):
+            yy=.76+k*.087
+            m.courbe([(x-.25+i*.06,yy+.018*sin((i+j+k)*pi),.086+.009*(i%2)) for i in range(9)],.012,SAULE if k%2 else CLAIR,BOIS,5)
+        for k in range(8):
+            xx=x-.23+k*.065;m.poutre((xx,.75,.084),(xx,1.57,.084),.014,ECORCE if j==2 else MIEL,BOIS)
+    m.taille_douce((0,.43,0),(2.15,.12,.32),CHARGNE,BOIS,coupe=.025)
+def table_repos_vannier(m):
+    for x in (-.30,.30):
+        for z in (-.27,.27):m.poutre((x,.025,z),(x*.95,.68,z),.083,CHARGNE,BOIS)
+    m.taille_douce((0,.68,0),(.84,.13,.78),BOISGRIS,BOIS,coupe=.055)
+    m.fut((-.18,.748,.06),(-.18,.79,.06),.122,.13,LIN,BOIS,16)
+    m.fut((-.18,.79,.06),(-.18,.94,.06),.077,.083,ECORCE,BOIS,16)
+    m.courbe([(-.10,.83,.06),(-.042,.85,.06),(-.045,.90,.06),(-.10,.92,.06)],.015,CLAIR,BOIS,7)
+    with m.repere(.17,.749,-.09,.20):panier(m,.15,.13,.13,forme=1,anse=False,couleur=MIEL)
+    m.taille_douce((0,.29,0),(.63,.10,.55),CHARGNE,BOIS,coupe=.023)
+    m.taille_douce((0,.38,0),(.46,.13,.43),LIN,ÉTOFFE,coupe=.028)
+def bac_trempage_decor(m):
+    w=1.42;d=.63
+    m.taille_douce((0,.10,0),(w,.20,d),CHARGNE,BOIS,coupe=.028)
+    for x in (-.66,.66):m.taille_douce((x,.37,0),(.09,.49,d),BOISGRIS,BOIS,coupe=.018)
+    for z in (-.28,.28):
+        m.taille_douce((0,.37,z),(w,.49,.09),CHARGNE,BOIS,coupe=.022)
+        m.poutre((-w*.48,.20,z*1.14),(w*.48,.20,z*1.14),.044,ECORCE,BOIS)
+        m.poutre((-w*.48,.55,z*1.14),(w*.48,.55,z*1.14),.041,ECORCE,BOIS)
+    m.bloc((0,.22,0),(1.24,.025,.46),BLEU,BOIS)
+    for j in range(9):
+        z=-.21+j*.052;m.courbe([(-.56+i*.108,.26+.014*sin(i*.27+j),z+.009*sin(i+j)) for i in range(11)],.013,SAULE if j%2 else CLAIR,BOIS,5)
+def sechoir_suspendu(m):
+    # Different du portique a brins: cadres a trames et anneaux suspendus.
+    for x in (-1.04,1.04):
+        m.poutre((x,.025,-.30),(x,2.24,0),.13,CHARGNE,BOIS)
+        m.poutre((x,.025,.30),(x,2.24,0),.13,CHARGNE,BOIS)
+    m.poutre((-1.12,2.23,0),(1.12,2.23,0),.11,BOISGRIS,BOIS)
+    for j,x in enumerate((-.71,0,.71)):
+        h=.36+.08*(j%2);w=.25+.04*j;c=SAULE if j%2 else CLAIR
+        m.poutre((x,2.22,0),(x,1.95,0),.019,ECORCE,BOIS)
+        pts=[(x+w*cos(i*tau/32),1.52+h*sin(i*tau/32),.025) for i in range(32)];m.courbe(pts+[pts[0]],.026,ECORCE,BOIS,6)
+        for k in range(-4,5):
+            xx=k*w/5;lim=h*(1-(xx/w)**2)**.5;m.poutre((x+xx,1.52-lim,.03),(x+xx,1.52+lim,.03),.013,c,BOIS)
+            yy=k*h/5;lim2=w*(1-(yy/h)**2)**.5;m.poutre((x-lim2,1.52+yy,.04),(x+lim2,1.52+yy,.04),.013,MIEL,BOIS)
+    m.poutre((-1.05,.48,0),(1.05,.48,0),.10,CHARGNE,BOIS)
+    for j in range(3):
+        x=(j-1)*.65;m.taille_douce((x,.58,0),(.49,.12,.41),LIN,ÉTOFFE,coupe=.025)
+def reserve_rouleaux(m):
+    for x in (-.88,.88):m.taille_douce((x,.62,0),(.12,1.24,.58),CHARGNE,BOIS,coupe=.028)
+    for y in (.22,.64,1.16):m.taille_douce((0,y,0),(1.88,.11,.63),CHARGNE,BOIS,coupe=.025)
+    for j in range(3):
+        x=(j-1)*.55;m.taille_douce((x,.39,0),(.47,.25,.49),BOISGRIS,BOIS,coupe=.026)
+        m.fut((x,.39,.255),(x,.39,.284),.038,.035,OR,LAITON,12)
+    for j in range(4):
+        x=(j-1.5)*.39;z=.02
+        m.fut((x,.77,z-.22),(x,.77,z+.22),.12,.12,LIN if j%2 else CELADON,ÉTOFFE,18)
+        m.fut((x,.77,z+.22),(x,.77,z+.237),.035,.035,ECORCE,BOIS,12)
+    for j in range(3):
+        with m.repere((j-1)*.53,1.22,-.02,.12*j):panier(m,.20,.17,.19,forme=j,anse=False,couleur=CLAIR)
+
 def vitrage_saule(m,w,h,typ,ton,ep):
     croisee(m,w,h,"vue",ton,ep)
     p=("b7c9bc","c9d2bc") if typ=="depoli_foret" else ("deccaa","c7bc9d")
@@ -227,7 +291,7 @@ def construire():
                 if j==0 and niveau==0 and i==n//2:
                     res.append(huis(0,1.890866640,2.976281492,ferme=True,couleur=BOISGRIS,modele="PorteSaule"));continue
                 ferme=(i+11*4+j*5+niveau*3)%11==3
-                typ="clos" if ferme else ("jour" if niveau==2 and j in (0,2) else ("depoli_foret" if j%2 else "depoli_miel"))
+                typ="clos" if ferme else ("depoli_miel" if niveau==2 and j in (0,2) else ("depoli_foret" if j%2 else "depoli_miel"))
                 res.append(BaieSaule(u,min(1.37*e,w/n*.426),(1.548 if niveau else 1.937)*fy,
                   (1.376 if niveau else 1.481)*fy,typ,f"Saule{niveau}{int(j%2)}"+typ.title().replace("_",""),VERT))
             return res
@@ -249,6 +313,10 @@ def construire():
     d.bloc((4.14,.60,-2.74),(.99,1.20,.99));d.repere("Sièges cannés",2.70,-2.74)
     d.serie("CoffreOsier",(5.12,0,-4.71),pi/2,coffre_osier)
     d.bloc((5.12,.44,-4.71),(.85,.89,1.69));d.repere("Coffres",3.85,-4.71)
+    d.serie("PanneauTresses",(1.47,0,-4.99),0,panneau_tresses)
+    d.bloc((1.47,.92,-4.99),(2.18,1.86,.34));d.repere("Trames exposees",1.47,-4.39)
+    d.serie("TableReposVannier",(4.79,0,-1.25),0,table_repos_vannier)
+    d.bloc((4.79,.49,-1.25),(.86,.99,.80));d.repere("Accueil clients",3.78,-1.25)
     # Atelier médian : établir une circulation libre entre les volées disjointes.
     d.serie("EtabliTresse",(0,H,-3.87),0,etabli_tresse)
     d.bloc((0,H+.68,-3.87),(2.86,1.36,1.19));d.repere("Établi de vannerie",0,-2.91,H)
@@ -256,13 +324,19 @@ def construire():
     d.bloc((-5.04,H+1.14,-3.82),(.78,2.28,2.40));d.repere("Brins de saule",-3.58,-3.82,H)
     d.serie("ChaiseCannee",(3.17,H,-4.26),.61,chaise_cannee)
     d.bloc((3.17,H+.60,-4.26),(1.06,1.20,1.06));d.repere("Assise de travail",3.17,-3.02,H)
+    d.serie("BacTrempageDecor",(5.15,H,-3.50),pi/2,bac_trempage_decor)
+    d.bloc((5.15,H+.32,-3.50),(.69,.64,1.46));d.repere("Bac atelier",4.20,-3.50,H)
     # Réserve haute et logis, plans à hauteur réelle.
     d.serie("LitSaule",(-4.83,T,-5.30),0,lit_lin)
     d.bloc((-4.83,T+.48,-5.30),(1.46,.96,2.16));d.repere("Chambre",-3.42,-5.30,T)
-    d.serie("RackSechage",(0,T,-6.18),0,rack_matiere)
+    d.serie("RackSechage",(0,T,-6.18),0,sechoir_suspendu)
     d.bloc((0,T+1.14,-6.18),(2.40,2.28,.78));d.repere("Séchage",0,-4.88,T)
     d.serie("CoffreOsier",(4.78,T,-4.79),pi/2,coffre_osier)
     d.bloc((4.78,T+.44,-4.79),(.85,.89,1.69));d.repere("Réserve",3.45,-4.79,T)
+    d.serie("ChevetVannier",(-5.24,T,-3.60),0,table_repos_vannier)
+    d.bloc((-5.24,T+.49,-3.60),(.86,.99,.80));d.repere("Chevet",-4.14,-3.60,T)
+    d.serie("ReserveRouleaux",(3.0,T,-6.06),0,reserve_rouleaux)
+    d.bloc((3.0,T+.76,-6.06),(1.92,1.52,.67));d.repere("Rouleaux et paniers",3.0,-4.93,T)
     # Nattes contrastées sans relief d'appui, bandes tressées.
     m=d.lot("Nattes")
     for x,z,y,w,l in ((-2.37,-3.75,0,.83,2.62),(-2.51,-4.31,H,.90,2.34),(-1.91,-4.23,T,1.40,2.48)):
@@ -277,15 +351,20 @@ def construire():
     d.vue("corbeilles",(-3.20,1.67,-2.45),(-5.11,1.3,-2.62),61)
     d.vue("ilot",(2.22,1.67,-2.05),(0,.90,-3.52),63)
     d.vue("cannage",(2.66,1.67,-2.02),(4.14,.70,-2.74),60)
+    d.vue("trames",(1.47,1.67,-4.39),(1.47,1.25,-4.99),63)
+    d.vue("accueil",(3.78,1.67,-1.25),(4.79,.82,-1.25),62)
+    d.vue("bac",(4.20,H+1.67,-3.50),(5.15,H+.40,-3.50),60,1)
+    d.vue("chevet",(-4.14,T+1.67,-3.60),(-5.24,T+.79,-3.60),61,1)
+    d.vue("rouleaux",(3.0,T+1.67,-4.93),(3.0,T+.91,-6.06),62,1)
     d.vue("atelier",(0,H+1.67,-5.43),(0,H+.88,-3.87),61,1)
     d.vue("brins",(-3.20,H+1.67,-3.82),(-5.04,H+1.18,-3.82),61,1)
     d.vue("chambre",(-2.85,T+1.67,-5.05),(-4.83,T+.80,-5.30),62,1)
     d.vue("sechage",(0,T+1.67,-4.15),(0,T+1.2,-6.18),59,1)
     d.vue("reserve",(2.64,T+1.67,-4.25),(4.78,T+.75,-4.79),59,1)
     d.plan["parcours"]=[
-      [0,-2.02],[-3.61,-2.62],[-3.61,-4.4],[0,-4.8],[3.85,-4.71],[2.70,-2.74],[1.75,-1.87],[0,-2.33],[-3.61,-2.62],[-3.61,-4.4],[-4.635,-4.6],[-4.635,-6.20],[-3.7,-6.20],
-      [3.7,-6.20,H],[4.666,-6.20,H],[4.666,-4.70,H],[4.336,-3.15,H],[4.336,-1.73,H],
-      [3.4,-1.73,H],[-3.4,-1.73,T],[-4.366,-1.73,T],[-4.366,-3.12,T],[-3.42,-3.43,T],[-3.42,-5.30,T],[-2.63,-3.58,T],[0,-4.88,T],[3.45,-4.79,T],[2.8,-3.18,T],[-4.366,-3.18,T],[-4.366,-1.73,T],[-3.4,-1.73,T],
+      [0,-2.02],[-3.61,-2.62],[-3.61,-4.4],[0,-4.39],[1.47,-4.39],[3.85,-4.39],[3.85,-4.71],[2.70,-2.74],[2.70,-1.25],[3.78,-1.25],[2.70,-1.25],[1.75,-1.87],[0,-2.33],[-3.61,-2.62],[-3.61,-4.4],[-4.635,-4.6],[-4.635,-6.20],[-3.7,-6.20],
+      [3.7,-6.20,H],[4.666,-6.20,H],[4.666,-4.70,H],[4.20,-3.50,H],[4.336,-3.15,H],[4.336,-1.73,H],
+      [3.4,-1.73,H],[-3.4,-1.73,T],[-4.366,-1.73,T],[-4.366,-3.12,T],[-3.42,-3.43,T],[-4.14,-3.60,T],[-3.42,-3.43,T],[-3.42,-5.30,T],[-2.63,-3.58,T],[0,-4.88,T],[3.0,-4.93,T],[3.45,-4.79,T],[2.8,-3.18,T],[-4.366,-3.18,T],[-4.366,-1.73,T],[-3.4,-1.73,T],
       [3.4,-1.73,H],[4.336,-1.73,H],[4.336,-3.15,H],[3.17,-3.02,H],[0,-2.91,H],[-1.80,-2.91,H],[-2.00,-3.55,H],[-3.58,-3.82,H],[-3.65,-5.10,H],[0,-5.10,H],[4.666,-5.10,H],[4.666,-6.20,H],[3.7,-6.20,H],[-3.7,-6.20],[-4.635,-6.20],[-4.635,-4.6],[-3.61,-4.4],[-3.61,-2.62],[0,-1.24]]
     return d
 
