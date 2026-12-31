@@ -20,9 +20,9 @@ def safe(base, relative):
 def valid_key(key):
     return bool(re.fullmatch(r"(?:e\d{5}|[rl]\d{4})",key))
 
-def summarize(folder, key):
+def summarize(folder, key, report_path=None):
     require(valid_key(key), "cle invalide")
-    pp,rp=folder/"plan.json",folder/"rapport.json"
+    pp,rp=folder/"plan.json",report_path or folder/"rapport.json"
     plan,report=read(pp),read(rp)
     require(report["commit"]==plan["commit"] and report["provenance_verifiee"], "provenance non concordante")
     require(re.fullmatch(r"[0-9a-f]{40}",plan["commit"]),"commit incomplet")
@@ -64,8 +64,8 @@ def markdown(d):
     return "\n".join(lines)
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("qa",type=Path);p.add_argument("cle");p.add_argument("--json",action="store_true");a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("qa",type=Path);p.add_argument("cle");p.add_argument("--json",action="store_true");p.add_argument("--rapport",type=Path,help="instantane partiel explicite, hors dossier original");a=p.parse_args()
     try:
-        d=summarize(a.qa.resolve(strict=True),a.cle);print(json.dumps(d,ensure_ascii=False,indent=2) if a.json else markdown(d));return 0
+        d=summarize(a.qa.resolve(strict=True),a.cle,a.rapport.resolve(strict=True) if a.rapport else None);print(json.dumps(d,ensure_ascii=False,indent=2) if a.json else markdown(d));return 0
     except (OSError,KeyError,ValueError,TypeError) as e: print(str(e),file=__import__('sys').stderr);return 2
 if __name__=="__main__":raise SystemExit(main())

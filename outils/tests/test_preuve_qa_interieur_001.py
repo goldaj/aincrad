@@ -1,7 +1,7 @@
-import copy,json,tempfile,unittest
-from pathlib import Path
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"plateau"))
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'plateau'))
+import copy,json,tempfile,unittest
 from preuve_qa_interieur_001 import summarize,markdown,sha,valid_key
 KEY="e00042"; COMMIT="a"*40
 class Receipts(unittest.TestCase):
@@ -23,6 +23,8 @@ class Receipts(unittest.TestCase):
   for key in ("e0042","l00000","r12171","../e00042","E00042"): self.assertFalse(valid_key(key))
  def test_valid(self):
   d=summarize(self.q,KEY);self.assertEqual((d["controles"],d["images"]),(20,2));self.assertFalse(d["fusion_autorisee"]);self.assertIn("8.25",markdown(d));self.assertFalse(d["validation_artistique"])
+ def test_explicit_partial(self):
+  p=self.q/"instantane.json";self.write(p,self.report);self.assertEqual(summarize(self.q,KEY,p)["controles"],20)
  def test_changed_log(self): (self.q/KEY/"jour/sortie.log").write_text("changed");self.reject()
  def test_changed_image(self): (self.q/KEY/"soir/captures"/f"2-{KEY}-arrivee.png").write_bytes(b"tampered");self.reject()
  def test_false_total(self): self.report["maisons"][KEY]["controles"]=21;self.save();self.reject()
