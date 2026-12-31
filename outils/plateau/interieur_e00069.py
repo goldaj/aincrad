@@ -521,10 +521,12 @@ def vestiaire(m):
     m.taille_douce((0,2.01,-.24),(1.80,.13,.10),N,BOIS,k=0,coupe=.023)
     m.taille_douce((0,.24,.0),(1.90,.12,.65),CH,BOIS,k=0,coupe=.036)
     m.taille_douce((0,.49,-.23),(1.60,.14,.12),M,BOIS,k=2,coupe=.020)
-    # Manteau double panneau : bas, taille, épaules, col; vraies épaisseurs.
+    # Manteau à deux devants, dos et coutures latérales/épaules; ouverture frontale voulue.
+    fronts={}
     for side in (-1,1):
       rows=[(.63,side*.37-.28,.48,.015),(.85,side*.34-.28,.46,.017),(1.08,side*.30-.28,.40,.044),(1.28,side*.28-.28,.37,.056),(1.48,side*.29-.28,.39,.042),(1.66,side*.31-.28,.42,.0),(1.78,side*.24-.28,.32,-.06),(1.82,side*.17-.28,.14,-.10)]
       a,b=panneau_plisse(m,rows,NUIT,NUIT2,amplitude=.025,n=32,phase=side*.51)
+      fronts[side]=(a,b)
       # Filet d'ourlet et col, suivre les points exacts de surface.
       m.courbe([(x,y+.006,z+.003) for x,y,z in a[0]],.004,LIN,ÉTOFFE,8,lisser=True)
       k=0 if side>0 else -1
@@ -532,9 +534,42 @@ def vestiaire(m):
       sleeve=[(.88,side*.68-.28,.23,.04),(1.05,side*.67-.28,.25,.055),(1.25,side*.63-.28,.25,.045),(1.44,side*.58-.28,.28,.016),(1.62,side*.49-.28,.30,-.015),(1.70,side*.37-.28,.18,-.045)]
       sa,sb=panneau_plisse(m,sleeve,NUIT2,NUIT,amplitude=.018,n=24,phase=side)
       m.courbe([(x,y,z+.004) for x,y,z in sa[0]],.004,LIN,ÉTOFFE,8,lisser=True)
+    # Dos continu derrière la fente des devants, sans condamner l'encolure.
+    # Couronne plus étroite sous les épaules ; rabattus cousus sur les bords réels.
+    rear_rows=[(.63,-.28,1.10,-.126),(.85,-.28,1.10,-.128),(1.08,-.28,.97,-.132),(1.28,-.28,.92,-.135),(1.48,-.28,.94,-.132),(1.66,-.28,.94,-.14),(1.78,-.28,.72,-.155),(1.82,-.28,.48,-.166)]
+    ra,rb=panneau_plisse(m,rear_rows,NUIT2,NUIT,amplitude=.015,n=48,phase=.71)
+    # Jonctions exactes entre les deux enveloppes déjà épaisses, extérieur et doublure.
+    # Les bords de panneaux existants restent des coutures internes jointives.
+    for side in (-1,1):
+      fa,fb=fronts[side];fk=0 if side<0 else -1;rk=0 if side<0 else -1
+      for j in range(len(rear_rows)-1):
+        outer=[fa[j][fk],rb[j][rk],rb[j+1][rk],fa[j+1][fk]]
+        inner=[fb[j][fk],ra[j][rk],ra[j+1][rk],fb[j+1][fk]]
+        m.face(list(reversed(outer)) if side<0 else outer,NUIT2,ÉTOFFE)
+        m.face(inner if side<0 else list(reversed(inner)),NUIT,ÉTOFFE)
+      # Épaule raccordée seulement à gauche/droite; col central reste ouvert.
+      # Échantillon du dos exactement sur la rangée haute, sans modifier les devants.
+      def at_x(row,x):
+        if x<=row[0][0]+1e-10:return row[0]
+        if x>=row[-1][0]-1e-10:return row[-1]
+        for i in range(len(row)-1):
+          if row[i][0]<=x<=row[i+1][0]:
+            t=(x-row[i][0])/(row[i+1][0]-row[i][0]);return tuple((1-t)*a+t*b for a,b in zip(row[i],row[i+1]))
+        raise ValueError('épaule hors dos')
+      for i in range(len(fa[-1])-1):
+        f0,f1=fa[-1][i:i+2];g0,g1=fb[-1][i:i+2]
+        q0,q1=at_x(rb[-1],f0[0]),at_x(rb[-1],f1[0]);r0,r1=at_x(ra[-1],g0[0]),at_x(ra[-1],g1[0])
+        m.face([f0,q0,q1,f1],NUIT2,ÉTOFFE)
+        m.face([g0,g1,r1,r0],NUIT,ÉTOFFE)
+    m.courbe([(x,y+.006,z-.003) for x,y,z in rb[0]],.004,LIN,ÉTOFFE,8,lisser=True)
     m.courbe([(-.44,1.83,-.105),(-.28,1.89,-.10),(-.12,1.83,-.105)],.023,N,BOIS,12,lisser=True)
+    # Crochet de cintre en fer, engagé dans le bois du cintre et dans la traverse (montage volontaire).
+    m.courbe([(-.28,1.885,-.10),(-.28,1.96,-.10),(-.28,2.015,-.115),(-.28,2.025,-.16),(-.28,2.025,-.210)],.012,FERN,FER,14,lisser=True)
     # Attaches et lanières visibles, objet rangé au crochet.
     m.courbe([(.64,1.75,-.24),(.64,1.75,.02),(.64,1.60,.06),(.64,1.52,.02)],.018,OR,LAITON,12,lisser=True)
+    # Bras latéral de fixation : joint en T sur le crochet, flasque et tige engagés dans le montant droit.
+    m.fut((.625,1.75,-.24),(.825,1.75,-.24),.018,.018,OR,LAITON,14)
+    m.fut((.795,1.75,-.24),(.825,1.75,-.24),.038,.038,OR,LAITON,24)
     lanterne_portative(m,.64,1.0,.03)
     botte(m,.27,.30,.02,CUIR);botte(m,.65,.30,.02,'654735')
     # Sac de patrouille non fonctionnel, lacet de fermeture.
