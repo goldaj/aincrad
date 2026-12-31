@@ -1,0 +1,185 @@
+from pathlib import Path
+import math, json, sys, os, heapq
+from math import pi, tau, sin, cos, sqrt
+
+ICI=Path(__file__).resolve().parent
+sys.path.insert(0,str(ICI))
+if os.getenv("AINCRAD_RECETTES"):sys.path.append(os.environ["AINCRAD_RECETTES"])
+import interieurs_001_blender as atelier
+from interieurs_001_blender import Interieur, profil
+from ensembles_blender import SCENES
+from charpente_logis import Baie, mur, huis, sol, garde, escalier, suspension, croisee, point, poutres
+from maillage import BOIS, CHAUX, BLOC, GRÈS, FER, LAITON, ÉTOFFE, ÉMAIL, PLEIN, LAMPE, VITRE, melange
+
+class BaieLocale(Baie):
+    def poser(self,d,origine,a,ep):
+        if self.type=="depoli":
+            d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,vitrage,self.w,self.h,self.type,self.couleur,ep)
+        else:super().poser(d,origine,a,ep)
+
+def vitrage(m,w,h,typ,ton,ep):
+    croisee(m,w,h,"vue",ton,ep)
+    m.bloc((0,0,-.049),(w,h,.019),"c7d7c6",VITRE)
+
+def fenetres(level,side):
+    span=W if side%2==0 else D
+    scale=SX if side%2==0 else SZ
+    n=max(2,round(span/scale/3.87))
+    if side==0 and n%2==0:n+=1
+    if side%2:n=2
+    result=[]
+    for i in range(n):
+        if level==0 and side==0 and i==n//2:
+            result.append(huis(0,DW,DH,ferme=True,modele="PorteLocale",couleur=BOIS_FENETRE));continue
+        u=-(i+.5-n/2)*span/n
+        ferme=(i+VARIANTE*4+side*5+level*3)%11==3
+        typ="clos" if ferme else "depoli"
+        result.append(BaieLocale(u,min(1.37*scale,span/n*.426),(1.937 if level==0 else 1.548)*SY,(1.481 if level==0 else 1.376)*SY,
+                                typ,f"Locale{level}{side%2}{typ.title()}",BOIS_FENETRE))
+    return result
+
+
+def enveloppe(d,colors,bois):
+    for lev,y in enumerate(LEVELS):
+        h=H if lev==0 else U
+        color=colors[min(lev,len(colors)-1)]
+        for side,sgn in ((0,0),(2,0),(1,1),(3,-1)):
+            if side==0:
+                mur(d,0,FRONT,2*X,h-.04,y=y,a=pi,baies=fenetres(lev,0),ton=color,ep=.20,bois=bois,lambris=.83)
+            elif side==2:
+                mur(d,0,BACK,2*X,h-.04,y=y,baies=fenetres(lev,2),ton=color,ep=.20,bois=bois,lambris=.83)
+            else:
+                mur(d,sgn*X,(FRONT+BACK)/2,FRONT-BACK,h-.04,y=y,a=sgn*pi/2,baies=fenetres(lev,side),ton=color,ep=.20,bois=bois,lambris=.83)
+
+def sol_avec_tremie(d,vol,y,teintes,bois=BOIS):
+    p,q,z,w=vol; a,b=sorted((p,q));z0,z1=z-w/2-.09,z+w/2+.09
+    sol(d,XL,XR,z1,ZR,y=y,teintes=teintes,mat=bois)
+    sol(d,XL,a,z0,z1,y=y,teintes=teintes,mat=bois)
+    sol(d,b,XR,z0,z1,y=y,teintes=teintes,mat=bois)
+    sol(d,XL,XR,ZL,z0,y=y,teintes=teintes,mat=bois)
+    return z0,z1
+
+def vol_et_garde(d,vol,bas,haut,bois,n):
+    p,q,z,w=vol; a,b=sorted((p,q))
+    z0,z1=z-w/2-.09,z+w/2+.09
+    escalier(d,p,q,z,w,haut,bas=bas,n=n,ouvert=False,retour=None,couleur=bois)
+    m=d.lot("Garde"+str(round(haut*100)),"Charpente")
+    # Retirer 0,24 m au côté du retour pour ne pas superposer les montants.
+    sens=1 if q>p else -1
+    for bord in (z0,z1):
+        with m.repere((p+q)/2+sens*.12,haut,bord):
+            garde(m,abs(q-p)-.24,haut=1.05,barre=bois,ornes=False)
+        d.bloc(((p+q)/2,haut+.52,bord),(abs(q-p),1.04,.10),plan=True)
+    with m.repere(p,haut,z,pi/2):
+        garde(m,z1-z0-.15,haut=1.05,barre=bois,ornes=False)
+    d.bloc((p,haut+.52,z),(.10,1.04,z1-z0),plan=True)
+
+def poser_auto(d,nom,fn,x,z,y,a=0,*,marge=.018):
+    # Mesurer la géométrie native du lot après sa construction, en repère
+    # jeu réel (bvec a stocké x,-z,y). Boîte conservative des sommets posés,
+    # non un gabarit hypothétique. La série visible ne change pas.
+    d.serie(nom,(x,y,z),a,fn)
+    cs,sn=cos(a),sin(a);v=d.lots["Serie"+nom].sommets
+    if not v:raise ValueError("Meuble vide "+nom)
+    pts=[(x+u*cs+zb*sn,y+yb,z+u*sn-zb*cs) for u,zb,yb in v]
+    mn=[min(t[i] for t in pts) for i in range(3)]
+    mx=[max(t[i] for t in pts) for i in range(3)]
+    if not (y-.04<=mn[1]<=y+.04):raise ValueError("Pieds sans appui "+nom+str(mn))
+    mn=[mn[0]-marge,min(mn[1],y),mn[2]-marge]
+    mx=[mx[0]+marge,mx[1]+marge,mx[2]+marge]
+    d.bloc(tuple((a+b)/2 for a,b in zip(mn,mx)),tuple(b-a for a,b in zip(mn,mx)))
+    return tuple(mn),tuple(mx)
+
+def accroche(d,nom,fn,x,z,y,a):
+    d.serie(nom,(x,y,z),a,fn)
+
+def chemin(d,entries,vols):
+    # Recherche de trajectoires horizontales bornée sur les boîtes de plan,
+    # rayon conservateur .28 m (le contrôle native demeure obligatoire).
+    radius=.28; step=.17
+    from functools import lru_cache
+    @lru_cache(maxsize=120000)
+    def libre(x,z,y):
+        if not any(abs(yy-y)<.02 and abs(x-cx)<=w/2+.001 and abs(z-cz)<=dep/2+.001
+                   for cx,cz,w,dep,yy in d.plan["pieces"]):return False
+        for cx,cz,w,dep,lo,h in d.plan["murs"]:
+            if lo+h>=y+.025 and lo<y+1.76 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
+        return True
+    def segment(a,b,y):
+        n=max(1,math.ceil(math.dist(a,b)/.08))
+        return all(libre(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n,y) for i in range(n+1))
+    def chercher(a,b,y):
+        if not libre(*a,y) or not libre(*b,y):raise ValueError(f"Station bloquée {a} -> {b} au niveau {y}")
+        if segment(a,b,y):return [b]
+        def tokey(q):return tuple(round(v/step) for v in q)
+        def xy(k):return (k[0]*step,k[1]*step)
+        def near(q):
+            ix,iz=tokey(q)
+            cand=[(ix+i,iz+j) for i in range(-2,3) for j in range(-2,3)]
+            ok=[k for k in cand if segment(q,xy(k),y)]
+            if not ok:raise ValueError("Grille inaccessible "+str(q))
+            return min(ok,key=lambda k:math.dist(q,xy(k)))
+        start,goal=near(a),near(b); costs={start:0}; prev={}; queue=[(0,start)]
+        while queue:
+            _,k=heapq.heappop(queue)
+            if k==goal:break
+            for i,j in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(-1,1),(1,-1),(1,1)):
+                q=k[0]+i,k[1]+j
+                if not segment(xy(k),xy(q),y):continue
+                g=costs[k]+math.hypot(i,j)
+                if g<costs.get(q,math.inf):
+                    costs[q]=g;prev[q]=k;heapq.heappush(queue,(g+math.dist(q,goal),q))
+        if goal not in costs:raise ValueError("Pas de trajet "+str((a,b,y)))
+        pts=[xy(goal)];k=goal
+        while k!=start:k=prev[k];pts.append(xy(k))
+        pts= [a]+list(reversed(pts))+[b]
+        out=[]; curr=pts[0]; i=1
+        while i<len(pts):
+            j=i
+            while j+1<len(pts) and segment(curr,pts[j+1],y):j+=1
+            out.append(pts[j]);curr=pts[j];i=j+1
+        return out
+
+    for title,key,x,z,y,target in entries:
+        d.repere(title,x,z,y);d.vue(key,(x,y+1.67,z),target,65 if key!="entree" else 71,int(y>0))
+    route=[]
+    for level,y in enumerate(LEVELS):
+        stations=[(x,z) for _,_,x,z,yy,_ in entries if abs(yy-y)<.01]
+        if level:
+            p,q,z,w=vols[level-1]
+            debut=(q+(.72 if q>p else -.72),z)
+            stations=[debut]+stations
+        else:route.append([*stations[0],y])
+        if level<len(vols):
+            p,q,z,w=vols[level]
+            fin=(p-(.72 if q>p else -.72),z)
+            stations.append(fin)
+        for a,b in zip(stations,stations[1:]):
+            route.extend([[x,z,y] for x,z in chercher(a,b,y)])
+        if level<len(vols):
+            p,q,z,w=vols[level]
+            h=LEVELS[level+1]
+            route.extend([[p,z,y],[q,z,h],[q+(.72 if q>p else -.72),z,h]])
+    # Retour direct par niveau, sans revisiter les stations déjà éprouvées.
+    current=tuple(route[-1][:2])
+    for level in range(len(LEVELS)-1,-1,-1):
+        y=LEVELS[level]
+        if level:
+            p,q,z,w=vols[level-1];sign=1 if q>p else -1
+            landing=(q+.72*sign,z)
+            route.extend([[x,z,y] for x,z in chercher(current,landing,y)])
+            route.extend([[q,z,y],[p,z,LEVELS[level-1]],[p-.72*sign,z,LEVELS[level-1]]])
+            current=(p-.72*sign,z)
+        else:
+            start=tuple(route[0][:2])
+            route.extend([[x,z,y] for x,z in chercher(current,start,y)])
+    d.plan["parcours"]=route
+    print(CLE,"route",len(d.plan["parcours"]),"points; AABB automatiques",flush=True)
+
+def main():
+    sortie=Path(sys.argv[sys.argv.index("--")+1])
+    atelier.RECETTES[CLE]=(SCENE,"interieur_"+CLE)
+    SCENES[SCENE]="interieurs_001"
+    plan=atelier.fabriquer(CLE,sortie)
+    f=sortie/"jeu/monde/interieurs_001_additions"/(CLE+".json");f.parent.mkdir(parents=True,exist_ok=True)
+    f.write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
