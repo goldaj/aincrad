@@ -92,7 +92,7 @@ def cache_importe(repo, relatif):
 
 def empreintes(repo, keys):
     chemins = {INDEX, Path("jeu/monde/interieurs_001.json"), Path("jeu/project.godot"), LAUNCHER,
-              BANC / (GEOMETRIE + ".gd"), BANC / (ACCES + ".gd"),
+              BANC / (GEOMETRIE + ".gd"), BANC / (ACCES + ".gd"), BANC / "cadrage_facade_001.gd",
               BANC / "index_interieurs_additions.py", BANC / "file_qa_interieurs_001.py"}
     for key in keys:
         plan = PLANS / (key + ".json")
