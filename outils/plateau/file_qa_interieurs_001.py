@@ -133,9 +133,10 @@ def verifier_preconditions(repo, keys):
         ):
             raise ValueError(f"{key}: noms de vues non portables")
         etiquettes = ["vue-" + vue if vue in CAPTURES else vue for vue in vues]
-        if len(set(etiquettes)) != len(etiquettes):
+        niveaux = captures_niveaux(plan)
+        if len(set(etiquettes)) != len(etiquettes) or set(etiquettes) & niveaux:
             raise ValueError(f"{key}: noms de vues ambigus après préfixage")
-        planifie[key] = sorted(CAPTURES | set(etiquettes))
+        planifie[key] = sorted(CAPTURES | set(etiquettes) | niveaux)
     return planifie
 
 

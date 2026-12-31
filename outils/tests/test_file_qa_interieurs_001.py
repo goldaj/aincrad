@@ -154,6 +154,17 @@ class FileQA(unittest.TestCase):
             noms=qa.verifier_preconditions(self.root,["e00003"])["e00003"]
             self.assertIn("fin_parcours",noms)
             self.assertIn("vue-fin_parcours",noms)
+            plan.update(superpose=True,pieces=[[0,0,2,2,0],[0,0,2,2,4.2],[0,0,2,2,8.4]])
+            p.write_text(json.dumps(plan))
+            noms=qa.verifier_preconditions(self.root,["e00003"])["e00003"]
+            self.assertEqual({v for v in noms if v.startswith("plan_niveau_")},{"plan_niveau_0","plan_niveau_1","plan_niveau_2"})
+            phases=qa.commandes(self.root, self.root/"godot.exe", self.out,["e00003"],{"e00003":noms})
+            self.assertEqual(phases[1]["niveaux"],[0,1,2])
+            self.assertIn("plan_niveau_2",phases[2]["captures"])
+            plan["vues"]["plan_niveau_1"]=[];p.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError,"ambigus"):
+                qa.verifier_preconditions(self.root,["e00003"])
+            del plan["vues"]["plan_niveau_1"]
             plan["vues"]["vue-fin_parcours"]=[];p.write_text(json.dumps(plan))
             with self.assertRaisesRegex(ValueError,"ambigus"):
                 qa.verifier_preconditions(self.root,["e00003"])
