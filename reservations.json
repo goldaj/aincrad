@@ -1460,11 +1460,19 @@
           "pin": "d479d7ed058bb71293c1109baa0165fd6e8839db",
           "reason": "V3 cadrans degages et logis retouche apres refus artistique natif; rayons 0 sur 144, prevol exact, recette native requise",
           "utc_ns": 1798723483052347300
+        },
+        {
+          "nonce": "570a60681ee643ccaf833f71e599e893",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "0652610ca3776785ccee17a09430900c68f78ec5",
+          "reason": "V3 QA native accepte 617 controles et60 images puis publication main et dot confirmes, GLB identique candidat d479d7ed",
+          "utc_ns": 1798724583494637500
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "d479d7ed058bb71293c1109baa0165fd6e8839db",
-      "status": "candidate"
+      "pin": "0652610ca3776785ccee17a09430900c68f78ec5",
+      "status": "merged"
     },
     "e00919": {
       "history": [
