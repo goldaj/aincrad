@@ -960,10 +960,18 @@
           "refs_sha256": "abfc6ed6127a46c39671c9f01efc0afd1e364af88b22defe01be372c1e0100d9",
           "source_ref": "refs/heads/dot/interieurs001-artisan-14-e00046",
           "utc_ns": 1798749779003142100
+        },
+        {
+          "nonce": "bff0268020d643e6b97d99e3f48cd0de",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "f9d749607b75793698157a03c08de6be133f8940",
+          "reason": "V2 historical targeted repair, independent numerical and ten CPU views favorable; native QA pending",
+          "utc_ns": 1798750661065653000
         }
       ],
       "owner": "atelier-potions",
-      "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
+      "pin": "f9d749607b75793698157a03c08de6be133f8940",
       "status": "candidate"
     },
     "e00047": {
