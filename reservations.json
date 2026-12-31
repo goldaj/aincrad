@@ -1488,6 +1488,20 @@
       "pin": "625b29c93c4e19c51e3c075adfa617bf9ffb6c78",
       "status": "candidate"
     },
+    "e00237": {
+      "history": [
+        {
+          "nonce": "dd152d49e36c496aa793287e62a05520",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Relais de messagers fictif avec colombier decoratif, pas de lieu canonique, occupation distincte",
+          "utc_ns": 1798729668225533000
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00283": {
       "history": [
         {
