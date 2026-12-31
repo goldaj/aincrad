@@ -9,3 +9,10 @@ Avant génération. Cite11, coque 12,174933005 ×11,837793108 m, trois niveaux 3
 - Rejouer : blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieur_e00082.py -- RACINE_SORTIE. Dépendance agent-toolkit 817e076633d78a16231f258a8daaad2108c82e45 (scène). Contrôle interlots b427d8a17114e4428ea801fa788791e201e5eaf6 ; source Blender testée portable.
 - 15 vues d'intention, E aller/retour, trois niveaux/deux volées, QA graphique jour/soir et qualité artistique réelle à faire par intégration avant main. Aucun PASS moteur ou visuel revendiqué.
 - SHA256 GLB b2e85101e113f231c9248d15748082dd7eefb056607b05ffa9432ec1e152f167 ; source f205aeebc01d6385b05ae97c0d53d0b980a3519aa06b0b6251ecf7244fad9e6d ; plan d121a07da9fa018cab6e2549abaa7ef22b4e834df58a080db98193348fc96843.
+
+
+## Prévol capsule réelle et marge de circulation
+
+Les occupants entrent dans la pièce repas et passent aux petits pots et arrosoirs, puis montent aux chambres. En haut, la table de rempotage et les rayonnages indiquent la vie du jardin intérieur. Chambre feuille et sa caméra reculées x -2,93 à -2,80 ; passage avant trémie haut déplacé z -5,93 à -5,80. Proxy exact : seules quatre transitions pieds des deux volées .2700/.2783, aucune autre alerte sous .34, aucune station sous .34.
+
+Validation recette : construction native Blender 4.5.17 un fil, sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule radius .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant d121a07da9fa018cab6e2549abaa7ef22b4e834df58a080db98193348fc96843, après 228f947ce6cb8236ccd215fc79e26a0105dd555a0c821908ad0c9b715f53356b.
