@@ -350,8 +350,63 @@ static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
 	p.lanterne.shadow_normal_bias=.53
 	p.proche=Vector3.INF
 
+# Couche UV2.x entiere 2 sur un triangle reel, pas seulement un sommet inutilise.
+static func a_bois_local(mesh:Mesh) -> bool:
+	if not mesh is ArrayMesh: return false
+	var maillage:ArrayMesh=mesh
+	for s:int in maillage.get_surface_count():
+		if maillage.surface_get_primitive_type(s)!=Mesh.PRIMITIVE_TRIANGLES: continue
+		var a:Array=maillage.surface_get_arrays(s)
+		if not a[Mesh.ARRAY_TEX_UV2] is PackedVector2Array: continue
+		var uv:PackedVector2Array=a[Mesh.ARRAY_TEX_UV2]
+		if uv.is_empty() or uv.size()!=a[Mesh.ARRAY_VERTEX].size(): continue
+		var inds:PackedInt32Array=PackedInt32Array()
+		if a[Mesh.ARRAY_INDEX] is PackedInt32Array: inds=a[Mesh.ARRAY_INDEX]
+		var n:int=uv.size() if inds.is_empty() else inds.size()
+		if n%3!=0: continue
+		for i:int in range(0,n,3):
+			var bois:bool=true
+			for j:int in range(i,i+3):
+				var k:int=j if inds.is_empty() else inds[j]
+				if k<0 or k>=uv.size(): return false
+				bois=bois and is_finite(uv[k].x) and absf(uv[k].x-2.)<=.0001
+			if bois: return true
+	return false
+
+# JSON Godot numerique : index integral (le controle Python impose le type int).
+# Retour null si un seul reglage est invalide; aucun assemblage partiel.
+static func finitions_locales(d:Dictionary,banque:Dictionary) -> Variant:
+	var resultat:Dictionary={}
+	if not d.has("finitions_series"): return resultat
+	var lignes:Variant=d.finitions_series
+	var series:Variant=d.get("series")
+	if not lignes is Array or lignes.is_empty() or lignes.size()>256 or not series is Dictionary: return null
+	for r:Variant in lignes:
+		if not r is Dictionary or r.size()!=3 or not r.has_all(["serie","instance","bois_pente"]): return null
+		if not r.serie is String: return null
+		var nom:String=r.serie
+		if nom.is_empty() or nom.begins_with("EauLogis") or nom.begins_with("Perspective") or not series.has(nom) or not series[nom] is Array: return null
+		if typeof(r.instance) not in [TYPE_INT,TYPE_FLOAT] or typeof(r.bois_pente) not in [TYPE_INT,TYPE_FLOAT]: return null
+		var numero:float=float(r.instance)
+		var valeur:float=float(r.bois_pente)
+		if not is_finite(numero) or numero<0. or numero>=series[nom].size() or numero!=floorf(numero): return null
+		if not is_finite(valeur) or valeur<0. or valeur>1.: return null
+		var i:int=int(numero)
+		if not resultat.has(nom):
+			if not banque.get(nom) is Mesh or not a_bois_local(banque[nom]): return null
+			resultat[nom]={}
+		if resultat[nom].has(i): return null
+		resultat[nom][i]=valeur
+	return resultat
+
 static func assembler(p:Node3D,banque:Dictionary) -> void:
 	var modeles:Dictionary=p.plan.get("series",{})
+	var finitions:Dictionary={}
+	if p.plan.has("finitions_series"):
+		# charger_lieu a deja refuse toute declaration invalide.
+		for r:Dictionary in p.plan.finitions_series:
+			if not finitions.has(r.serie): finitions[r.serie]={}
+			finitions[r.serie][int(r.instance)]=float(r.bois_pente)
 	if modeles.is_empty() and not p.plan.has("abords") and not p.plan.has("eau"):
 		p._coque(banque)
 		return
@@ -386,6 +441,8 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 			var objet:=MeshInstance3D.new()
 			objet.mesh=geometrie
 			objet.material_override=p.surface
+			if finitions.has(nom) and finitions[nom].has(i):
+				objet.set_instance_shader_parameter("pente_bois_locale",finitions[nom][i])
 			if not pivots.is_empty():
 				var v:Array=pivots[i]
 				objet.set_instance_shader_parameter("pivot_local",Vector4(v[0],v[1],v[2],v[3]))
@@ -414,6 +471,10 @@ static func charger_lieu(p:Node3D,cle:String,d:Dictionary) -> bool:
 			return false
 		p.banques[cle].merge(serie)
 		p.banques.erase(d.mobilier)
+	if d.has("finitions_series") and finitions_locales(d,p.banques[cle])==null:
+		push_error("Finition de serie invalide · "+cle)
+		for nom:String in lots:p.banques.erase(nom)
+		return false
 	return true
 
 func entrer(p:Node3D,id:int) -> void:

@@ -332,7 +332,8 @@ void logis(float type,vec3 p,vec2 uv,vec2 st,vec3 face,vec3 vue,float veine,floa
 		float poids=bois?.915:(type==3.?.274:.579);
 		c*=mix(1.,ecorce,poids)*(.741+.259*s.cavite);
 		vec3 pente=face.y>.67?vec3(s.pente.x,0.,s.pente.y):(face.z>face.x?vec3(s.pente,0.):vec3(.0,s.pente.y,s.pente.x));
-		n=normalize(n+pente*(bois?.394:.146));
+		if(type==2. && pente_bois_locale!=1.) n=normalize(n+pente*(.394*pente_bois_locale));
+		else n=normalize(n+pente*(bois?.394:.146));
 		rug=clamp(.19+.625*s.rugosite+.133*grain,.32,.88);
 		if(type==20.) rug*=.737;
 		if(type==4.){

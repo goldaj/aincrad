@@ -95,6 +95,8 @@ vec3 marbre(vec3 point,vec3 n,vec3 r) {
 // Pièces rigides indépendantes. La période des tours entiers coïncide avec la reprise de TIME.
 // x = tours par heure, y = amplitude du balancier, z = phase, w = axe de la pièce.
 instance uniform vec4 pivot_local = vec4(.0);
+// Uniquement sur une pose de serie explicitement reglee.
+instance uniform float pente_bois_locale = 1.0;
 // Dans une meunerie, x exprime les tours du mobile par tour des ailes.
 uniform float phase_ailes=-1.;
 
