@@ -212,7 +212,7 @@ def construit():
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for k,(nom,x,z,y) in enumerate(stations):
         targets=[(3.938134,1.191151,-1.198328),(-5.1,1.35,-1.25),(4.35,1.5,-4.78),(3.8,1.09,-7.0),(-1.0,2.3,-4.95),(3.3,H0+1.4,-1.5),(-5.2,H0+1.45,-1.5),(0,H0+1.15,-1.14),(3.3,H0+1.5,-1.5),(1,H0+2.2,-7.475),(-6.1,H2+.7,-8.30),(-5.8,H2+1.0,-1.68),(1.95,H2+.94,-2.2),(5.65,H2+.9,-1.8)]
-        d.vue(("arrivee","casier","presse","moule","escalier1","palier1","sechage","tri","paquets","escalier2","palier2","alcove","lecture","lit")[k],(x,y+1.67,z),targets[k],72 if k==0 else 64)
+        d.vue(("arrivee","casier","presse","moule","escalier1","palier1","sechage","tri","paquets","escalier2","palier2","alcove","lecture","lit")[k],(-4.4,y+1.67,-4.2) if k==11 else (x,y+1.67,z),targets[k],72 if k==0 else 64)
     return d
 
 def verifier(d):
