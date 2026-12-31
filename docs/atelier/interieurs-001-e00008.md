@@ -47,3 +47,9 @@ Le contrôle 671/671 et les 23+23 vues de la révision précédente ont confirm�
 ## Contrôle final dans le jeu
 
 [Essais du plateau](../plateau/essais.md#maison-des-cartes-célestes-e00008--contrôle-final-du-31-décembre-2026) : 671/671 contrôles, 46 vues revues, 334,78 m parcourus à pied à chaque visite, cartes 1/2/1 volées puis revue indépendante favorable. Contrôles limités au profil testé.
+
+### Normalisation des fins de ligne à la publication
+
+La révision du banc conserve les octets originaux. À l’intégration, seuls les CRLF du fragment JSON et de sa recette Python sont normalisés en LF (contenu et valeurs inchangés, GLB et source Blender identiques).
+- `jeu/monde/interieurs_001_additions/e00008.json` : SHA-256 avant `28c4d938049f0c450ff7c5eaba040d97af6458c1fac58a0dfb6ea2edc25002cd`, après `e3ccb16bc520962f0fdc27e34edbd1706772371910c1cfe0375edacfe3c55c3b`.
+- `outils/plateau/interieur_e00008.py` : SHA-256 avant `2160ad71f722040959029d01a58522c18b59b57ad799aeb4e2c2b34fed60a2cb`, après `3abac4baa7ed855dc044b9b24e7b2411c52afc6554bc3f9a94b47628480629d2`.
