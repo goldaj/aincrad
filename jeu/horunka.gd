@@ -491,6 +491,10 @@ func _input(e: InputEvent) -> void:
 			interface.carte_en_jeu(e.keycode==KEY_V,false)
 			get_viewport().set_input_as_handled()
 			return
+		# Laisser les caractères (notamment M) et Tab parvenir au champ de recherche.
+		# Échap et Alt+Entrée ont déjà été traités comme commandes globales.
+		if attente and interface.page=="plan" and get_viewport().gui_get_focus_owner() is LineEdit:
+			return
 		if e.keycode==KEY_TAB and attente and interface.page=="plan":
 			interface.onglet_carte(-1 if e.shift_pressed else 1)
 			get_viewport().set_input_as_handled()
