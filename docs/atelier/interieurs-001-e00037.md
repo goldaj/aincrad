@@ -12,3 +12,12 @@ Refus si obstacle dans sondes natives, route/capsule statique, flanc de rampe, g
 - GLB SHA256 0ae5ee956c0006d4735d64e5507cdd6628324871d45189ee93c00e58389cbabc
 - Fragment SHA256 cfcdb1e2df7703b1ffe549f1660e9484c7fb58e7d764171ea55cf87a52b5d678
 - Maillages distinctifs : EtabliMesuresEtOutils_0, GalerieSabliersSocles_0, PoelePierreMielEtBouilloire_0, LitTetePendule_0, CadransDecoratifsHeures_0. Embase et découpe, géométrie des sabliers, volumes de l'établissement et boiseries créés pour cette maison (pas de changement de couleur seul).
+
+### Normalisation des artefacts texte UTF-8 / LF
+
+Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON canonique identique (égalité structurale vérifiée), seule normalisation de fin de ligne ; recette écrit désormais LF explicitement sur Windows. Aucun changement de géométrie ni de poses.
+
+- Plan brut avant : cfcdb1e2df7703b1ffe549f1660e9484c7fb58e7d764171ea55cf87a52b5d678 ; après : 0bd506a370a6fe8172959dc7a6d3a67293d876e2c1df905d8f1ffb94239267cb.
+- Recette brute avant : 2bb7e192a95e3beb65fafb4cb977a89ae3c0d09d9ac74100ea432ec3627ff14d ; après : 1199d809bc1943470c70d2f7ce2c0fe7f0cd86786d49685807470e35dd25f02b.
+- Fiche brute avant : 557b1b2acbbc37f437e37f36bd80948f85937dcb7128e3cd614285ff4e22ff26 (la présente section modifie la fiche).
+- SHA256 GLB 0ae5ee956c0006d4735d64e5507cdd6628324871d45189ee93c00e58389cbabc ; source f85a74fdf988e77687fc18a7354103d46399c8bd4ab42301848446ba7508231b ; plan 0bd506a370a6fe8172959dc7a6d3a67293d876e2c1df905d8f1ffb94239267cb.
