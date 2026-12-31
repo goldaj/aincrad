@@ -3347,3 +3347,41 @@ Contre-revue CPU independante aveugle favorable: V8 choix repas et joint (hero s
 Transfert `libfile_04ff9dd24f608191b0e28917191b02ea` SHA `55b781bbb719441c75440f8d59a543291cec0f191b0a0c55849619763796054f`, 60 fichiers CRC exacts, 5 SHA candidat et 11 preuves rehashes; local `D:\Codex\tmp\Eclaire-Aincrad-E5219-v9-transfer`. **Candidat non valide natif** : banc complet E/retour, trois niveaux, parcours/collisions, captures jour/soir et macros, avis artistique independant. Aucune certification AAA ni fusion automatique.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `e23fb223d1d2204a34f4325c5461c78fcd81dfd3357148be512adb59ad271389`, plan QA `f412168380da215f0b1b0dc16b743a20444f4a64032c62e7cfff22137bb376cd`, revue indépendante `180446a13cdc0d16cf16f17dcac10f1a50ab3a8d542720fbe192e78eb33e8901`. Reçu de régression prospectif `e2ca41fc1efa49bf1ae833f132d0e6fb533272f8f43ee6ee057f9b422bd1b60e`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Mosaïsterie des ondes E00032 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `6d0095c6e02e4b87fc8512f25e2c515a99d02590`. [Fiche](../atelier/001/e00032.md). GLB `0be073f83047ac5e2074ea40d8f5388d0d46af567ac3af3f5e1536e8ca944e9b`, plan canonique `4f60cc82b728c929a6e187aabdca9fb6e8e5289a8a3974df020c19741034ea5b`. Recette isolée : 646/646 contrôles, 54 nouvelles vues, 209.90 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 68/68, 0 vues | `0d6fbb82217332f4daa91fa0fb11ecfe1ee54f06e94693d86a22f1d315e3b6dd` |
+| marche | 172/172, 0 vues | `62274826dcc98e2700024efb479f3a1f18258c9dad2e91875eb0f85bca328060` |
+| jour | 203/203, 27 vues | `bf0aded45ee9b1754db0e7c579983e36fb129d6531f68fa82322424c18f752b5` |
+| soir | 203/203, 27 vues | `3e4202e3aa9e0eadcf8f1d06b729de9d998e8ab8d30af60ea54bd334fb15de74` |
+| Régression E05219 | 270/270 | `445b6e4efaee9736257ffa4ddce4b6b9e3d67fc3fb0a03abf74605ab792fb49d` |
+
+# E00032 V4 — candidat historique, finalisation à venir
+- Branche distante `dot/interieurs001-artisan-09-e00032` exacte `ecbf27d0702b17d0b9e28a5e0893331a9126d11b`, parent `1927ef0a9ea5d553909eb00fc6b9f204e30b494f`. FF seul, cinq fichiers exacts. Registry candidate vérifié `7f6a94e15cd3c3b0f7cc3043bf1d0561c7ead80d`, owner atelier-potions, historique claim conservé, parent registry a2c2daa0555c6110f3fc52761f1c11479d1e3819.
+- Porte E00032 ID100032, Cite8, Mosaïsterie des ondes (invention), anciens standards préservés. GLB **10 631 840 octets**, 34 maillages, 50 159 faces Blender, 107 748 triangles uniques, motifs et métier inchangés. Fiche existante `docs/atelier/001/e00032.md` complète.
+- Reconstitution historique et reproduction V4 par Blender 4.5.17 1 thread GLB/plan octets exacts. 27/34 accessors/mode/indices/material exacts ; sept changements Appuis/Pans/Boiseries/Suspensions/SerieCoffreLingeOndes/SerieTableTasse/SerieTabouretTesselles. Nœuds, scènes, matériaux exacts. 43 waypoints, 16 stations, 19 cadrages inchangés. Plan uniquement murs, un point lumière et une pose applique. Aucun mouvement de façade.
+- Probes physiques : 15/15 suspensions hautes −5 mm vs +97 ; 25/25 bas inchangés. 528/528 périmètre quatre hauteurs/tous bords (264 intérieur du joint, 228 manques anciens). Appuis +43 mm haut uniquement, 360 triangles remplacés. Interlots 189→12 (52 paires testées, résidu ancrage plaque Pans seulement), V2 fenêtre refusée en prévol, V4 applique au trumeau x−3.9/y−.35 avec lumière. Aucun nouveau témoin capsule réelle .31 ×1.79, les 2 témoins .324 et cinq segments rampe historiques inchangés.
+- Pieds table min .057 mm vs22.5, 42/49 points appariés par pied; tabourets nus ≈0 vs25mm, tapis −6.5 identique; coffre ≈0 vs5mm, linge −1 vs +4/+11mm. Tasse turquoise véritable cavité (fond.865, rebord1.003 m), centre tasse/assiette appui −1mm; 32+24 intersections aux deux jonctions de poignée. Six profils surfaces visuelles 13 680 tris, zéro défaut aire, normales/UV par seuils déclarés. Portée diagnostique, pas garantie native ni artistique.
+- Revue CPU comparative Outillage indépendante **9/9 favorable** (repas, montee, descente, logis, entree, pavement, assemblage, chevet, reserve), mêmes caméras, tasse ouverte, applique dégagée, héros et logis conservés; pas de nouvelle dégradation grossière. Renderer Blender Cycles 560×315/8 samples, 1 CPU, approximation lumière, aucune QA Godot/GPU. Rejouer E entrée/sortie, carte dédiée et déplacement réel, profils jour/soir complets, avis indépendant natif avant publication sur main.
+
+SHA exacts:
+- `v4\jeu\art\interieurs_001\e00032.glb` : `0be073f83047ac5e2074ea40d8f5388d0d46af567ac3af3f5e1536e8ca944e9b`
+- `v4\jeu\monde\interieurs_001_additions\e00032.json` : `37d2e69c96f0b6461bbfed1ff8df005218e229460abc7be3ade4e264978c33e4`
+- `v4\sources\plateau\E00032.blend` : `ff225a09ae207c41ef7f1189529a52444ecc4de07c2b657e2603df0b49fdc827`
+- `src\outils\plateau\interieur_e00032.py` : `182df9687c3b33b4d8478c36e5284cf7c0d3cd94528032a27540f28005a293b7`
+- `src\docs\atelier\001\e00032.md` : `a514ca9cb29c99379ae6aac01a6b63af8c98ff91bdb8430daa297bd504bed7e0`
+- `probe-v4.json` : `82dc8f59d36f6dd41586ef7a23e412e8d6d66640f4984a84b9d566e67099874f`
+- `cup-v4.json` : `e0721cb14758f95f817750c0801688506b1757b8c8e173ad877b2de3d9acf200`
+- `parity-v1-v4.json` : `c1bf4dbfbdbba3e75f204c2e045836262ff6b84bb7f7d105e6dbe0350b94af14`
+- `v4\qa-residential-full-interlots.json` : `4abfb34ed379cda772aac39ae940ade019c767e6d08c3b59245da5e8e7c93762`
+- `v4\qa-capsule-vues-review.json` : `abea191f4214176f6bc83caa93ca5efd179c6a3886cb3f52cf0fa0799a542bc5`
+- `finish-v4.json` : `1b1a954982044dc16828fb24b4ee35c3a876e8d55f0d14d7e4b63a5dcf748f91`
+- `visual-hashes-v4.json` : `daf0440d11989db9941e2ce405c24d121ef9b06eba15710f584751650b06bf1a`
+
+Dossier preuves local privé : `D:\Codex\tmp\Eclaire-Aincrad-e00032-reprise`. Original historique `D:\Codex\tmp\Eclaire-Aincrad-e00032-preflight-historical` ; préserver baseline et échecs V2. Aucun merge main ou GPU réalisé.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `32f6e83e68f0bc92438cd19b78ab27b717cf308179729e82d3ccee2c7c82c55d`, plan QA `db647da0df1c0410fe5187e2224031c065b63489d3b8d8ab173870614336eeea`, revue indépendante `790e154569f4071fdd7bb89baa6527c54d2bd8b7294240846afc9c3b8b553519`. Reçu de régression prospectif `ee45a9e3745cc703e699ed8656e9cc5c84da2974293f8b9ad38ba3372756442f`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

@@ -1468,3 +1468,7 @@ Adresse originale 105109, intérieur non canonique, carte indépendante, accès 
 ### L’atelier des plateaux et des casse-têtes (E05219) — 31 décembre 2026
 
 Adresse originale 105219, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e05219.md) et [recette finale](essais.md#latelier-des-plateaux-et-des-casse-têtes-e05219--contrôle-final-du-31-décembre-2026).
+
+### Mosaïsterie des ondes (E00032) — 31 décembre 2026
+
+Adresse originale 100032, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00032.md) et [recette finale](essais.md#mosaïsterie-des-ondes-e00032--contrôle-final-du-31-décembre-2026).

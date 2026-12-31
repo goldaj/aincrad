@@ -797,6 +797,20 @@
       },
       "preuve": "docs/plateau/essais.md#latelier-des-plateaux-et-des-casse-têtes-e05219--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "8cc106343733d1b94df3d703d16d754cd927e9ce6baed897bc7553e8d80d5c4a"
+    },
+    "E00032": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00032.glb": "0be073f83047ac5e2074ea40d8f5388d0d46af567ac3af3f5e1536e8ca944e9b"
+      },
+      "preuve": "docs/plateau/essais.md#mosaïsterie-des-ondes-e00032--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "4f60cc82b728c929a6e187aabdca9fb6e8e5289a8a3974df020c19741034ea5b"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
