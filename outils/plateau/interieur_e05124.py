@@ -737,6 +737,9 @@ def construire(cle=CLE):
     chemin(d,entries,VOLS)
     for key,base,target,fov in [('detail_reliefs','essais',(-1.8,.946,-2.64),47),('detail_matrices','matrices',(-7.8,.97,-2.50),57),('detail_barres','barres',(-8.7,.84,-4.04),58),('detail_finition','finition',(6.20,1.04,-6.54),44),('detail_banc','banc',(2.36,.71,-1.65),48),('detail_repas','repas',(.45,H+.94,-3.05),43),('detail_chaise','chaise',(.45,H+.59,-1.74),44),('detail_bureau','bureau',(-5.90,H+.94,-3.45),45),('detail_banc_prive','bancH',(-8.1,H+.72,-3.80),46),('detail_lit','lit',(7.65,H+.96,-6.00),49),('detail_chevet','chevet',(6.22,H+.68,-7.12),47),('detail_coffre','coffre',(9.52,H+.88,-3.65),45)]:
         v=d.plan['vues'][base];d.vue(key,tuple(v[:3]),target,fov,v[7])
+    # Opt-in materiau local, issu du diagnostic natif C2 : relief de scan seul.
+    # L'atlas, la rugosite, le speculaire et les autres couches/poses restent intacts.
+    d.plan["finitions_series"]=[{"serie":"SerieBancPrive5124_0","instance":0,"bois_pente":0.0}]
     return d
 
 if __name__=="__main__":main()
