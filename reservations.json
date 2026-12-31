@@ -1559,11 +1559,19 @@
           "owner": "atelier-artisan",
           "reason": "Atelier de marionnettes de recit et petite salle de representation privee, invention non canonique",
           "utc_ns": 1798722232516999500
+        },
+        {
+          "nonce": "719e999b959b40cc9fdc2da812e9a166",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "90e1691e68a711e1f5b5bc199c03af6903e99e5a",
+          "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798723145583885200
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "90e1691e68a711e1f5b5bc199c03af6903e99e5a",
+      "status": "candidate"
     }
   },
   "schema": "aincrad.reservations/1"
