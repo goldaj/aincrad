@@ -735,3 +735,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IC2S3/IC2S4** — [Grotte naturelle et labyrinthe du 2ᵉ](integral-factor-plans.md#grotte-naturelle-et-labyrinthe-du-2ᵉ), huit captures examinées sur onze tentatives ; plan et vues avec cartouches, variante IF. **2410 sources /2226 URL**, aucune feuille nouvelle.
 
 **FSUZ60/F222** — [Passage japonais](../cartes/lecteurs.md#f222--bourg-central-des-artisans-et-mines-périphériques), bourg spécialisé dans les forges au milieu d'un secteur minier dans une variante crossover. **2411 sources /2227 URL,220 propositions,191 admissibles sur99 étages.** Sans changement des notes.
+
+**IC3S1/IC3S2** — [Deux sentiers et la grotte au 3ᵉ](integral-factor-plans.md#deux-sentiers-et-la-grotte-au-3ᵉ), neuf captures sur dix, cartes et guide, blocage scénaristique. **2413 sources /2229 URL**, aucune feuille nouvelle.
