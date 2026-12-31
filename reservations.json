@@ -1264,11 +1264,19 @@
           "owner": "maison-residentielle",
           "reason": "Foyer des releves, petites colocation de guilde des guides de jour: preparation des sorties, inventaire commun, tableau de tours et veste de marche, repas et couchettes distinctes; non canonique.",
           "utc_ns": 1798726457834349600
+        },
+        {
+          "nonce": "6296b45c250d4b43be0d7ccfdf331bf7",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "d568e1a781a349903f99d7c1acf60cfab120c2cf",
+          "reason": "V6 exact candidate preflight art/geometry, native pending; 26 views incl 11 macros, 78 strict pairs zero, coplanar corrective witnesses",
+          "utc_ns": 1798727288403851600
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "d568e1a781a349903f99d7c1acf60cfab120c2cf",
+      "status": "candidate"
     },
     "e00191": {
       "history": [
