@@ -45,14 +45,18 @@ func _lancer() -> void:
 	options.donnees.soir=float(args.get("--soir","0."))
 	options.appliquer(root,false,true)
 	var catalogue:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://monde/interieurs_001.json"))
+	var registre:=Interieurs.new()
+	registre.installer(catalogue,Interieurs.Adresses.lire_index())
 	var lieu:String=args.get("--lieu","tout")
-	var lieux:Array=catalogue.lieux.keys() if lieu=="tout" else Array(lieu.split(","))
+	var lieux:Array=registre.cles if lieu=="tout" else Array(lieu.split(","))
 	plusieurs_lieux=lieux.size()>1
 	print("Profil ",Options.nom_qualite(options.donnees,true)," · ",root.size," · ",options.dimensions(root.size))
 	var bruit:=_bruit()
 	for cle:String in lieux:
-		if catalogue.lieux.has(cle):
-			await _piece(cle,catalogue.lieux[cle],bruit)
+		if registre.lieux.has(cle):
+			var plan:=registre.plan_du_lieu(cle)
+			if not plan.is_empty(): await _piece(cle,plan,bruit)
+			else: _verifier(false,"plan introuvable "+cle)
 		else:
 			_verifier(false,"lieu inconnu "+cle)
 	var bilan:=anomalies.bilan()

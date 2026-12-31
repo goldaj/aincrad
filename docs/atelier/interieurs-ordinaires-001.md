@@ -1,0 +1,28 @@
+# Intérieurs ordinaires du premier étage — contrat technique
+
+Expérimentation du 31 décembre 2026, sur la base de l'intégration 0.8.0. Les décors emblématiques, les plans historiques et leurs 26 plans (38 seuils, dont 10 issues et 2 traversées) sont conservés sans changement. Les nouveaux intérieurs sont des interprétations, pas des éléments attestés de l'œuvre.
+
+## Hypothèse et critères GOLD-R&D
+
+Un registre compact et une indexation métrique des seuils doivent permettre de multiplier les bâtiments sans charger leurs scènes ni parcourir toute la ville par image. Témoin : recherche exhaustive des mêmes seuils dans le même rectangle. Critères fixés avant essai : résultats identiques, ordre stable par distance puis identifiant, moins de 64 adresses examinées par requête de porte sur une grille synthétique de 20 001 seuils ; aucune modification des identifiants historiques. Le cas synthétique ne préjuge pas du nombre maximal réel de seuils contigus ni de la cadence GPU.
+
+Documentation technique consultée : classe [FileAccess](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html) (lecture JSON brute), [dictionnaires](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) (index par cellule), [filtres d'export](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html) (inclusion explicite des JSON hors ressources). Reprise du banc d'accès du projet, qui impose la marche et le fondu depuis la rue, la carte et la mini-carte, puis la libération de la banque au retour.
+
+## Contrat d'une livraison indépendante
+
+- Identifiant du bâti stable issu de l'inventaire : E00001 = 100001 / e00001, R00001 = 200001 / r00001, L00001 = 300001 / l00001. Le suffixe à cinq chiffres doit conserver son sens indépendamment de l'ordre des livraisons.
+- Une recette Blender éditable, un fragment plan **brut** `jeu/monde/interieurs_001_additions/<cle>.json` au format `aincrad.interieur/1` et un `jeu/art/interieurs_001/<cle>.glb`; si nécessaire une banque unique `<cle>_series.glb`. Ne pas éditer le JSON historique `interieurs_001.json`. Le repère intérieur est local, +Y haut, -Z fond et seuil (0,0,0). Le centre à altitude isolée du plateau est conservé (850 m dans les recettes de référence).
+- Mesurer le seuil et son vecteur normal unitaire sur la façade existante, choisir un recul extérieur libre et en deçà de la portée de l'interaction. Les nouveaux plans n'ont qu'une entrée/sortie, pas de traversée ni de porche extérieur distinct. `parcours` (facultatif, recommandé) contient les pas [x,z] ou [x,z,y] joignant les postes de la maison depuis l'accueil et revenant au seuil ; doit être éprouvé au clavier/moteur, pas déduit d'un rendu fixe.
+- Les plans complets restent séparés. Exécuter `python -B outils/plateau/index_interieurs_additions.py` après ajout du fragment et des GLB, puis `--check`. Le script vérifie les identifiants, les fichiers et les champs d'adresse, et régénère uniquement `jeu/monde/interieurs_001_adresses.json`. Ce manifeste n'est pas une source artistique. Ne pas l'éditer à la main ni merger en conflit : le régénérer depuis les fragments finaux.
+- Le plan peut préciser `eclairage`: `fond`, `ambiant`, `brume` (chaînes hex), `energie` (0,1–1,2), `densite` (0–0,03), `lueur` (0–1). Garder les matériaux de la recette et les luminaires locaux. Aucun effet sur les plans historiques, sans ce champ.
+- Le joueur reste dans un seul volume avec collision dédiée et une seule banque chargée. Les adresses nouvelles ne chargent que leurs métadonnées au démarrage ; le plan complet est lu lors d'une entrée ou de la consultation de sa carte. Une recherche par nom, clé ou ID dans le menu Intérieurs évite le défilement massif ; la carte régionale et la mini-carte ne posent que des marqueurs voisins bornés.
+- Contrôler chaque livraison avec les scripts `controle_interieurs_001.gd` (géométrie, appuis, vues) et `verifier_acces_001.gd` (rue, E, M/Tab, collisions, retour). Lire les vues produites en vrai rendu isolé ; un test sans affichage ne certifie pas l'ambiance. Conserver les métriques et les limites dans le carnet de la maison.
+
+## Résultat de la première épreuve
+
+- Godot 4.8 stable, exécution locale isolée sans affichage du nouveau module sur une scène de test minimale : 105 contrôles, 0 écart, 100 requêtes comparées à la recherche exhaustive ; maximum 49 adresses examinées à un seuil sur 20 001, témoin et recherche compris environ 1 094 ms. Fixtures Python : 5/5 tests, dont le réexport des scènes nommées E/R/L, et les 38 positions extérieures historiques (ordre ancien contre porte la plus proche sur les mêmes candidats en plan, sans écart ; altitude/collision à vérifier en jeu).
+- Aucun GLB de production n'a été construit pendant cette épreuve. Les scènes réelles nécessitent encore le contrôle visuel et les tests de marche précédents ; ne pas assimiler les compteurs synthétiques à une mesure de FPS, de charge de tous les bâtiments ou de qualité graphique.
+
+Les autres plateaux utilisent les destinations de leurs propres séries : 301–308 pour les transitions, 401–441 au 003, 501+ au 004, 601+ au 005, puis 1001–3099 pour les intérieurs historiques et leurs issues. Le nouvel espace 100001–399999 ne chevauche pas ces plages. La halte locale facultative n'était pas disponible dans les intérieurs 001 et reste inchangée : aucune préférence ou ancienne sauvegarde n'est migrée.
+
+L'export miniature Windows, avec le même filtre des fichiers hors ressources, a inclus le manifeste et un fragment synthétique. Le PCK copié seul dans un répertoire neuf (aucun fichier JSON ni projet à côté) s'est lancé en mode sans écran et a lu les deux documents. Ceci vérifie le conditionnement, pas encore l'export complet du jeu.

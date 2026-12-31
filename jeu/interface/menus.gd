@@ -477,7 +477,7 @@ func _accentuer(id: int) -> void:
 			origine_plan.text="Choisis une étape pour t’y rendre."
 			return
 		if passages and passages.interieurs.numeros.has(id):
-			origine_plan.text="Intérieur    ·    E   Entrer au seuil\n"+passages.interieurs.plan_pour(id).nom
+			origine_plan.text="Intérieur    ·    E   Entrer au seuil\n"+passages.interieurs.lieux[passages.interieurs.numeros[id]].nom
 			return
 		var provenance:String=du_jeu.plateau.reseau.appuis[id][1]
 		origine_plan.text=provenance+"   ·   "+(Marche.titre(id) if region==0 else Marche.POINTS[id][0])

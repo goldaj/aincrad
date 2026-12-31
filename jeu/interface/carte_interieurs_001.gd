@@ -23,11 +23,25 @@ static func page(m:Control,sens:int) -> void:
 static func presenter(m:Control) -> void:
 	var cles:Array=m.passages.interieurs.cles
 	var n:=cles.find(m.souterrain)
-	var d:Dictionary=m.passages.interieurs.lieux[m.souterrain]
+	var d:Dictionary=m.passages.interieurs.plan_du_lieu(m.souterrain)
+	if d.is_empty():
+		m._label(m.panneau,"Plan indisponible",39,142,581,80,28,m.BLANC,m.titre)
+		return
 	var dedans:bool=m.passages.site==m.souterrain
 	m._label(m.panneau,"Intérieurs du premier plateau",36,13,469,61,34,m.BLANC,m.titre)
 	m._bouton(m.panneau,"Passages",Rect2(557,28,140,42),func():m.choisir_passage("Grotte"),false,true)
 	m._bouton(m.panneau,"Plateau 001",Rect2(708,28,144,42),func():m.region_plan(0),false,true)
+	# Accès direct : ne pas imposer des milliers de pages à parcourir.
+	var recherche:=LineEdit.new()
+	recherche.position=Vector2(864,28)
+	recherche.size=Vector2(178,42)
+	recherche.placeholder_text="N° / nom"
+	recherche.tooltip_text="Identifiant ou nom du bâtiment, puis Entrée"
+	recherche.text_submitted.connect(func(texte:String):
+		var cle:String=m.passages.interieurs.rechercher(texte)
+		if cle.is_empty(): recherche.placeholder_text="Introuvable"
+		else: ouvrir(m,cle))
+	m.panneau.add_child(recherche)
 	var premiere:=floori(n/4.)*4
 	var debut:=87 if cles.size()>4 else 39
 	var pas:=minf(303.,(914. if cles.size()>4 else 1006.)/mini(cles.size(),4))

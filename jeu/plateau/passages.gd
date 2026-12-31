@@ -162,7 +162,7 @@ func installer(app:Node3D) -> void:
 	monde=jeu.village
 	dossier="res://art/passages/"
 	name="Passages"
-	interieurs.installer(monde._json("interieurs_001"))
+	interieurs.installer(monde._json("interieurs_001"),Interieurs001.Adresses.lire_index())
 
 func actif() -> bool:
 	return not site.is_empty()

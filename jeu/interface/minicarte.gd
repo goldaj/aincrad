@@ -30,6 +30,8 @@ var cap:=0.
 var reperes:Array[Vector2]=[]
 var titres:Array[String]=[]
 var largeurs:=PackedFloat32Array()
+var nb_reperes_fixes:=0
+var cellule_interieurs:=Vector2i(2147483647,2147483647)
 
 func initialiser(plateau: Node3D, texte: Font) -> void:
 	police=texte
@@ -82,13 +84,26 @@ func _echelle() -> void:
 		titres.append(titre)
 		largeurs.append(police.get_string_size(titre,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
 
-	if passages and niveau==0:
-		for j in passages.interieurs.portes.size():
-			var fiche:Dictionary=passages.interieurs.lieux[passages.interieurs.cles[j]]
-			var nom:String=fiche.get("court",fiche.nom)
-			reperes.append(passages.interieurs.portes[j])
-			titres.append(nom)
-			largeurs.append(police.get_string_size(nom,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
+	nb_reperes_fixes=reperes.size()
+	cellule_interieurs=Vector2i(2147483647,2147483647)
+
+func _interieurs_locaux() -> void:
+	if not passages or niveau!=0 or not centre.is_finite(): return
+	var cellule:=Vector2i(floori(centre.x/16.),floori(centre.y/16.))
+	if cellule_interieurs==cellule: return
+	cellule_interieurs=cellule
+	reperes.resize(nb_reperes_fixes)
+	titres.resize(nb_reperes_fixes)
+	largeurs.resize(nb_reperes_fixes)
+	var origine:=Vector2(cellule)*16.+Vector2.ONE*8.
+	var largeur:float=PORTEES[0]+32.
+	for id:int in passages.interieurs.reperes_dans(Rect2(origine-Vector2.ONE*largeur*.5,Vector2.ONE*largeur),64):
+		var fiche:Dictionary=passages.interieurs.lieux[passages.interieurs.numeros[id]]
+		var nom:String=fiche.get("court",fiche.nom)
+		var q:Vector3=passages.interieurs.seuil(id)
+		reperes.append(Vector2(q.x,q.z))
+		titres.append(nom)
+		largeurs.append(police.get_string_size(nom,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x)
 
 func changer() -> void:
 	niveau=(niveau+1)%NOMS.size()
@@ -155,6 +170,7 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 	ici=position_xz
 	cap=direction
 	centre=Voyages.ORIGINE if niveau==2 else ici
+	_interieurs_locaux()
 	fond.cadrer(size,centre,pas,guide)
 	queue_redraw()
 

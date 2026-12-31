@@ -51,6 +51,20 @@ SCENES = {"Urbus": "urbus", "Marome": "urbus", "Bassin": "urbus", "Foret": "urbu
           "Parcs": "parcs", "Balcons": "balcons", "Rocailles": "rocailles"}
 
 
+def dossier_scene(nom, lots):
+    """Les nouvelles scènes n'exigent pas une modification du registre global.
+
+    Un nom stable et ses banques strictement associées évitent d'écraser une
+    autre livraison même lors d'un réexport d'une source .blend éditée.
+    """
+    if re.fullmatch(r"[ERL][0-9]{5}", nom) and int(nom[1:]) > 0:
+        cle = nom.lower()
+        if cle not in lots or not set(lots) <= {cle, cle + "_series"}:
+            raise ValueError(f"Banques indépendantes invalides pour {nom}")
+        return "interieurs_001"
+    return SCENES[nom]
+
+
 def surface_pierre(o,debut=0,*,trianguler=False):
     """Points d'attache sur le premier relief visible, dans le repère du lot."""
     from mathutils.bvhtree import BVHTree
@@ -125,7 +139,7 @@ def livrer(nom,identifiant,lots,centre,distance=50.,masques=("Silhouettes",)):
     """La scène garde les coordonnées de pose. Les GLB livrent la géométrie locale."""
     sortie = Path(sys.argv[sys.argv.index("--")+1]) if "--" in sys.argv else ROOT
     source = sortie/"sources/plateau"
-    if SCENES[nom] != identifiant:
+    if dossier_scene(nom, lots) != identifiant:
         raise ValueError(f"Le dossier {identifiant} ne correspond pas à {nom}")
     source.mkdir(parents=True,exist_ok=True)
     # Un seul registre dans la scène. Les retouches en mode Édition conservent
@@ -154,7 +168,7 @@ def livrer(nom,identifiant,lots,centre,distance=50.,masques=("Silhouettes",)):
 def exporter(sortie):
     scene = bpy.context.scene
     nom, banques, masques = json.loads(scene[REGISTRE])
-    art = sortie/"jeu/art"/SCENES[nom]
+    art = sortie/"jeu/art"/dossier_scene(nom, banques)
     art.mkdir(parents=True, exist_ok=True)
     for c in masques:
         bpy.data.collections[c].hide_viewport=False

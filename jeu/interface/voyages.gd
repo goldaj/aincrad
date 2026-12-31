@@ -123,10 +123,12 @@ func _repartir() -> void:
 				if prix<.01: break
 		marqueurs[id]=place
 	if not interieurs or pas>8.: return
-	for j in interieurs.portes.size():
-		var p:=localiser(interieurs.portes[j])
+	var emprise:=Rect2(centre-size*pas*.5,size*pas)
+	# Limiter les épingles aux adresses visibles et au budget d'espacement.
+	for id:int in interieurs.reperes_dans(emprise,120):
+		var q:Vector3=interieurs.seuil(id)
+		var p:=localiser(Vector2(q.x,q.z))
 		if not Rect2(Vector2.ZERO,size).grow(-8.).has_point(p): continue
-		var id:=int(interieurs.lieux[interieurs.cles[j]].id)
 		for i in 39:
 			var q:Vector2=p if i==0 else p+Vector2.from_angle(2.4*i)*(9.+7.3*sqrt(i))
 			if not Rect2(Vector2.ZERO,size).grow(-17.).has_point(q): continue
