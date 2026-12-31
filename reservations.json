@@ -1412,10 +1412,18 @@
           "refs_sha256": "89d65ab7e3648f04338388776d83b29b7963d2260b8055b450bfbb8f6966d077",
           "source_ref": "refs/heads/dot/interieurs001-metiers-17",
           "utc_ns": 1798751786650935500
+        },
+        {
+          "nonce": "2d6ace0977df43319bb274251dc7b033",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "471f1c255f06dd410dd2684da102fa5808fb9629",
+          "reason": "Reprise V2 historique, no-op exact, supports mesures, plan et Appuis byte-exacts, revue numerique favorable et 13 paires aveugles neutres; recette native requise",
+          "utc_ns": 1798752791364318600
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
+      "pin": "471f1c255f06dd410dd2684da102fa5808fb9629",
       "status": "candidate"
     },
     "e00082": {
