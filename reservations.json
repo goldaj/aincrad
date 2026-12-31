@@ -1426,11 +1426,19 @@
           "pin": "993c92f797b3a5f1580e83c028ebc7d79872b2fc",
           "reason": "Adoption reviewer-favorable assistance period V2/V5 weight and plinth only; plan byte exact, 26/28 meshes exact. Native pending.",
           "utc_ns": 1798737738604296700
+        },
+        {
+          "nonce": "c518570362e44ba3b5dade4edbc6a1ac",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "82199c29fed25198fdac5b20c5e7be04e3c15a9f",
+          "reason": "V5 publie main et dot exact: 891/891 controles natifs 76 images 313.61m; GLB et fragment source verifie, fiche integration.",
+          "utc_ns": 1798738745575695400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "993c92f797b3a5f1580e83c028ebc7d79872b2fc",
-      "status": "candidate"
+      "pin": "82199c29fed25198fdac5b20c5e7be04e3c15a9f",
+      "status": "merged"
     },
     "e00191": {
       "history": [
