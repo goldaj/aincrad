@@ -546,6 +546,20 @@ Dans cette campagne, le quatrième étage comprend une rive peu profonde avec bo
 
 [Retour aux étages](#accès-par-étage)
 
+### F220 · Clairière de halte à l'ouest du lac
+
+**Variante** · kujiratowa, *SAO de yomu meisaku bungaku sakuhin*, chapitre 10, texte japonais ciblé lu le 31 décembre 2026.<br>
+[Chapitre 10](https://syosetu.org/novel/44399/10.html)
+
+Une halte nocturne se trouve dans une forêt à l'ouest du lac central de caldeira, avec feu de camp et tronc utilisé comme siège. Un petit sentier s'enfonce dans les arbres et une ouverture du couvert laisse apparaître le sol enneigé et la lumière lunaire.
+
+**Usage proposé** — Composer une halte forestière discrète, jouant sur la transition entre sous-bois et clairière.<br>
+**Limite** — Crossover avec One Piece (titre et personnage identifiés), complète par invention l'univers du roman ; lignes 44–54, 80–82, 130 et 351–353. Aucun rapport au bois des ours établi, cap/distance du trajet non transposables ; neige circonstancielle et non climat permanent. Pas de preuve de gel du lac, d'un camp permanent ou d'une route vers Rovia. Droits non vérifiés, lien seul.
+
+**Contrôle** — [Progressive 3 · Barcarolle JP](https://booklive.jp/product/index/title_id/382778/vol_no/003) · [Fiche 004](../../etages/004.md) · [D99](../divergences.md#d99) · [D100](../divergences.md#d100).
+
+[Retour aux étages](#accès-par-étage)
+
 ## Étage 005
 
 **[Fiche et passages de référence](../../etages/005.md)** · Karluin, les mines et le dédale · connaissance du SAO initial 80 %
