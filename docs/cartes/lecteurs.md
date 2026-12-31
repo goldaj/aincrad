@@ -2166,6 +2166,15 @@ Ruelle peu fréquentée menant à une pièce d'un ancien entrepôt de la périph
 **Usage proposé** — Comparer un petit volume de travail réhabilité à la périphérie d'un centre d'échanges.<br>
 **Limite** — Aucune cote ni relation à la lande sèche F079 ; interfaces virtuelles non assimilées à des installations matérielles. Fiction alternative assistée par IA selon son auteur, licence non vérifiée.
 
+### F222 · Bourg central des artisans et mines périphériques
+
+**Variante** · 鈴神 · *Sword Art Online, Akatsuki no shinobi* (version retravaillée), [chapitre 36, passage japonais lu](https://syosetu.org/novel/8250/37.html).
+
+Ce récit crossover situe フードヴァルテン au centre d'un secteur ponctué de mines, avec une concentration d'artisans et un commerce d'armurerie exploité par un joueur. Les lignes 41–57 identifient le secteur et la fonction ; la description ne donne ni rue, bâtiment minier, distance ni relief chiffré.
+
+**Usage proposé** — Comparer une spécialisation artisanale d'un bourg desservant plusieurs sites d'extraction, comme alternative fonctionnelle au pays des pluies perdues, pas ajouter des excavations au plan validé.<br>
+**Limite** — Variante de lecteur explicitement crossover ; ni nom officiel, matériau du souterrain 001, gisement canonique, ni compatibilité avec F079/F194 démontrés. Droits non vérifiés.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 061
