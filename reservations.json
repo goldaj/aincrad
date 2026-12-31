@@ -1775,11 +1775,19 @@
           "owner": "architecture-interieurs",
           "reason": "Atelier de cachets d\u00e9coratifs fictifs, cire et matrices artisanales, foyer Cite8, deux niveaux; finition renforc\u00e9e",
           "utc_ns": 1798727630398562500
+        },
+        {
+          "nonce": "8f2e95d083be49bfb1f0e57949d8509f",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "9bed7db7f2ac2e5f084e90f36aad4b4f717d90bf",
+          "reason": "V4 exact preflight 25 views, CPU day/night/closeups; native QA and independent review pending",
+          "utc_ns": 1798728898549524600
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "9bed7db7f2ac2e5f084e90f36aad4b4f717d90bf",
+      "status": "candidate"
     },
     "l0001": {
       "history": [
