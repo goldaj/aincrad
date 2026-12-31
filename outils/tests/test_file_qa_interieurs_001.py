@@ -45,6 +45,14 @@ class FileQA(unittest.TestCase):
             (dest/"2-e00003-vue.png").write_bytes(image())
         qa.recu_phase(self.out,self.plan,self.phase,"debut",code,provenance,1.2)
 
+    def test_captures_niveaux_requises_pour_plan_superpose(self):
+        plan={"id":100008,"superpose":True,"pieces":[[0,0,1,1,0],[0,0,1,1,3.77],[0,0,1,1,7.035],[1,1,1,1,3.77]]}
+        self.assertEqual(qa.captures_niveaux(plan),{"plan_niveau_0","plan_niveau_1","plan_niveau_2"})
+        plan["superpose"]=False
+        self.assertEqual(qa.captures_niveaux(plan),set())
+        plan.update(id=1005,superpose=True)
+        self.assertEqual(qa.captures_niveaux(plan),set())
+
     def test_commandes_separees_et_integrales(self):
         self.assertEqual(len(self.phases),8)
         self.assertEqual(len(set(p["dossier"] for p in self.phases)),8)
@@ -126,6 +134,11 @@ class FileQA(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 with qa.verrou(self.out): pass
         self.assertFalse((self.out/"execution.lock").exists())
+
+    def test_refus_compteurs_niveaux_manquants(self):
+        self.phase["niveaux"]= [0,1]
+        self.produire()
+        self.assertIn("compteurs de niveaux absents ou ambigus",qa.bilan_phase(self.out,self.phase)["motifs"])
 
     def test_sans_recu_aucune_validation(self):
         self.assertEqual(qa.bilan_phase(self.out,self.phase)["statut"],"incomplet")

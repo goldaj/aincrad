@@ -482,6 +482,41 @@ func controle_vent(d:Dictionary) -> void:
 	if d.has("moulin"): controle(is_equal_approx(roue,angle+bati.dephasage(d.moulin)),"transmission de la phase au rouet")
 	bati.options.vent=vent
 
+# Album des niveaux superposés : même plan réel que le menu joueur,
+# sélectionner une station du niveau si elle existe, sans déplacer le joueur.
+func captures_niveaux(d:Dictionary) -> void:
+	if int(d.id)<100001 or not d.get("superpose",false): return
+	var carte:Control=m.carte
+	var ancien_y:float=carte.altitude
+	var ancien_accent:int=carte.accent
+	var niveaux:=PlansInterieurs.niveaux_plan(d)
+	for i in niveaux.size():
+		var h:float=niveaux[i]
+		var station:=-1
+		for k in d.stations.size():
+			var a:Array=d.stations[k]
+			if absf((float(a[3]) if a.size()>3 else 0.)-h)<.04:
+				station=k
+				break
+		if station>=0:
+			PlansInterieurs.selection(carte,station)
+		else:
+			carte.altitude=h
+			carte.accent=-1
+			carte.queue_redraw()
+		controle(PlansInterieurs.niveau_proche(niveaux,carte.altitude)==i,"plan du niveau "+str(i))
+		var visibles:=0
+		var attendues:=0
+		for a:Array in d.volees:
+			if PlansInterieurs.volee_visible(d,a,carte.altitude): visibles+=1
+			if h>=minf(float(a[1]),float(a[4]))-.04 and h<=maxf(float(a[1]),float(a[4]))+.04: attendues+=1
+		controle(visibles==attendues,"volées visibles au niveau "+str(i))
+		print("PLAN_NIVEAU ",vu," ",i," ",snappedf(h,.001),"m ",visibles," volées")
+		await capture("plan_niveau_"+str(i))
+	carte.altitude=ancien_y
+	carte.accent=ancien_accent
+	carte.queue_redraw()
+
 func etudier(cle:String,d:Dictionary) -> void:
 	var id:=int(d.id)
 	jeu._menu("plan")
@@ -539,6 +574,7 @@ func etudier(cle:String,d:Dictionary) -> void:
 	await process_frame
 	controle(m.souterrain==cle and m.reperes.has(id) and m.carte.plan.id==id,"carte de l’intérieur")
 	await capture("plan")
+	await captures_niveaux(d)
 	m.onglet_carte(1)
 	m.onglet_carte(-1)
 	controle(m.souterrain==cle and m.reperes.has(id),"changement d’onglet")

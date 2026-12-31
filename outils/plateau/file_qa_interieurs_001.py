@@ -106,6 +106,13 @@ def empreintes(repo, keys):
     return {p.as_posix(): sha256(repo / p) for p in sorted(chemins)}
 
 
+def captures_niveaux(plan):
+    if int(plan.get("id", 0)) < 100001 or not plan.get("superpose", False):
+        return set()
+    niveaux = {float(a[4]) if len(a)>4 else 0. for a in plan["pieces"]}
+    return {f"plan_niveau_{i}" for i in range(len(niveaux))}
+
+
 def verifier_preconditions(repo, keys):
     if not keys or len(set(keys)) != len(keys):
         raise ValueError("Fournir au moins une clef unique")
@@ -148,7 +155,8 @@ def commandes(repo, godot, sortie, keys, captures):
             if script == ACCES:
                 args.append("--clavier")
             phases.append({"cle": key, "phase": nom, "script": script, "commande": args,
-                           "dossier": f"{key}/{nom}", "captures": captures[key] if soir is not None else []})
+                           "dossier": f"{key}/{nom}", "captures": captures[key] if soir is not None else [],
+                           "niveaux": sorted(int(v.rsplit("_",1)[-1]) for v in captures[key] if v.startswith("plan_niveau_")) if script==ACCES else []})
     return phases
 
 
@@ -250,6 +258,11 @@ def bilan_phase(sortie, phase, *, verifie_empreintes=True):
             res["motifs"].append("erreur moteur signalée")
         if phase["script"] == ACCES and not re.search(r"(?m)^Seuil " + re.escape(phase["cle"]) + r"\s", stdout):
             res["motifs"].append("preuve du trajet de cette maison absente")
+        if phase.get("niveaux"):
+            niveaux = re.findall(r"(?m)^PLAN_NIVEAU " + re.escape(phase["cle"]) + r" (\d+) (-?[\d.]+)m (\d+) vol.es\s*$", stdout)
+            res["niveaux"] = [{"niveau":int(i),"altitude":float(h),"volees":int(n)} for i,h,n in niveaux]
+            if sorted(int(i) for i,_,_ in niveaux) != phase["niveaux"]:
+                res["motifs"].append("compteurs de niveaux absents ou ambigus")
     for vue in phase["captures"]:
         nom = "2-" + phase["cle"] + "-" + vue + ".png"
         p = rep / "captures" / nom
