@@ -1465,11 +1465,19 @@
           "owner": "atelier-potions",
           "reason": "Dry-run confirmed active non-published address",
           "utc_ns": 1798721658058763338
+        },
+        {
+          "nonce": "2d5a8592f0874d829f5a65fc49ad4410",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "0178a0f2ced3c47efea5b243df589b041dca75fa",
+          "reason": "V8 CPU and independent A/B; exact GLB and plan checks, awaiting native QA",
+          "utc_ns": 1798723419997640000
         }
       ],
       "owner": "atelier-potions",
-      "pin": null,
-      "status": "reserved"
+      "pin": "0178a0f2ced3c47efea5b243df589b041dca75fa",
+      "status": "candidate"
     },
     "e03468": {
       "history": [
