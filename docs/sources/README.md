@@ -769,3 +769,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **ANAKEW003/ANAMAC003** — [Zumfut, comparaison de perception](../../etages/003.md#après-examen-des-sources-et-des-cartes-de-fans) : ouvrages réels à hauteur de cimes, vue latérale de Kew et vue axiale NParks ; liens exacts directement dans la fiche. Ancien PDF NParks redirige, remplacé par le lien institutionnel actuel. **2433 sources /2249 URL**, aucun ajout canonique.
+
+**SCHINTTW22** — [Entretien de production d'Aria/Scherzo](films-decors.md#aria--pluie-et-intention-de-mise-en-scène-entretien-de-2022), publié le 8 novembre 2022 : rôle dramatique de la pluie dans le premier film, sans nouvelle localisation ni donnée climatologique. **2434 sources /2250 URL.**

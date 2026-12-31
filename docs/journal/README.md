@@ -2732,3 +2732,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Utilisateur** - Conserver les travaux interrompus sur leurs branches, réunir les trois chantiers dans `main`, vérifier un nouvel exécutable Windows, puis resynchroniser les branches avec la version intégrée.
 - **Assistant** - Sauvegarder 111 fichiers de travail avant fusion ; intégrer aussi le raccord `essais/005-raccord`. Préserver les deux sections de référence concurrentes des passages. Export 0.8.0 et [227 contrôles réussis, zéro écart](../plateau/essais.md#intégration-windows-080--31-décembre-2026). Les tests n'établissent ni une validation artistique complète, ni une diffusion publique de l'exécutable.
+
+- **31 décembre 2026 · Progressive et production** — [SCHINTTW22](../sources/films-decors.md#aria--pluie-et-intention-de-mise-en-scène-entretien-de-2022) : six réponses de l'entretien Kono/Toya lues en chinois traditionnel, images non examinées. La pluie d'Aria relève aussi de la mise en scène ; aucune fréquence, localisation, cote ou décision changée. Fiche 001 complétée dans le contexte. **2434 sources /2250 URL.**
