@@ -947,11 +947,31 @@
           "pin": "df5da2f941e85b37108beb397624ace1185117f2",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058537021
+        },
+        {
+          "asset_sha256": "5d114aa1dcd30941f9213f6d200890f0fe06166a0ce5b6ccca7ce40e10c107ec",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "a8c8cb987d89ba1fbb638e9abb3070d8f25da195ff1259eadee02ae8eb809c48",
+          "inventory_source_commit": "3217cceeaed437bc92630b638429c1f4e25bff74",
+          "inventory_summary_sha256": "e65adeba4dd9072ed57adb09875edc2aab6cb53716a942936a550bfab07ff504",
+          "main_pin": "e4f6b420ed9b2776d183fd6e4de5884f5bde5e5a",
+          "nonce": "1a19010f5467461a842a1d24535d87c3",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "df5da2f941e85b37108beb397624ace1185117f2",
+          "plan_sha256": "e7e6620e55f2b17226337128cdc7a3b31d22762cd96897aff70cf6c45d4e6ae6",
+          "prior_candidate_pin": "df5da2f941e85b37108beb397624ace1185117f2",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "6e3d82ed281c61df78427f96117ad14c18b65244",
+          "reason": "Reprise historique E47 coordonnee, supports et fermetures localises mesures, Appuis et plan exacts a conserver; validation native obligatoire.",
+          "refs_sha256": "e28f419f8ac24daf1b359e52b2cdf7460393338b338542d537e394008f28ae15",
+          "source_ref": "refs/heads/dot/interieurs001-residentiel-11",
+          "utc_ns": 1798749688827237300
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "df5da2f941e85b37108beb397624ace1185117f2",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00049": {
       "history": [
