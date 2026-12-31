@@ -303,6 +303,84 @@ def ranger(d,x,z,y,w,a,compact=False):
             pos=(x+u*cos(a)-.050*sin(a),y+debut-appui+.003,z+u*sin(a)+.050*cos(a))
             if arg is None:d.serie(nom,pos,a,f)
             else:d.serie(nom,pos,a,f,arg)
+def plan_lutherie(m,mode):
+    # Planche d'atelier ouvragée : contours de moules et repères sans texte.
+    w=2.28 if mode==0 else 1.50;h=1.13 if mode==0 else .72
+    m.taille_douce((0,0,-.045),(w,h,.11),NOYER,BOIS,coupe=.035)
+    cadre(m,0,0,.03,w-.11,h-.09,.065,DORURE,profondeur=.032)
+    m.taille_douce((0,0,.019),(w-.20,h-.18,.028),LIN,ÉTOFFE,coupe=.015)
+    if mode==0:
+        for i,(cont,xx) in enumerate(((contour_luth(m,1.07),-.57),(contour_viole(1.05),.45))):
+            cy=sum(y for x,y in cont)/len(cont)
+            pts=[(x+xx,y-cy,.045) for x,y in cont]
+            m.courbe(pts+pts[:1],.012,ACAJOU,BOIS,7)
+            m.courbe([(xx,-.38,.05),(xx,.37,.05)],.007,ARDOISE,BOIS,5)
+            for k in range(3):
+                y=-.26+.26*k
+                m.courbe([(xx-.32,y,.052),(xx+.32,y,.052)],.006,ARDOISE,BOIS,5)
+            m.courbe([(xx-.09,.14,.054),(xx+.09,.14,.054)],.01,DORURE,LAITON,5)
+            m.courbe([(xx-.07,-.20,.053),(xx+.07,-.20,.053)],.012,NOYER,BOIS,5)
+        for k in range(7):
+            x=-.94+k*.28
+            m.courbe([(x,-.43,.048),(x,-.37,.048)],.007,NOYER,BOIS,5)
+    else:
+        # Deux sections incurvées et trois petits profils de bois.
+        for j in range(3):
+            x=-.46+j*.46
+            pts=[(x+.16*cos(a),.04+.21*sin(a),.054) for a in (tau*i/20 for i in range(20))]
+            m.courbe(pts+pts[:1],.018,ACAJOU if j%2 else DORURE,BOIS,7)
+            m.courbe([(x-.14,-.27,.05),(x+.14,-.27,.05)],.007,NOYER,BOIS,5)
+            m.courbe([(x,-.22,.05),(x,.25,.05)],.005,ARDOISE,BOIS,5)
+
+def eclisses_mur(m,mode):
+    # Petits échantillons de bois courbé sur plaque en bois sombre.
+    m.taille_douce((0,0,-.045),(1.54,.70,.11),NOYER,BOIS,coupe=.035)
+    cadre(m,0,0,.035,1.46,.63,.055,ERABLE,profondeur=.035)
+    for i in range(4):
+        x=-.51+i*.34
+        pts=[(x+.08*sin(j*.47+i*.3),-.22+j*.038,.12+.03*cos(j*.4)) for j in range(12)]
+        m.courbe(pts,.039,(EPICEA,ACAJOU,ERABLE,NOYER)[(i+mode)%4],BOIS,7,lisser=True)
+        for y in (-.22,.20):m.boule((x,y,.06),(.038,.031,.023),DORURE,LAITON,8,4)
+
+def chevet(m,mode=0):
+    m.taille_douce((0,.24,0),(.72,.48,.61),NOYER,BOIS,coupe=.042)
+    m.taille_douce((0,.51,0),(.80,.10,.67),ERABLE,BOIS,coupe=.043)
+    cadre(m,0,.29,.315,.59,.32,.045,ACAJOU,profondeur=.035)
+    m.boule((0,.29,.352),(.058,.024,.024),DORURE,LAITON,10,5)
+    m.taille_douce((-.19,.615,-.04),(.24,.11,.24),PRUNE,ÉTOFFE,coupe=.045)
+    with m.repere(.04,.56,-.11):profil(m,[(0,.11),(.035,.12),(.18,.10),(.22,.047),(.31,.055)],"b8a09b",ÉMAIL,16)
+    # La petite coupe est posée sur le plateau à droite, distincte du vase.
+    with m.repere(.17,.56,.11):
+        profil(m,[(0,.065),(.042,.10),(.10,.12),(.12,.115)],"c8b699",ÉMAIL,16)
+
+def meuble_linge(m,mode=0):
+    # Cabinet bas ouvert, serviettes pliées et tiroir, usage domestique.
+    m.taille_douce((0,.81,-.29),(1.46,1.62,.10),NOYER,BOIS,coupe=.04)
+    for x in (-.69,.69):m.taille_douce((x,.81,0),(.13,1.62,.65),ERABLE,BOIS,coupe=.025)
+    for h in (.18,.71,1.18,1.59):
+        m.taille_douce((0,h,0),(1.42,.09,.69),ERABLE,BOIS,coupe=.028)
+    m.taille_douce((0,.38,.01),(1.32,.32,.61),ACAJOU,BOIS,coupe=.035)
+    m.boule((0,.40,.34),(.061,.026,.026),DORURE,LAITON,10,5)
+    for j in range(2):
+        for k in range(2):
+            x=(k-.5)*.57;y=(.76,1.23)[j]
+            for i in range(3):
+                m.taille_douce((x,y+i*.09+.044,.035),(.49,.086,.48),(LIN,PRUNE,"c9b9a2")[i],ÉTOFFE,coupe=.025)
+    m.taille_douce((0,1.67,.02),(1.54,.10,.74),NOYER,BOIS,coupe=.044)
+
+def lavabo(m,mode=0):
+    for x in (-.46,.46):
+        for z in (-.21,.21):m.poutre((x,.035,z),(x,.84,z),.095,ERABLE,BOIS)
+    m.taille_douce((0,.81,0),(1.16,.13,.69),NOYER,BOIS,coupe=.053)
+    m.taille_douce((0,.37,0),(1.05,.075,.57),ERABLE,BOIS,coupe=.025)
+    with m.repere(-.18,.88,.03):
+        profil(m,[(0,.14),(.025,.19),(.115,.24),(.16,.24),(.16,.20),(.10,.18),(.04,.11)],"c4c6bf",ÉMAIL,20,boucher=False)
+    with m.repere(.35,.88,-.09):
+        profil(m,[(0,.10),(.035,.14),(.18,.13),(.23,.075),(.34,.071),(.36,.09)],"b4b1a2",ÉMAIL,16)
+    with m.repere(.22,.415,.04):
+        m.taille_douce((0,.04,0),(.45,.08,.42),PRUNE,ÉTOFFE,coupe=.025)
+        m.taille_douce((0,.125,0),(.43,.079,.40),LIN,ÉTOFFE,coupe=.025)
+
 def construit():
     d=Interieur(100010,"Atelier des Éclisses","Porte du luthier",SEUIL,DEHORS,ambiance="boutique",recul=2.53)
     d.plan.update(court="Luthier",superpose=True,largeur_entree=.97,largeur_sortie=.97,portee=3.5,accueil=1.63,regard=-.02,
@@ -345,22 +423,22 @@ def construit():
 
     # Galerie avant ; bois clair, médaillons et instruments modelés comme objets.
     m=d.lot("ComptoirEclisses","Vente")
-    with place(d,m,-3.95,-1.75,0,3.36,1.10,1.09):
+    with place(d,m,-3.95,-1.75,0,3.36,1.10,1.09,pi):
         presentoir(m)
         for i in range(3):
             u=(i-1)*1.01
             with m.repere(u,1.09,-.02):chevalet(m,i)
-    d.serie("LuthG",(-4.96,1.314,-1.745),0,luth,1)
-    d.serie("VioleG",(-3.95,1.324,-1.745),0,viole,1)
-    d.serie("Cithare",(-2.94,1.303,-1.745),0,cithare)
-    with place(d,m,4.52,-2.13,0,3.36,1.10,1.09):
+    d.serie("LuthG",(-4.96,1.314,-1.755),pi,luth,1)
+    d.serie("VioleG",(-3.95,1.324,-1.755),pi,viole,1)
+    d.serie("Cithare",(-2.94,1.303,-1.755),pi,cithare)
+    with place(d,m,4.52,-2.13,0,3.36,1.10,1.09,pi):
         presentoir(m)
         with m.repere(-1.01,1.09,0):tapis_harpe(m)
         for i in (1,2):
             with m.repere((i-1)*1.01,1.09,0):chevalet(m,1)
-    d.serie("HarpeSalle",(3.51,1.130,-2.13),.14,harpe)
-    d.serie("LuthP",(4.52,1.320,-2.105),0,luth,0)
-    d.serie("VioleP",(5.53,1.328,-2.105),0,viole,0)
+    d.serie("HarpeSalle",(5.53,1.130,-2.13),pi+.14,harpe)
+    d.serie("LuthP",(4.52,1.320,-2.155),pi,luth,0)
+    d.serie("VioleP",(3.51,1.328,-2.155),pi,viole,0)
     ranger(d,-7.40,-1.83,0,3.10,-pi/2)
     ranger(d,7.40,-4.45,0,3.23,pi/2)
     ranger(d,4.9,-10.51,0,3.28,0)
@@ -391,17 +469,34 @@ def construit():
     with place(d,b,-4.31,-7.36,H0,1.60,.84,.80):coffre_instrument(b)
     # Haut : espace privé du maître, poches de lumière, pas de musique jouée.
     h=d.lot("LogisDuLuthier","Mobilier domestique")
-    with place(d,h,-6.3,-4.7,H2,2.16,1.02,1.57,pi/2):lit_niche(h)
+    with place(d,h,-6.3,-4.7,H2,2.16,1.02,1.57,-pi/2):lit_niche(h)
     with place(d,h,-6.49,-1.28,H2,1.62,.86,.80):coffre_instrument(h)
     with place(d,h,4.55,-6.1,H2,1.67,.88,1.03):table_lecture(h)
     with place(d,h,4.55,-5.15,H2,.60,.60,.58):tabouret(h)
-    with place(d,h,6.52,-2.48,H2,1.62,.86,.80):coffre_instrument(h)
+    # Le coffre de voyage laisse place au meuble à linge.
     with place(d,h,6.38,-9.53,H2,1.62,.86,.80):coffre_instrument(h)
     ranger(d,7.40,-5.75,H2,3.12,pi/2,compact=True)
     with place(d,h,-2.73,-2.24,H2,3.36,1.10,1.09):
         presentoir(h)
         with h.repere(0,1.09,0):tapis_harpe(h)
     d.serie("HarpeSalle",(-2.73,H2+1.130,-2.24),0,harpe)
+    # Nouveaux objets domestiques indépendants pour contrôle des poses et des voies.
+    def maison_serie(nom,fn,mode,x,z,y,w,p,h,a=0.):
+        d.serie(nom,(x,y,z),a,fn,mode)
+        c,s=abs(cos(a)),abs(sin(a))
+        d.bloc((x,y+h*.5,z),(w*c+p*s,h,w*s+p*c))
+    maison_serie("ChevetEclisses",chevet,0,-6.32,-3.04,H2,.82,.70,.89,-pi/2)
+    maison_serie("MeubleLingeEclisses",meuble_linge,0,6.52,-2.48,H2,1.56,.76,1.74,pi/2)
+    maison_serie("LavaboEclisses",lavabo,0,-6.70,-7.95,H2,1.19,.73,1.25,-pi/2)
+    # Panneaux fixés juste en avant de la volée : la décoration est tangentielle,
+    # non un nouvel obstacle dans le chemin au seuil.
+    d.serie("PlanMouleMural0",(-1.25,1.24,-4.54),0,plan_lutherie,0)
+    d.serie("PlanMouleMural1",(-3.63,.65,-4.54),0,plan_lutherie,1)
+    d.serie("EclissesMurales0",(.38,2.28,-4.57),0,eclisses_mur,0)
+    # Logis : trois panneaux bas, au-dessous des aisseliers et hors baies.
+    for x,z,a,k in [(-7.72,-4.70,-pi/2,1),(-7.72,-7.1,-pi/2,0),(-2.52,-10.90,0,1),(3.50,-10.90,0,0)]:
+        d.serie("EclissesMurales"+str(k),(x,H2+1.43,z),a,eclisses_mur,k)
+    d.serie("PlanMouleMural1",(6.3,H2+1.45,-.36),pi,plan_lutherie,1)
     # Incrustation de parquet au seuil et panneaux sculptés.
     t=d.lot("OrnementsEclisses","Ornements")
     x,z=0,-2.44
@@ -410,6 +505,13 @@ def construit():
             q=z-1.125+i*.23
             with t.repere(x+s*.50,.016,q,s*pi/4):
                 t.bloc((0,0,0),(.12,.015,.29),melange(ACAJOU,.93+.05*(i%3)),BOIS)
+    # Tapis tissé près de la couche, affleurant le parquet.
+    t.taille_douce((-4.88,H2+.017,-4.70),(1.28,.028,2.45),PRUNE,ÉTOFFE,coupe=.014)
+    for side in (-1,1):
+        for j in range(7):
+            z=-5.68+j*.33
+            with t.repere(-4.88+side*.48,H2+.034,z,side*pi/4):
+                t.bloc((0,0,0),(.12,.012,.16),LIN if j%2 else DORURE,ÉTOFFE)
     for y,h,locs in [(0,H0,[(-4.0,-2.26),(3.8,-1.5),(-6.5,-5.5),(3.4,-5.3),(-3.6,-8.8),(4.5,-8.0)]),
       (H0,H,[(-3.0,-2.7),(4.2,-3.3),(-4.0,-7.45),(3.0,-8.4),(6.6,-8.0)]),
       (H2,H,[(-4.4,-2.8),(3.7,-2.7),(-5.2,-5.7),(4.2,-7.0)])]:
@@ -424,7 +526,7 @@ def construit():
          ("Volée haute",2.62,-8.75,H0),("Palier haut",-5.65,-8.75,H2),("Lit",-4.9,-4.7,H2),("Lecture",3.13,-6.1,H2),("Harpe en réserve",-2.73,-3.55,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for n,p,q,fov in [
-        ("arrivee",(0,1.67,-1.63),(-.7,1.25,-5.5),66),
+        ("arrivee",(0,1.67,-1.63),(.25,1.38,-4.82),72),
         ("luths",(-3.95,1.67,-3.20),(-3.95,1.6,-1.75),65),
         ("harpe",(4.52,1.67,-3.57),(4.52,1.55,-2.13),65),
         ("galerie",(6.11,1.67,-4.28),(7.38,1.55,-4.45),62),
@@ -434,8 +536,8 @@ def construit():
         ("bois",(-5.98,H0+1.67,-2.47),(-7.40,H0+1.3,-2.47),58),
         ("gabarits",(4.69,H0+1.67,-4.45),(4.69,H0+1.19,-3.15),62),
         ("escalier2",(2.62,H0+1.67,-8.75),(-1.5,H0+2.0,-8.75),60),
-        ("palier2",(-5.65,H2+1.67,-8.75),(-5.9,H2+1.0,-4.7),64),
-        ("lit",(-4.9,H2+1.67,-4.7),(-6.3,H2+.9,-4.7),60),
+        ("palier2",(-5.65,H2+1.67,-8.75),(-6.3,H2+1.18,-4.9),66),
+        ("lit",(-4.9,H2+1.67,-4.7),(-6.3,H2+.86,-4.50),65),
         ("lecture",(3.13,H2+1.67,-6.1),(4.55,H2+.95,-6.1),62),
         ("reserve",(-2.73,H2+1.67,-3.55),(-2.73,H2+1.9,-2.24),60)]:
         d.vue(n,p,q,fov)
@@ -468,7 +570,7 @@ def main():
     verifier_surfaces(sortie/"jeu/art/interieurs_001"/f"{CLE}.glb")
     fichier=sortie/"jeu/monde/interieurs_001_additions"/f"{CLE}.json"
     fichier.parent.mkdir(parents=True,exist_ok=True)
-    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
     print(CLE,len(objets),"lots",sum(len(l.faces) for l in d.lots.values()),"faces",flush=True)
 
 if __name__=="__main__":main()
