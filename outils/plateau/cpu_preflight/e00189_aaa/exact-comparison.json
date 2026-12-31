@@ -1,0 +1,49 @@
+{
+  "ray_count": 325,
+  "same_first_mesh": 325,
+  "same_mesh_and_distance_under_tolerance": 323,
+  "tolerance_m": 0.001,
+  "max_in_tolerance_error_m": 0.00043392181396395557,
+  "differences": [
+    {
+      "view": "detail-lit-bas",
+      "native": {
+        "distance_m": 1.26413118839264,
+        "mesh": "CouchettesRelevesTroisOccupants_0__0",
+        "sample": [
+          0.0,
+          -0.8
+        ]
+      },
+      "proxy": {
+        "sample": [
+          0.0,
+          -0.8
+        ],
+        "distance_m": 1.310501217842102,
+        "mesh": "CouchettesRelevesTroisOccupants_0__0"
+      },
+      "distance_error_m": 0.046370029449462
+    },
+    {
+      "view": "detail-lit-bas",
+      "native": {
+        "distance_m": 1.45297694206238,
+        "mesh": "CouchettesRelevesTroisOccupants_0__0",
+        "sample": [
+          0.0,
+          -0.4
+        ]
+      },
+      "proxy": {
+        "sample": [
+          0.0,
+          -0.4
+        ],
+        "distance_m": 1.5904722213745117,
+        "mesh": "CouchettesRelevesTroisOccupants_0__0"
+      },
+      "distance_error_m": 0.1374952793121318
+    }
+  ]
+}

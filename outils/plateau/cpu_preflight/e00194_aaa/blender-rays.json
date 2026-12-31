@@ -1,0 +1,1202 @@
+{
+  "tag": "e00194-aaa",
+  "plan_id": 100194,
+  "plan_sha256": "d7e154727d78b99ce3256efb0cbda00d452e25e911e17f9bc023d08866ec2741",
+  "glb_sha256": "52d3199f2e376f82abe5deb0238d53d60fa1c9cae826dbec49c1bb08f22b7901",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 1,
+  "seed": 42,
+  "lots": 48,
+  "visible_lots": 47,
+  "collider_lots_hidden": 1,
+  "visible_instances": 86,
+  "series_transform_verified": 86,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 359522,
+  "setup_s": 1.252937571000075,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "registre_detail",
+      "plan_pose": [
+        4.05,
+        1.67,
+        -1.94,
+        3.33,
+        1.25,
+        -3.45,
+        38,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.597483515739441,
+          "mesh": "SerieComptoirGardiens_0__0"
+        },
+        "mesh_hits": {
+          "SerieComptoirGardiens_0__0": 12,
+          "Sols_0__0": 3,
+          "Boiseries_0__0": 2,
+          "SerieBancAttenteB_0__0": 2,
+          "Degres_0__0": 2,
+          "SerieCroiseeGardiens00Depoli_0__4": 1,
+          "Pans_0__0": 2,
+          "SeriePanneauFlancGardiens_0__0": 1
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 1.6320198774337769,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.242188811302185,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.117112636566162,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.1478168964385986,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.2460570335388184,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.6364017724990845,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.5521584749221802,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.472294569015503,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.5201160907745361,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.6364021301269531,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 7.651371002197266,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 1.6820571422576904,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.597483515739441,
+            "mesh": "SerieComptoirGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 7.060684680938721,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 7.636281490325928,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 16.87199592590332,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 5.74930477142334,
+            "mesh": "SerieBancAttenteB_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 4.914898872375488,
+            "mesh": "SerieBancAttenteB_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 8.562395095825195,
+            "mesh": "Degres_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 10.554210662841797,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 16.92218017578125,
+            "mesh": "SerieCroiseeGardiens00Depoli_0__4"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 13.555606842041016,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 8.982114791870117,
+            "mesh": "SeriePanneauFlancGardiens_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 8.529922485351562,
+            "mesh": "Degres_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 10.56732177734375,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "moulures_detail",
+      "plan_pose": [
+        -7.65,
+        1.67,
+        -4.96,
+        -8.04,
+        1.21,
+        -6.36,
+        39,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.3334521055221558,
+          "mesh": "SerieTableTailleur_0__0"
+        },
+        "mesh_hits": {
+          "SerieTableTailleur_0__0": 15,
+          "SeriePorteJarresA_0__0": 4,
+          "Boiseries_0__0": 3,
+          "SerieCroiseeGardiens00Depoli_0__4": 2,
+          "Pans_0__0": 1
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 1.387436866760254,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.1808578968048096,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.1268621683120728,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.1594643592834473,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.2521889209747314,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.6019032001495361,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.4774411916732788,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.3914315700531006,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.4774413108825684,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.3926455974578857,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 1.7439794540405273,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 1.6551647186279297,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.3334521055221558,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 2.1187243461608887,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 1.3207091093063354,
+            "mesh": "SerieTableTailleur_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 3.4185283184051514,
+            "mesh": "SeriePorteJarresA_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 4.871860504150391,
+            "mesh": "SeriePorteJarresA_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 7.875971794128418,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 7.583069324493408,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 7.714358329772949,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 3.74276065826416,
+            "mesh": "SeriePorteJarresA_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 4.784501075744629,
+            "mesh": "SeriePorteJarresA_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 7.767379283905029,
+            "mesh": "SerieCroiseeGardiens00Depoli_0__4"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 7.687282085418701,
+            "mesh": "SerieCroiseeGardiens00Depoli_0__4"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 7.671400547027588,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "outils",
+      "plan_pose": [
+        -8.2,
+        1.67,
+        -1.23,
+        -8.74,
+        1.18,
+        -2.29,
+        75,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.4261667728424072,
+          "mesh": "SeriePanneauOutils_0__0"
+        },
+        "mesh_hits": {
+          "Sols_0__0": 5,
+          "SeriePanneauOutils_0__0": 14,
+          "Boiseries_0__0": 3,
+          "Pans_0__0": 1,
+          "SerieCroiseeGardiens01Depoli_0__2": 2
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 2.821502923965454,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 2.278517961502075,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 2.0660502910614014,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 2.278517484664917,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.3009322881698608,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 3.378838539123535,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 2.964374303817749,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.2571794986724854,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.4329670667648315,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.1670689582824707,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 3.127063274383545,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 3.7636797428131104,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.4261667728424072,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 1.2491357326507568,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 1.3183304071426392,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 3.1955716609954834,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 3.8212387561798096,
+            "mesh": "SerieCroiseeGardiens01Depoli_0__2"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 1.3243974447250366,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 0.9580202102661133,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 1.2478538751602173,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 3.196861982345581,
+            "mesh": "SerieCroiseeGardiens01Depoli_0__2"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 1.8061869144439697,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 1.3357093334197998,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 1.1879990100860596,
+            "mesh": "SeriePanneauOutils_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 1.2325762510299683,
+            "mesh": "SeriePanneauOutils_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "couple",
+      "plan_pose": [
+        5.0,
+        8.79370995,
+        -5.02,
+        7.1,
+        8.07370995,
+        -6.1,
+        72,
+        2
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 2.841825008392334,
+          "mesh": "SerieLitCouple_0__0"
+        },
+        "mesh_hits": {
+          "Sols_0__0": 6,
+          "SerieLitCouple_0__0": 6,
+          "Boiseries_0__0": 5,
+          "Pans_0__0": 5,
+          "SerieCroiseeGardiens21Depoli_0__1": 1,
+          "Solives_0__0": 2
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 3.0558199882507324,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 2.4958925247192383,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 2.2788796424865723,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.5314151048660278,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 3.0558199882507324,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 4.300955772399902,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 2.4122750759124756,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.6372612714767456,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.6929874420166016,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 4.300955772399902,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 7.814363479614258,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 2.3136816024780273,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 2.841825008392334,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 6.359437465667725,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 6.730059623718262,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 7.870725154876709,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 9.299372673034668,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 7.034323692321777,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 6.2560834884643555,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 6.70221471786499,
+            "mesh": "SerieCroiseeGardiens21Depoli_0__1"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 8.02859115600586,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 6.282597541809082,
+            "mesh": "Solives_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 6.4946441650390625,
+            "mesh": "Solives_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 6.338240146636963,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 6.581892967224121,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chevet_couple",
+      "plan_pose": [
+        5.95,
+        8.79370995,
+        -7.5,
+        7.1,
+        8.173709950000001,
+        -7.5,
+        56,
+        2
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.0252751111984253,
+          "mesh": "SerieChevetCouple_0__0"
+        },
+        "mesh_hits": {
+          "Sols_0__0": 7,
+          "SerieChevetCouple_0__0": 3,
+          "SerieLitCouple_0__0": 6,
+          "SerieBuffetRepas_0__0": 3,
+          "Boiseries_0__0": 2,
+          "Pans_0__0": 3,
+          "SerieCroiseeGardiens21Depoli_0__1": 1
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 2.60427188873291,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 2.263336420059204,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.1934566497802734,
+            "mesh": "SerieChevetCouple_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 2.263336181640625,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.0854620933532715,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 3.209066867828369,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 2.750784158706665,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.2525649070739746,
+            "mesh": "SerieChevetCouple_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.7390474081039429,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.0425969362258911,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 4.411991596221924,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 3.762226104736328,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.0252751111984253,
+            "mesh": "SerieChevetCouple_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 1.9374330043792725,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 1.0818202495574951,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 5.0157952308654785,
+            "mesh": "SerieBuffetRepas_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 4.278941631317139,
+            "mesh": "SerieBuffetRepas_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 5.463222026824951,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 1.787410020828247,
+            "mesh": "SerieLitCouple_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 6.795299053192139,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 6.490653991699219,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 4.364948272705078,
+            "mesh": "SerieBuffetRepas_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 5.327667236328125,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 5.640937328338623,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 6.655214309692383,
+            "mesh": "SerieCroiseeGardiens21Depoli_0__1"
+          }
+        ]
+      }
+    }
+  ]
+}

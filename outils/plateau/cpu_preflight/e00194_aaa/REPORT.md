@@ -1,0 +1,2 @@
+# E194 5 macros CPU exactes
+Registre ouvert lignes abstraites, moules formes simples distinctes, outils suspendus anneau/crochet et manche, logis turquoise cohérent et lampe chevet silhouette complète. Pas défaut noir/clip apparent dans 5 vues. Moulures blanches et chevet peuvent sembler plats proxy neutre. Probe partagé 4 lots gros recouvrements same-facing dominés par Y=0 dessous meuble, pas noir visible au-dessus; ne pas en faire rejet automatique. Shader/lumière native requis.

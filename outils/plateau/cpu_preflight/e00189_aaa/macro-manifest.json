@@ -1,0 +1,29 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00189-macros",
+      "id": 100189,
+      "commit": "d568e1a781a349903f99d7c1acf60cfab120c2cf",
+      "glb": "e00189-aaa/e00189.glb",
+      "plan": "e00189-aaa/e00189.json",
+      "glb_sha256": "c273153efa9f9e71970b066e08371a038a071e1958d50dc1a4f2c1090b1d9ec6",
+      "plan_sha256": "cbe794b4599bb97dc431b3484730da4aea49307c031903a0b1940ee78d47c22b",
+      "views": {
+        "tours": "tours",
+        "detail-tours": "detail-tours",
+        "detail-paquets": "detail-paquets",
+        "detail-lanterne": "detail-lanterne",
+        "detail-boussole": "detail-boussole",
+        "detail-journal": "detail-journal",
+        "detail-repas": "detail-repas",
+        "detail-casier": "detail-casier",
+        "detail-lit-ouest": "detail-lit-ouest",
+        "detail-lit-bas": "detail-lit-bas",
+        "detail-lit-est": "detail-lit-est",
+        "detail-malle": "detail-malle",
+        "galerie": "galerie"
+      }
+    }
+  ]
+}

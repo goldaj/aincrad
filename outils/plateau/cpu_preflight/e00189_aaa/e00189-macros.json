@@ -1,0 +1,247 @@
+{
+  "tag": "e00189-macros",
+  "plan_id": 100189,
+  "plan_sha256": "cbe794b4599bb97dc431b3484730da4aea49307c031903a0b1940ee78d47c22b",
+  "glb_sha256": "c273153efa9f9e71970b066e08371a038a071e1958d50dc1a4f2c1090b1d9ec6",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 44,
+  "series_transform_verified": 44,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 126389,
+  "setup_s": 0.6036651280010119,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "tours",
+      "plan_pose": [
+        -5.25,
+        1.67,
+        -4.2,
+        -6.07,
+        1.78,
+        -4.7,
+        74,
+        0
+      ],
+      "image": "e00189-macros-tours.png",
+      "seconds": 26.2565103729994,
+      "sha256": "e665a3f813ec288b0b6386633361c9bad02d0cbd6572c990b4b8ed0e7aae9ba4",
+      "bytes": 417163
+    },
+    {
+      "name": "detail-tours",
+      "plan_pose": [
+        -5.25,
+        1.67,
+        -4.2,
+        -6.04,
+        1.86,
+        -4.7,
+        44,
+        0
+      ],
+      "image": "e00189-macros-detail-tours.png",
+      "seconds": 26.952952039000593,
+      "sha256": "706c105bfe04f7150c2e98d3dd65d522f1b72bf1dac067e096fcbfb6e400c298",
+      "bytes": 380915
+    },
+    {
+      "name": "detail-paquets",
+      "plan_pose": [
+        -4.82,
+        1.67,
+        -2.04,
+        -6.04,
+        1.16,
+        -2.04,
+        44,
+        0
+      ],
+      "image": "e00189-macros-detail-paquets.png",
+      "seconds": 26.57903288700072,
+      "sha256": "14d04a8967b549f4e3d90099beadc1e6dc0f6a2bdfb5665d72327b56c37318f6",
+      "bytes": 417968
+    },
+    {
+      "name": "detail-lanterne",
+      "plan_pose": [
+        -4.82,
+        1.67,
+        -2.76,
+        -6.04,
+        0.45,
+        -2.8,
+        48,
+        0
+      ],
+      "image": "e00189-macros-detail-lanterne.png",
+      "seconds": 24.947482644998672,
+      "sha256": "786cab5bb4c6242128a7b1b3377249c7b3caea3e4768d9658b349c4df1d34533",
+      "bytes": 424160
+    },
+    {
+      "name": "detail-boussole",
+      "plan_pose": [
+        -3.49,
+        1.67,
+        -5.8,
+        -4.77,
+        0.94,
+        -5.8,
+        45,
+        0
+      ],
+      "image": "e00189-macros-detail-boussole.png",
+      "seconds": 26.039857076999397,
+      "sha256": "4a8e2b2cd4bf5087d93e32251f4da4234edca0a10c005b5bfafdffe164acd57d",
+      "bytes": 420294
+    },
+    {
+      "name": "detail-journal",
+      "plan_pose": [
+        4.5,
+        1.67,
+        -1.62,
+        5.84,
+        1.07,
+        -1.62,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-journal.png",
+      "seconds": 26.200690907000535,
+      "sha256": "b4fa36d728fa8e2a0a6afb72ff84deccc7e6af95f81566957f85fa8642d9c397",
+      "bytes": 426108
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.0,
+        1.67,
+        -4.1,
+        3.68,
+        0.94,
+        -4.1,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-repas.png",
+      "seconds": 26.856371153999135,
+      "sha256": "f0b0f3be27831c4d40f71188e9308f0d0faa56193b74bcc6d0cb2eb02b9ea4ac",
+      "bytes": 463504
+    },
+    {
+      "name": "detail-casier",
+      "plan_pose": [
+        4.84,
+        6.310776804,
+        -7.01,
+        6.08,
+        5.640776804,
+        -7.01,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-casier.png",
+      "seconds": 27.931330862000323,
+      "sha256": "4e982be49e232ea11d1eb1b4239e3e8b27b4298eb076638ccdbcd825be1a9afe",
+      "bytes": 445515
+    },
+    {
+      "name": "detail-lit-ouest",
+      "plan_pose": [
+        -3.0,
+        6.310776804,
+        -1.81,
+        -4.75,
+        5.480776804,
+        -1.81,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-lit-ouest.png",
+      "seconds": 26.620313419000013,
+      "sha256": "238c8f4be0602ebc5c0c5e285f2d8dbc9bad14aae2bec148d43b0b4e67fcbb01",
+      "bytes": 435804
+    },
+    {
+      "name": "detail-lit-bas",
+      "plan_pose": [
+        -3.0,
+        6.310776804,
+        -5.91,
+        -4.75,
+        5.480776804,
+        -5.91,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-lit-bas.png",
+      "seconds": 28.417351324000265,
+      "sha256": "cdead932cae587e7a78f444071af4945dd254a5de5632170fe5b7c2da8cbd1b5",
+      "bytes": 446806
+    },
+    {
+      "name": "detail-lit-est",
+      "plan_pose": [
+        2.98,
+        6.310776804,
+        -1.85,
+        4.76,
+        5.480776804,
+        -1.85,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-lit-est.png",
+      "seconds": 25.94783009099956,
+      "sha256": "126233616e88c7585949bd364c763876156483e03a063a0ddaceaadbb7a4cc56",
+      "bytes": 447188
+    },
+    {
+      "name": "detail-malle",
+      "plan_pose": [
+        -4.88,
+        6.310776804,
+        -3.65,
+        -6.08,
+        5.450776804,
+        -3.18,
+        46,
+        0
+      ],
+      "image": "e00189-macros-detail-malle.png",
+      "seconds": 25.66485213299893,
+      "sha256": "81331fe8c249d1b89ea313c857e4e4aa599464360817e10231a0dbec7aa90862",
+      "bytes": 460147
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.5,
+        6.310776804,
+        -7.02,
+        0,
+        5.6907768039999995,
+        -4.0,
+        73,
+        0
+      ],
+      "image": "e00189-macros-galerie.png",
+      "seconds": 26.802145050000036,
+      "sha256": "ad9811f728b1e2bd2980cbf15e66b222222364c2f90e11bad74cbadef1f94acd",
+      "bytes": 474973
+    }
+  ]
+}

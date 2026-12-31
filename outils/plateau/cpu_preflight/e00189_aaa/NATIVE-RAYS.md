@@ -1,0 +1,1 @@
+325/325 premiers noms, 323/325 distances <1mm. Deux écarts rayons detail-lit-bas z=-5.91 (46/137mm) persistent noncompressé; direct Godot triangles 9427/9428 et 8787/8788 exactement sur arêtes z=-5.91. Ne pas corriger géométrie à partir de convention BVH. E194 125/125 noms+distances. Aucun rendu Godot.

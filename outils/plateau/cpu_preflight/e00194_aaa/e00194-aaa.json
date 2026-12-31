@@ -1,0 +1,111 @@
+{
+  "tag": "e00194-aaa",
+  "plan_id": 100194,
+  "plan_sha256": "d7e154727d78b99ce3256efb0cbda00d452e25e911e17f9bc023d08866ec2741",
+  "glb_sha256": "52d3199f2e376f82abe5deb0238d53d60fa1c9cae826dbec49c1bb08f22b7901",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 48,
+  "visible_lots": 47,
+  "collider_lots_hidden": 1,
+  "visible_instances": 86,
+  "series_transform_verified": 86,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 359522,
+  "setup_s": 0.9516036029999668,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "registre_detail",
+      "plan_pose": [
+        4.05,
+        1.67,
+        -1.94,
+        3.33,
+        1.25,
+        -3.45,
+        38,
+        0
+      ],
+      "image": "e00194-aaa-registre_detail.png",
+      "seconds": 16.052791577998505,
+      "sha256": "972eec5289d7744070b3f275671aa60e31d7241913b89b076ecfeaff7d81fb38",
+      "bytes": 472581
+    },
+    {
+      "name": "moulures_detail",
+      "plan_pose": [
+        -7.65,
+        1.67,
+        -4.96,
+        -8.04,
+        1.21,
+        -6.36,
+        39,
+        0
+      ],
+      "image": "e00194-aaa-moulures_detail.png",
+      "seconds": 15.254130594999879,
+      "sha256": "35ef911f267bb8721eb98cab4c4e8fc3a4ab1dc397c7df30569307e087a473b7",
+      "bytes": 439155
+    },
+    {
+      "name": "outils",
+      "plan_pose": [
+        -8.2,
+        1.67,
+        -1.23,
+        -8.74,
+        1.18,
+        -2.29,
+        75,
+        0
+      ],
+      "image": "e00194-aaa-outils.png",
+      "seconds": 15.964895191000323,
+      "sha256": "68cc27d6dce44ceaeef6af37dc030ba70cf6e3ff060f0fa2eaa94284d7d76099",
+      "bytes": 462347
+    },
+    {
+      "name": "couple",
+      "plan_pose": [
+        5.0,
+        8.79370995,
+        -5.02,
+        7.1,
+        8.07370995,
+        -6.1,
+        72,
+        2
+      ],
+      "image": "e00194-aaa-couple.png",
+      "seconds": 14.970224089000112,
+      "sha256": "14b4c61ccd12480881b7f965885d1be9e1ea1f0775a2f2d418667b1ee49c757a",
+      "bytes": 503010
+    },
+    {
+      "name": "chevet_couple",
+      "plan_pose": [
+        5.95,
+        8.79370995,
+        -7.5,
+        7.1,
+        8.173709950000001,
+        -7.5,
+        56,
+        2
+      ],
+      "image": "e00194-aaa-chevet_couple.png",
+      "seconds": 15.770167270000456,
+      "sha256": "3915c66860dfa6e3358b314d2016669f936e728631e6be5c2db3fcf61926a914",
+      "bytes": 476970
+    }
+  ]
+}

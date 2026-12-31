@@ -1,0 +1,21 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00194-aaa",
+      "id": 100194,
+      "commit": "988b64468a62dbe31e2046746a5493c384facc71",
+      "glb": "e00194-aaa/e00194.glb",
+      "plan": "e00194-aaa/e00194.json",
+      "glb_sha256": "52d3199f2e376f82abe5deb0238d53d60fa1c9cae826dbec49c1bb08f22b7901",
+      "plan_sha256": "d7e154727d78b99ce3256efb0cbda00d452e25e911e17f9bc023d08866ec2741",
+      "views": {
+        "registre_detail": "registre_detail",
+        "moulures_detail": "moulures_detail",
+        "outils": "outils",
+        "couple": "couple",
+        "chevet_couple": "chevet_couple"
+      }
+    }
+  ]
+}
