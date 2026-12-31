@@ -1868,6 +1868,20 @@
       "pin": "5c300d9a378cb097bd454f1e0007632d0d97a0b3",
       "status": "candidate"
     },
+    "l0006": {
+      "history": [
+        {
+          "nonce": "20bd0a1181294a8b992b6d61f9a099ec",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Atelier de portraits et miniatures originales, espace pose, pigments et foyer, distinct enseignes/cartographie",
+          "utc_ns": 1798728332461642100
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "l0224": {
       "history": [
         {
