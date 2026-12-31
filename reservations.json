@@ -72,10 +72,18 @@
           "refs_sha256": "497485782a74e62fdd1afe3976da2fa85f4c2ca6d4a62bae27fe1cc909f0c9d3",
           "source_ref": "refs/heads/dot/interieurs001-blueprint-02",
           "utc_ns": 1798745822091126300
+        },
+        {
+          "nonce": "a12fbcf8471c4173b5075c6d7d88d62d",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "a6eadeb0bf3024373bbfdc6e42a7e017a8a8e3a0",
+          "reason": "V2 reprise historique: 3 fixations hautes, 8 traverses de sommier, parcours 184 points, 118/121 lots exacts et avis CPU/mesures independants favorables; QA native requise",
+          "utc_ns": 1798746500647796200
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
+      "pin": "a6eadeb0bf3024373bbfdc6e42a7e017a8a8e3a0",
       "status": "candidate"
     },
     "e00020": {
