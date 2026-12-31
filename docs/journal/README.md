@@ -2607,3 +2607,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Lecteurs/conception** — [003 Zumfut](../../etages/003.md#après-examen-des-sources-et-des-cartes-de-fans), deux références institutionnelles examinées pour contraster les regards latéral et axial des passerelles dans les cimes ; contrôle de lisibilité proposé, pas effectué dans le modèle. Ancien guide NParks indisponible, lien actuel utilisé. **2433 sources /2249 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Animation** — [AJ07 17:07–17:53](../visuel/07.md#contre-lecture-de-la-meule-et-de-la-circulation-basse--31-décembre-2026), 24 instants, 19 nouveaux, [AJ07 17:41 · meule et garde-corps](https://github.com/goldaj/aincrad-visual-references/blob/62952eba8d7ef7f585f09bcc76d1c2ab07ed2a54/etages/048/anime/AJ07-1061000-forge-roue-et-garde-corps.jpg) directement liée dans la fiche 048, vue complémentaire vérifiée. **4 742 examens locaux (3 441 réguliers+1 301 ciblés),353 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
