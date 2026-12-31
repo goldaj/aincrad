@@ -1376,3 +1376,7 @@ Adresse originale 101668, intérieur non canonique, carte indépendante, accès 
 ### La logette aux brins de saule (L0224) — 31 décembre 2026
 
 Adresse originale 300224, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0224.md) et [recette finale](essais.md#la-logette-aux-brins-de-saule-l0224--contrôle-final-du-31-décembre-2026).
+
+### Atelier des Flotteurs de l'Aube (R0004) — 31 décembre 2026
+
+Adresse originale 200004, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r0004.md) et [recette finale](essais.md#atelier-des-flotteurs-de-laube-r0004--contrôle-final-du-31-décembre-2026).

@@ -475,6 +475,20 @@
       },
       "preuve": "docs/plateau/essais.md#la-logette-aux-brins-de-saule-l0224--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "f5ddf8b0cca08beb59c64034323fa5d9a05c6226ba5190aca03d54c624f42090"
+    },
+    "R0004": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/r0004.glb": "f795fc0c02f2edda0f7618b73abf3809ed644c3b1cd729367bb04e9d4846fa91"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-flotteurs-de-laube-r0004--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "513d58a2c7197997ed419f796cba7c88e1b968c4b9cc5dd6f6f1372937581f6d"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

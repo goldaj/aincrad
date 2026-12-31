@@ -2706,3 +2706,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Atelier de vannerie et foyer sur deux niveaux : paniers, ouvrage inachevé, claie, brins, nattes, sièges tressés, table familiale et lit à tête tressée. V7 corrige les coins du siège et l'orientation du coffre. Géométrie véritable à brins distincts, 11 familles, 236 670 triangles, 33,8 Mo, 22/22 centres et pieds contrôlés, 12 poses statiques/31 dynamiques, zéro alerte profil, deux exceptions pied-bas et deux transitions hauteur non certifiées. 15 vues CPU jour + quatre soir relues, transformées concordantes à moins d'un micromètre, compression sans perte évaluée sans déploiement. Revue Godot jour/soir indépendante nécessaire ; finition renforcée, pas de certification AAA ni gameplay commercial.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `99ae429d1ca25392ddafb9ef4a41a02fa97a9c804adf96cb4f5ce983df12e719`, plan QA `38d8757e8b1945393d26a46c729ce86a0bd31647bfd0f19f0120464fdbfb42f5`, revue indépendante `97b7d84ebb745177bec74112f6ed8e754b99637d51ef9cce18f6118b156fd1e7`. Reçu de régression prospectif `07b713c605314d8027638246b422083aac6df350c7ea54d57d5998c33ef28dfb`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Atelier des Flotteurs de l'Aube R0004 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `956c98c86094d0d01cdae7d30df7209cab1ed286`. [Fiche](../atelier/001/r0004.md). GLB `f795fc0c02f2edda0f7618b73abf3809ed644c3b1cd729367bb04e9d4846fa91`, plan canonique `513d58a2c7197997ed419f796cba7c88e1b968c4b9cc5dd6f6f1372937581f6d`. Recette isolée : 585/585 contrôles, 60 nouvelles vues, 155.19 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 97/97, 0 vues | `a64174a25bdc9ff75b6558f08ac8c8e48d5a68f860dd92abb0efd8b3a27e020b` |
+| marche | 140/140, 0 vues | `3bb48c05333c413ebf75edfba4f8e124251a0a2a124d36f8369c19c3371d30f8` |
+| jour | 174/174, 30 vues | `0ee456e73504608e0bff91424c0dc650d9cbaf0c792679e3689280700c0cc66d` |
+| soir | 174/174, 30 vues | `1e44721d1ea2daf1e4633c64c3a4a5a83b613920aca50b434ab6ef4c38d86496` |
+| Régression L0224 | 182/182 | `1bf0f8e65527204fec062a9b0301109f87733cc8f391ff568762993cf209b320` |
+
+Atelier de cannes et flotteurs de rive, foyer et accessoires originaux, deux niveaux. Cinq comparaisons CPU aveugles favorisent la version finale, corrections ciblées de contacts intra-maillage (fiche 77mm→1, oreillers9→1, pains−9→1), 119/119 contacts, 13 suspensions zéro traversée inexpliquée, 155 poses/363 statiques/154 dynamiques zéro non expliqué, 160 étendu idem, 28 repères/22 macros zéro, 76 079 triangles de 28 familles sans défaut de normales. Dédoublonnage des séries sans perte d'objets, rendu natif jour/soir et avis indépendant requis ; aucun gameplay de pêche ni lieu canonique.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `c9c435e76332f9791ec89e0f901bf6be2350adbcbff6d404b5829f504952eddd`, plan QA `a578163c638d6b536155f72a992f32b4a07d8f6cc1f62c357f35d9ad05db61ce`, revue indépendante `513ad432d8769452764ece11c001a4621c7b38ec32c581ca6a1a6b49e1256d7c`. Reçu de régression prospectif `7f6243954ec28117d587f1e75027d2b39a29c2142f3c7b8ef5c1a19de696a4fb`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
