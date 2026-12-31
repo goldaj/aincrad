@@ -449,6 +449,80 @@ def cruche(m):
     tour(m,(0,0,0),[(0,.11),(.021,.116),(.11,.166),(.19,.168),(.26,.129),(.31,.08),(.355,.078),(.363,.09),(.37,.08),(.365,.065),(.33,.062),(.21,.105),(.025,.008)],"919783",ÉMAIL,44,boucher=True,nuance=.046)
     m.courbe([(.133,.27,0),(.22,.28,0),(.248,.19,0),(.169,.10,0)],.025,"919783",ÉMAIL,12,lisser=True)
 
+def linge_cueilleur_plie(m,x,y,z,w,l,ton):
+    """Linge réellement replié à trois couches, bord arrondi et ourlets
+    fins. La couche supérieure a la tessellation la plus détaillée."""
+    for k in range(3):
+        n,jj=(12,12) if k<2 else (22,20)
+        wx=w*(1-.055*k);lz=l*(1-.035*k);xc=x+.012*k;zc=z-.010*k
+        def p(i,j):
+            u=i/n;v=j/jj
+            xx=xc+wx*(u-.5)+.004*sin(9*v+k)*sin(pi*u)
+            zz=zc+lz*(v-.5)+.004*sin(7*u+k)*sin(pi*v)
+            yy=y+.026+.025*k+.006*sin(4*pi*u+.30*sin(pi*v)+k)*sin(pi*u)*sin(pi*v)
+            yy+=.005*max(0.,1-v/.15)**2
+            return xx,yy,zz
+        col=melange(ton,1-.08*k)
+        for i in range(n):
+            for j in range(jj):m.face([p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],col,ÉTOFFE)
+        bord=[(i,0)for i in range(n+1)]+[(n,j)for j in range(1,jj+1)]+[(i,jj)for i in range(n-1,-1,-1)]+[(0,j)for j in range(jj-1,0,-1)]
+        for idx,a in enumerate(bord):
+            b=bord[(idx+1)%len(bord)];aa,bb=p(*a),p(*b)
+            m.face([aa,bb,(bb[0],bb[1]-.026,bb[2]),(aa[0],aa[1]-.026,aa[2])],melange(ton,.85-.05*k),ÉTOFFE)
+        m.courbe([(p(i,jj)[0],p(i,jj)[1]+.002,p(i,jj)[2]-.004-.0015*sin(i*.7))for i in range(n+1)],
+                 .0035,OMBRE if k==1 else melange(ton,.65),ÉTOFFE,6,lisser=True)
+
+
+def rouleau_linge_panier(m,x,y,z,l,r,ton):
+    # Linge privé en vrai rouleau spiralé ouvert, ancré au fond du panier.
+    N=96;A=tau*2.25
+    def p(i,v,thick=0):
+        t=A*i/N;rad=r*(.16+.84*i/N)+thick
+        return (x+rad*cos(t+pi),y+r+rad*sin(t+pi),z+v*l*.5)
+    for i in range(N):
+        m.face([p(i,-1),p(i+1,-1),p(i+1,1),p(i,1)],ton,ÉTOFFE)
+        for side in (-1,1):
+            q=[p(i,side),p(i,side,-.004),p(i+1,side,-.004),p(i+1,side)]
+            m.face(q if side==1 else q[::-1],melange(ton,.80),ÉTOFFE)
+    for side in (-1,1):m.courbe([p(i,side,.001)for i in range(N+1)],.0026,melange(ton,.70),ÉTOFFE,6,lisser=True)
+
+
+def oiseau_souvenir(m,x,y,z):
+    # Petit oiseau sculpté sur socle, objet personnel plutôt qu'échantillon.
+    m.taille_douce((x,y+.010,z),(.120,.020,.11),NOYER,BOIS,k=0,coupe=.008)
+    for u in (-.023,.023):
+        m.fut((x+u,y+.020,z),(x+u,y+.045,z),.010,.009,OR,LAITON,14)
+    ell(m,(x,y+.079,z),(.045,.044,.058),BOISF,BOIS,n=20,k=14,seed=3)
+    ell(m,(x,y+.120,z+.036),(.031,.029,.031),BOISF,BOIS,n=20,k=14,seed=7)
+    for side in (-1,1):ell(m,(x+side*.026,y+.083,z-.009),(.022,.031,.042),OMBRE,BOIS,n=18,k=10,seed=side)
+    m.fut((x,y+.120,z+.061),(x,y+.119,z+.087),.014,.003,OR,LAITON,12)
+    m.courbe([(x,y+.070,z-.035),(x,y+.095,z-.070),(x,y+.100,z-.086)],.014,NOYER,BOIS,10,lisser=True)
+    for side in (-1,1):ell(m,(x+side*.026,y+.128,z+.049),(.005,.005,.005),NOYER,BOIS,n=14,k=8)
+
+
+def portion_cuite(m,x,z,s):
+    # Surface de bouillon et morceaux visibles sous la lèvre du bol.
+    m.fut((x,.933,z),(x,.950,z),.071,.081,"9a764c" if s==0 else "ac9269",GRÈS,38)
+    for i,c in enumerate(("ad9b77","98724d","cfaa70","7c8b55","b08154")):
+        a=i*tau/5+.33;rx=.044*cos(a);rz=.038*sin(a)
+        ell(m,(x+rx,.952+.004*sin(i),z+rz),(.017+.004*(i%2),.010,.016),c,BOIS,n=16,k=10,seed=i)
+    # Petites herbes déposées, pas de réutilisation des modèles chapeau.
+    for i in range(3):
+        a=i*tau/3+.12
+        u=x+.024*cos(a);v=z+.025*sin(a)
+        m.poutre((u,.962,v),(u+.018*cos(a+.6),.961,v+.016*sin(a+.6)),.004,VERT,BOIS)
+
+
+def pain_coupe(m,x,z,s):
+    # 2 morceaux coupés avec croûte et mie, sur une courte planche.
+    m.taille_douce((x,.917,z),(.17,.014,.15),NOYER,BOIS,k=0,coupe=.009)
+    m.taille_douce((x-.042,.949,z-.014),(.078,.050,.105),"a77a44",BOIS,k=1,coupe=.019)
+    m.taille_douce((x+.042,.938,z+.017),(.063,.028,.091),"c19759",BOIS,k=1,coupe=.013)
+    m.taille_douce((x+.042,.954,z+.017),(.052,.006,.078),"e0c392",BOIS,k=0,coupe=.009)
+    for j in (-1,1):
+        m.poutre((x-.05,.974,z-.014+j*.022),(x-.014,.974,z-.019+j*.022),.004,"d4ad71",BOIS)
+
+
 def repas(m):
     table_boisee(m,1.88,1.22,.91,BOISF)
     for x in (-.51,.51):
@@ -465,7 +539,8 @@ def repas(m):
     for s,x in enumerate((-.46,.46)):
         z=.26 if x<0 else -.26
         pose_sur(m,x,.91,z,0,bol,(.14,.074,"a7b5a2" if s else CREME),.91)
-        ell(m,(x,.945,z+(.18 if x<0 else -.18)),(.071,.035,.060),"b99563",GRÈS,n=20,k=12)
+        portion_cuite(m,x,z,s)
+        pain_coupe(m,x,z+(.18 if x<0 else -.18),s)
         m.poutre((x+.18,.921,z-.08),(x+.18,.921,z+.10),.011,BRUN,BOIS)
         ell(m,(x+.18,.925,z+.125),(.026,.009,.038),BOISF,BOIS,n=20,k=12)
     pose_sur(m,0,.91,.01,.40,cruche,(),.91)
@@ -483,10 +558,12 @@ def coffre_prive(m):
         m.taille_douce((x,.43,.423),(.36,.43,.045),OMBRE,BOIS,k=0,coupe=.022)
         m.face([(x-.12,.43,.45),(x,.57,.45),(x+.12,.43,.45),(x,.29,.45)],OR,BOIS)
     m.courbe([(-.18,.43,.458),(-.1,.35,.49),(.1,.35,.49),(.18,.43,.458)],.023,OR,LAITON,10,lisser=True)
-    for i in range(3):
-        m.taille_douce((-.37,.87+i*.034,.03),(.61,.041,.44),LIN if i%2==0 else VERT,ÉTOFFE,k=0,coupe=.018)
-        m.poutre((-.66,.881+i*.034,.255),(-.08,.881+i*.034,.255),.004,OMBRE,ÉTOFFE)
+    linge_cueilleur_plie(m,-.37,.845,.02,.58,.43,LIN)
+    # Même panier et même enveloppe physique conservés, mais usage domestique
+    # désormais visible grâce au linge roulé et au souvenir sculpté.
     pose_sur(m,.44,.845,.01,.0,panier,(.24,.19,"b29b6f"),.845)
+    rouleau_linge_panier(m,.44,.870,.01,.30,.087,VERT)
+    oiseau_souvenir(m,.06,.845,.249)
 
 def buffet_prive(m):
     table_boisee(m,1.92,.82,.91,BRUN)
@@ -541,6 +618,18 @@ def construire():
                 baies.append(BaieCueille(u,min(1.37*scale,span/n*.426),wy,(1.481 if level==0 else 1.376)*sy,typ,f"Cueille{level}{side%2}{typ.title()}",OMBRE))
             ox,oz,w,a=((0,R,2*B,pi),(B,(R+F)/2,R-F,pi/2),(0,F,2*B,0),(-B,(R+F)/2,R-F,-pi/2))[side]
             mur(d,ox,oz,w,height,y=y,a=a,baies=baies,ton=clr,bois=NOYER,lambris=lambris,ep=.19)
+    # Fermeture intérieure de la jonction paroi/plafond : Pans ancien
+    # H+U-.22, sous-face Solives H+U-.152, 68 mm de vide réel.
+    # Joint de 2 mm vers le pan et 5 mm vers la sous-face. Pièce visible
+    # haute, pas de nouvel Appuis/plan (hors capsule joueur debout).
+    bas=H+U-.222;haut=H+U-.147;yc=(bas+haut)*.5
+    crown=d.lot("Pans")
+    # Tronçons francs entre faces intérieures ; les retours touchent
+    # sans chevauchement de leurs faces de chant.
+    for zz in (R,F):
+        crown.bloc((0,yc,zz),(2*B-.186,haut-bas,.186),"ded4bc",CHAUX)
+    for xx in (-B,B):
+        crown.bloc((xx,yc,(R+F)*.5),(.186,haut-bas,R-F+.186),"ded4bc",CHAUX)
     # Couloir central de dalles d'ardoise ; deux zones de bois surélevées
     # visuellement (sol collision unique coplanaire), lumière douce de serre.
     sol(d,-B,-1.35,F,R,mat=GRÈS,teintes=("8c9080","929684","a0a18b","96927e"),module=(.60,.53),joindre=.012)
