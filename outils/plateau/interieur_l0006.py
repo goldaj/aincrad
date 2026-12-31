@@ -81,7 +81,7 @@ def pigment(x,y,mode):
  if mode==1 and (in_ellipse(x,y,-.39,.025,.032,.045) or in_ellipse(x,y,.39,.025,.032,.045)):c=OR
  return sh(c,n)
 
-def canvas(m,mode,w=.91,h=1.16,base=.79,z=.11,slope=.125):
+def canvas(m,mode,w=.91,h=1.16,base=.79,z=.11,slope=.125,home_focus=False):
  def p(x,y,dz=0):return(x,y+base,z-y*slope+dz)
  # Continuous unpainted canvas back and closed edges, painted front tiled without overlays.
  m.face([p(-w/2,0,-.035),p(-w/2,h,-.035),p(w/2,h,-.035),p(w/2,0,-.035)],'ab9273',ÉTOFFE)
@@ -90,7 +90,10 @@ def canvas(m,mode,w=.91,h=1.16,base=.79,z=.11,slope=.125):
  nx,ny=(max(24,round(56*w/.91)),max(28,round(72*h/1.16))) if DETAIL else (max(12,round(24*w/.91)),max(14,round(32*h/1.16)))
  def axis(parts):
   return [a+(b-a)*i/n for a,b,n in parts for i in range(n)]+[parts[-1][1]]
- if DETAIL and mode!=3 and w>=.9:
+ if DETAIL and home_focus and mode!=3:
+  # The secondary domestic portrait has a separate denser face grid; all hero canvases unchanged.
+  xs=axis([(-1.,-.48,16),(-.48,.48,78),(.48,1.,16)]);ys=axis([(-1.,-.36,24),(-.36,.77,90),(.77,1.,10)])
+ elif DETAIL and mode!=3 and w>=.9:
   # Allocate extra triangles only to central face, not the broad background.
   xs=axis([(-1.,-.48,12),(-.48,.48,54),(.48,1.,12)]);ys=axis([(-1.,-.36,18),(-.36,.77,64),(.77,1.,8)])
  else:xs=[-1+2*i/nx for i in range(nx+1)];ys=[-1+2*j/ny for j in range(ny+1)]
@@ -130,6 +133,13 @@ def artpanel(m,mode):
  cadre(m,0,.56,.035,.83,1.04,.063,NOYER,profondeur=.08)
  if DETAIL:
   for x in (-.35,.35):m.boule((x,.56,.085),(.012,.012,.008),OR,LAITON,10,5)
+
+def portrait_domestique(m,mode):
+ canvas(m,mode,w=.71,h=.92,base=.10,z=.052,slope=0.,home_focus=True)
+ cadre(m,0,.56,.035,.83,1.04,.063,NOYER,profondeur=.08)
+ if DETAIL:
+  for x in (-.35,.35):m.boule((x,.56,.085),(.012,.012,.008),OR,LAITON,10,5)
+
 
 def brush(m,mode):
  # A small lay-flat brush; local origin base. Handle tapers to a copper ferrule and bristles.
@@ -225,29 +235,90 @@ def drying_rack(m,mode):
   for e in (-1,1):
    for y in (.24,1.03,1.80):m.boule((e*(w/2-.09),y,.34),(.015,.015,.007),OR,LAITON,10,5)
 
+def oreiller_visages(m,x,y,z,w,d,h,col,seed):
+ # Pressed seams and continuously rounded crown, original asymmetric rectangular pillow.
+ nr=32 if DETAIL else 20;rows=((-0.50,.52),(-.43,.80),(-.20,.96),(0,1.0),(.25,.96),(.43,.78),(.49,.40),(.50,.18))
+ def pt(i,k):
+  yy,r=rows[i];ang=tau*k/nr;sa,ca=sin(ang),cos(ang);rr=r*(1+.022*cos(3*ang+seed));
+  return (x+w*.5*rr*(1 if sa>=0 else -1)*abs(sa)**.56,y+h*yy,z+d*.5*rr*(1 if ca>=0 else -1)*abs(ca)**.62)
+ def no(i,k):
+  a,b=pt(i,k-1),pt(i,k+1);c,d=pt(max(0,i-1),k),pt(min(len(rows)-1,i+1),k);u=[b[j]-a[j] for j in range(3)];v=[d[j]-c[j] for j in range(3)];q=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]);l=sqrt(sum(t*t for t in q));return tuple(t/max(l,1e-12) for t in q)
+ m.face([pt(0,k) for k in reversed(range(nr))],sh(col,-.07),ÉTOFFE)
+ for i in range(len(rows)-1):
+  for k in range(nr):m.face([pt(i,k),pt(i,k+1),pt(i+1,k+1),pt(i+1,k)],sh(col,.025*cos(4*k/nr*pi+seed)),ÉTOFFE,normales=[no(i,k),no(i,k+1),no(i+1,k+1),no(i+1,k)])
+ m.face([pt(len(rows)-1,k) for k in range(nr)],col,ÉTOFFE)
+ if DETAIL:m.courbe([pt(3,k) for k in range(nr+1)],.005,'bbaa90' if seed<3 else '9e7b6a',ÉTOFFE,8)
+
+
 def homebed(m,mode):
  w,d=(1.61,2.12) if mode==0 else (1.04,1.84)
- for e in (-1,1):
-  for z in (-d/2+.12,d/2-.12):tour(m,(e*(w/2-.085),0,z),[(0,.053),(.07,.069),(.21,.045),(.40,.050),(.68 if z>0 else 1.15,.042)],NOYER,BOIS,24,boucher=True,nuance=.04)
-  plank(m,(e*(w/2-.07),.36,0),(.13,.25,d-.15),NOYER,2)
- for z in (-d/2+.10,d/2-.1):plank(m,(0,.36,z),(w-.14,.25,.13),NOYER)
- plank(m,(0,.45,0),(w-.18,.11,d-.17),PIN)
- # Low headboard with shallow arc and carved inlays, not the L4 patchwork silhouette.
- plank(m,(0,.83,-d/2+.12),(w-.14,.48,.15),NOYER,0,.03)
- for k in (-1,0,1):m.boule((k*w*.23,.88,-d/2+.207),(.075,.034,.013),OR,LAITON,20,8)
+ if mode==0:
+  for e in (-1,1):
+   for z in (-d/2+.12,d/2-.12):tour(m,(e*(w/2-.085),0,z),[(0,.053),(.07,.069),(.21,.045),(.40,.050),(.68 if z>0 else 1.15,.042)],NOYER,BOIS,24,boucher=True,nuance=.04)
+   plank(m,(e*(w/2-.07),.36,0),(.13,.25,d-.15),NOYER,2)
+  for z in (-d/2+.10,d/2-.1):plank(m,(0,.36,z),(w-.14,.25,.13),NOYER)
+  plank(m,(0,.45,0),(w-.18,.11,d-.17),PIN)
+  plank(m,(0,.83,-d/2+.12),(w-.14,.48,.15),NOYER,0,.03)
+  for k in (-1,0,1):m.boule((k*w*.23,.88,-d/2+.207),(.075,.034,.013),OR,LAITON,20,8)
+ else:
+  # Apprentice's low storage daybed: two visible fitted drawers and ladder back, not a scaled household bed.
+  for e in (-1,1):
+   for z in (-d/2+.12,d/2-.12):plank(m,(e*(w/2-.075),.14,z),(.14,.28,.14),PIN,2)
+  plank(m,(0,.32,0),(w-.06,.44,d-.08),BLEU_D,2,.028)
+  for z in (-.39,.39):
+   plank(m,(w/2-.041,.32,z),(.034,.26,.66),PIN,1,.012)
+   m.courbe([(w/2-.016,.34,z-.071),(w/2+.008,.32,z),(w/2-.016,.34,z+.071)],.009,OR,LAITON,8)
+  for e in (-1,1):plank(m,(e*(w/2-.075),.82,-d/2+.105),(.115,.55,.13),PIN,2,.017)
+  for y in (.80,1.035):plank(m,(0,y,-d/2+.105),(w-.12,.085,.12),NOYER,0,.018)
+  for x in (-.29,0,.29):plank(m,(x,.912,-d/2+.105),(.052,.15,.09),PIN,2,.012)
  m.taille_douce((0,.60,0),(w-.12,.20,d-.17),LINO,ÉTOFFE,coupe=.073,k=0)
- # Indigo quilt as closed draped surface with repeating thin stripes and soft sag.
- nx,nz=20 if DETAIL else 12,20;xa,xb=-w*.47,w*.47;za,zb=-d*.19,d*.43
+ # Two different quilts: family's indigo stripes, apprentice's russet woven transverse checks.
+ nx,nz=26 if DETAIL else 12,24;xa,xb=-w*.485,w*.485;za,zb=-d*.19,d*.43
  def pt(i,j):
-  u=i/nx;v=j/nz;return(xa+(xb-xa)*u,.719-.093*abs(2*u-1)**14-.045*v**16+.007*cos(6*pi*u+3*v),za+(zb-za)*v)
+  u=i/nx;v=j/nz;x=xa+(xb-xa)*u;z=za+(zb-za)*v
+  yy=.742-.075*abs(2*u-1)**14-.032*v**16+.016*cos(6*pi*u+3*v+mode)*sin(pi*v)+.010*sin(4*pi*v)
+  if abs(x)<=(w-.12)*.5:yy=max(.716,yy)
+  return(x,yy,z)
  for i in range(nx):
   for j in range(nz):
-   a,b,c,e=pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1);col=sh(BLEU if i%5 else OR,.015*cos(i+j));ps=[a,b,c,e];m.face(ps[::-1],col,ÉTOFFE);m.face([(x,y-.012,z) for x,y,z in ps],sh(col,-.08),ÉTOFFE)
+   a,b,c,e=pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)
+   col=sh((BLEU if i%6 else OR) if mode==0 else (LINO if j in (2,3,20,21) else (TERRA if i%7 else 'b78768')),.026*cos(i+j));ps=[a,b,c,e];m.face(ps[::-1],col,ÉTOFFE);m.face([(x,y-.012,z) for x,y,z in ps],sh(col,-.08),ÉTOFFE)
  edge=[pt(i,0) for i in range(nx+1)]+[pt(nx,j) for j in range(1,nz+1)]+[pt(i,nz) for i in range(nx-1,-1,-1)]+[pt(0,j) for j in range(nz-1,-1,-1)]
- for a,b in zip(edge,edge[1:]):m.face([a,b,(b[0],b[1]-.012,b[2]),(a[0],a[1]-.012,a[2])],BLEU_D,ÉTOFFE)
- if DETAIL:m.courbe(edge,.006,OR,ÉTOFFE,8)
- for x in ((-.36,.36) if mode==0 else (0,)):
-  m.taille_douce((x,.772,-d*.34),(w*.40 if mode==0 else w*.69,.144,.39),LINO,ÉTOFFE,coupe=.067,k=0)
+ for a,b in zip(edge,edge[1:]):m.face([a,b,(b[0],b[1]-.012,b[2]),(a[0],a[1]-.012,a[2])],BLEU_D if mode==0 else '844b3a',ÉTOFFE)
+ if DETAIL:
+  m.courbe(edge,.006,OR if mode==0 else LINO,ÉTOFFE,8)
+  if mode==1:
+   for i in range(1,nx,2):
+    x,y,z=pt(i,nz);m.poutre((x,y-.002,z),(x,y-.028,z+.011),.005,LINO,ÉTOFFE)
+ for k,x in enumerate(((-.36,.36) if mode==0 else (0,))):oreiller_visages(m,x,.791,-d*.34,w*.40 if mode==0 else w*.69,.39,.18,LINO if mode==0 else 'bfa78d',k+mode*3)
+
+
+def souvenirs_foyer(m,mode):
+ # Family keeps an open correspondence with wax seal and a small case; no text/quest.
+ m.taille_douce((-.30,.012,0),(.39,.024,.25),BRUN,BOIS,coupe=.009,k=0)
+ m.taille_douce((-.30,.026,0),(.35,.008,.22),LINO,ÉTOFFE,coupe=.004,k=0)
+ for j in range(5):m.poutre((-.44,.032,-.075+j*.035),(-.22+.025*cos(j),.032,-.075+j*.035),.003,NOYER,ÉTOFFE)
+ m.boule((-.20,.039,.08),(.024,.007,.023),ROUGE,PLEIN,16,6)
+ m.taille_douce((.27,.065,0),(.32,.13,.22),NOYER,BOIS,coupe=.025,k=1)
+ m.taille_douce((.27,.129,0),(.33,.018,.23),PIN,BOIS,coupe=.010,k=0)
+ for x in (.15,.39):m.boule((x,.134,.09),(.012,.008,.012),OR,LAITON,10,6)
+ m.taille_douce((.27,.09,.115),(.066,.06,.017),OR,LAITON,coupe=.006,k=0)
+ m.courbe([(.237,.093,.125),(.27,.076,.133),(.302,.093,.125)],.006,OR,LAITON,7)
+
+
+def affaires_apprenti(m,mode):
+ # Folded striped work apron, real hems and tie, plus pocket sketchbook with spine and clasp.
+ for j in range(3):m.taille_douce((-.25,.018+j*.032,0),(.36-.012*j,.036,.24-.008*j),sh(VERT,.045*j),ÉTOFFE,coupe=.017,k=0)
+ m.taille_douce((-.25,.094,.014),(.17,.010,.12),LINO,ÉTOFFE,coupe=.007,k=0)
+ m.courbe([(-.41,.088,-.06),(-.34,.101,.10),(-.17,.102,.056),(-.18,.103,-.025)],.007,LINO,ÉTOFFE,8)
+ m.courbe([(-.09,.088,-.065),(-.10,.10,.045),(-.23,.104,.09)],.007,LINO,ÉTOFFE,8)
+ m.taille_douce((.27,.009,0),(.27,.018,.21),TERRA,BOIS,coupe=.010,k=0)
+ m.taille_douce((.27,.027,0),(.249,.022,.19),LINO,ÉTOFFE,coupe=.007,k=0)
+ m.taille_douce((.27,.044,0),(.27,.016,.21),TERRA,BOIS,coupe=.010,k=0)
+ for j in range(3):m.poutre((.148,.023,-.067+j*.065),(.148,.042,-.067+j*.065),.005,OR,ÉTOFFE)
+ m.taille_douce((.30,.054,0),(.027,.009,.21),NOYER,ÉTOFFE,coupe=.003,k=0)
+ m.boule((.30,.060,.038),(.011,.005,.011),OR,LAITON,10,5)
+
 
 def meal(m,mode):
  m.taille_douce((0,.015,0),(.83,.03,.43),TERRA,ÉTOFFE,coupe=.012,k=0)
@@ -330,14 +401,15 @@ def construit():
  series('LitPortraits',homebed,0,-4.12,-6.25,H2,1.67,2.18,1.20)
  series('LitPortraits',homebed,1,-1.47,-6.43,H2,1.09,1.90,1.20)
  mv(Meuble('rangement','coffre',1.06,.58,.65,6002603,HOME),-2.67,-6.48,H2)
- decal('PigmentPortraits',pigment_bowl,3,-2.67,H2+.652,-6.48)
+ decal('AffairesApprentiPortraits',affaires_apprenti,0,-2.67,H2+.652,-6.48)
  mv(Meuble('table','pied_central',1.48,.93,.87,6002604,HOME),2.75,-6.10,H2)
  decal('RepasPortraits',meal,0,2.75,H2+.872,-6.10)
  series('BanquettePose',posa_seat,1,2.75,-7.12,H2,1.69,.84,1.24)
  mv(Meuble('banc','treteaux_banc',1.56,.43,.50,6002605,HOME),2.75,-5.28,H2)
  mv(Meuble('rangement','commode',1.46,.57,1.15,6002606,HOME),5.65,-6.15,H2,pi/2)
- decal('PalettePortraits',palette,1,5.65,H2+1.152,-6.15,pi/2)
- for x,z,y,a,mode in [(-2.24,-7.96,H2+1.32,0,3),(2.20,-7.96,H2+1.32,0,0),(-6.13,-4.20,H2+1.38,-pi/2,1)]:decal('TableauPortraits',artpanel,mode,x,y,z,a)
+ decal('SouvenirsFoyerPortraits',souvenirs_foyer,0,5.65,H2+1.152,-6.15,pi/2)
+ for x,z,y,a,mode in [(-2.24,-7.96,H2+1.32,0,3),(-6.13,-4.20,H2+1.38,-pi/2,1)]:decal('TableauPortraits',artpanel,mode,x,y,z,a)
+ decal('PortraitDomestique',portrait_domestique,0,2.20,H2+1.32,-7.96,0)
  # Warm high-CRI point sources, cool muted exterior fill, no source changes or audio.
  for y,h,locs in [(0,H0,[(-3.42,-2.15),(-4.02,-4.48),(3.45,-1.80),(4.5,-4.95)]),(H0,H,[(-2.45,-4.22),(1.05,-4.34),(3.5,-4.61)]),(H2,H,[(-4.14,-6.31),(-1.32,-6.28),(2.76,-6.12),(5.31,-4.77)])]:
   for x,z in locs:decal('LanternePortraits',lambda m,mode:lanterne(m,.49,.512 if mode else .396,teinte='ffe2b7',fer=FER_D),int(y==H2),x,y+h-.70,z);d.lumiere((x,y+h-.86,z),'ffe0b6',4.4,1.68,.10)
