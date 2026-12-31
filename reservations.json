@@ -1259,11 +1259,19 @@
           "pin": "98f7093f72a87d660886726881377cc6a35614b5",
           "reason": "V3.3 correction couture torse projection exacte, objets personnels et creux gobelets; 28 exact meshes, all instances/route unchanged, native pending",
           "utc_ns": 1798729845039093300
+        },
+        {
+          "nonce": "810eb44c3dca49a39a0643993b766fca",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "17952f43d6ee14fd365937209d1072d2d996f116",
+          "reason": "QA native V3.3 accepte 858/858 controles et 76 images. Main et dot exacts, GLB et plan identiques au candidat 98f7093f.",
+          "utc_ns": 1798731037345969000
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "98f7093f72a87d660886726881377cc6a35614b5",
-      "status": "candidate"
+      "pin": "17952f43d6ee14fd365937209d1072d2d996f116",
+      "status": "merged"
     },
     "e00186": {
       "history": [
