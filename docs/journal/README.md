@@ -2585,3 +2585,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans et annexes** — [F9 p.73–80](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-7380) (80/376), Rulid dans l'Underworld uniquement ; [V5 p.145–152](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-145152) (152/204), pente et transition forestière vers le lac de pêche 022, lac 061 conversationnel. **884 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Animation** — [AJ07 16:19–17:05](../visuel/07.md#contre-lecture-de-la-forge-après-le-poste-de-frappe--31-décembre-2026), 24 instants examinés dont 19 nouveaux, contrôle des vues du foyer et étagères ; aucune nouvelle image (vues précédentes plus explicites). **4 704 examens locaux (3 441 réguliers+1 263 ciblés),351 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
