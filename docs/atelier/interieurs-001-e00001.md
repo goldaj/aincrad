@@ -28,3 +28,13 @@
 
 Convention de l'atelier confirmée par point() et Basis(Vector3.UP,-pose[3]) : +Z local devient +X pour -pi/2. Deux buffets ouest retournés vers +X (a=-pi/2) et banquette avant tournée vers -Z (a=pi), sans changement du seuil ni des volumes d'appui. 1 394 sondes de portes, 186 de volée, vérificateur de surfaces et chemins locaux réussis. Nouveaux SHA-256 (remplacent ceux du premier résultat) : GLB `b0fee99e7baf08a852a1faa316169c24acbc4f6a7b02973cfb3393385344cb6c`, source `3db3cf098e81759df96af8f56987ed1676f802df6cb6d1c8d65aea49bf6de90b`, plan `674c0236576e628ee3a792310e24d20e2ac2e1e71779eea067db55fa808aeec3`. Les vues et le passage réel E restent à vérifier sur cette version exacte.
 
+
+## Passe préventive de qualité géométrique — 31 décembre
+
+Le retour d'expérience des autres maisons a déclenché un audit des fenêtres et du couchage. Banquette reculée de 13 cm, trois fenêtres nues au rez (banquette et deux autour de l'âtre), une fenêtre haute nue pour diversifier la composition. Les oreillers sont avancés, le couvre-lit reculé vers le pied.
+
+Les ouvertures, les cotes, le seuil, les altitudes et les coordonnées de l'extérieur restent inchangés. Variante de croisée : 4 poses « journu », vitrage conservé, encadrement et ferrures conservés, sans rideau là où le tissu pourrait recouper le mobilier. Les autres croisées gardent les rideaux et volets existants. Modèles et poses recalculés conjointement.
+
+Vérification spatiale complémentaire : sommets GLB, transformation des séries par leurs poses, projection dans les repères locaux des fenêtres, contrôle des zones des cadres/rideaux (seuil >5 sommets à l'intérieur de l'AABB de croisée, profondeur intérieure >0,12 m). Après retouches, aucun groupe de sommets non architectural ne satisfait ce critère. C'est un indice reproductible de dégagement, non une preuve complète d'absence d'intersections entre faces. Trois plans examinés : superpose=true, niveaux conformes. Pour ce plan : 864 points du parcours et 11 stations, aucune intersection du gabarit analytique avec les murs. Blender : 1394 sondes de portes, 186 sondes d'escalier, export et contrôle de surface réussis, 29 objets, 94662 triangles, contrôle des chemins source réussi. La qualité visuelle et E aller-retour restent à vérifier sur la révision exacte par le moteur.
+
+Nouvelles empreintes SHA-256 qui remplacent celles de la section précédente : GLB `fd803557d8a299dc0d58ae202040a30aee07ce84f05d720faccd0af8295e89f7`, source `1aab6e7d0ce4facdee07d01c0ae2b034984dacfd80f9d0390f825772d3b0a0d7`, plan `344b83b200f9f0dd74879e11f516bb6bef4648bf7435f7bff70d579d93fa7a44`.
