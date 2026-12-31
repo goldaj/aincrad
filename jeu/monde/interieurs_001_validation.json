@@ -727,6 +727,20 @@
       },
       "preuve": "docs/plateau/essais.md#le-brossier-des-passages-e00663--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "c4b0b8ebe5fba6db2569261d3520589f9fa034da3990afd7f4d4a4452f38304c"
+    },
+    "E00021": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00021.glb": "49507c91a1dd417028e1fab728e7180df4552a3c03ea3be8cc18fc97b80e7f9a"
+      },
+      "preuve": "docs/plateau/essais.md#logis-des-filets-bleus-e00021--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "982ebd4de88478be347c178156e6c0541e6a7e767170d758213e8c37025107fa"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
