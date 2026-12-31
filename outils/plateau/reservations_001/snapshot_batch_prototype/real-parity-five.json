@@ -1,0 +1,217 @@
+{
+  "not_live": true,
+  "exact_refs_sha256": "2f06246d18f13e80214e197a7c365497e3ebd9329e5c4e9d05babe64526cf736",
+  "result_sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+  "repeats": 5,
+  "median_including_init_close": {
+    "original": 0.2502867659986805,
+    "batch": 0.19170039399978123
+  },
+  "results": [
+    {
+      "run": 0,
+      "kind": "original",
+      "seconds_including_guard_init_close": 0.2502867659986805,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1,
+          "rev-parse": 20,
+          "show": 3,
+          "ls-tree": 189
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.005369286000131979,
+          "rev-parse": 0.038626180998107884,
+          "show": 0.01802841999960947,
+          "ls-tree": 0.4840837900155748
+        }
+      }
+    },
+    {
+      "run": 0,
+      "kind": "batch",
+      "seconds_including_guard_init_close": 0.19170039399978123,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.004295654000088689
+        },
+        "batch_processes": 1,
+        "batch_object_reads": 877,
+        "batch_cache_hits": 152,
+        "batch_bytes_read": 2829898,
+        "batch_cache_bytes": 2829898,
+        "batch_parsed_entries": 21086,
+        "batch_read_seconds_sum": 0.07308903104240017
+      }
+    },
+    {
+      "run": 1,
+      "kind": "batch",
+      "seconds_including_guard_init_close": 0.2022309990006761,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.005745163998653879
+        },
+        "batch_processes": 1,
+        "batch_object_reads": 877,
+        "batch_cache_hits": 152,
+        "batch_bytes_read": 2829898,
+        "batch_cache_bytes": 2829898,
+        "batch_parsed_entries": 21086,
+        "batch_read_seconds_sum": 0.07265756397828227
+      }
+    },
+    {
+      "run": 1,
+      "kind": "original",
+      "seconds_including_guard_init_close": 0.3037732409993623,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1,
+          "rev-parse": 20,
+          "show": 3,
+          "ls-tree": 189
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.004322984001191799,
+          "rev-parse": 0.042019048993097385,
+          "show": 0.01604511699952127,
+          "ls-tree": 0.7185877559913934
+        }
+      }
+    },
+    {
+      "run": 2,
+      "kind": "original",
+      "seconds_including_guard_init_close": 0.3125390740005969,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1,
+          "rev-parse": 20,
+          "show": 3,
+          "ls-tree": 189
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.004491824000069755,
+          "rev-parse": 0.03432773100394115,
+          "show": 0.020464069000809104,
+          "ls-tree": 0.6012077210089046
+        }
+      }
+    },
+    {
+      "run": 2,
+      "kind": "batch",
+      "seconds_including_guard_init_close": 0.2352404889988975,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.012459628998840344
+        },
+        "batch_processes": 1,
+        "batch_object_reads": 877,
+        "batch_cache_hits": 152,
+        "batch_bytes_read": 2829898,
+        "batch_cache_bytes": 2829898,
+        "batch_parsed_entries": 21086,
+        "batch_read_seconds_sum": 0.08913128799576953
+      }
+    },
+    {
+      "run": 3,
+      "kind": "batch",
+      "seconds_including_guard_init_close": 0.18486171400036255,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.003991497000242816
+        },
+        "batch_processes": 1,
+        "batch_object_reads": 877,
+        "batch_cache_hits": 152,
+        "batch_bytes_read": 2829898,
+        "batch_cache_bytes": 2829898,
+        "batch_parsed_entries": 21086,
+        "batch_read_seconds_sum": 0.06944110798212932
+      }
+    },
+    {
+      "run": 3,
+      "kind": "original",
+      "seconds_including_guard_init_close": 0.23359033000087948,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1,
+          "rev-parse": 20,
+          "show": 3,
+          "ls-tree": 189
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.005683524999767542,
+          "rev-parse": 0.03537767500165501,
+          "show": 0.01597866699921724,
+          "ls-tree": 0.4983191049996094
+        }
+      }
+    },
+    {
+      "run": 4,
+      "kind": "original",
+      "seconds_including_guard_init_close": 0.24339055200107396,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1,
+          "rev-parse": 20,
+          "show": 3,
+          "ls-tree": 189
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.006214753000676865,
+          "rev-parse": 0.03591182399941317,
+          "show": 0.020140822000030312,
+          "ls-tree": 0.5329592509970098
+        }
+      }
+    },
+    {
+      "run": 4,
+      "kind": "batch",
+      "seconds_including_guard_init_close": 0.17596132100152317,
+      "sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.0044254099993850105
+        },
+        "batch_processes": 1,
+        "batch_object_reads": 877,
+        "batch_cache_hits": 152,
+        "batch_bytes_read": 2829898,
+        "batch_cache_bytes": 2829898,
+        "batch_parsed_entries": 21086,
+        "batch_read_seconds_sum": 0.06907198900262301
+      }
+    }
+  ]
+}

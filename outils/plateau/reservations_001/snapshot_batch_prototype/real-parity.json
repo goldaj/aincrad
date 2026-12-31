@@ -1,0 +1,51 @@
+{
+  "schema": "aincrad.snapshot-forensic/1",
+  "not_live": true,
+  "same_frozen_heads": "2f06246d18f13e80214e197a7c365497e3ebd9329e5c4e9d05babe64526cf736",
+  "head_count": 193,
+  "object_count": 877,
+  "capture_seconds": 26.516828799969517,
+  "live_refs_drifted_during_capture": false,
+  "result_sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+  "replay": [
+    {
+      "kind": "original",
+      "seconds": 0.2563513810000586,
+      "result_sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1,
+          "rev-parse": 20,
+          "show": 3,
+          "ls-tree": 189
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.005445538999993005,
+          "rev-parse": 0.03786124599719187,
+          "show": 0.024971411998194526,
+          "ls-tree": 0.48537187801412074
+        }
+      }
+    },
+    {
+      "kind": "batch",
+      "seconds": 0.18749609499900544,
+      "result_sha256": "3a572ea24387fc49d21035703db4eaa11afc4d495bdff948d51b52b16a8bfa10",
+      "stats": {
+        "subprocess_counts": {
+          "cat-file": 1
+        },
+        "subprocess_seconds_sum": {
+          "cat-file": 0.005453530000522733
+        },
+        "batch_processes": 1,
+        "batch_object_reads": 877,
+        "batch_cache_hits": 152,
+        "batch_bytes_read": 2829898,
+        "batch_cache_bytes": 2829898,
+        "batch_parsed_entries": 21086,
+        "batch_read_seconds_sum": 0.0696321130162687
+      }
+    }
+  ]
+}
