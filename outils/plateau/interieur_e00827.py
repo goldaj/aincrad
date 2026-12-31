@@ -9,7 +9,7 @@ import interieurs_001_blender as atelier
 from interieurs_001_blender import Interieur,profil,cercle
 from ensembles_blender import SCENES
 from charpente_logis import Baie as _Baie,mur,huis,sol,poutres,garde,escalier,suspension,place,croisee,point
-from maillage import BOIS,GRÈS,LAITON,FER,ÉTOFFE,ÉMAIL,ROC,VITRE,melange
+from maillage import PATE,FRUIT,BOIS,GRÈS,LAITON,FER,ÉTOFFE,ÉMAIL,ROC,VITRE,melange
 KEY='e00827';ID=100827;SCENE='E00827';NOM='Atelier des heures retenues'
 W,D=11.121066809,10.637241382;H,H2=3.977914305,3.108370223
 ANCHOR=(2787.083069000,1495.013662109);NORMAL=(.429250425,.903185514)
@@ -145,9 +145,9 @@ def horloge(d,x,z,y,a,v):
             m.taille_douce((0,2.02,0),(w-.1,.12,.59),wood,BOIS,coupe=.052)
             m.taille_douce((0,2.079,.245),(w-.21,.025,.11),PIN,BOIS,coupe=.010)
         # Clockface upper separate from open lower movement bay.
-        m.taille_douce((0,1.66,.08),(w-.22,.49,.28),NOYER,BOIS,coupe=.033)
-        for s in (-1,1):m.taille_douce((s*(w*.35),1.66,.228),(.032,.42,.019),PIN,BOIS,coupe=.009)
-        cadran(m,0,1.69,.251,w*.25,v)
+        m.taille_douce((0,1.52,.08),(w-.22,.55,.28),NOYER,BOIS,coupe=.033)
+        for s in (-1,1):m.taille_douce((s*(w*.35),1.52,.228),(.032,.48,.019),PIN,BOIS,coupe=.009)
+        cadran(m,0,1.55,.251,w*.25,v)
         # Open restoration case: actual exposed back support, weights and suspended bob, no opaque fake glass.
         m.taille_douce((0,1.22,-.13),(w-.27,.24,.14),BLEU_D,BOIS,coupe=.019)
         for s in (-1,1):
@@ -248,6 +248,16 @@ def console(d,x,z,y,a,w=1.85,v=0):
             m.taille_douce((u,.55,.278),(w*.40,.22,.08),BLEU,BOIS,coupe=.014)
             m.boule((u,.55,.327),(.028,.028,.019),OR,LAITON,20,10)
         for t in (-.23,0,.23):m.taille_douce((0,.944,t),(w,.112,.216),melange(PIN,.91+.11*(t==0)),BOIS,k=0,coupe=.016)
+    if v==2 and y>0:
+        with m.repere(x,y,z,a):
+            # small closed wooden box for spare keys, book and a low pewter dish
+            m.taille_douce((-.30,1.061,-.03),(.36,.122,.37),NOYER,BOIS,coupe=.022)
+            m.taille_douce((-.30,1.136,-.03),(.37,.038,.38),PIN,BOIS,coupe=.015)
+            m.taille_douce((-.30,1.091,.161),(.064,.056,.024),OR,LAITON,coupe=.01)
+            m.taille_douce((.22,1.037,-.08),(.30,.069,.31),ROUGE,BOIS,coupe=.011)
+            m.taille_douce((.22,1.081,-.08),(.29,.019,.29),LIN,ÉTOFFE,coupe=.006)
+            m.fut((.26,1.004,.20),(.26,1.045,.20),.082,.096,FERNOIR,FER,30)
+            m.courbe([(.26+.097*cos(tau*i/40),1.051,.20+.097*sin(tau*i/40))for i in range(41)],.008,OR,LAITON,10)
     if v!=2:
         for i in (-1,1):
             u=i*w*.24;xx=x+u*cos(a);zz=z+u*sin(a);variant=(i+1)//2
@@ -310,21 +320,29 @@ def lit_horloger(d,x,z,y,a):
             m.taille_douce((u,.86,-l*.43+.073),(.34,.20,.035),BLEU,BOIS,coupe=.018)
             m.face([(u-.04,.82,-l*.43+.094),(u,.93,-l*.43+.094),(u+.04,.82,-l*.43+.094),(u,.86,-l*.43+.094)],OR,BOIS)
         # Carefully shaped blanket grid with a contrasting band near the folded edge. Do not copy bedroom asset layout.
-        N,M=21,22;z0=-.22;z1=l*.44;rx=w*.44
+        N,M=30,36;z0=-.22;z1=(l-.11)*.5+.010;rx=(w-.12)*.5+.010
         def p(i,j):
             u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M
+            # Blanket rounded toward the foot, avoiding both protruding turned posts.
+            taper=max(0.,min(1.,(z-.70)/.16));u*=1-.26*taper*taper*(3-2*taper)
             env=sin(pi*i/N)**.53*sin(pi*j/M)**.55
-            yy=.810+env*(.015*sin(z*16+u*5)+.010*sin(u*20-z*7))-.005*cos(u*6)*(j/M)**2
+            yy=.817+env*(.024*sin(z*11+u*5)+.010*sin(u*15-z*7))-.005*cos(u*6)*(j/M)**2
             return u,yy,z
         rows=[[p(i,j) for i in range(N+1)] for j in range(M+1)]
         for j in range(M):
             for i in range(N):
                 ps=[rows[j][i],rows[j+1][i],rows[j+1][i+1],rows[j][i+1]]
-                m.face(ps,melange(OR if j in (2,3,14,15) else BLEU,.88+.09*cos(i*.7+j*.3)),ÉTOFFE,uv=[(a[0]/1.3,a[2]/1.3) for a in ps])
+                m.face(ps,melange(OR if j in (2,3,22,23) else BLEU,.88+.09*cos(i*.7+j*.3)),ÉTOFFE,uv=[(a[0]/1.3,a[2]/1.3) for a in ps])
         border=rows[0]+[r[-1] for r in rows[1:]]+rows[-1][-2::-1]+[r[0] for r in rows[-2:0:-1]]
         for i,a0 in enumerate(border):
             b=border[(i+1)%len(border)];dist=sqrt((b[0]-a0[0])**2+(b[2]-a0[2])**2)
-            m.face([a0,b,(b[0],.777,b[2]),(a0[0],.777,a0[2])],BLEU_D,ÉTOFFE,uv=[(0,(a0[1]-.777)/1.3),(dist/1.3,(b[1]-.777)/1.3),(dist/1.3,0),(0,0)])
+            def bas(q,k):
+                # Folded hem where the tapered cloth is still over the mattress;
+                # real drop only beyond a free side or foot.
+                loose=(abs(q[0])>(w-.12)*.5 or q[2]>(l-.11)*.5) and abs(q[2]-z0)>.025
+                return .710+.017*sin(k*.36) if loose else .777
+            ya,yb=bas(a0,i),bas(b,i+1)
+            m.face([a0,b,(b[0],yb,b[2]),(a0[0],ya,a0[2])],BLEU_D,ÉTOFFE,uv=[(0,(a0[1]-ya)/1.3),(dist/1.3,(b[1]-yb)/1.3),(dist/1.3,0),(0,0)])
         # Rectangular stuffed pillows with a seam and a rounded edge, not disks.
         for u in (-w*.225,w*.225):
             oreiller_horloger(m,u,-l*.27)
@@ -339,9 +357,23 @@ def commode_linge(d,x,z,y,a,w=1.58):
             yy=.30+.22*i;m.taille_douce((0,yy,.30),(w-.19,.18,.071),BLEU_D,BOIS,coupe=.012)
             for u in (-w*.24,w*.24):m.poutre((u-.065,yy,.345),(u+.065,yy,.345),.018,OR,LAITON)
         m.taille_douce((0,.918,0),(w,.14,.64),NOYER,BOIS,coupe=.035)
-        for i in range(3):m.taille_douce((-.30,1.018+.046*i,0),(.43-.025*i,.046,.33-.016*i),melange(LIN,.93+.05*i),ÉTOFFE,coupe=.018)
-        m.fut((.27,.99,0),(.27,1.16,0),.097,.12,CUIR,ÉMAIL,28)
-        m.courbe([(.37,1.13,0),(.41,1.08,0),(.39,1.02,0),(.35,1.02,0)],.017,OR,ÉMAIL,12)
+        # Living folded linen with layered thickness and sewn hems.
+        for i in range(3):
+            u=-.30+.013*i;yy=1.018+.046*i
+            m.taille_douce((u,yy,0),(.43-.025*i,.046,.33-.016*i),[LIN,"b3bfa8","a9a0a5"][i],ÉTOFFE,coupe=.018)
+            m.courbe([(u-.17,yy+.018,.158-i*.008),(u-.07,yy+.022,.159-i*.008),(u+.06,yy+.021,.159-i*.008),(u+.16,yy+.018,.158-i*.008)],.005,melange(LIN,.72),ÉTOFFE,8)
+        if x>0:
+            # Bowl woven basket in the laundry: distinct from a bedroom pitcher.
+            for k in range(20):
+                a2=tau*k/20;m.courbe([(.24+.09*cos(a2),1.003,.075*sin(a2)),(.24+.145*cos(a2),1.09,.12*sin(a2)),(.24+.18*cos(a2),1.185,.15*sin(a2))],.012,PIN,BOIS,8)
+            for k in range(8):
+                r=.09+.09*k/7;yy=1.01+.175*k/7
+                m.courbe([(.24+(r+.004*sin(i*pi/2))*cos(tau*i/40),yy+.003*sin(i*pi/2+k),r*.84*sin(tau*i/40))for i in range(41)],.012,melange(CUIR,.89+.04*(k%3)),BOIS,8)
+            m.taille_douce((.23,1.034,0),(.18,.06,.15),LIN,ÉTOFFE,coupe=.024)
+        else:
+            m.fut((.27,.99,0),(.27,1.16,0),.097,.12,CUIR,ÉMAIL,40)
+            m.courbe([(.37,1.13,0),(.41,1.08,0),(.39,1.02,0),(.35,1.02,0)],.017,OR,ÉMAIL,16)
+            m.taille_douce((.02,1.015,.15),(.18,.025,.13),ROUGE,BOIS,coupe=.009)
 
 def table_repas(d,x,z,y,a):
     m=d.lot('TableHorlogerMaison','Mobilier')
@@ -362,7 +394,14 @@ def table_repas(d,x,z,y,a):
             m.fut((u+.08,.837,.28),(u+.08,.968,.28),.046,.052,CUIR,ÉMAIL,26)
             m.courbe([(u+.126,.95,.28),(u+.156,.937,.28),(u+.146,.885,.28),(u+.123,.878,.28)],.012,CUIR,ÉMAIL,12)
         profil(m,0,.856,-.20,[(0,.064),(.025,.100),(.15,.115),(.23,.081),(.26,.088)],CUIR,ÉMAIL,n=32)
-        m.courbe([(.084,1.091,-.20),(.146,1.072,-.20),(.147,.977,-.20),(.101,.959,-.20)],.025,CUIR,ÉMAIL,12)
+        m.courbe([(.084,1.091,-.20),(.146,1.072,-.20),(.147,.977,-.20),(.101,.959,-.20)],.018,CUIR,ÉMAIL,16)
+        # Different plates: bread on one, fruit on another; two folded cloths.
+        m.boule((-.43,.91,0),(.091,.059,.074),"a97643",PATE,36,16,nuance=.025)
+        for k in range(3):
+            u=.44+.045*cos(k*2.15);t=.047*sin(k*2.15)
+            m.boule((u,.885,t),(.037,.034,.035),("bc8e3f","ac6740","a6a55d")[k],FRUIT,22,10)
+        m.taille_douce((-.46,.851,-.28),(.22,.024,.18),LIN,ÉTOFFE,coupe=.012)
+        for i in range(3):m.poutre((-.545+i*.055,.866,-.34),(-.545+i*.055,.866,-.23),.004,melange(LIN,.74),ÉTOFFE)
 
 def banc(d,x,z,y,a,w=1.6):
     m=d.lot('BancHeuresFuseaux','Mobilier')
@@ -414,6 +453,8 @@ def construire(cle=KEY):
     vues=[('entree',(0,1.67,-2.06),(-3.85,1.27,-4.10),73),('etabli',(-2.60,1.67,-4.10),(-3.85,1.24,-4.10),73),('pendules',(3.35,1.67,-2.3),(4.7,1.36,-2.65),70),('portatives',(3.35,1.67,-5.20),(4.69,1.28,-5.20),74),('reserve',(-3.35,1.67,-6.18),(-4.70,1.3,-6.30),73),('montee',(-4.40,1.67,ZA),(0,2.12,ZA),72),('galerie',(3.97,H+1.67,-6.34),(0,H+1.15,-3.0),73),('chambre',(-2.20,H+1.67,-2.12),(-3.86,H+.95,-2.12),73),('repas',(2.24,H+1.67,-2.15),(3.45,H+1.0,-2.15),74),('commode',(-2.70,H+1.67,-4.40),(-3.80,H+.83,-4.40),72),('linge',(3.41,H+1.67,-5.14),(4.60,H+.90,-5.14),71),('sortie',(0,1.67,-4.4),(0,1.35,-.10),70),
           ('detail-mouvement',(-2.6,1.67,-4.1),(-4.04,1.2,-3.8),46),('detail-etabli-tenons',(-2.6,1.67,-4.1),(-3.33,0.75,-4.1),46),('detail-roues-clefs',(-2.6,1.67,-4.1),(-3.98,1.055,-4.86),46),('detail-cadran',(3.35,1.67,-2.3),(4.44,1.69,-1.8),45),('detail-balancier',(3.48,1.67,-3.25),(4.55,0.66,-3.25),44),('detail-portative',(3.35,1.67,-5.2),(4.52,1.29,-5.69),46),('detail-lit',(-2.2,H+1.67,-2.12),(-3.85,H+.86,-2.1),50),('detail-repas',(2.24,H+1.67,-2.15),(3.43,H+.88,-2.15),47)]
     for n,e,t,f in vues:d.vue(n,e,t,f)
+    d.vue('detail-cadran-face-premier',(3.35,1.67,-1.80),(4.44,1.55,-1.80),46)
+    d.vue('detail-cadran-face-second',(3.35,1.67,-3.25),(4.44,1.55,-3.25),46)
     d.plan['parcours']=[[0,-2.06],[-2.60,-4.10],[0,-4.10],[3.35,-2.3],[3.35,-5.20],[0,-5.20],[-3.35,-6.30],[-3.35,-7.45],[-4.40,-7.45],[-4.40,ZA],[A,ZA,0],[B,ZA,H],[3.97,ZA,H],[3.97,-6.34,H],[2.24,-6.34,H],[2.24,-2.15,H],[2.24,-4.85,H],[-2.70,-4.85,H],[-2.70,-4.40,H],[-2.20,-2.12,H],[-2.2,-4.85,H],[2.24,-4.85,H],[3.41,-5.14,H],[2.24,-6.34,H],[3.97,-6.34,H],[3.97,ZA,H],[B,ZA,H],[A,ZA,0],[-4.40,ZA],[-4.40,-7.45],[0,-7.00],[0,-2.06]]
     return d
 
