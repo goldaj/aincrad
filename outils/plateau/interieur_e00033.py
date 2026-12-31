@@ -67,7 +67,13 @@ def plat_confiserie(m,style=0):
     assiette(m,.30,CREME)
     for j in range(9):
         a=j*2.399963;r=.21*(j/9)**.5
-        with m.repere(r*cos(a),.055,r*sin(a),.23*j):
+        # Seuls les cinq bonbons mesurés sans contact sur ces deux plateaux.
+        y=.055
+        if (style==1 and j in (2,4)) or (style==3 and j in (0,4,6)):
+            y=.021 if (style+j)%4==1 else .026
+        # Sept tranches du disque central ; les deux du rebord restent intactes.
+        if style%3==2 and j<7:y=.022
+        with m.repere(r*cos(a),y,r*sin(a),.23*j):
             if style%3==2:fruit(m,.061,style+j)
             else:bonbon(m,(style+j)%8,.059)
 def bocal(m,r=.16,h=.43,style=0,lid=False):
@@ -91,7 +97,9 @@ def bocal(m,r=.16,h=.43,style=0,lid=False):
         m.fut((0,h*.78,0),(0,h*.84,0),r*.61,r*.61,CHOC,ÉMAIL,18)
         for j in range(3):
             a=j*tau/3
-            with m.repere(r*.37*cos(a),h*.87,r*.37*sin(a),a):
+            # Trois nougats identifiés dans les seuls bocaux ouverts concernés.
+            base=h*.84 if (style,j) in ((1,2),(2,1),(5,2)) else h*.87
+            with m.repere(r*.37*cos(a),base,r*.37*sin(a),a):
                 bonbon(m,style+j,.038)
 def boite_ruban(m,w=.34,d=.30,h=.18,style=0):
     c=TEINTES[style%6]
@@ -116,10 +124,10 @@ def rayonnage_bocaux(m):
         for j in range(5):
             x=-1.16+j*.58
             if row==1 and j in (1,3):
-                with m.repere(x,y,0,.12*(j-2)):boite_ruban(m,.44,.40,.22,j)
+                with m.repere(x,y-.010,0,.12*(j-2)):boite_ruban(m,.44,.40,.22,j)
             else:
                 r=.17+.022*((j+row)%2);h=.33+.08*((j+row)%3)
-                with m.repere(x,y,.035,.16*(j-2)):bocal(m,r,h,(row+j)%6,lid=(j%3==0 or row==2 and j%2))
+                with m.repere(x,y-.025,.035,.16*(j-2)):bocal(m,r,h,(row+j)%6,lid=(j%3==0 or row==2 and j%2))
     for j in range(7):
         x=(j-3)*.40
         m.disque(x,2.88,.395,.035,CUIVRE,LAITON,12,.018)
@@ -132,25 +140,25 @@ def ilot_douceurs(m):
     m.taille_douce((0,.88,0),(3.35,.17,1.20),NOIX,BOIS,coupe=.060)
     m.taille_douce((0,.974,0),(3.18,.025,1.06),ROSE,ÉTOFFE,coupe=.037)
     for i,x in enumerate((-1.02,0,1.02)):
-        with m.repere(x,.994,-.13,.14*(i-1)):plat_confiserie(m,i+1)
+        with m.repere(x,.9815,-.13,.14*(i-1)):plat_confiserie(m,i+1)
         m.taille_douce((x,1.008,.34),(.29,.067,.135),CREME,BOIS,coupe=.016)
         m.disque(x,1.045,.355,.020,CUIVRE,LAITON,10,.010)
     m.taille_douce((0,.33,0),(2.89,.12,.87),NOIX,BOIS,coupe=.020)
     for i,x in enumerate((-1.0,0,1.0)):
-        with m.repere(x,.40,.05,.1*(i-1)):boite_ruban(m,.76,.61,.23,i+1)
+        with m.repere(x,.39,.05,.1*(i-1)):boite_ruban(m,.76,.61,.23,i+1)
 def vitrine_confit(m):
     # Présentoir de vitrines ouvertes : marches, coupelles et feuilles de sucre.
     for x in (-1.1,1.1):
         for z in (-.39,.39):
             m.taille_douce((x,.45,z),(.16,.90,.16),PIN,BOIS,coupe=.031)
     m.taille_douce((0,.88,0),(2.75,.16,1.11),NOIX,BOIS,coupe=.054)
-    m.taille_douce((0,.988,0),(2.57,.045,1.02),CREME,ÉTOFFE,coupe=.024)
+    m.taille_douce((0,.9825,0),(2.57,.045,1.02),CREME,ÉTOFFE,coupe=.024)
     for row,y in enumerate((1.04,1.22)):
         z=.26-.53*row
         m.taille_douce((0,y-.041,z),(2.46,.082,.45),PIN,BOIS,coupe=.025)
         for j in range(4):
             x=-.90+j*.60
-            with m.repere(x,y+.005,z,.13*(j-1)):
+            with m.repere(x,y-.005,z,.13*(j-1)):
                 assiette(m,.21,CREME)
                 for k in range(6):
                     a=k*tau/6
@@ -158,7 +166,7 @@ def vitrine_confit(m):
                         fruit(m,.064,(j+k+row)%3) if j%2==0 else bonbon(m,j+k+row,.049)
     # Trois grosses jarres de conserve derrière l'étal, non alignées.
     for j,x in enumerate((-.71,.21,.79)):
-        with m.repere(x,1.26,-.37,.13*j):bocal(m,.16,.28+.06*j,j+1,True)
+        with m.repere(x,1.205,-.37,.13*j):bocal(m,.16,.28+.06*j,j+1,True)
 def caisse_cadeaux(m):
     # Table à paquets, rubans et paniers, coin de vente distinct.
     for x in (-.91,.91):
@@ -167,10 +175,10 @@ def caisse_cadeaux(m):
         m.poutre((x,.27,-.39),(x,.27,.39),.085,NOIX)
     m.taille_douce((0,.80,0),(2.27,.14,.97),PIN,BOIS,coupe=.041)
     for i,(x,z) in enumerate(((-.73,-.17),(-.21,.23),(.48,-.17),(.83,.23))):
-        with m.repere(x,.878,z,.17*(i-1.5)):boite_ruban(m,.37+.05*(i%2),.34,.16+.06*(i%2),i)
+        with m.repere(x,.87,z,.17*(i-1.5)):boite_ruban(m,.37+.05*(i%2),.34,.16+.06*(i%2),i)
     m.taille_douce((0,.37,0),(1.89,.10,.75),NOIX,BOIS,coupe=.018)
-    with m.repere(-.48,.43,.01):boite_ruban(m,.71,.58,.30,2)
-    with m.repere(.48,.43,.02):boite_ruban(m,.64,.58,.25,3)
+    with m.repere(-.48,.42,.01):boite_ruban(m,.71,.58,.30,2)
+    with m.repere(.48,.42,.02):boite_ruban(m,.64,.58,.25,3)
 def banquette_tasse(m):
     for x in (-.80,.80):
         for z in (-.28,.28):
@@ -188,12 +196,12 @@ def table_tasse(m):
         a=j*tau/4;m.courbe([(0,.35,0),(.29*cos(a),.12,.29*sin(a)),(.46*cos(a),.045,.46*sin(a))],.059,NOIX,BOIS,8)
     m.fut((0,.12,0),(0,.68,0),.10,.14,PIN,BOIS,16)
     m.fut((0,.68,0),(0,.77,0),.55,.56,NOIX,BOIS,24)
-    with m.repere(0,.777,-.10,.14):plat_confiserie(m,2)
+    with m.repere(0,.765,-.10,.14):plat_confiserie(m,2)
     for x,z in ((-.28,.24),(.29,.18)):
-        m.fut((x,.78,z),(x,.89,z),.065,.086,CREME,GRÈS,18)
-        cercle(m,(x,.891,z),(1,0,0),(0,0,1),.084,.009,CREME,GRÈS,20)
-        m.fut((x,.882,z),(x,.886,z),.073,.073,CHOC,ÉMAIL,18)
-        cercle(m,(x+.090,.835,z),(1,0,0),(0,1,0),.035,.010,CREME,GRÈS,16)
+        m.fut((x,.77,z),(x,.88,z),.065,.086,CREME,GRÈS,18)
+        cercle(m,(x,.881,z),(1,0,0),(0,0,1),.084,.009,CREME,GRÈS,20)
+        m.fut((x,.872,z),(x,.876,z),.073,.073,CHOC,ÉMAIL,18)
+        cercle(m,(x+.090,.825,z),(1,0,0),(0,1,0),.035,.010,CREME,GRÈS,16)
 def panneau_nuages(m):
     # Panneau sans texte, motifs de confiseries et nuages, tracés propres.
     m.taille_douce((0,0,0),(2.32,1.12,.064),NOIX,BOIS,coupe=.04)
@@ -225,32 +233,32 @@ def etabli_confiserie(m):
         m.poutre((x,.29,-.47),(x,.29,.47),.10,NOIX,BOIS)
     m.taille_douce((0,.90,0),(3.38,.16,1.24),CREME,GRÈS,coupe=.046)
     m.taille_douce((0,.32,0),(2.91,.10,.86),NOIX,BOIS,coupe=.02)
-    with m.repere(-.98,.986,-.04,.09):bassine(m,.39,.27)
-    with m.repere(-.10,.986,-.22,-.13):bassine(m,.25,.19)
+    with m.repere(-.98,.955,-.04,.09):bassine(m,.39,.27)
+    with m.repere(-.10,.955,-.22,-.13):bassine(m,.25,.19)
     for j in range(2):
         x=.54+j*.58
-        m.taille_douce((x,1.015,.15),(.47,.055,.60),NOIX,BOIS,coupe=.023)
+        m.taille_douce((x,1.0075,.15),(.47,.055,.60),NOIX,BOIS,coupe=.023)
         for row in range(3):
             for k in range(3):
-                with m.repere(x+(k-1)*.12,1.049,.15+(row-1)*.16):bonbon(m,j+row+k,.046)
+                with m.repere(x+(k-1)*.12,1.0415,.15+(row-1)*.16):bonbon(m,j+row+k,.046)
     for i,(x,z,a) in enumerate(((-1.37,.39,.56),(-.45,.32,-.4),(.02,.36,-.17))):
         with m.repere(x,.997,z,a):
             m.fut((0,0,-.15),(0,0,.08),.018,.015,NOIX,BOIS,10)
             m.taille_douce((0,.013,.13),(.082,.036,.13),PIN,BOIS,coupe=.016)
     for i,x in enumerate((-.99,0,.99)):
-        with m.repere(x,.39,.04,.06*i):bocal(m,.23,.31,i,True)
+        with m.repere(x,.355,.04,.06*i):bocal(m,.23,.31,i,True)
 def sechoir_sucre(m):
     for x in (-1.35,1.35):
         for z in (-.32,.32):
             m.taille_douce((x,1.00,z),(.13,2.0,.13),PIN,BOIS,coupe=.024)
     for y in (.22,.82,1.40,1.98):m.taille_douce((0,y,0),(2.85,.10,.78),NOIX,BOIS,coupe=.024)
-    for row,y in enumerate((.28,.88,1.46)):
+    for row,y in enumerate((.27,.87,1.45)):
         for j in range(4):
             x=-1.03+j*.69
             m.taille_douce((x,y+.025,0),(.52,.05,.50),CREME,GRÈS,coupe=.022)
             for k in range(5):
                 a=k*tau/5
-                with m.repere(x+.15*cos(a),y+.061,.15*sin(a),a):fruit(m,.066,row+j+k)
+                with m.repere(x+.15*cos(a),y+.046,.15*sin(a),a):fruit(m,.066,row+j+k)
 def table_conditionnement(m):
     # Plateau de conditionnement des bonbons, papier, rubans et deux boîtes ouvertes.
     for x in (-1.15,1.15):
@@ -262,12 +270,14 @@ def table_conditionnement(m):
     for j in range(3):
         x=-.65+.25*j
         for k in range(2):
-            with m.repere(x,.9,-.08+.25*k,.2*j):bonbon(m,j+k,.075)
+            y=.8845 if (j,k) in ((0,1),(1,0)) else (.8895 if (j,k)==(2,1) else .9)
+            with m.repere(x,y,-.08+.25*k,.2*j):bonbon(m,j+k,.075)
     for j,x in enumerate((.43,.98)):
-        m.taille_douce((x,.956,-.18),(.43,.15,.39),ROSE if j else SAUGE,BOIS,coupe=.025)
-        m.taille_douce((x,1.08,-.34),(.43,.28,.045),CREME,BOIS,coupe=.020)
+        m.taille_douce((x,.940,-.18),(.43,.15,.39),ROSE if j else SAUGE,BOIS,coupe=.025)
+        m.taille_douce((x,1.064,-.34),(.43,.28,.045),CREME,BOIS,coupe=.020)
         for k in range(3):
-            with m.repere(x-.13+.13*k,1.045,-.13,.22*k):bonbon(m,k+j,.042)
+            y=1.015 if (j,k)==(1,2) else 1.029
+            with m.repere(x-.13+.13*k,y,-.13,.22*k):bonbon(m,k+j,.042)
     for i,x in enumerate((-.92,.04,.49)):
         with m.repere(x,.878,.37):
             cercle(m,(0,.05,0),(1,0,0),(0,0,1),.073,.018,ROUGE if i%2 else SAUGE,ÉTOFFE,24)
@@ -337,6 +347,10 @@ def construire():
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,21.659733106,sx),ton=col,lambris=lambris,bois=PIN)
         for signe,j in ((-1,3),(1,1)):
             mur(d,signe*B,(F+R)/2,R-F,ht,y=y,a=signe*pi/2,baies=baies(j,2,9.048275664,sz),ton=col,lambris=lambris,bois=PIN)
+    # Couronne visuelle : fermeture des 38mm de jour, recouvrement local 5mm.
+    cap=d.lot("Pans");bot=H+U-.195;top=H+U-.147;mid=(bot+top)/2
+    for zz in (R,F):cap.bloc((0,mid,zz),(2*B,top-bot,.247),"e3d8c3",CHAUX)
+    for xx in (-B,B):cap.bloc((xx,mid,(F+R)/2),(.247,top-bot,R-F),"e3d8c3",CHAUX)
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("c6b8aa","b9c9b8","d0c4b4","c5c6b5"),module=(.67,.67),joindre=.008)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-4.42,4.42,-6.75,1.64),teinte=PIN,lames=("c4aa82","b79c77","c7b18b","b4a07e"))
