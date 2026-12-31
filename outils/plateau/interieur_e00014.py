@@ -355,5 +355,5 @@ def lancer():
     atelier.RECETTES[KEY]=(SCENE,"interieur_e00014");SCENES[SCENE]="interieurs_001"
     plan=atelier.fabriquer(KEY,sortie)
     dossier=sortie/"jeu/monde/interieurs_001_additions";dossier.mkdir(parents=True,exist_ok=True)
-    (dossier/(KEY+".json")).write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8")
+    (dossier/(KEY+".json")).write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
 if __name__=="__main__":lancer()

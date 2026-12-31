@@ -18,3 +18,12 @@ Référence technique officielle : Godot Using 3D transforms, https://docs.godot
 ### Audit inter-lots et séries posées, Toolkit b427d8a
 
 73 lots/poses et 100 paires ciblées (meubles entre eux, structure et fenêtres réellement posées ; appuis, sols, tapis et assemblages structure/structure exclus pour contact fonctionnel). 26 croisements stricts uniquement entre PatereTissusFamiliaux et Pans, au raccord de la plaque de patère sur cloison (-3,21;1,875;-6,8). Axe de support x=-3,18, profondeur 0,09 m, mur face x=-3,21 : pénétration arrière maximale théorique de 0,015 m, fixation intentionnelle crédible au mur. Aucune autre paire en traversée. Ne pas supprimer cet ancrage pour obtenir zéro purement numérique ; l'examen du moteur doit vérifier que le tissu et les crochets restent visibles devant le mur. Diagnostic partiel non coplanaire, pas de certification graphique.
+
+### Normalisation des artefacts texte UTF-8 / LF
+
+Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON canonique identique (égalité structurale vérifiée), seule normalisation de fin de ligne ; recette écrit désormais LF explicitement sur Windows. Aucun changement de géométrie ni de poses.
+
+- Plan brut avant : 06ca496fab0d5204c43fb66ce6f4e4533de6b7959168e6bc16c657dd149b1530 ; après : 247a4fe683359824278b93e4f06fbe99ef5bee9029c67f6f92fd4ea34fab02f2.
+- Recette brute avant : bc5a2e77858cf97f5ba7bbe85e389b29089fe090d0d7966f557dd96c2a4e7448 ; après : 2bef1a1b707d9e585c278c65f94d03eaf011593ce195c0f55fc11ff434315972.
+- Fiche brute avant : cb6e753e5363f1d2ea169c4096d955342bf204b459abe2cd207dbbb7d784c728 (la présente section modifie la fiche).
+- SHA256 GLB d194d5a2e224793837cd6d09292b149430a485514ab67363d9fc737f3366cd9d ; source ef157998e6613bb973d2ea2c775e0903e79ffa81718cb0a5e5eb9884c7c1ab42 ; plan 247a4fe683359824278b93e4f06fbe99ef5bee9029c67f6f92fd4ea34fab02f2.
