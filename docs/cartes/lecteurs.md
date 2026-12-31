@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**212 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**214 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -1118,6 +1118,18 @@ Le guide interprète les murs étagés comme les ruines d’un temple offrant un
 
 **Contrôle** — [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [SAO 8 EN · incident](https://yenpress.com/titles/9780316560979-sword-art-online-8-light-novel) · [IF · 20ᵉ, collines et grand escalier](https://www.4gamer.net/games/396/G039655/20190919096/) · [D203](../divergences.md#d203)
 
+### F215 · Canaux urbains et ponts de pierre éclairés
+
+**Variante** · へーちょ · passage japonais ciblé lu le 31 décembre 2026.<br>
+[Chapitre](https://syosetu.org/novel/414895/15.html)
+
+La fiction imagine une ville nommée Rainfall, traversée de voies d'eau et de ponts de pierre éclairés par des lumières vacillantes.
+
+**Usage proposé** — Comparer un parcours urbain au bord de l'eau au crépuscule, en option distincte du bourg et de la forêt documentés.<br>
+**Limite** — Lignes 420–424, aucun trajet, nombre de ponts, largeur, orientation ou lien avec le manoir et la ruelle. Fiction alternative ; assistance IA signalée par l'auteur dans le dossier de série, licence non vérifiée. Le nom n'est pas canonique.
+
+**Contrôle** — [fiche 020](../../etages/020.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 021
@@ -1292,6 +1304,18 @@ Le guide associe habitat creusé dans une montagne, bassin circulaire, grands cr
 **Limite** — Le texte contrôlé pour l’extérieur est celui d’ALO. L’intérieur aux parois de grès du premier SAO se lit séparément.
 
 **Contrôle** — [SAO 7 · ALO](https://yenpress.com/titles/9780316560931-sword-art-online-7-light-novel) · [SAO 22 · après](https://yenpress.com/titles/9781975321741-sword-art-online-22-light-novel) · [S1 · 03, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep03) · [D41](../divergences.md#d41) · [D192](../divergences.md#d192)
+
+### F216 · Place ronde, ruelles et seuil de l'auberge
+
+**Variante** · 鈴神 · passage japonais ciblé lu le 31 décembre 2026.<br>
+[Chapitre](https://syosetu.org/novel/8250/112.html)
+
+Le récit alternatif situé en ALO mène du peu d'ouvertures du bord rocheux et des cristaux bleus à une place centrale pavée, puis des ruelles étroites vers une auberge, réception près de l'entrée et salle de repas au fond.
+
+**Usage proposé** — Comparer la lisibilité d'une séquence place, ruelle et entrée de service en milieu faiblement éclairé.<br>
+**Limite** — Lignes 119–161, Nouvel Aincrad d'une fiction crossover, non SAO initial. Le nom du bourg, les connexions et le vol ne fondent pas le plan ; aucun lien avec l'auberge ou maison citée dans le tome 1. Pas de mesures ni de licence de réutilisation établie.
+
+**Contrôle** — [fiche 027](../../etages/027.md).
 
 [Retour aux étages](#accès-par-étage)
 
