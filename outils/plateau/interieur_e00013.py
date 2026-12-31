@@ -438,7 +438,7 @@ def tapis_vegetal(d,x,z,y,w,l):
 def construire(cle=KEY):
     assert cle==KEY
     d=Maison(ID,NOM,"Maison de la cité, E00013",ANCHOR,NORMAL,ambiance="ferme",recul=2.0)
-    d.plan.update(court="Herbier",superpose=True,largeur_entree=.77,largeur_sortie=.76,portee=2.75,accueil=2.04,
+    d.plan.update(court="Herbier",superpose=True,orientation_accueil=1.473038195781,largeur_entree=.77,largeur_sortie=.76,portee=2.75,accueil=2.04,
         axe=[[0,0],[0,-2.04],[0,-4.6]],
         eclairage={"fond":"c0c6a9","ambiant":"e2e2c6","energie":.43,"brume":"c3ccad","densite":.0029,"lueur":.32})
     architecture(d)
@@ -476,7 +476,7 @@ def construire(cle=KEY):
         ("Poêle",4.58,-4.38,0),("Pied de volée",-1.58,-7.65,0),("Palier",6.02,-7.65,H),
         ("Serre",4.75,-2.52,H),("Champignons",4.25,-3.97,H),("Chambre",-3.28,-3.35,H),("Linge",-3.30,-5.60,H)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
-    vues=[("entree",0,-2.04,0,0,1.40,-5.4,71),("herbier",-3.12,-2.6,0,-4.65,1.0,-.84,74),
+    vues=[("entree",0,-2.04,0,-6.22,1.40,-2.65,71),("herbier",-3.12,-2.6,0,-4.65,1.0,-.84,74),
           ("tiroirs",-4.75,-3.6,0,-6.22,1.27,-3.10,69),("reserve",-3.55,-6.85,0,-4.75,.95,-8.70,73),
           ("bouquets",-4.60,-7.36,0,-4.65,2.68,-7.76,68),("sejour",2.84,-2.32,0,4.73,1.08,-2.32,72),
           ("poele",4.58,-4.38,0,6.20,1.26,-4.34,69),("escalier",-1.58,-7.65,0,3.36,3.0,-7.65,73),
