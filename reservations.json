@@ -1364,11 +1364,19 @@
           "pin": "891c5962f667f22cee798052473e05d9847c01e1",
           "reason": "V7 targeted independent CPU pre-review correction: one chest lot and one framed macro; route/heroes exact, native pending",
           "utc_ns": 1798733156188561000
+        },
+        {
+          "nonce": "e64dd4e738cf48bab053ca542c103d64",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "1e4ca3414e78a013c2137d8777f398869f62c0ee",
+          "reason": "QA native V7 favorable 724/724, 68 images, 236.4m. Main et dot exacts, GLB, plan, Blend et recette identiques au candidat 891c5962.",
+          "utc_ns": 1798735396811564400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "891c5962f667f22cee798052473e05d9847c01e1",
-      "status": "candidate"
+      "pin": "1e4ca3414e78a013c2137d8777f398869f62c0ee",
+      "status": "merged"
     },
     "e00190": {
       "history": [
