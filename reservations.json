@@ -196,11 +196,125 @@
           "pin": "6920e16ee9e047210a01f57b55ce982c2e28f514",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058428891
+        },
+        {
+          "address_index_sha256": "c0317a7c259fe3c9c7e070371a5e859a0f55a66e0aacc07fa49b081f9549e0c3",
+          "asset_sha256": "7599577271165e3c5b097bb3713baf1eb768001cd63d80b90270508788c52ffa",
+          "chain": [
+            {
+              "changed": [
+                {
+                  "path": "docs/atelier/001/e00028.md",
+                  "status": "M"
+                },
+                {
+                  "path": "jeu/art/interieurs_001/e00028.glb",
+                  "status": "M"
+                },
+                {
+                  "path": "outils/plateau/interieur_e00028.py",
+                  "status": "M"
+                },
+                {
+                  "path": "sources/plateau/E00028.blend",
+                  "status": "M"
+                }
+              ],
+              "commit": "95410d4815f2b211e3c50de63f9cc0a9b7e2d44f",
+              "parent": "6920e16ee9e047210a01f57b55ce982c2e28f514"
+            },
+            {
+              "changed": [
+                {
+                  "path": "docs/atelier/001/e00028.md",
+                  "status": "M"
+                }
+              ],
+              "commit": "c452993190f885cbd290b8dc286bf09976a443f5",
+              "parent": "95410d4815f2b211e3c50de63f9cc0a9b7e2d44f"
+            }
+          ],
+          "corrected_artifacts": {
+            "docs/atelier/001/e00028.md": {
+              "bytes": 8944,
+              "git_blob": "ee67311c9a22e5346ccc804a3c93961725dc4c18",
+              "sha256": "fb110840e944c699752bc08ead00ef55fee0ef756aa5c2feef08d5c43cb101bb"
+            },
+            "jeu/art/interieurs_001/e00028.glb": {
+              "bytes": 8613456,
+              "git_blob": "91930bd3649a8e11d89f48a2d857a19e936cb940",
+              "sha256": "7599577271165e3c5b097bb3713baf1eb768001cd63d80b90270508788c52ffa"
+            },
+            "jeu/monde/interieurs_001_additions/e00028.json": {
+              "bytes": 20395,
+              "git_blob": "18758a471399697e19ace5eb76b11a8210034134",
+              "sha256": "ac2fa10656d4a5c6687f1a8770404d9c8ce95917d1626eb36d85bc8467f2912f"
+            },
+            "outils/plateau/interieur_e00028.py": {
+              "bytes": 24926,
+              "git_blob": "fab993a6426669d23394dfc453ef94b904dd259f",
+              "sha256": "428d7295fbbf090f1358febd8483eea1424a954ed67d234870488633e2425046"
+            },
+            "sources/plateau/E00028.blend": {
+              "bytes": 1407937,
+              "git_blob": "79dd0dbe69de10e45b5614160beaa02e60ffd4da",
+              "sha256": "5a649f203c0d67f64dde06bafbbc763ee3f5e97d13e1ecff8916527649f5a4ff"
+            }
+          },
+          "corrected_candidate_pin": "c452993190f885cbd290b8dc286bf09976a443f5",
+          "index_source_sha256": "921b452441d0f260c0eb596f7b8d15b4f78585719c9025eb9cddd57426a8212c",
+          "inventory_sha256": "83d8b770886f29d2e595a0fce09d6638a03e9e90fa9fc6a789308792dc07db6f",
+          "inventory_source_commit": "05b6047a2e60c3185467e847641e69ecf07a8dae",
+          "inventory_summary_sha256": "ceebb8cae7707627edc727de4de587548db13d5315edd6970ef4cf440c6ac9cd",
+          "main_pin": "43da5e06bae3951d1a495b08ab2380c65220fd4f",
+          "nonce": "6cbe7dfd3e6449cdbabe686f03139f93",
+          "old_artifacts": {
+            "docs/atelier/001/e00028.md": {
+              "bytes": 6658,
+              "git_blob": "9f8eae70481a5eb3eb4e91c8c36fb052ea3c9da7",
+              "sha256": "6bc7c546f68b297ac0ff3707d0724ffacda544384df499efa1bce4d36ae7ac5a"
+            },
+            "jeu/art/interieurs_001/e00028.glb": {
+              "bytes": 8613460,
+              "git_blob": "9e55f7c3f55c636731a3d44c56f52d18a9cea0e2",
+              "sha256": "5d29de9a3713fdbed936a14dc2c3131be9816c75b319d99c6472309bd204788c"
+            },
+            "jeu/monde/interieurs_001_additions/e00028.json": {
+              "bytes": 20395,
+              "git_blob": "18758a471399697e19ace5eb76b11a8210034134",
+              "sha256": "ac2fa10656d4a5c6687f1a8770404d9c8ce95917d1626eb36d85bc8467f2912f"
+            },
+            "outils/plateau/interieur_e00028.py": {
+              "bytes": 24175,
+              "git_blob": "99e13971e1d3c6421ac0175726f0c10a42509b94",
+              "sha256": "7d465031573a627d605c1af707f13c09de1b29711aa3be443ee57136441f0375"
+            },
+            "sources/plateau/E00028.blend": {
+              "bytes": 1406793,
+              "git_blob": "a1fa7aa63937db2caa17da9e353ee5eccd56795c",
+              "sha256": "5b56964aae0726f462822e0ab534b359bb51edddcb1309147961bb274a3da297"
+            }
+          },
+          "op": "coordinator_reconcile_superseded_known_candidate",
+          "owner": "coordinateur",
+          "pin": "43da5e06bae3951d1a495b08ab2380c65220fd4f",
+          "plan_sha256": "19e9dc675ab6e570b2029533475a5dbda4ed2ef2df9e877a7d8bde3607bc9929",
+          "prior_candidate_pin": "6920e16ee9e047210a01f57b55ce982c2e28f514",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "6c08a83c6bc4420b3abe6ed2839fedd3e661216f",
+          "published_fiche_sha256": "d88e9d3cf80b618436565f7df973cd1209fd1fb4b31e1f77b8494ca263007f07",
+          "qa_proof": "docs/plateau/essais.md#joaillerie-du-tr\u00e8fle-dargent-e00028--contr\u00f4le-final-du-31-d\u00e9cembre-2026",
+          "qa_proof_sha256": "1ff6af16f1489fcede2c1b3b80b52402e5d0292595b3f02e92e32e4f94e1ac12",
+          "qa_registry_sha256": "c5bd8060efaf28b3f50be0d55ecca3f0d69dda3ecebb3ca1fabdb7e9866a9bdd",
+          "reason": "E28 V5b exact corrected descendant published a6267765 after 564/564 native and 46 independently reviewed images; 38 gem contacts verified, historical two-commit chain and publication artifacts exact, inventory QA validated, no new owner.",
+          "refs_sha256": "32efe325e6fa4f2b5e5f07aebb99f87b138a73fb49feec7cb64a74487654416c",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-07-e00028",
+          "utc_ns": 1798743045275418800
         }
       ],
-      "owner": "unassigned",
-      "pin": "6920e16ee9e047210a01f57b55ce982c2e28f514",
-      "status": "known_candidate"
+      "owner": "coordinateur",
+      "pin": "43da5e06bae3951d1a495b08ab2380c65220fd4f",
+      "status": "merged"
     },
     "e00029": {
       "history": [
