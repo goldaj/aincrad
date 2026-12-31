@@ -126,8 +126,8 @@ func _repartir() -> void:
 	var emprise:=Rect2(centre-size*pas*.5,size*pas)
 	# Limiter les épingles aux adresses visibles et au budget d'espacement.
 	for id:int in interieurs.reperes_dans(emprise,120):
-		var q:Vector3=interieurs.seuil(id)
-		var p:=localiser(Vector2(q.x,q.z))
+		var seuil_monde:Vector3=interieurs.seuil(id)
+		var p:=localiser(Vector2(seuil_monde.x,seuil_monde.z))
 		if not Rect2(Vector2.ZERO,size).grow(-8.).has_point(p): continue
 		for i in 39:
 			var q:Vector2=p if i==0 else p+Vector2.from_angle(2.4*i)*(9.+7.3*sqrt(i))
