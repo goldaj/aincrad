@@ -2555,3 +2555,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Jeux** — [IC3S3](../sources/integral-factor-plans.md#transfert-et-camp-des-elfes-noirs-au-3ᵉ), neuf captures : transfert activé, camp au sud du deuxième secteur dans IF, liens directs 003. Aucune identité avec le camp littéraire. **2414 sources /2230 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Animation** — [AJ03 07:01–07:47](../visuel/03.md#contre-lecture-de-la-sortie-des-ruines-et-du-transfert--31-décembre-2026), 24 instants examinés dont18 nouveaux, ruines et plateforme de transfert, interface verte non architecturale. **4 666 examens locaux (3 441 réguliers+1 225 ciblés),351 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
