@@ -2076,10 +2076,18 @@
           "pin": "c546c71414028185f39730aeeedc41cdb628d781",
           "reason": "V6 exact artist-review CPU V4 5/5 + retouches V5 rack and V6 placement confirmed independently; native QA pending",
           "utc_ns": 1798730182360900000
+        },
+        {
+          "nonce": "9cdf47f5044540889555805ef9d0494d",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "62d4d3dd301815f9eb88b5ae1b3a5c4684330ba6",
+          "reason": "V8 logis et portrait domestique corriges apres refus V6, 5/5 aveugle CPU, prevol exact, nouveau natif requis",
+          "utc_ns": 1798733621780579100
         }
       ],
       "owner": "atelier-potions",
-      "pin": "c546c71414028185f39730aeeedc41cdb628d781",
+      "pin": "62d4d3dd301815f9eb88b5ae1b3a5c4684330ba6",
       "status": "candidate"
     },
     "l0224": {
