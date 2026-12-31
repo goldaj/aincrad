@@ -2125,3 +2125,19 @@ Fixture de volées : 26/26 (dont plans E00008/E00015/E00003, altitudes au niveau
 | E00004 | 148/148 | 182,50 m | `cb4013f69b8a0bcc015aac934fed6c5f27825c11fe3850dd6938a5aa78638bc4` |
 
 Les nouvelles images de tous les niveaux doivent encore être revues pendant la prochaine QA graphique. Le banc de recette et les contrôles du moteur ne constituent pas une approbation automatique. Le [diagnostic des poses de série](../../outils/plateau/AUDIT_INTERIEURS_POSES.md) est complémentaire : 8/8 fixtures et reproduction des 2 285 traversées structure et 114 entre poses du témoin E00026 avant correction, zéro après dans le périmètre audité. Les joints et contacts voulus sont documentés et aucun zéro ne constitue une preuve globale. Le GLB de production n'est pas modifié par ce précontrôle.
+
+## Fournil des trois braises E00007 — contrôle final du 31 décembre 2026
+
+Godot 4.8 Vulkan Forward+ GTX 1070, Équilibré 1440 × 810 en bureau isolé, intégration `0db2635a`. [Fiche de fabrication](../atelier/001/e00007.md) ; GLB exact `30ea1cbbf00a775695b1ac641ddf354dc94de60a3a07349e55042cb8bf85b99e`. Entrée et sortie E, parcours complet sur trois niveaux, carte et retour de la rue. File QA 571 contrôles techniques, 44 vues, provenance vérifiée ; revue artistique indépendante de la mesure. Les trois cartes par niveau ont été capturées en jour et soir, volées respectivement 1/2/1, stations distinctes.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| Géométrie sans écran | 57/57 | `ca9a434f5b4e82a6a3a3b5045361fb62cafa06888e9ca47adb4fc2395b87c591` |
+| Accès et marche clavier sans écran | 154/154, 235,83 m | `c9b70b515a20cfa6056bef2606ee49caae68c27e6c189d9d32cf58b413e0cbb5` |
+| Rendu jour | 180/180, 235,83 m, 22 vues | `dc02b70286750961cb34e3fe97d7b0b223e086bf0cb7a86f58d349f19119a21e` |
+| Rendu soir | 180/180, 235,83 m, 22 vues | `087221815fa518ff9aac3f1be16f45460e3ee33c53c55dc3716b474d597536f4` |
+| Régression accès teinturerie E00004 | 148/148, 182,50 m | `89ec9ea6c2070042958c0f2801c6279f5495dcdad87145c358d30e9662e96343` |
+
+Les essais antérieurs restent consignés dans la fiche : 364 croisements rayonnage/volée au premier préflight, puis 6 058 traversées série/structure et 588 interposes dans le diagnostic transformé, tous ramenés à zéro dans les périmètres retenus. Les 27 paires statiques finales ne montrent pas de traversée inexpliquée (740 + 409 contacts pieds/sol dans les faibles épaisseurs de socle, intentionnels). La première revue jour/soir avait refusé le décor du haut trop vide, les braises régulières comme des LED et le plan non filtré. La retouche enrichit le logis et l'escalier, redessine les braises/bois asymétriques, puis la carte par niveau corrigée est vérifiée dans les images. Les présentoirs et l'auge sont lisibles, lit, coffres, étagères garnies et linge donnent une identité au logis, parcours dégagé. Tenture partiellement cachée derrière une étagère sans traversée grossière constatée ; liquide et feu décoratifs stylisés, vitrages opaques et façade héritée. Qualité comparable aux témoins historiques selon la revue indépendante ; aucune validation du joueur, de l'Ultra ou de la VR.
+
+Audit `ok=true`, `issues=[]`, six lots primaires distincts. Manifeste `13a4aa56b6825e944cfbed98e81f3a9db285645778d4dedd2620c505ce8a43ff`, revue `4c066213cf92049320df317a5a3387bb9c1effb7cb67826f8f93812aaddcec19`, audit `05b7a636f6ce33677f15b516c1db35032ec9b3414d794d178decd6ffe968a0c7`, rapport file `bdf5093433b4f418a02fdc8ea2b97595fb7a914ab338d67c618f5bda83a9dee6`. Preuves locales non publiées. Aucun seuil d'esthétique automatique ni preuve exhaustive d'intersections.

@@ -41,6 +41,20 @@
       },
       "preuve": "docs/plateau/essais.md#officine-des-six-feuilles-e00002--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "dd158efdbfcf4a9f1f28ca793c1decac19b8aed416456219dfd8699754a4b705"
+    },
+    "E00007": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00007.glb": "30ea1cbbf00a775695b1ac641ddf354dc94de60a3a07349e55042cb8bf85b99e"
+      },
+      "preuve": "docs/plateau/essais.md#fournil-des-trois-braises-e00007--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "f0edc0d11f0ec761e9ed559e48208025bbf18f9de47ebaeef7232dedadcdef69"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
