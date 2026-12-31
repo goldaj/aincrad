@@ -834,11 +834,31 @@
           "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058527908
+        },
+        {
+          "asset_sha256": "e39b50c2b13c3c795468c0a4862604d41ab04c8742fd369d2aa34fa9a0ab97cf",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "5607a97e8e11d619482b86cdd2e415dc520d3f3b49774610d952ecaca8af2ab6",
+          "inventory_source_commit": "51b5724f81eaf4f95df9c21652b5885cf1516cc9",
+          "inventory_summary_sha256": "9000cfbbb15fd495a223e80330c541c109723195dceb482fc93bf42fd896b1d9",
+          "main_pin": "0afcfc6e6b75c7154ed5ed261a7b0a9513aa8dcb",
+          "nonce": "b8e3f1b56384408ab27a7c9972a189f8",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-artisan",
+          "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
+          "plan_sha256": "63bcf3fb0e24e122e77152e1483b49a75a32e2848aa1604308031e1e6b243972",
+          "prior_candidate_pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "ae58f6ec441c81479fdd7de540708155553037c9",
+          "reason": "Claim exclusif coordinateur E44 historique, defauts physiques mesurables appuis etablis, figurines, lits, toits maneges, panneaux et suspensions; sans refonte, QA native obligatoire",
+          "refs_sha256": "d3f40f051be0c907b14683c29d2dfc1384bf9fc3942dfedd59b4fa50a7cef7bc",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-09",
+          "utc_ns": 1798748286900106600
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-artisan",
       "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00045": {
       "history": [
