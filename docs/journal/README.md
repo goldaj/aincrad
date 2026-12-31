@@ -2774,3 +2774,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · L0000** — [Recette finale](../plateau/essais.md#logette-des-cadres-clairs-l0000--contrôle-final-du-31-décembre-2026) : 602/602, 42 nouvelles vues, 161.28 m à pied et régression E00015 204/204. Revue indépendante favorable.
 
 - **Assistant · E00018** — [Recette finale](../plateau/essais.md#maison-des-veines-de-pierre-e00018--contrôle-final-du-31-décembre-2026) : 795/795, 56 nouvelles vues, 369.15 m à pied et régression L0000 166/166. Revue indépendante favorable.
+
+- **Assistant · E00024** — [Recette finale](../plateau/essais.md#fromagerie-du-ciel-frais-e00024--contrôle-final-du-31-décembre-2026) : 582/582, 50 nouvelles vues, 212.02 m à pied et régression E00018 218/218. Revue indépendante favorable.

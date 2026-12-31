@@ -153,6 +153,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-veines-de-pierre-e00018--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "a6cbe3c644c6616b737c1b9e8f39424d23049673ad9ac486da999ea68f4f4ea3"
+    },
+    "E00024": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00024.glb": "9b588b901cc2554c320362fa8832f1f315ab2ac593be073be7f004f95efd0abc"
+      },
+      "preuve": "docs/plateau/essais.md#fromagerie-du-ciel-frais-e00024--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "c95a673a15729b8013287c108c56f19dd6545024a787f2d721c5fba9a33d7324"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

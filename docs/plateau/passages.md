@@ -1284,3 +1284,7 @@ Adresse originale 300000, intérieur non canonique, carte indépendante, accès 
 ### Maison des veines de pierre (E00018) — 31 décembre 2026
 
 Adresse originale 100018, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00018.md) et [recette finale](essais.md#maison-des-veines-de-pierre-e00018--contrôle-final-du-31-décembre-2026).
+
+### Fromagerie du ciel frais (E00024) — 31 décembre 2026
+
+Adresse originale 100024, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00024.md) et [recette finale](essais.md#fromagerie-du-ciel-frais-e00024--contrôle-final-du-31-décembre-2026).
