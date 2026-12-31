@@ -27,7 +27,62 @@ static func charger(plan:Dictionary) -> void:
 						element[k]=profil
 		plan.releves.append(fiche)
 
+
+static func _palier(v:Array,q:Vector2,h:float) -> Dictionary:
+	if h<=v[2]+.109 or h>=v[3]+1.848 or q.distance_squared_to(Vector2(v[0],v[1]))>11.1*11.1:
+		return {}
+	var n:=int(v[7])
+	var fraction:float=(h-v[2])/(v[3]-v[2])
+	var tour:=clampi(floori(fraction*n)+1,1,n)
+	var sommet:bool=h>=v[3]-.105
+	var nom:="Fanal   ·   Balcon" if sommet else "Fanal   ·   Tour %d / %d"%[tour,n]
+	return {"vis":v,"hauteur":h,"titre":nom,"balcon":sommet,"formes":[[],[],[]],"escaliers":[]}
+
+
+static func _vis(c:Control,niveau:Dictionary) -> void:
+	var v:Array=niveau.vis
+	var centre:Vector2=c.localiser(Vector2(v[0],v[1]))
+	var pas:float=c.pas
+	var r:float=v[4]/pas
+	var n:=int(v[5])
+	var entre:=int(v[6])
+	var ouverture:float=TAU*entre/n
+	var petit:float=v[8]/pas
+	var grand:float=v[9]/pas
+	var bord:float=v[10]/pas
+	var sommet:bool=niveau.balcon
+	# La découpe de la galerie est celle de la dernière volée dans Blender.
+	if sommet:
+		c.draw_circle(centre,bord,PAPIER)
+		c.draw_arc(centre,bord,0.,TAU,97,CONTOUR,1.66,true)
+		c.draw_arc(centre,v[11]/pas,0.,TAU,65,PALETTE[2],4.,true)
+		c.draw_circle(centre,v[11]/pas,PALETTE[2])
+	else:
+		c.draw_circle(centre,petit,PALETTE[2])
+		c.draw_arc(centre,grand,.0,TAU,n+1,CONTOUR,1.27,true)
+		c.draw_arc(centre,petit,.0,TAU,n+1,CONTOUR,1.27,true)
+	var a:=PI-(ouverture if sommet else TAU)
+	var marches:=entre if sommet else n
+	for k in marches:
+		var u:=Vector2.from_angle(a+k*TAU/n)
+		var b:=Vector2.from_angle(a+(k+1)*TAU/n)
+		var teinte:=Color("803835").lerp(Color("c05a42"),float(k)/marches)
+		var points:=PackedVector2Array([centre+u*petit,centre+u*grand,centre+b*grand,centre+b*petit])
+		c.draw_colored_polygon(points,teinte)
+		if k%2==0:c.draw_line(centre+u*petit,centre+u*grand,Color("d68d61"),.67,true)
+	for j in (1 if sommet else 4):
+		var u:=Vector2.from_angle(a+(.5+j)*PI*.5)
+		var p:=centre+u*r
+		var b:=u.orthogonal()
+		var t:=minf(6.7,r*.115)
+		c.draw_line(p-b*t,p+b*t,ACCENT,1.8,true)
+		for s in [-1,1]:c.draw_line(p+b*t,p+u*s*t*.643,ACCENT,1.6,true)
+
+
 static func etage(plan:Dictionary,q:Vector2,h:float) -> Dictionary:
+	if plan.has("vis_fanal"):
+		var palier:=_palier(plan.vis_fanal,q,h)
+		if not palier.is_empty(): return palier
 	for fiche:Dictionary in plan.releves:
 		if not fiche.cadre.has_point(q): continue
 		if h<fiche.coupes[0].hauteur-.21 or h>fiche.coupes[-1].hauteur+2.68: continue
@@ -50,6 +105,7 @@ static func choisir(c:Control) -> Dictionary:
 
 static func tracer(c:Control,niveau:Dictionary) -> void:
 	c.draw_rect(Rect2(Vector2.ZERO,c.size),FOND)
+	if niveau.has("vis"): _vis(c,niveau)
 	for k in [0,2,1]:
 		for element:Array in niveau.formes[k]:
 			for j in element.size():

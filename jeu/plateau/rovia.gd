@@ -38,6 +38,9 @@ var direction_coque:=.0
 var vitesse:=.0
 var roues:Dictionary={}
 var carrelets:Dictionary={}
+var optique:=ShaderMaterial.new()
+var foyer:Vector3
+var lentilles:Array[MeshInstance3D]=[]
 var habitations:=0
 
 static func destination(id:int) -> bool:
@@ -103,6 +106,7 @@ func lieu(q:Vector3) -> String:
 func sol(q:Vector3) -> String:
 	if absf(q.y-EAU)<.08: return "eau"
 	if _viviers(q): return "bois"
+	if q.y>=33.5 and Vector2(q.x-3790.,q.z-790.).length_squared()<31.*31.: return "pierre"
 	if galerie.dedans or _logis(q): return "pierre"
 	if q.y>20.513 and q.y<20.712 and absf(q.x+3390.)<153. and absf(q.z+1820.)<153.: return "pierre"
 	if absf(q.x+2900.)<16. and absf(q.z-3003.6)<15. and q.y>29.37 and q.y<30.: return "bois"
@@ -138,6 +142,9 @@ func preparer(d:Dictionary) -> bool:
 	veine.shader=preload("res://plateau/nacre.gdshader")
 	roche.shader=preload("res://plateau/karst.gdshader")
 	vapeur.shader=preload("res://plateau/embruns.gdshader")
+	foyer=Vector3(plan.vis_fanal[0],plan.vis_fanal[3]+3.229,plan.vis_fanal[1])
+	optique.shader=preload("res://plateau/optique_fanal.gdshader")
+	optique.set_shader_parameter("foyer",foyer)
 	transfert.shader=preload("res://plateau/transfert.gdshader")
 	eau.render_priority=-10
 	ecume.render_priority=1
@@ -338,6 +345,7 @@ func _matiere(nom:String) -> ShaderMaterial:
 	if nom in ["EauxDesBains","EauxDesMiroirs","EauxOratoire","EauxVerriers","EauxDuBief"] or nom.begins_with("EauxVannes"): return eau
 	if nom.begins_with("Flacons"): return flacons
 	if nom=="EclatPortail": return transfert
+	if nom=="VerresDuFeu": return optique
 	if nom.begins_with("Canop"): return rameaux
 	if nom.begins_with("Falaise"): return roche
 	if nom.begins_with("Brumisation"): return vapeur
@@ -362,6 +370,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				volumes.erase(cle)
 				roues.erase(cle)
 				carrelets.erase(cle)
+				if cle=="vis_fanal": lentilles.clear()
 				nappes.erase(cle)
 				parent.banques.erase(cle)
 		elif not volumes.has(cle):
@@ -390,6 +399,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			if not capture: continue
 			var mat:=_matiere(nom)
 			var m:=_volume(batiments,mesh,mat)
+			if nom in ["CageDuFeu","VerresDuFeu"]: lentilles.append(m)
 			if cle.begins_with("balance_"):
 				if not carrelets.has(cle): carrelets[cle]=Carrelet.new(cle.right(2).to_int())
 				var filet:Carrelet=carrelets[cle]
@@ -458,6 +468,10 @@ class Carrelet:
 
 func _naviguer(pied:Vector3,force:bool) -> void:
 	var t:=Time.get_ticks_msec()
+	if not lentilles.is_empty():
+		var rotation:=Basis(Vector3.UP,fposmod(.000136*t,TAU))
+		var axe:=Transform3D(rotation,foyer-rotation*foyer)
+		for panneau:MeshInstance3D in lentilles: panneau.transform=axe
 	for filet:Carrelet in carrelets.values(): filet.lever(t*.001)
 	for paire:Array in roues.values():
 		var roue:MeshInstance3D=paire[0]

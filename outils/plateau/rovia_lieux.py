@@ -425,6 +425,97 @@ def vers_viviers(d):
     cotes(d,"passe_des_viviers",{0:1.,4:1.,6:1.,10:PORCHE_VIVIERS,11:PORCHE_VIVIERS,12:PORCHE_VIVIERS})
 
 
+
+# Un seul relevé pour la rampe, ses marches, le jour de la galerie et la coupe.
+FEU=(3790.,790.)
+DALLE_FEU=33.524
+MARCHES_FEU=96
+TOURS_FEU=3
+PAS_FEU=.151
+RAYON_FEU=6.618
+COTE_FEU=DALLE_FEU+TOURS_FEU*MARCHES_FEU*PAS_FEU
+OUVERTURE_FEU=29
+FUT_FEU=4.993
+EXTERIEUR_FEU=8.273
+BALCON_FEU=10.886
+CABINE_FEU=3.221
+TRAJET_FEU=[(2960.,850.),(3018.,885.),(3057.,891.),(3109.,912.),(3154.,908.),
+            (3210.,881.),(3270.,858.),(3332.,847.),(3397.,871.),(3449.,868.),
+            (3518.,848.),(3584.,838.),(3636.,868.),(3692.,896.),(3733.,911.),
+            (3794.,912.),(3837.,892.),(3857.,864.)]
+
+
+def fanal(x,z,y=DALLE_FEU):
+    return FEU[0]+x,y,FEU[1]+z
+
+
+def tour_de_feu(k,rayon=RAYON_FEU,haut=False):
+    a=pi+2*pi*k/MARCHES_FEU
+    return fanal(rayon*cos(a),rayon*sin(a),COTE_FEU if haut else DALLE_FEU+PAS_FEU*k)
+
+
+
+JETEE_FEU=(3857.,851.438)
+QUAI_FEU=1.382
+VOUTES_FEU=8
+TRAVEE_FEU=12.184
+PALIER_FEU=2.314
+
+
+def sur_pile(i,z=0.):
+    return (JETEE_FEU[0]-i*TRAVEE_FEU,QUAI_FEU+(DALLE_FEU-QUAI_FEU)*i/VOUTES_FEU,
+            JETEE_FEU[1]+z)
+
+
+def paliers_du_feu():
+    r=[(3857.,1.,864.),(3857.,QUAI_FEU,858.4),(3857.,QUAI_FEU,854.4),sur_pile(0)]
+    for i in range(VOUTES_FEU):
+        a,b=sur_pile(i),sur_pile(i+1)
+        r.extend([(a[0]-PALIER_FEU*.5,a[1],a[2]),(b[0]+PALIER_FEU*.5,b[1],b[2]),b])
+    x=sur_pile(VOUTES_FEU)[0]-1.991
+    r.append((x,DALLE_FEU,JETEE_FEU[1]))
+    r.extend([(x,DALLE_FEU,z) for z in (845.,838.,833.,826.,822.,816.)])
+    r.extend([fanal(-27.97,z) for z in (19.8,13.418,6.037,.0)])
+    return r
+
+
+def vers_fanal(d):
+    # Quitter la rive par la piste existante ou le bras aveugle au sud.
+    nom="spirale_des_vents"
+    nb=TOURS_FEU*MARCHES_FEU
+    montee=[fanal(x,z) for x,z in [(-27.97,.0),(-22.376,.0),(-15.283,.0),(-11.,.0),
+                                    (-9.771,2.218),(-6.618,2.218)]]
+    premier=len(montee)
+    montee.extend(tour_de_feu(k) for k in range(0,nb+1,3))
+    montee.extend(tour_de_feu(k,RAYON_FEU,True) for k in (3,6,9,12,15,18,21,24,27))
+    montee.extend([tour_de_feu(27,4.876,True),tour_de_feu(27,4.064,True)])
+    d["detours"][nom]=trace(montee)
+    cotes(d,nom,{i:y for i,(_,y,_) in enumerate(montee)})
+    d["sondes"][nom]=DALLE_FEU+.735
+    # Redescendre dans le même colimaçon après l'arrêt au garde-corps.
+    d["vis_fanal"]=[*FEU, DALLE_FEU, COTE_FEU, RAYON_FEU, MARCHES_FEU, OUVERTURE_FEU,
+                     TOURS_FEU,FUT_FEU,EXTERIEUR_FEU,BALCON_FEU,CABINE_FEU]
+    tour=[tour_de_feu(k,9.428,True) for k in range(0,97,3)]
+    d["detours"]["balcon_du_feu"]=trace(tour)
+    cotes(d,"balcon_du_feu",COTE_FEU)
+    d["sondes"]["balcon_du_feu"]=COTE_FEU+.921
+    d["detours"]["anse_du_feu"]=[list(xz) for xz in TRAJET_FEU]
+    cotes(d,"anse_du_feu",1.)
+    paliers=paliers_du_feu()
+    d["detours"]["port_des_vents"]=trace(paliers)
+    d["sondes"]["port_des_vents"]=1.183
+    cotes(d,"port_des_vents",{i:y for i,(_,y,_) in enumerate(paliers)})
+
+    # Au pied, cadrer le signal entier depuis la montée du nord-ouest.
+    d["poses"][33]=[3715.421,33.46,757.571,3790.,790.,.252]
+    halte(d,"lampe_fanal","Le cœur du feu",
+          "Trois tours de marches débouchent sur le chemin de ronde. Autour du feu, le verre et le cuivre glissent dans une cage ajourée.",
+          tour_de_feu(27,9.428,True),fanal(.362,.0,.317))
+    halte(d,"crique_fanal","L’anse du fanal",
+          "Au pied du signal, une volée d’arches suit la falaise jusqu’à la jetée.",
+          (3794.,1.,912.),fanal(-11.,24.,.25))
+
+
 def ailes_du_lac(d):
     def p(s,x,z,y):
         return 2610.+s*x,y,2690.+z
@@ -594,6 +685,7 @@ def completer(d):
     ailes_du_lac(d)
     miroirs(d)
     vers_viviers(d)
+    vers_fanal(d)
     for k in (0,4):
         vus=set()
         for station in d["stations"]:

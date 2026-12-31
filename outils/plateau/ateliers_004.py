@@ -20,6 +20,8 @@ SCENES_004 = {
     "goulets": "Goulets004",
     "amarres": "Amarres004",
     "oratoire": "Oratoire004",
+    "arcatures": "Arcatures004",
+    "fanalier": "Fanal004",
     "viviers": "Viviers004",
     "miroirs": "Miroirs004",
     "ailes": "Ailes004",

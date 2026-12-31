@@ -47,6 +47,20 @@ def retrait(q):
     return False
 
 
+def sur_chemin(t,q):
+    # Depuis l'ouverture de l'anse, les pieds des saules du bras de l'est
+    # peuvent remonter sur le chemin qui longe son bord. Garder la largeur
+    # utile sur le segment entier, y compris entre deux échantillons.
+    if not (2950.<q.x<3770. and 555.<q.z<866.): return False
+    axe=t.plan["voies"][17]
+    for (x,z),(u,v) in zip(axe,axe[1:]):
+        if q.x<min(x,u)-4. or q.x>max(u,x)+4.: continue
+        a,b=u-x,v-z
+        f=min(1.,max(.0,((q.x-x)*a+(q.z-z)*b)/max(.001,a*a+b*b)))
+        if (q.x-x-f*a)**2+(q.z-z-f*b)**2<3.86**2: return True
+    return False
+
+
 def bosquet(g,c,t,p,u,v,r,k,e=1.,nb=4):
     """Garder un vrai pied au contact de la pente, depuis la barque et le sol."""
     a=angle(u)-pi*.5
@@ -54,7 +68,7 @@ def bosquet(g,c,t,p,u,v,r,k,e=1.,nb=4):
         q=p-u*r.uniform(5.5,31.)+v*r.uniform(-17.,17.)
         q=sol(t,q)
         h=r.uniform(6.777,16.483)*e
-        if q.y<1.46 or retrait(q): continue
+        if q.y<1.46 or retrait(q) or sur_chemin(t,q): continue
         if abs(q.y-sol(t,q+u*1.9).y)>3.1:continue
         saule(g,c,q-Y*.182,a+r.uniform(-1.741,1.336),h,
               k if i==0 or r.random()<.681 else 1,r.uniform(.81,1.258))
@@ -220,7 +234,7 @@ def plisser(g,o,c,b,debut,fin,genre,sens,r):
                 recif(g,p+u*3.014,u,v,r.uniform(2.163,7.218),r,k,n%2==0)
             if fond>18. and calme>.434 and genre not in ["basalte","orgue"]:
                 q=sol(b.t,p-u*29.181)
-                if q.y>3.64 and not retrait(q):
+                if q.y>3.64 and not retrait(q) and not sur_chemin(b.t,q):
                     saule(g,c,q-Y*.717,angle(u)-pi*.5,r.uniform(11.727,21.361),k)
         elif doux:
             marais(g,c,b.t,p,u,v,r,k,calme>.27)

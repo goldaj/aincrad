@@ -158,7 +158,12 @@ class Rives:
             ["lac",-3724,148,94,58,-26],["lac",-3881,1913,263,104,-24],
             ["lac",-4066,1787,116,188,-3],["lac",-3618,1972,245,114,-28],
             ["lac",-759,-3707,47,37,11],["lac",36,-3612,85,69,28],
-            ["lac",-2022,-3469,127,83,-24],["lac",-395,-941,197,67,48]])
+            ["lac",-2022,-3469,127,83,-24],["lac",-395,-941,197,67,48],
+            # Un bras latéral depuis la fourche (2960,850). Sans ce dégagement
+            # la colline du premier plan masque jusqu'à la lanterne du fanal.
+            ["lac",3053,898,131,53,7],["lac",3204,894,174,88,-3],
+            ["lac",3358,859,129,109,23],["lac",3524,852,176,132,-7],
+            ["lac",3671,887,95,84,29],["lac",3799,932,129,111,-24]])
 
     def eau(self,q):
         """Écart signé à la rive. Signe négatif dans le chenal."""
@@ -348,6 +353,11 @@ class Rives:
         for cx,cz,radius,y in HAMEAUX+[(-180,4510,116.,8.),(3790,790,38.,33.46),
                                       (-3870,70,43.,18.62),(2230,-1760,28.,47.)]:
             h=meler(h,y,1.-lisse(radius,radius+24.,np.hypot(x-cx,z-cz)))
+        # Le promontoire du fanal s'abaisse sur une grève. L'escalier en
+        # saillie est maçonné entre la grève et le socle de la tour.
+        socle=(1.-lisse(38.,102.,abs(x-3790.)))*lisse(799.,821.,z)*(1.-lisse(858.,877.,z))
+        seuil=839.+2.61*np.cos((x-3790.)*.108)+.776*gres
+        h=meler(h,meler(33.46,-2.16,lisse(seuil-5.62,seuil+2.331,z)),socle)
         # Bande de raccord au quai de la tour et au départ vers les ours.
         h=meler(h,3.,(1.-lisse(13.,38.,abs(z+2920)))*lisse(1356.,1364.,x)*(1.-lisse(1390.,1435.,x)))
         voie=np.minimum(voie,np.maximum(abs(x+1080-.11*(z+4140))-1.02,abs(z+4132)-7.2))
@@ -440,7 +450,7 @@ def peuple(tuile, indice, accents):
     dehors=(np.hypot(x,z)<RAYON-12)&(voie>1.82)&(h>4.)&(rive>1.24)&(b>45.)
     # Les parvis, volumes de ville et leurs accès ont leurs propres semis.
     for a,c,rayon in [(1040,-2920,457),(-180,4510,131),(-2900,2970,152),
-                      (2610,2690,165),(-3870,70,43),(3790,790,38),(-3390,-1820,162),
+                      (2610,2690,165),(-3870,70,43),(3790,790,56),(-3390,-1820,162),
                       (-850,4160,119),(2230,-1760,28),(-3830,1750,15)]:
         dehors &= (x-a)**2+(z-c)**2>rayon**2
     acc=dehors & (dx<10.)

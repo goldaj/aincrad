@@ -107,6 +107,10 @@ func _poses(ids:Array) -> void:
 		_ok(passages.salle==precedent and passages.plateau()==4 and canaux.galerie.dedans==abri and charge and _memoire_001(),"charge")
 		_ok(passages.canaux.pris==(attendu.y<1.09),"embarcation")
 		_ligne_de_vue()
+		if id==580 and album:
+			await _controler_optique(canaux)
+		if album and not canaux.volumes.has("vis_fanal"):
+			_ok(canaux.lentilles.is_empty(),"repli_optique")
 		if id in [573,574]:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","chateau")
 		if id in [533,577,578,579]:
@@ -123,7 +127,7 @@ func _poses(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-501 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			_ok(ui.carte.pas<5. and ui.carte.centre.distance_to(Vector2(actuel.x,actuel.z))<.32,"zoom")
-			if id in [533,573,574,579]:
+			if id in [533,573,574,579,580]:
 				var coupe:Dictionary=preload("res://interface/plan_logis.gd").choisir(ui.carte)
 				_ok(absf(coupe.get("hauteur",-1.)-actuel.y)<.12 and ui.carte.pas*ui.carte.size.y<=55.,"coupe_plan")
 			if album: await controle._photo("plan_%d"%id)
@@ -137,7 +141,7 @@ func _poses(ids:Array) -> void:
 			await arbre.process_frame
 			await arbre.process_frame
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
-			if id in [533,573,574,579]:
+			if id in [533,573,574,579,580]:
 				var mini:Control=ui.mini.galerie
 				var niveau:Dictionary=preload("res://interface/plan_logis.gd").choisir(mini)
 				_ok(absf(niveau.get("hauteur",-1.)-actuel.y)<.12,"coupe_mini")
@@ -189,6 +193,19 @@ func _poses(ids:Array) -> void:
 				await _survoler("chutes",Vector3(-1085.38,3.47,-4129.1),Vector3(-1114.,11.1,-4138.))
 				if joueur.libre: controle._touche(KEY_F)
 	if album: jeu.interface.hud.show()
+
+func _controler_optique(canaux:RefCounted) -> void:
+	var l:Array=canaux.lentilles
+	_ok(l.size()==2,"verre_et_cage")
+	if l.size()!=2: return
+	var centre:Vector3=canaux.foyer
+	var vue:Vector3=l[0].basis.x
+	await controle._images(8)
+	var ecart:float=(l[0].transform*centre).distance_to(centre)
+	_ok(ecart<.002 and l[0].transform.is_equal_approx(l[1].transform),"axe_du_feu")
+	_ok(vue.distance_to(l[0].basis.x)>.0001,"rotation_du_feu")
+	if "--optique" in controle.args:
+		await controle._photo("apres_rotation")
 
 func _lever_filets() -> void:
 	var filets:Dictionary=passages.canaux.carrelets

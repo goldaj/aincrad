@@ -157,13 +157,18 @@ def falaises(sortie,g,n,pas,etroit,hauteurs,libres):
             centre=p+v*(debord-epaisseur*.499)+u*decale
             orientation=a+r.uniform(-.084 if e else -.237,.084 if e else .237)
             motif=r.randrange(no,nb)
-            table(jeu,r,*centre,bas,orientation,largeur,taille,epaisseur,motif)
+            # Sous la rampe en encorbellement du port, garder le soubassement
+            # et sa végétation. L'assise haute s'écarte au passage du tablier.
+            appui=jeu
+            if (3750.<centre[0]<3765. and 820.<centre[1]<848. and haut>33.41):
+                appui=residus
+            table(appui,r,*centre,bas,orientation,largeur,taille,epaisseur,motif)
             if r.random()<(.41 if basaltique else (.917 if gorge else .731)):
                 pt=centre+v*(epaisseur*.414)+u*r.uniform(-.26,.26)*largeur
                 grosseur=r.uniform(.577,1.046) if e else r.uniform(.844,2.027)
-                bouquet(jeu,r,pt,haut-taille*.05,a,grosseur,biome,r.random()<.56)
+                bouquet(appui,r,pt,haut-taille*.05,a,grosseur,biome,r.random()<.56)
                 if not e and r.random()<.613:
-                    bouquet(jeu,r,pt+u*(largeur*.341),haut-taille*.047,a,grosseur*.832,biome,False)
+                    bouquet(appui,r,pt+u*(largeur*.341),haut-taille*.047,a,grosseur*.832,biome,False)
         if e or gorge: continue
         if r.random()<.424:
             q=p+v*r.uniform(.391,3.601)+u*r.uniform(-1.2,2.644)

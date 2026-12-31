@@ -53,7 +53,7 @@ VISITES.update(VISITES_003)
 VISITES_004 = {
     "barque": "--rovia --porte",
     "canaux": "--rovia --carte",
-    "escales": "--rovia --carte --vol --vues=502,505,519,527,536,551,554,573,574,575,533,576,577,579",
+    "escales": "--rovia --carte --vol --vues=502,505,519,527,536,551,554,573,574,575,533,576,577,579,580,581",
     "conduits": "--rovia --trajets",
     "refuges": "--rovia --granit --salles --niveaux=10,18",
     "granit": "--rovia --granit",
@@ -117,15 +117,16 @@ TEMOINS.update({
     "canaux": ["rovia_onglets_et_titres", "canaux_501_appui", "canaux_537_plan",
                "canaux_540_regard", "canaux_527_mini", "canaux_536_charge",
                "canaux_565_zoom", "canaux_568_plateau", "rovia_destinations"],
-    "escales": ["canaux_%d_vol_pose" % n for n in (502, 505, 519, 527, 536, 551, 554, 573, 574, 575, 533, 576, 577, 579)]
+    "escales": ["canaux_%d_vol_pose" % n for n in (502, 505, 519, 527, 536, 551, 554, 573, 574, 575, 533, 576, 577, 579, 580, 581)]
                + ["canaux_573_coupe_plan", "canaux_574_coupe_mini", "canaux_533_coupe_plan",
-                  "canaux_579_coupe_mini", "canaux_579_halte"],
+                  "canaux_579_coupe_mini", "canaux_580_coupe_plan", "canaux_581_halte"],
     "conduits": ["rive_00_0_parcours", "rive_06_1_parcours", "rive_11_0_bief_117",
                  "rive_11_1_bief_240", "rive_34_1_parcours", "rive_43_0_parcours",
                  "rive_48_0_cote_11", "rive_52_1_parcours", "rive_53_0_cote_39",
                  "rive_55_1_cote_16", "rive_56_1_parcours", "rive_57_0_cote_35",
                  "rive_63_0_cote_15", "rive_65_1_parcours", "rive_66_1_cote_02",
-                 "rive_67_0_cote_12", "rovia_itineraires"],
+                 "rive_67_0_cote_12", "rive_68_0_cote_102", "rive_69_1_parcours",
+                 "rive_70_0_cote_17", "rive_71_0_cote_37", "rovia_itineraires"],
     "refuges": ["granit_10_salle", "granit_18_revenir", "granit_18_fermeture"],
     "granit": ["granit_20_aller_porte_fermee", "granit_20_aller_halte_haute",
                "granit_01_retour_sortie"],
