@@ -96,7 +96,7 @@ func changer() -> void:
 	ici=Vector2.INF
 
 func quitter_vallee() -> void:
-	if site not in ["Urbus","Zumfut","Rovia"]: return
+	if site not in ["Urbus","Zumfut","Rovia","Karluin"]: return
 	site=""
 	galerie.effacer()
 	fenetre.hide()
@@ -120,7 +120,7 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 		ici=Vector2.INF
 	if not site.is_empty():
 		if passages.interieurs.lieux.has(site): galerie.altitude=p.y-passages.salle.position.y
-		elif site=="Rovia": galerie.altitude=p.y
+		elif site in ["Rovia","Karluin"]: galerie.altitude=p.y
 		var haut:=galerie.sur_crete(p)
 		var vue_locale:=""
 		if site=="Urbus" and galerie.plan.has("plans_urbus"):
@@ -137,7 +137,7 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 		galerie.trace=afficher_trace
 		galerie.suivre(ici,cap,niveau,haut)
 		galerie.interieur=vue_locale
-		if site=="Rovia" and niveau==0 and not preload("res://interface/plan_logis.gd").choisir(galerie).is_empty():
+		if site in ["Rovia","Karluin"] and niveau==0 and not preload("res://interface/plan_logis.gd").choisir(galerie).is_empty():
 			galerie.pas=31./size.x
 		if not vue_locale.is_empty():
 			var courte:float=71. if vue_locale=="grotte" else 29. if vue_locale=="galerie" else 19.
@@ -253,6 +253,7 @@ func _legende() -> void:
 		var local:Dictionary={"grotte":"Courant","chambre":"Chambre","galerie":"Galerie","nef":"Nef"}
 		libelles=[local[galerie.interieur],"Abords","Plan entier"]
 	if site=="Rovia": libelles=["Rive","Canal","Plateau"]
+	if site=="Karluin": libelles=["Rue","Quartier","Plateau"]
 	var piece:bool=galerie.plan.get("format","")=="aincrad.interieur/1"
 	if piece: libelles=["Pièce","Bâtiment","Plan entier"]
 	if site=="Zumfut": libelles=["Sentier","Clairière","Plateau"]
@@ -263,7 +264,7 @@ func _legende() -> void:
 		m=1. if pas*size.x<14. else (2. if pas*size.x<31. else (5. if pas*size.x<77. else 10.))
 	elif not galerie.interieur.is_empty():
 		m=2. if pas*size.x<25. else (5. if pas*size.x<55. else 10.)
-	elif site in ["Urbus","Zumfut","Rovia"] and niveau==2: m=1000.
+	elif site in ["Urbus","Zumfut","Rovia","Karluin"] and niveau==2: m=1000.
 	var t:=("%d km"%roundi(m*.001)) if m>=1000. else "%d m"%m
 	var fin:=size.x-16.-police.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x
 	var debut:=fin-m/pas

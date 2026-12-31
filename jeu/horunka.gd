@@ -324,6 +324,11 @@ func _suivre_controle(piste: RefCounted) -> void:
 	_jouer()
 
 func _repere(index: int) -> void:
+	if not vr and passages.Karluin.destination(index):
+		_jouer()
+		passages.vers_karluin(index)
+		dernier_lieu=""
+		return
 	if not vr and passages.Rovia.destination(index):
 		_jouer()
 		passages.vers_rovia(index)
@@ -684,6 +689,7 @@ func _process(dt: float) -> void:
 		position_precedente = cam.global_position
 		if passages.actif(): passages.suivre(position_precedente)
 		var abrite:bool=passages.canaux.abrite(position_precedente) if passages.canaux else passages.foret.abrite(position_precedente) if passages.foret else (not passages.vallee and (passages.actif() or not village.logis.nom(position_precedente).is_empty()))
+		if passages.ruines: abrite=passages.ruines.abrite(position_precedente)
 		son.suivre(position_precedente,dt,abrite)
 	if journal.image(_etat):
 		interface.hud.info = journal.dernier

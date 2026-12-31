@@ -403,8 +403,15 @@ func accessible(p: Vector3, inclure_marches := true) -> bool:
 	if collision_mask!=INTERIEUR and (not paysage.praticable(p) or paysage.plateau.hauts.bord_franchi(p)):
 		return false
 	var param := PhysicsShapeQueryParameters3D.new()
-	param.shape = capsules
-	param.transform = Transform3D(Basis.IDENTITY,p+Vector3.UP*(capsules.height*.5+.019))
+	var sonde:=capsules
+	if passages and passages.ruines:
+		var gabarit:Vector3=passages.ruines.passage_bas(p)
+		if gabarit!=Vector3.ZERO or absf(capsules.radius-RAYON)>.0001:
+			sonde=CapsuleShape3D.new()
+			sonde.radius=gabarit.x if gabarit!=Vector3.ZERO else RAYON
+			sonde.height=gabarit.y if gabarit!=Vector3.ZERO else HAUTEUR
+	param.shape = sonde
+	param.transform = Transform3D(Basis.IDENTITY,p+Vector3.UP*(sonde.height*.5+.019))
 	param.collision_mask = INTERIEUR if collision_mask==INTERIEUR else (6 if inclure_marches else 2)
 	return get_world_3d().direct_space_state.intersect_shape(param,1).is_empty()
 
@@ -438,10 +445,23 @@ func _franchir(plan: Vector3) -> void:
 			if not mode_vr:
 				hauteur_vue -= h
 
+func posture(pli:Vector3) -> void:
+	var h:=pli.y if pli!=Vector3.ZERO else HAUTEUR
+	var r:=pli.x if pli!=Vector3.ZERO else RAYON
+	if absf(capsules.height-h)<.00001 and absf(capsules.radius-r)<.00001: return
+	# Une capsule a au moins deux rayons de haut. Rétrécir le rayon avant
+	# la hauteur à la descente, rétablir les dimensions dans l'ordre inverse.
+	if r<capsules.radius: capsules.radius=r
+	capsules.height=h
+	capsules.radius=r
+	volume.position.y=h*.5
+
 func _recaler_vue() -> void:
-	hauteur_vue=YEUX
+	var pli:Vector3=passages.ruines.passage_bas(position) if passages and passages.ruines else Vector3.ZERO
+	if passages and passages.ruines: posture(pli)
+	hauteur_vue=pli.z if pli!=Vector3.ZERO else YEUX
 	vue_precedente=Vector3.INF
-	camera.position=Vector3.UP*YEUX
+	camera.position=Vector3.UP*hauteur_vue
 
 # La capsule reste sur la simulation physique. À l'écran seul le déplacement
 # de l'œil est interpolé. La rotation de la souris est appliquée immédiatement.
@@ -459,6 +479,13 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 	var p := position
 	var barque:bool=passages!=null and passages.canaux!=null and position.y<1.079
 	if barque: saut=false
+	var pli:=Vector3.ZERO
+	if passages and passages.ruines:
+		pli=passages.ruines.passage_bas(position)
+		posture(pli)
+		if pli!=Vector3.ZERO:
+			vitesse=minf(vitesse,1.31 if pli.y<1.78 else 1.843)
+			saut=false
 	var visee := direction.limit_length(1.)*vitesse
 	var accelerer := 21.0 if is_on_floor() else 9.0
 	if not mode_vr and is_on_floor():
@@ -526,7 +553,8 @@ func avancer(direction: Vector3, vitesse: float, dt: float, saut := false) -> vo
 			pas.emit(position,passages.sol(position) if interieur else paysage.semelle(position),course)
 			cycle_pas = .0 if mode_vr else fmod(cycle_pas,1.)
 	if not mode_vr:
-		hauteur_vue = lerpf(hauteur_vue,1.12 if barque else YEUX,1.-exp(-dt*(6.4 if barque else 13.0)))
+		var oeil:=pli.z if pli!=Vector3.ZERO else (1.12 if barque else YEUX)
+		hauteur_vue = lerpf(hauteur_vue,oeil,1.-exp(-dt*(6.4 if barque else 13.0)))
 
 func coordonnees(v: Vector3) -> Array:
 	return [snappedf(v.x,.001),snappedf(v.y,.001),snappedf(v.z,.001)]

@@ -8,11 +8,11 @@ const PAPIER:=Color("e2d5b9")
 const ACCENT:=Color("f7cd83")
 const PALETTE:=[PAPIER,Color("be8555"),Color("516575")]
 
-static func charger(plan:Dictionary) -> void:
-	var doc:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://monde/niveaux_rovia.json"))
+static func charger(plan:Dictionary,lieu:="rovia") -> void:
+	var doc:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://monde/niveaux_%s.json"%lieu))
 	plan.releves=[]
 	if not doc is Array:
-		push_error("Coupes intérieures du 004 absentes")
+		push_error("Coupes intérieures absentes · "+lieu)
 		return
 	for fiche:Dictionary in doc:
 		var b:Array=fiche.cadre
