@@ -62,3 +62,10 @@ python -B "$kit\tools\scientific-research\reproducibility\compare_csv.py" "$essa
 ```
 
 Pour changer de révision, relire les capacités utilisées et refaire les essais ciblés. Pour revenir à l’état testé, indiquer une autre copie sur la révision ci-dessus. Les commandes publiques, les données et le lecteur restent identiques si l’on retire cette comparaison facultative. L’[édition cartographique seule](https://github.com/goldaj/aincrad/tree/b4e6d85c1bb8508724a9db30bba13c40e0d05bf6/docs/cartes/001-v2) reste disponible.
+
+
+## Audit de diversité et preuves des intérieurs
+
+La nouvelle commande générique `tools/game-development/scene-3d/interior_audit.py` d’[Agent Toolkit](https://github.com/goldaj/agent-toolkit/blob/592edf2f91f29e8801b73e72b50c9163c2e9fe4c/tools/game-development/scene-3d/interior_audit.py) est disponible depuis la [PR 16](https://github.com/goldaj/agent-toolkit/pull/16), intégrée sur `develop` et `main` au SHA `592edf2f91f29e8801b73e72b50c9163c2e9fe4c`. Le pin historique des modules de production 3D (817e076) reste identique ; aucun remplacement silencieux. Le nouvel audit est complémentaire, exécuté séparément sur une copie de confiance du toolkit à ce SHA. Vingt-cinq tests de développement de jeux et le contrôle de publication sont passés localement, les contrôles CI `contracts` et `metadata` sont passés sur le changement.
+
+La signature des triangles normalise leur ordre, leur translation et leur échelle uniforme ; elle repère notamment les doublons malgré un changement de nom ou matériau. Elle ne normalise ni rotation ni retriangulation, ne prouve pas une qualité esthétique et ne remplace ni le contrôle des contacts et dégagements ni le passage E dans le jeu. Le manifeste doit nommer plusieurs meubles primaires originaux, séparer les éléments communs, identifier la carte et l'adresse, enregistrer les SHA des assets, images et journaux réels. Les prises restent hors du dépôt. L'index inversé évite de comparer les paires de pièces sans signature partagée et garde les rapports bornés ; un cas totalement redondant reste coûteux. Ne pas traiter la réussite de l'audit comme une maison terminée.
