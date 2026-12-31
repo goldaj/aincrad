@@ -13,6 +13,7 @@ def review_isolated_ok(text,mode="rejeu"):
  # A single explicit independent verdict, never a borrowed batch verdict.
  if mode not in MODES:return False
  lines=re.findall(r"(?im)^Verdict artistique ind[ée]pendant\s*:\s*([^\r\n]+)$",text)
+ if mode=="initial":return len(lines)==1 and bool(re.fullmatch(r"(?i)favorable sur le "+MODES[mode]+r"\.?",lines[0].strip()))
  return len(lines)==1 and bool(re.match(r"(?i)^favorable sur le "+MODES[mode]+r"(?:[,.;]|\s|$)",lines[0]))
 
 def check_isolated_scope(plan,report,cle,mode,comp=None):

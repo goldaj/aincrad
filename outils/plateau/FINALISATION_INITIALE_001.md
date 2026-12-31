@@ -32,7 +32,7 @@ Seul l'intégrateur choisit le créneau GPU et lance les commandes. Aucun avis d
 
 ## Revue et finalisation
 
-Faire inspecter par un réviseur **toutes les captures jour et soir**, notamment rue, arrivée, sortie, usage/occupation sans titre et vues secondaires, niveaux, décors, collisions visibles, variations et éclairage. Le réviseur fournit un avis réel (non fabriqué par le script) ; seulement si favorable, commencer la ligne unique par `Verdict artistique indépendant : favorable sur le contrôle isolé initial` et justifier précisément. Dans la copie qui contient les nouveaux outils :
+Faire inspecter par un réviseur **toutes les captures jour et soir**, notamment rue, arrivée, sortie, usage/occupation sans titre et vues secondaires, niveaux, décors, collisions visibles, variations et éclairage. Le réviseur fournit un avis réel (non fabriqué par le script) ; seulement si favorable, écrire la ligne unique exactement `Verdict artistique indépendant : favorable sur le contrôle isolé initial` (point final facultatif), puis justifier précisément dans un autre paragraphe, sans réserve bloquante. Dans la copie qui contient les nouveaux outils :
 
 ```powershell
 Get-Content "$avis_texte" -Raw -Encoding utf8 | python -B outils/plateau/record_initial_review_001.py "$qa" "$cle" "$review"
@@ -44,4 +44,4 @@ La commande est **sèche** par défaut : elle ne modifie aucun registre sans `--
 
 ## Qualification
 
-8/8 tests unitaires locaux : six historiques + distinction initial/rejeu, avis multiples, périmètre/exclusivité des quatre phases, refus de comparaison antérieure en mode initial. Vérification lecture seule du vrai rejeu E13 : ses 650 contrôles et 44 captures demeurent compatibles avec le mode historique ; son avis ne peut pas être utilisé en mode initial. Aucun nouveau candidat initial n'est présumé livré par ces tests. Mesurer les économies réelles sur les essais futurs et conserver le repli historique si nécessaire.
+9/9 tests unitaires locaux : six historiques + distinction initial/rejeu, avis multiples, périmètre/exclusivité des quatre phases, refus de comparaison antérieure en mode initial. Vérification lecture seule du vrai rejeu E13 : ses 650 contrôles et 44 captures demeurent compatibles avec le mode historique ; son avis ne peut pas être utilisé en mode initial. Aucun nouveau candidat initial n'est présumé livré par ces tests. Mesurer les économies réelles sur les essais futurs et conserver le repli historique si nécessaire.

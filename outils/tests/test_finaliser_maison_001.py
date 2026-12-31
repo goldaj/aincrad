@@ -16,11 +16,18 @@ class Finalizer(unittest.TestCase):
  def test_incidental_favorable(self):
   self.assertFalse(review_isolated_ok('Technique favorable mais r\u00e9serve art.'))
  def test_initial_explicit_mode(self):
-  phrase='Verdict artistique indépendant : favorable sur le contrôle isolé initial, sans validation utilisateur.'
+  phrase='Verdict artistique indépendant : favorable sur le contrôle isolé initial.'
   self.assertTrue(review_isolated_ok(phrase,'initial'))
   self.assertFalse(review_isolated_ok(phrase,'rejeu'))
   self.assertFalse(review_isolated_ok(phrase+'\nVerdict artistique indépendant : favorable sur le rejeu isolé.','initial'))
   self.assertFalse(review_isolated_ok('Verdict artistique indépendant : favorable sur le rejeu isolé.','initial'))
+ def test_initial_unambiguous(self):
+  phrase='Verdict artistique ind\u00e9pendant : favorable sur le contr\u00f4le isol\u00e9 initial'
+  for suffix in ('','.','  '): self.assertTrue(review_isolated_ok(phrase+suffix,'initial'))
+  for suffix in (' mais r\u00e9serve','; toutefois','.',):
+   if suffix=='.': continue
+   self.assertFalse(review_isolated_ok(phrase+suffix,'initial'))
+  self.assertFalse(review_isolated_ok(phrase+', sans autre preuve','initial'))
  def test_initial_scope_and_no_batch_comparison(self):
   plan={'cles':['e00001'],'phases':[{'cle':'e00001'} for _ in range(4)]};report={'maisons':{'e00001':{}}}
   check_isolated_scope(plan,report,'e00001','initial')
