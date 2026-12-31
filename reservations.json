@@ -67,11 +67,19 @@
           "pin": "dcec4dcf5d93eb0b5ea2901cee4162c9c362973f",
           "reason": "Reprise historique V3: cap et joint, 2 croisements anciens corriges, accueil; contre-revue CPU favorable, QA native requise",
           "utc_ns": 1798741558263566700
+        },
+        {
+          "nonce": "dc8532f8e47647afbb4364d5307a8c56",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "1849fd7c0b5259cb9ef62fb2a8e1ce1f9f9e0d5f",
+          "reason": "Publication main E20 V3 verifiee GLB/plan/Blend/recette, QA native 558/558, revue favorable et cinq controles exacts",
+          "utc_ns": 1798743620103209400
         }
       ],
       "owner": "atelier-potions",
-      "pin": "dcec4dcf5d93eb0b5ea2901cee4162c9c362973f",
-      "status": "candidate"
+      "pin": "1849fd7c0b5259cb9ef62fb2a8e1ce1f9f9e0d5f",
+      "status": "merged"
     },
     "e00021": {
       "history": [
