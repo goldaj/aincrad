@@ -177,7 +177,52 @@ def plan_rose(m,w=1.30,l=.82):
         m.courbe(pts,.006,INDIGO,BOIS,6)
     for x in (-w*.31,w*.31):
         m.disque(x,.031,0,.026,OR,LAITON,12,.006)
-def table_miniatures(m):
+def carnet_ouvert(m,w=.62,l=.46):
+    m.taille_douce((0,.026,0),(w,.052,l),CUIR,BOIS,k=0,coupe=.016)
+    for s in (-1,1):
+        x=s*w*.245
+        # Pages légèrement incurvées, bloc de feuillets et couture centrale.
+        for i in range(10):
+            v0=i/10;v1=(i+1)/10
+            def pt(v,z):return (s*(.018+v*w*.447),.055+.018*sin(pi*v)+.006*(1-v),z)
+            poly=[pt(v0,-l*.46),pt(v0,l*.46),pt(v1,l*.46),pt(v1,-l*.46)]
+            if s<0:poly.reverse()
+            m.face(poly,CREME,ÉTOFFE)
+        for i in range(5):
+            zz=(i-2)*l*.15
+            m.courbe([(s*(.018+j*w*.42/14),.061+.018*sin(pi*j/14)+.006*(1-j/14),zz+.009*sin(j*.8)) for j in range(2,13)],.003,OMBRE,BOIS,5)
+    m.courbe([(0,.069,-l*.46),(0,.067,0),(0,.069,l*.46)],.007,NOYER,ÉTOFFE,8)
+
+def maillet_maquette(m):
+    m.fut((0,.027,.02),(0,.027,.28),.018,.014,NOYER,BOIS,14)
+    m.taille_douce((0,.055,-.01),(.17,.11,.092),BRUN,BOIS,k=0,coupe=.030)
+    for x in (-.074,.074):m.taille_douce((x,.056,-.01),(.017,.113,.095),FERF,FER,k=0,coupe=.009)
+
+def traverse_brute(m,l=.72,w=.08,h=.07,ton=BOISF):
+    # Bois débité et tenons volontairement distincts du modèle fini.
+    m.taille_douce((0,h*.5,0),(l-.13,h,w),ton,BOIS,k=0,coupe=.009)
+    for s in (-1,1):
+        m.taille_douce((s*(l*.5-.041),h*.5,0),(.082,h*.63,w*.62),ton,BOIS,k=0,coupe=.006)
+        m.disque(s*(l*.5-.118),h*.56,w*.52,.012,NOYER,BOIS,10,.006)
+
+def etau_maquette(m):
+    # Petit support de serrage historique purement statique et décoratif.
+    m.taille_douce((0,.035,0),(.39,.07,.30),NOYER,BOIS,k=0,coupe=.020)
+    for x in (-.14,.14):m.taille_douce((x,.13,0),(.092,.17,.27),BRUN,BOIS,k=1,coupe=.014)
+    m.fut((-.20,.13,0),(.20,.13,0),.017,.017,FERF,FER,16)
+    m.courbe([(.202,.13,-.11),(.202,.13,0),(.202,.13,.11)],.014,OR,LAITON,10)
+    for z in (-.11,.11):m.boule((.202,.13,z),(.026,.026,.026),OR,LAITON,12,8)
+    m.taille_douce((0,.224,0),(.14,.054,.25),BOISF,BOIS,k=2,coupe=.006)
+
+def gabarit_angle(m):
+    # Équerre et gabarit de coupe de formes, sans texte ni copie d'un plan.
+    pts=[(-.18,0,-.17),(.18,0,-.17),(.18,0,-.115),(-.116,0,-.115),(-.116,0,.17),(-.18,0,.17)]
+    m.face(pts,OR,LAITON);m.face([(x,.016,z) for x,y,z in pts[::-1]],OR,LAITON)
+    for i,p in enumerate(pts):
+        q=pts[(i+1)%len(pts)];m.face([q,p,(p[0],.016,p[2]),(q[0],.016,q[2])],OR,LAITON)
+    for j in range(5):m.poutre((-.095+j*.055,.019,-.16),(-.095+j*.055,.019,-.129),.004,NOYER,BOIS)
+
+def table_miniatures(m,travaux=False):
     # Table large à maquettes, mortaises visibles, 3 modèles volumétriques.
     for x in (-1.68,1.68):
         for z in (-.58,.58):
@@ -185,13 +230,30 @@ def table_miniatures(m):
             for y in (.24,.77):m.disque(x,y,z+.10,.028,OR,LAITON,12,.01)
     planche(m,(0,1.04,0),3.72,1.60,.15)
     for z in (-.58,.58):m.poutre((-1.55,.28,z),(1.55,.28,z),.14,BOISF,BOIS)
-    pose_sur(m,-1.13,1.12,-.14,.20,mini_maison,(.72,.54,.43,0),1.115)
-    pose_sur(m,0,1.12,.14,.12,mini_pont,(.94,.44,.28,0),1.115)
-    pose_sur(m,1.18,1.12,-.15,-.14,mini_charpente,(.75,.54,.46,0),1.115)
+    if not travaux:
+        pose_sur(m,-1.13,1.12,-.14,.20,mini_maison,(.72,.54,.43,0),1.115)
+        pose_sur(m,0,1.12,.14,.12,mini_pont,(.94,.44,.28,0),1.115)
+        pose_sur(m,1.18,1.12,-.15,-.14,mini_charpente,(.75,.54,.46,0),1.115)
+    else:
+        # Chantier WIP sur table haute : une charpente témoin intacte et ses
+        # pièces en préparation, outils à main et carnet actif distinguables.
+        pose_sur(m,-1.16,1.115,-.26,.11,mini_charpente,(.75,.54,.46,0),1.115)
+        for j,(x,z,a,l) in enumerate(((-.96,.29,.12,.67),(-.88,.43,-.14,.58),(-.72,.58,.10,.53),(.02,-.40,pi/2,.54),(.16,-.37,pi/2,.48))):
+            pose_sur(m,x,1.115,z,a,traverse_brute,(l,.075,.069,BOISF if j%2 else BRUN),1.115)
+        pose_sur(m,.30,1.115,.38,.20,carnet_ouvert,(.64,.42),1.115)
+        pose_sur(m,1.18,1.115,-.37,-.13,etau_maquette,(),1.115)
+        pose_sur(m,1.17,1.115,.27,.54,maillet_maquette,(),1.115)
+        pose_sur(m,.73,1.115,-.01,.36,gabarit_angle,(),1.115)
+        # Petit plateau à chevilles de fabrication, pieds au support réel.
+        m.taille_douce((-.30,1.142,.03),(.34,.054,.28),NOYER,BOIS,k=0,coupe=.012)
+        for j in range(7):
+            xx=-.41+j*.036;zz=.02+.032*sin(j*1.6)
+            m.fut((xx,1.181,zz-.039),(xx+.012*sin(j),1.181,zz+.039),.012,.011,BOISF,BOIS,10)
     planche(m,(0,.38,0),3.20,1.19,.10)
     for x in (-1.02,0,1.02):
         m.taille_douce((x,.555,0),(.85,.25,.83),NOYER,BOIS,k=0,coupe=.024)
         m.poutre((x-.25,.555,.45),(x+.25,.555,.45),.034,OR,LAITON)
+def table_travaux(m):table_miniatures(m,travaux=True)
 def etabli(m):
     for x in (-1.42,1.42):
         for z in (-.49,.49):m.taille_douce((x,.43,z),(.19,.84,.19),NOYER,BOIS,k=1,coupe=.022)
@@ -214,14 +276,22 @@ def armoire(m):
         pose_sur(m,x,1.00,0,-.12*i,mini_pont,(.70,.31,.16,i),1.00,1.63)
         pose_sur(m,x,1.73,0,.10*i,mini_charpente,(.51,.34,.28,i),1.73,2.33)
     m.taille_douce((0,2.47,0),(3.18,.13,.92),NOYER,BOIS,k=0,coupe=.027)
-def bureau_plan(m):
+def bureau_plan(m,lecture=False):
     m.taille_douce((0,.45,0),(2.68,.88,.94),NOYER,BOIS,k=0,coupe=.032)
     for x in (-.87,0,.87):
         m.taille_douce((x,.43,.488),(.78,.68,.044),VERT,BOIS,k=1,coupe=.026)
         m.poutre((x-.16,.44,.515),(x+.16,.44,.515),.029,OR,LAITON)
     planche(m,(0,.97,0),2.82,1.14,.12)
-    with m.repere(-.55,1.03,.04,.05):plan_rose(m,1.06,.80)
-    pose_sur(m,.83,1.03,-.07,.15,mini_maison,(.52,.40,.34,1),1.03)
+    if not lecture:
+        with m.repere(-.55,1.03,.04,.05):plan_rose(m,1.06,.80)
+        pose_sur(m,.83,1.03,-.07,.15,mini_maison,(.52,.40,.34,1),1.03)
+    else:
+        # Coin lecture privé, livre/lampe et souvenir de charpente non marchand.
+        pose_sur(m,-.65,1.03,.08,.04,carnet_ouvert,(.76,.54),1.03)
+        pose_sur(m,.67,1.03,-.22,.11,lampe_lecture,(),1.03)
+        pose_sur(m,.55,1.03,.20,.28,carnet_ferme,(.34,.30),1.03)
+        pose_sur(m,1.06,1.03,.13,.22,traverse_brute,(.34,.09,.08,BRUN),1.03)
+def bureau_lecture(m):bureau_plan(m,lecture=True)
 def reserve(m):
     for x in (-1.48,1.48):m.taille_douce((x,1.13,0),(.19,2.26,.84),NOYER,BOIS,k=1,coupe=.026)
     m.bloc((0,1.13,-.39),(2.98,2.26,.055),NOYER,BOIS)
@@ -262,19 +332,27 @@ def couvre_lit(m):
         x=(u-.5)*w;z=z0+(v-.5)*l
         edge=min(u,1-u)
         drape=.105*max(0,1-edge/.12)**2+.012*max(0,1-min(v,1-v)/.10)**2
-        y=.665-drape + .011*sin(7*pi*u+.35*sin(5*pi*v))*sin(pi*v)*sin(pi*u)
-        y+=.008*sin(12*pi*v+.6*u)*sin(pi*u)*sin(pi*v)
+        y=.665-drape + .020*sin(7*pi*u+.35*sin(5*pi*v))*sin(pi*v)*sin(pi*u)
+        y+=.025*exp(-((v-.74)/.15)**2)*sin(3*pi*u+.7)*sin(pi*u)
+        y+=.010*sin(12*pi*v+.6*u)*sin(pi*u)*sin(pi*v)
+        if edge>.12 and .10<v<.90:y=max(.627,y)
         return Vector((x,y,z))
     for i in range(nx):
         for j in range(nz):
             ids=((i,j),(i,j+1),(i+1,j+1),(i+1,j))
             poly=[pt(*a) for a in ids]
-            if (poly[1]-poly[0]).cross(poly[2]-poly[0]).y<0:poly.reverse()
-            m.face(poly,INDIGO,ÉTOFFE)
+            if (poly[1]-poly[0]).cross(poly[2]-poly[0]).y<0:poly.reverse();ids=tuple(reversed(ids))
+            normals=[]
+            for a,b in ids:
+                du=pt(min(nx,a+1),b)-pt(max(0,a-1),b)
+                dv=pt(a,min(nz,b+1))-pt(a,max(0,b-1))
+                n=dv.cross(du).normalized();normals.append(n if n.y>0 else -n)
+            m.face(poly,melange(INDIGO,.74) if i in (0,1,nx-2,nx-1) or j in (0,1,nz-2,nz-1) else INDIGO,ÉTOFFE,normales=normals)
     contour=[(i,0) for i in range(nx+1)]+[(nx,j) for j in range(1,nz+1)]+[(i,nz) for i in range(nx-1,-1,-1)]+[(0,j) for j in range(nz-1,0,-1)]
     for i in range(len(contour)):
         a,b=pt(*contour[i]),pt(*contour[(i+1)%len(contour)])
-        m.face([a,b,b-Vector((0,.026,0)),a-Vector((0,.026,0))],INDIGO,ÉTOFFE)
+        m.face([a,b,b-Vector((0,.026,0)),a-Vector((0,.026,0))],melange(INDIGO,.74),ÉTOFFE)
+    m.courbe([pt(*q)+Vector((0,.003,0)) for q in contour+[contour[0]]],.0055,LIN,ÉTOFFE,8,lisser=True)
     for i in (3,7,11,15,18):
         pts=[pt(i,j)+Vector((0,.003,0)) for j in range(1,nz)]
         m.courbe(pts,.0035,melange(INDIGO,1.15),ÉTOFFE,5,lisser=True)
@@ -302,6 +380,25 @@ def lit(m):
         with m.repere(x,.77,-1.014,0):
             m.bloc((0,.22,0),(.31,.38,.026),VERT,BOIS)
             for s in (-1,1):m.disque(s*.13,.09,.028,.018,OR,LAITON,12,.009)
+def lampe_lecture(m):
+    # Monture laiton/bois à pied galbé et abat-jour ouvert à double paroi.
+    tour(m,(0,0,0),[(0,.11),(.025,.12),(.055,.105),(.083,.055),(.16,.034),(.182,.072)],OR,LAITON,28,boucher=True,nuance=.036)
+    tour(m,(0,.184,0),[(0,.102),(.035,.118),(.23,.081),(.252,.078),(.254,.064),(.229,.065),(.020,.103),(0,.091)],CREME,ÉTOFFE,36,nuance=.035)
+    for y,r in ((.202,.113),(.416,.082)):
+        cercle(m,(0,y,0),(1,0,0),(0,0,1),r,.009,OR,LAITON,32)
+    for j in range(6):
+        a=j*tau/6
+        m.poutre((.117*sin(a),.218,.117*cos(a)),(.082*sin(a),.416,.082*cos(a)),.010,OR,LAITON)
+    m.fut((0,.176,0),(0,.212,0),.065,.054,"b98754",CUIVRE,20)
+
+def carnet_ferme(m,w=.26,l=.31):
+    m.taille_douce((0,.018,0),(w,.036,l),CUIR,BOIS,k=0,coupe=.012)
+    m.taille_douce((0,.039,0),(w*.92,.012,l*.94),CREME,ÉTOFFE,k=0,coupe=.006)
+    m.taille_douce((0,.054,0),(w,.018,l),CUIR,BOIS,k=0,coupe=.011)
+    m.courbe([(-w*.35,.066,-l*.45),(-w*.35,.066,l*.45)],.009,NOYER,BOIS,8)
+    m.courbe([(w*.17,.066,-l*.45),(w*.17,.066,l*.45)],.016,OR,ÉTOFFE,8)
+    m.taille_douce((w*.17,.077,0),(.055,.017,.044),OR,LAITON,k=0,coupe=.009)
+
 def chevet(m):
     for x in (-.32,.32):
         for z in (-.25,.25):m.taille_douce((x,.31,z),(.10,.59,.10),NOYER,BOIS,coupe=.015)
@@ -309,8 +406,8 @@ def chevet(m):
     m.taille_douce((0,.49,.32),(.62,.25,.037),VERT,BOIS,coupe=.018)
     m.poutre((-.11,.47,.35),(.11,.47,.35),.03,OR,LAITON)
     planche(m,(0,.70,0),.78,.68,.09)
-    m.fut((-.18,.745,-.06),(-.18,.88,-.06),.068,.048,NOYER,BOIS,18);m.fut((-.18,.88,-.06),(-.18,1.16,-.06),.10,.086,CREME,VITRE,24)
-    m.taille_douce((.19,.758,.09),(.22,.024,.28),CUIR,BOIS,coupe=.009)
+    pose_sur(m,-.18,.745,-.06,0,lampe_lecture,(),.745)
+    pose_sur(m,.19,.745,.09,.13,carnet_ferme,(.22,.28),.745)
 def table(m,w,l,y=.89):
     for x in (-w*.43,w*.43):
         for z in (-l*.34,l*.34):
@@ -319,12 +416,36 @@ def table(m,w,l,y=.89):
     planche(m,(0,y,0),w,l,.13)
     for x in (-w*.43,w*.43):
         m.poutre((x,.23,-l*.34),(x,.23,l*.34),.09,BOISF,BOIS)
+def bol_repas(m,r=.14,h=.075,ton=CREME):
+    tour(m,(0,0,0),[(0,r*.46),(.014,r*.62),(h*.42,r*.82),(h*.84,r*.99),(h,r),(h+.009,r*.94),(h-.006,r*.83),(h*.53,r*.62),(.017,.014)],ton,GRÈS,40,boucher=True,nuance=.046)
+    cercle(m,(0,h+.004,0),(1,0,0),(0,0,1),r*.94,.006,INDIGO,ÉMAIL,40)
+
+def gobelet(m,ton=VERT):
+    r=.075;h=.19
+    tour(m,(0,0,0),[(0,.059),(.022,.064),(.14,r*.91),(h,r),(h+.012,r*.97),(h+.012,r*.80),(h-.015,r*.77),(.028,.052),(.024,.012)],ton,GRÈS,42,boucher=True,nuance=.035)
+    cercle(m,(0,h+.006,0),(1,0,0),(0,0,1),r*.89,.006,OR,ÉMAIL,40)
+    # Anse cintrée, deux extrémités enfoncées dans la paroi.
+    pts=[(.068,.155,0),(.10,.149,0),(.126,.122,0),(.130,.091,0),(.118,.058,0),(.066,.045,0)]
+    m.courbe(pts,.015,ton,GRÈS,12,lisser=True)
+
+def pain_repas(m):
+    # Petits pains, sillons et support de bois. Pas une copie de nourriture canonique.
+    m.fut((0,0,0),(0,.028,0),.16,.172,NOYER,BOIS,30)
+    for i,x in enumerate((-.075,.075)):
+        m.boule((x,.074,0),(.069,.046,.078),melange("cda06a",.94+.08*i),GRÈS,24,14)
+        for k in (-1,0,1):m.poutre((x-.033,.114,k*.031),(x+.034,.114,k*.031+.018),.005,"8f6541",GRÈS)
+
 def banc_repas(m):
     table(m,1.40,.89,.84)
-    m.taille_douce((0,.92,0),(1.23,.020,.31),LIN,ÉTOFFE,k=0,coupe=.009)
-    for x in (-.42,.42):
-        m.fut((x,.935,.10),(x,.974,.10),.137,.142,CREME,GRÈS,24)
-        m.fut((x,.939,-.20),(x,1.14,-.20),.073,.092,VERT,GRÈS,18)
+    m.taille_douce((0,.915,0),(1.23,.020,.62),LIN,ÉTOFFE,k=0,coupe=.009)
+    pose_sur(m,0,.925,0,0,pain_repas,(),.925)
+    for i,x in enumerate((-.42,.42)):
+        pose_sur(m,x,.925,.11,.08,bol_repas,(.14,.075,CREME if i==0 else "b9bca1"),.925)
+        pose_sur(m,x,.925,-.20,pi*i,gobelet,(VERT if i==0 else INDIGO,),.925)
+        # Cuillère à côté du bol, tête et manche réellement en contact.
+        xx=x+(-.17 if i==0 else .17)
+        m.fut((xx,.939,.03),(xx,.939,.23),.010,.010,BOISF,BOIS,14)
+        m.boule((xx,.938,.255),(.025,.013,.043),BOISF,BOIS,20,10)
         for dx in (-.17,.17):
             for dz in (-.17,.17):m.taille_douce((x+dx,.23,.69+dz),(.068,.43,.068),NOYER,BOIS,k=1,coupe=.013)
         coussin(m,x,.47,.69,.45,.13,.42,CUIR,1)
@@ -357,6 +478,25 @@ def linge_plie(m,x,y,z,w,l,h,c,seed=0):
         pts=[pt(i,j)+Vector((0,.003,0)) for j in range(nz+1)]
         m.courbe(pts,.0035,melange(c,.82),ÉTOFFE,6,lisser=True)
     m.courbe([pt(i,nz)+Vector((0,.002,0)) for i in range(nx+1)],.006,c,ÉTOFFE,8,lisser=True)
+def linge_roule(m,w=.60,r=.073,ton=INDIGO):
+    # Rouleau serré : courbe de couture autour des deux extrémités.
+    m.fut((-w*.5,r,0),(w*.5,r,0),r,r,ton,ÉTOFFE,32)
+    for s in (-1,1):
+        pts=[]
+        for i in range(90):
+            v=i/89;a=6*pi*v;rr=.007+(r-.012)*v
+            pts.append((s*(w*.5+.002),r+rr*cos(a),rr*sin(a)))
+        m.courbe(pts,.0028,melange(ton,.80),ÉTOFFE,6,lisser=True)
+    for x in (-w*.32,w*.32):cercle(m,(x,r,0),(0,1,0),(0,0,1),r,.006,LIN,ÉTOFFE,32)
+
+def sac_personnel(m):
+    m.taille_douce((0,.075,0),(.31,.15,.23),CUIR,BOIS,k=0,coupe=.052)
+    m.taille_douce((0,.144,-.027),(.30,.064,.18),BRUN,BOIS,k=0,coupe=.025)
+    for i in range(11):
+        x=-.13+i*.026;m.poutre((x,.149,.063),(x+.011,.149,.063),.004,LIN,ÉTOFFE)
+    m.courbe([(-.07,.168,-.060),(-.05,.212,-.06),(.05,.212,-.06),(.07,.168,-.06)],.018,NOYER,BOIS,10,lisser=True)
+    m.taille_douce((0,.114,.122),(.060,.060,.026),OR,LAITON,k=0,coupe=.012)
+
 def coffre_famille(m):
     # Coffre du foyer, distinct des archives de maquettes et de l'établi.
     for x in (-.68,.68):
@@ -368,10 +508,10 @@ def coffre_famille(m):
         m.taille_douce((x,.40,.417),(.096,.49,.027),OMBRE,BOIS,k=1,coupe=.011)
         for y in (.22,.58):m.disque(x,y,.435,.023,OR,LAITON,14,.01)
     m.courbe([(-.18,.44,.432),(0,.48,.46),(.18,.44,.432)],.024,OR,LAITON,10,lisser=True)
-    linge_plie(m,-.30,.78,-.01,.70,.60,.075,LIN,1)
-    linge_plie(m,-.25,.84,.025,.53,.49,.070,INDIGO,2)
-    m.taille_douce((.48,.797,.05),(.39,.034,.31),CUIR,BOIS,k=0,coupe=.010)
-    for i in range(5):m.taille_douce((.48,.817+i*.006,.05),(.361,.006,.288),CREME,ÉTOFFE,k=0,coupe=.002)
+    linge_plie(m,-.30,.779,-.16,.70,.34,.12,LIN,1)
+    pose_sur(m,-.29,.78,.20,.06,linge_roule,(.67,.075,INDIGO),.78)
+    pose_sur(m,.48,.78,-.10,.11,carnet_ferme,(.34,.27),.78)
+    pose_sur(m,.47,.78,.23,.09,sac_personnel,(),.78)
 def tapis(m,x,y,z,w,l):
     m.taille_douce((x,y+.016,z),(w,.031,l),INDIGO,ÉTOFFE,coupe=.016)
     for s in (-1,1):
@@ -463,17 +603,17 @@ def construire():
     meuble("EtabliMaquettes",(-4.17,H,-4.23),0,etabli,(3.23,1.77,1.41),("Retouches",-4.17,-2.78))
     meuble("BureauPlans",(.42,H,-2.08),0,bureau_plan,(2.86,1.72,1.18),("Carnet",.42,-.75))
     meuble("ReserveMaquettes",(-8.40,H,-8.03),-pi/2,reserve,(3.21,2.30,.91),("Réserve",-7.00,-8.03))
-    meuble("TableMaquettes",(-2.87,H,-8.37),0,table_miniatures,(3.77,1.99,1.65),("Travaux",-2.87,-6.82))
+    meuble("TableTravaux",(-2.87,H,-8.37),0,table_travaux,(3.77,1.99,1.65),("Travaux",-2.87,-6.82))
     meuble("LitMaquettes",(6.66,H,-3.73),0,lit,(1.86,1.49,2.30),("Chambre",5.23,-3.73))
     meuble("ChevetMaquettes",(7.95,H,-5.22),0,chevet,(.83,1.23,.72),("Chevet",7.95,-3.90))
     meuble("BancRepasMaquettes",(6.48,H,-8.20),0,banc_repas,(1.45,1.25,1.80),("Repas",6.48,-6.78))
-    meuble("BureauPlans",(8.45,H,-9.60),pi/2,bureau_plan,(2.86,1.72,1.18),("Lecture",7.00,-9.60))
+    meuble("BureauLecture",(8.45,H,-9.60),pi/2,bureau_lecture,(2.86,1.72,1.18),("Lecture",7.00,-9.60))
     meuble("CoffreFamilleMaquettes",(8.58,H,-1.30),pi,coffre_famille,(1.64,.98,.91),("Affaires",8.58,-2.50))
     tapis(d.lot("TapisLogis"),5.25,H,-3.73,1.20,2.40)
     tapis(d.lot("TapisRepas"),5.86,H,-8.20,2.64,2.72)
     for y,ceil,poses in ((0,H-.26,((-3.65,-3.18,1.50),(-7.13,-4.05,1.30),(2.83,-3.10,1.46),(5.95,-4.21,1.54),(7.01,-8.25,1.30),(-7.01,-8.29,1.25),(-3.55,-8.55,1.41),(3.73,-8.63,1.45))),(H,H+U-.25,((-7,-3.4,1.30),(-4.17,-4.23,1.50),(.42,-2.08,1.34),(-7,-8.03,1.25),(-2.87,-8.37,1.45),(6.66,-3.73,1.20),(6.48,-8.2,1.35),(7.0,-9.6,1.25)))):
         for x,z,e in poses:suspension(d,x,z,ceil-.47,ceil,taille=.38,teinte="fbe5c2",niveau=e,rayon=4.8)
-    for nom,pos,target,fov,level in (("arrivee",(0,1.67,-1.5),(-3.65,1.42,-3.18),72,0),("maquettes",(-3.65,1.67,-1.62),(-3.65,1.46,-3.18),61,0),("maison_detail",(-3.65,1.67,-1.62),(-4.78,1.46,-3.32),40,0),("pont_detail",(-3.65,1.67,-1.62),(-3.65,1.61,-2.84),40,0),("charpente_detail",(-3.65,1.67,-1.62),(-2.81,1.50,-3.10),40,0),("modeles",(-7.13,1.67,-4.05),(-8.57,1.35,-4.05),64,0),("accueil",(2.83,1.67,-1.75),(3.66,1.42,-3.17),61,0),("assemblage",(5.95,1.67,-4.21),(7.50,1.35,-5.10),61,0),("bois",(7.01,1.67,-8.25),(8.45,1.38,-8.25),62,0),("gabarits",(-7.01,1.67,-8.29),(-8.44,1.36,-8.29),62,0),("preparation",(-3.55,1.67,-7.10),(-4.80,1.23,-8.41),62,0),("echantillons",(3.73,1.67,-7.05),(2.60,1.47,-8.77),62,0),("archives",(-7,H+1.67,-3.4),(-8.43,H+1.36,-3.40),62,1),("retouches",(-4.17,H+1.67,-2.78),(-5.40,H+1.23,-4.09),62,1),("carnet",(.42,H+1.67,-.75),(1.25,H+1.40,-2.15),61,1),("reserve",(-7,H+1.67,-8.03),(-8.4,H+1.32,-8.03),62,1),("travaux",(-2.87,H+1.67,-6.82),(-2.87,H+1.45,-8.37),62,1),("chambre",(5.23,H+1.67,-3.73),(6.66,H+.79,-3.73),61,1),("chevet",(7.95,H+1.67,-3.90),(7.95,H+.86,-5.22),62,1),("repas",(6.48,H+1.67,-6.78),(6.48,H+1.01,-8.20),64,1),("lecture",(7,H+1.67,-9.60),(8.52,H+1.40,-8.77),62,1)):d.vue(nom,pos,target,fov,level)
+    for nom,pos,target,fov,level in (("arrivee",(0,1.67,-1.5),(-3.65,1.42,-3.18),72,0),("maquettes",(-3.65,1.67,-1.62),(-3.65,1.46,-3.18),61,0),("maison_detail",(-3.65,1.67,-1.62),(-4.78,1.46,-3.32),40,0),("pont_detail",(-3.65,1.67,-1.62),(-3.65,1.61,-2.84),40,0),("charpente_detail",(-3.65,1.67,-1.62),(-2.81,1.50,-3.10),40,0),("modeles",(-7.13,1.67,-4.05),(-8.57,1.35,-4.05),64,0),("accueil",(2.83,1.67,-1.75),(3.66,1.42,-3.17),61,0),("assemblage",(5.95,1.67,-4.21),(7.50,1.35,-5.10),61,0),("bois",(7.01,1.67,-8.25),(8.45,1.38,-8.25),62,0),("gabarits",(-7.01,1.67,-8.29),(-8.44,1.36,-8.29),62,0),("preparation",(-3.55,1.67,-7.10),(-4.80,1.23,-8.41),62,0),("echantillons",(3.73,1.67,-7.05),(2.60,1.47,-8.77),62,0),("archives",(-7,H+1.67,-3.4),(-8.43,H+1.36,-3.40),62,1),("retouches",(-4.17,H+1.67,-2.78),(-5.40,H+1.23,-4.09),62,1),("carnet",(.42,H+1.67,-.75),(1.25,H+1.40,-2.15),61,1),("reserve",(-7,H+1.67,-8.03),(-8.4,H+1.32,-8.03),62,1),("travaux",(-2.87,H+1.67,-5.78),(-2.70,H+1.17,-8.20),74,1),("chambre",(5.23,H+1.67,-3.73),(6.66,H+.79,-3.73),61,1),("chevet",(7.95,H+1.67,-3.90),(7.95,H+.86,-5.22),62,1),("repas",(6.48,H+1.67,-6.78),(6.48,H+1.01,-8.20),64,1),("lecture",(6.6,H+1.67,-9.60),(8.45,H+1.13,-9.60),74,1)):d.vue(nom,pos,target,fov,level)
     d.vue("affaires",(8.58,H+1.67,-2.50),(8.58,H+.83,-1.30),58,1)
     d.vue("logis_general",(4.18,H+1.67,-3.59),(6.66,H+.94,-3.73),71,1)
     d.vue("flanc",(-.80,1.67,-9.55),(-.80,.81,-10.70),60,0)
