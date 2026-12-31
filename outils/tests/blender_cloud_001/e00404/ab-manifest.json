@@ -1,0 +1,33 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00404-original",
+      "id": 100404,
+      "commit": "06bacd2dcd06c25aac87c192e405a706b17959c4",
+      "glb": "original/e00404.glb",
+      "plan": "original/e00404.json",
+      "glb_sha256": "66edd61d4a97f824581cb9cc32d29f1f446b3ed8390014774d85914e9e7d6994",
+      "plan_sha256": "6b2984d31b7f981d65ee07676bba6fed4869cc3c9d86010dd185d02ce9ce6a74",
+      "views": {
+        "arrival": "arrival",
+        "tri": "tri",
+        "bureau": "bureau"
+      }
+    },
+    {
+      "tag": "e00404-cloud",
+      "id": 100404,
+      "commit": "06bacd2dcd06c25aac87c192e405a706b17959c4",
+      "glb": "output/jeu/art/interieurs_001/e00404.glb",
+      "plan": "output/jeu/monde/interieurs_001_additions/e00404.json",
+      "glb_sha256": "c95f51cd05b473a991f567fe2509d399af1fe150fbfda6fc1851616e04c72fdc",
+      "plan_sha256": "6b2984d31b7f981d65ee07676bba6fed4869cc3c9d86010dd185d02ce9ce6a74",
+      "views": {
+        "arrival": "arrival",
+        "tri": "tri",
+        "bureau": "bureau"
+      }
+    }
+  ]
+}

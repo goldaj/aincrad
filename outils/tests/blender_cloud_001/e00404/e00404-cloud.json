@@ -1,0 +1,77 @@
+{
+  "tag": "e00404-cloud",
+  "plan_id": 100404,
+  "plan_sha256": "6b2984d31b7f981d65ee07676bba6fed4869cc3c9d86010dd185d02ce9ce6a74",
+  "glb_sha256": "c95f51cd05b473a991f567fe2509d399af1fe150fbfda6fc1851616e04c72fdc",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "series_transform_verified": 48,
+  "max_native_transform_error_m": 9.830249847454215e-07,
+  "visible_triangles_instanced": 59096,
+  "setup_s": 0.43859466000048997,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrival",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.7,
+        4.309428317425905,
+        0.8077055251174972,
+        -4.053111880398828,
+        68.0,
+        0
+      ],
+      "image": "e00404-cloud-arrival.png",
+      "seconds": 2.325608346000081,
+      "sha256": "ad571f66c97833b112b54344183eab561418f8575828ca2a6168a556ec0be0fd",
+      "bytes": 308728
+    },
+    {
+      "name": "tri",
+      "plan_pose": [
+        1.15,
+        1.67,
+        -3.2,
+        2.75,
+        1.07,
+        -3.2,
+        65,
+        0
+      ],
+      "image": "e00404-cloud-tri.png",
+      "seconds": 2.210411761000614,
+      "sha256": "897d8559a594edb690703af41ce7a1fb8536ff3a0b95e5f7fd0ba1dcb58a8084",
+      "bytes": 302381
+    },
+    {
+      "name": "bureau",
+      "plan_pose": [
+        3.55,
+        5.4440109549999995,
+        -8.15,
+        4.82,
+        4.774010955,
+        -8.15,
+        65,
+        1
+      ],
+      "image": "e00404-cloud-bureau.png",
+      "seconds": 2.1893652360004126,
+      "sha256": "9c162e496219ee1846abad218fed2736fb77e906145fb2b275b76a64af49d05a",
+      "bytes": 314054
+    }
+  ]
+}
