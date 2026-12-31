@@ -97,14 +97,21 @@ def accroche(d,nom,fn,x,z,y,a):
 def chemin(d,entries,vols):
     # Recherche de trajectoires horizontales bornée sur les boîtes de plan,
     # rayon conservateur .28 m (le contrôle native demeure obligatoire).
-    radius=.28; step=.17
+    radius=.395; step=.13
     from functools import lru_cache
     @lru_cache(maxsize=120000)
     def libre(x,z,y):
+        # Les trajectoires horizontales évitent l'emprise des volées,
+        # y compris sous les marches: Godot peut s'engager sur leur rampe.
+        # Les seuls points franchissant ce masque sont les transitions
+        # explicites pied/haut de chaque escalier, jamais un trajet de pièce.
+        for px,py,pz,qx,qy,qz,w in d.plan["volees"]:
+            if abs(y-py)>.02 and abs(y-qy)>.02:continue
+            if min(px,qx)-.53 < x < max(px,qx)+.53 and min(pz,qz)-w/2-.53 < z < max(pz,qz)+w/2+.53:return False
         if not any(abs(yy-y)<.02 and abs(x-cx)<=w/2+.001 and abs(z-cz)<=dep/2+.001
                    for cx,cz,w,dep,yy in d.plan["pieces"]):return False
         for cx,cz,w,dep,lo,h in d.plan["murs"]:
-            if lo+h>=y+.025 and lo<y+1.76 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
+            if lo+h>=y+.025 and lo<y+1.79 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
         return True
     def segment(a,b,y):
         n=max(1,math.ceil(math.dist(a,b)/.08))
@@ -429,8 +436,8 @@ def construire(cle=CLE):
                   eclairage={"fond":"c9c5ab","ambiant":"e7d5b9","energie":.26,"brume":"c2c2ad","densite":.002,"lueur":.32})
     architecture(d);ameu(d)
     entries=[
-      ("Vestibule","entree",0,-1.70,0,(-4.15,1.32,-3.1)),("Repas familial","table",-5.95,-3.15,0,(-7.87,1.0,-3.15)),
-      ("Cuisine","cuisine",-8.25,-6.56,0,(-8.25,1.1,-7.95)),("Dressoir","dressoir",-8.75,-8.8,0,(-10.07,1.1,-8.8)),
+      ("Vestibule","entree",0,-1.70,0,(-7.87,1,-3.15)),("Repas familial","table",-5.95,-3.15,0,(-7.87,1.0,-3.15)),
+      ("Cuisine","cuisine",-8.25,-6.56,0,(-8.25,1.1,-7.95)),("Dressoir","dressoir",-8.75,-9.0,0,(-10.07,1.1,-8.8)),
       ("Salon","salon",6.12,-3.65,0,(6.12,.8,-2.14)),("Jeux","jeux",7.44,-6.85,0,(7.44,.5,-8.01)),
       ("Couture","couture",3.47,-8.65,0,(4.72,.98,-9.07)),("Chambre parents","parents",-5.82,-2.79,H,(-7.38,H+.85,-2.79)),
       ("Coiffeuse","coiffeuse",-8.18,-5.48,H,(-9.64,H+1.3,-5.48)),("Linge","linge",-8.24,-6.45,H,(-8.24,H+.75,-7.82)),
