@@ -1,5 +1,5 @@
 {
-  "source_commit": "4c3d29e4d219fb8436b390b8b584b5f489596420",
+  "source_commit": "223f60d06ef1845567ce0b221d80050e44cdb463",
   "source_sha256": {
     "docs/cartes/001-v2/donnees/implantations.csv": {
       "sha256_git": "5a6e6aa6cce5628cbeaccee12af827abf290971303cc357adf899a2d9a678cd3",
@@ -307,6 +307,12 @@
       "tracked_at_ref": true,
       "only_crlf_difference": true
     },
+    "jeu/monde/interieurs_001_additions/e05219.json": {
+      "sha256_git": "3001f9337e012a32706a2601f85a224c617d960db05dd8c5a47293ca0758f012",
+      "sha256_worktree": "b7dd7670edd38679bcccd4b0a3e4c373369b7d2be2678e4e20a08a2fcebe8604",
+      "tracked_at_ref": true,
+      "only_crlf_difference": true
+    },
     "jeu/monde/interieurs_001_additions/l0000.json": {
       "sha256_git": "8a04c4351ed187e096ff18561833df762a5799fb0ac004f6bc5394f607efc41d",
       "sha256_worktree": "e2147560542d16b2568208ffbb39c6b62e55b17daf9c6a8db65277f03d14f947",
@@ -362,8 +368,8 @@
       "only_crlf_difference": true
     },
     "jeu/monde/interieurs_001_validation.json": {
-      "sha256_git": "632878389b64c5a5a697090a6403d6761f0970bad0e807ba98d17e8c17840b54",
-      "sha256_worktree": "632878389b64c5a5a697090a6403d6761f0970bad0e807ba98d17e8c17840b54",
+      "sha256_git": "518afbcf722ec0f3dbd9679c919b9fc19eb34e5a611d283bc1b765b187b87e18",
+      "sha256_worktree": "518afbcf722ec0f3dbd9679c919b9fc19eb34e5a611d283bc1b765b187b87e18",
       "tracked_at_ref": true,
       "only_crlf_difference": false
     },
@@ -412,7 +418,7 @@
   },
   "baseline_ref": "ddc478c0d4fb409b392c7598abfa3a6f52fedf3b",
   "baseline_origins_sha256": "5bbb4478d48fd9120c6e3ec7c278a45e414aeb840386d5567192acb979c72ae2",
-  "qa_registry_sha256": "632878389b64c5a5a697090a6403d6761f0970bad0e807ba98d17e8c17840b54",
+  "qa_registry_sha256": "518afbcf722ec0f3dbd9679c919b9fc19eb34e5a611d283bc1b765b187b87e18",
   "exterior_poses": 25443,
   "ordinary_count": 19753,
   "exact_lod0_matches": 19753,
@@ -427,32 +433,32 @@
     "E04864": "epices"
   },
   "scope_candidates": 19745,
-  "candidates": 19689,
+  "candidates": 19688,
   "awaiting_qa": 0,
-  "completed_ordinary": 56,
+  "completed_ordinary": 57,
   "by_status": {
-    "qa_valide": 56,
-    "a_faire": 19689
+    "qa_valide": 57,
+    "a_faire": 19688
   },
   "by_family": {
-    "Cite": 17408,
+    "Cite": 17407,
     "Rue": 598,
     "Logette": 1683
   },
   "by_lane": {
     "2": 3950,
     "1": 3942,
-    "4": 3934,
+    "4": 3933,
     "3": 3934,
     "0": 3929
   },
   "by_origin": {
-    "E": 16200,
+    "E": 16199,
     "R": 1806,
     "L": 1683
   },
   "by_role": {
-    "habitation_polyvalente": 17408,
+    "habitation_polyvalente": 17407,
     "Cuivre": 71,
     "Poterie": 85,
     "Drap": 77,
@@ -467,6 +473,6 @@
     "aucun_appui_detecte": 19257,
     "obstacle_proche": 488
   },
-  "inventory_sha256": "a04c4796125fb940280412ed486284944633289207fa4fb144927aa7d2b7752f",
+  "inventory_sha256": "5ea7c54e66d36b7f0b51b2375ad77ce169b608cc81e6433dc79170a96d635309",
   "note": "Cite/Rue/Logette only; bespoke composite iconic buildings and all non-city settlements excluded. No interior art or real walking QA claimed. Dimensions describe the exterior shell; door approach screen is planar and conservative only. Lanes 0..4 are disjoint by stable origin suffix modulus 5."
 }
