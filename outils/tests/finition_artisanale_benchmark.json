@@ -1,0 +1,30 @@
+{
+  "schema": "aincrad.finition-primitives-benchmark/1",
+  "scope": "mock lot authoring only; not Blender/render/model equivalence",
+  "rows": [
+    {
+      "n": 32,
+      "faces": 192,
+      "median_python_ms": 0.689884000166785,
+      "signature_sha256": "41f58adf52652eb178dd4cb04c37c619bc0e2ac59f78f9baa4d4073ef3ea3e0b"
+    },
+    {
+      "n": 48,
+      "faces": 288,
+      "median_python_ms": 1.0169699999096338,
+      "signature_sha256": "c2790fa5c23f3b5d95d8d32332b7389d86ef9f244d9e0d6447962bfe39916aec"
+    },
+    {
+      "n": 64,
+      "faces": 384,
+      "median_python_ms": 1.3562840003942256,
+      "signature_sha256": "e2debfc1b08c1ddd70937e2303d8bb359cbd8666158f959768814739e87b8dfc"
+    },
+    {
+      "n": 96,
+      "faces": 576,
+      "median_python_ms": 1.962754000487621,
+      "signature_sha256": "7a5d8e8e3e241555e9f94c1cb03715456f8c20d1299ecdc1b94920ffbf9f9e37"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "candidate": "e00651",
+  "comparison_sheet_sha256": "3e21619bd346559128b9db44617787d9c21ba391256b731e5cbacb9cd742fd17",
+  "finish_profile_commit": "43e8c015d9d4e008405fab53618354f2c2e08e78",
+  "finish_profile_sha256": "4c76b4c1a7ea84d3a002fbe6dbe11a3bff9c464804a5ad0894478f3a82167809",
+  "inputs": {
+    "blend": {
+      "sha256": "6613321560beb36c2ae0a697b18a089ddd733e181e439790668ffd5938f541de",
+      "size": 1421554
+    },
+    "glb": {
+      "sha256": "43964b7a540c47ee7d56f88f151f09201cd6893fb4cb197d02c2f91015e1e090",
+      "size": 8633400
+    },
+    "plan": {
+      "sha256": "2caab12fe0ee9982782791e6f7a8b2fa42df23feaa9b0a7cdfe31b4db4aa64b6",
+      "size": 13009
+    },
+    "recipe": {
+      "sha256": "ba98e93e837c502ba363cf2a01b3b9a6160e9aac0b5f9c91204b7b1c3a3a6257",
+      "size": 44566
+    }
+  },
+  "native_game_qa": false,
+  "preflight_receipt_sha256": "c746cd19bb398b9d25b9abcb27274b137a67042c8dd777cdff0e8e92fa69a7b9",
+  "primitive_benchmark_sha256": "b409e7e74f9bc46a7845c3c986ff430bf3f2e14e02a913c4f5f0b6e1423fd4c3",
+  "primitive_sha256": "43495f5bd5e04effdabc0122ec0b3603c78304d738875475af889ba2d3be29b9",
+  "proxy_parameters": {
+    "jour_neutre": {
+      "fill": 75,
+      "world": 0.55
+    },
+    "plan_lamps_unchanged": true,
+    "seed": 42,
+    "soir_proxy": {
+      "fill": 17,
+      "world": 0.12
+    },
+    "threads": 2
+  },
+  "publication_allowed": false,
+  "renderer_sha256": "cdb0a62d650e2bab798632472b5775bab8a1d6d3c3b5209ebc06d2e691132433",
+  "reports": [
+    {
+      "frames": [
+        {
+          "image": "e651-entree.png",
+          "name": "entree",
+          "plan_pose": [
+            0,
+            1.67,
+            -1.65,
+            2.25,
+            1.05,
+            -2.44,
+            71,
+            0
+          ],
+          "seconds": 14.436693695999566,
+          "sha256": "ce160a353a1553eb4ddee0e92afda5f94ad838cca75676c7252bb467d94ac8fb"
+        },
+        {
+          "image": "e651-vitrine.png",
+          "name": "vitrine",
+          "plan_pose": [
+            2.25,
+            1.67,
+            -1.26,
+            2.05,
+            1.06,
+            -2.47,
+            65,
+            0
+          ],
+          "seconds": 14.940232889000072,
+          "sha256": "c9dc1ab869641e95311c19c89be8930f69806505428e7eb88f08e4655022098f"
+        },
+        {
+          "image": "e651-etabli.png",
+          "name": "etabli",
+          "plan_pose": [
+            -0.72,
+            1.67,
+            -4.14,
+            -2.48,
+            1.12,
+            -4.14,
+            65,
+            0
+          ],
+          "seconds": 16.46172802000001,
+          "sha256": "1ecacf957fb285d20a269a958897113aa63f4121600e3f36f12c52ec0adb51d7"
+        },
+        {
+          "image": "e651-etagere.png",
+          "name": "etagere",
+          "plan_pose": [
+            -3.52,
+            1.67,
+            -2.65,
+            -4.83,
+            1.04,
+            -2.65,
+            65,
+            0
+          ],
+          "seconds": 14.693096149000667,
+          "sha256": "3974832d3929903bc207070b9c402ec96c284d275c1331dba3540c7c16a4aa5e"
+        },
+        {
+          "image": "e651-chambre.png",
+          "name": "chambre",
+          "plan_pose": [
+            -2.53,
+            6.106406189,
+            -2.75,
+            -3.89,
+            5.3064061890000005,
+            -2.75,
+            65,
+            1
+          ],
+          "seconds": 14.058317648999946,
+          "sha256": "93624dbb60cf14a02676ce6a9511851d6023708d66061f62e2f9fef3c1eb0d4a"
+        },
+        {
+          "image": "e651-ouie.png",
+          "name": "ouie",
+          "plan_pose": [
+            2.63,
+            1.69,
+            -1.84,
+            2.05,
+            1.05,
+            -2.47,
+            45,
+            0
+          ],
+          "seconds": 13.748569338999914,
+          "sha256": "92a99ba454ce46e78325eb12789b122e9e119831e6259582d3f8773a518d22ea"
+        },
+        {
+          "image": "e651-outils_proches.png",
+          "name": "outils_proches",
+          "plan_pose": [
+            -1.42,
+            1.75,
+            -3.5,
+            -2.24,
+            1.12,
+            -4.2,
+            44,
+            0
+          ],
+          "seconds": 13.03044694900018,
+          "sha256": "d5dd62d5494755f15564de60107c5dafc4e90f6d1b3e65b924eacac591bad183"
+        },
+        {
+          "image": "e651-grain_assemblage.png",
+          "name": "grain_assemblage",
+          "plan_pose": [
+            -3.5,
+            1.66,
+            -3.15,
+            -3.05,
+            1.1,
+            -4.22,
+            48,
+            0
+          ],
+          "seconds": 14.313493093999568,
+          "sha256": "2d520cfeb5d0545c3f8566bfd78489828f245cfb353c4da1fbebe0b41615cd7b"
+        }
+      ],
+      "glb_sha256": "f1535349940ba47e3ce06ae103327c421ed8d73afbb39f6e02161afdb94bb4b9",
+      "light_proxy": "jour_neutre",
+      "phase": "v1",
+      "plan_sha256": "2520bba78db1a7be0136516cd3ee8d5fc13de7923e79c8f02df18347ee76b9ab",
+      "report_sha256": "c341842752a23dbdf18c0e61b92f538a26aff697e3db0f9410b4edc054a6b2dc",
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 16,
+      "seconds_sum": 115.68257778499992,
+      "transform_error_m": 6.848052318737541e-07
+    },
+    {
+      "frames": [
+        {
+          "image": "e651-entree.png",
+          "name": "entree",
+          "plan_pose": [
+            0,
+            1.67,
+            -1.65,
+            2.25,
+            1.05,
+            -2.44,
+            71,
+            0
+          ],
+          "seconds": 15.412137800999517,
+          "sha256": "6ae59604704f4509b67ea0dfd50986184adf5bef90d828ceee09eff3d67e666a"
+        },
+        {
+          "image": "e651-vitrine.png",
+          "name": "vitrine",
+          "plan_pose": [
+            2.25,
+            1.67,
+            -1.26,
+            2.05,
+            1.06,
+            -2.47,
+            65,
+            0
+          ],
+          "seconds": 14.76775617399926,
+          "sha256": "7ee976c11f93871a8e6e3ee4840283ecd582f95a42ec18eeaa4abbd534408bfe"
+        },
+        {
+          "image": "e651-etabli.png",
+          "name": "etabli",
+          "plan_pose": [
+            -0.72,
+            1.67,
+            -4.14,
+            -2.48,
+            1.12,
+            -4.14,
+            65,
+            0
+          ],
+          "seconds": 16.1078352049999,
+          "sha256": "d503e9051dcac26277c66b4caf979c5a90106aab9393dacb607c22fb9a7caf1f"
+        },
+        {
+          "image": "e651-ouie.png",
+          "name": "ouie",
+          "plan_pose": [
+            2.63,
+            1.69,
+            -1.84,
+            2.05,
+            1.05,
+            -2.47,
+            45,
+            0
+          ],
+          "seconds": 15.686558358000184,
+          "sha256": "82a2290735df2ed59abbdae57918785b63f79f268b558bd0acebca657760e93d"
+        },
+        {
+          "image": "e651-outils_proches.png",
+          "name": "outils_proches",
+          "plan_pose": [
+            -1.42,
+            1.75,
+            -3.5,
+            -2.24,
+            1.12,
+            -4.2,
+            44,
+            0
+          ],
+          "seconds": 15.867061455999647,
+          "sha256": "b3ee5775a41db24f3f4e6228031d953009cfe52090737e6c5433c618cde46c6c"
+        }
+      ],
+      "glb_sha256": "d9625f27be6b521597ae83d611c1dcf61e6b29e24e2ca226c495dc61173ec573",
+      "light_proxy": "jour_neutre",
+      "phase": "v2",
+      "plan_sha256": "aa642c13c4d27f66f4ea04e3065ebb82653995e847926e33a03297a980c870d2",
+      "report_sha256": "164a857df6c4c12d3291df64dd33b9e26bd0b7ed055d00ff0f93e8d8198f03db",
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 16,
+      "seconds_sum": 77.84134899399851,
+      "transform_error_m": 6.848052318737541e-07
+    },
+    {
+      "frames": [
+        {
+          "image": "e651final-entree.png",
+          "name": "entree",
+          "plan_pose": [
+            0,
+            1.67,
+            -1.65,
+            2.25,
+            1.05,
+            -2.44,
+            71,
+            0
+          ],
+          "seconds": 14.241412688999844,
+          "sha256": "1aef1c2cb52d74b94ac0145f927d6df5521819da7736e2977f6d19040f75ca75"
+        },
+        {
+          "image": "e651final-vitrine.png",
+          "name": "vitrine",
+          "plan_pose": [
+            2.25,
+            1.67,
+            -1.26,
+            2.05,
+            1.06,
+            -2.47,
+            65,
+            0
+          ],
+          "seconds": 13.700137572999665,
+          "sha256": "1d127e1ecefe60bda5b08c7df257a0764f0534739af7a54077de65dcd4a55f45"
+        },
+        {
+          "image": "e651final-etabli.png",
+          "name": "etabli",
+          "plan_pose": [
+            -0.72,
+            1.67,
+            -4.14,
+            -2.48,
+            1.12,
+            -4.14,
+            65,
+            0
+          ],
+          "seconds": 13.914523183999336,
+          "sha256": "a4d712c8f82cb55b095c14d5a897c88fd4b7d2cc08feb5ab3b00f2ce311e288f"
+        },
+        {
+          "image": "e651final-detail_ouie.png",
+          "name": "detail_ouie",
+          "plan_pose": [
+            2.63,
+            1.69,
+            -1.84,
+            2.05,
+            1.05,
+            -2.47,
+            45,
+            0
+          ],
+          "seconds": 13.552687275000608,
+          "sha256": "b0317c64a610889da51c8d9d46971eab89f7448a4ef77ec41adc8add29a28b79"
+        },
+        {
+          "image": "e651final-detail_assemblage.png",
+          "name": "detail_assemblage",
+          "plan_pose": [
+            -1.42,
+            1.75,
+            -3.5,
+            -2.24,
+            1.12,
+            -4.2,
+            44,
+            0
+          ],
+          "seconds": 14.116881155000556,
+          "sha256": "83bf6687df7033db14ff423a8bf4a81b5f94cc9b399b2122a24b280eae09a5ec"
+        },
+        {
+          "image": "e651final-detail_outils.png",
+          "name": "detail_outils",
+          "plan_pose": [
+            -3.5,
+            1.66,
+            -3.15,
+            -3.05,
+            1.1,
+            -4.22,
+            48,
+            0
+          ],
+          "seconds": 16.52104744100052,
+          "sha256": "e2bf1aac145b4d5be741f91076f29fa4d739cd769b4e8af0e927356d6ef63682"
+        },
+        {
+          "image": "e651final-detail_support.png",
+          "name": "detail_support",
+          "plan_pose": [
+            3.55,
+            1.77,
+            -1.03,
+            4.78,
+            1.12,
+            -1.62,
+            45,
+            0
+          ],
+          "seconds": 15.736544305999814,
+          "sha256": "e288587832ea4204a4b2a4ade771d55409315a3ec60f043142a28bb70fa5e162"
+        },
+        {
+          "image": "e651final-detail_etagere.png",
+          "name": "detail_etagere",
+          "plan_pose": [
+            -3.93,
+            1.48,
+            -2.1,
+            -4.83,
+            1.02,
+            -2.65,
+            48,
+            0
+          ],
+          "seconds": 14.755235069000264,
+          "sha256": "2634b64e807d8dae246739dd2bbaba716e2901c339ff9718ce67f3f4f9fab9b4"
+        },
+        {
+          "image": "e651final-detail_etui.png",
+          "name": "detail_etui",
+          "plan_pose": [
+            3.3,
+            1.3,
+            -4.36,
+            4.2,
+            0.72,
+            -4.92,
+            45,
+            0
+          ],
+          "seconds": 13.410939609000707,
+          "sha256": "bc749f9ea77b15a74e15e92361982e878b83bef2e3a65ffcdcf78c8c34b74d49"
+        },
+        {
+          "image": "e651final-detail_siege.png",
+          "name": "detail_siege",
+          "plan_pose": [
+            -1.58,
+            1.26,
+            -2.16,
+            -2.48,
+            0.67,
+            -2.72,
+            48,
+            0
+          ],
+          "seconds": 14.0489694099997,
+          "sha256": "1a64433a73fb6e1936f68c90999adff36faaaf2d75844c681708b8ae0497debe"
+        },
+        {
+          "image": "e651final-detail_lit.png",
+          "name": "detail_lit",
+          "plan_pose": [
+            -2.6,
+            5.936406189,
+            -2.06,
+            -3.89,
+            5.316406189,
+            -2.75,
+            48,
+            1
+          ],
+          "seconds": 14.636139158999868,
+          "sha256": "28095a81f10ee347fc0f888acc72db665dc6707ed405f64b61b39416767a797d"
+        },
+        {
+          "image": "e651final-detail_bureau.png",
+          "name": "detail_bureau",
+          "plan_pose": [
+            1.65,
+            6.026406189,
+            -2.48,
+            0.8,
+            5.486406189,
+            -3.22,
+            42,
+            1
+          ],
+          "seconds": 14.714890899000238,
+          "sha256": "9c049b1f8e02f20f7c592bf4272e2128f12e975923a8ee46e44c4b5d3eda96bd"
+        },
+        {
+          "image": "e651final-detail_repas.png",
+          "name": "detail_repas",
+          "plan_pose": [
+            3.48,
+            5.916406189,
+            -2.18,
+            4.45,
+            5.396406189,
+            -2.89,
+            45,
+            1
+          ],
+          "seconds": 14.43656232399917,
+          "sha256": "d79805ad9b509a888ddcbcb3bba4ca9313690a449958810fb07b828d3d123b82"
+        }
+      ],
+      "glb_sha256": "5e4ac5d464845557821da8a1fea85315eff288a3aa492fd633a591c2090f0d6d",
+      "light_proxy": "jour_neutre",
+      "phase": "v5-day",
+      "plan_sha256": "68beffdc390201ccd6ac77f44c9b885b7804e7fdcbc1726a414c41a855ed859a",
+      "report_sha256": "075e27ebdcfc1653aa062a989f7ea980494924479818180cfc3d647ec0da2151",
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 16,
+      "seconds_sum": 187.7859700930003,
+      "transform_error_m": 6.848052318737541e-07
+    },
+    {
+      "frames": [
+        {
+          "image": "e651final-entree.png",
+          "name": "entree",
+          "plan_pose": [
+            0,
+            1.67,
+            -1.65,
+            2.25,
+            1.05,
+            -2.44,
+            71,
+            0
+          ],
+          "seconds": 14.949541353000313,
+          "sha256": "e5b4fd2a41f966621bec6d5386de63a03bc22e83f27458c565b766b8e05856b4"
+        },
+        {
+          "image": "e651final-detail_ouie.png",
+          "name": "detail_ouie",
+          "plan_pose": [
+            2.63,
+            1.69,
+            -1.84,
+            2.05,
+            1.05,
+            -2.47,
+            45,
+            0
+          ],
+          "seconds": 15.303556569000648,
+          "sha256": "f716ab5a068de6a6aabec3ff35b12bba30b4ecf3aa52933f73265ff561d759ae"
+        },
+        {
+          "image": "e651final-detail_support.png",
+          "name": "detail_support",
+          "plan_pose": [
+            3.55,
+            1.77,
+            -1.03,
+            4.78,
+            1.12,
+            -1.62,
+            45,
+            0
+          ],
+          "seconds": 15.551201225000113,
+          "sha256": "c6140adb4bcdf04590df317c46fce71c6dc91d9fda24ac89dc5b52fba60ae1cc"
+        },
+        {
+          "image": "e651final-detail_lit.png",
+          "name": "detail_lit",
+          "plan_pose": [
+            -2.6,
+            5.936406189,
+            -2.06,
+            -3.89,
+            5.316406189,
+            -2.75,
+            48,
+            1
+          ],
+          "seconds": 15.881096797000282,
+          "sha256": "c8d52fa16d84114402cd6f09eb892ce911b51e479dce8282342c0202e77135cd"
+        }
+      ],
+      "glb_sha256": "5e4ac5d464845557821da8a1fea85315eff288a3aa492fd633a591c2090f0d6d",
+      "light_proxy": "soir_proxy",
+      "phase": "v5-night",
+      "plan_sha256": "68beffdc390201ccd6ac77f44c9b885b7804e7fdcbc1726a414c41a855ed859a",
+      "report_sha256": "9fe312a2398766b99e19c1c69d58af76b4125850bad335fa737765e8334185c3",
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 16,
+      "seconds_sum": 61.68539594400136,
+      "transform_error_m": 6.848052318737541e-07
+    },
+    {
+      "frames": [
+        {
+          "image": "e651r8-entree.png",
+          "name": "entree",
+          "plan_pose": [
+            0,
+            1.67,
+            -1.65,
+            2.25,
+            1.05,
+            -2.44,
+            71,
+            0
+          ],
+          "seconds": 13.700229317999401,
+          "sha256": "36653f364001f308f5d958a671b1979c92101dabe57ff5d5624bbe16e1fcc722"
+        },
+        {
+          "image": "e651r8-detail_ouie.png",
+          "name": "detail_ouie",
+          "plan_pose": [
+            2.63,
+            1.69,
+            -1.84,
+            2.05,
+            1.05,
+            -2.47,
+            45,
+            0
+          ],
+          "seconds": 12.93575233699994,
+          "sha256": "dcca65d9dd34c776d9019a5c1d9bdbc7c33fe515fb4f1434a060b381237940ed"
+        },
+        {
+          "image": "e651r8-detail_assemblage.png",
+          "name": "detail_assemblage",
+          "plan_pose": [
+            -1.42,
+            1.75,
+            -3.5,
+            -2.24,
+            1.12,
+            -4.2,
+            44,
+            0
+          ],
+          "seconds": 13.277184436000425,
+          "sha256": "ba0b1a3f9f2600975363571e2c836965ce1e6df714e5abf9e2cabaa64578bade"
+        },
+        {
+          "image": "e651r8-detail_outils.png",
+          "name": "detail_outils",
+          "plan_pose": [
+            -3.5,
+            1.66,
+            -3.15,
+            -3.05,
+            1.1,
+            -4.22,
+            48,
+            0
+          ],
+          "seconds": 13.682536055000128,
+          "sha256": "2a26577d5a81900a2e37072e59b7da922630c62631440d374641392d11072f96"
+        },
+        {
+          "image": "e651r8-detail_support.png",
+          "name": "detail_support",
+          "plan_pose": [
+            3.55,
+            1.77,
+            -1.03,
+            4.78,
+            1.12,
+            -1.62,
+            45,
+            0
+          ],
+          "seconds": 13.666998607000096,
+          "sha256": "4de97b38810b203b560fb751f111a8e0e2c83de0192864c4c2821ce7bec31bc5"
+        },
+        {
+          "image": "e651r8-detail_etagere.png",
+          "name": "detail_etagere",
+          "plan_pose": [
+            -3.93,
+            1.48,
+            -2.1,
+            -4.83,
+            1.02,
+            -2.65,
+            48,
+            0
+          ],
+          "seconds": 13.007143564000216,
+          "sha256": "cfc2f80a5fe777cd229d3a6003b6cf35c869c1634a835182c32dc9ce0729bbe7"
+        },
+        {
+          "image": "e651r8-detail_etui.png",
+          "name": "detail_etui",
+          "plan_pose": [
+            3.3,
+            1.3,
+            -4.36,
+            4.2,
+            0.72,
+            -4.92,
+            45,
+            0
+          ],
+          "seconds": 12.331534109000131,
+          "sha256": "b34e5f505fda77f535daa6ae8bbe5f9007b6a8ea495a0103cd16692214e3f9b5"
+        },
+        {
+          "image": "e651r8-detail_siege.png",
+          "name": "detail_siege",
+          "plan_pose": [
+            -1.58,
+            1.26,
+            -2.16,
+            -2.48,
+            0.67,
+            -2.72,
+            48,
+            0
+          ],
+          "seconds": 14.038678595999954,
+          "sha256": "8db7bccc6f3233a700acbd83db0c25292b1d808d0a574240f053edf2f7aafcd1"
+        },
+        {
+          "image": "e651r8-detail_lit.png",
+          "name": "detail_lit",
+          "plan_pose": [
+            -2.6,
+            5.936406189,
+            -2.06,
+            -3.89,
+            5.316406189,
+            -2.75,
+            48,
+            1
+          ],
+          "seconds": 13.98619598500045,
+          "sha256": "95b460f3e1e66132a02a616445e0d6c59b42fa30e33fe455d074682d82e8a433"
+        },
+        {
+          "image": "e651r8-detail_bureau.png",
+          "name": "detail_bureau",
+          "plan_pose": [
+            1.65,
+            6.026406189,
+            -2.48,
+            0.8,
+            5.486406189,
+            -3.22,
+            42,
+            1
+          ],
+          "seconds": 14.288569149999603,
+          "sha256": "08770077f4fd246cce3326f95d8b93c3633b1192ed2c9a12af1588d194565af1"
+        },
+        {
+          "image": "e651r8-detail_repas.png",
+          "name": "detail_repas",
+          "plan_pose": [
+            3.48,
+            5.916406189,
+            -2.18,
+            4.45,
+            5.396406189,
+            -2.89,
+            45,
+            1
+          ],
+          "seconds": 13.88657020499977,
+          "sha256": "4a1c00ad108db7fe64d5b94d6720bebf7e250609f512e93c5dca524cb0cf6931"
+        }
+      ],
+      "glb_sha256": "43964b7a540c47ee7d56f88f151f09201cd6893fb4cb197d02c2f91015e1e090",
+      "light_proxy": "jour_neutre",
+      "phase": "v8-day",
+      "plan_sha256": "2caab12fe0ee9982782791e6f7a8b2fa42df23feaa9b0a7cdfe31b4db4aa64b6",
+      "report_sha256": "bb334c9260c23ba1903354de63dc9ad6da4dd6ac7e510d9da59529d7087b7a6c",
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 16,
+      "seconds_sum": 148.80139236200012,
+      "transform_error_m": 6.848052318737541e-07
+    },
+    {
+      "frames": [
+        {
+          "image": "e651r8-entree.png",
+          "name": "entree",
+          "plan_pose": [
+            0,
+            1.67,
+            -1.65,
+            2.25,
+            1.05,
+            -2.44,
+            71,
+            0
+          ],
+          "seconds": 14.05937218300005,
+          "sha256": "12d989cf7a84d82a68a9a62ca9f167762844292c21ade1833cc8783b84190f6b"
+        },
+        {
+          "image": "e651r8-detail_ouie.png",
+          "name": "detail_ouie",
+          "plan_pose": [
+            2.63,
+            1.69,
+            -1.84,
+            2.05,
+            1.05,
+            -2.47,
+            45,
+            0
+          ],
+          "seconds": 13.908074244999625,
+          "sha256": "0779ca21ccd0eabb703e0711151698262434a530f4419f033e9a7f9f853f38a9"
+        },
+        {
+          "image": "e651r8-detail_assemblage.png",
+          "name": "detail_assemblage",
+          "plan_pose": [
+            -1.42,
+            1.75,
+            -3.5,
+            -2.24,
+            1.12,
+            -4.2,
+            44,
+            0
+          ],
+          "seconds": 13.590140969999993,
+          "sha256": "fd589b6a4c859be1ffeb6a66096c799c5d861404a9269063854e86a5bfdf395f"
+        },
+        {
+          "image": "e651r8-detail_lit.png",
+          "name": "detail_lit",
+          "plan_pose": [
+            -2.6,
+            5.936406189,
+            -2.06,
+            -3.89,
+            5.316406189,
+            -2.75,
+            48,
+            1
+          ],
+          "seconds": 13.046302309000566,
+          "sha256": "bb488d6cfa98b6a0cff7b3aa4772f55d19f7e1ced6faf9b4d327b2e68e2d9a40"
+        }
+      ],
+      "glb_sha256": "43964b7a540c47ee7d56f88f151f09201cd6893fb4cb197d02c2f91015e1e090",
+      "light_proxy": "soir_proxy",
+      "phase": "v8-night",
+      "plan_sha256": "2caab12fe0ee9982782791e6f7a8b2fa42df23feaa9b0a7cdfe31b4db4aa64b6",
+      "report_sha256": "a397bc79662ca9c8635e85816f37966bf19cae159bab6daaca279cc149852f96",
+      "resolution": [
+        640,
+        360
+      ],
+      "samples": 16,
+      "seconds_sum": 54.603889707000235,
+      "transform_error_m": 6.848052318737541e-07
+    }
+  ],
+  "schema": "aincrad.finition-artiste-evidence/1",
+  "status": "CPU proxy geometry advisory, not Godot or AAA certificate",
+  "visual_native_qa": false
+}
