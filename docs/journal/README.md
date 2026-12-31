@@ -2806,3 +2806,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00197** — [Recette finale](../plateau/essais.md#fournil-des-trois-croûtes-e00197--contrôle-final-du-31-décembre-2026) : 852/852, 74 nouvelles vues, 401.31 m à pied et régression E00827 156/156. Revue indépendante favorable.
 
 - **Assistant · E00027** — [Recette finale](../plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026) : 791/791, 52 nouvelles vues, 359.36 m à pied et régression E00197 222/222. Revue indépendante favorable.
+
+- **Assistant · E00198** — [Recette finale](../plateau/essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026) : 675/675, 64 nouvelles vues, 189.90 m à pied et régression E00027 220/220. Revue indépendante favorable.

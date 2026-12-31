@@ -10,3 +10,7 @@ GLB SHA b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5 ; plan 
 
 ## V6 : correction locale ecritoire apres prevol CPU exact
 15 vues CPU, lecteur independant : deux octogones sombres sur le plateau du bureau. Mesure sur GLB V5 : 40 paires de triangles coplanaires a aire positive, 0,072992 m2, sommets de pieds et du plateau a y = 5,19608 m. Cause : pieds hauteur 0,80 et plateau sommet 0,80. V6 pieds 0,656, sous le plateau de dessus 0,80, recouvrement constructif intentionnel 36 mm au-dessus du dessous 0,62, sans sommet coplanaire visible. Comparateur exact des accessors : 27/28 maillages identiques, seul EcritoireLettresDeuxVeillees_0 modifie, Appuis identique et plan strictement identique. 28 maillages 101093 triangles stockes, 47 enveloppes, 59 paires interlots sans traverser, tapis/garde zero, 1050 positions AABB, 24 yeux capsule degages, deux contacts attendus au pied de la volee inchanges, Blend portable. Relecture native requise. SHA V6 GLB fa0de382f386bb55376bd4887ed91b3cbc2ed6325ab8f1b3bdda98983db5a613 ; plan f7a28b8a6f1acf6887b1ac164f283ac53f240dc3543a95e12c64c8eea99febf7 ; Blend 58777591b172783a3cb7d04b2e8ccf6e55cbde9865122a0d510ab55a0326e7d7.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026) : 675/675, 64 nouvelles vues, 189.90 m à pied, régression E00027 220/220.

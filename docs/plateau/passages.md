@@ -1348,3 +1348,7 @@ Adresse originale 100197, intérieur non canonique, carte indépendante, accès 
 ### Logis des sonorités de bois (E00027) — 31 décembre 2026
 
 Adresse originale 100027, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00027.md) et [recette finale](essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026).
+
+### Maison des deux veillées (E00198) — 31 décembre 2026
+
+Adresse originale 100198, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00198.md) et [recette finale](essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026).

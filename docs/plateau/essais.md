@@ -2549,3 +2549,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Logis des sonorités de bois, habitation d'un luthier amateur, trois niveaux, salon d'étude, collection personnelle et établi de réparation, partitions fictives sans notation ni mélodie, lieu ordinaire non canonique. Candidat commencé avant relèvement du niveau de finition à 13 h 04. 44 objets, 134 856 triangles GLB, 2 363 sondes portes et 396 volées, 1 954 points et 16 stations ; 104 lots et 232 paires sans croisement strict après corrections. Dernière retouche du parcours par capsule réelle rayon .31 : quatre transitions pieds attendues, aucune station sous .34 m. GLB/source inchangés, pas de verdict natif présumé. Contrôle complet E, profils jour/soir et revue indépendante requis.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `f9096215f8b9f6d351fcb02782bc85313b68f1fe0fc1960520d220a0f06c842c`, plan QA `1841cf24efc12fb4145770a247ef21dfcbcd091f78782badb241cb96a476809b`, revue indépendante `6ee7d0c10994928ca73f6078f72e9a959913c11c54a0f93a0ffcab3b3f0ffc69`. Reçu de régression prospectif `0ee167f79b0cc7a033253b3eb4fe75036463a18ff7f935a6d0417adde9ef0203`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Maison des deux veillées E00198 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `1e162226e4f6593500720bbbd86188fff441a614`. [Fiche](../atelier/interieurs-001-e00198.md). GLB `fa0de382f386bb55376bd4887ed91b3cbc2ed6325ab8f1b3bdda98983db5a613`, plan canonique `3712bd966b18856a7671c279ef3ef4ed24c71a04d4ada2f167da8874bf3b9b99`. Recette isolée : 675/675 contrôles, 64 nouvelles vues, 189.90 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 87/87, 0 vues | `7c77a13e1b2d362217ce5bd0f6e1f0a569ca1e803dad11c9fe88493213f8e539` |
+| marche | 172/172, 0 vues | `7ace5eb8fc096f740478186bd1fc32fb1141fa0a025d94af9f1bf42bbfe13156` |
+| jour | 208/208, 32 vues | `69a3e3364f41581fb152968574b58e2b3b4266aed27e8bd19677a5891357e884` |
+| soir | 208/208, 32 vues | `6f386b1a512c6d7136b53418a4ee9de79dc1a21e5770d66b4913c11b729d14b9` |
+| Régression E00027 | 220/220 | `0e99f2996485bf5e5b291037d3cdca17edfde88a33cc8f884e569a818b395cb6` |
+
+Maison des deux veillées : foyer d'un couple, cuisine à chaud avec chaudron suspendu, table pour deux usages, patère manteau/linge, chambre double, écritoire et objets personnels. V6 ciblée sur bureau : pieds raccourcis .656m, emboîtement .036m sous plateau, 38 paires coplanaires du plan cible à zéro, deux octogones sombres disparus au même cadrage CPU, 27/28 maillages inchangés, plan et parcours identiques. 59 paires zéro traversée stricte, 24 yeux dégagés, deux contacts pied rampe attendus. 15 vues CPU et A/B ciblé indépendant ; autres plans coplanaires à vérifier visuellement, aucune validation native présumée. Finition renforcée, lieu non canonique.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `7e2b275bbb088493fac761b9715a42555d345b31f6f8c924fcfb0122d769cf10`, plan QA `3549ed1b1c6267b69fcce9b708a74b64c55514175cc50194918f26a539d5a8b9`, revue indépendante `daa165d9fc6242856746974109a49dfa1d8c664225c38c0f1a7b75b1dc60290a`. Reçu de régression prospectif `1966c64877b5573d6f135f8b65e931065709ac8fe7eabf229157276e5e64bcb1`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

@@ -377,6 +377,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "b9d1ad380ea9b79fa44229e55b698f149661845a3f13f20d9cb496303e60c3cb"
+    },
+    "E00198": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00198.glb": "fa0de382f386bb55376bd4887ed91b3cbc2ed6325ab8f1b3bdda98983db5a613"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "3712bd966b18856a7671c279ef3ef4ed24c71a04d4ada2f167da8874bf3b9b99"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
