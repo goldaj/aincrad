@@ -1,0 +1,20 @@
+[
+  {
+    "step": "import",
+    "elapsed_s": 8.4541318340016,
+    "returncode": 0,
+    "cumulative_child_peak_rss_mib": 801.41015625
+  },
+  {
+    "step": "pack",
+    "elapsed_s": 0.26682206300029065,
+    "returncode": 0,
+    "cumulative_child_peak_rss_mib": 801.41015625
+  },
+  {
+    "step": "load",
+    "elapsed_s": 0.4368638779997127,
+    "returncode": 0,
+    "cumulative_child_peak_rss_mib": 801.41015625
+  }
+]
