@@ -20,3 +20,8 @@ Création du jeu, non canonique, pour un cartographe résident. Ce n'est pas le 
 - Empreintes SHA-256 : GLB `156a70b23f9aa4b2c09677d6fee72042cdc3ee3dc0d072300cc32355356111dd` (12 655 340 octets), `.blend` `72913076f837290639f51fa465ed673d1cae89d6af00d78f50be70a7d34bf99c` (2 141 576 octets), plan `9cebf6f265ae8759903a81864e0f55d5510275cbf3e62ac63540eda54437cfd6` (31 763 octets), recette `df565e029b2c634680fd1db4af1833fc3d2b083bfe7a5f9fcca84c02f784c99d`.
 
 **À valider avant main :** compatibilité du registre additif, contrôle natif des appuis et capsule dans le moteur, deux monter/descendre, déplacement et retour E, carte locale et revue des images non retouchées. L'état ici est candidat de fabrication ; aucun modèle partagé, aucune façade, documentation canonique ou autre intérieur modifié.
+
+## Contre-contrôle croisé des orientations — 31 décembre
+
+Convention de l'atelier confirmée par point() et Basis(Vector3.UP,-pose[3]) : +Z local devient +X pour -pi/2. Trois cartonniers ouest vers +X (-pi/2), banc est vers -X (+pi/2), deux tableaux latéraux vers la pièce et deux pupitres de façade vers -Z. Séries recalculées avec leur repère, sans changer l'ouverture des portes. 1 853 sondes de portes, 432 de volées, vérificateur de surfaces et chemins locaux réussis. Nouveaux SHA-256 (remplacent ceux du premier résultat) : GLB `025961662681c22d08c9ff90bdb5f14751690bd29399ceb7d4462e478b42d503`, source `1497f46938cfdfc1ef62c923826d998f6cb08ee0d778438b0594acad60596fa0`, plan `4c5a9f08dca635702b65d435faa30aca2516ddc1743ceddeb6d706d668b7bc46`. Les vues et le passage réel E restent à vérifier sur cette version exacte.
+
