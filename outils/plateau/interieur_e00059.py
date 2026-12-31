@@ -105,7 +105,7 @@ def linge(m,mode):
 
 def construit():
     d=Interieur(100059,"Salon des tasses de sauge","Porte du salon des tasses",SEUIL,DEHORS,ambiance="auberge",recul=2.40)
-    d.plan.update(court="Tasses de sauge",superpose=True,largeur_entree=.75,largeur_sortie=.75,portee=3.5,accueil=1.71,regard=.05,
+    d.plan.update(court="Tasses de sauge",superpose=True,largeur_entree=.75,largeur_sortie=.75,portee=3.5,accueil=1.71,regard=-0.1923064,orientation_accueil=-1.5865845,
         eclairage={"fond":"dfc6a2","ambiant":"f3d9b2","energie":.34,"brume":"dcd0b6","densite":.0022,"lueur":.33},
         axe=[[0,0],[0,-1.71],[0,-3.15],[-6.34,-3.15],[-6.34,-5.20]],
         parcours=[[0,-3.15,0],[-6.34,-3.15,0],[-6.34,-5.20,0],[-5.1,-5.20,0],[2.85,-5.20,H0],[3.72,-5.20,H0],
