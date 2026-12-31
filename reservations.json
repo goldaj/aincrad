@@ -94,10 +94,18 @@
           "refs_sha256": "e397bb093490ac2c66ab7b0e0a8b04bc729649571a195227e025926ee2c73015",
           "source_ref": "refs/heads/dot/interieurs001-residentiel-06",
           "utc_ns": 1798741004562494900
+        },
+        {
+          "nonce": "8c63427c9960450aab048b8568398f81",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "c6abff159d95e88364c728faf4d68cd08bcc304c",
+          "reason": "Reprise historique V2: noeud direct du pin claim, correction supports/joints somente, 23/32 accessors exacts et avis independant CPU 10 paires favorable; native obligatoire.",
+          "utc_ns": 1798741502978187800
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
+      "pin": "c6abff159d95e88364c728faf4d68cd08bcc304c",
       "status": "candidate"
     },
     "e00026": {
