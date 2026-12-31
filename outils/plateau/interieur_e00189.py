@@ -285,6 +285,52 @@ def assise(d,x,z,y,a,v):
             for t in (-.16,.16):m.taille_douce((0,.29,t),(w-.22,.075,.09),BLEU,BOIS,coupe=.018)
             m.taille_douce((0,.605,0),(w*.81,.05,l-.12),AZUR,ÉTOFFE,coupe=.025)
 
+def linge_plie_releve(m,x,y,z,w,l,ton,seed=0):
+    """Linge plié deux fois : trois plis non uniformes, bords arrondis
+    et retours de tissu. Les couches se touchent uniquement aux plis."""
+    for level in range(3):
+        N,M=(12,12) if level<2 else (20,18)
+        wi=w*(1-.055*level);li=l*(1-.039*level)
+        xc=x+.014*level;zc=z-.010*level
+        def pt(i,j):
+            u=i/N;v=j/M
+            # Le bord enseveli reste droit ; à l'extrémité visible, petites
+            # irrégularités du pli et ondulations de matière.
+            xx=xc+wi*(u-.5)+.004*sin(9*v+seed+level)*sin(pi*u)
+            zz=zc+li*(v-.5)+.006*sin(7*u+seed+level)*sin(pi*v)
+            yy=y+.024+.023*level+.006*sin(3*pi*u+.30*sin(pi*v)+seed)*sin(pi*u)*sin(pi*v)
+            yy+=.005*max(0.,1-v/.16)**2
+            return xx,yy,zz
+        col=melange(ton,1-.075*level)
+        for i in range(N):
+            for j in range(M):
+                m.face([pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],col,ÉTOFFE)
+        bord=[(i,0)for i in range(N+1)]+[(N,j)for j in range(1,M+1)]+[(i,M)for i in range(N-1,-1,-1)]+[(0,j)for j in range(M-1,0,-1)]
+        for idx,a in enumerate(bord):
+            b=bord[(idx+1)%len(bord)]
+            p,q=pt(*a),pt(*b)
+            m.face([p,q,(q[0],q[1]-.024,q[2]),(p[0],p[1]-.024,p[2])],melange(ton,.85-.05*level),ÉTOFFE)
+        # Ourlet visible sur le pli où l'occupant a rabattu le tissu.
+        m.courbe([(pt(i,M)[0],pt(i,M)[1]+.002,pt(i,M)[2]-.003)
+                  for i in range(N+1)],.0037,melange(ton,.61),ÉTOFFE,6,lisser=True)
+
+
+def rouleau_releve(m,x,y,z,l,r,ton):
+    """Spirale ouverte, section visible aux deux bouts, point bas appuyé.
+    Pas de cylindre plein qui simulerait le linge."""
+    N=96;A=tau*2.25
+    def p(i,v,thick=0):
+        t=A*i/N;rad=r*(.16+.84*i/N)+thick
+        return (x+rad*cos(t+pi),y+r+rad*sin(t+pi),z+v*l*.5)
+    for i in range(N):
+        m.face([p(i,-1),p(i+1,-1),p(i+1,1),p(i,1)],ton,ÉTOFFE)
+        for side in (-1,1):
+            q=[p(i,side),p(i,side,-.004),p(i+1,side,-.004),p(i+1,side)]
+            m.face(q if side==1 else q[::-1],melange(ton,.80),ÉTOFFE)
+    for side in (-1,1):
+        m.courbe([p(i,side,.001)for i in range(N+1)],.0026,melange(ton,.70),ÉTOFFE,6,lisser=True)
+
+
 def coffre_personnel(d,x,z,y,a,v):
     m=d.lot("MallesIndividuellesReleves","Mobilier")
     w,l=(1.34,.70) if v==0 else (.91,.66) if v==1 else (1.45,.78)
@@ -301,10 +347,28 @@ def coffre_personnel(d,x,z,y,a,v):
         m.boule((0,h*.67,l*.5+.026),(.029,.025,.018),CUIVRE,LAITON,20,10)
         if v==0:
             recipient(m,-.30,h+.004,0,[(0,.071),(.018,.090),(.18,.098),(.19,.084),(.17,.074),(.04,.059),(.025,.009)],"7b9180",ÉMAIL,32)
-            m.taille_douce((.25,h+.025,0),(.39,.043,.31),LIN,ÉTOFFE,coupe=.012)
+            linge_plie_releve(m,.28,h,0,.42,.34,LIN,1)
+            # Médaille privée gravée, souvenir d'une relève terminée.
+            m.fut((-.072,h,.17),(-.072,h+.014,.17),.043,.043,CUIVRE,LAITON,28)
+            m.courbe([(-.072+.035*cos(tau*i/28),h+.016,.17+.035*sin(tau*i/28))
+                      for i in range(29)],.003,OCRE,LAITON,6,cap=False,lisser=True)
+            m.poutre((-.094,h+.017,.17),(-.072,h+.017,.190),.004,NOYER,BOIS)
+            m.poutre((-.072,h+.017,.190),(-.050,h+.017,.17),.004,NOYER,BOIS)
         elif v==1:
             m.boule((-.10,h+.069,0),(.082,.069,.081),"af9362",BOIS,24,12)
             m.taille_douce((.13,h+.04,.02),(.24,.076,.25),AZUR,BOIS,coupe=.023)
+        elif y>0:
+            # Couchage est : silhouettes propres aux effets personnels.
+            # Rouleau serré, linge plié, sachet souple noué. Le stockage de
+            # départ du rez reste strictement le rangement original.
+            rouleau_releve(m,-.43,h,0,.49,.077,"a7a78a")
+            linge_plie_releve(m,-.04,h,-.024,.36,.38,"837a62",2)
+            coussin(m,.38,h+.064,.015,.32,.38,.128,"c7b594")
+            # Lacet à deux boucles visible sur la poche, ne traverse pas
+            # la surface galbée au milieu du tissu.
+            m.courbe([(.38+.069*cos(i*tau/32),h+.123+.008*sin(i*tau/32),.018+.046*sin(i*tau/32))
+                      for i in range(33)],.005,NOYER,ÉTOFFE,8,cap=False,lisser=True)
+            m.courbe([(.38,h+.126,.020),(.435,h+.136,.080),(.45,h+.119,.133)],.005,NOYER,ÉTOFFE,8,lisser=True)
         else:
             for i in range(3):
                 u=-.40+i*.33
@@ -471,7 +535,7 @@ def construire(cle=KEY):
     stations=[("Arrivée",0,-2.15,0),("Tours",-5.25,-4.20,0),("Sac",-4.82,-2.04,0),("Préparation",-3.49,-5.80,0),("Réserve",-4.65,-7.44,0),("Repas",2.0,-4.10,0),("Journal",4.50,-1.62,0),("Départ",4.85,-7.06,0),("Pied de volée",-5.44,ZA,0),("Palier",5.44,ZA,H),("Galerie",3.50,-7.02,H),("Couchette Ouest",-3.0,-1.81,H),("Couchette basse",-3.0,-5.91,H),("Couchette Est",2.98,-1.85,H),("Casier",4.84,-7.01,H)]
     for n,x,z,y in stations:d.repere(n,x,z,y)
     vues=[("entree",(0,1.67,-2.15),(-5.95,1.49,-4.55),74),("tours",(-5.25,1.67,-4.20),(-6.07,1.78,-4.70),74),("sac",(-4.82,1.67,-2.04),(-6.07,1.20,-2.04),72),("preparation",(-3.49,1.67,-5.80),(-4.82,.93,-5.80),74),("reserve",(-4.65,1.67,-7.44),(-6.16,.94,-7.18),73),("repas",(2.0,1.67,-4.10),(3.98,.96,-4.10),74),("journal",(4.50,1.67,-1.62),(5.95,1.02,-1.62),73),("depart",(4.85,1.67,-7.06),(6.08,.81,-7.06),73),("montee",(-5.44,1.67,ZA),(0,2.09,ZA),72),("galerie",(3.50,H+1.67,-7.02),(0,H+1.05,-4.0),73),("ouest",(-3.0,H+1.67,-1.81),(-4.75,H+.84,-1.81),73),("bas",(-3.0,H+1.67,-5.91),(-4.75,H+.84,-5.91),73),("est",(2.98,H+1.67,-1.85),(4.76,H+.84,-1.85),73),("casier",(4.84,H+1.67,-7.01),(6.15,H+1.02,-7.01),73),("sortie",(0,1.67,-5.68),(0,1.25,-.1),73),
-        ("detail-tours",(-5.25,1.67,-4.20),(-6.04,1.86,-4.70),44),("detail-paquets",(-4.82,1.67,-2.04),(-6.04,1.16,-2.04),44),("detail-lanterne",(-4.82,1.67,-2.76),(-6.04,.45,-2.80),48),("detail-boussole",(-3.49,1.67,-5.80),(-4.77,.94,-5.80),45),("detail-journal",(4.50,1.67,-1.62),(5.84,1.07,-1.62),46),("detail-repas",(2.0,1.67,-4.10),(3.68,.94,-4.10),46),("detail-casier",(4.84,H+1.67,-7.01),(6.08,H+1.00,-7.01),46),("detail-lit-ouest",(-3.0,H+1.67,-1.81),(-4.75,H+.84,-1.81),46),("detail-lit-bas",(-3.0,H+1.67,-5.91),(-4.75,H+.84,-5.91),46),("detail-lit-est",(2.98,H+1.67,-1.85),(4.76,H+.84,-1.85),46),("detail-malle",(-4.88,H+1.67,-3.65),(-6.08,H+.81,-3.18),46)]
+        ("detail-tours",(-4.65,1.67,-3.84),(-6.04,2.13,-3.84),48),("detail-paquets",(-4.82,1.67,-2.04),(-6.04,1.16,-2.04),44),("detail-lanterne",(-4.82,1.67,-2.76),(-6.04,.45,-2.80),48),("detail-boussole",(-3.49,1.67,-5.80),(-4.77,.94,-5.80),45),("detail-journal",(4.50,1.67,-1.62),(5.84,1.07,-1.62),46),("detail-repas",(2.0,1.67,-4.10),(3.68,.94,-4.10),46),("detail-casier",(4.84,H+1.67,-7.01),(6.08,H+1.00,-7.01),46),("detail-lit-ouest",(-3.0,H+1.67,-1.81),(-4.75,H+.84,-1.81),46),("detail-lit-bas",(-3.0,H+1.67,-5.91),(-4.75,H+.84,-5.91),46),("detail-lit-est",(2.98,H+1.67,-1.85),(4.76,H+.84,-1.85),46),("detail-malle",(-4.88,H+1.67,-3.65),(-6.08,H+.81,-3.18),46)]
     for n,e,t,f in vues:d.vue(n,e,t,f)
     d.plan["parcours"]=[[0,-2.15],[-4.82,-2.04],[-4.82,-3.21],[-5.25,-4.20],[-4.0,-4.20],[-3.49,-5.80],[-3.49,-7.18],[-4.65,-7.44],[-3.49,-7.18],[0,-7.18],[2.0,-4.10],[2.0,-1.62],[4.50,-1.62],[2,-1.62],[2,-6.50],[4.85,-7.06],[2,-7.06],[0,-7.65],[-5.44,-7.65],[-5.44,ZA],[A,ZA,0],[B,ZA,H],[5.44,ZA,H],[5.44,-8.01,H],[3.50,-7.02,H],[4.84,-7.01,H],[3.50,-7.02,H],[2.98,-1.85,H],[2.98,-5.05,H],[-3.0,-5.05,H],[-3.0,-1.81,H],[-3.0,-5.91,H],[-3.0,-7.02,H],[3.50,-7.02,H],[5.44,-8.01,H],[5.44,ZA,H],[B,ZA,H],[A,ZA,0],[-5.44,ZA],[-5.44,-7.65],[0,-7.65],[0,-2.15]]
     return d
