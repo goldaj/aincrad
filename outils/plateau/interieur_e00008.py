@@ -266,9 +266,9 @@ def instruments(d):
         parchemin(m,0,1.052,-.37,w=.26,h=.19,ouvert=True,teinte=CERISE,enluminure=True)
         cierge(m,1.05,1.052,-.35,.20,.030)
 
-def pupitre(d,x,z,y):
+def pupitre(d,x,z,y,a=0):
     m=d.lot("PupitreArc","Mobilier")
-    with place(d,m,x,z,y,1.22,.75,1.23,0):
+    with place(d,m,x,z,y,1.22,.75,1.23,a):
         for s in (-1,1):
             m.poutre((s*.48,.045,-.26),(s*.31,1.02,-.16),.104,BOIS_SOMBRE)
             m.poutre((s*.48,.045,.26),(s*.31,1.02,.16),.104,BOIS_SOMBRE)
@@ -358,26 +358,26 @@ def construire(cle=KEY):
     with m.repere(0,0,-4.64): rose(m,1.60)
     with m.repere(0,H,-3.75): rose(m,1.19,ton=CERISE)
     table_cartographe(d)
-    armoire_cartes(d,-8.93,-7.87,0,pi/2)
+    armoire_cartes(d,-8.93,-7.87,0,-pi/2)
     armoire_cartes(d,-6.88,-10.07,0,0)
     instruments(d)
-    pupitre(d,5.75,-1.02,0)
-    banc_lecture(d,8.86,-2.80,0,-pi/2)
+    pupitre(d,5.75,-1.02,0,pi)
+    banc_lecture(d,8.86,-2.80,0,pi/2)
     carte_mur(d,-6.66,2.05,-5.71,0,2.20,1.28,1)
-    carte_mur(d,-9.82,2.36,-4.5,pi/2,1.46,1.00,3)
+    carte_mur(d,-9.82,2.36,-4.5,-pi/2,1.46,1.00,3)
     carte_mur(d,6.0,2.23,-.27,pi,1.55,1.30,7)
     # Fiche de route au mur droit, pas sur le battant.
     # Les cartes physiques sont sur les parois, jamais dans l'ouverture.
-    armoire_cartes(d,-8.92,-3.34,H,pi/2,"atlas")
+    armoire_cartes(d,-8.92,-3.34,H,-pi/2,"atlas")
     armoire_cartes(d,-6.21,-.57,H,pi,"atlas")
     banc_lecture(d,-6.21,-4.96,H,0)
     repas(d)
-    pupitre(d,5.55,-1.01,H)
+    pupitre(d,5.55,-1.01,H,pi)
     carte_mur(d,6.05,H+1.79,-.26,pi,1.45,.94,2)
-    carte_mur(d,-3.31,H+1.9,-5.20,-pi/2,1.34,.88,6)
+    carte_mur(d,-3.31,H+1.9,-5.20,pi/2,1.34,.88,6)
     lit_horizon(d,-6.67,-2.09,H+H2,grand=True,a=pi)
     lit_horizon(d,6.45,-1.87,H+H2,grand=False,a=pi)
-    armoire_cartes(d,-8.90,-7.9,H+H2,pi/2,"atlas")
+    armoire_cartes(d,-8.90,-7.9,H+H2,-pi/2,"atlas")
     pupitre(d,6.73,-8.94,H+H2)
     banc_lecture(d,7.2,-4.05,H+H2,0)
     carte_mur(d,-6.08,H+H2+1.89,-.27,pi,1.40,1.03,4)
