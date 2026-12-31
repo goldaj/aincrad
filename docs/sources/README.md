@@ -771,3 +771,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **ANAKEW003/ANAMAC003** — [Zumfut, comparaison de perception](../../etages/003.md#après-examen-des-sources-et-des-cartes-de-fans) : ouvrages réels à hauteur de cimes, vue latérale de Kew et vue axiale NParks ; liens exacts directement dans la fiche. Ancien PDF NParks redirige, remplacé par le lien institutionnel actuel. **2433 sources /2249 URL**, aucun ajout canonique.
 
 **SCHINTTW22** — [Entretien de production d'Aria/Scherzo](films-decors.md#aria--pluie-et-intention-de-mise-en-scène-entretien-de-2022), publié le 8 novembre 2022 : rôle dramatique de la pluie dans le premier film, sans nouvelle localisation ni donnée climatologique. **2434 sources /2250 URL.**
+
+**IFYUK2527 / IC25QMOERU / IC27QPLUS / IC27QESCAPE** — [25ᵉ et 27ᵉ, seuils et voies de quête](integral-factor-plans.md#25ᵉ-et-27ᵉ--seuils-de-quête-et-bifurcations-historiques) ; quatre guides de 2020–2023, deux voies historiques du 027, repères d'interface de PNJ, transfert distinct du déplacement. **2438 sources /2254 URL.** Aucune nouvelle feuille IFM.
