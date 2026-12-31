@@ -740,3 +740,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IC3S3** — [Transfert et camp des elfes noirs au 3ᵉ](integral-factor-plans.md#transfert-et-camp-des-elfes-noirs-au-3ᵉ), neuf captures, état temporaire du transfert et camp au sud spécifié dans le panneau IF. **2414 sources /2230 URL**, aucune feuille nouvelle.
+
+
+**FSUZ55** — [F223 au 055](../cartes/lecteurs.md#f223--sentier-entre-cristaux-et-puits-éclairé-par-le-haut), texte japonais de lecteur, hypothèse de décor et non cote canonique. **2415 sources /2231 URL.**

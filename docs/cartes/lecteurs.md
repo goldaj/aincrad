@@ -2021,6 +2021,19 @@ Le premier guide rapproche les prairies ondulées du bourg et les canyons arides
 
 **Contrôle** — [S1 · 07, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep07) · [SAO 1 · fascicule 38 JP](https://booklive.jp/product/index/title_id/20055902/vol_no/038) · [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [T2 · SAO 2 FR](../lectures.md#concordance-des-exemplaires) · [D21](../divergences.md#d21) · [D22](../divergences.md#d22)
 
+
+### F223 · Sentier entre cristaux et puits éclairé par le haut
+
+**Variante** · 鈴神 · fiction crossover, chapitre 37, texte japonais ciblé lu le 31 décembre 2026.<br>
+[Chapitre](https://syosetu.org/novel/8250/38.html)
+
+Un itinéraire serpente entre les cristaux au sommet de la montagne enneigée. La cavité terminale est ouverte vers le ciel, avec un fond enneigé et un contraste lumineux entre le bord et l'intérieur. Les détails de l'accès sont des inventions de cette version.
+
+**Usage proposé** — Comparer l'ambiance et la découverte du vide depuis le sentier, sans retoucher le puits retenu dans la carte 055-v1.<br>
+**Limite** — Lignes 125–138,203–226,397–419,432–447,520–555. Le diamètre supérieur à 15 m, la profondeur supposée de plus de 100 m et le temps de descente propres à ce crossover ne sont pas des cotes du SAO d'origine. Ne pas substituer au repère de profondeur déjà établi ni au plan du projet ; aucune relation métrique au village. Droits de réutilisation non établis, lien seul.
+
+**Contrôle** — [fiche 055](../../etages/055.md) · [cotes 055](cotes.md#étage-055) · [carte existante](055-v1/README.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 056

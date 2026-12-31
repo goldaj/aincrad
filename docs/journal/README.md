@@ -2558,3 +2558,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Animation** — [AJ03 07:01–07:47](../visuel/03.md#contre-lecture-de-la-sortie-des-ruines-et-du-transfert--31-décembre-2026), 24 instants examinés dont18 nouveaux, ruines et plateforme de transfert, interface verte non architecturale. **4 666 examens locaux (3 441 réguliers+1 225 ciblés),351 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
+
+
+- **31 décembre 2026 · Lecteurs** — [F223](../cartes/lecteurs.md#f223--sentier-entre-cristaux-et-puits-éclairé-par-le-haut), 055, contraste entre sentier parmi les cristaux et fond du puits éclairé par le haut ; dimensions inventées non reprises dans le plan. **2415 sources /2231 URL,221 propositions,192 admissibles sur99 étages.** Aucun modèle, cote, tracé, note, choix ou média modifié.
