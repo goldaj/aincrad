@@ -107,7 +107,7 @@ def build_plan(a):
     for path in (stage, root, lock, prior):
         isolation(path, roots)
     require(lock.parent.is_dir(), 'shared explicit lock parent absent')
-    paths = dict(manifest=stage / ('plan-' + a.tag + '.json'), staging=stage / ('stage-' + a.tag + '.json'), attestation=stage / ('attestation-import-' + a.tag + '.json'), qa=root / a.tag, regression=root / (a.tag + '-regression-' + a.prev), headless=root / (a.tag + '-headless.json'), stdout=root / (a.tag + '-import.stdout.log'), stderr=root / (a.tag + '-import.stderr.log'), appdata=root / (a.tag + '-appdata'), localappdata=root / (a.tag + '-localappdata'), receipt=root / (a.tag + '-runner-plan.json'))
+    paths = dict(manifest=stage / ('plan-' + a.tag + '.json'), staging=stage / ('stage-' + a.tag + '.json'), attestation=stage / ('attestation-import-' + a.tag + '.json'), qa=root / a.tag, regression=root / (a.tag + '-regression-' + a.prev), headless=root / (a.tag + '-headless.json'), stdout=root / (a.tag + '-import.stdout.log'), stderr=root / (a.tag + '-import.stderr.log'), appdata=root / (a.tag + '-appdata'), localappdata=root / (a.tag + '-localappdata'), receipt=root / (a.tag + '-runner-plan.json'), import_eol=root / (a.tag + '-import-eol'))
     require(not any(p.exists() for p in paths.values()) and not paths['regression'].with_name(paths['regression'].name + '-plan-regression.json').exists(), 'existing proof output; use fresh retry tag')
     require(not lock.exists() or getattr(a, 'under_lock', False), 'shared GPU lock occupied')
     return {'format': 'aincrad.runner_initial_001/1', 'candidate': a.cle, 'previous': a.prev, 'previous_walk_count': count, 'prior_commit': prior_head, 'prior_report_sha256': a.prior_report_sha, 'base': a.base, 'branch': choose_branch(work,a.cle,a.tag), 'spec_sha256': sha(spec), 'specification': specification, 'engine_sha256': sha(engine), 'console_sha256': sha(console), 'paths': {k:str(v) for k,v in paths.items()}, 'lock':str(lock), 'source':str(repo), 'worktree':str(work), 'engine':str(engine), 'console':str(console), 'validation_artistique':False, 'publication_autorisee':False}
@@ -117,6 +117,65 @@ def expected_remaps(candidate):
     paths = sorted(n+'.import' for n in candidate['artefacts'] if re.fullmatch(r'jeu/art/interieurs_001/[^/]+\.glb', n))
     require(1 <= len(paths) <= 2, 'unexpected GLB bank count')
     return paths
+
+
+# Only old regular, unstaged, interior import descriptors may be recovered.
+# Git's clean hash alone is insufficient: a filter could hide edits.
+OLD_REMAP = r'jeu/art/interieurs_001/(?:e[0-9]{5}|[rl][0-9]{4})(?:_[A-Za-z0-9_-]+)?\.glb\.import'
+
+
+def import_status(work):
+    return sorted(git(work,'status','--porcelain','--untracked-files=all').splitlines())
+
+
+def import_eol_probe(work, head, name):
+    require(re.fullmatch(OLD_REMAP,name), 'unexpected import changes: '+name)
+    path=work/name
+    require(path.is_file() and not path.is_symlink() and path.resolve()==path, 'not a regular interior remap: '+name)
+    tracked=git(work,'ls-files','--stage','--',name)
+    blob=git(work,'rev-parse',head+':'+name)
+    require(tracked=='100644 '+blob+' 0\t'+name and not git(work,'diff','--summary','--',name), 'remap index/mode changed: '+name)
+    require(git(work,'check-attr','filter','--',name) in (name+': filter: unspecified',name+': filter: unset'), 'custom remap filter not permitted: '+name)
+    raw=path.read_bytes()
+    original=subprocess.check_output(['git','-C',str(work),'cat-file','blob',blob])
+    require(raw!=original and raw.replace(b'\r\n',b'\n')==original.replace(b'\r\n',b'\n'), 'remap differs beyond CRLF/LF: '+name)
+    require(git(work,'hash-object','--path='+name,str(path))==blob, 'remap normalized Git hash differs: '+name)
+    return raw, {'path':name,'head_blob':blob,'raw_sha256':hashlib.sha256(raw).hexdigest(),'head_sha256':hashlib.sha256(original).hexdigest()}
+
+
+def reconcile_import_remaps(work, head, expected, backup):
+    """Keep exact bytes before narrowly restoring CRLF/LF-only tracked changes.
+
+    Call only after a clean pinned stage, successful import and under the runner's
+    exclusive worktree/GPU protocol. Unexpected edits stop before any restore.
+    """
+    work,backup=work.resolve(),backup.resolve()
+    isolation(backup,[work]); require(not backup.exists(),'existing import EOL backup')
+    require(git(work,'rev-parse','HEAD')==head,'import HEAD changed')
+    expected_status=sorted('?? '+n for n in expected)
+    current=import_status(work)
+    if current==expected_status:
+        return []
+    extra=sorted(set(current)-set(expected_status))
+    require(set(expected_status)<=set(current) and extra and all(x.startswith(' M ') for x in extra),'unexpected import changes')
+    names=[x[3:] for x in extra]
+    # Full validation before changing anything, even when a later file is bad.
+    candidates=[import_eol_probe(work,head,n) for n in names]
+    require(import_status(work)==current and git(work,'rev-parse','HEAD')==head,'import changed during EOL check')
+    backup.mkdir()
+    for raw,record in candidates:
+        path=backup/record['path']; path.parent.mkdir(parents=True,exist_ok=True)
+        with path.open('xb') as f: f.write(raw); f.flush(); os.fsync(f.fileno())
+        require(sha(path)==record['raw_sha256'],'import EOL backup verification failed')
+    with (backup/'manifest.json').open('x',encoding='utf-8',newline='\n') as f:
+        json.dump({'format':'aincrad.import_eol_backup/1','head':head,'files':[r for _,r in candidates]},f,indent=2); f.write('\n'); f.flush(); os.fsync(f.fileno())
+    # Revalidate raw bytes, HEAD/index and status after backup, before restore.
+    require(import_status(work)==current and git(work,'rev-parse','HEAD')==head,'import changed after EOL backup')
+    require(all(import_eol_probe(work,head,r['path'])==(raw,r) for raw,r in candidates),'remap changed after EOL backup')
+    git(work,'restore','--source='+head,'--worktree','--',*names)
+    require(import_status(work)==expected_status and git(work,'rev-parse','HEAD')==head,'unexpected import changes after narrow restore')
+    require(all(git(work,'hash-object','--path='+r['path'],str(work/r['path']))==r['head_blob'] for _,r in candidates),'restored remap normalized hash mismatch')
+    return [r for _,r in candidates]
 
 
 def execute(a, plan):
@@ -154,7 +213,7 @@ def execute(a, plan):
             subprocess.run(cmd,cwd=work,env=env,stdout=out,stderr=err,check=True,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         require(p['stderr'].stat().st_size==0 and not re.search(rb'(?mi)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|Parse Error)',p['stdout'].read_bytes()), 'Godot import error')
         remaps=expected_remaps(stage['candidats'][0])
-        require(sorted(git(work,'status','--porcelain','--untracked-files=all').splitlines())==sorted('?? '+n for n in remaps), 'unexpected import changes')
+        reconcile_import_remaps(work,stage['commit'],remaps,p['import_eol'])
         git(work,'add','--',*remaps); git(work,'diff','--cached','--check'); git(work,'commit','-m','Attest generated import remap of '+a.cle)
         head=git(work,'rev-parse','HEAD'); clean(work,head)
         py('file_qa_interieurs_001.py','planifier','--repo',work,'--godot',plan['engine'],'--sortie',p['qa'],a.cle)
