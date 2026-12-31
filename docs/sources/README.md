@@ -715,3 +715,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FRETURN76** — [SAO Return, ch. 29](https://syosetu.org/novel/10782/30.html), texte de lecteur directement lu. Forêt orientale du 76ᵉ distincte des cartes des jeux ; [F218](../cartes/lecteurs.md#étage-076), hors notes. **2393 sources / 2209 URL**.
 
 **FIF61HOUSE** — [SAO IF ep.48](https://syosetu.org/novel/225705/63.html), texte de lecteur directement lu ; [F219](../cartes/lecteurs.md#étage-061), habitat périphérique hors notes. **2394 sources / 2210 URL**.
+
+**ICDUNGROUTES** — [guide de joueur](https://mochiyuki39.com/saoif-dungeon-boss-weak-list/) sur la proximité fonctionnelle des donjons de récit, texte directement lu. [Contrôle transversal](integral-factor-plans.md#accès-fonctionnels-aux-donjons--contrôle-transversal), distinction des transports et du bâti. **2395 sources / 2211 URL**.
