@@ -2798,3 +2798,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00433** — [Recette finale](../plateau/essais.md#dinanderie-des-reflets-rouges-e00433--contrôle-final-du-31-décembre-2026) : 962/962, 76 nouvelles vues, 327.08 m à pied et régression E00728 128/128. Revue indépendante favorable.
 
 - **Assistant · E00026** — [Recette finale](../plateau/essais.md#cartographie-des-chemins-dencre-e00026--contrôle-final-du-31-décembre-2026) : 582/582, 50 nouvelles vues, 248.03 m à pied et régression E00433 260/260. Revue indépendante favorable.
+
+- **Assistant · E00651** — [Recette finale](../plateau/essais.md#la-table-aux-cordes-dérable-e00651--contrôle-final-du-31-décembre-2026) : 851/851, 72 nouvelles vues, 175.88 m à pied et régression E00026 152/152. Revue indépendante favorable.

@@ -321,6 +321,20 @@
       },
       "preuve": "docs/plateau/essais.md#cartographie-des-chemins-dencre-e00026--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "d3da48061a527f0ec5cbdd9f00a49eba5c558c6408c067295d5bb1d6ab7328f7"
+    },
+    "E00651": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00651.glb": "004357e03eb88a7f848144fd9fbe3b9c75b04651a4a19f88cc3f74b06780ea8a"
+      },
+      "preuve": "docs/plateau/essais.md#la-table-aux-cordes-dérable-e00651--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "0053f29789fd6e36c27e3e2fc8e65e1fb47a284cecfa97ce0c01b93ceec685ab"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
