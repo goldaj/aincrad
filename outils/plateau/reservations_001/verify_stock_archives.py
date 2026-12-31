@@ -2,7 +2,7 @@
 import argparse,hashlib,json,math,os,re,stat,struct,zipfile
 from pathlib import Path,PurePosixPath
 S='aincrad.authored-stock/2';R='aincrad.authored-stock-archive-check/2'
-HEX64=re.compile('[0-9a-f]{64}');HEX40=re.compile('[0-9a-f]{40}');KEY=re.compile('e[0-9]{5}')
+HEX64=re.compile('[0-9a-f]{64}');HEX40=re.compile('[0-9a-f]{40}');KEY=re.compile('(?:e[0-9]{5}|l[0-9]{4})')
 OWNER=re.compile('[a-z0-9][a-z0-9_-]{1,63}');ICONIC={'e03937','e04059','e04267','e04633','e04679','e04478','e04761','e04864'}
 MAX_JSON=16*1024*1024;MAX_ARCHIVE=512*1024*1024;MAX_MEMBER=512*1024*1024;MAX_UNPACK=2*1024**3;BLOCK=1024**2
 def need(c,m):
@@ -24,6 +24,10 @@ def safe(n):
  if type(n)is not str or '\\'in n or ':'in n or any(ord(c)<32 for c in n):return False
  p=PurePosixPath(n)
  return bool(p.parts)and not p.is_absolute()and p.as_posix()==n and '..'not in p.parts and all(x not in ('','.','..')and not x.endswith((' ','.'))for x in p.parts) and len(n)<=512
+def expected_id(key):
+ need(type(key)is str and KEY.fullmatch(key)and key not in ICONIC,'outside ordinary E/L stock scope')
+ n=int(key[1:]);need((key[0]=='e'and n>0)or(key[0]=='l'and 0<=n<=1687),'outside exact E/L key domain')
+ return (100000 if key[0]=='e'else 300000)+n
 def required(key,files):
  roots={
   'jeu/art/interieurs_001/'+key+'.glb':'glb','jeu/monde/interieurs_001_additions/'+key+'.json':'plan','outils/plateau/interieur_'+key+'.py':'recipe','docs/atelier/001/'+key+'.md':'fiche'}
@@ -51,7 +55,7 @@ def contract(x,registry):
  records=x['records'];need(type(records)is dict and 1<=len(records)<=30,'bounded stock group')
  seen=set();used=set()
  for key,files in records.items():
-  need(type(key)is str and KEY.fullmatch(key)and key not in ICONIC,'outside ordinary E wave')
+  expected_id(key)
   e=registry['entries'].get(key);need(type(e)is dict and e.get('owner')==owner and e.get('status')=='reserved'and e.get('pin')is None,'not active reserved owner at snapshot: '+key)
   need(type(files)is dict,'bad files object');required(key,files)
   for n,a in files.items():
@@ -96,6 +100,12 @@ def verify(x,registry,paths,selected=None):
      with z.open(i) as g:h2,n2,head=stream(g,a['bytes'],a['bytes'])
      need(h2==a['sha256'],'member SHA mismatch: '+m)
      n=members[m][0]if m in members else None
+     if n is not None and n.startswith('jeu/monde/interieurs_001_additions/'):
+      need(a['bytes']<=MAX_JSON,'selected plan exceeds JSON budget')
+      with z.open(i)as plan_stream:pr=plan_stream.read(MAX_JSON+1)
+      need(len(pr)==a['bytes']and sha(pr)==a['sha256'],'selected plan changed')
+      j=parse(pr);key=PurePosixPath(n).stem
+      need(type(j)is dict and j.get('format')=='aincrad.interieur/1'and type(j.get('id'))is int and j['id']==expected_id(key),'selected plan ID/format differs: '+key)
      if n is not None and n.endswith('.glb'):need(len(head)>=20 and struct.unpack('<4sII',head[:12])==(b'glTF',2,n2)and struct.unpack('<I',head[16:20])[0]==0x4e4f534a,'GLB framing invalid')
      result.append({'artifact':n,'archive_sha256':pin,'member':m,'sha256':h2,'bytes':n2})
    f.seek(0);h3,_,_=stream(f,expected,expected);need(h3==pin and os.fstat(f.fileno()).st_size==expected,'archive changed during verification')

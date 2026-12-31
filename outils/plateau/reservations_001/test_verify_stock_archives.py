@@ -3,7 +3,7 @@ import tempfile,unittest,zipfile,copy,struct
 from verify_stock_archives import *
 class T(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)/'stock.zip';key='e00001';self.files={f'jeu/art/interieurs_001/{key}.glb':struct.pack('<4sIIII',b'glTF',2,24,4,0x4e4f534a)+b'{}  ',f'jeu/monde/interieurs_001_additions/{key}.json':b'{}',f'outils/plateau/interieur_{key}.py':b'# test',f'docs/atelier/001/{key}.md':b'# fixture',f'sources/plateau/Maison{key.upper()}.blend':b'blend'}
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)/'stock.zip';key='e00001';self.files={f'jeu/art/interieurs_001/{key}.glb':struct.pack('<4sIIII',b'glTF',2,24,4,0x4e4f534a)+b'{}  ',f'jeu/monde/interieurs_001_additions/{key}.json':b'{"format":"aincrad.interieur/1","id":100001}',f'outils/plateau/interieur_{key}.py':b'# test',f'docs/atelier/001/{key}.md':b'# fixture',f'sources/plateau/Maison{key.upper()}.blend':b'blend'}
   with zipfile.ZipFile(self.p,'w')as z:
    for n,b in self.files.items():z.writestr('candidate/'+n,b)
   h=sha(self.p.read_bytes());self.x={'schema':S,'owner':'fixture-owner','reservation_pin':'1'*40,'reservation_sha256':'2'*64,'toolkit_pin':'3'*40,'shared_sources':{'outils/plateau/interieurs_001_batch_tronc.py':'4'*64},'archives':{h:{'bytes':self.p.stat().st_size,'members':{'candidate/'+n:{'sha256':sha(b),'bytes':len(b)}for n,b in self.files.items()}}},'records':{key:{n:{'archive_sha256':h,'member':'candidate/'+n,'sha256':sha(b),'bytes':len(b)}for n,b in self.files.items()}}};self.r={'schema':'aincrad.reservations/1','entries':{key:{'owner':'fixture-owner','status':'reserved','pin':None}}};self.h=h
@@ -36,6 +36,26 @@ class T(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'file list differs'):verify(a,self.r,{h:self.p})
   a['archives'][h]['members']['metadata.txt']={'bytes':5,'sha256':sha(b'other')}
   y=verify(a,self.r,{h:self.p});self.assertEqual(len(y['members']),6);self.assertEqual(y['selected_artifacts'],5)
+ def test_el_domains(self):
+  self.assertEqual(expected_id('e00001'),100001);self.assertEqual(expected_id('l0000'),300000);self.assertEqual(expected_id('l1687'),301687)
+  for key in ('e00000','e03937','l1688','l9999','l00000','L0000','r0000','../l0000'):
+   with self.assertRaises(ValueError):expected_id(key)
+ def logette(self,key='l0000',plan_id=300000):
+  files={n.replace('e00001',key).replace('E00001',key.upper()):b for n,b in self.files.items()};files[f'jeu/monde/interieurs_001_additions/{key}.json']=json.dumps({'format':'aincrad.interieur/1','id':plan_id}).encode()
+  with zipfile.ZipFile(self.p,'w')as z:
+   for n,b in files.items():z.writestr('candidate/'+n,b)
+  h=sha(self.p.read_bytes());a=copy.deepcopy(self.x);a['archives']={h:{'bytes':self.p.stat().st_size,'members':{'candidate/'+n:{'sha256':sha(b),'bytes':len(b)}for n,b in files.items()}}};a['records']={key:{n:{'archive_sha256':h,'member':'candidate/'+n,'sha256':sha(b),'bytes':len(b)}for n,b in files.items()}};r={'schema':'aincrad.reservations/1','entries':{key:{'owner':'fixture-owner','status':'reserved','pin':None}}}
+  return a,r,h
+ def test_logette_exact(self):
+  for key,i in [('l0000',300000),('l1687',301687)]:
+   a,r,h=self.logette(key,i);y=verify(a,r,{h:self.p});self.assertEqual(y['keys'],[key]);self.assertEqual(y['selected_artifacts'],5)
+ def test_logette_wrong_plan(self):
+  for i in (100000,300001,300000.0,True):
+   a,r,h=self.logette('l0000',i)
+   with self.assertRaisesRegex(ValueError,'plan ID/format'):verify(a,r,{h:self.p})
+ def test_logette_cross_key(self):
+  a,r,h=self.logette();files=a['records']['l0000'];n=next(k for k in files if k.endswith('.glb'));files[n.replace('l0000','e00001')]=files.pop(n)
+  with self.assertRaisesRegex(ValueError,'outside exact address'):verify(a,r,{h:self.p})
  def test_json(self):
   for b in (b'{"x":1e309}',b'{"x":1,"x":2}',b'{"x":NaN}'):
    with self.assertRaises(ValueError):parse(b)
