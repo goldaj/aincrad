@@ -91,11 +91,19 @@ def etabli_douelles(m):
     for j in range(6):
         x=-.93+j*.19
         m.courbe([(x+.040*sin(i*pi/12),.972+.058*sin(i*pi/12),-.39+i*.065) for i in range(13)],.042,DOUELLES[j%5],BOIS,6)
-    for j in range(3):
-        x=.63+j*.10
+    # V3: deplacer les sommets des seules pieces libres apres leur construction,
+    # dans le repere Blender (jeu x,y,z -> x,-z,y), sans recalcul des UV/couleurs.
+    def translater_depuis(debut,dx,dz):
+        for i in range(debut,len(m.sommets)):
+            x,y,z=m.sommets[i];m.sommets[i]=(x+dx,y-dz,z)
+    for j,(dx,dz) in enumerate(((-.20,-.18),(.33,-.18),(-.40,.38))):
+        debut=len(m.sommets);x=.63+j*.10
         cercle(m,(x,.96775,-.07),(1,0,0),(0,0,1),.29-j*.032,.017,FERNOIR,FER,24)
-    for j in range(3):
-        x=.37+j*.20;m.poutre((x,.965,.36),(x+.08,.983,.14),.023,FERNOIR,FER);m.poutre((x+.08,.983,.14),(x+.17,.993,-.05),.040,BRUN,BOIS)
+        translater_depuis(debut,dx,dz)
+    for j,dx in enumerate((.47,.415,.36)):
+        debut=len(m.sommets);x=.37+j*.20
+        m.poutre((x,.965,.36),(x+.08,.983,.14),.023,FERNOIR,FER);m.poutre((x+.08,.983,.14),(x+.17,.993,-.05),.040,BRUN,BOIS)
+        translater_depuis(debut,dx,.12)
     m.bloc((0,.32,0),(2.61,.12,.87),BRUN,BOIS)
     for j in range(4):m.taille_douce(((j-1.5)*.61,.514,0),(.54,.27,.68),DOUELLES[j%5],BOIS,coupe=.03)
 def panneau_cercles(m):
