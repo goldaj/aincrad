@@ -2742,3 +2742,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **31 décembre 2026 · Annexes** — [V5 p.177–184](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-177184) (184/204) ; obsidienne au 075, protection système non architecturale, confirmation du palais final au 100ᵉ ; 90/95 non indications de position. Illustration non retenue. **940 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
 
 - **31 décembre 2026 · Romans** — [F9 p.105–112](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-105112), huit pages (112/376), GGO, ALO et café réel séparés de l'Aincrad initial. **948 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+- **31 décembre 2026 · Animation** — [AJ07 17:57–18:29](../visuel/07.md#contre-lecture-de-la-forge-entre-1755-et-1829--31-décembre-2026), 14 nouveaux instants : foyer, rangement, escalier et sol recoupent les vues existantes, aucun nouveau média. **4 756 examens locaux (3 441 réguliers+1 315 ciblés),353 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
