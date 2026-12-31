@@ -1300,3 +1300,7 @@ Adresse originale 100023, intérieur non canonique, carte indépendante, accès 
 ### Logis de l'herbier (E00013) — 31 décembre 2026
 
 Adresse originale 100013, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00013.md) et [recette finale](essais.md#logis-de-lherbier-e00013--contrôle-final-du-31-décembre-2026).
+
+### Lutherie des harmoniques (E00025) — 31 décembre 2026
+
+Adresse originale 100025, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00025.md) et [recette finale](essais.md#lutherie-des-harmoniques-e00025--contrôle-final-du-31-décembre-2026).

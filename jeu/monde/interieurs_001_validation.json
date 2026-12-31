@@ -209,6 +209,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-de-lherbier-e00013--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "1fc408a6ce3cd968e419da37097d3e4c0256c022dfc05058c0f7a2cfb1404ec2"
+    },
+    "E00025": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00025.glb": "62a4a056553d317806fdbbb256ea399ea16df0960bf42521becbc9161f77caab"
+      },
+      "preuve": "docs/plateau/essais.md#lutherie-des-harmoniques-e00025--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "09f6248cf5a74938172344e220612c67365da98a4732a23fcae466951c74846f"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
