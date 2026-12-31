@@ -6,6 +6,7 @@ const DOSSIER := "res://art/interieurs_001/"
 const Matieres:=preload("res://rendu/matieres.gd")
 const Fenetres:=preload("res://plateau/fenetres_001.gd")
 const MATIERE := preload("res://plateau/interieurs_001.gdshader")
+const FinitionsLocales := preload("res://plateau/finitions_locales_001.gd")
 const Adresses := preload("res://plateau/adresses_interieurs_001.gd")
 var adresses:=Adresses.new()
 var complements:Dictionary={}
@@ -233,6 +234,7 @@ func lieu(d:Dictionary,q:Vector3) -> String:
 static func matiere(d:Dictionary,bruit:Texture2D) -> ShaderMaterial:
 	var mat:=ShaderMaterial.new()
 	mat.shader=MATIERE
+	if d.has("finitions_locales"): mat.shader=load(FinitionsLocales.DETAIL)
 	if d.has("contact"): Fenetres.contact(mat,d.contact)
 	mat.set_shader_parameter("bruit",bruit)
 	mat.set_shader_parameter("lieu",LIEUX.find(d.ambiance))
@@ -386,6 +388,7 @@ static func assembler(p:Node3D,banque:Dictionary) -> void:
 			var objet:=MeshInstance3D.new()
 			objet.mesh=geometrie
 			objet.material_override=p.surface
+			FinitionsLocales.appliquer(objet,p.plan,nom,i)
 			if not pivots.is_empty():
 				var v:Array=pivots[i]
 				objet.set_instance_shader_parameter("pivot_local",Vector4(v[0],v[1],v[2],v[3]))
@@ -414,6 +417,10 @@ static func charger_lieu(p:Node3D,cle:String,d:Dictionary) -> bool:
 			return false
 		p.banques[cle].merge(serie)
 		p.banques.erase(d.mobilier)
+	if not FinitionsLocales.valide(d,p.banques[cle]):
+		push_error("Finitions locales invalides : "+cle)
+		for nom:String in lots:p.banques.erase(nom)
+		return false
 	return true
 
 func entrer(p:Node3D,id:int) -> void:
