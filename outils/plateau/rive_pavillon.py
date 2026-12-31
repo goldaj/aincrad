@@ -6,7 +6,7 @@ from random import Random
 from charpente_logis import lanterne
 from maillage import BOIS, FER, LAITON, ÉMAIL, ÉTOFFE, LAMPE, LIMBE, PETALE, melange
 from mobilier_interieur import CHENE, NOYER, OR, BRONZE
-from profils import cercle, tour
+from profils import cercle, tour, lame_pliee
 from marqueterie_lac import carrelage, NACRE, MIEL, JADE, EAU, ENCRE, LAGON
 
 X = -18.213
@@ -264,15 +264,15 @@ def feuillage(m, j):
                     w = (0.064 * sin(k * 2.39), 3.493 - 0.128 * k, 0.713 + 0.076 * sin(k * 1.728))
                     m.fut(p, w, 0.017, 0.007, "45592d", LIMBE, 5)
                     for s in (-1, 1):
-                        m.face(
-                            [
-                                p,
-                                (w[0] + s * 0.08, w[1] + 0.081, w[2] + 0.051),
-                                w,
-                                (w[0], w[1] + 0.035, w[2] - 0.047),
-                            ],
+                        lame_pliee(
+                            m,
+                            p,
+                            w,
+                            (w[0] + s * 0.08, w[1] + 0.081, w[2] + 0.051),
+                            (w[0], w[1] + 0.035, w[2] - 0.047),
                             melange(VERT, 1.249),
                             LIMBE,
+                            s,
                         )
                     p = w
             if i % 3 != 1:

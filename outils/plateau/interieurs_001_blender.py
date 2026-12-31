@@ -309,9 +309,16 @@ def pavage(o, x, z, l, d, teintes, *, y=0.0, module=(1.2, 0.8), joint=0.013, mat
             x1 = min(x0 + u, x + l / 2)
             if min(z1 - z0, x1 - x0) > joint:
                 t = melange(o.r.choice(teintes), o.r.uniform(0.91, 1.08))
-                o.bloc(
-                    ((x0 + x1) / 2, y - 0.027, (z0 + z1) / 2), (x1 - x0 - joint, 0.054, z1 - z0 - joint), t, mat
-                )
+                # Sur une coupe à la cote exacte du joint, le résidu
+                # flottant devient nul en simple précision dans le maillage.
+                # Conserver le tirage de teinte des rangs suivants.
+                if min(z1 - z0, x1 - x0) - joint > 0.00001:
+                    o.bloc(
+                        ((x0 + x1) / 2, y - 0.027, (z0 + z1) / 2),
+                        (x1 - x0 - joint, 0.054, z1 - z0 - joint),
+                        t,
+                        mat,
+                    )
             x0, u = x1, w
         z0 = z1
         i += 1
@@ -403,6 +410,10 @@ def fabriquer(cle, sortie):
         max(xmax - xmin, zmax - zmin) * 0.91,
         masques=("Appuis",),
     )
+    from surfaces import verifier_surfaces
+
+    for nom in banques:
+        verifier_surfaces(sortie / "jeu/art/interieurs_001" / (nom + ".glb"))
     return p
 
 

@@ -389,20 +389,19 @@ def harnais(m, p):
             for i in range(37)
         ]
         m.courbe(pts, 0.043 if k == 0 else 0.03, CUIR if k == 0 else SANGLE, GRAVURE, 9)
-        for s in (-1, 1):
-            q = p + X * (0.207 * s) - Y * 0.482 + Z * 0.146
-            m.taille_douce(q, (0.146, 0.146, 0.039), OR, LAITON, k=2, coupe=0.026)
-            m.taille_douce(q + 0.014 * Z, (0.087, 0.097, 0.024), SANGLE, GRAVURE, k=2, coupe=0.021)
-            if k == 0:
-                m.courbe(
-                    *volute(
-                        [q, q - 0.347 * Y, q - Y * 0.605 + X * 0.112 * s, q - Y * 0.951 + X * 0.254 * s],
-                        [0.025, 0.027, 0.02, 0.026],
-                    ),
-                    SANGLE,
-                    GRAVURE,
-                    n=6,
-                )
+    for s in (-1, 1):
+        q = p + X * (0.207 * s) - Y * 0.482 + Z * 0.146
+        m.taille_douce(q, (0.146, 0.146, 0.039), OR, LAITON, k=2, coupe=0.026)
+        m.taille_douce(q + 0.014 * Z, (0.087, 0.097, 0.024), SANGLE, GRAVURE, k=2, coupe=0.021)
+        m.courbe(
+            *volute(
+                [q, q - 0.347 * Y, q - Y * 0.605 + X * 0.112 * s, q - Y * 0.951 + X * 0.254 * s],
+                [0.025, 0.027, 0.02, 0.026],
+            ),
+            SANGLE,
+            GRAVURE,
+            n=6,
+        )
 
 
 def etable(profil, materiaux, depot, sol):
