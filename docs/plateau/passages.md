@@ -1364,3 +1364,7 @@ Adresse originale 200000, intérieur non canonique, carte indépendante, accès 
 ### Maison des coffrets de mémoire (E00167) — 31 décembre 2026
 
 Adresse originale 100167, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00167.md) et [recette finale](essais.md#maison-des-coffrets-de-mémoire-e00167--contrôle-final-du-31-décembre-2026).
+
+### Maison des anciens compagnons (E00177) — 31 décembre 2026
+
+Adresse originale 100177, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00177.md) et [recette finale](essais.md#maison-des-anciens-compagnons-e00177--contrôle-final-du-31-décembre-2026).

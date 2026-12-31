@@ -24,3 +24,7 @@ Comparateur GLB V2→V3.3 : 28/32 maillages identiques dont deux capes, bottes, 
 
 V3.3 exact 34 maillages,231234 triangles stockés,352932 théoriques après instances hors culling,23285152 octets (V2 182246/303944 tris, 18.31 Mo). 884+486 sondes porte/volées,83 enveloppes,2068 positions AABB zéro,17 stations,29 yeux à 1.67m. Capsule .31/1.79 quatre transitions de pied attendues .29/.2944m, identiques V2; aucun autre. 80 objets,248 paires strictes inter-lots zéro, tapis/gardes zéro. CouchesCompagnonsRepos_0 1630 contacts voulus textile/bois sous ou au sommet matelas, zéro au-dessus sur H/U. Profil 34 primitives sans triangles nuls/petits, normales nulles/nonunités, triangles UV0 nuls; Blend portable. Native contrôle exact jour/soir, marche et accès E, revue macro et globale obligatoires; aucun verdict artistique anticipé. Prévol CPU A/B demandé.
 SHA256 GLB 4a3ef0879be1e418074eb33837bbf01665745c66a254058d0b0dc09c0169d0e3 ; plan 709e9f875f3d49bf3ca2bd56eb37b1799a3f4809141f7d82405eb8821671bea1 ; Blend 1e413187752b63af9159112faf7137d3f48dc79be7176f14c84f6111e3b6090f.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-anciens-compagnons-e00177--contrôle-final-du-31-décembre-2026) : 858/858, 76 nouvelles vues, 386.13 m à pied, régression E00167 214/214.

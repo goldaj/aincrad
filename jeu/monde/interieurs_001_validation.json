@@ -433,6 +433,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-coffrets-de-mémoire-e00167--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "72cf29fcd41cca8c9ca7eaa37852d60b05539d70e179d47b1d8d4c55970eaa26"
+    },
+    "E00177": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00177.glb": "4a3ef0879be1e418074eb33837bbf01665745c66a254058d0b0dc09c0169d0e3"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-anciens-compagnons-e00177--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "e8d2ce2caf516f0748b48dc4a371b2c90db172ab86ca5fe22ff10d6dbae1ea10"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

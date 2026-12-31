@@ -2814,3 +2814,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · R0000** — [Recette finale](../plateau/essais.md#atelier-des-maquettes-de-bâtisseurs-r0000--contrôle-final-du-31-décembre-2026) : 808/808, 68 nouvelles vues, 267.71 m à pied et régression E00919 204/204. Revue indépendante favorable.
 
 - **Assistant · E00167** — [Recette finale](../plateau/essais.md#maison-des-coffrets-de-mémoire-e00167--contrôle-final-du-31-décembre-2026) : 825/825, 72 nouvelles vues, 294.86 m à pied et régression R0000 214/214. Revue indépendante favorable.
+
+- **Assistant · E00177** — [Recette finale](../plateau/essais.md#maison-des-anciens-compagnons-e00177--contrôle-final-du-31-décembre-2026) : 858/858, 76 nouvelles vues, 386.13 m à pied et régression E00167 214/214. Revue indépendante favorable.
