@@ -1221,7 +1221,7 @@ Préserver les sources Blender éditables ou générateurs reproductibles, plans
 
 | Lot initial | Adresse | Identité prévue | Statut initial |
 |---|---|---|---|
-| E00001 (100001) | Cité, Cite10 | Logis familial à deux niveaux | En fabrication |
+| E00001 (100001) | Cité, Cite10 | Logis familial à deux niveaux | [Validé](essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026) |
 | E00002 (100002) | Cité, Cite6 | [Officine des six feuilles](#officine-des-six-feuilles-e00002--31-décembre-2026) | QA locale et graphique validée |
 | E00003 (100003) | Cité, Cite10 | [Cordonnerie du fil d'ambre](#cordonnerie-du-fil-dambre-e00003--31-décembre-2026) | QA locale et graphique validée |
 
@@ -1256,3 +1256,7 @@ Après le précontrôle du rayonnage traversant la volée, réorganisation des c
 Adresse originale `E00008`, porte 100008, façade Cite3, habitation de cartographe non canonique. Seuil (2593,896472 ; 1191,567381) m, normale extérieure (-0,006109 ; 0,999981), coque 20,337778 × 10,955035 m, trois niveaux (0 ; 3,770135 ; 7,035276 m). Atelier avec table inclinée, casiers à rouleaux et instruments sphériques, bibliothèque, coin repas et galerie de lecture, chambres. Les cartes gravées imaginaires ne décrivent pas la géographie canonique d'Aincrad. Le joueur entre et sort au seuil avec E et retrouve la rue ; carte propre et deux volées distinctes. [Fiche et source de fabrication](../atelier/interieurs-001-e00008.md).
 
 Première revue demandant une composition plus habitée, une carte mieux filtrée et un audit des rouleaux/atlas et des fenêtres réellement instanciés. Les cadres, consoles, banc/tapis, chevet et assiettes ont été ajoutés ; les casiers et le tapis ont été redégagés. Les plans des niveaux 0/1/2 affichent respectivement une, deux et une volée. [Contrôles finaux et revue indépendante validés](essais.md#maison-des-cartes-célestes-e00008--contrôle-final-du-31-décembre-2026). Aucun changement de façade ni de lieu reconnu.
+
+### Maison de la branche d'olivier (E00001) — 31 décembre 2026
+
+Adresse originale, porte 100001, façade Cite10 ; logis familial non canonique à deux niveaux (0 et 4,184 m), alcôves, couture, foyer, salle à manger et chambres. Entrée et sortie E, carte indépendante, retour au seuil. [Fiche de fabrication](../atelier/interieurs-001-e00001.md) ; [contrôles finaux et revue indépendante](essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026) : 501/501, 38 vues. Aucun lieu reconnu ni façade modifiée.

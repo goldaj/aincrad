@@ -2760,3 +2760,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00007** — Fournil enrichi après refus artistique et retouches géométriques ciblées des claies, rayons et braises. [Rejeu final](../plateau/essais.md#fournil-des-trois-braises-e00007--contrôle-final-du-31-décembre-2026) : 571/571, 44 vues, 235,83 m par visite, trois cartes séparées, régression E00004 148/148. Avis indépendant favorable, aucun verdict Ultra/VR.
 
 - **Assistant · E00008** — Habitation cartographique enrichie et casiers réorganisés après refus artistique, puis tapis dégagé du garde-corps. [Rejeu final](../plateau/essais.md#maison-des-cartes-célestes-e00008--contrôle-final-du-31-décembre-2026) : 671/671, 46 vues, 334,78 m par visite, trois cartes et revue indépendante favorable ; régression E00007 154/154.
+
+- **Assistant · E00001** — Logis familial enrichi après refus artistique, parcours corrigé. [Rejeu final](../plateau/essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026) : 501/501, 38 vues, 157,74 m par visite, deux cartes distinctes, régression E00008 186/186. Revue indépendante favorable.

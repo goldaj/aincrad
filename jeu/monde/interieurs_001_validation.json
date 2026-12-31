@@ -69,6 +69,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-cartes-célestes-e00008--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "56d7af65ffd27837d2fd917ff15c2809dea10212f286e4cdba9f1cffa232536d"
+    },
+    "E00001": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00001.glb": "ca61e43c606843bf2b93efd5b8d5d75eef79338b0e4c830c71e6265105cbe717"
+      },
+      "preuve": "docs/plateau/essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "b696dabfc19ab6ba62ab753b07a1dc897738a0ac6eb45ac1aff284511647f10b"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

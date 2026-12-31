@@ -56,3 +56,7 @@ Le préflight intégral ciblé a constaté 442 croisements après la première r
 Seuls CRLF → LF sont changés ; la géométrie, le plan canonique et le contenu de la recette restent identiques.
 - `jeu/monde/interieurs_001_additions/e00001.json` : SHA-256 avant `6e8ad4a831eb5cc8ddf1b6237befcac9a5e67c54baf9c24479deacb2090fd196`, après `fb8f5fa97c4b2a6de2922dfc5620f99e540c5478039c9153f889cb71da3426d3`.
 - `outils/plateau/interieur_e00001.py` : SHA-256 avant `96cd922e47a66e1df2da5a80053b33b5cfe17cece22553895efcc4ca124551ca`, après `6a4c77caad5435c0c8a1977b96ae2cf3d4683e8983fcf4be44d2165a57a9c721`.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026) : 501/501, 38 vues réelles, marche 157,74 m, régression E00008 186/186.
