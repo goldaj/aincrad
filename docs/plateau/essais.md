@@ -3119,3 +3119,33 @@ A/B CPU 5 vues (10 PNG), 4 tuples exacts et entrée volontairement différente. 
 V2 distant vérifié et CAS candidate registry 90a845e86ed5cc563cc5382a96a3585cf68c84aa. Replay indépendant scratch interlots 34.12s, 259/215 égalité rapport hors temps, SHA167eab8ecab7b25d08bc95e69e3b726d48f1bd55e6ec0a2c96b07eeba61b4ee3 ; 10/10 PNG vérifiées par hash. Aucun main avant native.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `06a09f78a9e4f429a96af781cf21de676249477d227fc6450e213a5846bd577c`, plan QA `ec9c835bf660c67a571847367308c7ef54b316d1af0d012d986e0aacf01610ad`, revue indépendante `3aece1eb5ab54ff021fc994ed03a218d2a9371539c4987ec7a0c48b53fd6503c`. Reçu de régression prospectif `836c2493152380c6a67d3e2d7a2845bdee0bc34d5d1461fe9f7c47bc91a369b2`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Atelier des ailes de toile E00246 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `e433d9749f02b02bbff9c2faece5549e80b233d1`. [Fiche](../atelier/001/e00246.md). GLB `0fa6411a318632509a815267b2f7ab97378644cf94604b9aa287d2079f4c6d6a`, plan canonique `5ad8a5596e98c45d69613d7a7f89f4ca4c6224da99048591153bcbea6d1802ac`. Recette isolée : 676/676 contrôles, 56 nouvelles vues, 186.44 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 66/66, 0 vues | `1b39b034bb14ff6aa41fea517d7f7322ef186821cbe61ec1841e257a8f80d11f` |
+| marche | 182/182, 0 vues | `1cf8f5683370f93b64fa711943bde6c98b11ebd97809f0b394e668dec453dba3` |
+| jour | 214/214, 28 vues | `0285566babb4aaac0a798714e8a8bc855929cb0fc47430597775e5c83240045e` |
+| soir | 214/214, 28 vues | `fabdff45249fa19b756a36430fc2a3baad9af8c8a75131eb80aa31bca0b083e9` |
+| Régression E00031 | 186/186 | `77afd803dcd6bc7c7f90c9aeec205c47713a5891c934b50918dda0bc82581852` |
+
+# E00246 — atelier des ailes de toile — candidat V9, native EN ATTENTE
+
+Owner CAS vérifié : branche dot/interieurs001-artisan-41-e00246, pin e5862a42a5a5a7edacf273cc40d7c379658096b5, parent exact V7 70ebca52adad9f08c0237618c1096a7e7aebf0a1, tree 2a4338494ef0ecd767e407ba1f4dd221d8af0fb0, registre candidat b5dd5a1e92f4b12456d4941b5d6fdb7c090fc9d9. Quatre chemins seulement, aucun main.
+
+- GLB 0fa6411a318632509a815267b2f7ab97378644cf94604b9aa287d2079f4c6d6a
+- Plan brut inchangé 93358429be5460d80ccd5857caca2e06dfac23213c2bb3c35483d5f677fce4da
+- Blend 9895e6498d6fed07d681809e6fe8a9de00ed0e581e2763080ec428e69b7d54a7
+- Recette 63616854e1be48bb464fddb8e3b7506fccb938e4dcda9e72045144473f17a98e
+- Fiche docs/atelier/001/e00246.md 739f2daa1440212a607f57eceb144258b3c74948c8a657f1099fda0a718eeafe
+
+V7 native QA 1441690fd4bb69c2c2f52773c28564da6c270521 : 676/676, 56 captures jour/soir, 186.44m, régression E236 178/178 et192.12m. Revue indépendante refus artistique ciblé SHA6c43335dcf0661f7be56b706142230c57d617ad98db3d8a7802cf3a033c5328b : anneaux facettés des oreillers, drapé raide. Tout le reste favorable, notamment arrivée et héros, métier lisible. V9 corrige uniquement ce lot.
+
+Coussins rectangulaires arrondis asymétriques en deux peaux fermées, normales lissées et couture au joint périphérique ; quilt en 48×46, double peau12mm, drapé ondulé, coutures et palette bleu/vert/or. V8 écartée pour sous-face haute +21mm ; V9 sous-face minimum+1mm quasi contact, aucune négative, visible +13mm minimum, aucune paire sous2mm ou négative (4508 paires). Oreillers compression locale−1mm au matelas (contact voulu, pas pénétration visible). Topographie 2401/2401 et relief45.655mm vs29.147mm ancien. Analytique par paire, non preuve union/physique. 26/27 payloads exacts dont Appuis, seules données bed changées, plan byte-identique ; 10/10 AABB conservés. Profil bed31 038 triangles zéro triangle nul/petit, vecteurs normaux nul/nonunit, triangle UV0 nul. Blender4.5.17 2f5ec98689b8, export 27 meshes/91058 faces/19236292octets, source ouverte48/27, aucune dépendance liée, textures relatives vérifiées.
+
+A/B auteur et revue indépendante favorables, 4 PNG mêmes poses logis et logis_general, 720x450, FOV vertical, CPU Cycles16spp, même lumière. Oreillers doux et cousus, drapé ondulé et relief crédible, motif conservé, aucun nouvel défaut visible dans ces poses, **pas** verdict native ni certification AAA. Dossier exact D:Codex	mpEclaire-Aincrad-artisan41-e00246-v9, ancien V7 PNG D:Codex	mpEclaire-Aincrad-artisan41-e00246-v8. Rapports/hashes détaillés dans fiche. Rejouer QA native complète jour/soir, 5 gates et revue graphique indépendante avant merge/main.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `9508829d4fe4b6a6765e0b4508e0388bdcd902832e5cebe89942ba137f8e5be1`, plan QA `16f9d2d2e0c902299f03225973ef8b9e5c44e7fcd8b56bc088e9289c6026e9f0`, revue indépendante `c9a012ba6d7041d1d7e6f14c14b7e31cd68e1f09b3bf5f31cd70e9856a275b98`. Reçu de régression prospectif `2b865903a958dd836be9d452000065751001bcbe568dd77259a95f9965587b26`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

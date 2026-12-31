@@ -685,6 +685,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "30403b7c9c8b2587f5ef76e444350e8d552f7925565f142f80264606099e4c10"
+    },
+    "E00246": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00246.glb": "0fa6411a318632509a815267b2f7ab97378644cf94604b9aa287d2079f4c6d6a"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-ailes-de-toile-e00246--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "5ad8a5596e98c45d69613d7a7f89f4ca4c6224da99048591153bcbea6d1802ac"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

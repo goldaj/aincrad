@@ -1436,3 +1436,7 @@ Adresse originale 100236, intérieur non canonique, carte indépendante, accès 
 ### Maison des faïences peintes (E00031) — 31 décembre 2026
 
 Adresse originale 100031, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00031.md) et [recette finale](essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026).
+
+### Atelier des ailes de toile (E00246) — 31 décembre 2026
+
+Adresse originale 100246, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00246.md) et [recette finale](essais.md#atelier-des-ailes-de-toile-e00246--contrôle-final-du-31-décembre-2026).
