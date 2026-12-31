@@ -1350,11 +1350,19 @@
           "pin": "1800c906ecaa08d95d3fc2efcc16dc1ec202b623",
           "reason": "V4 exact candidate installation originale; 94 interlots stricts zero, capsule 28 views/17 stations, corrected coplanars, native pending",
           "utc_ns": 1798728000172681100
+        },
+        {
+          "nonce": "2e6fb67a93e8452898803c89556297ea",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "13dddea25b115a56b95c4da86991ee0341736230",
+          "reason": "QA native V4 favorable 850/850, 72 images, 292.25m. Main et dot exacts, GLB, plan, Blend et recette identiques au candidat 1800c906.",
+          "utc_ns": 1798737003620673900
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "1800c906ecaa08d95d3fc2efcc16dc1ec202b623",
-      "status": "candidate"
+      "pin": "13dddea25b115a56b95c4da86991ee0341736230",
+      "status": "merged"
     },
     "e00189": {
       "history": [
