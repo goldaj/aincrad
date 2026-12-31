@@ -1408,3 +1408,7 @@ Adresse originale 100069, intérieur non canonique, carte indépendante, accès 
 ### Maison du premier soir (E00188) — 31 décembre 2026
 
 Adresse originale 100188, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00188.md) et [recette finale](essais.md#maison-du-premier-soir-e00188--contrôle-final-du-31-décembre-2026).
+
+### Relais des messagers (E00237) — 31 décembre 2026
+
+Adresse originale 100237, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00237.md) et [recette finale](essais.md#relais-des-messagers-e00237--contrôle-final-du-31-décembre-2026).

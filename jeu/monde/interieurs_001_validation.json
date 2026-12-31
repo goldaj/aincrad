@@ -587,6 +587,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-du-premier-soir-e00188--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "286a43d1e9ad125a9c2f10a4d4534ac7578a131805c029533b0f74479f283333"
+    },
+    "E00237": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00237.glb": "65882bf8b06021f6bac9e8e2125ce8a7ae0c4bc83990776024eb5fdec9000358"
+      },
+      "preuve": "docs/plateau/essais.md#relais-des-messagers-e00237--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "f672348a20a83a85231fb6a379b6dd1dcb9327d847073e6822d3777159348955"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
