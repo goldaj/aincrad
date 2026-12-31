@@ -141,6 +141,7 @@ func configurer_paquets() -> void:
 			air1.configurer(a.trim_prefix("--air1-manifeste="),lieux)
 
 func preparer_entree(id:int) -> bool:
+	air1.erreur=""
 	if not numeros.has(id) or not complements.has(numeros[id]): return true
 	var cle:String=numeros[id]
 	if air1.actif and (air1.erreur_config!="" or air1.selectionne(cle)):

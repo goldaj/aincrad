@@ -2,3 +2,7 @@
 sources/**/*.blend binary
 jeu/monde/bati.json text eol=lf
 jeu/monde/flore.json text eol=lf
+
+# AIR1 manifest identities bind exact bytes across operating systems.
+jeu/monde/interieurs_001_additions/*.json text eol=lf
+*.air binary
