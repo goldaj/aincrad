@@ -23,3 +23,8 @@
 - Empreintes SHA-256 : GLB `54b3db1ece0c8dfe45461c087f6dbca1ac606a7ac97a98bd4057c01af0828b9a` (9 504 840 octets), source `.blend` `70c050d8c66f9ed9216a4441194d21c9817d821df2439b318d90980a71ad8af8` (1 562 083 octets), plan `411a069958df0e81dbd643f2822454be8e478ba87681b9519ad73fd62e3eb2e3` (10 426 octets).
 
 **À valider avant intégration main :** contrôle de capsule et appuis du moteur, accès E aller/retour avec carte individuelle, examen des captures réelles et révision artistique si nécessaire. Les sondes Blender ne remplacent pas ces tests. Aucun statut validé ni score de connaissance canonique modifié.
+
+## Contre-contrôle croisé des orientations — 31 décembre
+
+Convention de l'atelier confirmée par point() et Basis(Vector3.UP,-pose[3]) : +Z local devient +X pour -pi/2. Deux buffets ouest retournés vers +X (a=-pi/2) et banquette avant tournée vers -Z (a=pi), sans changement du seuil ni des volumes d'appui. 1 394 sondes de portes, 186 de volée, vérificateur de surfaces et chemins locaux réussis. Nouveaux SHA-256 (remplacent ceux du premier résultat) : GLB `b0fee99e7baf08a852a1faa316169c24acbc4f6a7b02973cfb3393385344cb6c`, source `3db3cf098e81759df96af8f56987ed1676f802df6cb6d1c8d65aea49bf6de90b`, plan `674c0236576e628ee3a792310e24d20e2ac2e1e71779eea067db55fa808aeec3`. Les vues et le passage réel E restent à vérifier sur cette version exacte.
+
