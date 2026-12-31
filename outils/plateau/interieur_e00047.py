@@ -279,8 +279,8 @@ def tapis(d,x,z,y,w,l,ton):
                 m.face([(u-.045,.039,v-.08),(u+.05,.039,v-.08),(u+.09,.039,v+.08),(u-.006,.039,v+.08)],CLAIR if (i+j)%2 else JONC,ÉTOFFE)
 def construire(cle=KEY):
     assert cle==KEY
-    d=Maison(ID,NOM,"Maison de la cité, E00047",ANCHOR,NORMAL,ambiance="ferme",recul=2.2)
-    d.plan.update(court="Joncs souples",superpose=True,largeur_entree=1.38,largeur_sortie=1.32,portee=3.15,accueil=2.19,
+    d=Maison(ID,NOM,"Logis des joncs souples, E00047",ANCHOR,NORMAL,ambiance="ferme",recul=2.2)
+    d.plan.update(court="Joncs souples",superpose=True,largeur_entree=1.38,largeur_sortie=1.32,portee=3.15,accueil=2.19,orientation_accueil=1.4839237689397966,
       axe=[[0,0],[0,-2.19],[0,-5.7]],eclairage={"fond":"dfd6bf","ambiant":"e7e8d1","energie":.45,"brume":"e3d6c0","densite":.0024,"lueur":.32})
     architecture(d)
     buffet(d,2.77,-1.30,0,pi/2,1.56,SAUGE,0)
@@ -353,7 +353,7 @@ def construire(cle=KEY):
        ("Palier premier",7.86,ZA,H),("Etabli",-4.46,-3.02,H),("Claies",-7.70,-5.63,H),("Réserve",-6.8,-9.88,H),("Linge",6.55,-2.55,H),("Salon",7.86,-3.28,H),("Volée B",7.86,ZB,H),
        ("Palier second",-4.55,ZB,U),("Chambre ouest",-5.20,-3.02,U),("Chambre est",5.32,-3.02,U),("Repos haut",5.24,-5.22,U),("Linge arrière",-7.02,-9.76,U),("Lecture arrière",7.47,-9.75,U)]
     for name,x,z,y in stations:d.repere(name,x,z,y)
-    vues=[("entree",0,-2.19,0,0,1.35,-6.92,73),("reprises",-4.42,-3.02,0,-6.43,1.15,-2.75,74),("joncs",-8.07,-4.65,0,-9.12,1.0,-4.65,73),
+    vues=[("entree",0,-2.19,0,-6.43,1.18,-2.75,73),("reprises",-4.42,-3.02,0,-6.43,1.15,-2.75,74),("joncs",-8.07,-4.65,0,-9.12,1.0,-4.65,73),
        ("corbeilles",-7.23,-7.42,0,-8.66,.92,-7.42,73),("repas",4.02,-3.02,0,6.17,1.11,-2.66,74),("foyer",7.8,-5.22,0,9.12,1.32,-5.22,73),("rayonnage",7.3,-10.16,0,8.94,1.14,-10.16,74),
        ("montee",-4.55,ZA,0,.9,2.0,ZA,73),("palier",7.86,ZA,H,7.86,H+1.23,-6.7,73),("etabli",-4.46,-3.02,H,-6.45,H+1.16,-3.15,73),("claies",-7.70,-5.63,H,-9.08,H+1.37,-5.63,74),
        ("reserve",-6.8,-9.88,H,-6.8,H+1.25,-11.20,72),("linge",6.55,-2.55,H,6.62,H+1.28,-.91,74),("salon",7.86,-3.28,H,9.07,H+1.10,-3.28,73),("montee2",7.86,ZB,H,1.2,H+1.75,ZB,75),
