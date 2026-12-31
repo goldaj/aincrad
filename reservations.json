@@ -1704,6 +1704,20 @@
       "pin": "39de0d872338da41046dd617e2d84e60d7d03177",
       "status": "candidate"
     },
+    "e00246": {
+      "history": [
+        {
+          "nonce": "ffbd13df3688402992643ad37c7cf864",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Atelier non canonique cerfs-volants et fanions, logement artisans, coque ordinaire valide",
+          "utc_ns": 1798737677583754900
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00283": {
       "history": [
         {
