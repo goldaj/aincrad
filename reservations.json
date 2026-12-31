@@ -1968,11 +1968,19 @@
           "owner": "atelier-potions",
           "reason": "Atelier de portraits et miniatures originales, espace pose, pigments et foyer, distinct enseignes/cartographie",
           "utc_ns": 1798728332461642100
+        },
+        {
+          "nonce": "8ee3abfdfc8c4149af6ba7505757eb84",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "c546c71414028185f39730aeeedc41cdb628d781",
+          "reason": "V6 exact artist-review CPU V4 5/5 + retouches V5 rack and V6 placement confirmed independently; native QA pending",
+          "utc_ns": 1798730182360900000
         }
       ],
       "owner": "atelier-potions",
-      "pin": null,
-      "status": "reserved"
+      "pin": "c546c71414028185f39730aeeedc41cdb628d781",
+      "status": "candidate"
     },
     "l0224": {
       "history": [
