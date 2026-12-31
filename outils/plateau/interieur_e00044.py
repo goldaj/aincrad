@@ -8,7 +8,7 @@ ICI=Path(__file__).resolve().parent
 sys.path.insert(0,str(ICI))
 from interieurs_001_blender import Interieur, cercle, cadre, losange, exemplaires
 from ensembles_blender import preparer,livrer,SCENES,exporter
-from charpente_logis import sol,mur,huis,Baie,poutres,escalier,garde,lanterne
+from charpente_logis import sol,mur,huis,Baie as _Baie,poutres,escalier,garde,lanterne
 from profils import tour
 from surfaces import verifier_surfaces
 from maillage import BOIS,GRÈS,FER,LAITON,ÉTOFFE,PLEIN,ÉMAIL,melange
@@ -25,6 +25,57 @@ LAMES=("b79673","bda381","ad8e75","b9a187")
 PALETTE=Palette("695246","bd9d73",LAQUE,CUIVRE,BLEU,IVOIRE)
 LOGIS=Palette("674e42","b59c81","344b50","bd9764","839c93","dfd4b8")
 TEINTES=("385a83","be7250","bda158","718565","8b657b","e0d0b1")
+
+
+# E44: raccourcir seulement les retombées jour de 346 mm, haut et tringle préservés.
+def croisee_courte(m, w, h, typ, ton, ep, abaissement=0.0):
+    """Laisser la vue ouverte, garder les gonds et la traverse à l'intérieur."""
+    from charpente_logis import cadre, lame, rang, retombe, BOIS_NOIR, CHENE, CIDRE, NOYER, FER_NOIR, OR, BRONZE, VITRE
+    r, t = w * 0.5, h * 0.5
+    cadre(m, 0, 0, 0, w + 0.047, h + 0.047, 0.097, BOIS_NOIR, profondeur=ep + 0.018)
+    cadre(m, 0, 0, ep * 0.5, w + 0.218, h + 0.202, 0.104, CHENE, profondeur=0.132)
+    cadre(m, 0, 0, ep * 0.5 + 0.068, w + 0.255, h + 0.249, 0.029, CIDRE, profondeur=0.035)
+    lame(m, (0, -t - 0.072, 0.139), (w + 0.383, 0.125, ep + 0.298), CHENE)
+    m.bloc((0, -t - 0.149, 0.181), (w + 0.157, 0.036, 0.217), BOIS_NOIR, BOIS)
+    if typ == "clos":
+        for i in range(8):
+            x = w * ((i + 0.5) / 8 - 0.5)
+            m.bloc((x, 0, -0.021), (w * 0.125 - 0.004, h, 0.074), melange(ton, 0.78 + 0.19 * (i % 3)), BOIS)
+        for s in (-1, 1):
+            m.bloc((0, h * s * 0.321, 0.06), (w - 0.018, 0.076, 0.054), NOYER, BOIS)
+            for x in (-0.37, 0.37):
+                m.disque(x * w, h * s * 0.321, 0.094, 0.018, FER_NOIR, FER, 6, 0.037)
+        return
+    if typ == "jour":
+        m.bloc((0, 0, -0.049), (w, h, 0.019), "f4d18c", VITRE)
+    for s in (-1, 1):
+        m.bloc((s * (r - 0.031), 0, 0), (0.044, h, 0.078), ton, BOIS)
+        m.bloc((0, t * s * 0.912, 0.012), (w - 0.061, 0.036, 0.064), ton, BOIS)
+        m.bloc((s * 0.449 * w, -t - 0.219, 0.151), (0.082, 0.188, 0.225), BOIS_NOIR, BOIS)
+        for j in (-1, 1):
+            m.bloc((s * (r - 0.014), h * j * 0.351, 0.047), (0.093, 0.126, 0.041), FER_NOIR, FER)
+            m.disque(s * (r - 0.03), h * j * 0.351, 0.073, 0.014, OR, LAITON, 6, 0.017)
+    if typ != "libre":
+        m.bloc((0, h * 0.219, 0.029), (w, 0.041, 0.045), NOYER, BOIS)
+        m.bloc((0, 0, 0.029), (0.042, h, 0.059), NOYER, BOIS)
+        m.bloc((0.0, -0.101, 0.086), (0.066, 0.142, 0.052), FER_NOIR, FER)
+        rang(m, (0.0, -0.077, 0.123), (0.091, -0.17, 0.142), 0.018, BRONZE, LAITON, 7)
+    if typ in ("jour", "rideau", "libre"):
+        rang(m, (-r - 0.374, t + 0.247 - abaissement, 0.265), (r + 0.374, t + 0.247 - abaissement, 0.265), 0.023, NOYER, BOIS, 9)
+        for s in (-1, 1):
+            u = s * (r + 0.069)
+            m.boule((s * (r + 0.374), t + 0.247 - abaissement, 0.265), (0.058, 0.041, 0.041), OR, LAITON)
+            retombe(m, u, -t + 0.110, 0.497, h + 0.070 - abaissement, ton, s, passe=0.267)
+            if abaissement:
+                # Fixation locale F1C: retour de tringle dans le pan, hors du vitrage.
+                m.fut((s*(r + 0.374), t + 0.247 - abaissement, ep*0.5 - 0.012), (s*(r + 0.374), t + 0.247 - abaissement, 0.265), 0.018, 0.018, NOYER, BOIS, 9)
+
+class Baie(_Baie):
+    def poser(self,d,origine,a,ep):
+        if self.type != "jour":
+            return super().poser(d,origine,a,ep)
+        from charpente_logis import point
+        d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,croisee_courte,self.w,self.h,self.type,self.couleur,ep,0.340 if self.modele == "HorF1C" else 0.0)
 
 
 def oiseau(m,mode):
