@@ -1,0 +1,693 @@
+{
+  "cas": [
+    {
+      "aabb_max": [
+        1.149999976158142,
+        2.380000114440918,
+        0.3199999928474426
+      ],
+      "aabb_min": [
+        -1.149999976158142,
+        0.0,
+        -0.3199999928474426
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        2.3,
+        0.64,
+        2.38
+      ],
+      "emprise": [
+        -4.65,
+        1.2,
+        2.3,
+        0.64
+      ],
+      "famille": "rangement",
+      "graine": 170,
+      "local_dimensions": [
+        2.29999995,
+        2.38000011,
+        0.63999999
+      ],
+      "placement": [
+        -4.65,
+        1.2
+      ],
+      "shape_sha256": "bfcd3ea62e08d593384940aa8140dd12a50ab89a857a59e7eef9a9c8722e9c07",
+      "signature_modele": "430c66744dc84c132136f48183a3b603b5336b6e278d0d69552e52141838a9dc",
+      "signature_structurale": "6907141cb95cf8872ce4e34dd068581f8fc2e7f73bcb525d85644dd04b2c81e8",
+      "triangles": 1244,
+      "variante": "etagere"
+    },
+    {
+      "aabb_max": [
+        0.875,
+        1.2599999904632568,
+        0.3050000071525574
+      ],
+      "aabb_min": [
+        -0.875,
+        0.0,
+        -0.3050000071525574
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.75,
+        0.61,
+        1.26
+      ],
+      "emprise": [
+        -1.55,
+        1.2,
+        1.75,
+        0.61
+      ],
+      "famille": "rangement",
+      "graine": 171,
+      "local_dimensions": [
+        1.75,
+        1.25999999,
+        0.61000001
+      ],
+      "placement": [
+        -1.55,
+        1.2
+      ],
+      "shape_sha256": "10d31f15f6639aba0e15c248c0971b614e5e130fc19bd9126b2e9da9fcab9025",
+      "signature_modele": "8f5ac35032c459473e99dfba4f553e39d3d2e68a8b5f240e242c8bf8d7482535",
+      "signature_structurale": "9c4525fc4fdad5c2420c57c88fd7c62d6ae9cbb4d0a4a2075393d5b799a45b06",
+      "triangles": 2476,
+      "variante": "commode"
+    },
+    {
+      "aabb_max": [
+        0.7900000214576721,
+        0.7200000286102295,
+        0.38999998569488525
+      ],
+      "aabb_min": [
+        -0.7900000214576721,
+        0.0,
+        -0.38999998569488525
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.58,
+        0.78,
+        0.72
+      ],
+      "emprise": [
+        1.55,
+        1.2,
+        1.58,
+        0.78
+      ],
+      "famille": "rangement",
+      "graine": 172,
+      "local_dimensions": [
+        1.58000004,
+        0.72000003,
+        0.77999997
+      ],
+      "placement": [
+        1.55,
+        1.2
+      ],
+      "shape_sha256": "cbbba9f65cf560377059ca87bf407de7d46a797f045fb73b7b118ed0df06fd95",
+      "signature_modele": "8ee5ed75f21a725288dca0dee0e205a3f6931a9313ad9a5d22305b639dc4edd9",
+      "signature_structurale": "e9fb250ed0641e6b175e0d17e0261a2fa72bc57a751902206001691c5859cfd4",
+      "triangles": 1064,
+      "variante": "coffre"
+    },
+    {
+      "aabb_max": [
+        0.824999988079071,
+        0.8899999856948853,
+        0.44999998807907104
+      ],
+      "aabb_min": [
+        -0.824999988079071,
+        0.0,
+        -0.44999998807907104
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.65,
+        0.9,
+        0.89
+      ],
+      "emprise": [
+        4.65,
+        1.2,
+        1.65,
+        0.9
+      ],
+      "famille": "table",
+      "graine": 180,
+      "local_dimensions": [
+        1.64999998,
+        0.88999999,
+        0.89999998
+      ],
+      "placement": [
+        4.65,
+        1.2
+      ],
+      "shape_sha256": "1f93ebee574fb2dd847af2c1b8c9a0417fd549e93293b4aec6a0756fcee570d2",
+      "signature_modele": "1e48cb392b5ac680f74175f4a3b8427021306916b265f0f9ac7596772399ef8d",
+      "signature_structurale": "a7cc64a253e4fc1a99df290b41ec38c3f4a1eb5844c882e0999a700970613010",
+      "triangles": 328,
+      "variante": "treteaux"
+    },
+    {
+      "aabb_max": [
+        0.824999988079071,
+        0.8899999856948853,
+        0.44999998807907104
+      ],
+      "aabb_min": [
+        -0.824999988079071,
+        0.0,
+        -0.44999998807907104
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.65,
+        0.9,
+        0.89
+      ],
+      "emprise": [
+        -4.65,
+        -1.5999999999999999,
+        1.65,
+        0.9
+      ],
+      "famille": "table",
+      "graine": 181,
+      "local_dimensions": [
+        1.64999998,
+        0.88999999,
+        0.89999998
+      ],
+      "placement": [
+        -4.65,
+        -1.5999999999999999
+      ],
+      "shape_sha256": "9712e6114c58e046f9099175fcebb6e7eb595fd63fd569fd72b9d6030a6b672c",
+      "signature_modele": "139be2b9a9911a2bd34b6cdc4e326d6c6da91d1a089421b99c05b870b459b0f5",
+      "signature_structurale": "232a7173f3d563daa45ca395c774f5f542c5c04cf79bf22d4b30505303f9174a",
+      "triangles": 400,
+      "variante": "pied_central"
+    },
+    {
+      "aabb_max": [
+        0.824999988079071,
+        0.8899999856948853,
+        0.44999998807907104
+      ],
+      "aabb_min": [
+        -0.824999988079071,
+        0.0,
+        -0.44999998807907104
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.65,
+        0.9,
+        0.89
+      ],
+      "emprise": [
+        -1.55,
+        -1.5999999999999999,
+        1.65,
+        0.9
+      ],
+      "famille": "table",
+      "graine": 182,
+      "local_dimensions": [
+        1.64999998,
+        0.88999999,
+        0.89999998
+      ],
+      "placement": [
+        -1.55,
+        -1.5999999999999999
+      ],
+      "shape_sha256": "1af3bd7dd1de21df332f07bde6bc81e54aaa68fd31d1cfb96a20b993a20c9a79",
+      "signature_modele": "0430fb884395fe66e6a805fbd5e12acb0966b067fa1f3d930eb4328155a8ded5",
+      "signature_structurale": "98837945a61ac681c496c2c9fc7bdb311bd260f39479b54264d9900925fe99c0",
+      "triangles": 552,
+      "variante": "etabli"
+    },
+    {
+      "aabb_max": [
+        0.8999999761581421,
+        1.0800000429153442,
+        0.2722499966621399
+      ],
+      "aabb_min": [
+        -0.8999999761581421,
+        0.0,
+        -0.2742233872413635
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.8,
+        0.55,
+        1.08
+      ],
+      "emprise": [
+        1.55,
+        -1.5999999999999999,
+        1.8,
+        0.55
+      ],
+      "famille": "banc",
+      "graine": 190,
+      "local_dimensions": [
+        1.79999995,
+        1.08000004,
+        0.54647338
+      ],
+      "placement": [
+        1.55,
+        -1.5999999999999999
+      ],
+      "shape_sha256": "c591f33bd54eb188da00759b1182ea3341ef90b57440f195ccac1b6c5fa9132b",
+      "signature_modele": "e01d77d454b20ef521283f094c108464963b5bdca032136136681830a22f3a24",
+      "signature_structurale": "d6e05dce54b0e745b4eee0f19b2d02c638411fd5ee885f8862f920ba178e30d6",
+      "triangles": 828,
+      "variante": "dossier"
+    },
+    {
+      "aabb_max": [
+        0.9000000357627869,
+        0.5699999928474426,
+        0.2750000059604645
+      ],
+      "aabb_min": [
+        -0.9000000357627869,
+        0.0,
+        -0.2750000059604645
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.8,
+        0.55,
+        0.57
+      ],
+      "emprise": [
+        4.65,
+        -1.5999999999999999,
+        1.8,
+        0.55
+      ],
+      "famille": "banc",
+      "graine": 191,
+      "local_dimensions": [
+        1.80000007,
+        0.56999999,
+        0.55000001
+      ],
+      "placement": [
+        4.65,
+        -1.5999999999999999
+      ],
+      "shape_sha256": "bfd57e2dd8480eba52ee67eabe0cdbf85e5f4d515b1ff9b1571d713970cb21a9",
+      "signature_modele": "97c767a7a88adcf5ff62623e31ac09b8ef64d93f6bc224d33bbbe8b07a6948bb",
+      "signature_structurale": "baf88804edfd17e2fe2959a07a6c26a63730468165f92a5299e507c841c45f66",
+      "triangles": 924,
+      "variante": "coffre_siege"
+    },
+    {
+      "aabb_max": [
+        0.8999999761581421,
+        0.48000001907348633,
+        0.2750000059604645
+      ],
+      "aabb_min": [
+        -0.8999999761581421,
+        0.0,
+        -0.2750000059604645
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.8,
+        0.55,
+        0.48
+      ],
+      "emprise": [
+        -4.65,
+        -4.3999999999999995,
+        1.8,
+        0.55
+      ],
+      "famille": "banc",
+      "graine": 192,
+      "local_dimensions": [
+        1.79999995,
+        0.48000002,
+        0.55000001
+      ],
+      "placement": [
+        -4.65,
+        -4.3999999999999995
+      ],
+      "shape_sha256": "404b590e99da7c05f25a9ccaab5b07b1db80e8f2772ef08f1d7cd5944f1eb18e",
+      "signature_modele": "eeefe12ef852097dfed8d5bda246a26d53d9ac01644eec154aa666125511573f",
+      "signature_structurale": "079ca8440ef7115e837306444feaddf1863b745be5a8ac46bebf6b9d6e990739",
+      "triangles": 328,
+      "variante": "treteaux_banc"
+    },
+    {
+      "aabb_max": [
+        0.7749999761581421,
+        1.25,
+        1.0600000619888306
+      ],
+      "aabb_min": [
+        -0.7749999761581421,
+        0.0,
+        -1.0642478466033936
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.55,
+        2.12,
+        1.25
+      ],
+      "emprise": [
+        -1.55,
+        -4.3999999999999995,
+        1.55,
+        2.12
+      ],
+      "famille": "lit",
+      "graine": 200,
+      "local_dimensions": [
+        1.54999995,
+        1.25,
+        2.12424791
+      ],
+      "placement": [
+        -1.55,
+        -4.3999999999999995
+      ],
+      "shape_sha256": "4bbe3b13a8799a7b7e19074341a23aa7a8b2e245e8b3bf3f9efb581d4fc4020c",
+      "signature_modele": "c8808b27f3d8879e0c4263d37586a6551d46b12344ce1c841f75813f18c2a976",
+      "signature_structurale": "537ed0cec3e7e4f29db370b243901f696a77e613c040a9c321df1360ee342827",
+      "triangles": 1346,
+      "variante": "montants"
+    },
+    {
+      "aabb_max": [
+        0.7750000357627869,
+        1.409999966621399,
+        1.059999942779541
+      ],
+      "aabb_min": [
+        -0.7750000357627869,
+        0.0,
+        -1.059999942779541
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.55,
+        2.12,
+        1.41
+      ],
+      "emprise": [
+        1.55,
+        -4.3999999999999995,
+        1.55,
+        2.12
+      ],
+      "famille": "lit",
+      "graine": 201,
+      "local_dimensions": [
+        1.55000007,
+        1.40999997,
+        2.11999989
+      ],
+      "placement": [
+        1.55,
+        -4.3999999999999995
+      ],
+      "shape_sha256": "5cba93219948c563e7948c77b23e01ea6dc4393b0514c8e3ef55247e08a0fafe",
+      "signature_modele": "1316a340fbd8f7186f74cb5aa9718044e15f1e22a3a3467a2eabb40e763db047",
+      "signature_structurale": "c34c7576d485b9e37ac237d6e8ea3232781e9ea211c5700d534ec58404c167b7",
+      "triangles": 1738,
+      "variante": "alcove"
+    },
+    {
+      "aabb_max": [
+        0.7749999761581421,
+        2.450000047683716,
+        1.0600000619888306
+      ],
+      "aabb_min": [
+        -0.7749999761581421,
+        0.0,
+        -1.0600000619888306
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.55,
+        2.12,
+        2.45
+      ],
+      "emprise": [
+        4.65,
+        -4.3999999999999995,
+        1.55,
+        2.12
+      ],
+      "famille": "lit",
+      "graine": 202,
+      "local_dimensions": [
+        1.54999995,
+        2.45000005,
+        2.12000012
+      ],
+      "placement": [
+        4.65,
+        -4.3999999999999995
+      ],
+      "shape_sha256": "1e7b48fd004d3bed1177131bdb8f3d99b9fcbbd8e8adadef3b1861fc24eff99e",
+      "signature_modele": "aa86d3d01df9c780ba417c7d8b834b76e28d07918901d02015dfd48a793c53db",
+      "signature_structurale": "91fce0f0840ff83983315f59aed47e81115e7a3a79d54012f137902569a3a7c7",
+      "triangles": 2002,
+      "variante": "baldaquin"
+    },
+    {
+      "aabb_max": [
+        1.149999976158142,
+        2.380000114440918,
+        0.3199999928474426
+      ],
+      "aabb_min": [
+        -1.149999976158142,
+        0.0,
+        -0.3199999928474426
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        2.3,
+        0.64,
+        2.38
+      ],
+      "emprise": [
+        -4.65,
+        -7.199999999999998,
+        2.3,
+        0.64
+      ],
+      "famille": "rangement",
+      "graine": 271,
+      "local_dimensions": [
+        2.29999995,
+        2.38000011,
+        0.63999999
+      ],
+      "placement": [
+        -4.65,
+        -7.199999999999998
+      ],
+      "shape_sha256": "c4607a1368e2590cdfc63aa32515cd09984fc567c4d693088e48fbd34cc23b1d",
+      "signature_modele": "5f2e509495ce0942b058504b2b8a274b9c8d258c33cf134fbf433128af2b07b4",
+      "signature_structurale": "779ddf93c8a507691ec96fe2b161d209fc9aa4e600d1d76ac5ac401ad56ac8ff",
+      "triangles": 1244,
+      "variante": "etagere"
+    },
+    {
+      "aabb_max": [
+        0.824999988079071,
+        0.8899999856948853,
+        0.44999998807907104
+      ],
+      "aabb_min": [
+        -0.824999988079071,
+        0.0,
+        -0.44999998807907104
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.65,
+        0.9,
+        0.89
+      ],
+      "emprise": [
+        -1.55,
+        -7.199999999999998,
+        1.65,
+        0.9
+      ],
+      "famille": "table",
+      "graine": 281,
+      "local_dimensions": [
+        1.64999998,
+        0.88999999,
+        0.89999998
+      ],
+      "placement": [
+        -1.55,
+        -7.199999999999998
+      ],
+      "shape_sha256": "9f05255087d1ee67568560ed7bdc0219c9538416e8d9c30de4d2628acd46353e",
+      "signature_modele": "6b3d03b86017442d4981fed6a9572b9b5e56f2cd4921a7213fec9c63c7d2dd68",
+      "signature_structurale": "51dde3c534ab8e66e8636af96c5c96f7b21d3e356ae36c3132fa1458015094a7",
+      "triangles": 328,
+      "variante": "treteaux"
+    },
+    {
+      "aabb_max": [
+        0.8999999761581421,
+        1.0800000429153442,
+        0.2722499966621399
+      ],
+      "aabb_min": [
+        -0.8999999761581421,
+        0.0,
+        -0.27434998750686646
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.8,
+        0.55,
+        1.08
+      ],
+      "emprise": [
+        1.55,
+        -7.199999999999998,
+        1.8,
+        0.55
+      ],
+      "famille": "banc",
+      "graine": 291,
+      "local_dimensions": [
+        1.79999995,
+        1.08000004,
+        0.54659998
+      ],
+      "placement": [
+        1.55,
+        -7.199999999999998
+      ],
+      "shape_sha256": "45b1b89ec75fcb0123e1328349a9110c9bcbc40e3fa9e19fe9048d03fcaaba17",
+      "signature_modele": "b6819150cc7ba74b24219488f99a94c9435db6be83a2aa6cce0d51d4973d695f",
+      "signature_structurale": "98a8919d9c16347c19731dfca69560e088adddc349422512d8b7d67e12809a31",
+      "triangles": 792,
+      "variante": "dossier"
+    },
+    {
+      "aabb_max": [
+        0.7749999761581421,
+        1.25,
+        1.059999942779541
+      ],
+      "aabb_min": [
+        -0.7749999761581421,
+        0.0,
+        -1.0644073486328125
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.55,
+        2.12,
+        1.25
+      ],
+      "emprise": [
+        4.65,
+        -7.199999999999998,
+        1.55,
+        2.12
+      ],
+      "famille": "lit",
+      "graine": 301,
+      "local_dimensions": [
+        1.54999995,
+        1.25,
+        2.12440729
+      ],
+      "placement": [
+        4.65,
+        -7.199999999999998
+      ],
+      "shape_sha256": "a6971e39f1266cd73f9f70df9d4caf3017245d7ce360778ce533abbd4c69c900",
+      "signature_modele": "d7be399a621c3587baa67d66f3fb3e1852deff1de99f9a6152b561bd20c49207",
+      "signature_structurale": "2f09d0b66d2d2341efceda0e0922b3ea04898d537da313b691783e6c51ff4ca1",
+      "triangles": 1198,
+      "variante": "montants"
+    },
+    {
+      "aabb_max": [
+        0.824999988079071,
+        0.8899999856948853,
+        0.44999998807907104
+      ],
+      "aabb_min": [
+        -0.824999988079071,
+        0.0,
+        -0.44999998807907104
+      ],
+      "bornes_ok": true,
+      "dimensions": [
+        1.65,
+        0.9,
+        0.89
+      ],
+      "emprise": [
+        -4.65,
+        -10.0,
+        1.65,
+        0.9
+      ],
+      "famille": "table",
+      "graine": 180,
+      "local_dimensions": [
+        1.64999998,
+        0.88999999,
+        0.89999998
+      ],
+      "placement": [
+        -4.65,
+        -10.0
+      ],
+      "shape_sha256": "1f93ebee574fb2dd847af2c1b8c9a0417fd549e93293b4aec6a0756fcee570d2",
+      "signature_modele": "2aa1776ae166ebdb35d45bd52b0266a2d544b203da72e3b9c42a7d9187f438ac",
+      "signature_structurale": "a7cc64a253e4fc1a99df290b41ec38c3f4a1eb5844c882e0999a700970613010",
+      "triangles": 328,
+      "variante": "treteaux"
+    }
+  ],
+  "faces": 6512,
+  "lots_exportes": 18,
+  "verifications": {
+    "16_structures_distinctes": true,
+    "17_appuis_conservateurs": true,
+    "17_gabarits": true,
+    "recoloration_non_distincte": true,
+    "signatures_parametres_differentes_pour_12": true
+  }
+}

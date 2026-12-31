@@ -1,0 +1,179 @@
+{
+  "v1": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [
+      {
+        "id": "E00190",
+        "erreur": "Porte de pièce bloquée par cage"
+      },
+      {
+        "id": "E00144",
+        "erreur": "Porte de pièce bloquée par cage"
+      },
+      {
+        "id": "E00110",
+        "erreur": "Porte de pièce bloquée par cage"
+      },
+      {
+        "id": "E00120",
+        "erreur": "zones outside room"
+      },
+      {
+        "id": "E00117",
+        "erreur": "zones outside room"
+      },
+      {
+        "id": "E00127",
+        "erreur": "zones outside room"
+      },
+      {
+        "id": "E00103",
+        "erreur": "Porte de pièce bloquée par cage"
+      }
+    ],
+    "topologies_distinctes": 3,
+    "sets_mobilier_distincts": 3,
+    "seconds": 1.5278379999799654,
+    "propositions": 3
+  },
+  "v2": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [
+      {
+        "id": "E00103",
+        "erreur": "no geometric candidate for 0-rangement"
+      }
+    ],
+    "topologies_distinctes": 9,
+    "sets_mobilier_distincts": 9,
+    "seconds": 1.3737996000563726,
+    "propositions": 9
+  },
+  "v3": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [
+      {
+        "id": "E00103",
+        "erreur": "proposal infeasible within bounded search"
+      }
+    ],
+    "topologies_distinctes": 9,
+    "sets_mobilier_distincts": 9,
+    "seconds": 1.5355191000271589,
+    "propositions": 9
+  },
+  "v4": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [
+      {
+        "id": "E00103",
+        "erreur": "no geometric candidate for 0-lit"
+      }
+    ],
+    "topologies_distinctes": 9,
+    "sets_mobilier_distincts": 9,
+    "seconds": 1.3968688999302685,
+    "propositions": 9
+  },
+  "v5": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [],
+    "topologies_distinctes": 10,
+    "sets_mobilier_distincts": 10,
+    "seconds": 1.1694481999147683,
+    "propositions": 10
+  },
+  "v6": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [],
+    "topologies_distinctes": 10,
+    "sets_mobilier_distincts": 10,
+    "seconds": 3.9613978000124916,
+    "propositions": 10
+  },
+  "v7": {
+    "sample": [
+      "E00107",
+      "E00190",
+      "E00144",
+      "E00110",
+      "E00120",
+      "E00116",
+      "E00117",
+      "E00109",
+      "E00127",
+      "E00103"
+    ],
+    "failures": [],
+    "topologies_distinctes": 10,
+    "sets_mobilier_distincts": 10,
+    "seconds": 3.9168712999671698,
+    "propositions": 10
+  }
+}
