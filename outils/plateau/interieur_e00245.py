@@ -394,20 +394,39 @@ def lit_cueilleur(m):
         for k in (-1,1):
             m.courbe([(x,1.01,-.957),(x+k*.095,1.07,-.957),(x+k*.16,1.16,-.957)],.011,OR,BOIS,8,lisser=True)
     m.courbe([(-.90,1.32,-1.06),(-.56,1.40,-1.06),(0,1.48,-1.06),(.56,1.40,-1.06),(.90,1.32,-1.06)],.056,BOISF,BOIS,12,lisser=True)
-    # Couverture de laine et bord souple : variation formelle par bandes
-    # diagonales, pas une surface parfaitement plate.
+    # Couverture en laine fermée : gonflant sur matelas, chant de 8 mm. Le matelas atteint
+    # y=.730, x=+/-0.93, z=+/-1.08 ; ajouter lignes exactement à ses bords
+    # afin que l'interpolation du drapé ne traverse jamais sa surface.
     nx,nz=32,30
-    def p(i,j):
-        x=(i/nx-.5)*1.99;z=-.30+j/nz*1.41
-        y=.742+.017*sin(i*.91+j*.24)*sin(pi*j/nz)-.13*max(0,(abs(x)-.85)/.145)**1.5-.125*max(0,(z-.94)/.17)**1.5
+    xs=sorted(set((i/nx-.5)*1.99 for i in range(nx+1))|{-.93,.93})
+    zs=sorted(set(-.30+j/nz*1.41 for j in range(nz+1))|{1.08})
+    def p(i,j,under=False):
+        x=xs[i];z=zs[j]
+        u=(x/.1+9.95)*nx/19.9;v=(z+.30)*nz/1.41
+        # 0.749m minimum en tout point du plateau avant épaisseur.
+        base=.761+.012*sin(u*.91+v*.24)*sin(pi*v/nz)
+        side=max(0,(abs(x)-.93)/.065);foot=max(0,(z-1.08)/.03)
+        # Le drapé ne commence qu'après les limites effectives. Max au coin
+        # au lieu de sommer deux chutes, pour ne pas traverser le cadre.
+        drape=max(side,foot)
+        y=base-.105*drape**1.4
+        # Dessous en appui sur mattress top (1 mm de contact voulu),
+        # puis fondu vers 8 mm seulement une fois hors de son bord.
+        if under:y-=.008+(base-.008-.729)*(1-min(1,drape))
         return x,y,z
-    for i in range(nx):
-        for j in range(nz):
+    for i in range(len(xs)-1):
+        for j in range(len(zs)-1):
             col=VERT if ((i+2*j)//7)%3 else OMBRE
-            if (i<2 or i>=nx-2 or j>=nz-2):col=LIN
-            m.face([p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],melange(col,.96+.04*sin(i*.31+j*.40)),ÉTOFFE)
-    for i in (0,nx):m.courbe([p(i,j)for j in range(nz+1)],.007,LIN,ÉTOFFE,8,lisser=True)
-    m.courbe([p(i,nz)for i in range(nx+1)],.007,LIN,ÉTOFFE,8,lisser=True)
+            if (i<2 or i>=len(xs)-3 or j>=len(zs)-3):col=LIN
+            col=melange(col,.96+.04*sin(i*.31+j*.40))
+            m.face([p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],col,ÉTOFFE)
+            m.face([p(i,j,True),p(i+1,j,True),p(i+1,j+1,True),p(i,j+1,True)],melange(col,.91),ÉTOFFE)
+    # Chant fermé, bord surpiqué aux deux longs côtés et au pied.
+    edges=[[(0,j) for j in range(len(zs)-1,-1,-1)],[(i,0) for i in range(len(xs))],[(len(xs)-1,j) for j in range(len(zs))],[(i,len(zs)-1) for i in range(len(xs)-1,-1,-1)]]
+    for edge in edges:
+        for a,b in zip(edge,edge[1:]):m.face([p(*b),p(*b,True),p(*a,True),p(*a)],LIN,ÉTOFFE)
+    for i in (0,len(xs)-1):m.courbe([p(i,j) for j in range(len(zs))],.007,LIN,ÉTOFFE,8,lisser=True)
+    m.courbe([p(i,len(zs)-1) for i in range(len(xs))],.007,LIN,ÉTOFFE,8,lisser=True)
     for x in (-.45,.45):
         ell(m,(x,.78,-.67),(.39,.115,.26),CREME,ÉTOFFE,n=32,k=18)
     # Coussin rectangulaire moelleux plus petit, au pied latéral.
