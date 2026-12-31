@@ -240,12 +240,19 @@ func capture(nom:String) -> void:
 # Attendre leur disparition naturelle, sans déplacer le joueur ni effacer le HUD.
 func capture_marche(nom:String) -> void:
 	if not images: return
-	var delai:=Engine.physics_ticks_per_second*8
-	while delai>0 and (m.hud.temps>0. or m.hud.depuis>0.):
+	# Le titre de station est recalculé toutes les .39 s dans horunka.gd.
+	# Une minuterie déjà nulle au moment d'arrêter la marche ne suffit donc pas :
+	# exiger .75 s de calme consécutif couvre la localisation et le redessin (.066 s).
+	var minimum:=ceili(Engine.physics_ticks_per_second*.75)
+	var delai:=Engine.physics_ticks_per_second*10
+	var calme:=0
+	while delai>0 and calme<minimum:
 		await physics_frame
+		calme=calme+1 if m.hud.temps<=0. and m.hud.depuis<=0. else 0
 		delai-=1
-	controle(m.hud.temps<=0. and m.hud.depuis<=0.,"extinction des avis avant "+nom)
+	controle(calme>=minimum,"extinction stable des avis avant "+nom)
 	await capture(nom)
+	controle(m.hud.temps<=0. and m.hud.depuis<=0.,"titre et avis absents au rendu "+nom)
 
 func touche(code:Key,unicode:=0) -> void:
 	var e:=InputEventKey.new()
