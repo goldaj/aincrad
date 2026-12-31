@@ -800,10 +800,18 @@
           "refs_sha256": "2abc073acc5037a798ef58b09e19b9f5b7f0f915177b41d4c31d060c83a2d708",
           "source_ref": "refs/heads/dot/interieurs001-residentiel-10",
           "utc_ns": 1798747843575856300
+        },
+        {
+          "nonce": "f94fb611a5174f35af2ab5e26511932d",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "abf5a45c3a124bffa43e6e3dff021e98718d352b",
+          "reason": "Reprise historique V4: plan/Appuis exacts, supports structures et plaques mesur\u00e9s; 36/42 payloads exacts, prevol 263 temoins independants et 25 caps/117 bords/24 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
+          "utc_ns": 1798749037590976000
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "ac399a129be7faa7f88cf5b64d0cf81ee58e7cca",
+      "pin": "abf5a45c3a124bffa43e6e3dff021e98718d352b",
       "status": "candidate"
     },
     "e00043": {
