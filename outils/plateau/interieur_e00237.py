@@ -413,10 +413,36 @@ def armature_repas(m):
             for dx in (-.21,.21):
                 m.poutre((x+dx,.44,z+s*.22),(x+dx,1.02,z+s*.26),.072,BRUN,BOIS)
             m.taille_douce((x,.93,z+s*.25),(.48,.16,.07),BOISF,BOIS,k=0,coupe=.022)
-    for x in (-.63,.63):
-        for z in (-.30,.30):
-            pose_sur(m,x,.91,z,0,bol_relais,("bec4bd",.135,.071),.91)
-            ell(m,(x+.18,.948,z),(.063,.036,.055),"b99661",GRÈS,n=20,k=12)
+    # Deux portions de soupe (légumes et herbes), un bol de fruits secs et
+    # une assiette plus basse de fromage, pain partagé sur planche distincte.
+    for i,(x,z) in enumerate(((-.63,-.30),(.63,-.30),(-.63,.30),(.63,.30))):
+        rr,hh,ton=((.137,.077,"bec4bd"),(.143,.082,"b3a68e"),(.119,.058,"829e9d"),(.152,.042,CREME))[i]
+        pose_sur(m,x,.91,z,0,bol_relais,(ton,rr,hh),.91)
+        if i<2:
+            y=.91+.047;r=rr*.66
+            ell(m,(x,y,z),(r,.033,r),"b28960" if i==0 else "79976d",GRÈS,n=32,k=16)
+            for k in range(7):
+                a=k*tau/7+.22*i;d=r*(.45+.16*sin(k*2.7));yy=y+.033*sqrt(max(0,1-(d/r)**2))
+                ell(m,(x+d*cos(a),yy-.004,z+d*sin(a)),(.017,.010,.013),(ROUILLE,LIN,VERT)[k%3],GRÈS,n=16,k=10)
+        elif i==2:
+            # Petits fruits secs sur fond du bol, volumes non sphériques assortis.
+            for k in range(5):
+                a=k*tau/5;d=.038;ell(m,(x+d*cos(a),.943,z+d*sin(a)),(.025,.019,.022),("96815c","a26b4c","c7ad71")[k%3],GRÈS,n=18,k=11)
+        else:
+            # Trois morceaux à coupes anguleuses sur fond de l'assiette.
+            for k in range(3):
+                u=x+(-.055+k*.055)
+                m.taille_douce((u,.9395,z+.016*cos(k)),(.043,.029,.064),"d0b779",GRÈS,k=0,coupe=.008)
+        # Cuillère en bois, pose latérale hors du diamètre du bol.
+        sx=x+(.19 if x>0 else -.19);sg=1 if z>0 else -1
+        m.courbe([(sx,.921,z+sg*.035),(sx,.921,z+sg*.12),(sx,.921,z+sg*.21)],.010,BRUN,BOIS,10,lisser=True)
+        ell(m,(sx,.920,z+sg*.24),(.026,.010,.039),BOISF,BOIS,n=20,k=12)
+    m.taille_douce((-.87,.923,.0),(.38,.026,.29),BRUN,BOIS,k=0,coupe=.020)
+    ell(m,(-.92,.963,0),(.13,.027,.090),"ad8656",GRÈS,n=24,k=14)
+    for j in range(2):m.taille_douce((-.75+j*.06,.945,.028),(.052,.018,.13),"c8a772",GRÈS,k=2,coupe=.008)
+    # Linge de table d'usage, ourlet différent de la couverture et sacoche absente.
+    m.taille_douce((.93,.924,0),(.34,.028,.25),LIN,ÉTOFFE,k=0,coupe=.010)
+    m.poutre((.78,.942,.10),(1.08,.942,.10),.004,INDIGO,ÉTOFFE)
     pose_sur(m,0,.91,.01,0,cruche_relais,(),.91)
 
 def bol_relais(m,ton,r,h):
@@ -439,19 +465,33 @@ def couche_relais(m):
         m.taille_douce((x,1.01,-.989),(.51,.52,.034),OMBRE,BOIS,k=1,coupe=.026)
         m.courbe([(x-.19,.85,-.964),(x,.99,-.952),(x+.19,.85,-.964)],.012,OR,BOIS,10,lisser=True)
     m.courbe([(-.95,1.29,-1.06),(-.65,1.46,-1.06),(0,1.50,-1.06),(.65,1.46,-1.06),(.95,1.29,-1.06)],.061,BOISF,BOIS,12,lisser=True)
-    # Drapé bordé légèrement bombé, retombées latérales et au pied.
+    # Couverture de laine de relais, relief long ondulé (pas damier plat),
+    # couture fermée et retombée uniquement au-delà du vrai matelas .730m.
     nx,nz=28,28
-    def p(i,j):
-        x=(i/nx-.5)*2.02;z=-.25+j/nz*1.38
-        y=.753+.012*sin(i*1.2)*sin(pi*j/nz)-.14*max(0,(abs(x)-.85)/.16)**1.5-.11*max(0,(z-.95)/.18)**1.7
-        return (x,y,z)
-    for i in range(nx):
-        for j in range(nz):
-            col=OMBRE if ((i//4+j//6)%2)==0 else INDIGO
-            if i<2 or i>=nx-2 or j>=nz-2:col=LIN
-            m.face([p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],melange(col,.95+.05*sin(i*.27+j*.31)),ÉTOFFE)
-    for i in (0,nx):m.courbe([p(i,j)for j in range(nz+1)],.007,LIN,ÉTOFFE,8,lisser=True)
-    m.courbe([p(i,nz)for i in range(nx+1)],.007,LIN,ÉTOFFE,8,lisser=True)
+    xs=sorted(set((i/nx-.5)*2.02 for i in range(nx+1))|{-.955,.955})
+    zs=sorted(set(-.25+j/nz*1.38 for j in range(nz+1))|{1.095})
+    def p(i,j,under=False):
+        x=xs[i];z=zs[j];u=(x+1.01)/2.02;v=(z+.25)/1.38
+        base=.767+.013*sin(5*tau*u+1.8*v)*sin(pi*v)+.005*sin(3*pi*v+.6*u)
+        side=max(0,(abs(x)-.955)/.055);foot=max(0,(z-1.095)/.035)
+        drape=max(side,foot);y=base-.105*drape**1.4
+        if under:y-=.008+(base-.008-.729)*(1-min(1,drape))
+        return x,y,z
+    for i in range(len(xs)-1):
+        for j in range(len(zs)-1):
+            v=(zs[j]+zs[j+1])*.5
+            col=INDIGO if int((v+.25)*6)%3==1 else OMBRE
+            if i<2 or i>=len(xs)-3 or j>=len(zs)-3:col=LIN
+            else:
+                if j%7==2:col=melange(INDIGO,1.10)
+            col=melange(col,.97+.035*sin(i*.27+j*.31))
+            m.face([p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],col,ÉTOFFE)
+            m.face([p(i,j,True),p(i+1,j,True),p(i+1,j+1,True),p(i,j+1,True)],melange(col,.92),ÉTOFFE)
+    edges=[[(0,j) for j in range(len(zs))],[(i,0) for i in range(len(xs)-1,-1,-1)],[(len(xs)-1,j) for j in range(len(zs)-1,-1,-1)],[(i,len(zs)-1) for i in range(len(xs))]]
+    for edge in edges:
+        for a,b in zip(edge,edge[1:]):m.face([p(*a),p(*a,True),p(*b,True),p(*b)],LIN,ÉTOFFE)
+    for i in (0,len(xs)-1):m.courbe([p(i,j) for j in range(len(zs))],.007,LIN,ÉTOFFE,8,lisser=True)
+    m.courbe([p(i,len(zs)-1) for i in range(len(xs))],.007,LIN,ÉTOFFE,8,lisser=True)
     for x in (-.46,.46):ell(m,(x,.78,-.66),(.39,.115,.25),CREME,ÉTOFFE,n=34,k=18)
 
 def lampe_relais(m):
@@ -461,12 +501,62 @@ def lampe_relais(m):
         a=j*tau/4
         m.courbe([(.134*cos(a),.24,.134*sin(a)),(.077*cos(a),.413,.077*sin(a))],.006,BRUN,BOIS,8,lisser=True)
 
+def carnet_gardien_prive(m):
+    # Petit journal domestique offert, couverture reliée avec aigle abstrait
+    # et tranche de papier visible, distinct du courrier cacheté professionnel.
+    w,l,t=.26,.22,.043
+    m.taille_douce((0,.007,0),(w,.014,l),CUIR,BOIS,k=0,coupe=.008)
+    m.taille_douce((.008,.014+t/2,0),(w-.034,t,l-.025),CREME,BOIS,k=0,coupe=.009)
+    for i in range(5):
+        y=.019+i*t/5;m.bloc((w*.5-.007,y,0),(.002,.002,l-.039),melange(LIN,.86+.04*cos(i)),BOIS)
+        m.bloc((.008,y,l*.5-.011),(w-.048,.002,.003),melange(LIN,.88+.04*sin(i)),BOIS)
+    m.taille_douce((0,.014+t+.007,0),(w,.014,l),OMBRE,BOIS,k=0,coupe=.009)
+    m.taille_douce((-w*.5+.011,.014+t/2,0),(.031,.014+t+.014,l),NOYER,BOIS,k=2,coupe=.010)
+    yy=.014+t+.015
+    m.courbe([(-.085,yy,.045),(-.042,yy,.01),(0,yy,-.024),(.042,yy,.01),(.085,yy,.045)],.003,OR,LAITON,8,lisser=True)
+    m.courbe([(-.038,yy,.027),(0,yy,.049),(.038,yy,.027)],.0025,OR,LAITON,7,lisser=True)
+    m.bloc((.042,.021,l*.5+.011),(.016,.006,.035),ROUILLE,ÉTOFFE)
+
+def panier_linge_prive(m):
+    # Petite corbeille de linge, trame en spirale et vraie anse incurvée.
+    tour(m,(0,0,0),[(0,.13),(.017,.155),(.11,.18),(.21,.195),(.235,.191),(.237,.179),(.22,.176),(.03,.140),(.025,.12)],"9b825d",BOIS,40,boucher=True,nuance=.045)
+    for k in range(7):
+        y=.025+k*.03;r=.154+.04*y/.21
+        m.courbe([(r*cos(i*tau/48),y+.008*sin(12*i*tau/48+k),r*sin(i*tau/48)) for i in range(49)],.008,"ad9370",BOIS,8,cap=False,lisser=True)
+    m.courbe([(-.174+.348*i/28,.226+.2384871311187744*sin(pi*i/28),0)for i in range(29)],.019,"b29b6c",BOIS,12,lisser=True)
+    # Rouleau de linge posé à fond et pli qui dépasse peu du panier.
+    m.taille_douce((.015,.15,.025),(.22,.21,.23),LIN,ÉTOFFE,k=0,coupe=.045)
+    m.courbe([(-.10,.25,.10),(-.04,.26,.12),(.02,.255,.12),(.11,.24,.085)],.009,OMBRE,ÉTOFFE,8,lisser=True)
+
+def patere_privee(m):
+    # Vêtement de repos suspendu au mur, usage domestique mais pas costume
+    # iconique ni équipement de guichet. Une seule pièce, patères libres.
+    m.taille_douce((0,.93,.025),(1.18,.19,.05),NOYER,BOIS,k=0,coupe=.014)
+    for x in (-.43,-.03,.39):
+        m.fut((x,.94,.045),(x,.94,.13),.033,.024,BOISF,BOIS,18)
+        ell(m,(x,.94,.14),(.033,.035,.021),OR,LAITON,n=18,k=12)
+    # Écharpe pliée en plis verticaux, s'appuie sur le crochet gauche;
+    # petites vagues de tissu sans épaisseur artificiellement gonflée.
+    nu,nv=12,23
+    def p(i,j):
+        u=i/nu;v=j/nv;x=-.43+(u-.5)*(.31+.11*v)+.055*sin(pi*v)
+        y=.96-.71*v+.018*sin(u*3*pi)*v
+        z=.09+.054*sin(pi*u)+.014*sin(u*4*pi+v*1.5)
+        return x,y,z
+    for i in range(nu):
+        for j in range(nv):
+            col=ROUILLE if i not in (0,nu-1) else LIN
+            m.face([p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)],melange(col,.96+.04*cos(i*.9)),ÉTOFFE)
+    for i in (0,nu):m.courbe([p(i,j) for j in range(nv+1)],.005,LIN,ÉTOFFE,8,lisser=True)
+    m.courbe([p(i,nv) for i in range(nu+1)],.006,LIN,ÉTOFFE,8,lisser=True)
+    for i in range(nu+1):
+        x,y,z=p(i,nv);m.poutre((x,y,z),(x+.003*sin(i),y-.036,z),.004,LIN,ÉTOFFE)
 def chevet_relais(m):
     bureau(m,.92,.72,.74,BRUN)
     m.taille_douce((0,.54,.331),(.79,.28,.085),OMBRE,BOIS,k=0,coupe=.02)
     m.courbe([(-.11,.54,.39),(-.06,.49,.42),(.06,.49,.42),(.11,.54,.39)],.014,OR,LAITON,10,lisser=True)
     pose_sur(m,-.18,.74,.02,0,lampe_relais,(),.74)
-    pose_sur(m,.18,.74,.04,.16,enveloppe_papier,(.30,.21,CREME,True),.74)
+    pose_sur(m,.18,.74,.04,.16,carnet_gardien_prive,(),.74)
 
 def coffre_relais(m):
     for x in (-.65,.65):
@@ -480,10 +570,17 @@ def coffre_relais(m):
             m.bloc((x,.42,z),(.09,.52,.032),CUIR,BOIS)
         m.bloc((x,.84,0),(.09,.025,.75),CUIR,BOIS)
     m.courbe([(-.18,.48,.42),(-.12,.36,.46),(.12,.36,.46),(.18,.48,.42)],.025,OR,LAITON,12,lisser=True)
-    pose_sur(m,-.39,.853,.0,.07,sacoche,(.44,.38,.22,"8f7257"),.83)
-    for j in range(3):
-        m.taille_douce((.38,.858+j*.033,.0),(.57,.043,.41),OMBRE if j==1 else LIN,ÉTOFFE,k=0,coupe=.018)
-        m.poutre((.13,.86+j*.033,.207),(.64,.86+j*.033,.207),.004,INDIGO,ÉTOFFE)
+    pose_sur(m,-.39,.83,.0,.07,panier_linge_prive,(),.83)
+    # Rouleau de linge du logement, vraie forme et spirale sur les bouts.
+    m.fut((.13,.921,0),(.63,.921,0),.091,.091,LIN,ÉTOFFE,36)
+    for side in (-1,1):
+        u=.38+side*.252
+        pts=[(u,.921+.084*i/72*cos(i*4*pi/72),.084*i/72*sin(i*4*pi/72)) for i in range(73)]
+        m.courbe(pts,.0032,OMBRE,ÉTOFFE,8,lisser=True)
+    for u in (.24,.52):
+        for i in range(36):
+            a=i*tau/36;b=(i+1)*tau/36
+            m.face([(u-.021,.921+.093*cos(a),.093*sin(a)),(u+.021,.921+.093*cos(a),.093*sin(a)),(u+.021,.921+.093*cos(b),.093*sin(b)),(u-.021,.921+.093*cos(b),.093*sin(b))],INDIGO,ÉTOFFE)
 
 def tapis_relais(m,x,y,z,w,l,ton=OMBRE):
     m.bloc((x,y+.015,z),(w,.03,l),ton,ÉTOFFE)
@@ -638,6 +735,15 @@ def construire():
     # Séparation haute entre colombier et habitation, porte large et passage
     # de communication en façade. L'escalier reste accessible des deux côtés.
     mur(d,-1.52,-4.75,5.14,U-.22,y=H,a=pi/2,cloison=True,ep=.19,ton="d0cfc0",bois=OMBRE,lambris=.88,baies=[huis(.13,1.82,2.25,modele="Communication")])
+    # Joint de chaux supérieur : gap export V5 Pans=7.595301628 et sous-face
+    # plafond=7.663301468 (68 mm). Fermer seulement le vide visuel avec
+    # recouvrement local de 5 mm, hors volume du joueur. Appuis/exterieurs
+    # et plafond d'origine inchangés ; la collision de plafond existe déjà.
+    bot=H+U-.225;top=H+U-.147;cy=(bot+top)/2;ht=top-bot
+    m=d.lot("Pans")
+    for zz in (R,F):m.bloc((0,cy,zz),(2*B,ht,.20),"ded6c4",CHAUX)
+    for xx in (-B,B):m.bloc((xx,cy,(R+F)/2),(.20,ht,R-F),"ded6c4",CHAUX)
+    m.bloc((-1.52,cy,-4.75),(.19,ht,5.14),"d0cfc0",CHAUX)
     volumes={}
     def meuble(n,xyz,a,f,station,*args):
         d.serie(n,xyz,a,f,*args);x,y,z=xyz;vertices=d.lots["Serie"+n].sommets;c,s=cos(a),sin(a)
@@ -664,6 +770,7 @@ def construire():
     meuble("RepasRelais",(1.30,H,-3.14),0,armature_repas,("Repas",3.05,-3.14))
     meuble("ReserveGraines",(-8.04,H,-9.77),0,reserve_graines,("Graines",-8.04,-8.55))
     meuble("BureauGardien",(1.16,H,-6.61),0,bureau_gardien,("Carnet",1.16,-5.39))
+    with d.lot("PateresPrivees").repere(10.53,H+1.12,-5.43,pi/2):patere_privee(d.lot("PateresPrivees"))
     tapis_relais(d.lot("TapisLogis"),4.68,H,-4.14,1.00,2.40,OMBRE)
     tapis_relais(d.lot("TapisRepas"),1.30,H,-3.14,3.04,3.25,OMBRE)
     for x,z,e in ((-3.82,-3.18,1.68),(-8.52,-4.25,1.35),(6.43,-2.62,1.32),(4.30,-5.75,1.50),(0,-5.60,1.55),(-7.20,-6.30,1.39),(8.50,-6.48,1.31)):
