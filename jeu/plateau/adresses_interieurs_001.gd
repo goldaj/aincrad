@@ -13,10 +13,14 @@ static func cle_cellule(q:Vector2) -> Vector2i:
 	return Vector2i(floori(q.x/MAILLE),floori(q.y/MAILLE))
 
 static func identifiant(cle:String) -> int:
-	if cle.length()!=6 or not cle.substr(1).is_valid_int(): return -1
+	# Les E sont des dessins numérotés à 5 chiffres à partir de 1.
+	# Rues et logettes emploient l'index d'implantation à 4 chiffres et zéro admis.
 	var famille:=["e","r","l"].find(cle.left(1))
+	if famille<0: return -1
+	var largeur:=5 if famille==0 else 4
+	if cle.length()!=largeur+1 or not cle.substr(1).is_valid_int(): return -1
 	var q:=int(cle.substr(1))
-	if famille<0 or q<=0 or q>=100000 or str(q).pad_zeros(5)!=cle.substr(1): return -1
+	if q<(1 if famille==0 else 0) or q>=100000 or str(q).pad_zeros(largeur)!=cle.substr(1): return -1
 	return (famille+1)*100000+q
 
 static func lire_index() -> Dictionary:
