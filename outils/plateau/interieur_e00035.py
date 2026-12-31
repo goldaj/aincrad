@@ -47,21 +47,22 @@ def lantern(m,r=.22,h=.51,k=0):
         m.face([p(a,h*.74,r),p(b,h*.74,r),p(b,h*.94,r*.47),p(a,h*.94,r*.47)],NOIR,FER)
     m.fut((0,h*.94,0),(0,h,0),r*.45,r*.40,NOIR,FER,12)
     cercle(m,(0,h+.075,0),(1,0,0),(0,1,0),.075,.013,LAIT,LAITON,16)
-def chassis(m,w=2.8,h=2.48,d=.70):
+def chassis(m,w=2.8,h=2.48,d=.70,top_raise=0.):
     for x in (-w/2+.11,w/2-.11):
         m.taille_douce((x,h*.5,0),(.18,h,d),CHENE,BOIS,coupe=.033)
     m.bloc((0,h*.54,-d*.46),(w-.20,h*.88,.06),NOIR,BOIS)
-    for y in (.22,.96,1.71,h-.10):
+    for y in (.22,.96,1.71,h-.10+top_raise):
         m.taille_douce((0,y,0),(w,.10,d),CHENE,BOIS,coupe=.020)
         m.bloc((0,y-.04,d*.49),(w-.05,.054,.03),LAIT,LAITON)
 def armoire_vases(m):
-    chassis(m)
-    for row,y in enumerate((.28,1.02,1.77)):
+    # Preserve the tall vases: move top board and its fascia together 18mm for clearance.
+    chassis(m,top_raise=.018)
+    for row,y in enumerate((.259,.999,1.749)):
         for j in range(4):
             with m.repere((j-1.5)*.62,y,0,.21*(j-row)):vase(m,.16+.026*((j+row)%3),.47+.09*((j+row)%2),j+row*2)
 def armoire_lanternes(m):
     chassis(m,2.52,2.48,.72)
-    for row,y in enumerate((.28,1.02,1.77)):
+    for row,y in enumerate((.263,1.003,1.753)):
         for j in range(3):
             with m.repere((j-1)*.70,y,0,.21*(j-row)):lantern(m,.22,.48+.04*((j+row)%2),j+row*2)
 def vitrail(m,r=.72,k=0):
@@ -82,26 +83,26 @@ def vitrail(m,r=.72,k=0):
 def ilot_prismes(m):
     for x in (-1.20,1.20):
         for z in (-.43,.43):
-            m.poutre((x,.025,z),(x*.95,.87,z*.92),.14,CHENE,BOIS)
+            m.poutre((x,.006,z),(x*.95,.87,z*.92),.14,CHENE,BOIS)
         m.poutre((x,.28,-.45),(x,.28,.45),.10,NOIR,BOIS)
     m.taille_douce((0,.91,0),(3.04,.16,1.22),CHENE,BOIS,coupe=.11)
     m.taille_douce((0,1.004,0),(2.87,.032,1.04),JADE,ÉTOFFE,coupe=.085)
     for j in range(4):
         x=(j-1.5)*.66
-        with m.repere(x,1.026,-.10,.17*j):vase(m,.19,.42+.11*(j%2),j+1)
+        with m.repere(x,1.009,-.10,.17*j):vase(m,.19,.42+.11*(j%2),j+1)
     for j in range(3):
         x=(j-1)*.80
         m.bloc((x,.34,0),(.66,.09,.75),CHENE,BOIS)
-        with m.repere(x,.39,0,.10*j):lantern(m,.21,.42,j)
+        with m.repere(x,.378,0,.10*j):lantern(m,.21,.42,j)
 def chevalet_vitrail(m):
     for x in (-.76,.76):
-        m.poutre((x,.025,.40),(x*.72,2.21,-.08),.10,CHENE,BOIS)
-        m.poutre((x,.025,-.40),(x*.72,2.21,-.08),.10,CHENE,BOIS)
+        m.poutre((x,.010,.40),(x*.72,2.21,-.08),.10,CHENE,BOIS)
+        m.poutre((x,.010,-.40),(x*.72,2.21,-.08),.10,CHENE,BOIS)
     m.poutre((-.72,1.03,.22),(.72,1.03,.22),.14,CHENE,BOIS)
     with m.repere(0,1.67,.24):vitrail(m,.70,2)
     m.bloc((0,.36,0),(1.60,.085,.67),CHENE,BOIS)
     for j in range(3):
-        with m.repere((j-1)*.44,.42,0,.13*j):lantern(m,.15,.37,j+2)
+        with m.repere((j-1)*.44,.3955,0,.13*j):lantern(m,.15,.37,j+2)
 def banc_repos(m):
     for x in (-.81,.81):
         for z in (-.33,.33):m.taille_douce((x,.27,z),(.14,.54,.14),CHENE,BOIS,coupe=.022)
@@ -114,9 +115,9 @@ def table_nuancier(m):
     m.taille_douce((0,.85,0),(2.48,.14,1.00),CHENE,BOIS,coupe=.04)
     for i in range(6):
         x=(i-2.5)*.34
-        m.taille_douce((x,.96,.20),(.29,.067,.25),COULEURS[i],ÉMAIL,coupe=.025)
-    with m.repere(-.65,.93,-.20,.38):lantern(m,.18,.36,3)
-    with m.repere(.62,.93,-.20,-.26):vase(m,.18,.48,1)
+        m.taille_douce((x,.9525,.20),(.29,.067,.25),COULEURS[i],ÉMAIL,coupe=.025)
+    with m.repere(-.65,.913,-.20,.38):lantern(m,.18,.36,3)
+    with m.repere(.62,.909,-.20,-.26):vase(m,.18,.48,1)
     m.bloc((0,.31,0),(2.15,.095,.72),CHENE,BOIS)
     for i in range(3):m.taille_douce(((i-1)*.64,.49,0),(.55,.28,.56),NOIR,BOIS,coupe=.04)
 def four_decor(m):
@@ -176,6 +177,11 @@ def construire():
         mur(d,0,R,2*B,ht,y=y,a=pi,baies=baies(0,5,16.057599756,sx),ton=col,lambris=lambris,bois=CHENE)
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,16.057599756,sx),ton=col,lambris=lambris,bois=CHENE)
         for s,j in ((-1,3),(1,1)):mur(d,s*B,(F+R)/2,R-F,ht,y=y,a=s*pi/2,baies=baies(j,2,11.634758632,sz),ton=col,lambris=lambris,bois=CHENE)
+    # Local finish-only chaux caps close the measured upper wall/ceiling joint.
+    # Separate butt-jointed strips, preserve wall/baies, collision and roof geometry.
+    m=d.lot("Pans");low=H+U-.19-.002;high=H+U-.152+.005;ep=.244
+    for z in (F,R):m.bloc((0,(low+high)*.5,z),(2*B+ep,high-low,ep),"d4c7b7",CHAUX)
+    for x in (-B,B):m.bloc((x,(low+high)*.5,(F+R)*.5),(ep,high-low,R-F-ep),"d4c7b7",CHAUX)
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("9daca9","b9bbaf","b3a997","9fa9a7"),module=(.67,.67),joindre=.008)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-4.37,4.37,-8.92,1.61),teinte=CHENE,lames=("a6a18c","b5a68b","908c78","a79c86"))
@@ -203,7 +209,7 @@ def construire():
     tapis_aurore(d.lot("TapisAtelier"),-1.60,H,-3.28,3.03,2.53)
     tapis_aurore(d.lot("TapisLogis"),4.15,H,-3.04,1.25,2.75)
     for y,ceil,poses in ((0,H-.27,((-5.1,-3.20,1.45),(0,-3.21,1.57),(5.1,-3.16,1.45),(-3.43,-6.0,1.3),(3.43,-6.0,1.3),(0,-6.25,1.12))), (H,H+U-.25,((-3.21,-4.9,1.6),(-1.62,-3.23,1.44),(-1.7,-6.14,1.31),(3.7,-3.5,1.12),(5.3,-6.1,1.24)))):
-        for x,z,e in poses:suspension(d,x,z,ceil-.60,ceil,taille=.43,teinte="f8dfaa" if y else "e9eddf",niveau=e,rayon=5.0)
+        for x,z,e in poses:suspension(d,x,z,ceil-.60,ceil+(.098 if y else 0.),taille=.43,teinte="f8dfaa" if y else "e9eddf",niveau=e,rayon=5.0)
     d.vue("entree",(0,1.67,-1.50),(-3.70,1.45,-3.40),68)
     d.vue("vases",(-5.00,1.67,-3.15),(-6.48,1.45,-3.15),62)
     d.vue("lanternes",(5.00,1.67,-3.18),(6.48,1.43,-3.18),62)
