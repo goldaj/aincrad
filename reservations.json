@@ -2050,10 +2050,18 @@
           "pin": "6663aba370c81d0c7531e7627e97292b61f0187d",
           "reason": "V9 prevol exact, 23 vues CPU independantes favorables, QA native et artistique encore requises",
           "utc_ns": 1798738938033963900
+        },
+        {
+          "nonce": "2957fe07deea420ab62324807ff5c608",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "4688f63c86deaff0d92b7cab72a3181e13576fe6",
+          "reason": "V11 retouche ciblee des trois textiles, 10 paires CPU A/B independantes favorables, plan/Appuis exacts, QA native V11 requise",
+          "utc_ns": 1798741453436356500
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "6663aba370c81d0c7531e7627e97292b61f0187d",
+      "pin": "4688f63c86deaff0d92b7cab72a3181e13576fe6",
       "status": "candidate"
     },
     "e00827": {
