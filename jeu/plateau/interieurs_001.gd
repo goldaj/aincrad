@@ -275,6 +275,22 @@ static func lumiere(p:Node3D,q:Vector3) -> void:
 	p.lanterne.light_energy=(.257 if q.z< -23.1 else .813)*(1.-adaptation)
 	p.surface.set_shader_parameter("veille",1. if p.lanterne.visible else .0)
 
+# Les anciens plans proceduraux peuvent contenir le RGB lineaire de maillage.rgb
+# (puissance 2.2). Retrouver la teinte HTML 8 bits du contrat sRGB de l'atelier.
+# Une valeur invalide laisse la valeur locale existante; aucun changement aux chaines valides.
+static func couleur_eclairage(valeur:Variant, secours:Color) -> Color:
+	if typeof(valeur)==TYPE_STRING:
+		return Color(valeur) if Color.html_is_valid(valeur) else secours
+	if typeof(valeur)!=TYPE_ARRAY or not valeur.size() in [3,4]: return secours
+	var canaux:Array[int]=[]
+	for i in range(valeur.size()):
+		var composante:Variant=valeur[i]
+		if typeof(composante) not in [TYPE_INT,TYPE_FLOAT]: return secours
+		var v:float=float(composante)
+		if not is_finite(v) or v<0. or v>1.: return secours
+		canaux.append(roundi(255.*(pow(v,1./2.2) if i<3 else v)))
+	return Color8(canaux[0],canaux[1],canaux[2],canaux[3] if canaux.size()==4 else 255)
+
 static func ambiance(d:Dictionary) -> Environment:
 	var e:=Environment.new()
 	var froid:bool=d.ambiance in ["fer","douve"]
@@ -320,10 +336,12 @@ static func ambiance(d:Dictionary) -> Environment:
 		e.glow_intensity=.486
 		e.fog_density=.0029
 	# Le choix artistique d'un nouvel intérieur reste local à son plan.
-	var ton:Dictionary=d.get("eclairage",{})
-	if ton.has("fond") and Color.html_is_valid(ton.fond): e.background_color=Color(ton.fond)
-	if ton.has("ambiant") and Color.html_is_valid(ton.ambiant): e.ambient_light_color=Color(ton.ambiant)
-	if ton.has("brume") and Color.html_is_valid(ton.brume): e.fog_light_color=Color(ton.brume)
+	var ton_brut:Variant=d.get("eclairage",{})
+	if typeof(ton_brut)!=TYPE_DICTIONARY: return e
+	var ton:Dictionary=ton_brut
+	e.background_color=couleur_eclairage(ton.get("fond"),e.background_color)
+	e.ambient_light_color=couleur_eclairage(ton.get("ambiant"),e.ambient_light_color)
+	e.fog_light_color=couleur_eclairage(ton.get("brume"),e.fog_light_color)
 	if ton.has("energie"): e.ambient_light_energy=clampf(float(ton.energie),.1,1.2)
 	if ton.has("densite"): e.fog_density=clampf(float(ton.densite),.0,.03)
 	if ton.has("lueur"): e.glow_intensity=clampf(float(ton.lueur),.0,1.0)
