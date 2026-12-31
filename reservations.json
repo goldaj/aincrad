@@ -1247,11 +1247,19 @@
           "owner": "atelier-artisan",
           "reason": "Maison privee de deux aventuriers naturalistes, collection de mineraux, fossiles et coquilles de terrain, non canonique",
           "utc_ns": 1798724329567129900
+        },
+        {
+          "nonce": "ebcc2965075c43488624c1618b9dabb3",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
+          "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798725444013196900
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
+      "status": "candidate"
     },
     "e00197": {
       "history": [
