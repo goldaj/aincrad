@@ -77,7 +77,7 @@ Les images de référence examinées sont liées directement aux constats dans l
 | [AJ24](fairy-dance.md#aj24--relecture-locale-du-30-décembre-2026) | 143 instants 00:00–23:39 ; Arbre-Monde, cage, ciel orangé, espace circulaire et interface d'ALfheim puis monde réel ; aucun nouveau lieu du premier SAO | Relecture échantillonnée terminée ; suite AJ25. |
 | [AJ25](fairy-dance.md#aj25--relecture-locale-du-30-décembre-2026) | 143 instants 00:00–23:39 : monde réel, ALfheim, réapparition du Nouvel Aincrad et générique ; deux vues comparatives privées hors mesures | Relecture échantillonnée terminée ; contrôler les autres fichiers ou des séquences ciblées. |
 
-Dernier total agrégé au 31 décembre : **4 666 examens locaux hors reprise du stock (3 441 réguliers et fin de fenêtre + 1 225 ciblés)**, dont les 143 d'AJ16, 153 d'AJ17, 143 d'AJ18 et 143 d'AJ19 et 143 d'AJ20 et 143 d'AJ21 et 144 d'AJ22, ainsi que 143 d'AJ23 et 143 d'AJ24, 143 d'AJ25. Les **351 fichiers privés** comprennent 346 vues d'animé et 5 illustrations issues des exemplaires fournis (dont F2 p. 117 au 55ᵉ). Le journal et les dossiers d'épisode détaillent les autres fenêtres intermédiaires.
+Dernier total agrégé au 31 décembre : **4 685 examens locaux hors reprise du stock (3 441 réguliers et fin de fenêtre + 1 244 ciblés)**, dont les 143 d'AJ16, 153 d'AJ17, 143 d'AJ18 et 143 d'AJ19 et 143 d'AJ20 et 143 d'AJ21 et 144 d'AJ22, ainsi que 143 d'AJ23 et 143 d'AJ24, 143 d'AJ25. Les **351 fichiers privés** comprennent 346 vues d'animé et 5 illustrations issues des exemplaires fournis (dont F2 p. 117 au 55ᵉ). Le journal et les dossiers d'épisode détaillent les autres fenêtres intermédiaires.
 
 
 **SAOA14 · SAO Award 2014** — [Portail officiel](https://www.swordart-online.net/SAOA/) ([version anglaise](https://www.swordart-online.net/SAOA/en/), même publication) : la catégorie des décors nomme [Coral 22](../../etages/022.md), [Forêt de l'Égarement 35](../../etages/035.md), [Floria 47](../../etages/047.md), [montagne occidentale 55](../../etages/055.md), [Danac 59](../../etages/059.md) et [l'extérieur du château](../chateau.md), séparément des lieux ALO Arun et Arbre-Monde. Libellés japonais et anglais indexés ; accès direct non rendu, images non examinées. Attribution officielle, aucune nouvelle cote ni sélection d'image. Pour les futures comparaisons de cadrage 3D, s'appuyer sur les vues locales déjà référencées dans chaque fiche, non sur les miniatures non examinées de ce portail.
@@ -128,3 +128,6 @@ Dernier total agrégé au 31 décembre : **4 666 examens locaux hors reprise du 
 
 
 **31 décembre, AJ03** — [24 instants 07:01–07:47](03.md#contre-lecture-de-la-sortie-des-ruines-et-du-transfert--31-décembre-2026), 18 nouveaux ; blocs épars dans le 028, transfert axial distinct et filtre vert circonstanciel. Aucun fichier nouveau.
+
+
+**31 décembre, AJ06** — [24 instants 05:09–05:55](06.md#contre-lecture-de-la-transition-vers-la-colline--31-décembre-2026), 19 nouveaux : bancs 057 et coupe vers reliefs, cartouche et dalle 019. Pas de nouveau fichier privé.

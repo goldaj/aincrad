@@ -2567,3 +2567,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Lecteurs/conception** — [Villa Lante](../../etages/004.md) : comparaison hors canon de quatre photographies institutionnelles, eau axiale, niche ombragée et miroir d'eau vu à travers la végétation. Liens directement dans fiche 004, aucun nouveau lieu ni choix artistique. **2416 sources /2232 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Animation** — [AJ06 05:09–05:55](../visuel/06.md#contre-lecture-de-la-transition-vers-la-colline--31-décembre-2026),24 instants examinés dont19 nouveaux, continuité de la scène du banc, transition distincte 019 et relief sombre non assimilé au bord du château. **4 685 examens locaux (3 441 réguliers+1 244 ciblés),351 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
