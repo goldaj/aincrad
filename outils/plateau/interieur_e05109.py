@@ -588,7 +588,8 @@ def lit(m):
       m.taille_douce((x,.43,0),(.16,.20,1.95),CHENE,BOIS,k=2,coupe=.036)
     m.taille_douce((0,.57,0),(1.43,.14,2.02),CHENE,BOIS,k=2,coupe=.047)
     m.taille_douce((0,.75,0),(1.35,.22,1.94),LIN,ÉTOFFE,k=2,coupe=.075)
-    b=textile_drape(m,(0,.925,.23),1.57,1.45,VIN,ÉTOFFE,largeur_support=1.38,longueur_support=1.45,amplitude=.016,chute=.15,nx=23,nz=24,ep=.016,graine=5109)
+    # V6 : sous-face sur le haut du matelas à ~1 mm au creux le plus bas (pas de lévitation).
+    b=textile_drape(m,(0,.8982,.23),1.57,1.45,VIN,ÉTOFFE,largeur_support=1.38,longueur_support=1.45,amplitude=.016,chute=.15,nx=23,nz=24,ep=.016,graine=5109)
     for bord in b[1:]:m.courbe(bord,.004,ROSE,ÉTOFFE,8,lisser=True)
     with m.repere(0,.86,-.66):
       c=contour_galbe(.94,.40,exposant=3.0,n=48);r=coquille_galbee(m,c,[(0,.82,.83),(.03,1,1),(.12,.91,.89),(.19,.40,.48)],CREME,ÉTOFFE,lisser=True);fermer_dos(m,r[0],CREME,ÉTOFFE);fermer_dos(m,list(reversed(r[-1])),CREME,ÉTOFFE)
@@ -599,7 +600,7 @@ def lit(m):
     phase=_fin_random.Random(5109).uniform(0.,tau)
     def surface(x,z):
         zz=z-.23;tx=max(0.,abs(x)-1.38/2)/((1.57-1.38)/2);tz=max(0.,abs(zz)-1.45/2)/.00001
-        return .925+.016*(sin(x*16+zz*2+phase)+.35*sin(zz*12+x*5+phase))-.15*max(tx,tz)**1.35
+        return .8982+.016*(sin(x*16+zz*2+phase)+.35*sin(zz*12+x*5+phase))-.15*max(tx,tz)**1.35
     n=12;k=8
     def pt(i,j,upper):
         x=.035+i*.47/n;z=.54+j*.30/k
