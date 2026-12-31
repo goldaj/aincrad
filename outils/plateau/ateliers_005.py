@@ -28,6 +28,10 @@ SCENES_005 = {
     "auberge": "AubergeDeKarluin005",
     "banquet": "SalleDuBlink005",
     "chambre": "ChambreDuCouchant005",
+    "dais": "PortailDeKarluin005",
+    "loggias": "LoggiasDesQuatreAngles005",
+    "toiles": "ToilesEtCuirsDeKarluin005",
+    "fete": "LampionsDeLaGrandeRue005",
 }
 
 

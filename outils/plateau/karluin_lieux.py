@@ -133,6 +133,14 @@ def parcours(d):
         d["detours"][nom]=points
         d["sondes"][nom]=y
     ajouter("descente",59.5,d["voies"][0][:107])
+    for k,(u,v) in enumerate(((1,0),(0,1),(-1,0),(0,-1))):
+        def place(x,z):
+            return (640.+u*x-v*z,3730.+v*x+u*z)
+        ajouter("arcade%d"%k,19.721,[place(x,33.731) for x in (9.17,25.9,42.89)])
+        ajouter("toile%d"%k,19.729,[place(17.115,z) for z in (16.71,22.279,27.17)])
+        if k:
+            ajouter("retour%d"%k,19.774,[place(33.741,z) for z in (8.551,19.21,29.757)])
+            ajouter("cuir%d"%k,19.739,[place(x,13.868) for x in (18.942,23.117,28.021)])
     ajouter("porte_des_heures",28.,d["sentiers"][3])
     ajouter("courtine",20.,[(190,4211),(190,4131.24),(180.85,4131.24),
                             (180.85,4181),(199.15,4181),(199.15,4131.24),

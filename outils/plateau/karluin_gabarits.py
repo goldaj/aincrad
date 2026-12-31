@@ -122,6 +122,20 @@ def verifier():
             ("Fauteuil de droite",(339.338,.091,-4.882),(340.207,2.218,.97)),
             ("Montée",(329.166,.094,2.118),(329.958,2.209,7.358)),
         ],(0.,43.731,3800.))
+    # Les douze modules utilisent le même repère. La galerie doit laisser
+    # cette section libre jusque dans les joints entre les travées.
+    for cle in ("arcades","parements"):
+        eprouver(cle,pi/2,[
+            ("Allée couverte",(-5.,.077,1.121),(5.,2.317,3.41)),
+        ])
+    for cle in ("tissus","franges"):
+        eprouver(cle,pi/2,[
+            ("Sous la tente",(-.986,.092,-3.88),(.986,2.221,3.88)),
+        ])
+    for cle in ("etalages","boutiques"):
+        eprouver(cle,pi/2,[
+            ("Devant le comptoir",(-2.6,.062,-2.1),(2.6,2.208,-.78)),
+        ])
 
 
 if __name__=="__main__":
