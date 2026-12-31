@@ -508,6 +508,14 @@ def construire():
             if cote==0 and niveau==0:baies.append(huis(0,3.151444520,2.914969808,ferme=True,modele="PorteGardiens",couleur=NOYER))
             ox,oz,w,a=((0,R,2*B,pi),(B,(R+F)/2,R-F,pi/2),(0,F,2*B,0),(-B,(R+F)/2,R-F,-pi/2))[cote]
             mur(d,ox,oz,w,ht,y=y,a=a,baies=baies,ton=col,bois=NOYER,lambris=lambris,ep=.19)
+    # Fermer le joint visuel supérieur mesuré entre Pans (T+U-.21)
+    # et sous-face du plafond (T+U-.152) : vide de 58 mm. Même chaux
+    # et épaisseur .19, recouvrement local .005 m aux deux extrémités.
+    # Cap non jouable et non collisionnel, plafond physique déjà présent.
+    bot=T+U-.215;top=T+U-.147;cy=(bot+top)/2;ht=top-bot
+    m=d.lot("Pans")
+    for zz in (R,F):m.bloc((0,cy,zz),(2*B,ht,.19),"d8d0b6",CHAUX)
+    for xx in (-B,B):m.bloc((xx,cy,(R+F)/2),(.19,ht,R-F),"d8d0b6",CHAUX)
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("aab0a6","c0bbb0","9da49c","b5b9ab"),module=(.76,.66),joindre=.012)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.48,3.48,-11.05,1.62),teinte=BOISF,lames=("a89676","b09b7e","9e8d70","b7a688"),couvrir=False)
