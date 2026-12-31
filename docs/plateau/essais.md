@@ -2111,3 +2111,17 @@ Deux refus artistiques malgré premiers résultats moteur verts : conduite de l'
 Revue finale indépendante : 18/18 jour et 18/18 soir examinées, dont rapprochements de l'alambic, de la console et de la charpente. Dégagement visible, tuyau continu, détail des flacons et herbier, composition comparable à Horunka et E00003/E00004. Fenêtres opaques et apparence de liquides stylisée ; aucune prétention canonique ni verdict joueur, Ultra ou VR. Audit final `ok=true`, `issues=[]`, trois lots primaires agrégés distincts ; ce n'est pas une affirmation de différence de chaque petit objet. Contrôle inter-maisons E00002/E00003/E00004 : 3/3 paires de signatures primaires sans intersection, Jaccard maximal 0 selon la méthode de signature, et non une preuve qu’aucun détail commun n’existe.
 
 Manifeste `859208e87887b475b815b9292ff37bf603ba4aa6ff5d644207c373e3ce947b65`, revue `9eb6678348416ecf1e0621679f028fe2ee32c9731a3a0cb9475bfa3fbe105b1f`, audit `3913bb2582846efcc4e3d6a5f53c3dfe4793927423e33d292f8be7382016cf54`, rapport file QA `5a59ed5dcf52bfa410e3309ade3ce093cf6d01a0a2d79a6afd03a0a8da05e06f`. Preuves locales non publiées. Aucune maison n'a été validée par la file seule.
+
+## Cartes superposées et précontrôles des poses — 31 décembre 2026
+
+La première revue E00008 a constaté que la carte du niveau 0 affichait également une volée des niveaux supérieurs. Filtre désormais partagé par plan et mini-carte : afficher les volées qui touchent le niveau affiché, avec tolérance métrique pour l'appui, sans modifier les plans historiques ni les cartes non superposées. Album de tous les niveaux requis par la file QA ; compteur distinct de volées par niveau, rétablissement de la sélection. Aucun intérieur non validé n'entre dans ce changement du moteur.
+
+Fixture de volées : 26/26 (dont plans E00008/E00015/E00003, altitudes au niveau et +0,061 m), en-tête 68/68, tests de file 15/15, parse du banc exit 0. Régression d'accès et compteurs de niveaux sur les trois intérieurs validés, sans écran :
+
+| Adresse | Contrôles | Marche | SHA-256 journal |
+|---|---|---|---|
+| E00002 | 112/112 | 128,64 m | `82a3dd64c3f1a9c9292aa27776f4f40ba0cf773faf00e8c3600cfcfd2f244f1e` |
+| E00003 | 108/108 | 122,95 m | `f603e0f45a658137bc16458619ffb4115d81d48dc60ddb04364bb86e53387431` |
+| E00004 | 148/148 | 182,50 m | `cb4013f69b8a0bcc015aac934fed6c5f27825c11fe3850dd6938a5aa78638bc4` |
+
+Les nouvelles images de tous les niveaux doivent encore être revues pendant la prochaine QA graphique. Le banc de recette et les contrôles du moteur ne constituent pas une approbation automatique. Le [diagnostic des poses de série](../../outils/plateau/AUDIT_INTERIEURS_POSES.md) est complémentaire : 8/8 fixtures et reproduction des 2 285 traversées structure et 114 entre poses du témoin E00026 avant correction, zéro après dans le périmètre audité. Les joints et contacts voulus sont documentés et aucun zéro ne constitue une preuve globale. Le GLB de production n'est pas modifié par ce précontrôle.
