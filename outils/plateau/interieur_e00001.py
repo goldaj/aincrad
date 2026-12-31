@@ -64,6 +64,19 @@ class Maison(Interieur):
             self.plan["id"]=ID
 
 
+# Une croisee nue conserve le vitrage diffus, le cadre et les ferrures.
+# Les rideaux restent reserves aux emplacements libres de meubles.
+from charpente_logis import Baie as _Baie, croisee, point
+def croisee_nue(m,w,h,typ,ton,ep):
+    croisee(m,w,h,"vue",ton,ep)
+    m.bloc((0,0,-.049),(w,h,.019),"f4d18c",VITRE)
+class Baie(_Baie):
+    def poser(self,d,origine,a,ep):
+        if self.type!="journu":
+            return super().poser(d,origine,a,ep)
+        d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,
+            croisee_nue,self.w,self.h,self.type,self.couleur,ep)
+
 def vitres():
     # Cite10 : travées frontales 5, arrière 4, latérales 2. Les largeurs
     # résultent du corps de façade 16,64 ×10,24 redimensionné, pas des tuiles de toit.
@@ -85,6 +98,7 @@ def vitres():
                 # Quelques volets fermés ; les autres sont des carreaux diffus,
                 # car l'extérieur n'est volontairement pas chargé dans la carte.
                 typ="clos" if (i+40+cote*5+level*3)%11==3 else "jour"
+                if typ=="jour" and (level,cote,i) in {(0,0,4),(0,2,2),(0,2,3),(1,0,0)}: typ="journu"
                 model=f"{'Avant' if cote%2==0 else 'Pignon'}{level}{typ.capitalize()}"
                 blocs.setdefault(cote,[]).append(Baie(u,width,(1.937 if level==0 else 1.548)*sy,
                     height,typ,model,SAUGE if level==0 else INDIGO))
@@ -282,7 +296,7 @@ def tapis(d,x,z,w,l,y):
 
 def banquette(d):
     m=d.lot("BanquetteFenetre","Mobilier")
-    with place(d,m,6.25,-1.02,0,3.02,1.04,1.20,pi):
+    with place(d,m,6.25,-1.15,0,3.02,1.04,1.20,pi):
         for s in (-1,1):
             m.taille_douce((s*1.39,.53,0),(.24,1.06,1.03),NOYER,BOIS,coupe=.055)
             m.boule((s*1.39,1.12,-.36),(.12,.15,.12),OR,LAITON,14,8)
@@ -321,9 +335,9 @@ def lit_alcove(d,x,z,y,grand=True,a=0):
         m.bloc((0,.42,0),(w-.06,.19,prof-.04),"a08d77",ÉTOFFE)
         for j in range(7):
             u=w*((j+.5)/7-.5)*.92
-            m.boule((u,.57,.23),(w*.072,.13,prof*.357),INDIGO if grand else SAUGE,ÉTOFFE,18,8)
+            m.boule((u,.57,.33),(w*.072,.13,prof*.265),INDIGO if grand else SAUGE,ÉTOFFE,18,8)
         for s in (-1,1):
-            m.boule((s*w*.23,.66,-prof*.33),(w*.222,.17,.29),CIRE,ÉTOFFE,20,10)
+            m.boule((s*w*.23,.66,-prof*.27),(w*.222,.17,.29),CIRE,ÉTOFFE,20,10)
         m.bloc((0,.78,-prof*.46),(w+.11,.48,.12),SAUGE,BOIS)
         for s in (-1,1):
             rameau(m,s*w*.22,.83,-prof*.46+.07,True)
