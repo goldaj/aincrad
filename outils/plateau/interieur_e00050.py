@@ -247,7 +247,7 @@ def construire():
     meuble("EtagereSacs",(-6.22,H,-6.35),-pi/2,etagere_sacs,(2.90,2.60,.84),("Reserve equipe",-4.79,-6.35))
     meuble("CoffresPersonnels",(-2.01,H,-6.53),0,coffres_personnels,(2.25,.80,.66),("Coffres privees",-2.01,-5.46))
     meuble("TableRepas",(2.12,H,-4.15),0,table_repas,(2.16,1.13,1.03),("Repas",2.12,-2.99))
-    meuble("BancReposBleu",(2.12,H,-5.69),0,banc_repos,(1.90,1.22,.81),("Salon",2.12,-4.97),0)
+    meuble("BancReposBleu",(2.12,H,-5.69),0,banc_repos,(1.90,1.22,.81),("Salon",.77,-5.02),0)
     meuble("CoffresPersonnels",(6.24,H,-6.55),pi/2,coffres_personnels,(2.25,.80,.66),("Paquets",4.98,-6.55))
     meuble("Tabouret",(3.75,H,-4.45),0,tabouret,(.60,.65,.60),("Troisieme siege",4.65,-4.45))
     m=d.lot("TapisHaut");tapis(m,-4.53,H,-3.16,1.15,2.74);tapis(m,4.36,H,-3.10,1.15,2.74,ROUGE);tapis(m,2.12,H,-4.15,2.81,3.08,VERT)
