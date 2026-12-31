@@ -84,11 +84,36 @@ def architecture(d):
         for xw in (-2.70,2.70):
             mur(d,xw,-3.18,5.98,ht-.29,y=y,a=pi/2,cloison=True,ep=.17,bois=MAUVE if xw<0 else CHARBON,lambris=.80,
                 baies=[huis(.27,1.91,2.38,modele=f"Alcove{n}{int(xw>0)}")])
+    # Reprise historique : fermer uniquement les bords visuels mesurés.
+    # Les surfaces Appuis, le pavage et les rectangles pièce existants restent exacts.
+    for niveau in (H,U,U+H2):
+        haut=niveau==U+H2
+        m=d.lot("Solives","Charpente") if haut else d.lot("Sols")
+        bas=niveau-(.181 if haut else .307)
+        dessus=niveau-(.023 if haut else .004)
+        for signe in (-1,1):
+            xx=signe*(W/2-.228)
+            m.bloc((xx,(bas+dessus)/2,(Z1-.043+Z0-.007)/2),(.066,dessus-bas,Z0-Z1+.036),BRUN,BOIS)
+        # 1 mm stagger prevents a coplanar strip end at the intentional corner contact.
+        m.bloc(((X0+X1)/2,(bas+dessus)/2+.003,Z1-.0105),(X1-X0+.002,dessus-bas,.066),BRUN,BOIS)
+    m=d.lot("Solives","Charpente")
+    for h,z0,z1,portee in ((H-.31,ZA+E+.15,Z0,1.92),(U-.30,ZB+E+.15,Z0,1.88),(U+H2-.18,Z1,Z0,1.70)):
+        n=max(1,round((z1-z0)/portee))
+        for i in range(n):
+            z=z0+(i+.5)*(z1-z0)/n
+            for signe in (-1,1):
+                m.bloc((signe*(W/2-.224),h-.093,z),(.048,.175,.140),BRUN,BOIS)
+    # Deux cloisons sous toiture seulement, sans surface de collision nouvelle.
+    m=d.lot("Pans")
+    for xx in (-2.70,2.70):
+        bas=U+H2-.295; haut=U+H2-.175
+        m.bloc((xx,(bas+haut)/2,-3.18),(.166,haut-bas,5.976),IVOIRE,CHAUX)
     m=d.lot("ReliefsAlveolesFlanc","Charpente")
     for x,z,y,hh,a in [(A+1.7,ZA+.84,0,H,0),(A+3.4,ZA+.84,0,H,0),(A+5.1,ZA+.84,0,H,0),(A+6.85,ZA+.84,0,H,0),(B-2,ZB+.84,H,H2,pi),(B-4,ZB+.84,H,H2,pi),(B-6,ZB+.84,H,H2,pi)]:
         t=abs(x-(A if y==0 else B))/(B-A)
         yy=y+.21+hh*t*.30
         m.taille_douce((x,yy,z),(.68,.35,.035),CHARBON,BOIS,coupe=.017)
+        m.bloc((x,yy,z-.05625),(.52,.23,.0875),CHARBON,BOIS)
         for k in (-1,0,1):
             hexagone(m,x+k*.18,yy,z+.022,.071,MIEL)
 def hexagone(m,x,y,z,r,ton):
@@ -99,6 +124,8 @@ def panneau_miel(d,x,y,z,a,w,h,variant):
     m=d.lot("PanneauxRucherAlveoles","Ornement")
     with m.repere(x,y,z,a):
         m.taille_douce((0,0,-.031),(w,h,.062),BRUN,BOIS,coupe=.025,k=2)
+        for v in (-h*.24,h*.24):
+            m.bloc((0,v,-.080),(w-.15,.077,.045),BRUN,BOIS)
         m.bloc((0,0,.006),(w-.095,h-.095,.026),CHARBON if variant else CHANVRE,BOIS)
         for row in range(3):
             for i in range(4):
@@ -350,7 +377,7 @@ def construire(cle=KEY):
         (-6.18,-7.58,U,"f5e6ca",4.63,1.46),(6.4,-5.50,U,"eee5c6",4.35,1.42),
         (-5.3,-3.10,U+H2,"f4e0b0",4.7,1.64),(0,-2.8,U+H2,"eddec4",5.0,1.60),(5.3,-3.19,U+H2,"f7e3bb",4.6,1.62),
         (-5.7,-9.26,U+H2,"e9dfc3",4.25,1.37),(5.52,-9.25,U+H2,"f2ddba",4.55,1.41)]:
-        suspension(d,x,z,p-.76,p-.23,taille=.43,rayon=r,niveau=e,teinte=t,mouvement=.38)
+        suspension(d,x,z,p-.76,p-(.176 if p>U+.01 else .23),taille=.43,rayon=r,niveau=e,teinte=t,mouvement=.38)
     stations=[("Entrée",0,-2.16,0),("Repas",-3.31,-2.91,0),("Réserve",-6.8,-9.42,0),("Foyer",5.75,-4.75,0),("Miel",5.72,-9.60,0),("Volée A",-4.52,ZA,0),
        ("Palier premier",5.74,ZA,H),("Etabli",-3.44,-2.91,H),("Cuve",-4.42,-6.58,H),("Ruches",-5.91,-8.63,H),("Réserve cire",5.28,-2.55,H),("Volée B",5.75,ZB,H),
        ("Palier second",-4.52,ZB,U),("Chambre ouest",-3.70,-2.91,U),("Chambre est",3.70,-2.91,U),("Salon",4.30,-4.68,U),("Linge arrière",-6.03,-9.28,U),("Lecture arrière",5.60,-9.28,U)]
