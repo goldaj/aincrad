@@ -1,0 +1,52 @@
+{
+  "scope": "Lot factice, non Blender et non QA native",
+  "python": "3.12.16",
+  "module_sha256": "2d71b44aee62b7c368a08986bf59719175978148b11397377bd3193346d093c2",
+  "rows": [
+    {
+      "nom": "panier_ouvert",
+      "montants": 12,
+      "rangs": 8,
+      "faces": 4568,
+      "median_ms": 34.256114000527305,
+      "runs_ms": [
+        98.87923800124554,
+        47.73764400124492,
+        31.604837999111624,
+        34.256114000527305,
+        31.690024999988964
+      ],
+      "signature_geometry": "41761414432cb2807ba982017f286fac1c075e25bad099280996276675118874"
+    },
+    {
+      "nom": "panier_haut_dense",
+      "montants": 20,
+      "rangs": 20,
+      "faces": 14440,
+      "median_ms": 129.27354099883814,
+      "runs_ms": [
+        139.39158799985307,
+        131.74595999953453,
+        112.63963199962745,
+        122.68406099974527,
+        129.27354099883814
+      ],
+      "signature_geometry": "71ac8c38af2fd49959e3a5dda6f864cd6cb11e6168087acba5e11532455d33f0"
+    },
+    {
+      "nom": "plateau_ovale",
+      "montants": 24,
+      "rangs": 6,
+      "faces": 6320,
+      "median_ms": 50.61222100084706,
+      "runs_ms": [
+        65.74581899985787,
+        43.442780999612296,
+        50.61222100084706,
+        50.73342099967704,
+        47.41218199887953
+      ],
+      "signature_geometry": "a299c5fe8155c2378a22675561f101882f6bd2f16b4eb2c21ad0d2b9ad8625e0"
+    }
+  ]
+}
