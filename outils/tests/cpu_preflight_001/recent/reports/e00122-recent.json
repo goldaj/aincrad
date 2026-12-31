@@ -1,0 +1,94 @@
+{
+  "tag": "e00122-recent",
+  "plan_id": 100122,
+  "plan_sha256": "6f732e6a1127d5f62364293f8f232dfd2647475db97fcc128e87cff2915dabd4",
+  "glb_sha256": "7a04366163117d2bc2275f941436c5fcf066b92e5dbde20720701061222390ac",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 55,
+  "series_transform_verified": 55,
+  "max_native_transform_error_m": 5.093578898059063e-07,
+  "visible_triangles_instanced": 98288,
+  "setup_s": 0.7815056859999459,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.12,
+        -4.987799253857316,
+        1.5120921493837503,
+        -2.3735800197828847,
+        68.0,
+        0
+      ],
+      "image": "e00122-recent-arrivee_reconstruite.png",
+      "seconds": 1.887812823999866,
+      "sha256": "9d6d00f383ceccb2406e4e6172628637a493002e574263c4f8761555ca769714",
+      "bytes": 321592
+    },
+    {
+      "name": "chevalet",
+      "plan_pose": [
+        -5.67,
+        1.67,
+        -2.47,
+        -7.0,
+        1.3,
+        -2.47,
+        73,
+        0
+      ],
+      "image": "e00122-recent-chevalet.png",
+      "seconds": 1.840902955999809,
+      "sha256": "993e8294197945ce948f6b61be2337c3175642abf765a19af916aa1216f2258d",
+      "bytes": 321364
+    },
+    {
+      "name": "atelier-haut",
+      "plan_pose": [
+        -7.5,
+        8.829107325999999,
+        -0.83,
+        -7.5,
+        8.459107326,
+        -1.93,
+        74,
+        0
+      ],
+      "image": "e00122-recent-atelier-haut.png",
+      "seconds": 1.9136481779996757,
+      "sha256": "3fedbaced3b530479a1bc9c11a8daf5b2618ac56555a5f8e120dcb908f359138",
+      "bytes": 314351
+    },
+    {
+      "name": "montee2",
+      "plan_pose": [
+        6.2,
+        5.506495211,
+        -4.42,
+        0,
+        5.636495211,
+        -4.42,
+        75,
+        0
+      ],
+      "image": "e00122-recent-montee2.png",
+      "seconds": 2.1829180069998984,
+      "sha256": "1c1448ff3c423a4ea17d2d11193d29962e53771e23787406d25f239499e5f354",
+      "bytes": 325989
+    }
+  ]
+}

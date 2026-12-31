@@ -1,0 +1,94 @@
+{
+  "tag": "e00096-recent",
+  "plan_id": 100096,
+  "plan_sha256": "699c8bd4c5bfe71c8d135294b07575512c537d65818cb2d23b6931166bd385ab",
+  "glb_sha256": "473536bef611a3bb54fece7d8267b9c85021ad8d483bff4e3dedbe070e581c67",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 38,
+  "visible_lots": 37,
+  "collider_lots_hidden": 1,
+  "visible_instances": 75,
+  "series_transform_verified": 75,
+  "max_native_transform_error_m": 1.0925711858167266e-06,
+  "visible_triangles_instanced": 101596,
+  "setup_s": 0.5598770449996664,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.43,
+        0.0,
+        1.5120921493837503,
+        -6.424241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00096-recent-arrivee_reconstruite.png",
+      "seconds": 1.7697403510001095,
+      "sha256": "ff1d12cd494a53822e6adf87813dfe2884b230ddc5c211fe305538aef5f56408",
+      "bytes": 342102
+    },
+    {
+      "name": "balais",
+      "plan_pose": [
+        -5.1,
+        1.67,
+        -4.18,
+        -6.4,
+        1.36,
+        -4.18,
+        69,
+        0
+      ],
+      "image": "e00096-recent-balais.png",
+      "seconds": 1.4962644040001578,
+      "sha256": "2aec0d13491e029b748c2640c888638fd92d7bd946080ab9345c301c9810274c",
+      "bytes": 313706
+    },
+    {
+      "name": "reparations",
+      "plan_pose": [
+        5.08,
+        5.137012459,
+        -6.74,
+        6.42,
+        4.797012459,
+        -6.74,
+        68,
+        1
+      ],
+      "image": "e00096-recent-reparations.png",
+      "seconds": 1.5131877130002067,
+      "sha256": "9e74a6de01eb78ee90ba1251ad2df5392f8cbb5d7242ecac80825c98e60b5867",
+      "bytes": 337994
+    },
+    {
+      "name": "monteeHaut",
+      "plan_pose": [
+        4.586,
+        5.137012459,
+        -1.94,
+        -3.65,
+        7.17663255,
+        -1.94,
+        62,
+        0
+      ],
+      "image": "e00096-recent-monteeHaut.png",
+      "seconds": 1.6667824709998058,
+      "sha256": "10e7466b8ac35bcbb2fb63a3e86c5487396be9b0f8cd6aa419659564ef9e0684",
+      "bytes": 357991
+    }
+  ]
+}

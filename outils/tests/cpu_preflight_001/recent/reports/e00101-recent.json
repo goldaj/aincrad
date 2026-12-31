@@ -1,0 +1,94 @@
+{
+  "tag": "e00101-recent",
+  "plan_id": 100101,
+  "plan_sha256": "91eed4a8685be71abbbe218e9fee70fb9632796c48601b5515a9397b1bfd89cc",
+  "glb_sha256": "c0715198dd81a39ff474bcd98fe0c2bb576a0db2517cf8c313d98a97fb2f06e4",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "series_transform_verified": 48,
+  "max_native_transform_error_m": 9.5367431640625e-07,
+  "visible_triangles_instanced": 140468,
+  "setup_s": 0.5069151940001575,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.36,
+        0.0,
+        1.5120921493837503,
+        -6.35424110583507,
+        68.0,
+        0
+      ],
+      "image": "e00101-recent-arrivee_reconstruite.png",
+      "seconds": 1.7021772360003524,
+      "sha256": "c8afe8d118a3d0631919ccdf15715adbb1726c4b2455eaa1a9aa992a752dc82d",
+      "bytes": 332241
+    },
+    {
+      "name": "bouquets",
+      "plan_pose": [
+        -3.45,
+        1.67,
+        -2.83,
+        -4.91,
+        1.44,
+        -2.83,
+        67,
+        0
+      ],
+      "image": "e00101-recent-bouquets.png",
+      "seconds": 1.7421987989996524,
+      "sha256": "756ab620118aca09ad4390e77797c6ec3eded426568c06fd9eceff1cc7e5b87a",
+      "bytes": 319108
+    },
+    {
+      "name": "atelier",
+      "plan_pose": [
+        -2.2,
+        5.909179236,
+        -2.71,
+        -2.2,
+        5.259179236,
+        -4.0,
+        65,
+        1
+      ],
+      "image": "e00101-recent-atelier.png",
+      "seconds": 1.6922462970001106,
+      "sha256": "ca62a8bc3719abc25aea498446fcb8f60f64923061ec487fc5957da21ece1d1e",
+      "bytes": 312893
+    },
+    {
+      "name": "sechage",
+      "plan_pose": [
+        -0.1,
+        5.909179236,
+        -2.13,
+        0.64,
+        5.719179236,
+        -1.0,
+        65,
+        1
+      ],
+      "image": "e00101-recent-sechage.png",
+      "seconds": 1.6229779619998226,
+      "sha256": "e4ea89eec8d6cf69f206e176e2c975215540f8cef653d7e9f64b11a6cb7ddb7b",
+      "bytes": 336210
+    }
+  ]
+}

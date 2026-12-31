@@ -1,0 +1,94 @@
+{
+  "tag": "e00129-recent",
+  "plan_id": 100129,
+  "plan_sha256": "e5609309c7f330ad8d43f2f05c49fba93b8de9fbcbda94562b087415ac0ed5a8",
+  "glb_sha256": "a2b299b024b99c5acc95075da23d2218160eac67094e01fd67872caca52e70c7",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 27,
+  "visible_lots": 26,
+  "collider_lots_hidden": 1,
+  "visible_instances": 47,
+  "series_transform_verified": 47,
+  "max_native_transform_error_m": 1.0925711858167266e-06,
+  "visible_triangles_instanced": 60289,
+  "setup_s": 0.39462928100010686,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.37,
+        0.0,
+        1.5120921493837503,
+        -6.364241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00129-recent-arrivee_reconstruite.png",
+      "seconds": 1.5977226840000185,
+      "sha256": "3a49162bdf04c3eb03565bd13a6e980c45eafb3fe8f862756b38be729037ff42",
+      "bytes": 336118
+    },
+    {
+      "name": "enseignes",
+      "plan_pose": [
+        -3.14,
+        1.67,
+        -3.15,
+        -4.46,
+        1.36,
+        -3.15,
+        65,
+        0
+      ],
+      "image": "e00129-recent-enseignes.png",
+      "seconds": 1.497334703999968,
+      "sha256": "5b5fd49b0269013a5b48e22d78c9783e40590abbe03db48a465627677e97c8f2",
+      "bytes": 314364
+    },
+    {
+      "name": "couleurs",
+      "plan_pose": [
+        -3.29,
+        5.931030342,
+        -3.78,
+        -4.45,
+        5.551030342,
+        -3.78,
+        65,
+        1
+      ],
+      "image": "e00129-recent-couleurs.png",
+      "seconds": 1.4129301350003516,
+      "sha256": "9e3ff3c19d7e020974217850201e7104a5baf01bfcc9ea8d199f7bcf718009d9",
+      "bytes": 305896
+    },
+    {
+      "name": "montee",
+      "plan_pose": [
+        -4.836,
+        1.67,
+        -7.9,
+        3.9,
+        4.968030342,
+        -7.9,
+        62,
+        0
+      ],
+      "image": "e00129-recent-montee.png",
+      "seconds": 1.5282026099998802,
+      "sha256": "b11f4d5f5ab83cb74791ac43639bde7e37a3ad8454518e0d142d4ecbd05e7a8b",
+      "bytes": 322474
+    }
+  ]
+}

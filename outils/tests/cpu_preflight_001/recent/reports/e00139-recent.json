@@ -1,0 +1,94 @@
+{
+  "tag": "e00139-recent",
+  "plan_id": 100139,
+  "plan_sha256": "4c63cf3414722978e946b4152fb82ea07e7857fce81e9cc3997da9820103de71",
+  "glb_sha256": "5503a4c47babf5a465ffbf095d9f5d19c96f753aea283ed12801750dcf5f09fb",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "series_transform_verified": 48,
+  "max_native_transform_error_m": 1.0728836059570312e-06,
+  "visible_triangles_instanced": 167392,
+  "setup_s": 0.7312161770000785,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.37,
+        0.0,
+        1.5120921493837503,
+        -6.364241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00139-recent-arrivee_reconstruite.png",
+      "seconds": 2.539274338999803,
+      "sha256": "e572b303d138affe11542a06f57511a7f14cef34824843594a46cc5153d63c88",
+      "bytes": 320903
+    },
+    {
+      "name": "cordages",
+      "plan_pose": [
+        -3.82,
+        1.67,
+        -4.16,
+        -5.21,
+        1.35,
+        -4.16,
+        66,
+        0
+      ],
+      "image": "e00139-recent-cordages.png",
+      "seconds": 2.360194773999865,
+      "sha256": "35a4a7cbe40fd3f89ac9564ed2a542f137bd79c8163caa43fbc24c65d7722656",
+      "bytes": 318469
+    },
+    {
+      "name": "atelier",
+      "plan_pose": [
+        -2.0,
+        5.73015524,
+        -2.14,
+        -2.0,
+        5.18015524,
+        -3.42,
+        65,
+        1
+      ],
+      "image": "e00139-recent-atelier.png",
+      "seconds": 2.067458697999882,
+      "sha256": "59fdf872f3396075e9d4f012eb19ba5b0ad29cf19d0546e75ccf2d59debf2d45",
+      "bytes": 312606
+    },
+    {
+      "name": "montee",
+      "plan_pose": [
+        -4.836,
+        1.67,
+        -9.41,
+        3.9,
+        4.76715524,
+        -9.41,
+        62,
+        0
+      ],
+      "image": "e00139-recent-montee.png",
+      "seconds": 2.0643936649998977,
+      "sha256": "a19edbabceb23ab5d5252c1ae739ef16aa170a830ef5cf86632588cfc7c215b1",
+      "bytes": 318830
+    }
+  ]
+}

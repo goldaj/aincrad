@@ -1,0 +1,94 @@
+{
+  "tag": "e00319-recent",
+  "plan_id": 100319,
+  "plan_sha256": "b8268425d324d1b5122b2e440d4a6b3a5c0d232f383833f92f0461dc1fd08fb9",
+  "glb_sha256": "242638313c2477dd2bc4ef930726d8669ec377a0198abffd029c384c8b82f142",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 49,
+  "series_transform_verified": 49,
+  "max_native_transform_error_m": 9.610960183499514e-07,
+  "visible_triangles_instanced": 55708,
+  "setup_s": 0.39921157900016624,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.7,
+        3.829860548109964,
+        1.4322184085984535,
+        -4.898422723129565,
+        68.0,
+        0
+      ],
+      "image": "e00319-recent-arrivee_reconstruite.png",
+      "seconds": 2.2841893490003713,
+      "sha256": "97b8fb4fb17dfab44f795028269f4f1e6149ec770d5fecd531d2278fbca67ddd",
+      "bytes": 324590
+    },
+    {
+      "name": "theatre",
+      "plan_pose": [
+        1.17,
+        1.67,
+        -4.12,
+        2.86093,
+        1.26864,
+        -4.35805,
+        65,
+        0
+      ],
+      "image": "e00319-recent-theatre.png",
+      "seconds": 2.529266385000028,
+      "sha256": "6c6a39b0ab123fdb1d1f41f10320bbcf68cebb0ebc3e63e80d62e8035b656df9",
+      "bytes": 322346
+    },
+    {
+      "name": "atelier",
+      "plan_pose": [
+        -3.04,
+        1.67,
+        -6.83,
+        -4.6,
+        1.13,
+        -6.83,
+        65,
+        0
+      ],
+      "image": "e00319-recent-atelier.png",
+      "seconds": 2.662543220000316,
+      "sha256": "a7d2c532912b60edccf9c37c22ecddfa1c71a6ca07c610e80a5f656038e7660a",
+      "bytes": 326065
+    },
+    {
+      "name": "pupitre",
+      "plan_pose": [
+        1.56,
+        6.019267343,
+        -4.9,
+        0.2,
+        5.349267343,
+        -4.9,
+        65,
+        1
+      ],
+      "image": "e00319-recent-pupitre.png",
+      "seconds": 2.193624273000296,
+      "sha256": "284f12572bf616f77a0c5d15e6b081222e075d6a113e79332d8a1eb41e976470",
+      "bytes": 325239
+    }
+  ]
+}

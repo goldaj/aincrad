@@ -1,0 +1,94 @@
+{
+  "tag": "e00108-recent",
+  "plan_id": 100108,
+  "plan_sha256": "2b4674f1f4b81fb3e5d7e5484adff712a522610b710083f68c89b9529740ac78",
+  "glb_sha256": "bad3d3382cbe8dc5a653acf28e53abcebd611ea82ad42e189d5c319ac6eecddf",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 68,
+  "series_transform_verified": 68,
+  "max_native_transform_error_m": 1.430511474609375e-06,
+  "visible_triangles_instanced": 136680,
+  "setup_s": 0.5178001589997621,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.38,
+        0.0,
+        1.5120921493837503,
+        -6.374241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00108-recent-arrivee_reconstruite.png",
+      "seconds": 1.7390696130000833,
+      "sha256": "346c391e122fcc87f3190c8325a1804cdad6778b4ccf87d9c3ca2e464746cf63",
+      "bytes": 332762
+    },
+    {
+      "name": "monumental",
+      "plan_pose": [
+        -3.05,
+        1.67,
+        -1.39,
+        -3.05,
+        1.43,
+        -2.62,
+        65,
+        0
+      ],
+      "image": "e00108-recent-monumental.png",
+      "seconds": 1.6675846260000071,
+      "sha256": "107a6716686a8b3831e7ecb3659e5e91727585783ed7d11e27b8ddfe92b5d4fc",
+      "bytes": 333477
+    },
+    {
+      "name": "assemblage",
+      "plan_pose": [
+        -2.2,
+        5.321989921,
+        -3.24,
+        -2.2,
+        4.811989921,
+        -4.52,
+        65,
+        1
+      ],
+      "image": "e00108-recent-assemblage.png",
+      "seconds": 1.5817887839998548,
+      "sha256": "b4e8e23790c9ce35578e9368661315615c251f718169650da260fac2cbb708c5",
+      "bytes": 343357
+    },
+    {
+      "name": "collection",
+      "plan_pose": [
+        2.98,
+        8.484810488,
+        -5.47,
+        2.98,
+        7.9148104880000005,
+        -6.76,
+        65,
+        1
+      ],
+      "image": "e00108-recent-collection.png",
+      "seconds": 1.5577388629999405,
+      "sha256": "012765573e5d2c13050227e2954fffb03a687c6ee5ce530db64712106dae4787",
+      "bytes": 320691
+    }
+  ]
+}

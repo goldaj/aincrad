@@ -1,0 +1,94 @@
+{
+  "tag": "e00124-recent",
+  "plan_id": 100124,
+  "plan_sha256": "b688aa7c96a95b9543418fdc06049816c15d66f0f0b0c015b81b543dc3f195b2",
+  "glb_sha256": "aa4afe0b4d6fd2007e9f24a68d92d7435a7cb2306ca742a03fa7e6acb0ed797e",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 35,
+  "visible_lots": 34,
+  "collider_lots_hidden": 1,
+  "visible_instances": 66,
+  "series_transform_verified": 66,
+  "max_native_transform_error_m": 9.537907246235167e-07,
+  "visible_triangles_instanced": 122430,
+  "setup_s": 0.647277350999957,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.71,
+        4.675819323151909,
+        1.004809337632004,
+        -3.3157458613707504,
+        68.0,
+        0
+      ],
+      "image": "e00124-recent-arrivee_reconstruite.png",
+      "seconds": 2.4965502069999275,
+      "sha256": "65083b71314baa488579392ee7f1c55539a237443132b9e8091fc920871c2907",
+      "bytes": 332946
+    },
+    {
+      "name": "meule",
+      "plan_pose": [
+        2.8,
+        1.67,
+        -3.82,
+        4.3,
+        1.35,
+        -3.82,
+        64,
+        0
+      ],
+      "image": "e00124-recent-meule.png",
+      "seconds": 2.2893088900000294,
+      "sha256": "2f2441a92953bd4f329b6c8ae522cb38cb62fa182bc59e31f24f5eaad83e9090",
+      "bytes": 318701
+    },
+    {
+      "name": "pesee-haute",
+      "plan_pose": [
+        5.75,
+        5.943225935,
+        -8.42,
+        5.25,
+        5.753225935,
+        -9.55,
+        64,
+        0
+      ],
+      "image": "e00124-recent-pesee-haute.png",
+      "seconds": 2.045048919000237,
+      "sha256": "26e3b87079e35fd6302b98efcb44611994bdebdcd86f85ae33c98abacda4d74c",
+      "bytes": 306981
+    },
+    {
+      "name": "escalier",
+      "plan_pose": [
+        -7.66,
+        1.67,
+        -7.45,
+        -1.0,
+        2.1,
+        -7.45,
+        64,
+        0
+      ],
+      "image": "e00124-recent-escalier.png",
+      "seconds": 1.9641384009996727,
+      "sha256": "c963638fb304b7bc2f789b242328f596d7abc423606e21b2350c83132cfbd9ec",
+      "bytes": 334798
+    }
+  ]
+}

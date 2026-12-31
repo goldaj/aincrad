@@ -1,0 +1,94 @@
+{
+  "tag": "e00118-recent",
+  "plan_id": 100118,
+  "plan_sha256": "27985fd4ad7f03bb8e35c8136350a4ec1820618951a965b9ea117cb81e199b57",
+  "glb_sha256": "62eac0a2ff2862a4e1f9d7e77fcf059ac4c6eb15c962830790fd756bbf80e763",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 35,
+  "visible_lots": 34,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "series_transform_verified": 48,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 81582,
+  "setup_s": 0.543874847999632,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.71,
+        4.957640278269085,
+        1.1534389635554032,
+        -1.9620467356154472,
+        68.0,
+        0
+      ],
+      "image": "e00118-recent-arrivee_reconstruite.png",
+      "seconds": 2.0170530710001913,
+      "sha256": "9c7a2be65ce60cb9541c6272cc5f3d8736b8135f7b1a35f66dced404541d2574",
+      "bytes": 322777
+    },
+    {
+      "name": "ratelier",
+      "plan_pose": [
+        3.95,
+        1.67,
+        -5.56,
+        5.08,
+        1.06,
+        -5.56,
+        64,
+        0
+      ],
+      "image": "e00118-recent-ratelier.png",
+      "seconds": 1.6122042030001467,
+      "sha256": "8d6cfbfa1745c09c73d60d55c3276dcf5645695e228bac65969bd5236c6e61af",
+      "bytes": 323150
+    },
+    {
+      "name": "montage",
+      "plan_pose": [
+        3.8,
+        1.67,
+        -2.68,
+        3.8,
+        1.04,
+        -3.73,
+        64,
+        0
+      ],
+      "image": "e00118-recent-montage.png",
+      "seconds": 1.7831160259997887,
+      "sha256": "8eaf4cf71f4723381f1dc0ae8c39bb6a838f3be54832cba9f3e39d4e50b65b23",
+      "bytes": 318194
+    },
+    {
+      "name": "escalier",
+      "plan_pose": [
+        -5.3,
+        1.67,
+        -5.77,
+        -1.0,
+        2.1,
+        -5.77,
+        64,
+        0
+      ],
+      "image": "e00118-recent-escalier.png",
+      "seconds": 1.9616670179998437,
+      "sha256": "722bab5c8fd06cc204b0ebdc30103d7bb25e60963aaa9fdb05e851988ba48fc6",
+      "bytes": 334804
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "tag": "e00112-recent",
+  "plan_id": 100112,
+  "plan_sha256": "007bdfcc2cf9aaf9e0b61fca05680bda8b7f3b571108f7d9c7bdd74c833f521d",
+  "glb_sha256": "d9d1717fabfa02ae78d58327bdddb85ad1e73a40dd8975faedd2eb40e18d3bd8",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 63,
+  "series_transform_verified": 63,
+  "max_native_transform_error_m": 9.5367431640625e-07,
+  "visible_triangles_instanced": 127056,
+  "setup_s": 0.4960887319998619,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.08,
+        -4.97990180761985,
+        1.5120921493837503,
+        -2.458182772845673,
+        68.0,
+        0
+      ],
+      "image": "e00112-recent-arrivee_reconstruite.png",
+      "seconds": 1.7592752890000156,
+      "sha256": "59550818f5d26c63da8acf6e05e8e82d61d1c0490f6022e131a3e4a275df9a96",
+      "bytes": 340256
+    },
+    {
+      "name": "theatre",
+      "plan_pose": [
+        -5.68,
+        1.67,
+        -2.62,
+        -7.1,
+        1.32,
+        -2.62,
+        73,
+        0
+      ],
+      "image": "e00112-recent-theatre.png",
+      "seconds": 1.5108895230000599,
+      "sha256": "f1e9d557b9aa9d6161e842220aece16fee8512dd6ff65c04328571a090b485ff",
+      "bytes": 321676
+    },
+    {
+      "name": "souvenirs-haut",
+      "plan_pose": [
+        6.3,
+        8.104574674,
+        -6.62,
+        6.3,
+        7.534574674,
+        -7.86,
+        73,
+        0
+      ],
+      "image": "e00112-recent-souvenirs-haut.png",
+      "seconds": 1.6219114249997801,
+      "sha256": "8f29c851bd50d948cd7c05ba748f6cb304d0a4cb33d9ceb1c72eca41138e90f8",
+      "bytes": 315040
+    },
+    {
+      "name": "montee2",
+      "plan_pose": [
+        5.45,
+        5.118225288,
+        -4.72,
+        0,
+        5.098225288,
+        -4.72,
+        75,
+        0
+      ],
+      "image": "e00112-recent-montee2.png",
+      "seconds": 1.7237729150001542,
+      "sha256": "605b8e9123c916fd76109e887ccf3c0af2b1be9cbd5e3965f38f08d252c70a8f",
+      "bytes": 336434
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "tag": "e00132-recent",
+  "plan_id": 100132,
+  "plan_sha256": "2685bdda93a7349355eaedab221576152d5fc32c36b1f8395e5517c6c8b21223",
+  "glb_sha256": "b406061c0e4210fa1236ecb49f3e93a5843d74fb111b04547636ecc52bf688dc",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 29,
+  "visible_lots": 28,
+  "collider_lots_hidden": 1,
+  "visible_instances": 127,
+  "series_transform_verified": 127,
+  "max_native_transform_error_m": 8.259061849445711e-07,
+  "visible_triangles_instanced": 131137,
+  "setup_s": 0.4930174989999614,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.06,
+        -4.973669050303625,
+        1.5120921493837503,
+        -2.512835954032496,
+        68.0,
+        0
+      ],
+      "image": "e00132-recent-arrivee_reconstruite.png",
+      "seconds": 1.8324611820003156,
+      "sha256": "62d13b7baca07b2d69cbb7f6eb055a684444667bea7b6bf75ae226ffcb1b19f9",
+      "bytes": 333810
+    },
+    {
+      "name": "pressoir",
+      "plan_pose": [
+        -4.5,
+        1.67,
+        -2.58,
+        -5.75,
+        1.26,
+        -2.58,
+        73,
+        0
+      ],
+      "image": "e00132-recent-pressoir.png",
+      "seconds": 1.7184422519999316,
+      "sha256": "23ab779ac6cc1dccc5c506149fff53e966889acd6e974adf058ae8b2cb405a8a",
+      "bytes": 346886
+    },
+    {
+      "name": "bocaux-hauts",
+      "plan_pose": [
+        -5.35,
+        7.913954707,
+        -2,
+        -5.35,
+        7.453954707,
+        -0.91,
+        73,
+        0
+      ],
+      "image": "e00132-recent-bocaux-hauts.png",
+      "seconds": 1.6696263520002503,
+      "sha256": "8aac10880b430096cbbd21a3a19796c373f9380a05df62c569e01349012f6a47",
+      "bytes": 306458
+    },
+    {
+      "name": "montee2",
+      "plan_pose": [
+        4.9,
+        5.016073922,
+        -4.65,
+        0,
+        5.036073922,
+        -4.65,
+        75,
+        0
+      ],
+      "image": "e00132-recent-montee2.png",
+      "seconds": 1.718747089000317,
+      "sha256": "b3c867fe774e4033b0759790a1e7f6a165c78d0d24e27765c21b2742d29f6166",
+      "bytes": 346675
+    }
+  ]
+}

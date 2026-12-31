@@ -1,0 +1,260 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00224-recent",
+      "id": 100224,
+      "commit": "07a92422701e95bdb0665893a47eb9d664dd67a1",
+      "glb": "e00224-recent/e00224.glb",
+      "plan": "e00224-recent/e00224.json",
+      "glb_sha256": "3e2886e69ec65962048e090541234e13171b6161d93b2dfb4621e6da7fff086d",
+      "plan_sha256": "f9f37c6c7ebc4ea66f3bf2deba7c69d1067bc63c7bb1cc78b2fc7c1cd3402749",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "atelier": "atelier",
+        "lumiere": "lumiere",
+        "salon": "salon"
+      }
+    },
+    {
+      "tag": "e00283-recent",
+      "id": 100283,
+      "commit": "157f81d5d0edf6c5650ace9710acd120ae09621b",
+      "glb": "e00283-recent/e00283.glb",
+      "plan": "e00283-recent/e00283.json",
+      "glb_sha256": "e607115ec2287c5c1d6e7faaf5633a88c9f5316508d8fe604a8e90161d426e72",
+      "plan_sha256": "8220326e5371fa1c69fd38d41587cc89c5ba331d304495a1f6f4318d35c2a6fb",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "herbier": "herbier",
+        "presse": "presse",
+        "salon": "salon"
+      }
+    },
+    {
+      "tag": "e00129-recent",
+      "id": 100129,
+      "commit": "aa065c837a23073aba2aa6b082c98a36441158e7",
+      "glb": "e00129-recent/e00129.glb",
+      "plan": "e00129-recent/e00129.json",
+      "glb_sha256": "a2b299b024b99c5acc95075da23d2218160eac67094e01fd67872caca52e70c7",
+      "plan_sha256": "e5609309c7f330ad8d43f2f05c49fba93b8de9fbcbda94562b087415ac0ed5a8",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "enseignes": "enseignes",
+        "couleurs": "couleurs",
+        "montee": "montee"
+      }
+    },
+    {
+      "tag": "e00096-recent",
+      "id": 100096,
+      "commit": "547c62d50b91fd09497107287ed32b9d67adc037",
+      "glb": "e00096-recent/e00096.glb",
+      "plan": "e00096-recent/e00096.json",
+      "glb_sha256": "473536bef611a3bb54fece7d8267b9c85021ad8d483bff4e3dedbe070e581c67",
+      "plan_sha256": "699c8bd4c5bfe71c8d135294b07575512c537d65818cb2d23b6931166bd385ab",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "balais": "balais",
+        "reparations": "reparations",
+        "monteeHaut": "monteeHaut"
+      }
+    },
+    {
+      "tag": "e00101-recent",
+      "id": 100101,
+      "commit": "a873adab8f5ef5a92a1a1e651533df19bd001632",
+      "glb": "e00101-recent/e00101.glb",
+      "plan": "e00101-recent/e00101.json",
+      "glb_sha256": "c0715198dd81a39ff474bcd98fe0c2bb576a0db2517cf8c313d98a97fb2f06e4",
+      "plan_sha256": "91eed4a8685be71abbbe218e9fee70fb9632796c48601b5515a9397b1bfd89cc",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "bouquets": "bouquets",
+        "atelier": "atelier",
+        "sechage": "sechage"
+      }
+    },
+    {
+      "tag": "e00108-recent",
+      "id": 100108,
+      "commit": "db747b2c6b7fbf43bbc992bb4feb5c095a94f654",
+      "glb": "e00108-recent/e00108.glb",
+      "plan": "e00108-recent/e00108.json",
+      "glb_sha256": "bad3d3382cbe8dc5a653acf28e53abcebd611ea82ad42e189d5c319ac6eecddf",
+      "plan_sha256": "2b4674f1f4b81fb3e5d7e5484adff712a522610b710083f68c89b9529740ac78",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "monumental": "monumental",
+        "assemblage": "assemblage",
+        "collection": "collection"
+      }
+    },
+    {
+      "tag": "e00112-recent",
+      "id": 100112,
+      "commit": "4469cbeeb72bb3538d5996dbe39c1b69fba36f30",
+      "glb": "e00112-recent/e00112.glb",
+      "plan": "e00112-recent/e00112.json",
+      "glb_sha256": "d9d1717fabfa02ae78d58327bdddb85ad1e73a40dd8975faedd2eb40e18d3bd8",
+      "plan_sha256": "007bdfcc2cf9aaf9e0b61fca05680bda8b7f3b571108f7d9c7bdd74c833f521d",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "theatre": "theatre",
+        "souvenirs-haut": "souvenirs-haut",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00117-recent",
+      "id": 100117,
+      "commit": "278e6b8c592af8431163f0049bcc41e5223bbeb9",
+      "glb": "e00117-recent/e00117.glb",
+      "plan": "e00117-recent/e00117.json",
+      "glb_sha256": "f277f6022c4419544c44bfce2beeed48388c3ecb3ebe3969f833f6848e80f49e",
+      "plan_sha256": "721686de4d99953c4fb6f3013d214e24e4982f5a8fdaf240a4ea7a4aff9531a0",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "sacs": "sacs",
+        "sacs-hauts": "sacs-hauts",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00118-recent",
+      "id": 100118,
+      "commit": "0dc72d9e1ed16370612fea922ec0e9b6a55b0439",
+      "glb": "e00118-recent/e00118.glb",
+      "plan": "e00118-recent/e00118.json",
+      "glb_sha256": "62eac0a2ff2862a4e1f9d7e77fcf059ac4c6eb15c962830790fd756bbf80e763",
+      "plan_sha256": "27985fd4ad7f03bb8e35c8136350a4ec1820618951a965b9ea117cb81e199b57",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "ratelier": "ratelier",
+        "montage": "montage",
+        "escalier": "escalier"
+      }
+    },
+    {
+      "tag": "e00122-recent",
+      "id": 100122,
+      "commit": "9dd524cdf25ea25e59b63658f1d1818cafcc5996",
+      "glb": "e00122-recent/e00122.glb",
+      "plan": "e00122-recent/e00122.json",
+      "glb_sha256": "7a04366163117d2bc2275f941436c5fcf066b92e5dbde20720701061222390ac",
+      "plan_sha256": "6f732e6a1127d5f62364293f8f232dfd2647475db97fcc128e87cff2915dabd4",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "chevalet": "chevalet",
+        "atelier-haut": "atelier-haut",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00127-recent",
+      "id": 100127,
+      "commit": "56837f72366ace88f693774afe17cfbe58901e88",
+      "glb": "e00127-recent/e00127.glb",
+      "plan": "e00127-recent/e00127.json",
+      "glb_sha256": "522d2b800524436dab801319967a183548aed9f70f6ae2f2f4d4b4d26079cdd8",
+      "plan_sha256": "16469216947888645782844534603e7863fb3445841d89d1d5ffa9a6ab81132f",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "manteaux": "manteaux",
+        "registre-haut": "registre-haut",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00132-recent",
+      "id": 100132,
+      "commit": "d2d2363114aad5792068e40e762ae33f0431f995",
+      "glb": "e00132-recent/e00132.glb",
+      "plan": "e00132-recent/e00132.json",
+      "glb_sha256": "b406061c0e4210fa1236ecb49f3e93a5843d74fb111b04547636ecc52bf688dc",
+      "plan_sha256": "2685bdda93a7349355eaedab221576152d5fc32c36b1f8395e5517c6c8b21223",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "pressoir": "pressoir",
+        "bocaux-hauts": "bocaux-hauts",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00319-recent",
+      "id": 100319,
+      "commit": "32ec09dfaf634ac9dc8068bc7e0723273af01daf",
+      "glb": "e00319-recent/e00319.glb",
+      "plan": "e00319-recent/e00319.json",
+      "glb_sha256": "242638313c2477dd2bc4ef930726d8669ec377a0198abffd029c384c8b82f142",
+      "plan_sha256": "b8268425d324d1b5122b2e440d4a6b3a5c0d232f383833f92f0461dc1fd08fb9",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "theatre": "theatre",
+        "atelier": "atelier",
+        "pupitre": "pupitre"
+      }
+    },
+    {
+      "tag": "e00391-recent",
+      "id": 100391,
+      "commit": "62a2b9824fd2383d1d5e854c60fe1c7797ca2e98",
+      "glb": "e00391-recent/e00391.glb",
+      "plan": "e00391-recent/e00391.json",
+      "glb_sha256": "7677ee4ee6425e4cbaa09dc09d35c2e2d8902a7155272c94954581ef4e18bdb2",
+      "plan_sha256": "47cb262e26fd315f4ea53e15f8fe700caaab11c98c9067a8254ecfb499189633",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "albums": "albums",
+        "presse": "presse",
+        "albumsH": "albumsH"
+      }
+    },
+    {
+      "tag": "e00124-recent",
+      "id": 100124,
+      "commit": "427e863666f4205961be12e8bd27dc9e26712313",
+      "glb": "e00124-recent/e00124.glb",
+      "plan": "e00124-recent/e00124.json",
+      "glb_sha256": "aa4afe0b4d6fd2007e9f24a68d92d7435a7cb2306ca742a03fa7e6acb0ed797e",
+      "plan_sha256": "b688aa7c96a95b9543418fdc06049816c15d66f0f0b0c015b81b543dc3f195b2",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "meule": "meule",
+        "pesee-haute": "pesee-haute",
+        "escalier": "escalier"
+      }
+    },
+    {
+      "tag": "e00137-recent",
+      "id": 100137,
+      "commit": "70b142143235d526de42a13d9b5f01ae30744a52",
+      "glb": "e00137-recent/e00137.glb",
+      "plan": "e00137-recent/e00137.json",
+      "glb_sha256": "dfd5fa9efae816f4aee76621b5be35a86d75a73eb414b47cf015e2fffe77da84",
+      "plan_sha256": "d9cc02808d54fcf3867a6879f999ea8f0aa94ecc394952ce9979e45750cbf0cf",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "maquettes": "maquettes",
+        "vitrine-haute": "vitrine-haute",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00139-recent",
+      "id": 100139,
+      "commit": "8658393c5d47a21c57b17a0b8299a0c68920fed6",
+      "glb": "e00139-recent/e00139.glb",
+      "plan": "e00139-recent/e00139.json",
+      "glb_sha256": "5503a4c47babf5a465ffbf095d9f5d19c96f753aea283ed12801750dcf5f09fb",
+      "plan_sha256": "4c63cf3414722978e946b4152fb82ea07e7857fce81e9cc3997da9820103de71",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "cordages": "cordages",
+        "atelier": "atelier",
+        "montee": "montee"
+      }
+    }
+  ]
+}

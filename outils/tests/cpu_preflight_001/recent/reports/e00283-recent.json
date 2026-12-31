@@ -1,0 +1,94 @@
+{
+  "tag": "e00283-recent",
+  "plan_id": 100283,
+  "plan_sha256": "8220326e5371fa1c69fd38d41587cc89c5ba331d304495a1f6f4318d35c2a6fb",
+  "glb_sha256": "e607115ec2287c5c1d6e7faaf5633a88c9f5316508d8fe604a8e90161d426e72",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 50,
+  "series_transform_verified": 50,
+  "max_native_transform_error_m": 9.5367431640625e-07,
+  "visible_triangles_instanced": 69908,
+  "setup_s": 0.378690354000355,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.7,
+        -3.4564843921327144,
+        0.7097005007695023,
+        -5.159237979793642,
+        68.0,
+        0
+      ],
+      "image": "e00283-recent-arrivee_reconstruite.png",
+      "seconds": 1.4907064499998341,
+      "sha256": "d39340954605c5d744b48dda51145ea5fe14040d584927757d95f0b73d216a29",
+      "bytes": 321250
+    },
+    {
+      "name": "herbier",
+      "plan_pose": [
+        -6.15,
+        1.67,
+        -6.44,
+        -7.6,
+        1.0,
+        -7.25,
+        65,
+        0
+      ],
+      "image": "e00283-recent-herbier.png",
+      "seconds": 1.3915907900000093,
+      "sha256": "2ff69565d1b349e289e5fa50fb122d8bc4463b47b7c3177042c6e55ac86456e4",
+      "bytes": 314981
+    },
+    {
+      "name": "presse",
+      "plan_pose": [
+        -4.65,
+        1.67,
+        -7.65,
+        -6.08,
+        0.91,
+        -7.65,
+        65,
+        0
+      ],
+      "image": "e00283-recent-presse.png",
+      "seconds": 1.2721177920002447,
+      "sha256": "92f0f331a690bccddff41b3e6e590b25f46fb26842538e9bf0a29dd4a71cd003",
+      "bytes": 309833
+    },
+    {
+      "name": "salon",
+      "plan_pose": [
+        6.02,
+        5.772855902,
+        -4.2,
+        6.02,
+        4.852855902,
+        -2.9,
+        65,
+        1
+      ],
+      "image": "e00283-recent-salon.png",
+      "seconds": 1.3385789409999234,
+      "sha256": "840e618dcea09f9cd79a43662141ccc76c376d1a2c5f741b20b72bfe5e070254",
+      "bytes": 301698
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "tag": "e00391-recent",
+  "plan_id": 100391,
+  "plan_sha256": "47cb262e26fd315f4ea53e15f8fe700caaab11c98c9067a8254ecfb499189633",
+  "glb_sha256": "7677ee4ee6425e4cbaa09dc09d35c2e2d8902a7155272c94954581ef4e18bdb2",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 50,
+  "series_transform_verified": 50,
+  "max_native_transform_error_m": 1.0724760749310308e-06,
+  "visible_triangles_instanced": 65758,
+  "setup_s": 0.43008387600002607,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.7,
+        -4.124963368240771,
+        0.7831673251878903,
+        -4.354437880020583,
+        68.0,
+        0
+      ],
+      "image": "e00391-recent-arrivee_reconstruite.png",
+      "seconds": 2.879065584000273,
+      "sha256": "327a1a5c2bcd5da3849c6d335b4ba633a0a65c8718a368521963ef5725f83fab",
+      "bytes": 302597
+    },
+    {
+      "name": "albums",
+      "plan_pose": [
+        -1.02,
+        1.67,
+        -3.38,
+        -2.62,
+        1.07,
+        -3.38,
+        65,
+        0
+      ],
+      "image": "e00391-recent-albums.png",
+      "seconds": 2.5741833859997314,
+      "sha256": "515e7cd1d613273c64cf49c40a6a7c05f09ac6ee25f9e4e2f3a8d87801b1348a",
+      "bytes": 297111
+    },
+    {
+      "name": "presse",
+      "plan_pose": [
+        -5.18,
+        1.67,
+        -6.67,
+        -6.6,
+        1.1,
+        -6.67,
+        65,
+        0
+      ],
+      "image": "e00391-recent-presse.png",
+      "seconds": 2.40051480000011,
+      "sha256": "826e772a1a3291a6bec75ea70733c6a84c13cdbafb0184b6a9625c91f1c11c03",
+      "bytes": 325336
+    },
+    {
+      "name": "albumsH",
+      "plan_pose": [
+        4.73,
+        6.164443652,
+        -3.34,
+        6.3,
+        5.494443652,
+        -3.34,
+        65,
+        1
+      ],
+      "image": "e00391-recent-albumsH.png",
+      "seconds": 2.5866293300000507,
+      "sha256": "aac00c6b724d33dbb3a27e746dd1de9cf5da21707fc96ad7c88ba0cb611e67dd",
+      "bytes": 322537
+    }
+  ]
+}
