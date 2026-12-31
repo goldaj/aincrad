@@ -59,10 +59,18 @@
           "refs_sha256": "541aad51cdceb7800bb401e2bae97e2cb76c860ee8e3443bc60d2f022e211883",
           "source_ref": "refs/heads/dot/interieurs001-metiers-04",
           "utc_ns": 1798740964999845100
+        },
+        {
+          "nonce": "6b03aa9a15514adc843159f6473ba30b",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "dcec4dcf5d93eb0b5ea2901cee4162c9c362973f",
+          "reason": "Reprise historique V3: cap et joint, 2 croisements anciens corriges, accueil; contre-revue CPU favorable, QA native requise",
+          "utc_ns": 1798741558263566700
         }
       ],
       "owner": "atelier-potions",
-      "pin": "565bcbee2de708839fc4f6ea8e6666b81fde605b",
+      "pin": "dcec4dcf5d93eb0b5ea2901cee4162c9c362973f",
       "status": "candidate"
     },
     "e00021": {
