@@ -1752,11 +1752,19 @@
           "owner": "atelier-artisan",
           "reason": "Atelier non canonique cerfs-volants et fanions, logement artisans, coque ordinaire valide",
           "utc_ns": 1798737677583754900
+        },
+        {
+          "nonce": "719c378774814f01982c5687b65aa966",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "70ebca52adad9f08c0237618c1096a7e7aebf0a1",
+          "reason": "Atelier Ailes de toile V7, preflight exact et revue CPU independante, orientation corrigee, QA native requise",
+          "utc_ns": 1798738819239552900
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "70ebca52adad9f08c0237618c1096a7e7aebf0a1",
+      "status": "candidate"
     },
     "e00283": {
       "history": [
