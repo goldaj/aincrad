@@ -1375,10 +1375,18 @@
           "pin": "d61a8c911f206d9a45dd35eacf8f6c1e2237658a",
           "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
           "utc_ns": 1798721658058735867
+        },
+        {
+          "nonce": "daf12075678c49489c1fc1e43079ac85",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "8fccc6949026e199b9fbe8a0b52f058eac3219e2",
+          "reason": "V5 targeted artistic rework after independent V2 refusal; exact preflight, CPU day/night, native QA pending",
+          "utc_ns": 1798723163959336200
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "d61a8c911f206d9a45dd35eacf8f6c1e2237658a",
+      "pin": "8fccc6949026e199b9fbe8a0b52f058eac3219e2",
       "status": "candidate"
     },
     "e00827": {
