@@ -1399,11 +1399,19 @@
           "pin": "8fccc6949026e199b9fbe8a0b52f058eac3219e2",
           "reason": "V5 targeted artistic rework after independent V2 refusal; exact preflight, CPU day/night, native QA pending",
           "utc_ns": 1798723163959336200
+        },
+        {
+          "nonce": "c829a78465194d0694361b4684761a41",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "ff21916aada9ebb8c374f1edaf84fbd2406383c1",
+          "reason": "Native independent strengthened artistic review 851/851 checks, 72 images, 175.88m, E26 regression 152 checks; exact main + lane confirmed and V5 artifact hashes verified",
+          "utc_ns": 1798723708197913800
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "8fccc6949026e199b9fbe8a0b52f058eac3219e2",
-      "status": "candidate"
+      "pin": "ff21916aada9ebb8c374f1edaf84fbd2406383c1",
+      "status": "merged"
     },
     "e00827": {
       "history": [
