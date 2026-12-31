@@ -867,6 +867,20 @@
       },
       "preuve": "docs/plateau/essais.md#latelier-des-empreintes-de-cire-e05124--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "a99930821ac97e6b84b82bf288f3a6197b5fd3170f70bbd6836f4a7b1ce059a5"
+    },
+    "E00033": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00033.glb": "0db35b9de0bbb5a6eb32a1c26f402275ad490122fcf42391eda2e262aa19548d"
+      },
+      "preuve": "docs/plateau/essais.md#confiserie-des-nuages-e00033--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "2da3f3e5e25f01b6b7aa7af8ac3fe2e89a3efc7e063af297c74532c393a919b2"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

@@ -3550,3 +3550,52 @@ Rejeu CPU Blender4.3.2 1 fil source f5696ed7/toolkit817e0766 : 28 objets, 74637 
 Preuves originales diagnostic natif D:\Codex\tmp\Eclaire-E5124-material-probe-evidence\RESULTS-DESIGN.md SHA4e0138c72c2f453700f70e405f76fe6738faef153cf672984e4a2323dd01d255; comparateur f3c70c634387b067ac73be6d281353c0ac9026e4e5c16d222016084cd652cecc. Candidate preparation locale D:\Codex\tmp\Eclaire-Aincrad-E5124-v9-prep, receipt local9e96a0a44c35d1e1bf494291435f250dfedfd01e6e59532f77b5c6e38143d576, source metadata cc1827becc99deb2bf3f3371e0d288a3b7e1ad7c6553bb7346bb8caee90bd112, replay/reexport283c3dc26e97b4309491cdda0670a6e348cad671d2dd84248c28f430d496c81f. QA reentree/route/plan/graphique profil jour et soir, source shader compile et controls stock, revue artistique independante et regression requises. Attention: ne pas fusionner E5124 metadata sur moteur ne consommant pas ce champ.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `32a1983b1dfd7e2a06bb2b416b08f9b38007c4b0bc6641bcfcb150cd95df0404`, plan QA `960039ef14bcd237fd25e65805d8fd56cd8270b0eacfde0c344f832e85dc4bfd`, revue indépendante `b6c91748e422615f25302cd6b26a626c5e68d1f684c4e3dd79e1ef9f180c37e0`. Reçu de régression prospectif `cfbc54bb063f36ac084e7a705a2acbf0a5d1a9418124e8fc2c92e15c3f88640c`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Confiserie des nuages E00033 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `4a05cd8d8982e9ccd9f065d283847f2bc4251af0`. [Fiche](../atelier/001/e00033.md). GLB `0db35b9de0bbb5a6eb32a1c26f402275ad490122fcf42391eda2e262aa19548d`, plan canonique `2da3f3e5e25f01b6b7aa7af8ac3fe2e89a3efc7e063af297c74532c393a919b2`. Recette isolée : 704/704 contrôles, 50 nouvelles vues, 239.15 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 64/64, 0 vues | `5305d946a43e1298478826bda74a79ec88394a73f00ff789460c7c52ca268033` |
+| marche | 194/194, 0 vues | `483deafd1aa69adc9519cbb572b45916926563966b9367a038fb69ef840dcdf3` |
+| jour | 223/223, 25 vues | `505fa4a72b5a6af340ceef2df971955086295c9085a3122779600e85f4551fd8` |
+| soir | 223/223, 25 vues | `de40cbf02e106ed775af7d14114b5143813357b98b001bd732fc72bb99e7e2f6` |
+| Régression E05124 | 178/178 | `195d96dca5afe40e73091b33413a45f780ece6ffb87132a45c2cd29aa3a6a17a` |
+
+# E00033 - Confiserie des nuages - candidat historique V4
+
+**Candidat publié sur sa branche dédiée, aucun verdict natif ni fusion `main`.** Ancien standard historique, pas la grille AAA prospective. Prévol ciblé des défauts physiques mesurés. Recette native jour/soir intégrale, accès E, circulation, carte et revue finale indépendante restent obligatoires.
+
+## Chaîne minimale exacte
+
+Base ddc478c0d4fb409b392c7598abfa3a6f52fedf3b, trois commits mono-parent historiques, tous exclusivement les 5 chemins de cette adresse :
+1. 8e3c593349133ef4b71dbc5f986f70782645676c - création.
+2. 505689a5aa2c4418e37d1bece2b9b76672574c8a - fiche.
+3. 68a631650e118650940edd99e39ef3659b771338 - capsule, ancien pin distant exact dot/interieurs001-artisan-10-e00033. Claim coordonnateur strict registre f47e013bcb1626d602d3cb874b2510235cb84832, propriétaire atelier-artisan, proposition SHA722d8ff96f17320008a744a6b33d3983ab63d1fd289b6647dab9e9808495efdc.
+4. c528503fa3f42fd40f93dbbbf5ecd5154691de3a - V4 descendant direct, quatre chemins seulement, plan inchangé, tree fab57a79e270772572a45d45a707a63bbff1b6be. Registre candidat e92924d07597ba0c002c262fc42ed7830d4a9215.
+
+## Identité et artefacts
+
+Lieu original non canonique ID100033 Cite10. Seuil (2772.398881836,1204.664051819), dehors(.351188075,-.936304937), sol2.319999933m, coque21.659733106×9.048275664m, rez4.624214188+étage3.567677034m, 2 niveaux, porte2.941766636×3.145521038m. 17 vues/16 stations, 56 points parcours. Style historique pastel rose poudre vert sauge crème miel, confiserie/tisanerie, boîtes cadeaux, bassines, séchoir et logis haut. Aucun remodelage, SFX, autre adresse ou façade.
+
+- jeu/art/interieurs_001/e00033.glb SHA 0db35b9de0bbb5a6eb32a1c26f402275ad490122fcf42391eda2e262aa19548d, 12993996 octets.
+- jeu/monde/interieurs_001_additions/e00033.json SHA 82b77d66a277887afc96080fc7a0cf33b7f6c8f50e3f605fca378e0599ee9b77, canon 2da3f3e5e25f01b6b7aa7af8ac3fe2e89a3efc7e063af297c74532c393a919b2, 22774 octets. Octets exacts V1→V4.
+- sources/plateau/E00033.blend SHA 4e9abf4a17c76e4c2f66effe9aaca3edad21e33be218e5ee10e79164cdee787f, 2181929 octets.
+- outils/plateau/interieur_e00033.py SHA 9549aa4241f49114d26e95c9efd6f62746ac9e1bbf91801d5ec7f71b2dc9368a, 25571 octets.
+- docs/atelier/001/e00033.md SHA 0a9204afc944e264d18278b01da07fd7dd0ba51b5442b744d41529f6bd2db111. Historique complet V2/V3/V4, dix-huit hashes PNG et avis indépendants.
+- Stage D:\Codex\tmp\Eclaire-Aincrad-e00033-reprise\v4. No-op V1 reproduction byte-identique GLB (89b82c912e52f19ae3d3748ba1cf858094876f24e59e194a92d165bf72f8f2a0) et plan, Blender 4.5.17 LTS 2f5ec98689b8, base ddc478c0, dependencies archive SHA313925dd87fc87cbce628f9d77cee71bf9782ef78ca2c38c546e2d7507cc0acc. V4 30 maillages/62809 faces, 21/30 payloads exacts dont Appuis, lit, panneaux, bancs, tapis, structure hors Pans; 9 lots modifiés uniquement. Parité 2c5101c579b58b40388e8a85cdab78bf4656b2259d92d6e26b3418e0780ea518.
+
+## Historique et prévol, sans verdict natif
+
+Audit lecture seule initial E00033-readonly-preflight.md SHAbae8e52cb5e9a7fb628fb3b541c4ae04f648dfc0a9df08d271c2a4f2f8509138. 63 composants avec jeux de 5.5–55mm (1344 points), V2 correction ensembles entiers de pots/bassines/boîtes/tasses/assiettes, planches de travail, plateaux de séchage avec contenus, alignement exact supports. V3 complément 12 bonbons distincts avec jeux 10.5–34mm (128 points) sur grands plats/remplissage bocaux/conditionnement, translations entières. V4 dernière correction 74 tranches minces (1184 points), 60 séchoir à15mm, 7+7 grands plats à33mm. Rebord des 2 autres tranches de chaque grand plat et 24 petites vitrines vérifié séparément (jeux union 1.18–2.93mm et recouvrement ancien 6.51mm), volontairement non modifiés afin de ne pas provoquer de nouvelle pénétration. V4 global 149 composants locaux, 195 contacts posés avec instances, 2656 vrais sommets projetés sur triangles exacts supports. Abs max1.192e−7m, preuve indépendante numérique favorable. Aucune prétention de stabilité physique ou couverture entière. 63 points rapport d4a01d3b68381893f8d9176647bfb9b14d13654098a7e0a8098f3fbab55ed221, 12 rapport dba8ec35a7d15d0e959ff255376676b6f949acce5394a12e6083310ffee4b41a, 74 rapport 8e8fa68db6693ade7a149f2ee03cec1761c3a0c453b6206d31425f4c7244c48d. Les alignements conservent style et silhouette, pas de changement arbitraire.
+
+Fente plafond 38mm (Pans8.001891136→Solives dessous8.039891243), ancien16/132 frappés au milieu, témoins264/264. Couronnement Pans48mm avec 5mm chevauchement local, 132/132 milieu, témoins264/264, total396/396 V4 SHA63ef34e624679c2c84681ec3fd2fafb16871dafd90b61eb36fb2fd617e3f2e72, architecture et Appuis préservés. Echantillonnage, pas étanchéité continue.
+
+Capsule .31m, 34 repères statiques/arrivée min .375m, aucun sous rayon; 54 segments horizontaux (2 alertes proxy réciproques pied volée, .0746m, plan inchangé et à vérifier natif). 17 instances retenues, 47 paires statiques, zéro traversée non coplanaire, zéro dynamique SHA13ce1c14afb4d9d4f3629abc2b4f77a829a1c96855539d9a3675162fd25e4e54. Profil9 lots zéro triangle nul/petit, normale nulle/non unitaire, UV0 dégénérée SHA4c47ff84fee3d48de231d49bebbC41814e2c910e3f9dabb7a0dc7dfa68b4f736. Source réouverte 55 objets,30 maillages,6 textures relatives, aucune bibliothèque liée SHA7d95f32426e8b669660992be816e54415605c3023c08571a4081db6217c5284e.
+
+Rejeux de traversées locales (pas verdict visuel) V2→V3, bonbons en jarres10→0 (0 nouveaux), conditionnement0→0, îlot217→96 (194 anciennes réponses supprimées, 73 nouvelles entre sous-parties de bonbons voisins déjà chevauchants, aucun disque/support/structure). SHA27f5e6ee9541e97071f6eaecb01bed50c2f65afdd8a10b91f54a557fa3c961ae. V3→V4 séchoir0→0, table122→0, îlot122→236 (nouveaux couples stricts seulement tranches/disque, jeu négatif absolu 1.1921e−7m, précision de l'export, aucune nouvelle paire entre autres objets). SHA f0cb98d1fd8f2465848cc7b2541524b261cab8ae5b77dde3066c0fe81997e8ad. Aucun de ces compteurs n'est verdict d'art.
+
+Contre-épreuve CPU 9 paires V1/V4, 480×300, FOV vertical, 8spp 1 fil, mêmes caméras/lumières proxy (huit vues plan + macro jonction), 18 SHA dans fiche. Auteur : contacts plus convaincants, joint réduit/fermé sans perte de boiseries, formes/palette préservées, aucun nouveau défaut grossier convaincant sur cadrages. Revue indépendante inventaire favorable : 18/18 images CPU appariées exactes vérifiées SHA, appuis nettement meilleurs, forme/palette et usage préservés, plafond et lampes intacts, aucun nouveau défaut grossier convaincant sur ces poses. Les contrôles CPU ne déterminent pas shader réel, circulation native, esthétique AAA. Aucun refus natif E33 antérieur annoncé. Stop recherche rétroactive sauf anomalie concrète critique. Recette et revue native encore requises.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `da0346101d345fbb1cdb4d5bb10ef5bdb651e5741c36ef6bb9b0ef1921f8d107`, plan QA `f0267a6c785ba5350963e5cc70ae871be0e24b0cdec3554da39d60a02094b741`, revue indépendante `5b0c2d92a802c83ef4681327ad456af6eb157e71821af7feb42b0cf29318fecc`. Reçu de régression prospectif `a7b0aac98639d8610f367069084181b6e9ab2b69f173b48cee7e5e3d571bed56`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

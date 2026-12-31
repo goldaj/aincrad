@@ -1488,3 +1488,7 @@ Adresse originale 100036, intérieur non canonique, carte indépendante, accès 
 ### L’atelier des empreintes de cire (E05124) — 31 décembre 2026
 
 Adresse originale 105124, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e05124.md) et [recette finale](essais.md#latelier-des-empreintes-de-cire-e05124--contrôle-final-du-31-décembre-2026).
+
+### Confiserie des nuages (E00033) — 31 décembre 2026
+
+Adresse originale 100033, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00033.md) et [recette finale](essais.md#confiserie-des-nuages-e00033--contrôle-final-du-31-décembre-2026).
