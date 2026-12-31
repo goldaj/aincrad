@@ -1,0 +1,247 @@
+{
+  "tag": "e00197-v3",
+  "plan_id": 100197,
+  "plan_sha256": "100e8995748cd16baa089b3c4610a0f891d91b81f6083ee02203c77a6fee6406",
+  "glb_sha256": "ec8f87978a9293fe3f4ffef961a6320db141b5bcac836878f132b71c36d02470",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 32,
+  "visible_lots": 31,
+  "collider_lots_hidden": 1,
+  "visible_instances": 89,
+  "series_transform_verified": 89,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 387958,
+  "setup_s": 0.8856343759998708,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.12,
+        4.937565273390363,
+        1.5120921493837503,
+        -2.870262216976331,
+        68.0,
+        0
+      ],
+      "image": "e00197-v3-arrivee_reconstruite.png",
+      "seconds": 15.271930109000095,
+      "sha256": "8d9c7f11e1e96a0caea2434a4ca752547c1abe2303b74aca83b3fab50e1b8931",
+      "bytes": 496948
+    },
+    {
+      "name": "entree",
+      "plan_pose": [
+        0,
+        1.67,
+        -2.1,
+        5.86,
+        1.28,
+        -2.95,
+        74,
+        0
+      ],
+      "image": "e00197-v3-entree.png",
+      "seconds": 14.83690454400039,
+      "sha256": "5e803f74d6c7feca9df5e815e44b64a4395fcb4217fc6726d2a125f719bcecf6",
+      "bytes": 491802
+    },
+    {
+      "name": "four",
+      "plan_pose": [
+        -6.57,
+        1.67,
+        -4.42,
+        -8.54,
+        1.59,
+        -4.42,
+        74,
+        0
+      ],
+      "image": "e00197-v3-four.png",
+      "seconds": 15.688992422999945,
+      "sha256": "ca61a4691881977b56f6925d9a022a81cd98c68072394bf5e473f59c79df4d12",
+      "bytes": 468292
+    },
+    {
+      "name": "comptoir",
+      "plan_pose": [
+        4.55,
+        1.67,
+        -2.95,
+        5.86,
+        1.2,
+        -2.95,
+        74,
+        0
+      ],
+      "image": "e00197-v3-comptoir.png",
+      "seconds": 16.796474024999952,
+      "sha256": "77060b0c2bffc4c597ab953517a9e89d19327f11ac0ddb50f97c094456129320",
+      "bytes": 478778
+    },
+    {
+      "name": "detail-croute-caisse",
+      "plan_pose": [
+        4.62,
+        1.56,
+        -2.92,
+        5.91,
+        1.2,
+        -2.96,
+        44,
+        0
+      ],
+      "image": "e00197-v3-detail-croute-caisse.png",
+      "seconds": 15.985130251000555,
+      "sha256": "87f2468e54f9008c0f9de85566ff89ec053d3f150026aba9ffb86dab8b0c1291",
+      "bytes": 480231
+    },
+    {
+      "name": "detail-croute-claie",
+      "plan_pose": [
+        8.13,
+        1.34,
+        -3.4,
+        9.48,
+        1.05,
+        -3.42,
+        44,
+        0
+      ],
+      "image": "e00197-v3-detail-croute-claie.png",
+      "seconds": 17.22830550300023,
+      "sha256": "a0f1a1bb5d447ca21121e85c9c40a33192b1dfef7baff028b0b46a757b99b8c8",
+      "bytes": 479466
+    },
+    {
+      "name": "detail-comptoir-assemblage",
+      "plan_pose": [
+        4.48,
+        1.2,
+        -3.65,
+        5.7,
+        0.48,
+        -3.38,
+        48,
+        0
+      ],
+      "image": "e00197-v3-detail-comptoir-assemblage.png",
+      "seconds": 15.734156135000376,
+      "sha256": "740bfae10ff19f51d894e747196052b020f15adf5e9214abc75fba727f8adb15",
+      "bytes": 431996
+    },
+    {
+      "name": "detail-four-voussoirs",
+      "plan_pose": [
+        -6.48,
+        1.58,
+        -4.15,
+        -7.46,
+        1.68,
+        -4.42,
+        48,
+        0
+      ],
+      "image": "e00197-v3-detail-four-voussoirs.png",
+      "seconds": 14.872058160000051,
+      "sha256": "f5db185fb208b69bd188cc01b7d2e62b26353d608498830f9ab3299a88b59454",
+      "bytes": 475856
+    },
+    {
+      "name": "detail-four-cavite",
+      "plan_pose": [
+        -6.45,
+        1.2,
+        -4.72,
+        -7.88,
+        1.18,
+        -4.42,
+        46,
+        0
+      ],
+      "image": "e00197-v3-detail-four-cavite.png",
+      "seconds": 16.071778716000154,
+      "sha256": "804f49167293bad329d79c90bcbb43bc32efad4c89104a711d14a7c3d382861d",
+      "bytes": 475367
+    },
+    {
+      "name": "detail-petrin-farine",
+      "plan_pose": [
+        -2.77,
+        1.5,
+        -3.31,
+        -4.41,
+        1.02,
+        -3.2,
+        49,
+        0
+      ],
+      "image": "e00197-v3-detail-petrin-farine.png",
+      "seconds": 16.007615580000675,
+      "sha256": "510c692f7b56d49d03921963f907d4c5012dcfc2d63c6728cf88f8d82af21054",
+      "bytes": 486293
+    },
+    {
+      "name": "detail-farinier-coutures",
+      "plan_pose": [
+        -8.1,
+        1.17,
+        -7.45,
+        -8.1,
+        0.6,
+        -8.78,
+        45,
+        0
+      ],
+      "image": "e00197-v3-detail-farinier-coutures.png",
+      "seconds": 17.52780885500033,
+      "sha256": "f32e76a571b9e90297d9a6eca273da5fb6c2d04e13b976313bc4279c2ecc1344",
+      "bytes": 443016
+    },
+    {
+      "name": "detail-banc-tenons",
+      "plan_pose": [
+        5.15,
+        5.408072558,
+        -0.92,
+        6.1,
+        4.768072558,
+        -0.92,
+        46,
+        0
+      ],
+      "image": "e00197-v3-detail-banc-tenons.png",
+      "seconds": 17.081699116999516,
+      "sha256": "2314459d74237f28ee85f219fc65e96dea42af7b7311ced1f07441938eb9dfdc",
+      "bytes": 463115
+    },
+    {
+      "name": "detail-literie-pli",
+      "plan_pose": [
+        -5.65,
+        5.638072557999999,
+        -1.72,
+        -7.2,
+        5.068072558,
+        -1.45,
+        48,
+        0
+      ],
+      "image": "e00197-v3-detail-literie-pli.png",
+      "seconds": 15.70940575700024,
+      "sha256": "1237df088b25fae573730836d6134801181130730aab519d8b4b73e3d6a95131",
+      "bytes": 472548
+    }
+  ]
+}

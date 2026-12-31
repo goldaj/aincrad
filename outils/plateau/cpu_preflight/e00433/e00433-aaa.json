@@ -1,0 +1,128 @@
+{
+  "tag": "e00433-aaa",
+  "plan_id": 100433,
+  "plan_sha256": "6e11f2332f35c1a568c92f1e178392b60cbb22ec79b3675fc1e62d1ea22bd636",
+  "glb_sha256": "10e8d5f8d660e4b444c89340bb8d201fb51cfbb5db277b5a94b485fe125a522c",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 33,
+  "visible_lots": 32,
+  "collider_lots_hidden": 1,
+  "visible_instances": 69,
+  "series_transform_verified": 69,
+  "max_native_transform_error_m": 1.3696104637475082e-06,
+  "visible_triangles_instanced": 284000,
+  "setup_s": 1.1974231670001245,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.38,
+        0.0,
+        1.5120921493837503,
+        -6.374241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00433-aaa-arrivee_reconstruite.png",
+      "seconds": 17.41740009500063,
+      "sha256": "4415fbec1befe3d6fbe7bfb5cfc1e5e0fc176ba731ec90bb9f09752f4733a900",
+      "bytes": 492871
+    },
+    {
+      "name": "cuivre_detail",
+      "plan_pose": [
+        -3.3,
+        1.67,
+        -1.4,
+        -4.13,
+        1.3,
+        -2.8,
+        38,
+        0
+      ],
+      "image": "e00433-aaa-cuivre_detail.png",
+      "seconds": 17.85249203100011,
+      "sha256": "5de4be081c2220d1476f757d8104685dc8e9475c2978a881a8908d66b081b874",
+      "bytes": 491329
+    },
+    {
+      "name": "lampe_detail",
+      "plan_pose": [
+        -3.3,
+        1.67,
+        -1.4,
+        -2.39,
+        1.36,
+        -2.84,
+        38,
+        0
+      ],
+      "image": "e00433-aaa-lampe_detail.png",
+      "seconds": 18.685341704000166,
+      "sha256": "2e315f7c60eff0a4b6b081cfb7627aa3e4ad3fab6012b99e5e097e9d2cdad924",
+      "bytes": 500393
+    },
+    {
+      "name": "martelage_detail",
+      "plan_pose": [
+        4.17,
+        1.67,
+        -4.56,
+        5.77,
+        1.24,
+        -5.28,
+        41,
+        0
+      ],
+      "image": "e00433-aaa-martelage_detail.png",
+      "seconds": 17.79413684100018,
+      "sha256": "7784fb974a06b3ac23675a149f84aa696e6468b772efb796c4e589bc50cafcb3",
+      "bytes": 448429
+    },
+    {
+      "name": "polissage_detail",
+      "plan_pose": [
+        2.75,
+        5.707064785,
+        -3.23,
+        2.44,
+        5.357064785,
+        -4.71,
+        39,
+        1
+      ],
+      "image": "e00433-aaa-polissage_detail.png",
+      "seconds": 19.420007247000285,
+      "sha256": "34d192eeabc01467c57437a42aaaed43876affa72126cf8d3e14959239ed5a52",
+      "bytes": 485820
+    },
+    {
+      "name": "chevet_detail",
+      "plan_pose": [
+        -5.9,
+        9.061398603,
+        -5.66,
+        -6.07,
+        8.291398603000001,
+        -6.91,
+        40,
+        1
+      ],
+      "image": "e00433-aaa-chevet_detail.png",
+      "seconds": 15.108685006000087,
+      "sha256": "c940bcd3b146e5f2f0e23b450a8e21f1240ad9760ad20c7f0ff76905e4a6867e",
+      "bytes": 463677
+    }
+  ]
+}

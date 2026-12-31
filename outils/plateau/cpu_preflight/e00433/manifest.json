@@ -1,0 +1,22 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00433-aaa",
+      "id": 100433,
+      "commit": "640f1d4f5370ae6b36d596536a8b357dcbe5638f",
+      "glb": "e00433-aaa/e00433.glb",
+      "plan": "e00433-aaa/e00433.json",
+      "glb_sha256": "10e8d5f8d660e4b444c89340bb8d201fb51cfbb5db277b5a94b485fe125a522c",
+      "plan_sha256": "6e11f2332f35c1a568c92f1e178392b60cbb22ec79b3675fc1e62d1ea22bd636",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "cuivre_detail": "cuivre_detail",
+        "lampe_detail": "lampe_detail",
+        "martelage_detail": "martelage_detail",
+        "polissage_detail": "polissage_detail",
+        "chevet_detail": "chevet_detail"
+      }
+    }
+  ]
+}

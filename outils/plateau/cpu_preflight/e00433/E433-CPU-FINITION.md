@@ -1,0 +1,9 @@
+# E00433 — preflight finition CPU et compatibilité AIR1
+
+Pin 640f1d4f5370ae6b36d596536a8b357dcbe5638f, GLB 10e8d5f8d660e4b444c89340bb8d201fb51cfbb5db277b5a94b485fe125a522c, plan 6e11f2332f35c1a568c92f1e178392b60cbb22ec79b3675fc1e62d1ea22bd636. Six vues Cycles CPU 32spp 640×360. 69 transformations vérifiées max 1.37e-6m, 106.278s. Les matériaux et shaders Godot ne sont pas reproduits: diagnostic seulement.
+
+Arrivée ciblée comptoir, cruche et lanterne, escalier de fond. La cruche a une lèvre séparée, un volume galbé et poignée; la lanterne une cage croisée et anneau. Deux marteaux et bol posé donnent un geste/métier. Surfaces visuellement lisses sous proxy neutre, récurrence cruches et lanternes, chevet assez nu. Vérifier natif métal/bois/textile/atlas, léger contraste, patine et effet d'usage. Ni verdict AAA ni recommandation de retouche fondée sur le rendu neutre.
+
+## AIR1: non supporté par le capteur actuel
+
+Lecture statique du fichier source `outils/plateau/interieur_e00433.py` au même pin, SHA256 06bd0fc4ef894f8900b2a2d927ac09292dc78d578077a87d809ca406902db635. Les opérations finement sculptées `marteler` (L72–78), `coussin` (L261–263), `couvre_lit` (L283 et 287) et `lampe` (L118–120) appellent directement `Lot.face`, y compris couleurs et normales par coin. Le capteur actuel enregistre Lot.bloc/taille_douce/fut/boule, Facade.face, retombe/tour/pavage seulement. Son assertion de nombre de faces capturées égal à la totalité exclut une recette silencieusement partielle. E433 ne doit pas être livré comme AIR1 avec ces primitives manquantes; PCK natif exact préimporté, sources GLB/Blend/recette conservées. Pas de modification ou downgrade, pas de compilation E433 AIR1 revendiquée. Ajout ultérieur de commandes haut niveau doit préserver relief, couleurs, normales et géométrie; parité complète avant adoption.

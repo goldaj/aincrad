@@ -1,0 +1,5 @@
+# E00197 V2 → V3 finition : A/B CPU 13 poses identiques
+
+V2 rejetée par auteur, pin fbe51ceadcbb4a6e91670e107fe5f409b43490fd; V3 candidate 9e00651c32de110cd8f520dbd19aee4a5408e99f. GLB V3 ec8f87978a9293fe3f4ffef961a6320db141b5bcac836878f132b71c36d02470; plan V3 100e8995748cd16baa089b3c4610a0f891d91b81f6083ee02203c77a6fee6406. 13/13 poses strictement égales V2/V3, Cycles CPU 32spp 640×360. V3 89 transformations, erreur maximale1.35e-6m, 208.812s. Cinq planches A/B V2 gauche, V3 droite.
+
+Améliorations visibles: pain croûtes irrégulières et grignes, sacs volumétriques plissés et couture continue, bol effectivement creux avec cuillère, fermeture de la fente arrière haute du four, oreillers organiques, couverture ondulée, buffet ajouté à l'accueil sans masquer le rôle. Points encore à vérifier natif : petit triangle noir au fond four subsiste, jour entre portes du comptoir (inchangé), assemblage du banc peu détaillé. Les matériaux/éclairage Godot réels ne sont pas simulés; ce témoin documente un gain géométrique visuel de V3, pas certification AAA, pas de demande retouche fondée sur matériau proxy. Aucun ajout déclaré à main.

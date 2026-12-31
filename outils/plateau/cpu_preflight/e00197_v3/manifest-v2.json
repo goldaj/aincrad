@@ -1,0 +1,29 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00197-aaa",
+      "id": 100197,
+      "commit": "fbe51ceadcbb4a6e91670e107fe5f409b43490fd",
+      "glb": "e00197-aaa/e00197.glb",
+      "plan": "e00197-aaa/e00197.json",
+      "glb_sha256": "69631beb0acf59dca085667ceb220955038c13d436bfd03821f6fa6ff6a59859",
+      "plan_sha256": "69ba532ebe7504f40f30612dca26e4e7b0ea3e1d6839ad625189510703bf9d31",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "entree": "entree",
+        "four": "four",
+        "comptoir": "comptoir",
+        "detail-croute-caisse": "detail-croute-caisse",
+        "detail-croute-claie": "detail-croute-claie",
+        "detail-comptoir-assemblage": "detail-comptoir-assemblage",
+        "detail-four-voussoirs": "detail-four-voussoirs",
+        "detail-four-cavite": "detail-four-cavite",
+        "detail-petrin-farine": "detail-petrin-farine",
+        "detail-farinier-coutures": "detail-farinier-coutures",
+        "detail-banc-tenons": "detail-banc-tenons",
+        "detail-literie-pli": "detail-literie-pli"
+      }
+    }
+  ]
+}
