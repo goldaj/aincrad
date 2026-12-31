@@ -356,3 +356,8 @@ Sept pages textuelles et une planche examinées le 31 décembre (numérotation i
 ## Relecture séquentielle du PDF F9 — pages 65–72
 
 Huit pages textuelles examinées le 31 décembre (numérotation imprimée 64–71). P.65–68 : succession de trois virages dans la grotte, lumière rouge à la sortie, terrain sombre et relief rocheux abrupt, eaux sombres et troncs clairs. P.69–72 : limite visuelle nette entre sol bleu-gris de la cavité et gravier noir du Dark Territory, manifestation violette temporaire près du plafond, retour par le lac et le passage opposé. Aucun élément nouveau de géographie d'Aincrad. La limite et la manifestation sont propres à l'Underworld ; ne pas en faire un seuil permanent ni une mesure d'un étage de SAO. [Mondes](../mondes.md). **F9 72/376 ; 860 PDF locales avant V5 p.137–144.** Suite p.73–80.
+
+
+## Relecture séquentielle du PDF F9 — pages 73–80
+
+Huit pages textuelles vues le 31 décembre (numérotation imprimée 72–79). P.73–75 : retour vers Rulid, forêt, rive de la rivière, col supposé et deux étangs, arrivée au pont nord ; place du village, logement à l'ouest. P.76–80 : au sud, chemin étroit du bois depuis les champs, remise et grand cèdre ; liaison du sentier avec la voie des champs, porte sud, rue commerçante et petit pont maçonné précédant la place de l'église. **Underworld exclusivement**, aucun raccord à un village d'Aincrad. Le survol du dragon ne constitue ni une cote ni une architecture. [Mondes](../mondes.md). **F9 80/376 ; 876 PDF locales avant V5 p.145–152.** Suite p.81–88.

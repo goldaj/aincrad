@@ -205,3 +205,6 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **F9, p.65–72 (31 décembre).** Huit pages textuelles (72/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-6572), limite Dark Territory, Underworld exclusivement. **V5, p.137–144 (31 décembre).** Six pages textuelles et deux planches non retenues (144/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-137144), 061 bougie, 022 recoupement chalet. **868 PDF locales distinctes (322 F1+330 F2+144 V5+72 F9),16 112 éléments ODT.** Suite F9 p.73–80 et V5 p.145–152.
+
+
+**F9, p.73–80 (31 décembre).** Huit pages textuelles (80/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-7380), Rulid et l'Underworld uniquement. **V5, p.145–152 (31 décembre).** Huit pages textuelles (152/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-145152), 022 et 061, chemin de grands pins vers le lac de pêche. **884 PDF locales distinctes (322 F1+330 F2+152 V5+80 F9),16 112 éléments ODT.** Suite F9 p.81–88 et V5 p.153–160.
