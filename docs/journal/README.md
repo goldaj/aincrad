@@ -2878,3 +2878,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E05124** — [Recette finale](../plateau/essais.md#latelier-des-empreintes-de-cire-e05124--contrôle-final-du-31-décembre-2026) : 685/685, 66 nouvelles vues, 248.77 m à pied et régression E00036 146/146. Revue indépendante favorable.
 
 - **Assistant · E00033** — [Recette finale](../plateau/essais.md#confiserie-des-nuages-e00033--contrôle-final-du-31-décembre-2026) : 704/704, 50 nouvelles vues, 239.15 m à pied et régression E05124 178/178. Revue indépendante favorable.
+
+- **Assistant · E00041** — [Recette finale](../plateau/essais.md#savonnerie-du-pain-de-rose-e00041--contrôle-final-du-31-décembre-2026) : 435/435, 40 nouvelles vues, 137.06 m à pied et régression E00033 194/194. Revue indépendante favorable.

@@ -1492,3 +1492,7 @@ Adresse originale 105124, intérieur non canonique, carte indépendante, accès 
 ### Confiserie des nuages (E00033) — 31 décembre 2026
 
 Adresse originale 100033, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00033.md) et [recette finale](essais.md#confiserie-des-nuages-e00033--contrôle-final-du-31-décembre-2026).
+
+### Savonnerie du pain de rose (E00041) — 31 décembre 2026
+
+Adresse originale 100041, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00041.md) et [recette finale](essais.md#savonnerie-du-pain-de-rose-e00041--contrôle-final-du-31-décembre-2026).

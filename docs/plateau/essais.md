@@ -3599,3 +3599,44 @@ Rejeux de traversées locales (pas verdict visuel) V2→V3, bonbons en jarres10�
 Contre-épreuve CPU 9 paires V1/V4, 480×300, FOV vertical, 8spp 1 fil, mêmes caméras/lumières proxy (huit vues plan + macro jonction), 18 SHA dans fiche. Auteur : contacts plus convaincants, joint réduit/fermé sans perte de boiseries, formes/palette préservées, aucun nouveau défaut grossier convaincant sur cadrages. Revue indépendante inventaire favorable : 18/18 images CPU appariées exactes vérifiées SHA, appuis nettement meilleurs, forme/palette et usage préservés, plafond et lampes intacts, aucun nouveau défaut grossier convaincant sur ces poses. Les contrôles CPU ne déterminent pas shader réel, circulation native, esthétique AAA. Aucun refus natif E33 antérieur annoncé. Stop recherche rétroactive sauf anomalie concrète critique. Recette et revue native encore requises.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `da0346101d345fbb1cdb4d5bb10ef5bdb651e5741c36ef6bb9b0ef1921f8d107`, plan QA `f0267a6c785ba5350963e5cc70ae871be0e24b0cdec3554da39d60a02094b741`, revue indépendante `5b0c2d92a802c83ef4681327ad456af6eb157e71821af7feb42b0cf29318fecc`. Reçu de régression prospectif `a7b0aac98639d8610f367069084181b6e9ab2b69f173b48cee7e5e3d571bed56`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Savonnerie du pain de rose E00041 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `e22c51c58ae37fac8bcb7967acfdb25d9179e5f4`. [Fiche](../atelier/001/e00041.md). GLB `11353321a1403251b247a7e0e205531400759a11ea0e9b01852c6ad509518f97`, plan canonique `73741f0c9d40f82559997ac59138494991ea756a3556a526e8bc78370b3fd64c`. Recette isolée : 435/435 contrôles, 40 nouvelles vues, 137.06 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 51/51, 0 vues | `7895ca5b404ad621b1448dc99820b4e1a5d287dcd11e6b94e4495fe040b005a0` |
+| marche | 112/112, 0 vues | `770c427a781b764ed6c3bdb705cf54633463ecfde323db1320268f9fe7596269` |
+| jour | 136/136, 20 vues | `394c0976d4c5129de2c80b6c530e517b5fd6279a728c4435d240d8349f2f6568` |
+| soir | 136/136, 20 vues | `90b202a0a50486f677ce536135bbb157c46ff4f7ad46553e9bf9fcfa1405454a` |
+| Régression E00033 | 194/194 | `5bae4ed89e84f666ddb3aaaf40ed87d5522dd9e73c6459f0d0b7cfcaa4d31804` |
+
+# E00041 V2 — candidat historique, finalisation à venir
+- Branche distante `dot/interieurs001-metiers-08` exacte `41d1f1ff0ca9cd4cd86de7bc649ed6171c9beaaf`, parent `2847190b25651402afc9ad37fd1f40bbd4d5cb58`. FF seul, cinq fichiers exacts. Registry candidate vérifié `ddc515df6fd1c32329c86c625d60fa38caf2da3a` owner atelier-potions, historique claim conservé, parent registry `90edf07391ab91e68c07256dc18b8396879c58fb`.
+- Porte E00041 ID100041, Savonnerie du pain de rose (invention), anciens standards préservés. GLB 7 334 088 octets, 47 lots/34 416 faces, 75 032 triangles uniques, motifs et métier préservés. Fiche existante `docs/atelier/001/e00041.md`, recette et source Blender éditable. Reconstruction historique GLB identique, plan identique LF (seule fin de ligne CRLF du no-op normalisée). Reproduction V2 GLB/plan octets exacts Blender4.5.17 1 thread.
+- 42/47 accessors/mode/indices/material exacts ; seuls moule, coupe, deux lits, lanterne haute. Nœuds, scène, matériaux, murs, Appuis_0 et structure entière exacts. Plan uniquement séries (paquets/savons/panneaux/deux lampes) et deux points lumineux (z−11.4→−11.2). 20 waypoints, 12 stations, 12 vues, yaw .9 et regard −.12 inchangés. Aucun changement de façade; moteur natif obligatoire.
+- Haut : longueur lien +14mm, 35/35 appuis −5mm vs27/35 +9mm ; deux dernières lampes z déplacées .20 vers plafond plein, lumières associées. 8 lampes basses et 40/40 points engagés identiques. Périmètres structure 1056/1056 mêmes. Moule pieds +35→quasi0, 4 cadres +15/7 cloisons +17/14 pains +10→−1mm tous49. Coupe pieds +40–45→min0 (max5 joint sol), plateau+4 pains +2.5→−1, six fils décoratifs +52.5→−.9999mm. 7 paquets/pains table+4→−1mm, 33–49pts. 2 lits 17.595mm jour cadre/matelas comblé par sommier bois 22mm, 4 rails→sommiers −2.405mm, sommiers→matelas −2mm (49/49 chacun), couvertures intactes. 12 panneaux/tabliers 60/60 +20–35.834mm→−.996–1.025mm. Aucun agrandissement d'emprise.
+- Interlots 67 objets 157 paires, 800 contacts stricts, tous ROI explicites (298 anciens ancrages lampes basses,224 hauts plan unique y6.90598,144 panneaux sur parement,134 colis/pains au niveau exact plateau). Aucun croisement non classé, ni fenêtre/marche/garde. Capsule .31×1.79, marge .34 : 0 stations proches, 2 témoins raccord rampe identiques; profile cinq familles 5248 triangles zéro aire/normal/UV défaut selon seuils outil. Diagnostics de géométrie uniquement, pas certif globale.
+- Revue CPU comparative indépendante Artisan **7/7 favorable ciblé ancienne norme**, contrôle des quatorze SHA et parité 42/47 meshes, vue même caméra; presse/moule et colis mieux posés, fils jusqu'au plateau, lits préservés, réserve éclairage meilleur, rôle conservé, aucun nouveau clip grossier. Blender Cycles 560×315/8 samples, 1 CPU, approximation lumière, ne remplace pas Godot. Rejouer E aller/retour, carte dédiée et déplacement réel, profils jour/soir complets, avis indépendant natif avant publication main.
+
+SHA exacts:
+- `v2\jeu\art\interieurs_001\e00041.glb` : `11353321a1403251b247a7e0e205531400759a11ea0e9b01852c6ad509518f97`
+- `v2\jeu\monde\interieurs_001_additions\e00041.json` : `d24f8f57a9506d5938ce5060d005df30d45bdb40f008f0574bd5b8bc35abd900`
+- `v2\sources\plateau\SavonnierE00041.blend` : `1f4a7c0d8b57f474d4a0105a78f076f77f4dcbd0ea0728ad98eceb4d01601c1f`
+- `src\outils\plateau\interieur_e00041.py` : `5e8aa2b44efc10c2ccfd726486ccec4744c21db2b2309dd29662228a396b8529`
+- `src\docs\atelier\001\e00041.md` : `8484898c185938c74edd0b4969b84da6292730638c83e4035994053dd2676b79`
+- `probe-v2.json` : `9db6a24195577a2fcaa2e830183a6efc63679cecc71db956efeee0680346b6d7`
+- `panel-v2.json` : `2bd46f49e3d0bb8169e6a54c12301bf4a6d12ed0b1a32420cd0b22f9a7e5ac02`
+- `support-v2.json` : `22b6a705313ae82cf85cd01a78bc9989973f0aa3a87d4794d7a6eb0d6f185eb8`
+- `boards-wire-v2.json` : `fe1e1d7388b46e1c670a3a239e9520bc4877dfcfcd34df17aff8321db49bbedd`
+- `contact-roi-v2.json` : `1084a1fb9892f05c35b1df650aa2fe3a3d27f8a2c6f5be4df6c39a1d4c7ff2eb`
+- `parity-v1-v2.json` : `7efa2de540803d4bff5b46ebc86b105dca4e664e88eac217d740df41acf90f56`
+- `v2\qa-residential-full-interlots.json` : `30b2002489dc159ed986274d22bf56d0a9ad40a5da923a014dc0921ab60b492c`
+- `v2\qa-capsule-vues-review.json` : `83c12b9ef0089bf3a80168cf140da0f0de1b30d7a55e823d0714bbc43be2ad6b`
+- `finish-v2.json` : `1ecb611238978a799607420beceafbed78a8622466637ac3b0e983e5502d6349`
+- `visual-hashes-v2.json` : `30fbd303a3805a1610c36ee0fddf9d1fe9fcfab9b06bd7a29d13209fd705cd47`
+
+Dossier preuves local privé : `D:\Codex\tmp\Eclaire-Aincrad-e00041-reprise`. Original historique `D:\Codex\tmp\Eclaire-Aincrad-e00041-preflight-historical` ; baseline et claim receipt préservés. Aucun main/GPU.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `066630cff0a6c5bec32427c26a6fb50622c370f31800a29645a6d622e7fda30e`, plan QA `07c771736c3fde8585f0d7c59b380be79f2eced4acb6f5302ffec645930645af`, revue indépendante `f40e615c3d20248f4ff24f6ed08bdb5f14d776a488be2702d0c4e2c226fb1aff`. Reçu de régression prospectif `dad300f1ee1e8e6ffdbac5d2ef25894c38723fb8301cae9f1707f3f95e2357d8`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

@@ -881,6 +881,20 @@
       },
       "preuve": "docs/plateau/essais.md#confiserie-des-nuages-e00033--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "2da3f3e5e25f01b6b7aa7af8ac3fe2e89a3efc7e063af297c74532c393a919b2"
+    },
+    "E00041": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00041.glb": "11353321a1403251b247a7e0e205531400759a11ea0e9b01852c6ad509518f97"
+      },
+      "preuve": "docs/plateau/essais.md#savonnerie-du-pain-de-rose-e00041--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "73741f0c9d40f82559997ac59138494991ea756a3556a526e8bc78370b3fd64c"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
