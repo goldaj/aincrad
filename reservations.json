@@ -1763,11 +1763,19 @@
           "owner": "atelier-potions",
           "reason": "Atelier familial de materiel de peche et de rive; original, non canonique, qualite renforcee, carte independante",
           "utc_ns": 1798723742686024900
+        },
+        {
+          "nonce": "155b603817a543eaaecc3b6c831295ec",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "4c04884c6fbae11b72fd87409d1472d7c2ce26b2",
+          "reason": "V8 CPU artist reviewed A/B + measured supports, exact source and GLB; native QA pending",
+          "utc_ns": 1798725987295034000
         }
       ],
       "owner": "atelier-potions",
-      "pin": null,
-      "status": "reserved"
+      "pin": "4c04884c6fbae11b72fd87409d1472d7c2ce26b2",
+      "status": "candidate"
     }
   },
   "schema": "aincrad.reservations/1"
