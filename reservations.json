@@ -958,11 +958,19 @@
           "pin": "6aaddc07d40d158604a2ff02b043caffe5a7fb93",
           "reason": "Revision V4b ciblee de cinq rideaux E44, autorisation coordinateur et delegation technique owner; plan intact; QA native a refaire.",
           "utc_ns": 1798759460421513400
+        },
+        {
+          "nonce": "d7722cf412c84d7caf0f0a44de8ff12f",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "2a9028a41ac9979bbc9a490162fd2df4042979be",
+          "reason": "Publication native E44 V4b, 483/483, 46 captures, regression E42 256/256; revue independante f79b0e9de5e86c3896ef275855b7a4c3f9c2b4b08a8e355ba4cc24d0fed10132, preuve publication 8f388b518f4edaebbe48631af5c6cd39d9c29488da2c85807c790aff24bcfb3b.",
+          "utc_ns": 1798760046505566300
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "6aaddc07d40d158604a2ff02b043caffe5a7fb93",
-      "status": "candidate"
+      "pin": "2a9028a41ac9979bbc9a490162fd2df4042979be",
+      "status": "merged"
     },
     "e00045": {
       "history": [
