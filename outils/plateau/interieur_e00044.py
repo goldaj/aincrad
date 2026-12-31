@@ -12,7 +12,7 @@ from charpente_logis import sol,mur,huis,Baie,poutres,escalier,garde,lanterne
 from profils import tour
 from surfaces import verifier_surfaces
 from maillage import BOIS,GRÈS,FER,LAITON,ÉTOFFE,PLEIN,ÉMAIL,melange
-from mobilier_variantes import Meuble,Palette,placer
+from mobilier_variantes import Meuble,Palette,placer,structure
 CLE="e00044"; SCENE="AutomatesE00044"
 L,D=19.237688217,12.190896613
 H0,H=3.821095652,2.948054447
@@ -112,10 +112,10 @@ def carrousel(m,mode):
     m.fut((0,0,0),(0,.16,0),.91,.91,NOIX,BOIS,16)
     m.fut((0,.16,0),(0,.23,0),.86,.86,CUIVRE,BOIS,16)
     m.fut((0,.23,0),(0,.29,0),.81,.81,LAQUE,BOIS,16)
-    m.fut((0,.29,0),(0,1.53,0),.105,.105,CUIVRE,LAITON,12)
+    m.fut((0,.29,0),(0,1.557,0),.105,.105,CUIVRE,LAITON,12) # cap engage la sous-face sans dépasser
     for i in range(4):
         a=tau*i/4+.2*mode;x=.58*cos(a);z=.58*sin(a)
-        m.fut((x,.29,z),(x,1.27,z),.023,.023,CUIVRE,LAITON,6)
+        m.fut((x,.29,z),(x,1.370 if mode==0 else 1.365,z),.023,.023,CUIVRE,LAITON,6)
         with m.repere(x,.17,z,a+pi/2):cheval(m,i+mode)
     for i in range(16):
         a=tau*i/16;b=tau*(i+1)/16
@@ -183,12 +183,12 @@ def etal(m,mode):
 
 def établi(m,mode):
     for x in (-1.0,1.0):
-        for z in (-.45,.45):m.poutre((x,.045,z),(x,.89,z),.145,BOIS_D,BOIS)
+        for z in (-.45,.45):m.poutre((x,0,z),(x,.89,z),.145,BOIS_D,BOIS)
     m.taille_douce((0,.93,0),(2.50,.14,1.24),NOIX,BOIS,coupe=.06)
     m.taille_douce((-.72,1.035,-.15),(.80,.07,.63),LAQUE,BOIS,coupe=.045)
     for x,z,r in [(-.91,-.17,.16),(-.60,-.16,.12),(-.77,.06,.085)]:
         with m.repere(x,1.10,z):engrenage(m,r,mode,CUIVRE)
-    with m.repere(.58,1.007,.06):oiseau(m,mode)
+    with m.repere(.58,1.0,.06):oiseau(m,mode)
     for x in (-.78,.78):
         m.taille_douce((x,.41,0),(.77,.12,.87),BOIS_D,BOIS,coupe=.032)
         m.taille_douce((x,.59,0),(.60,.24,.55),LAQUE,BOIS,coupe=.035)
@@ -230,7 +230,18 @@ def construit():
         d.serie(nom,(x,y,z),a,fn,mode)
         c,s=abs(cos(a)),abs(sin(a))
         d.bloc((x,y+h*.5,z),(w*c+p*s,h,w*s+p*c))
-    def meuble(s,x,z,y,a=0.):return placer(d,s,x,z,y,a)
+    def meuble(s,x,z,y,a=0.):
+        nom,emprise=placer(d,s,x,z,y,a)
+        if s.famille=="lit":
+            # Appuis du matelas générique historique : huit lattes joignent
+            # les deux rails sans changer ni matelas ni couverture.
+            lot=d.lots[nom[:-2]];w,p,h=s.largeur,s.profondeur,s.hauteur
+            t=max(.026,min(.105,min(w,p)*structure(s)["section"]))
+            haut=min(.51,h*.39);ep=min(.12,haut*.23)
+            for i in range(8):
+                z0=(i-3.5)*(p-4*t)/8
+                lot.taille_douce((0,haut-.021,z0),(w-.8*t,.046,.12),s.palette.ossature,BOIS,coupe=.008)
+        return nom,emprise
     def etal_pose(x,z,y,a,mode):
         # Carcasse commune et trois prototypes d'oiseau, transformation native.
         serie("EtalAutomates",etal,0,x,z,y,2.84,.85,2.25,a)
@@ -238,15 +249,15 @@ def construit():
         for hy in (.12,.90):
             for i in range(3):
                 u=(i-1)*.84;v=.02;k=(i+mode)%3
-                d.serie("OiseauEtalCuivre"+str(k),(x+c*u-s*v,y+hy+.045,z+s*u+c*v),a,oiseau_etal,k)
+                d.serie("OiseauEtalCuivre"+str(k),(x+c*u-s*v,y+hy+.0425,z+s*u+c*v),a,oiseau_etal,k)
     # Au seuil, socles de démonstration et jouets miniatures immobiles.
     for x,z,a,k in [(-5.65,-1.30,pi,0),(5.65,-1.30,pi,1),(-7.05,-11.15,0,2),(6.9,-11.12,0,1)]:
         etal_pose(x,z,0,a,k)
     for x,z,k,seed in [(-4.3,-4.95,0,44001),(4.5,-4.8,1,44002)]:
         serie("SocleCuivre"+str(k),socle,k,x,z,0,2.10,2.10,.80)
-        d.serie("CarrouselCuivre"+str(k),(x,.806,z),.4*k,carrousel,k)
+        d.serie("CarrouselCuivre"+str(k),(x,.80,z),.4*k,carrousel,k)
     meuble(Meuble("table","treteaux",2.40,1.20,.94,44003,PALETTE),2.2,-1.15,0)
-    d.serie("BateauVagues0",(2.2,.946,-1.15),.2,bateau,0)
+    d.serie("BateauVagues0",(2.2,.94,-1.15),.2,bateau,0)
     meuble(Meuble("rangement","commode",2.20,.72,1.05,44004,PALETTE),8.43,-3.5,0,pi/2)
     serie("EtabliCuivre0",établi,0,6.45,-8.0,0,2.58,1.29,1.72)
     serie("EtabliCuivre1",établi,1,-1.08,-10.77,0,2.58,1.29,1.72)
@@ -254,7 +265,7 @@ def construit():
     # L'atelier de finition et le logis partagent l'étage sans cloison fictive.
     serie("EtabliCuivre2",établi,2,4.7,-1.48,H0,2.58,1.29,1.72)
     meuble(Meuble("table","etabli",2.35,.95,.94,44006,PALETTE),7.4,-3.30,H0,pi/2)
-    d.serie("BateauVagues1",(7.4,H0+.946,-3.30),pi/2,bateau,1)
+    d.serie("BateauVagues1",(7.4,H0+.94,-3.30),pi/2,bateau,1)
     meuble(Meuble("banc","dossier",1.82,.57,1.10,44007,LOGIS),4.7,-2.81,H0)
     etal_pose(6.93,-10.94,H0,0,0)
     meuble(Meuble("rangement","coffre",1.64,.75,.70,44008,LOGIS),-7.57,-10.97,H0)
@@ -262,30 +273,32 @@ def construit():
     meuble(Meuble("lit","montants",1.48,2.06,1.35,44010,LOGIS),-2.85,-1.51,H0)
     meuble(Meuble("rangement","commode",2.0,.70,1.12,44011,LOGIS),-8.5,-3.75,H0,-pi/2)
     meuble(Meuble("table","treteaux",1.8,.93,.91,44012,LOGIS),.85,-3.30,H0)
-    d.serie("OiseauCuivre0",(.85,H0+.916,-3.30),.1,oiseau,0)
+    d.serie("OiseauCuivre0",(.85,H0+.91,-3.30),.1,oiseau,0)
     meuble(Meuble("banc","treteaux_banc",1.5,.57,.53,44013,LOGIS),.85,-4.31,H0)
     # Consoles et stockage bas : densité du fond, sous la charpente basse.
     meuble(Meuble("rangement","commode",1.77,.67,1.02,44014,PALETTE),-4.1,-11.2,0)
-    d.serie("BateauVagues0",(-4.1,1.026,-11.2),.2,bateau,0)
+    d.serie("BateauVagues0",(-4.1,1.02,-11.2),.2,bateau,0)
     meuble(Meuble("rangement","commode",1.97,.70,1.07,44015,LOGIS),-4.31,-11.0,H0)
     meuble(Meuble("rangement","coffre",1.70,.69,.74,44016,LOGIS),-.80,-11.0,H0)
     meuble(Meuble("banc","coffre_siege",1.89,.63,.57,44017,LOGIS),-8.5,-6.35,H0,-pi/2)
     meuble(Meuble("table","treteaux",2.0,1.0,.90,44018,PALETTE),7.0,-7.72,H0,pi/2)
-    d.serie("OiseauCuivre0",(7.0,H0+.906,-7.72),.1,oiseau,0)
+    d.serie("OiseauCuivre0",(7.0,H0+.90,-7.72),.1,oiseau,0)
     meuble(Meuble("rangement","coffre",1.84,.68,.77,44019,LOGIS),8.48,-9.6,H0,pi/2)
     # Panneaux de mécanismes : de vraies silhouettes, pas de texture répétée.
     for y,x,z,a,k in [(0,0,-11.75,0,0),(0,-9.20,-2.6,-pi/2,1),(0,9.20,-6.0,pi/2,2),(0,-9.20,-9.75,-pi/2,2),(0,9.20,-10.3,pi/2,1),(0,-3.3,-11.75,0,1),(0,3.8,-11.75,0,2),
         (H0,-9.20,-5.9,-pi/2,0),(H0,2.55,-.37,pi,1),(H0,9.20,-5.65,pi/2,2),(H0,-3.8,-11.75,0,2),(H0,1.3,-11.75,0,0)]:
-        d.serie(("TableauBasCuivre" if y else "TableauCuivre")+str(k),(x,y+(1.40 if y else 1.65),z),a,panneau_bas if y else panneau,k)
+        # Mesures locales des plaques : dos sur pan réel, ancrage 2 mm.
+        appui=(.043 if y else .033) if a==0 else (.027 if a==pi else (.021 if y else .011))
+        d.serie(("TableauBasCuivre" if y else "TableauCuivre")+str(k),(x+sin(a)*appui,y+(1.40 if y else 1.65),z-cos(a)*appui),a,panneau_bas if y else panneau,k)
     t=d.lot("CheminAtelierCuivre","Ornements")
     for j in range(12):
         for side in (-1,1):
             with t.repere(side*.95,.018,-1.25-j*.15,side*pi/4):
                 t.bloc((0,0,0),(.10,.017,.24),BLEU if j%3 else CUIVRE,GRÈS)
     for y,h,locs in [(0,H0,[(-5.65,-1.5),(5.65,-1.5),(-4.3,-4.95),(4.5,-4.8),(6.45,-8),(-1.08,-10.77),(-6.9,-11),(6.9,-11.1)]),
-          (H0,H,[(-6.6,-1.6),(-2.85,-1.6),(4.7,-1.5),(7.4,-3.3),(.85,-3.3),(-7.5,-10.9),(6.9,-10.9),(0,-6.0)])]:
+          (H0,H,[(-6.6,-1.6),(-2.85,-1.6),(4.7,-1.5),(7.4,-3.3),(.85,-3.3),(-7.5,-10.9),(6.9,-10.35),(0,-6.0)])]:
         for x,z in locs:
-            haut=y+h-.66
+            haut=y+h-.66+(.011 if y and (x,z)!=(.85,-3.3) else 0) # 7 caps hautes +9mm de jeu; la solive témoin reste intacte
             d.serie("LanterneCuivreH" if y else "LanterneCuivreB",(x,haut,z),0,lanterne,.38,.46,teinte="f3dfb9")
             d.lumiere((x,haut-.239,z),"f3dfb9",5.2,2.45,.16)
     for y in (0,H0):
