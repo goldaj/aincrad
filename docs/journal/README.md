@@ -2402,3 +2402,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans japonais** — [S24JPSONY](../sources/retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026) : 24 positions textuelles, planches liminaires et carte effectivement examinées. 001 profondeur à l'intérieur de la tour, 022 fauteuil sans localisation précise, cour 15 m et enceinte 60 m d'Unital Ring distinctes du chalet initial. Fiches et dossier des mondes synchronisés. **2368 sources / 2184 URL** ; aucun média, cote, tracé, note, compteur local ou modèle modifié.
+
+
+- **31 décembre 2026 · Animation** — [AJ08 20:01–20:47](../visuel/08.md#contre-lecture-de-lintérieur-du-labyrinthe--31-décembre-2026), 24 instants, 16 nouveaux comptés prudemment ; une vue sans personnage du 074, retraits latéraux striés et sol clair, recoupée avec les cadres déjà disponibles. Carte de 20:41 identique au 20:42, pas de nouveau tracé. **4 400 examens locaux (3 441 réguliers +959 ciblés), 343 images privées (338 anime +5 romans)**, privé `9edc489a0b1d841b8cdec61b8ebb6ad5d4ce868e`. Aucun audio, cote, tracé, note, choix ou modèle modifié.
