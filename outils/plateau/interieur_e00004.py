@@ -203,7 +203,8 @@ def coffre_tissus(m):
         for j in range(4):
             x=-.85+j*.55
             for k in range(2+j%2):
-                m.taille_douce((x,y+.048+.066*k,0),(.43,.066,.43),TEINTES[(i+j+k)%5],ÉTOFFE,coupe=.022)
+                m.taille_douce((x,y+.048+.066*k,0),(.43-.017*(k%2),.066,.43-.018*(k%2)),TEINTES[(i+j+k)%5],ÉTOFFE,coupe=.022)
+                m.poutre((x-.16,y+.047+.066*k,.219),(x+.16,y+.047+.066*k,.219),.009,LIN,ÉTOFFE)
     for j in range(4):
         with m.repere(-.83+j*.56,1.94,.04,pi/2):
             rouleau(m,.086,.36,TEINTES[(j+1)%5])
@@ -230,6 +231,85 @@ def table_coupe(m):
         m.boule((0,.017,.02),(.027,.024,.027),CUIVRE,LAITON,10,5)
     for j,color in enumerate((GARANCE,CELADON,SAFRAN)):
         m.bloc((.91,1.005+j*.038,.32),(.47,.036,.35),color,ÉTOFFE)
+
+def nuancier(m):
+    # Véritables écheveaux, bandes témoins et brosses au-dessus des bains.
+    m.taille_douce((0,.03,0),(1.72,1.30,.07),FONCE,BOIS,coupe=.035)
+    m.taille_douce((0,.03,.044),(1.55,1.16,.025),CHENE,BOIS,coupe=.024)
+    for y in (.42,-.19):
+        m.poutre((-.70,y,.092),(.70,y,.092),.038,CUIVRE,FER)
+    vals=("406080","3d665b","a74b43","c3a04f","a47b59","c1bba4","79516a","556b8a","c4b575","7b8882")
+    for j,c in enumerate(vals):
+        x=-.60+.30*(j%5); y=.37-.61*(j//5)
+        with m.repere(x,y,.10,.03*(j%3-1)):
+            for k in range(6):
+                a=.013*(k-2.5)
+                m.courbe([(a,-.02,.021),(a-.047,-.14,.043),(a-.03,-.33,.028),(a+.047,-.33,.022),(a+.056,-.14,.040),(a+.008,-.02,.021)],.012,c,ÉTOFFE,6)
+            m.bloc((0,-.17,.071),(.118,.027,.02),LIN,ÉTOFFE)
+            m.taille_douce((0,.069,.037),(.095,.062,.025),LIN,ÉTOFFE,coupe=.008)
+            m.disque(0,.073,.06,.012,CUIVRE,LAITON,8,.01)
+    # Trois spatules et brosses de bain distinctes, suspendues à la droite du panneau.
+    for i,(x,y) in enumerate(((.70,.31),(.59,.12),(.75,-.10))):
+        m.fut((x,y+.05,.10),(x,y-.25,.105),.018,.012,FONCE,BOIS,10)
+        m.taille_douce((x,y-.28,.105),(.065,.098,.038),(SAFRAN,CELADON,INDIGO)[i],ÉTOFFE,coupe=.016)
+
+def panneau_trame(m):
+    # Tenture d'exposition au flanc de la volée, composition graphique propre.
+    m.taille_douce((0,0,0),(2.28,1.20,.055),FONCE,BOIS,coupe=.038)
+    m.taille_douce((0,0,.037),(2.10,1.05,.026),CHENE,BOIS,coupe=.02)
+    for j,(x,c,w,h) in enumerate(((-.68,INDIGO,.52,.86),(0,GARANCE,.53,.74),(.68,SAFRAN,.52,.91))):
+        with m.repere(x,.45,.078):
+            nappe(m,w,h,c,.37*j,True)
+            m.poutre((-.31,.012,0),(.31,.012,0),.027,CUIVRE,FER)
+        for q in (-1,1):
+            m.disque(x+q*.29,.44,.112,.017,CUIVRE,LAITON,8,.013)
+
+def desserte_rincage(m):
+    # Îlot de préparation et de rinçage : tréteaux, grand plat, tissus humides, caisse.
+    for x in (-.70,.70):
+        for z in (-.33,.33):
+            m.taille_douce((x,.37,z),(.14,.74,.15),CHENE,BOIS,coupe=.035)
+        m.poutre((x,.25,-.36),(x,.25,.36),.076,FONCE,BOIS)
+        m.poutre((x,.27,-.32),(x,.65,.32),.052,FONCE,BOIS)
+    m.taille_douce((0,.78,0),(1.87,.14,.97),CHENE,BOIS,coupe=.042)
+    m.taille_douce((0,.28,0),(1.48,.08,.72),FONCE,BOIS,coupe=.019)
+    with m.repere(-.51,.86,-.10,0):
+        m.fut((0,0,0),(0,.064,0),.28,.34,CUIVRE,FER,28)
+        cercle(m,(0,.074,0),(1,0,0),(0,0,1),.333,.027,CUIVRE,FER,28)
+        m.fut((0,.067,0),(0,.072,0),.303,.303,"899fa1",ÉMAIL,28)
+        with m.repere(.06,.080,.03,.31): m.taille_douce((0,.018,0),(.35,.051,.23),CELADON,ÉTOFFE,coupe=.025)
+    with m.repere(.42,.86,.27,.15):
+        for k,c in enumerate((LIN,GARANCE,SAFRAN)):
+            m.taille_douce((0,.027+.056*k,0),(.66-.035*k,.053,.41-.015*k),c,ÉTOFFE,coupe=.022)
+        with m.repere(0,.19,-.02,.25):
+            m.fut((-.19,0,0),(.19,0,0),.025,.025,FONCE,BOIS,12)
+            m.fut((-.10,0,0),(.10,0,0),.065,.065,LIN,ÉTOFFE,18)
+    with m.repere(.43,.335,-.05):
+        panier(m,.24,.28)
+    with m.repere(-.51,.34,.06):
+        m.taille_douce((0,.09,0),(.44,.16,.37),CELADON,ÉTOFFE,coupe=.048)
+        m.poutre((-.18,.16,-.16),(.18,.16,.16),.020,LIN,ÉTOFFE)
+
+def tapis_bord(m,x,y,z,w,l,base):
+    m.taille_douce((x,y+.016,z),(w,.031,l),base,ÉTOFFE,coupe=.011)
+    for lado in (-1,1):
+        m.bloc((x+lado*(w*.5-.062),y+.034,z),(.052,.006,l-.1),LIN,ÉTOFFE)
+        for i in range(15):
+            u=x+(i-7)*w/16
+            m.poutre((u,y+.021,z+lado*l/2),(u+.024,y+.021,z+lado*(l/2+.083)),.007,LIN,ÉTOFFE)
+    for j in range(9):
+        dz=z+(j-4)*l/10
+        for v in (-1,1):
+            m.poutre((x,y+.038,dz-.11),(x+v*w*.30,y+.038,dz),.012,CELADON if j%2 else LIN,ÉTOFFE)
+            m.poutre((x+v*w*.30,y+.038,dz),(x,y+.038,dz+.11),.012,CELADON if j%2 else LIN,ÉTOFFE)
+
+def panel_patron(m):
+    m.taille_douce((0,0,0),(1.42,.84,.065),FONCE,BOIS,coupe=.022)
+    m.taille_douce((0,0,.041),(1.27,.70,.025),LIN,ÉTOFFE,coupe=.012)
+    for i in range(3):
+        x=-.41+i*.41
+        m.face([(x-.14,-.27,.062),(x-.14,.13,.062),(x-.08,.27,.062),(x+.07,.27,.062),(x+.14,.12,.062),(x+.10,-.27,.062)],TEINTES[i],ÉTOFFE)
+        m.disque(x,.27,.077,.022,CUIVRE,LAITON,10,.015)
 
 def croisee_atelier(m,w,h,typ,ton,ep):
     croisee(m,w,h,"vue",ton,ep)
@@ -276,6 +356,13 @@ def construire():
         d.serie("Cuve"+str(j),(x,0,z),0,peau_cuve,r,h,c)
         d.bloc((x,h*.5,z),(r*2.02,h,r*2.02))
         d.repere(("Bain d'indigo","Bain de garance","Bain de safran")[j],x+r+1.03,z)
+    d.serie("NuancierBains",(-6.40,2.39,-4.695),-pi/2,nuancier)
+    d.serie("PanneauTrame",(1.48,1.82,-6.85),0,panneau_trame)
+    d.serie("DesserteRincage",(.12,0,-3.48),0,desserte_rincage)
+    d.bloc((.12,.54,-3.48),(1.89,1.08,1.00))
+    d.repere("Rinçage et pliage",.12,-2.61)
+    tapis_bord(d.lot("TapisTrames"),0,0,-1.62,1.55,1.86,INDIGO)
+    tapis_bord(d.lot("TapisTramesHaut"),.26,H,-3.05,1.72,3.55,GARANCE)
     d.serie("PaillassePigments",(5.52,0,-2.96),pi/2,table_teinture)
     d.bloc((5.52,.52,-2.96),(1.17,1.04,2.65))
     d.repere("Pigments",4.22,-2.96)
@@ -292,6 +379,7 @@ def construire():
     d.repere("Métier à tisser",-3.03,-3.12,H)
     d.serie("TablePatrons",(4.72,H,-3.22),pi/2,table_coupe)
     d.bloc((4.72,H+.51,-3.22),(1.35,1.02,2.77))
+    d.serie("PanneauPatrons",(6.38,H+1.88,-4.695),pi/2,panel_patron)
     d.repere("Coupe et patrons",3.25,-3.22,H)
     d.serie("ArmoireEtoffes",(-5.79,H,-5.75),-pi/2,coffre_tissus)
     d.bloc((-5.79,H+1.12,-5.75),(.60,2.24,2.42))
@@ -306,7 +394,9 @@ def construire():
     for y,ceiling in ((0,H-.28),(H,H+ETAGE-.20)):
         for j,(x,z) in enumerate(((-3.32,-2.55),(3.48,-3.55),(0,-5.78))):
             suspension(d,x,z,ceiling-.55,ceiling,taille=.49,teinte=("fff0bc" if j%2==0 else "ffddb0"),niveau=((1.86,1.58,1.12)[j] if y==0 else (1.42,1.58,1.16)[j]),rayon=5.1)
-    d.vue("entree",(0,1.67,-1.43),(-2.2,1.22,-4.34),66)
+    d.vue("entree",(0,1.67,-1.43),(-1.8,1.36,-4.55),69)
+    d.vue("rincage",(2.22,1.67,-2.42),(.12,1.0,-3.48),59)
+    d.vue("nuancier",(-3.62,1.67,-4.72),(-6.38,1.90,-4.7),65)
     d.vue("cuves",(-3.4,1.67,-3.58),(-5.43,.88,-4.00),63)
     d.vue("baguette",(-3.83,1.67,-2.55),(-5.39,.97,-2.63),54)
     d.vue("pigments",(3.8,1.67,-3.02),(5.52,1.00,-2.96),60)
@@ -315,7 +405,7 @@ def construire():
     d.vue("etoffes",(-3.93,H+1.67,-5.72),(-5.79,H+1.30,-5.75),58,1)
     d.vue("coupe",(2.87,H+1.67,-3.23),(4.72,H+1.00,-3.22),55,1)
     # Accéder à tous les espaces en restant sur les sols et aux extrémités de rampe.
-    d.plan["parcours"]=[[0,-3.4],[-3.4,-3.58],[-3.83,-2.55],[-3.5,-4.76],[-3.64,-6.27],[0,-5.5],[4.0,-5.85],[4.22,-2.96],[0,-4.9],[0,-6.65],[-4.45,-6.65],[-4.45,-7.76],[-4.8,-7.76],[-3.86,-7.76],[3.86,-7.76,H],[4.84,-7.76,H],[4.84,-6.59,H],[2.5,-6.59,H],[3.25,-3.22,H],[0,-3.22,H],[-3.03,-3.12,H],[-3.45,-5.75,H],[-4.42,-5.75,H],[-3.45,-5.75,H],[2.5,-6.59,H],[4.84,-6.59,H],[4.84,-7.76,H],[3.86,-7.76,H],[-3.86,-7.76],[-4.8,-7.76],[-4.45,-7.76],[-4.45,-6.65],[0,-6.65],[0,-1.3]]
+    d.plan["parcours"]=[[0,-2.02],[.12,-2.61],[-2.2,-2.02],[-3.4,-3.58],[-3.83,-2.55],[-3.5,-4.76],[-3.64,-6.27],[0,-5.5],[4.0,-5.85],[4.22,-2.96],[0,-4.9],[0,-6.65],[-4.45,-6.65],[-4.45,-7.76],[-4.8,-7.76],[-3.86,-7.76],[3.86,-7.76,H],[4.84,-7.76,H],[4.84,-6.59,H],[2.5,-6.59,H],[3.25,-3.22,H],[0,-3.22,H],[-3.03,-3.12,H],[-3.45,-5.75,H],[-4.42,-5.75,H],[-3.45,-5.75,H],[2.5,-6.59,H],[4.84,-6.59,H],[4.84,-7.76,H],[3.86,-7.76,H],[-3.86,-7.76],[-4.8,-7.76],[-4.45,-7.76],[-4.45,-6.65],[0,-6.65],[-2.20,-4.9],[-2.20,-2.16],[0,-1.3]]
     return d
 
 def main():
