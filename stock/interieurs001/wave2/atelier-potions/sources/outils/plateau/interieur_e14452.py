@@ -1,0 +1,25 @@
+"""E14452 – Le jardin des racines. Original ordinary interior, candidate awaiting native QA."""
+from pathlib import Path
+import sys,os,hashlib,importlib.util,json
+ICI=Path(__file__).resolve().parent
+sys.path.insert(0,str(ICI))
+for name in ('AINCRAD_RECETTES','AINCRAD_BATCH_TOOLS','AINCRAD_COMMERCE_MODULE'):
+    if os.getenv(name):sys.path.insert(0,os.environ[name])
+sys.path.insert(0,str(ICI/'batch_shared'/'atelier-potions'))
+for name,expected in [('interieurs_001_batch_tronc','f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded'),('commerce_v1','11abd51236d3a703610c16be0c38d2c5f69e05c51fc2edadcf576012b49d36b2'),('commerce_v2','36f9ce262430bd639a0ba59d33ef88b9bb7caf32eda0a95a39b8f5adf6c337ed')]:
+    spec=importlib.util.find_spec(name)
+    if spec is None or spec.origin is None:raise ValueError('Missing pinned batch module '+name)
+    actual=hashlib.sha256(Path(spec.origin).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    if actual!=expected:raise ValueError('Batch module revision mismatch '+name)
+import commerce_v2 as C
+import interieurs_001_batch_tronc as T
+ROW={'origin': 'E14452', 'entrance_id': '114452', 'model': 'Rue5', 'sx': '0.705555545', 'sy': '1.017893314', 'sz': '1.099999978', 'shell_width': '11.740444275', 'shell_depth': '11.263999780', 'ground_storey_height': '4.011517552', 'upper_storey_height': '3.165648208', 'storeys': '2', 'door_width': '1.310922203', 'door_height': '2.716757256', 'door_local_x': '0.000000000', 'threshold_x': '1686.121352539', 'threshold_z': '3839.800988159', 'outward_x': '-0.635404638', 'outward_z': '-0.772179348'}
+PROFILE={'titre': 'Le jardin des racines', 'role': 'maraicher_racines', 'stock': 'roots', 'display': 'bacs', 'apparatus': 'wash_tub', 'wood': '5d5636', 'warm': 'bda16b', 'accent': '63804a', 'secondary': 'd9b97d', 'wall': 'e6dec1', 'dark': '825c3f', 'variant': 39}
+CLE='e14452'
+SCENE='ServiceE14452'
+def construire(cle=CLE):return C.construire(ROW,PROFILE,cle)
+def main():
+    sortie=Path(sys.argv[sys.argv.index('--')+1]);T.atelier.RECETTES[CLE]=(SCENE,'interieur_'+CLE);T.SCENES[SCENE]='interieurs_001'
+    plan=T.atelier.fabriquer(CLE,sortie)
+    f=sortie/'jeu/monde/interieurs_001_additions'/(CLE+'.json');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+if __name__=='__main__':main()
