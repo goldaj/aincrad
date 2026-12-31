@@ -760,3 +760,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IFADO12B/F/D** — [Témoignages des trois journées de janvier 2019](integral-factor-plans.md#12ᵉ--répartition-et-embranchements-dans-les-témoignages-de-2019), bifurcation initiale, secteurs du bateau sur carte de jeu et arène approximative. **2425 sources /2241 URL**, pas de nouvelle feuille IFM.
 
 **FUNL67B/FRAS67** — [F084 complété et F224 au 067](../cartes/lecteurs.md#étage-067), salle presque circulaire et variante à embranchements interdépendants, textes japonais ciblés. **2427 sources /2243 URL, 222 propositions, 193 admissibles sur 99 étages.** Aucun choix modifié.
+
+
+**IFADO10D/B** — [Trajet et arène 010 en 2018](integral-factor-plans.md#10ᵉ--trajet-et-arène-de-2018), deux relevés historiques textuels, forme quadrangulaire approximative et bifurcation. **2429 sources /2245 URL**, aucune feuille IFM nouvelle.
