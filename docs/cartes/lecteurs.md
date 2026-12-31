@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**205 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**208 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 86 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 90 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -2529,6 +2529,18 @@ Le guide rapproche les édifices de forme antique, les grandes voies d’eau, le
 **Limite** — Le vocabulaire des matériaux est appuyé par SAO 1. La longueur des quais et le nombre de fronts bâtis le long de l’eau restent à vérifier.
 
 **Contrôle** — [T1 · SAO 1 FR](../lectures.md#concordance-des-exemplaires) · [F1 · SAO 1 EN](../lectures.md#concordance-des-exemplaires) · [S1 · 10, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep10) · [S1 · 13, plans minutés](https://www.swordart-online.net/aincrad/story/?id=ep13)
+
+### F210 · Village intermédiaire et terrain instable
+
+**Variante** · うずつるぎ · *SAO with Yuuki*, texte japonais ciblé lu le 31 décembre 2026.<br>
+[Chapitre 94](https://syosetu.org/novel/267031/94.html)
+
+Dans cette fiction, un village se trouve entre le quartier principal du 75ᵉ et une ville proche du labyrinthe. Des zones poussiéreuses et des effondrements du sol rendent le terrain extérieur dangereux.
+
+**Usage proposé** — Comparer une succession de haltes habitées distinctes de Collinia et une ambiance de terrain sec, dans une variante non canonique.<br>
+**Limite** — Fiction alternative japonaise, chapitre 94 lignes 207–214 lues directement. Ni les noms, ni la direction, ni les distances ne sont établis ; les pièges ne constituent pas une topographie permanente ni une description canonique. Ne pas importer le village ou les dangers dans le plan officiel. Licence non établie, lien seul.
+
+**Contrôle** — [fiche 075](../../etages/075.md) · [plans de l'animé](../visuel/13.md).
 
 [Retour aux étages](#accès-par-étage)
 
