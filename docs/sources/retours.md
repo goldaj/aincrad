@@ -252,3 +252,12 @@ Les 200 éléments non vides suivants ont été effectivement relus le 30 décem
 - **Carte liminaire.** Centoria et sa région sont dans Underworld (calendrier stellaire 582), avec voies, enceinte et cours d'eau propres à cet univers. Ne pas transférer son plan circulaire à la Cité du Départ.
 
 Aucun média recopié, aucune cote ou géométrie nouvelle.
+
+## Relecture séquentielle du témoin T5 — §1–200
+
+31 décembre 2026. **200 des 2 343 éléments non vides** effectivement lus dans l'exemplaire français transmis (convention du registre). Aucun élément embarqué de type image dans l'ODT (inventaire technique déjà contrôlé). Les passages déjà indexés plus loin restent à relire séquentiellement.
+
+- §1–73 : le bar sombre avec panneau holographique central, mobilier périphérique et tables est identifié au §53 dans le quartier marchand de SBC Gurokken, **GGO**, non à Aincrad. La retransmission des émissions dans de multiples mondes (§6, §24) ne permet pas de localiser un même bâtiment à un étage. La disparition des objets cassés en polygones est un effet du système dans cette scène, non une mesure ou un matériau.
+- §74–200 : le vaste café proche d'une fenêtre est **Ginza**, monde réel (§93), et non une auberge du château. La courte allusion à Yg-city (§157) appartient à ALO. Les échanges sur les mondes virtuels et le rappel général de l'incident SAO n'établissent aucun nouveau lieu ni plan du premier château.
+
+[Registre](../lectures.md) · [Mondes](../mondes.md). **13 969 éléments ODT cumulés, 652 pages PDF locales.** Aucun fichier source copié ; pas de média, mesure, orientation, cote, tracé, note, choix ou modèle modifié. Suite §201–400.

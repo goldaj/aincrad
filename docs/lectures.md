@@ -16,7 +16,7 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | F2 | SAO 2 · Aincrad, anglais, traduction communautaire Baka-Tsuki (crédits p. 329) | 330 pages | Contrôle des orientations, matières et distances ; traducteurs distincts selon les nouvelles |
 | T3 | SAO 3 · Fairy Dance, français | 2 724 § | Réminiscences du 22ᵉ et du 50ᵉ. §392 donne une approximation autour du 40ᵉ, trop vague pour relocaliser le 35ᵉ |
 | T4 | SAO 4 · Fairy Dance, français | 2 650 § | §691, 1107, 1172, 2251, 2299. Écologie du 61ᵉ, salle du 75ᵉ, cloche du 1ᵉʳ, souvenir alimentaire du 74ᵉ |
-| T5 | SAO 5 · Phantom Bullet, français | 2 343 § | §490, 511, 1362, 1940 et 2021–2035. Distinguer souvenir du 22ᵉ, magasin du 50ᵉ d’ALO, [forêt ou ruines du 65ᵉ](divergences.md#d185), grotte sans numéro et prison du palais |
+| T5 | SAO 5 · Phantom Bullet, français | 2 343 § ; [200 relus séquentiellement](sources/retours.md#relecture-séquentielle-du-témoin-t5--1200) | §490, 511, 1362, 1940 et 2021–2035. Distinguer souvenir du 22ᵉ, magasin du 50ᵉ d’ALO, [forêt ou ruines du 65ᵉ](divergences.md#d185), grotte sans numéro et prison du palais |
 | S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
 | G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
 | G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
@@ -174,3 +174,5 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **SAO 24, S24JPSONY (31 décembre).** [S24JPSONY · aperçu Sony](https://ebookstore.sony.jp/title/10237006/id/LT000129925001067508/) : couverture, titre illustré, trois planches de personnages, carte de Ruis na Ríg et notice ; 24 positions de texte §1–début §2 jusqu'à fin gratuite. Souvenirs tour 001 et fauteuil 022 ; carte et cour chiffrée uniquement Unital Ring. [Relevé](sources/retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026). Même édition BJN24, aucun compteur ODT/PDF ajouté.
+
+**SAO 25, S25JPSONY (31 décembre).** [Aperçu japonais Sony](https://ebookstore.sony.jp/title/10237006/id/LT000139544001171395/) : carte liminaire et au moins 15 positions textuelles effectivement examinées, lecture partielle. Même édition BJN25, pas de nouveau compteur local. [Relevé](sources/retours.md#contre-lecture-de-sao-25-dans-laperçu-sony--31-décembre-2026).
