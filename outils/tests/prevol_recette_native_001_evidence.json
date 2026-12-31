@@ -1,0 +1,250 @@
+{
+  "runs": [
+    {
+      "candidate": "e00404",
+      "command_seconds": {
+        "camera": 27.61754240002483,
+        "capsule": 0.30222650000359863,
+        "poses-dynamic": 0.7311016999883577,
+        "poses-static": 3.5679988000774756,
+        "reexport": 2.1006909999996424,
+        "spike": 0.31525910005439073
+      },
+      "commit": "06bacd2dcd06c25aac87c192e405a706b17959c4",
+      "focus_sha256": "b812e951391e4fc227b72636979eb63848d4de03e1337f8069ea736b26701e62",
+      "game_qa_passed": false,
+      "input_files": {
+        "blend": {
+          "sha256": "e7d9bb74ff005e20ffc180feb84f81eb4af629c22efc4132a6c6ffb3c26c48c5",
+          "size": 826274
+        },
+        "glb": {
+          "sha256": "66edd61d4a97f824581cb9cc32d29f1f446b3ed8390014774d85914e9e7d6994",
+          "size": 4989216
+        },
+        "plan": {
+          "sha256": "6b2984d31b7f981d65ee07676bba6fed4869cc3c9d86010dd185d02ce9ce6a74",
+          "size": 12813
+        },
+        "recipe": {
+          "sha256": "f80a1a5aeec097e12a855c2b540ab40651ac8c3f4246c8e8de2641fa77874bb1",
+          "size": 20488
+        }
+      },
+      "publication_allowed": false,
+      "receipt_sha256": "469d7459a68f2600f921bca286bd9ce54d9e91f41e427191a38450e38a0652e0",
+      "report_sha256": {
+        "analytic.json": "a026a020fdc21d161d71aadf1fd7ea04299088c968c909194ac2c8430e77921f",
+        "bounds.json": "23020121781185c3b96594d541e7aefbccb688ab02b98c186fcb80fa6db0978c",
+        "camera-contract.json": "11576bc737b768e8c21255e48d13e274be308e56ba1ca6d733b4357d17820bf7",
+        "camera.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "camera.stdout.log": "60962547b1de1ff63cdd11981f2d0757b4267ab25f73b98586d433c910bad9fa",
+        "capsule-contract.json": "51f33b200a2c0e577a6c4563198afeabfc146233463711e14e5fd70a4acd1f93",
+        "capsule.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.stdout.log": "5d5eb341d19a25d2bc091bff2e0082b77173d37e65c22011aff1eefbd97e725f",
+        "poses-dynamic-contract.json": "c5d00e4b1ec84eed419afc9efa7651b1610f56d3aa21612f5f53b23f2755094e",
+        "poses-dynamic.json": "4f9701d69d47cbc677993f45ba74488d782af73538a5ffde53fd6c0609c2e249",
+        "poses-dynamic.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "poses-dynamic.stdout.log": "2e0b2fcc80629567bac52c16fffdf57148ef0c670013bfc32f2f68c6e847209e",
+        "poses-static-contract.json": "c8e1b623366a50bf619f6538f6693b78416269bd38548b47563ce26cb5b66e38",
+        "poses-static.json": "ca5c4b47e07b76a43b9ba30d0a93091fe815e65531587b27d50861b568815d47",
+        "poses-static.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "poses-static.stdout.log": "c20f58bad878fdacc4998e933b461e5c88cab2a9bbe2a0bf4dc9d010d48bf6dd",
+        "reexport.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reexport.stdout.log": "1caa9a9cd6d9bc78c1812d9978b1fb808139f21e807f3e5d2b84aca9507299e5",
+        "reexport\\jeu\\art\\interieurs_001\\e00404.glb": "66edd61d4a97f824581cb9cc32d29f1f446b3ed8390014774d85914e9e7d6994",
+        "shapes.json": "d92055a23f6fb3745fd1f701710e131c9b19147f08a9433e7b903c06409489e3",
+        "spike.json": "175199f5fe5d35c5cf13f88ba8a1d13599b5fe4d1b6537ceaf8c7bc2caada900",
+        "spike.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike.stdout.log": "9d9c84fc73613aaf7fd3b1b3d906d99d83a2c6ec24f7d23d675057be6f3f918f"
+      },
+      "states": {
+        "analytic": {
+          "flagged": false
+        },
+        "arrival_orientation": {
+          "flagged": false,
+          "pitch_difference_rad": 0.002326237834883005,
+          "yaw_difference_rad": 0.00044960511476643816
+        },
+        "bounds": {
+          "flagged": false,
+          "pose_count": 15
+        },
+        "camera": {
+          "center_missed": [],
+          "declared_architecture": [],
+          "flagged": false,
+          "near_fraction_max": 0.019138755980861243
+        },
+        "capsule": {
+          "flagged": false,
+          "height_skipped": 2,
+          "lower_approach_hits": [
+            17,
+            42
+          ],
+          "other_horizontal_hits": [],
+          "station_hits": []
+        },
+        "poses-dynamic": {
+          "flagged": false,
+          "retained_poses": 40
+        },
+        "poses-static": {
+          "flagged": false,
+          "retained_poses": 15
+        },
+        "reexport": {
+          "flagged": false,
+          "sha256": "66edd61d4a97f824581cb9cc32d29f1f446b3ed8390014774d85914e9e7d6994"
+        },
+        "shapes": {
+          "distinct": 11,
+          "flagged": false
+        },
+        "spike": {
+          "count": 0,
+          "flagged": false,
+          "scope": "Series meshes except windows and appliques; geometric fan heuristic; no aesthetic verdict"
+        }
+      },
+      "tools": {
+        "blender": "069aa91b6ecd38a3ff3c817ffb342f75dace53c757634c659e05b0349469c2d1",
+        "camera_diagnostic.py": "e07f14b0e8223192f9e17c05f65953d59cb1a3af6e5dd19e78ef9a078747310c",
+        "capsule_route.py": "4b90dcb5808a897960f44f61229582ce58f06c790907a934de8b8f4b6a113b74",
+        "exporter": "4651a70ce4f064733a49e66e7a90f6d28c74af6082b260cf58b83ebef8168301",
+        "interior_audit.py": "fcadda5d11bdcaa3b1d654b7aaf9d849d1c18c5aca0ae1d76ab94a1ae8a72255",
+        "mesh_intersections.py": "421c8aa27a1321990a167e187c3888eef8074ac811bb7e73e632c9a3a9e5a05b",
+        "orchestrator": "16d939cdffcc55a63fff980b7ce8325efaaf131a3882fdacdd333768c9d28df3",
+        "posed_audit": "f5383142a9c602b113db229539a53ad83fe951433c5954b7212aa67c89462b34",
+        "spike_audit": "dbeb9305c956e5278028d4f9894519591af650439af7559be6411210e5554c4b"
+      },
+      "visual_qa_passed": false
+    },
+    {
+      "candidate": "e00476",
+      "command_seconds": {
+        "camera": 34.44642029993702,
+        "capsule": 0.5338024999946356,
+        "poses-dynamic": 0.8596099999267608,
+        "poses-static": 3.8651232999982312,
+        "reexport": 1.6717593000503257,
+        "spike": 0.2795004000654444
+      },
+      "commit": "8454f11bfdbabdde5884b96c4354d4aea443a5e1",
+      "focus_sha256": "db418fb00f605a8bb79d785cf48a79b8b7f5b18debc1453baf7957c8ee77fd42",
+      "game_qa_passed": false,
+      "input_files": {
+        "blend": {
+          "sha256": "b31d4f3dac896813e55b644d6a2393a99ef8875c43463e727a89779e1e10303d",
+          "size": 862668
+        },
+        "glb": {
+          "sha256": "01b8bbfde97c001bd50020a77960f4130a9d3928dedffe6ad2f9eec678c04734",
+          "size": 5154420
+        },
+        "plan": {
+          "sha256": "7539236c8d17286b5b9b7b7e922d1b427a3865aaeebbd48f0770fe12e8e4c48c",
+          "size": 13988
+        },
+        "recipe": {
+          "sha256": "77039c5d969126fc271b6ac835ad969c1e521143a47d90da82682d856ebdddce",
+          "size": 21562
+        }
+      },
+      "publication_allowed": false,
+      "receipt_sha256": "1f224f451bed339e46e079a632245550e8202872b75e316dfe43b94844d92c9c",
+      "report_sha256": {
+        "analytic.json": "0ab3d10737ea77477d1adff0ca6ba58d273813a9363bc893fecdc67eeb3ff12e",
+        "bounds.json": "6cc1ef9d460e24ff52b9e53fe2f27c489dbfffe3b70a174b808f04c9f04b1eef",
+        "camera-contract.json": "078a8659c61a17926f6b32d54c3910c74dbe3adf2abf77fc485ad620689c6485",
+        "camera.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "camera.stdout.log": "00100a2272fd592076f2f0958055baeb023d86a277c18b196795f3c62a78e356",
+        "capsule-contract.json": "b9e66b3718ed19b1d8f467c0ee21000bd9515b9da580f5dcce4529f98d49ec34",
+        "capsule.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.stdout.log": "b0fb0a054d3f58b8c53ebfbfe8432e2022727c06a7ee6daf04b8dddea60dabcc",
+        "poses-dynamic-contract.json": "72ff316439c50367ac1bbf172cea7aad439e894b722433d36b8b3a1521f218f0",
+        "poses-dynamic.json": "a18fb1efa13e106855505f82fc9aacabd9544d236e26c225df8092504e34587d",
+        "poses-dynamic.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "poses-dynamic.stdout.log": "69a6d9adfe2a46f7e7e45b7fa38aca88c722bcbd9511b1706f391bc45df21f2c",
+        "poses-static-contract.json": "eb898056da4c546ac9e6927ec222fe06adca59906295cc53e832b5c06f2a48e7",
+        "poses-static.json": "9332c7e03a4a5376c0e2026bbc39f01944aee82d7a039366e113b2acc0b629c2",
+        "poses-static.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "poses-static.stdout.log": "df14026b0ea21f0db200115bfc5b8345c0145e7724c83529e23ac162c133ecb5",
+        "reexport.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "reexport.stdout.log": "a7a4b788d22335b8f2e6ca70cd688dfb27d66446435974cf99068bdc14b48aa3",
+        "reexport\\jeu\\art\\interieurs_001\\e00476.glb": "01b8bbfde97c001bd50020a77960f4130a9d3928dedffe6ad2f9eec678c04734",
+        "shapes.json": "079b7cc5d9255799df0c918be3fd9d085b4d561ef6e539ec855d98ad1a8c20e9",
+        "spike.json": "a62b65e074263e0eaf05c1b7dc933f89d56619fa7fb1acd94cd6ef396119400a",
+        "spike.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike.stdout.log": "34c7ea95e97b0c04e95a81c9f775ae94fc78c37ac050057299acf0b3c5ff6025"
+      },
+      "states": {
+        "analytic": {
+          "flagged": false
+        },
+        "arrival_orientation": {
+          "flagged": false,
+          "pitch_difference_rad": 0.016941333735244035,
+          "yaw_difference_rad": 0.00026371064519659093
+        },
+        "bounds": {
+          "flagged": false,
+          "pose_count": 16
+        },
+        "camera": {
+          "center_missed": [],
+          "declared_architecture": [],
+          "flagged": false,
+          "near_fraction_max": 0.0
+        },
+        "capsule": {
+          "flagged": false,
+          "height_skipped": 2,
+          "lower_approach_hits": [
+            35,
+            69
+          ],
+          "other_horizontal_hits": [],
+          "station_hits": []
+        },
+        "poses-dynamic": {
+          "flagged": false,
+          "retained_poses": 41
+        },
+        "poses-static": {
+          "flagged": false,
+          "retained_poses": 16
+        },
+        "reexport": {
+          "flagged": false,
+          "sha256": "01b8bbfde97c001bd50020a77960f4130a9d3928dedffe6ad2f9eec678c04734"
+        },
+        "shapes": {
+          "distinct": 12,
+          "flagged": false
+        },
+        "spike": {
+          "count": 0,
+          "flagged": false,
+          "scope": "Series meshes except windows and appliques; geometric fan heuristic; no aesthetic verdict"
+        }
+      },
+      "tools": {
+        "blender": "069aa91b6ecd38a3ff3c817ffb342f75dace53c757634c659e05b0349469c2d1",
+        "camera_diagnostic.py": "e07f14b0e8223192f9e17c05f65953d59cb1a3af6e5dd19e78ef9a078747310c",
+        "capsule_route.py": "4b90dcb5808a897960f44f61229582ce58f06c790907a934de8b8f4b6a113b74",
+        "exporter": "4651a70ce4f064733a49e66e7a90f6d28c74af6082b260cf58b83ebef8168301",
+        "interior_audit.py": "fcadda5d11bdcaa3b1d654b7aaf9d849d1c18c5aca0ae1d76ab94a1ae8a72255",
+        "mesh_intersections.py": "421c8aa27a1321990a167e187c3888eef8074ac811bb7e73e632c9a3a9e5a05b",
+        "orchestrator": "16d939cdffcc55a63fff980b7ce8325efaaf131a3882fdacdd333768c9d28df3",
+        "posed_audit": "f5383142a9c602b113db229539a53ad83fe951433c5954b7212aa67c89462b34",
+        "spike_audit": "dbeb9305c956e5278028d4f9894519591af650439af7559be6411210e5554c4b"
+      },
+      "visual_qa_passed": false
+    }
+  ],
+  "schema": "aincrad.prevol-recette-evidence/1",
+  "status": "advisory only; two real candidates, no native or GPU"
+}

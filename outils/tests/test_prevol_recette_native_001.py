@@ -51,4 +51,24 @@ class Preflight(unittest.TestCase):
             self.assertEqual(pre.check_json_file(p,'abc','def')['plan_sha256'],'def')
             with self.assertRaises(ValueError):pre.check_json_file(p,'abc','different')
 
+    def test_explicit_camera_focus(self):
+        class GLB:
+            meshes={'Appuis_0':{},'Pans_0':{},'SerieTable_0':{}}
+        plan={'series':{'SerieTable_0':[[0,0,0,0],[4,0,0,0]]},'vues':{'vue':[0,1.3,1,3.8,0.8,0,60,1]}}
+        r=pre.camera_contract(plan,GLB(),{'vue':'SerieTable_0'},set())
+        self.assertEqual(r['views'][0]['focus_ids'],['SerieTable_0#1'])
+        self.assertEqual(pre.camera_contract(plan,GLB(),{'vue':None},set())['views'][0]['focus_ids'],[])
+        for f in ({},{'vue':'inconnu'}):
+            with self.assertRaises(ValueError):pre.camera_contract(plan,GLB(),f,set())
+
+    def test_posed_bounds(self):
+        class GLB:
+            meshes={'SerieT':{'primitives':[{'attributes':{'POSITION':0}}]}}
+            def accessor(self,index,flag):return [(x,y,z) for x in (-1,1) for y in (0,1) for z in (-.5,.5)]
+        # A ninety-degree rotation swaps footprint width/depth.
+        plan={'series':{'SerieT':[[4,2,7,1.5707963267948966]]},'murs':[[4,7,1,2,2,1]]}
+        self.assertTrue(pre.posed_bounds(plan,GLB(),set())[0]['unique'])
+        plan['murs'].append(plan['murs'][0][:]);self.assertFalse(pre.posed_bounds(plan,GLB(),set())[0]['unique'])
+        plan['murs']=[[4,7,4,4,2,2]];self.assertFalse(pre.posed_bounds(plan,GLB(),set())[0]['unique'])
+
 if __name__=='__main__':unittest.main()

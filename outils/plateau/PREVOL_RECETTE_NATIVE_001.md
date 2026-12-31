@@ -66,3 +66,23 @@ un échantillonnage, contact tangent, volée inversée, transition inconnue,
 interdiction d'exempter une collision au palier haut, dossier séparé et hash
 incompatible. Les candidats réels e00404 et e00476 ont été contrôlés en local
 hors GPU, sans publication, et leurs résultats sont dans le journal de lot.
+
+### Mesures reproductibles de l'outil exact
+
+Le [résumé des reçus hashés](../tests/prevol_recette_native_001_evidence.json)
+identifie les deux commits candidats et les empreintes des programmes,
+artefacts et rapports bruts locaux. Deux exécutions CPU complètes de la version
+publiée, avec Blender 4.5.17 et diagnostic aiguilles optionnel, ont donné :
+
+| Candidat | Temps cumulé commandes externes | Drapeaux | Stations capsule | Abords bas explicités | Appuis ajustés | Poses dynamiques | Formes distinctes | Vues centre manqué |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| E00404 | 34,63 s | 0 | 0 | 2 | 15 | 40 | 11 | 0 |
+| E00476 | 41,66 s | 0 | 0 | 2 | 16 | 41 | 12 | 0 |
+
+Les deux réexports GLB reproduisent le SHA exact du candidat. Le temps est
+la somme des processus externes, non le temps de mur (les contrôles Python
+internes et le calcul des hashes s'ajoutent). Sept tests unitaires sont verts.
+Cette démonstration porte sur deux maisons réelles, pas sur l'intégralité des
+adresses ni sur l'expérience joueur. Toute révision de géométrie, de plan,
+d'outil ou de focus impose un nouveau reçu. Les pièces brutes de chaque
+exécution restent localement disponibles et sont identifiées par leur SHA.
