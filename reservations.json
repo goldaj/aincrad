@@ -2549,10 +2549,18 @@
           "pin": "b51d8cecbb2de24d706b67a29bb7ec5ab230df9b",
           "reason": "V5 prevention cibl\u00e9e support couette/oreiller, plan exact, 27/28 lots identiques, 8 PNG CPU ind\u00e9pendants favorables, QA native requise",
           "utc_ns": 1798742849120925800
+        },
+        {
+          "nonce": "6e3af4d21b114c728d66f94566783f8d",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "8d0a2cfff767987b5062f31547741f9f0a3f984c",
+          "reason": "V8 correction ciblee fuseaux et raccords de banquette, 26/28 exact, plan Appuis identiques, blind CPU favorable et 20 projections plus 38 comptes independants exacts; native requise pour mouchetures",
+          "utc_ns": 1798745150170508000
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "b51d8cecbb2de24d706b67a29bb7ec5ab230df9b",
+      "pin": "8d0a2cfff767987b5062f31547741f9f0a3f984c",
       "status": "candidate"
     },
     "e05219": {
