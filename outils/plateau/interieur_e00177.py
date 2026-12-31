@@ -150,9 +150,8 @@ def cape(m,v):
                 m.face(q,melange(tone,.72),ÉTOFFE,uv=[(0,i/M2),(.01,i/M2),(.01,(i+1)/M2),(0,(i+1)/M2)])
         m.courbe(outer[0],.011,melange(tone,.72),ÉTOFFE,10)
 
-def veste(m,v):
-    """Tailored padded jacket mannequin torso built as turned elliptical fabric rings with actual panels."""
-    tone=TONS[v];n=40;ys=(.78,.85,1.0,1.16,1.34,1.49,1.62,1.70,1.78);rx=(.26,.28,.255,.24,.28,.32,.33,.23,.15);rz=(.17,.18,.16,.17,.19,.19,.17,.135,.12)
+def anneaux_veste():
+    n=40;ys=(.78,.85,1.0,1.16,1.34,1.49,1.62,1.70,1.78);rx=(.26,.28,.255,.24,.28,.32,.33,.23,.15);rz=(.17,.18,.16,.17,.19,.19,.17,.135,.12)
     rings=[]
     for k,y in enumerate(ys):
         row=[]
@@ -160,26 +159,76 @@ def veste(m,v):
             a=tau*i/n;x=rx[k]*cos(a);z=rz[k]*sin(a);x+=.007*sin(a*7+k*.6);z+=.006*sin(a*9-k*.47)
             row.append((x,y+.006*sin(a*5),z))
         rings.append(row)
-    stoff(m,rings,tone)
+    return rings
+
+def avant_veste(rings,x,y):
+    # Project onto the real faceted ring surface, not a constant-Z approximation.
+    # The jacket body uses explicit triangles matching this projection; no ambiguity of quad diagonal.
+    solutions=[]
+    for j in range(len(rings)-1):
+        for i in range(len(rings[j])-1):
+            a,b,c,d=rings[j][i],rings[j+1][i],rings[j+1][i+1],rings[j][i+1]
+            for p,q,r in ((a,b,c),(a,c,d)):
+                if max(p[2],q[2],r[2])<0:continue
+                dx1,dy1=q[0]-p[0],q[1]-p[1];dx2,dy2=r[0]-p[0],r[1]-p[1]
+                det=dx1*dy2-dy1*dx2
+                if abs(det)<1e-12:continue
+                w1=((x-p[0])*dy2-(y-p[1])*dx2)/det;w2=(dx1*(y-p[1])-dy1*(x-p[0]))/det
+                if w1>=-1e-8 and w2>=-1e-8 and w1+w2<=1+1e-8:solutions.append(p[2]+w1*(q[2]-p[2])+w2*(r[2]-p[2]))
+    if not solutions:raise ValueError(('couture hors du torse',x,y))
+    return max(solutions)
+
+def peau_veste(m,rings,tone):
+    # Explicit body triangles so seam projection matches exported facet exactly.
+    nr,nc=len(rings),len(rings[0])
+    def vertex(i,j):
+        p=rings[i][j];a=rings[i][min(nc-1,j+1)];b=rings[i][max(0,j-1)];c=rings[min(nr-1,i+1)][j];d=rings[max(0,i-1)][j]
+        u=tuple(a[k]-b[k]for k in range(3));v=tuple(c[k]-d[k]for k in range(3));N=(v[1]*u[2]-v[2]*u[1],v[2]*u[0]-v[0]*u[2],v[0]*u[1]-v[1]*u[0]);ll=sqrt(sum(q*q for q in N)) or 1
+        return p,tuple(q/ll for q in N),(j/(nc-1),i/(nr-1))
+    for i in range(nr-1):
+        for j in range(nc-1):
+            a,b,c,d=vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1)
+            col=melange(tone,.92+.058*sin(i*.62+j*.51))
+            for ps in ((a,b,c),(a,c,d)):
+                m.face([p[0]for p in ps],col,ÉTOFFE,normales=[p[1]for p in ps],uv=[p[2]for p in ps])
+
+def veste(m,v):
+    """Tailored padded jacket: original body rings and sleeves, seams projected onto faceted skin."""
+    tone=TONS[v];n=40;rings=anneaux_veste()
+    peau_veste(m,rings,tone)
     for k in (0,len(rings)-1):
         outer=rings[k];inner=[(x*.82,y+.003*(1 if k==0 else -1),z*.82) for x,y,z in outer]
         for i in range(n):j=i+1;m.face([outer[i],outer[j],inner[j],inner[i]],melange(tone,.78),ÉTOFFE,uv=[(i/n,0),(j/n,0),(j/n,.03),(i/n,.03)])
-    # Padded seams following the front surface, narrow quilting stitches, folded collar and shoulder sleeves.
-    m.poutre((0,.81,.184),(0,1.65,.181),.021,melange(tone,.70),ÉTOFFE)
-    for k in range(5):
-        y=.91+k*.152;m.boule((.01,y,.194),(.022,.021,.010),OR,LAITON,16,8)
-    for i in (-1,1):
-        for k in range(5):
-            y=.89+k*.145;u=i*.13
-            m.poutre((u-.065,y-.024,.172),(u+.065,y+.024,.175),.006,melange(tone,1.08),ÉTOFFE)
+    # All quilting lines are clipped clear of waist belt; small increments follow actual skin facet.
+    def fil(points,largeur,color,offset):
+        pp=[(x,y,avant_veste(rings,x,y)+offset)for x,y in points]
+        m.courbe(pp,largeur,color,ÉTOFFE,10)
+    for lower,upper in ((.81,.974),(1.082,1.65)):
+        n0=round((upper-lower)/.016)
+        fil([(0,lower+(upper-lower)*i/n0)for i in range(n0+1)],.009,melange(tone,.70),.005)
+    for yy in (.89,1.18,1.33,1.48,1.62):
+        z=avant_veste(rings,.01,yy)
+        m.boule((.01,yy,z+.012),(.021,.021,.009),OR,LAITON,20,10)
+    for side in (-1,1):
+        for yy in (.89,1.18,1.325,1.47):
+            # mirrored short seams, never crossing y 0.974–1.082 region.
+            points=[(side*(.067+.126*i/14),yy-.024+.048*i/14)for i in range(15)]
+            fil(points,.004,melange(tone,1.08),.0028)
         # Short draped sleeve ends extra rings, fabric cuffs with seams.
-        profil(m,i*.33,1.19,0,[(0,.095),(.04,.12),(.19,.132),(.32,.125),(.42,.10)],melange(tone,.93),ÉTOFFE,n=32)
-        m.fut((i*.33,1.205,0),(i*.33,1.24,0),.128,.128,melange(tone,.73),ÉTOFFE,32)
-        m.taille_douce((i*.105,1.72,.091),(.13,.22,.07),melange(tone,.74),ÉTOFFE,coupe=.023)
-    # Waist textile belt and a leather pouch; completely ornamental clothing.
-    m.courbe([(.256*cos(tau*i/48),1.028,.168*sin(tau*i/48)) for i in range(49)],.026,CUIR,BOIS,10)
-    for u in (-.057,.057):m.poutre((u,1.00,.181),(u,1.055,.181),.013,OR,LAITON)
-    for yy in (1.00,1.055):m.poutre((-.057,yy,.181),(.057,yy,.181),.013,OR,LAITON)
+        profil(m,side*.33,1.19,0,[(0,.095),(.04,.12),(.19,.132),(.32,.125),(.42,.10)],melange(tone,.93),ÉTOFFE,n=32)
+        m.fut((side*.33,1.205,0),(side*.33,1.24,0),.128,.128,melange(tone,.73),ÉTOFFE,32)
+        m.taille_douce((side*.105,1.72,.091),(.13,.22,.07),melange(tone,.74),ÉTOFFE,coupe=.023)
+    # Belt hugs interpolated actual ring, raised hardware on the front, no stitches across buckle.
+    yy=1.028;r0,r1=rings[2],rings[3];t=(yy-1.0)/.16
+    belt=[]
+    for a,b in zip(r0,r1):
+        x=a[0]+(b[0]-a[0])*t;z=a[2]+(b[2]-a[2])*t;l=sqrt(x*x+z*z)
+        belt.append((x+.005*x/l,yy,z+.005*z/l))
+    m.courbe(belt,.024,CUIR,BOIS,10)
+    bz=max(avant_veste(rings,u,yy)for u in (-.055,0,.055))+.027
+    for u in (-.057,.057):m.poutre((u,1.003,bz),(u,1.053,bz),.012,OR,LAITON)
+    for yy in (1.003,1.053):m.poutre((-.052,yy,bz+.002),(.052,yy,bz+.002),.012,OR,LAITON)
+    m.poutre((-.046,1.028,bz+.006),(.046,1.028,bz+.006),.008,FERNOIR,FER)
 
 def mannequin(d,x,z,y,a,v):
     m=d.lot('SupportsTenuesCompagnons','Mobilier')
@@ -280,6 +329,18 @@ def etagere(d,x,z,y,a,w=2.58,v=0):
             u=j*w*.24;xx=x+u*cos(a);zz=z+u*sin(a);variant=(j+k+v)%2
             d.serie('CompagnonBesace'+str(variant) if k else 'CompagnonBottes'+str(variant),(xx,y+yy,zz),a+.07*j,besace if k else bottes,variant)
 
+def recipient(m,x,y,z,prof,ton,mat=ÉMAIL,n=44):
+    rows=[[(x+r*cos(tau*k/n),y+yy,z+r*sin(tau*k/n))for k in range(n)]for yy,r in prof]
+    normals=[]
+    for i,(yy,r) in enumerate(prof):
+        a,b=prof[max(0,i-1)],prof[min(len(prof)-1,i+1)];dy=b[0]-a[0];dr=b[1]-a[1];l=sqrt(dy*dy+dr*dr) or 1
+        normals.append([(dy*cos(tau*k/n)/l,-dr/l,dy*sin(tau*k/n)/l)for k in range(n)])
+    for i,(a,b)in enumerate(zip(rows,rows[1:])):
+        for k in range(n):
+            j=(k+1)%n;ps=[a[k],b[k],b[j],a[j]];ns=[normals[i][k],normals[i+1][k],normals[i+1][j],normals[i][j]]
+            m.face(ps,melange(ton,.91+.048*sin(i*.36)),mat,normales=ns)
+    m.face(rows[0],melange(ton,.8),mat);m.face(rows[-1][::-1],melange(ton,.84),mat)
+
 def table_entraide(d,x,z,y):
     m=d.lot('TableEntraideCompagnons','Mobilier')
     with place(d,m,x,z,y,2.88,1.30,1.0,0):
@@ -298,9 +359,20 @@ def table_entraide(d,x,z,y):
         points=[(-.54,1.014,-.29),(-.32,1.014,-.12),(-.03,1.014,-.19),(.17,1.014,.09),(.45,1.014,.21)]
         m.courbe(points,.012,ROUGE,ÉTOFFE,8)
         for u,yy,z0 in points[::2]:m.boule((u,1.020,z0),(.026,.008,.026),OR,LAITON,20,8)
-        for u in (-1.02,1.02):
-            m.fut((u,.982,.12),(u,1.13,.12),.071,.078,CUIR,ÉMAIL,28)
-            m.courbe([(u+.077,1.111,.12),(u+.136,1.09,.12),(u+.126,1.017,.12),(u+.079,1.006,.12)],.018,CUIR,ÉMAIL,12)
+        for i,u in enumerate((-1.02,1.02)):
+            tone=(CUIR,OLIVE)[i]
+            recipient(m,u,.982,.12,[(0,.047),(.017,.065),(.14,.080),(.16,.075),(.15,.061),(.04,.04),(.028,.009)],tone,ÉMAIL,40)
+            ss=-1 if i==0 else 1
+            m.courbe([(u+ss*.068,1.026,.12),(u+ss*.131,1.035,.12),(u+ss*.136,1.103,.12),(u+ss*.070,1.123,.12)],.015,tone,ÉMAIL,14)
+        # Useful meeting token: small portable compass alongside fictive map, not covering its route.
+        m.fut((-.91,.983,-.31),(-.91,1.016,-.31),.125,.125,OR,LAITON,48)
+        m.fut((-.91,1.017,-.31),(-.91,1.024,-.31),.105,.105,LIN,ÉMAIL,44)
+        for k in range(8):
+            phi=tau*k/8
+            m.poutre((-.91+.076*cos(phi),1.028,-.31+.076*sin(phi)),(-.91+.097*cos(phi),1.028,-.31+.097*sin(phi)),.004,NOYER,BOIS)
+        m.face([(-.94,1.031,-.31),(-.91,1.031,-.38),(-.882,1.031,-.31)],ROUGE,ÉMAIL)
+        m.face([(-.94,1.032,-.31),(-.882,1.032,-.31),(-.91,1.032,-.245)],INDIGO,ÉMAIL)
+        m.boule((-.91,1.036,-.31),(.012,.008,.012),OR,LAITON,20,8)
         m.taille_douce((.84,.998,-.33),(.37,.036,.25),ROUGE,BOIS,coupe=.019)
         m.taille_douce((.84,1.026,-.33),(.34,.020,.23),LIN,ÉTOFFE,coupe=.007)
         for i in range(4):m.poutre((.72,1.038,-.40+.04*i),(.94-.025*(i%2),1.038,-.40+.04*i),.005,CUIR,BOIS)
@@ -330,9 +402,9 @@ def coffre(d,x,z,y,a,w=2.2,v=0):
             for yy in (.29,.59):m.taille_douce((u-w*.17,yy,.386),(.08,.063,.026),OR,LAITON,coupe=.01)
             m.boule((u+w*.11,.44,.388),(.035,.035,.024),OR,LAITON,20,10)
         m.taille_douce((0,.84,0),(w,.16,.73),NOYER,BOIS,coupe=.037)
-        if v%2:
+        if y==0 and v%2:
             for i in range(3):m.taille_douce((-.30,.954+i*.045,.01),(.40-.014*i,.043,.31-.012*i),melange(LIN,.90+.06*i),ÉTOFFE,coupe=.017)
-        else:
+        elif y==0:
             for i in range(3):m.taille_douce((-.24,.955+i*.042,0),(.36-.02*i,.04,.28-.017*i),TONS[i],BOIS,coupe=.012)
     if v!=2:
         u=w*.24;xx=x+u*cos(a);zz=z+u*sin(a);d.serie('CompagnonBesace'+str(v%2),(xx,y+.924,zz),a,besace,v%2)
@@ -425,6 +497,167 @@ def reparations(d,x,z,y,a):
             for yy in (1.004,1.020,1.036):m.boule((.20+.029*cos(a),yy,.29+.029*sin(a)),(.004,.004,.004),FERNOIR,FER,8,4)
         m.courbe([(-.12+.043*cos(tau*i/32),1.005,.34+.031*sin(tau*i/32)) for i in range(33)],.005,LIN,ÉTOFFE,8)
 
+
+def coffret_route(m,x,z):
+    # A personal travel chest, actual walls/hinged lid and souvenirs rather than generic blocks.
+    with m.repere(x,0,z):
+        w,l=.68,.47
+        m.taille_douce((0,.027,0),(w+.018,.054,l+.012),NOYER,BOIS,coupe=.019)
+        for u in (-w*.45,w*.45):m.taille_douce((u,.14,0),(.068,.22,l-.02),CUIR,BOIS,coupe=.015)
+        for t in (-l*.44,l*.44):m.taille_douce((0,.140,t),(w-.045,.212,.059),CUIR,BOIS,coupe=.013)
+        m.taille_douce((0,.068,0),(w-.17,.028,l-.145),INDIGO,ÉTOFFE,coupe=.016)
+        for u in (-.20,.20):
+            m.taille_douce((u,.20,-l*.5),(.080,.064,.023),OR,LAITON,coupe=.009)
+            m.fut((u-.039,.239,-l*.5-.006),(u+.039,.239,-l*.5-.006),.014,.014,OR,LAITON,22)
+        aa=70*pi/180
+        def p(u,v,d):return (u,.25+v*sin(aa)+d*cos(aa),-.213+v*cos(aa)-d*sin(aa))
+        pp=[(-w*.5,0),(-w*.5,l),(w*.5,l),(w*.5,0)];a=[p(u,v,-.015)for u,v in pp];b=[p(u,v,.015)for u,v in pp]
+        m.face(a,NOYER,BOIS);m.face(b[::-1],NOYER,BOIS)
+        for k in range(4):
+            q=(k+1)%4;m.face([a[k],a[q],b[q],b[k]],PIN,BOIS)
+        for j in range(3):
+            y0=.07+j*.11
+            m.face([p(-.27,y0,-.018),p(0,y0+.061,-.018),p(.27,y0,-.018),p(0,y0-.056,-.018)],OLIVE if j%2 else INDIGO,BOIS)
+        # Tokens, route keepsakes and tied message on lining.
+        for k,u in enumerate((-.20,-.075,.055)):
+            m.boule((u,.104,.05),(.048,.028,.041),("979b91","a5967b","717a7b")[k],ROC,30,14)
+        m.taille_douce((.185,.101,-.05),(.17,.032,.24),LIN,ÉTOFFE,coupe=.012)
+        m.courbe([(.12,.123,-.13),(.19,.132,-.13),(.23,.123,-.13),(.23,.12,.038)],.006,ROUGE,ÉTOFFE,8)
+        m.boule((.185,.13,.024),(.021,.007,.023),ROUGE,ÉMAIL,18,8)
+
+def rouleau(m,x,y,z,l,r,tone):
+    # Small rolled parchment/fabric: continuous visible spiral, edge bound with cord.
+    n=112;rows=[]
+    for i in range(n+1):
+        t=i/n;aa=4*tau*t;rad=.014+(r-.014)*t
+        rows.append([(x-l*.5+j*l,y+rad*cos(aa),z+rad*sin(aa))for j in range(2)])
+    for i in range(n):
+        for j in range(1):
+            q=[rows[i][j],rows[i+1][j],rows[i+1][j+1],rows[i][j+1]]
+            m.face(q,melange(tone,.85+.14*i/n+.021*sin(i*.36)),ÉTOFFE,uv=[(q[0][0]/.6,i/n),(q[1][0]/.6,(i+1)/n),(q[2][0]/.6,(i+1)/n),(q[3][0]/.6,i/n)])
+    for j in (0,1):m.courbe([r[j]for r in rows],.004,LIN,ÉTOFFE,8)
+    for u in (x-l*.28,x+l*.27):
+        m.courbe([(u,y+(r+.004)*cos(tau*k/48),z+(r+.004)*sin(tau*k/48))for k in range(49)],.009,NOYER,ÉTOFFE,10)
+
+def portefeuille(m,x,y,z,v):
+    # Distinct leather-bound personal travel journal, leaf count and sewn spine.
+    m.taille_douce((x,y+.018,z),(.39,.036,.32),TONS[v],BOIS,coupe=.011)
+    for j in range(5):m.taille_douce((x,y+.045+j*.015,z),(.35,.013,.28),melange(LIN,.96+.025*sin(j)),ÉTOFFE,coupe=.003)
+    m.taille_douce((x,y+.122,z),(.40,.022,.32),TONS[v],BOIS,coupe=.012)
+    for k in range(5):
+        t=z-.12+k*.06;m.courbe([(x-.178,y+.038,t),(x-.192,y+.071,t),(x-.178,y+.119,t)],.004,OR,ÉTOFFE,8)
+    # Embossed original route monogram, decorative abstract marks only.
+    for j in range(4):
+        t=tau*j/4
+        m.face([(x+.020*cos(t)+.013*cos(t+pi/2),y+.136,z+.020*sin(t)+.013*sin(t+pi/2)),(x+.086*cos(t),y+.136,z+.086*sin(t)),(x+.020*cos(t)-.013*cos(t+pi/2),y+.136,z+.020*sin(t)-.013*sin(t+pi/2))],PIN,BOIS)
+
+def coffre_personnel_decor(d,x,z,y,a,v):
+    m=d.lot('ObjetsSouvenirsCompagnonsV3','Mobilier')
+    with m.repere(x,y+.922,z,a):
+        if v==0:
+            # Parents' own chest: opened route tokens and framed pressed trail memory.
+            coffret_route(m,-.37,-.04)
+            m.taille_douce((.35,.17,-.13),(.39,.32,.060),NOYER,BOIS,coupe=.023)
+            m.bloc((.35,.17,-.095),(.31,.24,.014),LIN,ÉTOFFE)
+            m.courbe([(.33,.073,-.085),(.34,.18,-.085),(.39,.277,-.085)],.009,OLIVE,ÉTOFFE,8)
+            for s in (-1,1):
+                m.face([(.34,.13,-.083),(.34+s*.095,.18,-.083),(.37+s*.026,.248,-.083)],OLIVE,ÉTOFFE)
+            m.taille_douce((.35,.026,-.13),(.46,.052,.26),PIN,BOIS,coupe=.025)
+            recipient(m,.35,.002,.21,[(0,.045),(.015,.052),(.09,.069),(.115,.065),(.103,.051),(.028,.039),(.02,.008)],IV,ÉMAIL,32)
+        elif v==1:
+            # Companion's travel journal and polished waypoint token, separate from bag.
+            portefeuille(m,-.33,0,.03,1)
+            m.fut((-.19,.003,-.20),(-.19,.049,-.20),.064,.064,OR,LAITON,44)
+            m.fut((-.19,.051,-.20),(-.19,.055,-.20),.047,.047,INDIGO,ÉMAIL,38)
+            m.face([(-.222,.059,-.20),(-.19,.059,-.24),(-.16,.059,-.20)],LIN,ÉTOFFE)
+        elif v==2:
+            # Top resting occupant: linen and small water cup, folded wrap with curled edge.
+            for j in range(3):
+                u=-.36+.006*sin(j*1.6);t=.01+.008*cos(j);w=.49-.013*j;l=.40-.013*j
+                m.taille_douce((u,.04+j*.072,t),(w,.081,l),(LIN,SABLE,INDIGO)[j],ÉTOFFE,coupe=.026)
+                for tt in (-l*.4,l*.4):m.courbe([(u-w*.44,.046+j*.072,t+tt),(u,.058+j*.072,t+tt),(u+w*.43,.047+j*.072,t+tt)],.005,LIN,ÉTOFFE,8)
+            recipient(m,-.04,.002,-.19,[(0,.039),(.012,.051),(.13,.069),(.15,.066),(.137,.051),(.032,.036),(.022,.007)],IV,ÉMAIL,34)
+        elif v==3:
+            # Long memory chest at top: true keepsake chest, miniature crossed bridge and rolled route note.
+            coffret_route(m,-.66,-.02)
+            with m.repere(.17,.004,0):
+                m.taille_douce((0,.045,0),(.58,.09,.43),NOYER,BOIS,coupe=.034)
+                # Original model of a tiny trail footbridge, not architecture claim.
+                for u in (-.23,.23):
+                    m.taille_douce((u,.11,0),(.10,.12,.36),PIN,BOIS,coupe=.018)
+                for j in range(7):
+                    u=(j-3)*.07;yy=.17+.065*cos(pi*u/.50)
+                    m.taille_douce((u,yy,0),(.066,.055,.29),CUIR,BOIS,coupe=.008)
+                for t in (-.13,.13):
+                    m.courbe([(u,.195+.065*cos(pi*u/.50),t)for u in (-.24,-.18,-.12,-.06,0,.06,.12,.18,.24)],.019,NOYER,BOIS,10)
+                    for u in (-.20,0,.20):m.poutre((u,.21,t),(u,.34,t),.016,PIN,BOIS)
+                    m.courbe([(u,.34+.04*cos(pi*u/.5),t)for u in (-.20,-.10,0,.10,.20)],.011,PIN,BOIS,8)
+                for k in range(2):m.boule(((-.19 if k else .19),.115,.17),(.069,.032,.046),("7c8583","b2a689")[k],ROC,28,12)
+            rouleau(m,.84,.080,-.01,.36,.065,LIN)
+            m.boule((.89,.025,.22),(.053,.023,.052),"9c9b86",ROC,27,12)
+        elif v==4:
+            # Gallery household communal linen chest, folded stack different sizes and jar.
+            for j in range(4):
+                u=-.57+.008*sin(j);w=.65-.025*j;l=.51-.026*j;z0=.007*cos(j)
+                m.taille_douce((u,.044+j*.082,z0),(w,.088,l),(LIN,"c9b7a2",OLIVE,INDIGO)[j],ÉTOFFE,coupe=.037)
+                m.courbe([(u-w*.41,.05+j*.082,z0+l*.42),(u,.075+j*.082,z0+l*.42),(u+w*.41,.05+j*.082,z0+l*.42)],.006,LIN,ÉTOFFE,8)
+            recipient(m,.45,.002,.01,[(0,.068),(.02,.099),(.13,.143),(.30,.122),(.35,.075),(.36,.067),(.35,.055),(.13,.12),(.04,.023)],"8f9690",ÉMAIL,44)
+            m.courbe([(.568,.105,.01),(.65,.142,.01),(.65,.25,.01),(.545,.30,.01)],.017,"8f9690",ÉMAIL,12)
+            rouleau(m,.89,.070,.14,.27,.055,LIN)
+        else:
+            # Upper communal reserve: separate spare route book and hand-tied note on the available side.
+            portefeuille(m,-.41,0,-.01,2)
+            rouleau(m,-.82,.082,.10,.26,.067,LIN)
+
+def chevet_compagnon(d,x,z,y,a,v):
+    m=d.lot('ChevetsCompagnonsHabitesV3','Mobilier')
+    w,l=(.79,.61) if v==0 else (.73,.62) if v==1 else (.76,.59)
+    with place(d,m,x,z,y,w,l,1.31,a):
+        if v==0:
+            for u in (-w*.36,w*.36):
+                for t in (-l*.32,l*.32):m.taille_douce((u,.10,t),(.11,.20,.12),NOYER,BOIS,coupe=.026)
+            m.taille_douce((0,.40,0),(w-.05,.43,l-.06),INDIGO,BOIS,coupe=.036)
+            for j in range(2):
+                yy=.31+j*.18;m.taille_douce((0,yy,l*.5),(.63,.14,.037),PIN,BOIS,coupe=.018)
+                m.poutre((-.084,yy,l*.5+.023),(.084,yy,l*.5+.023),.013,OR,LAITON)
+        elif v==1:
+            for t in (-l*.33,l*.33):
+                m.taille_douce((0,.11,t),(w-.06,.20,.15),NOYER,BOIS,coupe=.028)
+            for u in (-w*.38,w*.38):m.taille_douce((u,.39,0),(.10,.58,l-.11),PIN,BOIS,coupe=.024)
+            m.taille_douce((0,.28,0),(w-.13,.12,l-.13),OLIVE,BOIS,coupe=.024)
+        else:
+            m.taille_douce((0,.30,0),(w-.06,.59,l-.06),ROUGE,BOIS,coupe=.049)
+            m.taille_douce((0,.32,l*.5),(.57,.33,.041),PIN,BOIS,coupe=.025)
+            m.boule((0,.32,l*.5+.033),(.029,.029,.022),OR,LAITON,22,10)
+        m.taille_douce((0,.70,0),(w,.15,l),NOYER,BOIS,coupe=.033)
+        if v==0:
+            # Old couple's little rolled love-letter and lantern.
+            rouleau(m,-.15,.852,.045,.30,.063,LIN)
+            m.fut((.20,.777,-.08),(.20,.808,-.08),.078,.087,OR,LAITON,34)
+            m.fut((.20,.81,-.08),(.20,1.045,-.08),.053,.052,"d4bd87",VITRE,34)
+            for k in range(4):
+                phi=tau*k/4;u=.20+.072*cos(phi);t=-.08+.072*sin(phi)
+                m.poutre((u,.808,t),(u,1.06,t),.010,FERNOIR,FER)
+            profil(m,.20,1.064,-.08,[(0,.087),(.028,.08),(.083,.039),(.10,.035)],NOYER,BOIS,n=32)
+            m.courbe([(.16,1.175,-.08),(.20,1.224,-.08),(.24,1.175,-.08)],.009,OR,LAITON,10)
+        elif v==1:
+            # Fellow traveler remembers routes: booklet and polished stone token on the smaller shelf.
+            portefeuille(m,-.13,.778,.045,1)
+            m.boule((.17,.82,-.13),(.075,.040,.061),"9d9c89",ROC,32,14)
+            m.boule((.17,.869,-.13),(.036,.012,.036),OR,LAITON,26,10)
+            recipient(m,.17,.779,.17,[(0,.047),(.02,.059),(.14,.08),(.16,.075),(.15,.061),(.04,.04),(.028,.008)],OLIVE,ÉMAIL,36)
+        else:
+            # Resting occupant: water and a folded handkerchief alongside a carved bird keepsake.
+            for j in range(3):
+                m.taille_douce((-.14,.799+j*.05,-.10),(.32-.01*j,.052,.31-.01*j),(LIN,SABLE,ROUGE)[j],ÉTOFFE,coupe=.023)
+            recipient(m,.17,.779,.14,[(0,.045),(.018,.056),(.15,.076),(.17,.068),(.16,.056),(.034,.04),(.024,.008)],IV,ÉMAIL,36)
+            m.boule((.17,.87,-.14),(.090,.076,.060),PIN,BOIS,42,18)
+            m.boule((.243,.928,-.14),(.049,.047,.046),PIN,BOIS,34,16)
+            m.boule((.29,.926,-.14),(.023,.013,.014),OR,BOIS,24,10)
+            for sg in (-1,1):m.boule((.26,.941,-.14+sg*.043),(.007,.007,.004),NOYER,BOIS,16,8)
+            m.courbe([(.088,.88,-.14),(.042,.91,-.14),(.021,.954,-.14)],.018,CUIR,BOIS,10)
+            for u in (.13,.21):m.poutre((u,.80,-.14),(u,.777,-.14),.012,NOYER,BOIS)
+
 def panneau(d,x,z,y,a,v):
     m=d.lot('CadresCompagnonsMemoires','Ornement')
     with m.repere(x,y,z,a):
@@ -455,17 +688,23 @@ def construire(cle=KEY):
     tapis(d,0,-2.35,0,2.58,2.9,0);tapis(d,3.8,-4.2,0,1.77,1.62,1)
     lit(d,-7.02,-1.75,H,pi,0);coffre(d,-5.0,-.90,H,pi,1.55,2);lit(d,7.02,-1.75,H,pi,1);coffre(d,5.0,-.90,H,pi,1.55,0);banc(d,0,-.91,H,pi,2.20,2)
     etagere(d,-9.4,-5.32,H,-pi/2,2.22,1);coffre(d,9.44,-5.18,H,pi/2,2.25,2)
+    coffre_personnel_decor(d,-5.0,-.90,H,pi,0);coffre_personnel_decor(d,5.0,-.90,H,pi,1)
+    coffre_personnel_decor(d,9.44,-5.18,H,pi/2,4)
+    chevet_compagnon(d,-7.02,-3.39,H,0,0);chevet_compagnon(d,7.02,-3.37,H,0,1)
     for i in (-1,1):panneau(d,i*2.35,-.30,H+1.88,pi,i+1);panneau(d,i*W/4,-D+.33,H+1.88,0,int(i>0))
     panneau(d,0,-D+.33,H+1.88,0,2);tapis(d,0,-1.95,H,2.36,2.25,1)
     lit(d,-7.02,-1.75,U,pi,2);coffre(d,-5.0,-.90,U,pi,1.55,0);reparations(d,7.02,-1.40,U,pi);coffre(d,5.0,-.90,U,pi,1.55,1);banc(d,0,-.91,U,pi,2.20,0)
     coffre(d,-7.22,-7.15,U,0,2.28,2);coffre(d,0,-7.15,U,0,2.45,0);etagere(d,7.22,-7.15,U,0,2.35,1)
+    coffre_personnel_decor(d,-5.0,-.90,U,pi,2);coffre_personnel_decor(d,5.0,-.90,U,pi,1)
+    coffre_personnel_decor(d,-7.22,-7.15,U,0,3);coffre_personnel_decor(d,0,-7.15,U,0,5)
+    chevet_compagnon(d,-7.02,-3.37,U,0,2)
     for i in (-1,1):panneau(d,i*2.35,-.30,U+1.88,pi,i+1);panneau(d,i*W/4,-D+.33,U+1.88,0,int(i>0))
     tapis(d,0,-1.95,U,2.21,1.94,2);tapis(d,0,-5.67,U,2.40,.89,0)
     for x,z,p,t,r,e in [(0,-2.26,H,'e8e7d2',4.4,1.39),(-5.3,-2.60,H,'f6d69d',4.3,1.61),(-8.1,-3.2,H,'e4e6d7',4.2,1.15),(6.5,-2.45,H,'ece0c0',4.5,1.42),(9.05,-4.0,H,'dce7dc',4.2,1.21),(-7.1,-1.95,U,'f5ddaf',4.4,1.33),(7.1,-1.95,U,'f0e2c1',4.4,1.33),(0,-1.7,U,'e6e9d8',4.3,1.13),(-8.3,-5.2,U,'e7e5d7',4.2,1.10),(8.3,-5.2,U,'ebd9b5',4.2,1.17),(-7.1,-1.85,U+H2,'f5ddaf',4.4,1.28),(7.1,-1.85,U+H2,'e6eadd',4.4,1.32),(0,-1.8,U+H2,'e6e9d8',4.2,1.15),(-7.1,-6.5,U+H2,'e7e5d7',4.3,1.15),(0,-6.5,U+H2,'ebd9b5',4.3,1.15),(7.1,-6.5,U+H2,'e3e5d5',4.3,1.19)]:suspension(d,x,z,p-.80,p-.25,taille=.36,rayon=r,niveau=e,teinte=t,mouvement=.29)
     stations=[('Entrée',0,-2.06,0),('Cape',-3.85,-2.65,0),('Veste',-3.85,-4.08,0),('Capuche',-7.12,-2.20,0),('Besaces',-8.25,-2.25,0),('Entraide',4.80,-2.68,0),('Equipements',8.45,-4.42,0),('Pied volée',-6.15,ZA,0),('Palier 1',6.18,ZA,H),('Galerie 1',6.00,ZB,H),('Parents',-5.50,-1.75,H),('Compagnon',5.50,-1.75,H),('Palier 2',-6.15,ZB,U),('Repos haut',-5.50,-1.75,U),('Réparation',7.02,-2.50,U),('Souvenirs',-7.22,-6.03,U),('Réserve',7.22,-6.03,U)]
     for n,x,z,y in stations:d.repere(n,x,z,y)
     vues=[('entree',(0,1.67,-2.06),(-5.22,1.32,-2.65),74),('cape',(-3.85,1.67,-2.65),(-5.22,1.32,-2.65),73),('veste',(-3.85,1.67,-4.08),(-5.22,1.32,-4.08),73),('capuche',(-7.12,1.67,-2.20),(-7.12,1.30,-.99),73),('besaces',(-8.25,1.67,-2.25),(-9.62,1.05,-2.25),73),('entraide',(4.80,1.67,-2.68),(6.65,1.07,-2.68),73),('equipements',(8.45,1.67,-4.42),(9.70,1.12,-4.42),73),('montee',(-6.15,1.67,ZA),(0,2.02,ZA),72),('galerie',(6.18,H+1.67,ZA),(6.18,H+1.12,-2.25),73),('parents',(-5.50,H+1.67,-1.75),(-7.02,H+.92,-1.75),73),('compagnon',(5.50,H+1.67,-1.75),(7.02,H+.92,-1.75),73),('montee2',(6.00,H+1.67,ZB),(0,H+1.5,ZB),73),('repos-haut',(-5.50,U+1.67,-1.75),(-7.02,U+.90,-1.75),73),('reparation',(7.02,U+1.67,-2.50),(7.02,U+1.04,-1.40),73),('souvenirs',(-7.22,U+1.67,-6.03),(-7.22,U+.88,-7.15),73),('reserve',(7.22,U+1.67,-6.03),(7.22,U+1.04,-7.15),73),('sortie',(0,1.67,-4.6),(0,1.25,-.1),73),
-        ('detail-cape',(-3.85,1.67,-2.65),(-5.10,1.42,-2.65),45),('detail-veste',(-3.85,1.67,-4.08),(-5.05,1.38,-4.08),45),('detail-bottes',(-8.25,1.67,-2.25),(-9.50,.50,-1.64),44),('detail-besace',(-8.25,1.67,-2.25),(-9.49,1.15,-2.85),45),('detail-carte',(4.80,1.67,-2.68),(6.55,1.02,-2.68),47),('detail-literie',(-5.50,H+1.67,-1.75),(-7.02,H+.83,-1.75),46),('detail-reparations',(7.02,U+1.67,-2.50),(7.02,U+1.01,-1.40),46)]
+        ('detail-cape',(-3.85,1.67,-2.65),(-5.10,1.42,-2.65),45),('detail-veste',(-3.85,1.67,-4.08),(-5.05,1.38,-4.08),45),('detail-bottes',(-8.25,1.67,-2.25),(-9.50,.50,-1.64),44),('detail-besace',(-8.25,1.67,-2.25),(-9.49,1.15,-2.85),45),('detail-carte',(4.80,1.67,-2.68),(6.55,1.02,-2.68),47),('detail-literie',(-5.50,H+1.67,-1.75),(-7.02,H+.83,-1.75),46),('detail-reparations',(7.02,U+1.67,-2.50),(7.02,U+1.01,-1.40),46),('detail-veste-oblique',(-3.72,1.67,-4.83),(-5.05,1.34,-4.08),45),('detail-chevet-parents',(-5.50,H+1.67,-3.39),(-7.02,H+.92,-3.39),46),('detail-chevet-compagnon',(5.50,H+1.67,-3.37),(7.02,H+.91,-3.37),46),('detail-chevet-repos',(-5.50,U+1.67,-3.37),(-7.02,U+.89,-3.37),46),('detail-souvenirs',(-7.22,U+1.67,-6.03),(-7.22,U+1.13,-7.15),45)]
     for n,e,t,f in vues:d.vue(n,e,t,f)
     d.plan['parcours']=[[0,-2.06],[-3.85,-2.65],[-3.85,-4.08],[-3.85,-5.15],[-8.25,-5.15],[-8.25,-2.25],[-7.12,-2.20],[-8.25,-2.25],[-8.25,-5.15],[-6.15,-5.15],[-6.15,ZA],[A,ZA,0],[B,ZA,H],[6.18,ZA,H],[6.00,ZB,H],[6.00,-2.49,H],[5.50,-1.75,H],[0,-1.75,H],[-5.50,-1.75,H],[0,-1.75,H],[5.50,-1.75,H],[6.00,-2.49,H],[6.00,ZB,H],[B,ZB,H],[A,ZB,U],[-6.15,ZB,U],[-5.50,-1.75,U],[0,-1.75,U],[5.50,-1.75,U],[5.50,-2.50,U],[7.02,-2.50,U],[5.50,-2.50,U],[5.50,-1.75,U],[0,-1.75,U],[-5.50,-1.75,U],[-6.15,ZB,U],[-6.15,-6.03,U],[-7.22,-6.03,U],[-6.15,-6.03,U],[7.22,-6.03,U],[-6.15,-6.03,U],[-6.15,ZB,U],[A,ZB,U],[B,ZB,H],[6.00,ZB,H],[6.18,ZA,H],[B,ZA,H],[A,ZA,0],[-6.15,ZA],[-6.15,-5.35],[0,-5.35],[8.45,-5.35],[8.45,-4.42],[8.45,-5.35],[4.80,-5.35],[4.80,-2.68],[0,-2.06]]
     return d
