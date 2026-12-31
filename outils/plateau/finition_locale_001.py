@@ -28,7 +28,7 @@ def variante(source):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[2]);p.add_argument('--check',action='store_true');a=p.parse_args();d=a.repo/'jeu/plateau';b=d/'interieurs_001.gdshader';v=d/'interieurs_001_detail.gdshader';expected=variante(b.read_text(encoding='utf-8')).encode()
     if a.check:
-        if v.read_bytes()!=expected:raise SystemExit('finish shader variant stale')
+        if v.read_text(encoding="utf-8").encode()!=expected:raise SystemExit('finish shader variant stale')
     else:
         with v.open('xb') as f:f.write(expected)
 if __name__=='__main__':main()
