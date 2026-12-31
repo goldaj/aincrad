@@ -119,7 +119,7 @@ def echantillon(m,mode):
 
 def construit():
     d=Interieur(100036,"Papeterie du feuillet blond","Porte du papetier",SEUIL,DEHORS,ambiance="boutique",recul=2.55)
-    d.plan.update(court="Papeterie",superpose=True,largeur_entree=.90,largeur_sortie=.90,portee=3.5,accueil=1.71,regard=-0.12,orientation_accueil=-1.7,
+    d.plan.update(court="Papeterie",superpose=True,largeur_entree=.90,largeur_sortie=.90,portee=3.5,accueil=1.71,regard=-0.12,orientation_accueil=-1.55,
         eclairage={"fond":"aeb5a5","ambiant":"e7e1ce","energie":.33,"brume":"b5b4a1","densite":.0024,"lueur":.35},
         axe=[[0,0],[0,-1.71],[0,-2.8],[-7.05,-2.8],[-7.05,-4.95]],
         parcours=[[0,-2.8,0],[-7.05,-2.8,0],[-7.05,-4.95,0],[-6.15,-4.95,0],[2.45,-4.95,H0],[3.32,-4.95,H0],
