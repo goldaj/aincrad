@@ -1213,11 +1213,19 @@
           "pin": "5ce2254740e010dcfef55564f26fb2f0b5954169",
           "reason": "V3 ciblage logis et repas suite refus art V2.1; 26 exact meshes, heroes/lits/route exact, preflight native pending",
           "utc_ns": 1798728990921699300
+        },
+        {
+          "nonce": "df8b939c90ab4484b43f798b6f1c556f",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "9c00c0138715e2a093bdc31c0749ffe4b220dd2c",
+          "reason": "QA native V3 accepte 825/825 controles et 72 images. Main et dot exacts; blobs GLB et plan identiques au candidat 5ce22547.",
+          "utc_ns": 1798730174554756400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "5ce2254740e010dcfef55564f26fb2f0b5954169",
-      "status": "candidate"
+      "pin": "9c00c0138715e2a093bdc31c0749ffe4b220dd2c",
+      "status": "merged"
     },
     "e00177": {
       "history": [
