@@ -335,6 +335,20 @@
       },
       "preuve": "docs/plateau/essais.md#la-table-aux-cordes-dérable-e00651--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "0053f29789fd6e36c27e3e2fc8e65e1fb47a284cecfa97ce0c01b93ceec685ab"
+    },
+    "E00827": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00827.glb": "631ebb42e33f0eb23b8dc68d4162a1691571b88d0a455205f58e9a182a68cf17"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-heures-retenues-e00827--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "22e3e505106571f236d6092d76f2105d8dce7733aaa3c352cff1b23d6d760e42"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

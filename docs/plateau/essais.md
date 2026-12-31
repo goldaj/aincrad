@@ -2495,3 +2495,21 @@ Retouche V2 après refus géométrique natif de la V1 : les vues de détail sont
 Retouche V5 après refus artistique natif de la V2 : lutherie, structure et trajet conservés, chevet/coffre distinct, chaise bureau et repas au lieu de tabourets copiés, couvre-lit épaissi et plissé avec étoffe pliée, repas plus vivant et pain galbé, documents/outils/ébauches au bureau, étagère pots/bol/bouteille et gabarits différents, échantillons au flanc escalier. Les 13 stations, 62 points de parcours et 23 vues V2 sont inchangés ; nouvelles macros depuis stations déjà existantes. 28/28 pieds prévol, 65 460 triangles primaires en 13 familles, réexport exact et 16 vues CPU jour +5 soir relues. La revue de la V5 native ne se déduit pas de ces prévols.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `486224a8e87715ae4ac745e496903ebd959b4498ae07e40561c042cac26fb77a`, plan QA `1d2ca1f8045facea60cc0d82b082cb09633117bea01151638722d146778f968c`, revue indépendante `917d49c8d73afdd4478a54d02f04b20d4dd7a47e132b1a8e081d6464a8ca2ad4`. Reçu de régression prospectif `9e12cad216b554527e4af14b9e5c0c1dc559031fac1c16691418b256fe2d9edf`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Atelier des heures retenues E00827 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `3eeb4b883b3c6fdd7eda31f11b16703105a7c438`. [Fiche](../atelier/interieurs-001-e00827.md). GLB `631ebb42e33f0eb23b8dc68d4162a1691571b88d0a455205f58e9a182a68cf17`, plan canonique `22e3e505106571f236d6092d76f2105d8dce7733aaa3c352cff1b23d6d760e42`. Recette isolée : 617/617 contrôles, 60 nouvelles vues, 160.74 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 81/81, 0 vues | `7fb9fd64538191282f1e26cbc94e2def62d92304e81574aed9190a94cbbd762e` |
+| marche | 156/156, 0 vues | `edea6eba4e12de03e35ccb11250dfa9d5ad3fca3e92f242bca3a8b7103386d49` |
+| jour | 190/190, 30 vues | `d663c61414c9f355a15639b90ae9a4f39ee6f687c06a64319f3c67de9660e0d1` |
+| soir | 190/190, 30 vues | `7eb8a3fc98e7d5aa7713844739aa4e12f8181de8d559d0036e9bfe9ef8b7fb48` |
+| Régression E00651 | 228/228 | `e90288dae53c50b118046e6aa4f1bb89cfb0ec2b20b7061a5f2ec61131c39720` |
+
+Atelier des heures retenues, horlogerie domestique originale et logis familial sur deux niveaux. Pendules comtoises ouvertes, cadrans minces et repères romains, aiguilles effilées, rouages ajourés sur platines et axes visibles, outils de trois silhouettes, petites pendules portables et rangement. Retouche artistique V2 : couverture dégagée du matelas et ourlet, nouveaux oreillers, repères et moulures, table habitée, correction du premier rendu trop jouet. 25 maillages, 106904 triangles stockés, 123458 occurrences, 35 lots et 61 paires sans traversée, 20 yeux prévol. Plan et route inchangés, pas de simulation horlogère. Prévol CPU puis revue native renforcée jour/soir, aucune certification AAA ni résultat utilisateur/VR/Ultra.
+
+V3 après refus artistique natif : cadrans des deux grandes horloges abaissés de 14 cm avec caissons adaptés, jeu réel sous traverse 49,35/84,80 mm ; test 144 rayons de face et obliques sur anneaux, 36 obstructions V2 contre zéro V3. Deux macros frontales supplémentaires, anciennes poses/route intactes. Couverture retombant hors potelets, aucun conflit bois/textile au-dessus du matelas, objets de vie, rangement et repas enrichis. 35 lots/61 paires strictes sans traversée et 22 yeux de prévol. A/B CPU 8 vues avec cadrans entièrement lisibles, revue native obligatoire. Aucun mécanisme horloger réel.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `72ea1b97374264e7a710bbab8ad6eee944f324d18f3befdbcfaceeb6e53cb999`, plan QA `fa72556f8b1679b860d92b82298e94adb20241887168451382079618c13842d1`, revue indépendante `3e2e6cf61ed1de704b991ff01997716eb9948c297fa1f0ed1813df7fd45fdec6`. Reçu de régression prospectif `196fd1a18e964acf0c4b086b40a6fd1a664cc7399fb5c05a630fee4448adc597`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

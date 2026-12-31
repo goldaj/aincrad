@@ -1336,3 +1336,7 @@ Adresse originale 100026, intérieur non canonique, carte indépendante, accès 
 ### La table aux cordes d'érable (E00651) — 31 décembre 2026
 
 Adresse originale 100651, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00651.md) et [recette finale](essais.md#la-table-aux-cordes-dérable-e00651--contrôle-final-du-31-décembre-2026).
+
+### Atelier des heures retenues (E00827) — 31 décembre 2026
+
+Adresse originale 100827, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00827.md) et [recette finale](essais.md#atelier-des-heures-retenues-e00827--contrôle-final-du-31-décembre-2026).
