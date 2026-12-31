@@ -1,0 +1,91 @@
+"""Coupes locales des bâtiments visitables du 005.
+
+Le tracé suit les appuis, avec toutes les poses issues du même registre
+que celui du moteur. Les centres des marches sont pris sur les volées.
+"""
+from argparse import ArgumentParser
+import json
+import mmap
+from pathlib import Path
+import struct
+import tempfile
+
+import numpy as np
+import shapely as sh
+from couture_002 import triangles
+from karluin_gabarits import RACINE,transformations
+from niveaux_plan import batiment,passages,section,tranches
+
+ART=RACINE/"jeu/art/karluin"
+MONDE=RACINE/"jeu/monde"
+
+
+def lire(cle):
+    poses=transformations(cle)
+    with (ART/(cle+".glb")).open("rb") as f, mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as glb:
+        n=struct.unpack_from("<I",glb,12)[0]
+        doc=json.loads(glb[20:20+n])
+        for o in doc["nodes"]:
+            nom=o["name"]
+            if "mesh" not in o or not nom.startswith("Appuis"): continue
+            for bloc in triangles(glb,nom,blocs=True):
+                if not poses:
+                    yield bloc
+                    continue
+                for axes,p in poses[nom.removeprefix("Appuis")]:
+                    yield bloc@axes+p
+
+
+def salle_meublee(cles,cadre,h,titre,volees=()):
+    tri=np.vstack([t for cle in cles for t in lire(cle)])
+    sol=passages(tri,h)
+    murs=section(tri,h+1.423)
+    # Les plateaux des guéridons n'atteignent pas 81 cm. Prendre une
+    # troisième coupe à travers leur rebord, au-dessus du pied central.
+    bas=sh.union_all([section(tri,h+seuil) for seuil in (.477,.756,.81)])
+    formes=[tranches(v,sh.box(*cadre)) for v in (sol,sh.difference(bas,murs,grid_size=.008),murs)]
+    if not formes[0] or not formes[2]: raise ValueError(titre)
+    return dict(cadre=cadre,coupes=[dict(hauteur=h,titre=titre,formes=formes,escaliers=volees)])
+
+
+def coupes():
+    # La chambre n'englobe pas les piles de la terrasse. Les deux cadres
+    # ont la même trémie et sont réunis pour choisir le niveau en marchant.
+    marche=[[38.89,43.731,343.511,3793.035,331.24,3793.035,2.685]]
+    salle=salle_meublee(["auberge","hotellerie","banquet","couverts","piles","rebord"],
+              [301.667,3790.824,347.288,3809.175],38.89,"Blink & Brink   ·   Restaurant",marche)
+    chambre=salle_meublee(["auberge","hotellerie","chambre"],[320.677,3790.824,347.288,3809.175],
+              43.731,"Blink & Brink   ·   Chambre",marche)
+    chambre["coupes"][0]["limites"]=chambre["cadre"]
+    salle["coupes"]+=chambre["coupes"]
+    niveaux=[salle,salle_meublee(["couronne","patisserie"],[136.86,-89.644,153.16,-73.883],
+                              21.78,"Café de la Couronne")]
+    retour=[]
+    for i in range(4):
+        x,z,a,l=(282.193,3165.,3155.,4.397) if i%2 else (287.5,3155.,3165.,4.997)
+        retour.append([28.-i*4.,32.-i*4.,x,z,x,a,l])
+    niveaux.append(batiment(lire,["tabletiers"],[274.736,3151.08,295.261,3169.36],
+              [(16.,"Tabletiers   ·   Passage bas"),(20.,"Tabletiers   ·   Retour III"),
+               (24.,"Tabletiers   ·   Retour II"),(28.,"Tabletiers   ·   Retour I"),
+               (32.,"Tabletiers   ·   Atelier")],retour))
+    print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
+    return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n").encode()
+
+
+def enregistrer(nom,contenu,verifier):
+    f=MONDE/nom
+    if verifier:
+        if contenu!=f.read_bytes(): raise ValueError(f"Régénérer {nom}")
+    else:
+        with tempfile.TemporaryDirectory(dir=MONDE) as dossier:
+            t=Path(dossier)/nom
+            t.write_bytes(contenu)
+            t.replace(f)
+    print(nom,len(contenu),"octets")
+
+
+if __name__=="__main__":
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--verifier",action="store_true")
+    args=parser.parse_args()
+    enregistrer("niveaux_karluin.json",coupes(),args.verifier)

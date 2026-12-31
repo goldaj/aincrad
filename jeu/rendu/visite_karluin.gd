@@ -205,6 +205,11 @@ func _reperes(ids:Array) -> void:
 			controle._touche(KEY_M)
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-601 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
+			var logis:=preload("res://interface/plan_logis.gd")
+			var dedans:=id in [604,655,656,662,663,664,665]
+			if dedans:
+				_ok(absf(logis.etage(ui.carte.plan,Vector2(actuel.x,actuel.z),actuel.y).get("hauteur",-INF)-actuel.y)<.108,"coupe")
+				if album: await controle._photo("coupe_%d"%id)
 			controle._touche(KEY_M)
 			if album: ui.hud.show()
 			controle._touche(KEY_TAB)
@@ -213,6 +218,9 @@ func _reperes(ids:Array) -> void:
 				await arbre.process_frame
 				await arbre.process_frame
 				_ok(ui.mini.is_visible_in_tree() and ui.mini.site=="Karluin" and ui.mini.galerie.plan==passages.plan and ui.mini.niveau==echelle and ui.mini.ici.distance_to(Vector2(actuel.x,actuel.z))<.1,"mini_%d"%echelle)
+				if dedans:
+					var niveau:Dictionary=logis.choisir(ui.mini.galerie)
+					_ok((absf(niveau.get("hauteur",-INF)-actuel.y)<.108) if echelle==0 else niveau.is_empty(),"plan_interieur_%d"%echelle)
 				if album and (echelle==0 or id==ids[0]): await controle._photo("mini_%d_%d"%[id,echelle])
 				controle._touche(KEY_V)
 			controle._touche(KEY_TAB)

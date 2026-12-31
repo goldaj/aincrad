@@ -509,6 +509,9 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 23 h 45 UTC** — Ajoute la [ruelle, les deux étages et la terrasse du Blink & Brink](../plateau/passages.md#le-blink--brink), sur la branche du 005. L006 pour la succession des lieux et le contraste du ciel. Sur la V1, l’auberge domine une dépression à l’ouest de la ville. Le jeu y place un banc de nuages sous la terrasse, en conservant le vrai contour du disque. Écart au rebord littéral signalé dans la fiche. [Essais](../plateau/essais.md#les-deux-étages-du-blink--brink) après reprise du virage du foyer, du couvert, du palier et des lignes de vue. Les aménagements intérieurs et les piliers sont des interprétations de l’atelier.
 
 
+- **Assistant, 31 décembre 2026 à 0 h 00 UTC** — Reprend dans la copie d’essai le travail du 004 jusqu’à `963a1408`. Conserve à la fois la sélection par altitude et l’origine propre aux repères du 005. Sur la branche du plateau, ajoute les [huit coupes du 005](../plateau/essais.md#les-plans-intérieurs-du-005). Le cadrage de la chambre et les guéridons ont été revus sur les images du jeu. Le branchement commun demeure dans la copie de raccord, en attente de l’intégration du 004.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

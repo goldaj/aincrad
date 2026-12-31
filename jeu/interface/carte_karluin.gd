@@ -2,6 +2,7 @@ extends RefCounted
 ## Plan du pays des ruines et de ses galeries. Les rues et les repères
 ## restent dans le cadre du 005, aussi bien à pied qu'en vol.
 const Plan=preload("res://interface/carte_etage.gd")
+const Logis=preload("res://interface/plan_logis.gd")
 const GROUPES={
 	"Pavillon":[0,27,28,29],
 	"Karluin":[1,2,4,5,7],
@@ -46,6 +47,13 @@ static func nombre() -> int:
 
 static func indexer(p:Dictionary) -> void:
 	if p.has("segments"): return
+	Logis.charger(p,"karluin")
+	for edifice:Dictionary in p.releves:
+		for niveau:Dictionary in edifice.coupes:
+			niveau.lieu=edifice.cadre
+			if niveau.has("limites"):
+				var r:Array=niveau.limites
+				niveau.lieu=Rect2(r[0],r[1],r[2]-r[0],r[3]-r[1])
 	p.sous_roche=p.sous_roche.map(func(id): return int(id))
 	p.segments=[]
 	for v:Array in p.voies+p.annexes+p.get("sentiers",[]):
@@ -58,6 +66,7 @@ static func indexer(p:Dictionary) -> void:
 		p.segments.append(lots)
 
 static func presenter(m:Control,dedans:bool) -> void:
+	m.carte.altitude=m.position_carte.y if dedans else -INF
 	Plan.presenter(m,dedans,601,GROUPES,NOTES,["Routes du sud","Hauts chemins"])
 
 static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
@@ -113,6 +122,21 @@ static func _ilots(c:Control,zone:Rect2) -> void:
 
 static func dessiner(c:Control) -> void:
 	var p:Dictionary=c.plan
+	var coupe:=Logis.choisir(c)
+	if not coupe.is_empty():
+		# La carte d'ensemble cadre chaque pièce. La miniature reste
+		# centrée sur la marche et conserve son échelle.
+		var centre:Vector2=c.centre
+		var pas:float=c.pas
+		if not c.mini:
+			var cadre:Rect2=coupe.lieu
+			c.centre=cadre.get_center()
+			c.pas=maxf(cadre.size.x/(c.size.x-76.),cadre.size.y/(c.size.y-128.))
+		Logis.tracer(c,coupe)
+		Plan.borner(c,NOMS,0,coupe.hauteur,coupe.lieu)
+		c.centre=centre
+		c.pas=pas
+		return
 	var tout:bool=c.pas>5.
 	var sous:bool=(601+c.accent) in p.sous_roche if c.accent>=0 and not c.mini else p.get("sous_voute",false)
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas).grow(18.)
