@@ -671,6 +671,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-masques-de-fête-e00236--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "41b5bfda74f51a89b46cf7a41f0fee9d93a8098aab044e64d118169e2e8837f3"
+    },
+    "E00031": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00031.glb": "9672e856d50e8e05d54c035ba74bfc5f9367ac57d82bb2466d594e3008e7b56a"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "30403b7c9c8b2587f5ef76e444350e8d552f7925565f142f80264606099e4c10"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

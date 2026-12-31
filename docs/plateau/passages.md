@@ -1432,3 +1432,7 @@ Adresse originale 100203, intérieur non canonique, carte indépendante, accès 
 ### Atelier des masques de fête (E00236) — 31 décembre 2026
 
 Adresse originale 100236, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00236.md) et [recette finale](essais.md#atelier-des-masques-de-fête-e00236--contrôle-final-du-31-décembre-2026).
+
+### Maison des faïences peintes (E00031) — 31 décembre 2026
+
+Adresse originale 100031, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00031.md) et [recette finale](essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026).

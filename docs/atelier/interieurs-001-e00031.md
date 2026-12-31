@@ -39,3 +39,7 @@ Comparaison CPU neutre auteur, 5 paires : entrée orientation volontairement dif
 Témoins de reproductibilité CPU/probes : report V1 SHA5874c7c3e7bdff0c3935c87e56d86c6b16b43f26f993e75c98da981e2baaa2c0, V2 SHA28d4d1c63d45cd053e801c5014cac15119448bbdd107e5ed400260b7ebf86d8b ; profil, capsule et interlots exacts du candidat. Les 4 poses communes ont les mêmes tuples dans les deux rapports ; seule entrée a un changement de cible documenté.
 
 Seconde vérification indépendante des empreintes et données GLB : 37/43 accessors, indices, métadonnées et indices matière identiques ; mêmes matériaux/nodes/scènes. Barycentrique indépendant : 22/25 rayons caps hauts +19mm avant -> 25/25 avec −5mm après, bords 0/26->26/26, deux cloisons 48/48 manques->48/48 hits et témoins sous bande 24/24. Avis visuel relatif favorable et pas de nouvelle retouche de mobilier. Native requise pour le pied de volée historique et les matériaux.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026) : 668/668, 44 nouvelles vues, 272.66 m à pied, régression E00236 178/178.

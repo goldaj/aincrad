@@ -2848,3 +2848,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00203** — [Recette finale](../plateau/essais.md#maison-des-histoires-du-soir-e00203--contrôle-final-du-31-décembre-2026) : 764/764, 70 nouvelles vues, 210.65 m à pied et régression E00194 340/340. Revue indépendante favorable.
 
 - **Assistant · E00236** — [Recette finale](../plateau/essais.md#atelier-des-masques-de-fête-e00236--contrôle-final-du-31-décembre-2026) : 661/661, 54 nouvelles vues, 192.12 m à pied et régression E00203 196/196. Revue indépendante favorable.
+
+- **Assistant · E00031** — [Recette finale](../plateau/essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026) : 668/668, 44 nouvelles vues, 272.66 m à pied et régression E00236 178/178. Revue indépendante favorable.
