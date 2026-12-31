@@ -29,10 +29,18 @@
           "refs_sha256": "0390df5817a2aefd6065fe73a6c2108700c361d2ff71429a59ff1c355d654f2f",
           "source_ref": "refs/heads/dot/interieurs001-blueprint-01",
           "utc_ns": 1798745184533607800
+        },
+        {
+          "nonce": "9da07637550140669f3c79f85c4e1b6f",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "ef382ac62cf5faa12728cd78cef9d3d59e4771a6",
+          "reason": "Historical E12 V4: no-op exact, 18 beam mounts 90/90 embed, original cap/rod raise 24mm physical 5/5 embed; 73/75 exact mesh payload, 535 intentional strict joint crossings and zero outside; route119 all26 stations, 4083 same-level exact samples, 4 tread-foot proximity native required; independent blind V4 favorable targeted old aesthetic with weak old fullness pref, no native claim.",
+          "utc_ns": 1798746398439702200
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
+      "pin": "ef382ac62cf5faa12728cd78cef9d3d59e4771a6",
       "status": "candidate"
     },
     "e00016": {
