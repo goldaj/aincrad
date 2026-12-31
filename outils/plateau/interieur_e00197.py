@@ -99,28 +99,38 @@ def architecture(d):
 # Art direction: a worn dark-framed bakehouse, ivory ash and honey crust, warm brick.
 RUBIS="843f2b";CRAIE="f0e2c7";PIERRES=("9c7760","ae8770","b18c73","a67e64","bea287");FERNOIR="4e453f"
 
+def couleur_mix(a,b,q):
+    q=max(0.,min(1.,q))
+    from maillage import rgb
+    return tuple(c*(1-q)+d*q for c,d in zip(rgb(a),rgb(b)))
+
 def teinte_croute(v,t,p,scar,noise):
-    # Broad well-toasted crown and dark caramel ridge bordering pale exposed crumb.
-    if scar>.64:return melange("d9ac72",.83+.10*noise)
-    if scar>.20:return melange("81502d",.80+.15*noise)
+    # Gradual caramel lip and exposed crumb, no hard colored contours.
     base=("b6753b","c28640","b98143")[v]
-    k=(.62+.35*(cos(t)+1)/2)+.105*noise+.045*sin(3*p+v)
-    return melange(base,k)
+    k=.79+.20*(cos(t)+1)/2+.054*noise+.018*sin(3*p+v)*sin(t)
+    crown=melange(base,k)
+    def ease(x):
+        x=max(0.,min(1.,x));return x*x*(3-2*x)
+    lip=melange("88502c",.92+.04*noise)
+    crumb=melange("e2be86",.91+.045*noise)
+    return couleur_mix(couleur_mix(crown,lip,ease(scar/.43)),crumb,ease((scar-.24)/.76))
 
 def pain(m,v):
     """Dense analytic crust relief, real depressed cuts, flattened base and continuous normals."""
     rx,ry,rz=((.215,.127,.225),(.113,.079,.335),(.105,.066,.12))[v]
     n,st=76,38
     def surf(t,p):
-        n0=sin(9*p+2*t+v)*sin(11*t+3*p);n1=.024*n0+.012*sin(5*p-4*t)
-        n2=sin(37*p+23*t)*sin(29*t-17*p)
-        x=rx*sin(t)*cos(p)*(1+n1+.012*n2);z=rz*sin(t)*sin(p)*(1+n1+.011*n2)
+        f=sin(t)**1.4
+        n0=sin(5*p+2*t+v)*sin(7*t+2*p);n1=(.011*n0+.007*sin(4*p-3*t))*f
+        # Combined harmonics p17/t12 below Nyquist at 76 x 38. Fade at poles.
+        n2=sin(11*p+7*t)*sin(5*t-6*p)*f
+        x=rx*sin(t)*cos(p)*(1+n1+.004*n2);z=rz*sin(t)*sin(p)*(1+n1+.003*n2)
         top=max(0.,cos(t));val=0.
         offsets=((-0.085,.08),(-.21,-.07,.08,.21),(0.,))[v]
         for f in offsets:
             dx=z-(.62 if v==1 else -.30)*x-f-.016*sin(14*x+v)
-            val=max(val,exp(-((dx/(.020 if v==1 else .024))**2))*min(1.,top*3.4))
-        y=ry*(1+cos(t))*(1+n1)+.0022*n2*top-(.025 if v==1 else .032)*val
+            val=max(val,exp(-((dx/(.029 if v==1 else .033))**2))*min(1.,top*3.4))
+        y=ry*(1+cos(t))*(1+n1)+.00085*n2*top-(.016 if v==1 else .021)*val
         # Loaf has a small resting plateau, in contact with tray rather than a sphere tangent.
         yy=max(.001,y-.012)
         return (x,yy,z),val,n0*.65+n2*.35
@@ -176,7 +186,22 @@ def four(d,x,z,y,a):
                 for i in range(4):m.taille_douce((k*1.44,yy,(i-1.5)*.49),(.32,.245,.466),PIERRES[(i+j+k)%5],BLOC,coupe=.023)
         m.taille_douce((0,.90,0),(2.98,.20,2.18),"ad8b75",GRÈS,coupe=.046)
         # Refractory cavity: back wall, sides, hearth plate, roof. Opening x +/- .70, top 2.25.
-        m.bloc((0,1.64,-.90),(1.60,1.44,.25),"554335",ROC)
+        # Continuous back face with soot gradient (same wall footprint).
+        xa,xb,ya,yb,za,zb=-.80,.80,.92,2.36,-1.025,-.775
+        m.face([(xa,ya,za),(xa,yb,za),(xb,yb,za),(xb,ya,za)],"554335",ROC)
+        for u in (xa,xb):m.face([(u,ya,za),(u,ya,zb),(u,yb,zb),(u,yb,za)],"554335",ROC)
+        m.face([(xa,yb,za),(xa,yb,zb),(xb,yb,zb),(xb,yb,za)],"554335",ROC)
+        m.face([(xa,ya,za),(xb,ya,za),(xb,ya,zb),(xa,ya,zb)],"554335",ROC)
+        def soot(i,j):
+            u=xa+(xb-xa)*i/22;yy=ya+(yb-ya)*j/18
+            haze=exp(-((u-.14-.11*sin(yy*7))/.58)**2)*max(0.,(yy-1.42)/.94)
+            fleck=.026*sin(19*u+13*yy)+.022*cos(27*u-5*yy)
+            ton=couleur_mix("695043","362e29",min(.85,.12+.66*haze+fleck))
+            return (u,yy,zb),ton
+        for j in range(18):
+            for i in range(22):
+                q=[soot(i,j),soot(i+1,j),soot(i+1,j+1),soot(i,j+1)]
+                m.face([a[0] for a in q],mat=ROC,tons=[a[1] for a in q])
         for k in (-1,1):
             m.bloc((k*1.05,1.63,0),(.66,1.41,1.94),"795941",BLOC)
             for j in range(3):
@@ -200,19 +225,28 @@ def four(d,x,z,y,a):
         m.taille_douce((0,2.94,0),(3.00,.20,2.13),"b38e73",GRÈS,coupe=.045)
         for j in range(2):
             m.taille_douce((.60,3.13+j*.16,-.45),(.74,.15,.68),PIERRES[(j+1)%5],BLOC,coupe=.025)
-        # Soot accumulated inside the reveal; nonuniform discrete shapes on dark interior, not floating.
-        for i in range(12):
-            u=.06+.48*sin(i*2.31);yy=1.82+.27*cos(i*2.02)
-            yy=min(2.15,max(1.7,yy))
-            m.face([(u-.04,yy-.08,-.766),(u+.06,yy-.04,-.766),(u+.03,yy+.08,-.766)],melange("554335",.72+.025*(i%5)),ROC)
-        # Inert embers on the hearth, irregular wood chunks with endgrain cap.
-        for i in range(5):
-            u=(i-2)*.22;zz=-.43+.09*sin(i*1.83)
-            m.fut((u-.078,1.035,zz-.19),(u+.091,1.09,zz+.16),.071,.060,"4f3829",BOIS,12)
-            m.boule((u,1.039,zz+.18),(.05,.022,.035),"d27b38" if i%2 else "a04b2b",FEU,14,7)
-        for i in range(8):
-            u=(i-3.5)*.16;zz=.38+.025*cos(i*3.1)
-            m.boule((u,1.018,zz),(.041,.012,.033),"8e745c",ROC,12,6)
+        # Uneven wood pile, charcoal fragments in ash, small partially exposed glows.
+        logs=[((-.58,1.072,-.61),(-.23,1.08,-.28),.076),
+              ((.06,1.055,-.54),(-.17,1.055,-.11),.053),
+              ((.47,1.067,-.64),(.18,1.075,-.31),.068),
+              ((-.09,1.138,-.46),(.37,1.143,-.40),.05)]
+        for i,(a0,b0,r) in enumerate(logs):
+            m.fut(a0,b0,r,r*.79,("493329","503a2d","403129","5c3c28")[i],BOIS,16)
+            for k in range(3):
+                q=(k+.5)/3
+                u=a0[0]+(b0[0]-a0[0])*q;yy=a0[1]+(b0[1]-a0[1])*q;zz=a0[2]+(b0[2]-a0[2])*q
+                m.boule((u,yy+r*.62,zz),(r*.23,.013,r*.31),"322b26",ROC,10,5)
+        for i in range(27):
+            a2=i*2.39996;rr=.10+.44*sqrt((i+.5)/27)
+            u=rr*cos(a2);zz=-.38+.48*rr*sin(a2)
+            y0=1.018+.008*(i%4);r=.024+.024*(i%5)/4
+            m.boule((u,y0,zz),(r,r*.48,r*.76),("413631","5b4537","756151","a39478")[i%4],ROC,10,5)
+            if i in (1,6,9,16,19,24):
+                m.boule((u+r*.34,y0+.007,zz+r*.18),(r*.43,.011,r*.35),"b65c2d" if i%2 else "8b3b25",FEU,9,5)
+        # Hearth residues are irregular rather than equally spaced discs.
+        for i in range(15):
+            a2=i*2.39996;rr=.18+.41*sqrt((i+.5)/15);u=rr*cos(a2);zz=-.02+.46*rr*sin(a2)
+            m.boule((u,1.012,zz),(.014+.013*(i%4),.004+.003*(i%3),.015+.009*(i%5)),("9d8b73","766554","625343")[i%3],ROC,9,4)
         # Brass hanging oral tools, front sill and iron hook.
         m.taille_douce((0,.964,1.08),(1.48,.10,.21),"bea18a",GRÈS,coupe=.027)
         for u in (-1.20,1.20):
@@ -234,10 +268,19 @@ def table_petrin(d,x,z,y,a):
         for i in range(5):
             t=(i-2)*.264;ton=melange(PIN,.89+.055*(i%3))
             m.taille_douce((0,.87,t),(2.72,.16,.258),ton,BOIS,k=0,coupe=.018)
-        # Local flour, tapered fragments and dust of different extents, vertex patina not a white square.
-        for i in range(35):
-            a2=tau*(i*.6180339%1);rr=.43*sqrt((i+.5)/35);u=-.55+rr*cos(a2);t=.09+rr*.66*sin(a2);r=.017+.028*(i%4)/3
-            m.face([(u-r,.952,t-r*.6),(u+r,.952,t-r*.3),(u+r*.7,.953,t+r*.8),(u-r*.6,.952,t+r*.4)],melange(CRAIE,.68+.045*(i%6)),PATE)
+        # Powder gradient directly against the wooden surface, soft irregular edges.
+        for cx,cz,rx,rz in [(-.54,.12,.43,.29),(-.82,-.15,.13,.085),(-.22,.31,.15,.067)]:
+            def ring(q,k):
+                a2=tau*k/48;r=q*(1+.11*sin(7*a2+cx)+.065*cos(11*a2))
+                u=cx+rx*r*cos(a2);t=cz+rz*r*sin(a2)
+                wood=melange(PIN,.89+.055*(min(4,max(0,round(t/.264)+2))%3))
+                col=couleur_mix(wood,"e6d5b6",.72*(1-q*q)**2)
+                return (u,.952,t),col
+            rings=[[ring(q,k) for k in range(48)] for q in (.10,.30,.55,.80,1.)]
+            m.face([a[0] for a in rings[0]][::-1],mat=PATE,tons=[a[1] for a in rings[0]][::-1])
+            for a,b in zip(rings,rings[1:]):
+                for k in range(48):
+                    j=(k+1)%48;q=[a[k],a[j],b[j],b[k]];m.face([v[0] for v in q],mat=PATE,tons=[v[1] for v in q])
         m.boule((-.49,1.035,.10),(.22,.086,.18),"dbc19a",PATE,28,12,nuance=.045)
         # Wooden rolling pin, turning shaft and rounded handles, beside the dough.
         m.fut((.20,1.03,.22),(.68,1.03,.22),.083,.080,melange(PIN,1.05),BOIS,24)
@@ -246,11 +289,15 @@ def table_petrin(d,x,z,y,a):
             m.boule((u+k*.105,1.03,.22),(.044,.045,.045),NOYER,BOIS,14,7)
         # Mixing bowl with an actual turned cavity.
         # Hollow bowl: outer and inner rings, closed curved bottom, thin turned lip.
-        def bowl_ring(yy,rad):return [(.78+rad*cos(tau*k/48),yy,-.28+rad*sin(tau*k/48)) for k in range(48)]
+        def bowl_ring(yy,rad):return [(.78+rad*cos(tau*k/64),yy,-.28+rad*sin(tau*k/64)) for k in range(64)]
         rings=[(0.953,.097),(0.974,.15),(1.022,.216),(1.083,.241),(1.133,.263),(1.151,.262),(1.163,.251),(1.151,.239),(1.115,.228),(1.061,.190),(1.019,.133),(1.009,.070)]
         for ii,((y0,r0),(y1,r1)) in enumerate(zip(rings,rings[1:])):
             p0=bowl_ring(y0,r0);p1=bowl_ring(y1,r1)
-            for k in range(48):kk=(k+1)%48;m.face([p0[k],p0[kk],p1[kk],p1[k]],"996d4e" if ii<5 else "b58b65",ÉMAIL)
+            for k in range(64):
+                kk=(k+1)%64;ps=[p0[k],p0[kk],p1[kk],p1[k]]
+                slope=(r1-r0)/(y1-y0) if abs(y1-y0)>1e-8 else 0.;sgn=1 if y1>y0 else -1
+                ns=[(sgn*cos(tau*j/64)/sqrt(1+slope*slope),-sgn*slope/sqrt(1+slope*slope),sgn*sin(tau*j/64)/sqrt(1+slope*slope)) for j in (k,kk,kk,k)]
+                m.face(ps[::-1],"996d4e" if ii<5 else "b58b65",ÉMAIL,normales=ns[::-1])
         m.face(bowl_ring(.953,.097),"896343",ÉMAIL);m.face(bowl_ring(1.009,.070)[::-1],"aa7c56",ÉMAIL)
         # Partially filled, irregular kneaded piece rather than an opaque disk level with rim.
         m.boule((.76,1.045,-.28),(.124,.035,.109),"cdbb98",PATE,28,12,nuance=.045)
@@ -377,6 +424,25 @@ def reserve(d,x,z,y,a,w=2.63,v=0):
         u=i*w*.26;zloc=.02;xx=x+u*cos(a)-zloc*sin(a);zz=z+u*sin(a)+zloc*cos(a);v0=0 if i<0 else 1
         d.serie("SacFarinePlis"+str(v0),(xx,y+.196,zz),a+i*.17,fut_sac,v0)
 
+def linge_range(d,x,z,y,a,w=2.56,v=0):
+    m=d.lot("LingeFamilialCorbeille","Mobilier")
+    with place(d,m,x,z,y,w,.93,1.42,a):
+        for u in (-w*.45,w*.45):
+            for t in (-.34,.34):m.taille_douce((u,.66,t),(.13,1.32,.13),NOYER,BOIS,coupe=.027)
+        for yy in (.16,.65,1.22):
+            m.taille_douce((0,yy,0),(w,.085,.84),PIN,BOIS,coupe=.023)
+        for i in range(3):
+            u=-.66+.39*i
+            for j in range(3):
+                with m.repere(u,.704+j*.073,-.03,.04*sin(i+j)):
+                    m.taille_douce((0,.036,0),(.35,.07,.45),(LIN,"b6bdaa","d6b69b")[(i+j)%3],ÉTOFFE,coupe=.032)
+                    m.courbe([(-.15,.058,.228),(-.07,.062,.229),(.09,.059,.228),(.15,.058,.228)],.004,melange(LIN,.78),ÉTOFFE,7)
+        with m.repere(.87,.211,-.03):panier_tresse(m,.28,.26,.24,2)
+        for i in range(3):
+            with m.repere(-.64+.5*i,1.264,-.04,.07*sin(i)):
+                m.taille_douce((0,.05,0),(.44,.1,.45),(LIN,"b5b69d","c5a68e")[i],ÉTOFFE,coupe=.044)
+        m.taille_douce((-.72,.275,0),(.62,.13,.55),TERRE,ÉTOFFE,coupe=.045)
+
 def coffre(d,x,z,y,a,w=2.18,v=0):
     m=d.lot('BuffetsBoisPatineFournil','Mobilier')
     with place(d,m,x,z,y,w,.70,1.04,a):
@@ -392,11 +458,18 @@ def coffre(d,x,z,y,a,w=2.18,v=0):
         if v==0:
             with m.repere(-w*.26,1.006,0):panier_tresse(m,.25,.21,.11,2)
             m.taille_douce((w*.22,1.04,0),(.34,.075,.28),LIN,ÉTOFFE,coupe=.027)
+            if y>0:
+                m.taille_douce((w*.22,1.097,0),(.31,.038,.25),"b3a5a2",ÉTOFFE,coupe=.015)
+                m.taille_douce((0,1.042,-.13),(.19,.035,.28),TERRE,BOIS,coupe=.012)
+                for k in range(7):m.poutre((-.078+k*.026,1.059,-.012),(-.078+k*.026,1.059,.028),.009,PIN,BOIS)
         elif v==1:
             m.fut((-.31,1.007,0),(-.31,1.18,0),.09,.13,TERRE,ÉMAIL,18);m.bloc((.28,1.04,0),(.37,.08,.28),LIN,BOIS)
         else:
             m.bloc((-.27,1.05,0),(.33,.09,.24),LIN,BOIS);m.bloc((-.28,1.12,0),(.30,.06,.22),TERRE,BOIS)
             m.boule((.29,1.12,0),(.10,.12,.08),OLIVE,ÉMAIL,18,8)
+            if y>0:
+                m.taille_douce((.01,1.026,.155),(.18,.04,.16),LIN,ÉTOFFE,coupe=.015)
+                m.boule((.02,1.075,.15),(.05,.037,.04),TERRE,ÉMAIL,16,8)
 
 def banc(d,x,z,y,a,w,v=0):
     m=d.lot('BancFournilTenons','Mobilier')
@@ -420,6 +493,13 @@ def repas(d,x,z,y):
             for t in (-.35,.35):
                 m.fut((u,.844,t),(u,.88,t),.14,.15,LIN,ÉMAIL,18);m.fut((u+.22,.847,t),(u+.22,.99,t),.057,.06,TERRE,ÉMAIL,16)
         with m.repere(0,.847,0):panier_tresse(m,.27,.22,.11,0)
+        # One meal underway, fruit and napkin on table; distinct from counter.
+        for i,(u,t) in enumerate(((-.75,-.35),(.75,.35))):
+            for k in range(3):
+                m.boule((u+.056*cos(k*2.1),.910,t+.048*sin(k*2.1)),(.043,.029,.039),("bf9955","9f7446","ba8b4b")[k],FRUIT,16,8)
+        m.taille_douce((-.50,.86,.10),(.25,.026,.26),LIN,ÉTOFFE,coupe=.018)
+        m.fut((.52,.849,-.06),(.52,1.085,-.06),.078,.049,"9c5945",ÉMAIL,32)
+        m.courbe([(.575,.99,-.06),(.641,1.02,-.06),(.66,.93,-.06),(.584,.90,-.06)],.015,"9c5945",ÉMAIL,10)
         m.taille_douce((0,.914,0),(.34,.035,.28),LIN,ÉTOFFE,coupe=.015)
     serie_pain(d,x,y+.936,z,0,0)
 
@@ -445,28 +525,42 @@ def coussin(m,x,y,z,w,l,h,tone):
     for k in range(n):j=(k+1)%n;bot=fv(pi,tau*(k+.5)/n);face([bot,rings[-1][k],rings[-1][j]],melange(tone,.86))
 
 def couverture(m,w,l,tone,v):
-    # Broad wrinkles follow body, fade towards sewn edges; top surface is geometric not cords.
-    N,M=24,30;half=w*.435;z0=-l*.15;z1=l*.475
+    # Woven quilt with rounded draped edge over the actual mattress rim, real hanging folds.
+    N,M=32,35;half=(w-.07)*.5+.013;z0=-l*.11;z1=(l-.07)*.5+.012
     def pt(i,j):
         u=-half+2*half*i/N;z=z0+(z1-z0)*j/M
-        e=sin(pi*i/N)**.53*sin(pi*j/M)**.55
-        wrinkle=(.015*sin(23*z+5*u+v)+.010*sin(17*u-9*z)+.007*cos(39*u+z))*e
-        sag=.012*cos(pi*i/N*2)*(j/M)**2
-        return (u,.739+wrinkle+sag,z+.010*sin(4*pi*i/N)*(j/M)**3)
+        e=sin(pi*i/N)**.65*sin(pi*j/M)**.58
+        wrinkle=(.016*sin(18*z+5*u+v)+.009*sin(13*u-7*z)+.005*cos(24*u+z))*e
+        # The blanket rests on the mattress (.705), never below it on the top.
+        return (u,.739+wrinkle+.007*cos(pi*i/N*2),z+.003*sin(4*pi*i/N)*(j/M)**3)
     grid=[[pt(i,j) for i in range(N+1)] for j in range(M+1)]
+    def tint(i,j):
+        base=melange(tone,.92+.055*sin(i*.85+j*.41)+.018*cos(i*2.4))
+        if v==0 and (i in (2,3,N-3,N-4) or j in (3,4,M-3,M-4)):return couleur_mix(base,LIN,.36)
+        if v==1 and ((i//4+j//5)%3==0):return couleur_mix(base,LIN,.18)
+        if v==2 and j>=M-7:return couleur_mix(base,"e4b895",.24+.12*(j%3==0))
+        return base
     for j in range(M):
         for i in range(N):
-            p0,p1,p2,p3=grid[j][i],grid[j+1][i],grid[j+1][i+1],grid[j][i+1]
-            col=melange(tone,.92+.055*sin(i*.85+j*.41)+.018*cos(i*2.4))
-            m.face([p0,p1,p2,p3],col,ÉTOFFE,uv=[(p[0]/1.3,p[2]/1.3) for p in (p0,p1,p2,p3)])
-    border=grid[0]+[r[-1] for r in grid[1:]]+grid[-1][-2::-1]+[r[0] for r in grid[-2:0:-1]]
-    for i,a in enumerate(border):
-        b=border[(i+1)%len(border)];w0=sqrt((b[0]-a[0])**2+(b[2]-a[2])**2)
-        m.face([a,b,(b[0],.704,b[2]),(a[0],.704,a[2])],melange(tone,.79),ÉTOFFE,uv=[(0,(a[1]-.704)/1.3),(w0/1.3,(b[1]-.704)/1.3),(w0/1.3,0),(0,0)])
-        aa=(a[0],.704,a[2]);bb=(b[0],.704,b[2]);cc=(0,.704,(z0+z1)/2)
-        m.face([aa,bb,cc],melange(tone,.78),ÉTOFFE,uv=[(p[0]/1.3,p[2]/1.3) for p in (aa,bb,cc)])
-    # A folded top hem, narrower than the blanket itself.
-    for i in range(N):a,b=grid[1][i],grid[1][i+1];m.face([(a[0],a[1]+.002,a[2]),(b[0],b[1]+.002,b[2]),(b[0],b[1]+.007,b[2]+.025),(a[0],a[1]+.007,a[2]+.025)],melange(tone,1.08),ÉTOFFE)
+            ps=[grid[j][i],grid[j+1][i],grid[j+1][i+1],grid[j][i+1]]
+            m.face(ps,mat=ÉTOFFE,tons=[tint(i,j),tint(i,j+1),tint(i+1,j+1),tint(i+1,j)],uv=[(a[0]/1.3,a[2]/1.3) for a in ps])
+    # Free edges below mattress top: round-over with varied hanging folds, along exterior
+    # of mattress and before the frame side/foot outer limit. No solid flat bottom polygon.
+    def drop(edge,side,offset):
+        for k in range(len(edge)-1):
+            a,b=edge[k:k+2]
+            def ring(q,j,t):
+                x,y,z=q;wave=.008*sin(j*.64+v*1.6);depth=.082+.018*sin(j*.53+v)
+                if side=="foot":z+=.004*sin(pi*t)+.004*wave
+                else:x+=offset*.004*sin(pi*t)
+                return (x,y-depth*t,z),melange(tone,.94-.15*t+.025*sin(j*.64+v))
+            for n in range(5):
+                t=n/5;tt=(n+1)/5;r=[ring(a,k,t),ring(b,k+1,t),ring(b,k+1,tt),ring(a,k,tt)]
+                ps=[q[0] for q in r];m.face(ps if offset>0 else ps[::-1],mat=ÉTOFFE,tons=[q[1] for q in (r if offset>0 else r[::-1])],uv=[(0,t*.13),(1/32,t*.13),(1/32,tt*.13),(0,tt*.13)])
+    drop(grid[-1],"foot",-1);drop([r[-1] for r in grid],"side",1);drop([r[0] for r in grid],"side",-1)
+    # Head hem and stitched folded stripe, physically on top.
+    for i in range(N):
+        a,b=grid[1][i],grid[1][i+1];m.face([(a[0],a[1]+.002,a[2]),(b[0],b[1]+.002,b[2]),(b[0],b[1]+.007,b[2]+.025),(a[0],a[1]+.007,a[2]+.025)],melange(tone,1.08),ÉTOFFE)
 
 def lit(d,x,z,y,a,v):
     w,l=(1.87,2.15) if v==0 else (1.24,2.02)
@@ -491,12 +585,24 @@ def panneau(d,x,y,z,a,w,h,v):
     m=d.lot('PanneauxGerbesFournil','Ornement')
     with m.repere(x,y,z,a):
         m.taille_douce((0,0,-.035),(w,h,.065),NOYER,BOIS,coupe=.027);m.bloc((0,0,.007),(w-.08,h-.08,.02),LIN,ÉTOFFE)
-        for i in range(3):
-            u=(i-1)*w*.21;m.poutre((u,-h*.30,.024),(u+.04,h*.24,.024),.014,OCRE,BOIS)
-            for j in range(4):
-                yy=-h*.01+j*h*.061
-                for sign in (-1,1):m.face([(u+.025,yy,.03),(u+.025+sign*.055,yy+.04,.03),(u+.025+sign*.025,yy+.079,.03)],OCRE if (j+v)%2 else TERRE,ÉTOFFE)
-
+        if y<H and v==0:
+            for i in range(3):
+                u=(i-1)*w*.21;m.poutre((u,-h*.30,.024),(u+.04,h*.24,.024),.014,OCRE,BOIS)
+                for j in range(4):
+                    yy=-h*.01+j*h*.061
+                    for sign in (-1,1):m.face([(u+.025,yy,.03),(u+.025+sign*.055,yy+.04,.03),(u+.025+sign*.025,yy+.079,.03)],OCRE if j%2 else TERRE,ÉTOFFE)
+        elif v==1:
+            for ix in range(3):
+                for iz in range(3):
+                    u=(ix-1)*w*.22;t=(iz-1)*h*.24;r=.075
+                    m.face([(u-r,t,.028),(u,t-r,.028),(u+r,t,.028),(u,t+r,.028)],OLIVE if (ix+iz)%2 else TERRE,ÉTOFFE)
+        else:
+            for k in range(3):
+                u=(k-1)*w*.22
+                m.courbe([(u,-h*.28,.027),(u+.035,0,.027),(u-.02,h*.24,.027)],.008,OLIVE,ÉTOFFE,8)
+                for j in (0,1):
+                    t=h*(j*.18-.05)
+                    m.boule((u+.052,t,.029),(.047,.031,.009),TERRE if k%2 else OCRE,ÉTOFFE,14,7)
 def tapis(d,x,z,y,w,l,v):
     m=d.lot('TapisFournilPatine','Textiles')
     with m.repere(x,y+.008,z):
@@ -525,7 +631,7 @@ def construire(cle=KEY):
     for i in (-1,1):panneau(d,i*W/6,H+1.91,-D+.33,0,1.06,.82,i+1)
     tapis(d,0,-2.1,H,2.57,2.50,2)
     lit(d,-7.2,-1.80,U,pi,1);coffre(d,-5.30,-.95,U,pi,1.52,0);lit(d,7.2,-1.80,U,pi,2);coffre(d,5.30,-.95,U,pi,1.52,2);banc(d,0,-.96,U,pi,2.35,1)
-    reserve(d,-7.2,-8.92,U,0,2.56,0);coffre(d,0,-8.92,U,0,2.52,2);reserve(d,7.2,-8.92,U,0,2.56,1);banc(d,-9.42,-7.38,U,-pi/2,2.22,1);banc(d,9.42,-7.38,U,pi/2,2.22,0)
+    reserve(d,-7.2,-8.92,U,0,2.56,0);coffre(d,0,-8.92,U,0,2.52,2);linge_range(d,7.2,-8.92,U,0,2.56,1);banc(d,-9.42,-7.38,U,-pi/2,2.22,1);banc(d,9.42,-7.38,U,pi/2,2.22,0)
     panneau(d,-4.0,U+2.01,-.30,pi,.95,.82,1);panneau(d,4.0,U+2.01,-.30,pi,.95,.82,2);panneau(d,-10.28,U+2.01,-D/2,-pi/2,1.05,.82,0);panneau(d,10.28,U+2.01,-D/2,pi/2,1.05,.82,1)
     for i in (-1,1):panneau(d,i*W/6,U+1.91,-D+.33,0,1.06,.82,i+1)
     tapis(d,0,-2.10,U,2.60,2.52,1);tapis(d,0,-7.13,U,3.50,.97,0)
