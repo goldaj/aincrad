@@ -119,3 +119,6 @@ Le [livret du disque 9 de la première saison](https://www.swordart-online.net/s
 - **24ᵉ du Nouvel Aincrad :** le lieu de rencontre est décrit en dialogue comme un petit îlot touristique au nord du quartier principal, avec un grand arbre servant de repère. Pas de trajet suivi ni de mesure ; aucune attribution au 24ᵉ initial. Le passage suivant sur les capacités de combat et le souvenir d'un duel de SAO ne localise pas le terrain du duel.
 
 [022](../../etages/022.md) · [024](../../etages/024.md) · [050](../../etages/050.md) · [D192](../divergences.md#d192). Aucun média, cote, tracé, note ou modèle modifié.
+
+
+**SAO 24, contre-lecture Sony.** [S24JPSONY · aperçu Sony](https://ebookstore.sony.jp/title/10237006/id/LT000129925001067508/) confirme, en fin de §1, la réminiscence du fauteuil à bascule du chalet forestier du premier 022. La carte et §2 décrivent seulement le transfert dans Unital Ring : enceinte du village d'environ 60 m de diamètre, cour centrale de 15 m de diamètre (~180 m²), installations en bordure, aucun report de ces dimensions sur l'ancien 022. [Dossier](retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026).

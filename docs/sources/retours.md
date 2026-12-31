@@ -210,3 +210,13 @@ Les 200 éléments non vides suivants ont été effectivement relus le 30 décem
 - §2139–2141 : souvenir explicite de la vente d'un équipement dans les étages intermédiaires de SAO ; aucun numéro, commerce nommé, voie ni emplacement n'est donné. §2146 évocation générique de donjon, sans site. Aucun nouveau repère topographique exploitable dans ce lot.
 
 [Distinction des mondes](../mondes.md) · [Registre](../lectures.md). **T4 2 200/2 650 ; 13 319 éléments ODT cumulés, 652 pages PDF locales.** Aucun média, cote, tracé, note ou modèle modifié. Suite §2201–2400.
+
+
+## Contre-lecture de SAO 24 dans l'aperçu Sony — 31 décembre 2026
+
+**S24JPSONY** — [S24JPSONY · aperçu Sony](https://ebookstore.sony.jp/title/10237006/id/LT000129925001067508/), 川原礫 / abec, Dengeki Bunko, KADOKAWA, papier et numérique 9 mai 2020. Couverture, titre illustré, trois planches de personnages, carte liminaire de Ruis na Ríg et notice numérique, puis 24 positions textuelles effectivement examinées (dont une avec illustration et une simple en fin) de §1 jusqu'au début de §2, écran de fin gratuite vérifié. Même édition que BJN24 ; ce n'est pas un témoin textuel indépendant. Pas de lecture au-delà.
+
+- **SAO initial, 001 et 022.** Dans le rappel de fin de §1 depuis Ginza, le japonais situe la première scène au plus profond de la tour labyrinthique du premier étage, non nécessairement sous le sol du plateau ; distinct du souterrain nommé par SAO 25. Le second souvenir place le fauteuil à bascule à la maison forestière du 22ᵉ sans préciser pièce ni porche. SAO 7 précise le porche dans un souvenir distinct ; les deux rappels peuvent donc se rejoindre sans en déduire une identité d'objet. Le récit poursuit par des réminiscences d'autres mondes explicitement séparées.
+- **Unital Ring uniquement :** la carte liminaire, attribuée à Kawahara Reki, indique un village créé autour de la maison en rondins après la conversion. Son enceinte circulaire est de l'ordre de 60 m de diamètre ; quatre secteurs cardinaux, voies radiales repérées comme des heures, anneau intérieur et périphérique. Le texte §2 donne une cour intérieure de 15 m de diamètre et environ 180 m², avec haut mur de pierre et installations de production en périphérie. Ce sont deux échelles distinctes (enceinte du village et cour), non deux mesures du chalet du SAO initial. La maison est arrivée dans ce nouveau monde avec une avance d'environ 25 km par rapport au point de départ des transférés ALO ; cela ne mesure aucun parcours ancien. Carte et illustrations non copiées.
+
+[001](../../etages/001.md) · [022](../../etages/022.md) · [Mondes](../mondes.md). Aucun nouveau plan, cote, score, média ni compteur local modifié.

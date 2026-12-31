@@ -682,3 +682,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FINT6** — [Chapitre 6 de SAO Intensive](https://syosetu.org/novel/398698/8.html), qualification du témoin : attribution contradictoire de Floria au 14ᵉ et insertion d'une remarque éditoriale (l. 335–337), [fiche 014](../../etages/014.md). Autel et vallée non retenus ; les chapitres FINT7/FINT33 restent des variantes de la même fiction, jamais des sources indépendantes. **2366 sources / 2182 URL**, 212 propositions (183 admissibles, 99 étages) inchangées.
 
 **S21JPSONY** — [SAO 21, aperçu japonais Sony](retours.md#contre-lecture-de-sao-21-dans-laperçu-sony--31-décembre-2026), couverture, titre et 35 positions textuelles. Chalet ALO : poutres, porche et court escalier vers pelouse ; roue ancienne du 48 rappelée dans projet de réachat, réouverture 50 au futur. Même récit que BJN21. **2367 sources / 2183 URL**, aucun compteur de lectures locales, score, cote, tracé ni média modifié.
+
+
+**S24JPSONY** — [SAO 24, aperçu japonais Sony](retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026) : carte liminaire et 24 positions textuelles jusqu'à fin gratuite. Souvenirs de la tour et du fauteuil du premier SAO ; les deux cercles chiffrés sont d'Unital Ring. Même édition BJN24. **2368 sources / 2184 URL**, compteurs locaux inchangés.

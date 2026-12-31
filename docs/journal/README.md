@@ -2399,3 +2399,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans ultérieurs** — [T4 §2001–2200](../sources/retours.md#relecture-séquentielle-du-témoin-t4--20012200), 200 nouveaux éléments relus. Retour à la cage d'ALO et scènes terrestres ; le 12ᵉ de §2187 est celui d'un hôpital. Souvenir de commerce d'équipement dans les étages intermédiaires sans localisation. Registre de lecture corrigé à **T4 2 200/2 650, 13 319 éléments ODT, 652 pages PDF.** Aucun média, cote, tracé, note ou modèle modifié. Suite §2201–2400.
+
+
+- **31 décembre 2026 · Romans japonais** — [S24JPSONY](../sources/retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026) : 24 positions textuelles, planches liminaires et carte effectivement examinées. 001 profondeur à l'intérieur de la tour, 022 fauteuil sans localisation précise, cour 15 m et enceinte 60 m d'Unital Ring distinctes du chalet initial. Fiches et dossier des mondes synchronisés. **2368 sources / 2184 URL** ; aucun média, cote, tracé, note, compteur local ou modèle modifié.
