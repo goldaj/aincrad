@@ -251,6 +251,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-de-la-guilde-du-méridien-e00120--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "9703d3fb613d43af14d0f68745cbd704bb570ddc1c62e6916b1f58cfb6d7f973"
+    },
+    "E00109": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00109.glb": "2bd1a6c3db9baa53691b94ea5e4da5bc531b442ac5121dc8a7eb4d79075915b2"
+      },
+      "preuve": "docs/plateau/essais.md#foyer-des-chemins-de-traverse-e00109--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "45dcde9cc2a6f8c18c9ef7f9e5f8cc6c9fe978ff056864f38b840eb512f25001"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

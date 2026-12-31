@@ -1312,3 +1312,7 @@ Adresse originale 100081, intérieur non canonique, carte indépendante, accès 
 ### Maison de la guilde du méridien (E00120) — 31 décembre 2026
 
 Adresse originale 100120, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00120.md) et [recette finale](essais.md#maison-de-la-guilde-du-méridien-e00120--contrôle-final-du-31-décembre-2026).
+
+### Foyer des chemins de traverse (E00109) — 31 décembre 2026
+
+Adresse originale 100109, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00109.md) et [recette finale](essais.md#foyer-des-chemins-de-traverse-e00109--contrôle-final-du-31-décembre-2026).
