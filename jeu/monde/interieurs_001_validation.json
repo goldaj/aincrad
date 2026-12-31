@@ -125,6 +125,20 @@
       },
       "preuve": "docs/plateau/essais.md#vannerie-des-saules-e00015--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "fe0342e9680318de3d53c5d53fc274ae2432bd5b7fe056135eb7259911df9400"
+    },
+    "L0000": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/l0000.glb": "f1c252486169db1e342a4b15ca66d5438e9cc425cb6aa234aa868e0c6b0fa7a8"
+      },
+      "preuve": "docs/plateau/essais.md#logette-des-cadres-clairs-l0000--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "cec78931aacf781aff5b822f992854c9e89d90d3d2f7dbf47281865683540ad3"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

@@ -1276,3 +1276,7 @@ Adresse originale 100011, intérieur non canonique, carte indépendante, accès 
 ### Vannerie des saules (E00015) — 31 décembre 2026
 
 Adresse originale 100015, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00015.md) et [recette finale](essais.md#vannerie-des-saules-e00015--contrôle-final-du-31-décembre-2026).
+
+### Logette des cadres clairs (L0000) — 31 décembre 2026
+
+Adresse originale 300000, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-l0000.md) et [recette finale](essais.md#logette-des-cadres-clairs-l0000--contrôle-final-du-31-décembre-2026).

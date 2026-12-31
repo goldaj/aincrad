@@ -12,3 +12,7 @@ Refus si obstacle natif, route/capsule statique, flanc de rampe, gabarit et baie
 - Rejouer : blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieur_l0000.py -- RACINE_SORTIE. Dépendance agent-toolkit 817e076633d78a16231f258a8daaad2108c82e45 (scène). Contrôle inter-lots avec agent-toolkit b427d8a17114e4428ea801fa788791e201e5eaf6, source Blender contrôlée portable.
 - Vérification réelle E aller/retour depuis seuil décalé dans catalogue/résolution ID, carte isolée des 2 niveaux, monter/descendre, portes, appuis et 13 vues joueur jour/soir à tester par parent. Contrôle qualité artistique réel obligatoire avant main ; aucun PASS de jeu ni de rendu revendiqué.
 - SHA256 GLB f1c252486169db1e342a4b15ca66d5438e9cc425cb6aa234aa868e0c6b0fa7a8 ; source ecef9c70e98798215eb4284e8d229ac816e06cccdb787dd69a2147f638c5126b ; plan 8a04c4351ed187e096ff18561833df762a5799fb0ac004f6bc5394f607efc41d.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#logette-des-cadres-clairs-l0000--contrôle-final-du-31-décembre-2026) : 602/602, 42 nouvelles vues, 161.28 m à pied, régression E00015 204/204.
