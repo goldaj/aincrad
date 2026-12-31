@@ -421,20 +421,23 @@ def constructeur():
     # Pan visible derrière le bec : deux consoles avec herbier d'outillage,
     # flacons et gerbes suspendues, sans toucher ni les baies ni le parcours.
     with decor.repere(BORD-.25,H1,-5.60,pi/2):
-        decor.taille_douce((0,2.14,-.045),(2.70,1.20,.12),NOYER,BOIS,coupe=.045)
+        decor.taille_douce((0,1.825,-.045),(2.70,1.10,.12),NOYER,BOIS,coupe=.045)
         for x in (-1.24,1.24):
-            decor.taille_douce((x,2.16,.045),(.13,1.19,.18),VERDE,BOIS,coupe=.026)
-        for y in (1.66,2.24):
+            decor.taille_douce((x,1.825,.045),(.13,1.10,.18),VERDE,BOIS,coupe=.026)
+        for y in (1.28,1.91):
             decor.taille_douce((0,y,.10),(2.62,.085,.36),CHENE,BOIS,coupe=.022)
         for j in range(6):
-            with decor.repere(-1.06+j*.40,1.71,.12):bouteille(decor,(j+1)%4,POTIONS[(j+3)%8],.72)
+            with decor.repere(-1.06+j*.40,1.33,.12):bouteille(decor,(j+1)%4,POTIONS[(j+3)%8],.72)
         for j in range(5):
-            with decor.repere(-.96+j*.48,2.29,.12):fiole(decor,POTIONS[(j+1)%8])
+            with decor.repere(-.96+j*.48,1.96,.12):fiole(decor,POTIONS[(j+1)%8])
         for x in (-1.08,-.50,.65,1.08):
-            decor.courbe([(x,1.66,.08),(x,1.52,.08),(x,1.52,.18)],.020,DORURE,LAITON,6)
+            decor.courbe([(x,1.28,.08),(x,1.16,.08),(x,1.16,.18)],.020,DORURE,LAITON,6)
         for j,x in enumerate((-.96,-.44,.68,1.12)):
-            with decor.repere(x,1.51,.19,.3*j):botte(decor,30+j)
-    d.bloc((BORD-.30,H1+1.94,-5.60),(.54,1.55,2.74),plan=False)
+            with decor.repere(x,1.15,.19,.3*j):
+                for k in range(3):
+                    with decor.repere(.025*cos(k*2.39),0,.025*sin(k*2.39),k*2.39):
+                        branche_herbe(decor,("789467","94a06f","839873")[k],False,.28+.035*((j+k)%3))
+    d.bloc((BORD-.30,H1+1.56,-5.60),(.54,1.72,2.74),plan=False)
     # Table à séchage haute, gerbes, outils déjà déposés.
     with place(d,a,-2.62,-3.13,H1,2.90,1.45,0.96):
         établi(a,2.82)
