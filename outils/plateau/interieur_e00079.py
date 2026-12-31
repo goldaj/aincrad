@@ -43,28 +43,31 @@ def plateau(m,mode):
         for j in (-2,2):
             for i in range(6):
                 if (i+j)%3==0:continue
-                with m.repere((i-2.5)*.117,.076,j*.117):pion(m,i%3,CREME if j==2 else ROUGE)
+                with m.repere((i-2.5)*.117,.074,j*.117):pion(m,i%3,CREME if j==2 else ROUGE)
     elif mode==1:
         # Round track with radial carved marks rather than copying the grid.
         for q in range(12):
             a=q*tau/12
-            with m.repere(.28*cos(a),.073,.28*sin(a),a):m.taille_douce((0,0,0),(.11,.024,.12),(CREME,INDIGO,ROUGE)[q%3],BOIS,coupe=.018)
+            with m.repere(.28*cos(a),.070,.28*sin(a),a):m.taille_douce((0,0,0),(.11,.030,.12),(CREME,INDIGO,ROUGE)[q%3],BOIS,coupe=.018)
         m.couronne(0,.073,0,.18,.012,OCRE,BOIS,24)
         for q in (0,3,5,8):
             a=q*tau/12
-            with m.repere(.28*cos(a),.090,.28*sin(a)):pion(m,q%3,CREME if q%2 else ROUGE)
+            with m.repere(.28*cos(a),.083,.28*sin(a)):pion(m,q%3,CREME if q%2 else ROUGE)
     else:
         for i in range(5):
             for j in range(4):
                 x=(i-2)*.14;z=(j-1.5)*.16
-                m.fut((x,.069,z),(x,.078,z),.045,.045,OCRE,BOIS,12)
+                m.fut((x,.063,z),(x,.078,z),.045,.045,OCRE,BOIS,12)
                 if (i+2*j)%3==0:m.fut((x,.078,z),(x,.13+(i%2)*.03,z),.036,.025,(INDIGO,ROUGE,CREME)[j%3],BOIS,10)
-        for i in (-1,1):m.taille_douce((i*.32,.082,0),(.055,.026,.55),ROUGE,BOIS,coupe=.019)
+        for i in (-1,1):m.taille_douce((i*.32,.0785,0),(.055,.033,.55),ROUGE,BOIS,coupe=.019)
+
+def plateau_atelier(m,mode):
+    with m.repere(0,-.008,0):plateau(m,mode)
 
 def table_jeu(m,mode):
     if mode==1:
         for x in (-.61,.61):
-            for z in (-.35,.35):m.poutre((x,.02,z),(x*.88,.82,z*.9),.13,BOIS_D,BOIS)
+            for z in (-.35,.35):m.poutre((x,-.010,z),(x*.88,.82,z*.9),.13,BOIS_D,BOIS)
     elif mode==2:
         for x in (-.61,.61):m.taille_douce((x,.40,0),(.17,.8,1.05),NOIX,BOIS,coupe=.045)
         m.taille_douce((0,.17,0),(1.32,.14,.21),BOIS_D,BOIS,coupe=.035)
@@ -72,12 +75,12 @@ def table_jeu(m,mode):
         m.taille_douce((0,.07,0),(.88,.14,.72),NOIX,BOIS,coupe=.05)
         tour(m,(0,.14,0),[(0,.22),(.17,.21),(.39,.14),(.62,.27),(.67,.27)],NOIX,BOIS,12,boucher=True,nuance=.02)
     m.taille_douce((0,.85,0),(1.67,.16,1.18),MIEL,BOIS,coupe=.075)
-    with m.repere(0,.936,0):plateau(m,mode)
+    with m.repere(0,.928,0):plateau(m,mode)
     for x in (-.57,.57):m.taille_douce((x,.945,-.40),(.35,.03,.20),LIN,ÉTOFFE,coupe=.025)
 
 def siège(m,mode):
     for x in (-.28,.28):
-        for z in (-.23,.23):m.poutre((x,.02,z),(x*.88,.47,z*.88),.083,BOIS_D,BOIS)
+        for z in (-.23,.23):m.poutre((x,-.010,z),(x*.88,.47,z*.88),.083,BOIS_D,BOIS)
     m.taille_douce((0,.49,0),(.69,.12,.58),MIEL,BOIS,coupe=.045)
     m.taille_douce((0,.565,0),(.58,.07,.50),(INDIGO,ROUGE,LIN)[mode%3],ÉTOFFE,coupe=.045)
     if mode%3!=2:
@@ -88,10 +91,10 @@ def etal(m,mode):
     m.taille_douce((0,.48,0),(2.20,.96,.75),NOIX,BOIS,coupe=.055)
     for j in range(3):
         x=(j-1)*.65;cadre(m,x,.49,.39,.56,.67,.05,MIEL,profondeur=.031)
-        losange(m,x,.50,.44,.105,.15,OCRE,BOIS,.028)
+        losange(m,x,.50,.373,.105,.15,OCRE,BOIS,.028)
     m.taille_douce((0,1.00,0),(2.31,.15,.86),MIEL,BOIS,coupe=.04)
     for j in range(2):
-        with m.repere((j-.5)*1.03,1.08,0):plateau(m,(j+mode)%3)
+        with m.repere((j-.5)*1.03,1.073,0):plateau(m,(j+mode)%3)
 
 def étagère(m,mode):
     for x in (-1.0,1.0):m.taille_douce((x,1.00,0),(.12,2.0,.62),NOIX,BOIS,coupe=.025)
@@ -99,10 +102,10 @@ def étagère(m,mode):
     for y in (.16,.75,1.35,1.96):m.taille_douce((0,y,0),(2.08,.085,.66),MIEL,BOIS,coupe=.025)
     for i in range(3):
         for j in range(3):
-            x=(j-1)*.64;y=.21+i*.60
+            x=(j-1)*.64;y=(.2005,.7905,1.3905)[i]
             m.taille_douce((x,y+.10,0),(.50,.20,.43),(INDIGO,ROUGE,BOIS_D)[(i+j+mode)%3],BOIS,coupe=.035)
             m.taille_douce((x,y+.21,0),(.54,.075,.46),MIEL,BOIS,coupe=.025)
-            losange(m,x,y+.10,.226,.08,.08,CREME,BOIS,.01)
+            losange(m,x,y+.10,.213,.08,.08,CREME,BOIS,.01)
     m.taille_douce((0,2.08,0),(2.15,.135,.69),NOIX,BOIS,coupe=.045)
 
 def panneau(m,mode):
@@ -111,10 +114,14 @@ def panneau(m,mode):
     for i in range(5):
         for j in range(3):
             x=(i-2)*.28;y=(j-1)*.23
-            m.taille_douce((x,y,.054),(.26,.21,.05),(INDIGO,ROUGE,CREME)[(i+j+mode)%3],BOIS,coupe=.014)
-            if (i+j)%3==0:losange(m,x,y,.088,.07,.08,OCRE,BOIS,.012)
+            m.taille_douce((x,y,.046),(.26,.21,.066),(INDIGO,ROUGE,CREME)[(i+j+mode)%3],BOIS,coupe=.014)
+            if (i+j)%3==0:
+                losange(m,x,y,.077,.07,.08,OCRE,BOIS,.012)
 
 def repas(m,mode):
+    with m.repere(0,-.010,0):repas_pose(m,mode)
+
+def repas_pose(m,mode):
     for x in (-.21,.21):
         with m.repere(x,0,0):tour(m,(0,0,0),[(0,.095),(.03,.13),(.13,.15),(.14,.125),(.035,.06)],CREME,ÉMAIL,18,boucher=False,nuance=.025)
     m.taille_douce((0,.03,.20),(.34,.055,.20),LIN,ÉTOFFE,coupe=.028)
@@ -149,6 +156,22 @@ def construit():
     with g.repere(hx0,H0,(hz0+hz1)/2,pi/2):garde(g,hz1-hz0,barre=INDIGO,ornes=False)
     d.bloc((hx0,H0+.53,(hz0+hz1)/2),(.12,1.06,hz1-hz0),plan=False)
     poutres(d,-f,f,r,ZF-.13,H0+H-.19,ton=BOIS_D,portee=1.8,aisseliers=True)
+    # Raccords visuels uniquement : aucun changement de l'Appuis ni du plan.
+    # Les bords de dalle et toiture sont entre mur existant et tranche ancienne.
+    for niveau in (H0,H0+H):
+        toiture=niveau>H0
+        lot=d.lot("Solives","Charpente") if toiture else d.lot("Sols")
+        bas=niveau-(.191 if toiture else .307)
+        dessus=niveau-(.031 if toiture else .004)
+        z0=r-.023 if toiture else r-.006
+        z1=ZF-.13+.018 if toiture else .025-.007
+        for s in (-1,1):
+            lot.bloc((s*(X-.124),(bas+dessus)/2,(z0+z1)/2),(.072,dessus-bas,z1-z0),BOIS_D,BOIS)
+        if toiture:
+            # Légers décalages de hauteur, profondeur aux angles pour éviter coplanarité.
+            for zz in (r-.0105,ZF-.12-.0105):
+                lot.bloc((0,(bas+dessus)/2+.003,zz),(2*f-.004,dessus-bas,.066),BOIS_D,BOIS)
+
 
 
 
@@ -168,7 +191,7 @@ def construit():
     serie("EtagereJeu0",étagère,0,6.6,-7.24,0,2.18,.70,2.16)
     meuble(Meuble("banc","coffre_siege",1.85,.61,.56,79001,PALETTE),-2.8,-3.96,0)
     meuble(Meuble("table","treteaux",1.85,.82,.92,79002,PALETTE),-3.4,-7.12,0)
-    d.serie("PlateauJeu2",(-3.4,.926,-7.12),0,plateau,2)
+    d.serie("PlateauJeu2",(-3.4,.926,-7.12),0,plateau_atelier,2)
     serie("EtagereJeu1",étagère,1,-6.10,-7.18,0,2.18,.70,2.16)
     # Upper logis and private game table, not a duplicated showroom.
     meuble(Meuble("lit","alcove",1.62,2.10,1.45,79003,LOGIS),-5.3,-1.52,H0,pi/2)
@@ -185,6 +208,11 @@ def construit():
     for y,x,z,a,k,hy in [(0,-.24,-4.32,0,0,1.4),(0,-7.78,-1.7,-pi/2,1,1.63),(0,7.78,-2.0,pi/2,2,1.64),(0,-.75,-7.72,0,2,1.65),
               (H0,-7.78,-1.55,-pi/2,1,1.61),(H0,-7.78,-3.7,-pi/2,2,1.58),(H0,7.78,-3.2,pi/2,1,1.62),(H0,-2.2,-7.72,0,0,1.62)]:
         d.serie("PanneauJeu"+str(k),(x,y+hy,z),a,panneau,k)
+        # Blocs de fixation cachés derrière les cadres, spécifiques au mur ou flanc.
+        portee=.230 if (x==-.24 and z==-4.32) else (.070289 if abs(x)>7 else .067)
+        fixe=d.lot("DecorJeu","Ornements")
+        with fixe.repere(x,y+hy,z,a):
+            fixe.bloc((0,0,-.105-portee/2),(.37,.37,portee+.012),NOIX,BOIS)
     t=d.lot("DecorJeu","Ornements")
     for j in range(9):
         for e in (-1,1):
@@ -194,7 +222,7 @@ def construit():
     for y,h,locs in [(0,H0,[(-4.85,-1.63),(3.98,-1.63),(5.48,-4.32),(4.32,-7.12),(-3.4,-7.12),(-2.8,-3.96)]),
              (H0,H,[(-5.3,-1.52),(-.55,-1.5),(4.58,-1.63),(5.8,-7.24),(-4.0,-7.3)])]:
         for x,z in locs:
-            h0=y+h-.66;d.serie("LanterneJeuH" if y else "LanterneJeuB",(x,h0,z),0,lanterne,.38,.46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
+            h0=y+h-.66;d.serie("LanterneJeuH" if y else "LanterneJeuB",(x,h0,z),0,lanterne,.38,.474 if y else .46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
     for y in (0,H0):
         for x in (-5.3,5.3):d.lumiere((x,y+2.10,-.62),"f5e2be",4.0,.95)
     stations=[("Seuil",0,-1.71,0),("Damier",-4.85,-2.76,0),("Ronde",3.98,-2.75,0),("Pions",5.48,-5.46,0),("Étal",4.32,-6.04,0),("Boîtes",7.05,-5.24,0),("Atelier",-1.90,-7.12,0),("Volée",-7.05,-5.40,0),
