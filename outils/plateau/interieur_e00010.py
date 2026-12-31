@@ -133,16 +133,19 @@ def cithare(m):
         m.boule((u*.56,.575,z+.031),(.012,.012,.014),DORURE,LAITON,8,4)
 
 def chevalet(m,mode):
-    # Support d'exposition oblique avec feutre, montants en A, sans chevauchement.
-    l=(.64,.52,.78)[mode%3]
-    for s in (-1,1):
-        m.poutre((s*l*.45,0,-.17),(s*l*.22,.79,-.08),.065,NOYER,BOIS)
-        m.poutre((s*l*.45,0,.19),(s*l*.22,.79,-.08),.065,ERABLE,BOIS)
-    m.bloc((0,.14,.12),(l,.09,.19),PRUNE,ÉTOFFE)
-    m.bloc((0,.77,-.08),(l*.43,.08,.09),ERABLE,BOIS)
-    for x in (-l*.31,l*.31):
-        m.taille_douce((x,.196,.183),(.08,.095,.07),PRUNE,ÉTOFFE,coupe=.015)
+    # Berceau vertical sur feutre, supports en périphérie du volume mesuré.
+    # Les instruments sont posés sur la surface y=.24 sans traverser les pieds
+    # ou le dossier; l'arrière et la petite butée avant matérialisent l'appui.
+    for side in (-1,1):
+        m.poutre((side*.46,0,-.33),(side*.46,.74,-.32),.055,NOYER,BOIS)
+        m.poutre((side*.46,0,.33),(side*.46,.74,-.32),.055,ERABLE,BOIS)
+    m.taille_douce((0,.19,0),(.91,.10,.65),PRUNE,ÉTOFFE,coupe=.023)
+    m.bloc((0,.66,-.32),(.89,.065,.060),ERABLE,BOIS)
+    m.taille_douce((0,.27,.325),(.90,.06,.044),NOYER,BOIS,coupe=.012)
+    for x in (-.43,.43):m.boule((x,.27,.33),(.020,.025,.018),DORURE,LAITON,8,4)
 
+def tapis_harpe(m):
+    m.taille_douce((0,.020,0),(.80,.035,.43),PRUNE,ÉTOFFE,coupe=.015)
 def presentoir(m,w=3.28):
     # Buffet bas à gradins, traverse incrustée, trois niches séparées.
     m.taille_douce((0,.47,0),(w,.94,.92),ERABLE,BOIS,coupe=.075)
@@ -154,21 +157,29 @@ def presentoir(m,w=3.28):
     m.taille_douce((0,.98,0),(w+.12,.14,1.05),NOYER,BOIS,coupe=.055)
     m.taille_douce((0,1.07,0),(w-.08,.035,.92),PRUNE,ÉTOFFE,coupe=.04)
 
-def etagere(m,w=3.28):
-    # Casier d'instruments haut et trois niches de tailles différentes.
-    m.bloc((0,1.32,-.37),(w,2.64,.09),NOYER,BOIS)
+def etagere(m,w=3.28,compact=False):
+    # La version haute a deux rangs. Le logis sous aisseliers emploie un buffet
+    # bas à un seul rang, même vocabulaire de menuiserie, pas d'instrument
+    # traversant une tablette ou une charpente.
+    haut=1.66 if compact else 2.64
+    top=1.60 if compact else 2.58
+    m.bloc((0,haut*.5,-.37),(w,haut,.09),NOYER,BOIS)
     for x in (-w*.5+.07,-w*.16,w*.15,w*.5-.07):
-        m.taille_douce((x,1.32,-.04),(.125,2.64,.71),ERABLE,BOIS,coupe=.022)
-        m.bloc((x,2.54,.35),(.163,.14,.065),DORURE,LAITON)
-    for y in (.16,1.43,2.58):
+        m.taille_douce((x,haut*.5,-.04),(.125,haut,.71),ERABLE,BOIS,coupe=.022)
+        m.bloc((x,top-.04,.35),(.163,.14,.065),DORURE,LAITON)
+    for y in ((.16,top) if compact else (.16,1.52,top)):
         m.taille_douce((0,y,0),(w,.09,.80),ERABLE,BOIS,coupe=.021)
         m.bloc((0,y+.031,.399),(w,.032,.028),DORURE,LAITON)
-    # linteau arqué, arcs en bois clair complémentaires des silhouettes des instruments.
     for i in range(3):
         x=(i-1)*w/3
         r=w/6-.10
-        m.courbe([(x+r*cos(a),2.59+r*.44*sin(a),.30) for a in (pi*j/16 for j in range(17))],.035,ACAJOU,BOIS,8,lisser=True)
-
+        m.courbe([(x+r*cos(a),top+.01+r*.44*sin(a),.30) for a in (pi*j/16 for j in range(17))],.035,ACAJOU,BOIS,8,lisser=True)
+    if compact:
+        for i in range(3):
+            x=(i-1)*w/3
+            m.taille_douce((x,top+.128,-.06),(.56,.165,.45),NOYER,BOIS,coupe=.035)
+            m.taille_douce((x,top+.216,-.06),(.59,.04,.47),ACAJOU,BOIS,coupe=.019)
+            m.boule((x,top+.13,.179),(.025,.022,.021),DORURE,LAITON,8,4)
 def établi(m,w=3.05):
     # Bois clair, traverse entre pieds courbes et étau de menuisier indépendant.
     for x in (-w*.38,w*.38):
@@ -279,17 +290,19 @@ def tabouret(m):
     m.couronne(0,.48,0,.28,.10,NOYER,BOIS,18)
     m.couronne(0,.543,0,.253,.046,PRUNE,ÉTOFFE,19)
 
-def ranger(d,x,z,y,w,a):
-    # banque de meubles répétée localement et instruments distincts par type.
+def ranger(d,x,z,y,w,a,compact=False):
     m=d.lot("GalerieLutherie","Instruments")
-    with place(d,m,x,z,y,w,.84,2.82,a):etagere(m,w)
-    for j in range(2):
-        for i,(nom,f,arg) in enumerate([("LuthP",luth,0),("VioleP",viole,0),("Cithare",cithare,None)]):
-            u=(i-1)*w/3
-            pos=(x+u*cos(a)-.050*sin(a),y+.235+j*1.30,z+u*sin(a)+.050*cos(a))
+    with place(d,m,x,z,y,w,.84,1.89 if compact else 2.82,a):etagere(m,w,compact)
+    rangs=[(.205,[("LuthP",luth,0,.0125),("VioleP",viole,0,.00466),("Cithare",cithare,None,.029)])]
+    if not compact:
+        # Les luths hauts ne passent pas sur la tablette supérieure.
+        rangs.append((1.565,[("Cithare",cithare,None,.029),("VioleP",viole,0,.00466),("Cithare",cithare,None,.029)]))
+    for debut,instruments in rangs:
+        for i,(nom,f,arg,appui) in enumerate(instruments):
+            u=(-.33*w+.035,-.005*w,.325*w-.035)[i]
+            pos=(x+u*cos(a)-.050*sin(a),y+debut-appui+.003,z+u*sin(a)+.050*cos(a))
             if arg is None:d.serie(nom,pos,a,f)
             else:d.serie(nom,pos,a,f,arg)
-
 def construit():
     d=Interieur(100010,"Atelier des Éclisses","Porte du luthier",SEUIL,DEHORS,ambiance="boutique",recul=2.53)
     d.plan.update(court="Luthier",superpose=True,largeur_entree=.97,largeur_sortie=.97,portee=3.5,accueil=1.63,regard=-.02,
@@ -337,16 +350,17 @@ def construit():
         for i in range(3):
             u=(i-1)*1.01
             with m.repere(u,1.09,-.02):chevalet(m,i)
-    d.serie("LuthG",(-4.96,1.31,-1.63),0,luth,1)
-    d.serie("VioleG",(-3.95,1.31,-1.63),.18,viole,1)
-    d.serie("Cithare",(-2.94,1.31,-1.63),-.15,cithare)
+    d.serie("LuthG",(-4.96,1.314,-1.745),0,luth,1)
+    d.serie("VioleG",(-3.95,1.324,-1.745),0,viole,1)
+    d.serie("Cithare",(-2.94,1.303,-1.745),0,cithare)
     with place(d,m,4.52,-2.13,0,3.36,1.10,1.09):
         presentoir(m)
-        for i in range(3):
+        with m.repere(-1.01,1.09,0):tapis_harpe(m)
+        for i in (1,2):
             with m.repere((i-1)*1.01,1.09,0):chevalet(m,1)
-    d.serie("HarpeSalle",(3.51,1.20,-2.13),.14,harpe)
-    d.serie("LuthP",(4.52,1.31,-2.13),-.16,luth,0)
-    d.serie("VioleP",(5.53,1.31,-2.13),.10,viole,0)
+    d.serie("HarpeSalle",(3.51,1.130,-2.13),.14,harpe)
+    d.serie("LuthP",(4.52,1.320,-2.105),0,luth,0)
+    d.serie("VioleP",(5.53,1.328,-2.105),0,viole,0)
     ranger(d,-7.40,-1.83,0,3.10,-pi/2)
     ranger(d,7.40,-4.45,0,3.23,pi/2)
     ranger(d,4.9,-10.51,0,3.28,0)
@@ -383,11 +397,11 @@ def construit():
     with place(d,h,4.55,-5.15,H2,.60,.60,.58):tabouret(h)
     with place(d,h,6.52,-2.48,H2,1.62,.86,.80):coffre_instrument(h)
     with place(d,h,6.38,-9.53,H2,1.62,.86,.80):coffre_instrument(h)
-    ranger(d,7.40,-5.75,H2,3.12,pi/2)
+    ranger(d,7.40,-5.75,H2,3.12,pi/2,compact=True)
     with place(d,h,-2.73,-2.24,H2,3.36,1.10,1.09):
         presentoir(h)
-        with h.repere(0,1.09,0):chevalet(h,2)
-    d.serie("HarpeSalle",(-2.73,H2+1.15,-2.24),0,harpe)
+        with h.repere(0,1.09,0):tapis_harpe(h)
+    d.serie("HarpeSalle",(-2.73,H2+1.130,-2.24),0,harpe)
     # Incrustation de parquet au seuil et panneaux sculptés.
     t=d.lot("OrnementsEclisses","Ornements")
     x,z=0,-2.44
