@@ -2206,6 +2206,15 @@ Dans cette nouvelle de lecteur, une excursion de pêche passe par une étendue �
 
 [Retour aux étages](#accès-par-étage)
 
+### F219 · Habitat boisé hors du centre de Selmburg
+
+**Variante** · イノウエ・ミウ · SAO IF, ep.48 · texte japonais<br>
+[Passage au 61ᵉ](https://syosetu.org/novel/225705/63.html)
+
+Lignes 55–61, 147, 161–200 et 214–227 : résidence de bois hors ville, second bâtiment au fond de la forêt, séjour et cuisine en retrait, chambre, pièce d'étude et véranda. L'auteur imagine séparément une salle de mariage d'allure cathédrale à Selmburg.<br>
+**Usage proposé** — comparer un habitat de villégiature périphérique et une activité centrale, sans déplacer la résidence d'Asuna.<br>
+**Limite** — fiction alternative, pas de distance, cap, trajet continu ni identité de même île. Ne pas importer le chalet 022, règle de zone sûre, nombre de maisons ou licence d'asset. [D24](../divergences.md#d24).
+
 ## Étage 062
 
 **[Fiche et passages de référence](../../etages/062.md)** · Aucun terrain propre repéré · connaissance du SAO initial 0 %

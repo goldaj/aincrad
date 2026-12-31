@@ -713,3 +713,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IF55GB** — [Gamebiz](https://gamebiz.jp/news/298936), reprise du communiqué IF55V ; deux montages spatiaux et une image promotionnelle examinés, plus vue 012 sur 4Gamer. [55](../../etages/055.md) ; aucun nouveau tracé. **2392 sources / 2208 URL**.
 
 **FRETURN76** — [SAO Return, ch. 29](https://syosetu.org/novel/10782/30.html), texte de lecteur directement lu. Forêt orientale du 76ᵉ distincte des cartes des jeux ; [F218](../cartes/lecteurs.md#étage-076), hors notes. **2393 sources / 2209 URL**.
+
+**FIF61HOUSE** — [SAO IF ep.48](https://syosetu.org/novel/225705/63.html), texte de lecteur directement lu ; [F219](../cartes/lecteurs.md#étage-061), habitat périphérique hors notes. **2394 sources / 2210 URL**.
