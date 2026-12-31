@@ -1,0 +1,1464 @@
+{
+  "entries": {
+    "e00012": {
+      "history": [
+        {
+          "nonce": "20d60fcd5cdc489d9e5a56e7f1c33023",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058317966
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
+      "status": "known_candidate"
+    },
+    "e00016": {
+      "history": [
+        {
+          "nonce": "2ab71b1cc12c4743b4a56d29037ca84e",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058386007
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
+      "status": "known_candidate"
+    },
+    "e00020": {
+      "history": [
+        {
+          "nonce": "2476d52603d64890833df582f9dfa330",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "565bcbee2de708839fc4f6ea8e6666b81fde605b",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058393628
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "565bcbee2de708839fc4f6ea8e6666b81fde605b",
+      "status": "known_candidate"
+    },
+    "e00021": {
+      "history": [
+        {
+          "nonce": "d3ade19c0e7f497f86e688dbccc9a35d",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058398826
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
+      "status": "known_candidate"
+    },
+    "e00026": {
+      "history": [
+        {
+          "nonce": "3fe2366c4df24f0799d6ce009444531b",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "fd8697c7ce1823f80f1209d697f00cca1dc38922",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058402932
+        },
+        {
+          "nonce": "3a6e420581a74c4eba1e34cf14ea330b",
+          "op": "seed_owner_confirmed",
+          "owner": "atelier-potions",
+          "pin": "fd8697c7ce1823f80f1209d697f00cca1dc38922",
+          "reason": "Coordinator verified direct author confirmation and exact remote pin before bootstrap; not QA validation",
+          "utc_ns": 1798721739747323500
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": "fd8697c7ce1823f80f1209d697f00cca1dc38922",
+      "status": "candidate"
+    },
+    "e00027": {
+      "history": [
+        {
+          "nonce": "03a6df0257b44a64ae8cc97092fa49c8",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058406778
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
+      "status": "known_candidate"
+    },
+    "e00028": {
+      "history": [
+        {
+          "nonce": "5366c73cc3e745c3b28e2b0caffb6207",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "6920e16ee9e047210a01f57b55ce982c2e28f514",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058428891
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "6920e16ee9e047210a01f57b55ce982c2e28f514",
+      "status": "known_candidate"
+    },
+    "e00029": {
+      "history": [
+        {
+          "nonce": "696f93f2fe364932ae363d25099b93df",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058434509
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
+      "status": "known_candidate"
+    },
+    "e00031": {
+      "history": [
+        {
+          "nonce": "a70724d75ae346d5aa2169c69d386def",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058439967
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
+      "status": "known_candidate"
+    },
+    "e00032": {
+      "history": [
+        {
+          "nonce": "5aaa35bc714840ecbb8f7f9e6c58fb0a",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058498735
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
+      "status": "known_candidate"
+    },
+    "e00033": {
+      "history": [
+        {
+          "nonce": "b5eb4c4da73d4f85bbca237c36471b35",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "68a631650e118650940edd99e39ef3659b771338",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058502771
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "68a631650e118650940edd99e39ef3659b771338",
+      "status": "known_candidate"
+    },
+    "e00035": {
+      "history": [
+        {
+          "nonce": "b3314c7a6271442397475d548f861b58",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "b675cab03382591d6df4c4cdb02dd403ef390624",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058506516
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "b675cab03382591d6df4c4cdb02dd403ef390624",
+      "status": "known_candidate"
+    },
+    "e00036": {
+      "history": [
+        {
+          "nonce": "291f3d799c9f4eec9537f1005f9160c2",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058509941
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
+      "status": "known_candidate"
+    },
+    "e00037": {
+      "history": [
+        {
+          "nonce": "f12c381cd0264df584bf1c5b64fb8894",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058513236
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
+      "status": "known_candidate"
+    },
+    "e00040": {
+      "history": [
+        {
+          "nonce": "d63632c6b8e647eca53b73542b9c0eba",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "5458f45e45a4de0aad1ae8c97e2ad8a2233da22e",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058515930
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "5458f45e45a4de0aad1ae8c97e2ad8a2233da22e",
+      "status": "known_candidate"
+    },
+    "e00041": {
+      "history": [
+        {
+          "nonce": "55e6ca81c6bb4268aa559baac028eb2f",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058518925
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
+      "status": "known_candidate"
+    },
+    "e00042": {
+      "history": [
+        {
+          "nonce": "f3578e67ffa54984ab7c0dd40401073c",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "ac399a129be7faa7f88cf5b64d0cf81ee58e7cca",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058521769
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "ac399a129be7faa7f88cf5b64d0cf81ee58e7cca",
+      "status": "known_candidate"
+    },
+    "e00043": {
+      "history": [
+        {
+          "nonce": "63b4d896b1014f29ad4cebe97fd77a58",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058525024
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
+      "status": "known_candidate"
+    },
+    "e00044": {
+      "history": [
+        {
+          "nonce": "ddb0f9b239fb4e9cb98def0072869201",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058527908
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
+      "status": "known_candidate"
+    },
+    "e00045": {
+      "history": [
+        {
+          "nonce": "55313ed5661647a2b69af5f8e3da8c29",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "cc069f61fd8bdde5b040585e35202dd15eb2891d",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058530902
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "cc069f61fd8bdde5b040585e35202dd15eb2891d",
+      "status": "known_candidate"
+    },
+    "e00046": {
+      "history": [
+        {
+          "nonce": "21fc1073715547c7a0ab2b2bf981785b",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058533737
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
+      "status": "known_candidate"
+    },
+    "e00047": {
+      "history": [
+        {
+          "nonce": "6fa1151b1926450eac7067048be78ac8",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "df5da2f941e85b37108beb397624ace1185117f2",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058537021
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "df5da2f941e85b37108beb397624ace1185117f2",
+      "status": "known_candidate"
+    },
+    "e00049": {
+      "history": [
+        {
+          "nonce": "38010287b3834a48aada4ac0558846ea",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "bab200201a34461511af8558ed7b951f0bc3ca40",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058541348
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "bab200201a34461511af8558ed7b951f0bc3ca40",
+      "status": "known_candidate"
+    },
+    "e00050": {
+      "history": [
+        {
+          "nonce": "0c3f9b4e864c4c659a64c5a982a6f493",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "855b269bdadf68f9504dd40e0736fb11142e8767",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058544653
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "855b269bdadf68f9504dd40e0736fb11142e8767",
+      "status": "known_candidate"
+    },
+    "e00053": {
+      "history": [
+        {
+          "nonce": "a7c7f6152502479bbc8113cf321be653",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "09cdd1dd6c4e1de748922c4297be130ffe321a57",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058547848
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "09cdd1dd6c4e1de748922c4297be130ffe321a57",
+      "status": "known_candidate"
+    },
+    "e00057": {
+      "history": [
+        {
+          "nonce": "ad1a295c182e481f8b762bbce2cb1583",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "4567a608134b4827941afd1419aa8fa73f290482",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058550882
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "4567a608134b4827941afd1419aa8fa73f290482",
+      "status": "known_candidate"
+    },
+    "e00058": {
+      "history": [
+        {
+          "nonce": "419f16b0675649fe849fcd9f884e8d50",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "d90bb1e080e66dd6e23f8133f6a2723fea5bbed1",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058553967
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "d90bb1e080e66dd6e23f8133f6a2723fea5bbed1",
+      "status": "known_candidate"
+    },
+    "e00059": {
+      "history": [
+        {
+          "nonce": "15698c2e3e844d5ea45941c9c39cb14e",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "92c4b5353e9e0b339570ff4e532a66856d51d626",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058556981
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "92c4b5353e9e0b339570ff4e532a66856d51d626",
+      "status": "known_candidate"
+    },
+    "e00062": {
+      "history": [
+        {
+          "nonce": "500943087b434f80a58ba27542f898f0",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "971949e566f266df0b182ba739447402813e1748",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058559865
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "971949e566f266df0b182ba739447402813e1748",
+      "status": "known_candidate"
+    },
+    "e00063": {
+      "history": [
+        {
+          "nonce": "c4547b639564414ea574fbdd90109610",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058562609
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
+      "status": "known_candidate"
+    },
+    "e00064": {
+      "history": [
+        {
+          "nonce": "38f73291959c4e30a4b8629b06a021b1",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058565854
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
+      "status": "known_candidate"
+    },
+    "e00065": {
+      "history": [
+        {
+          "nonce": "204b14ddd99e488b98a77f64af3174b9",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "ad81c9cf2f338a3b44f1a597366a92eed45c9e43",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058568598
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "ad81c9cf2f338a3b44f1a597366a92eed45c9e43",
+      "status": "known_candidate"
+    },
+    "e00067": {
+      "history": [
+        {
+          "nonce": "0eb9625ad3984310ae06a7e74e12c7c2",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "470471df0f810156d085f11b2a48f9bc50a638af",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058571252
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "470471df0f810156d085f11b2a48f9bc50a638af",
+      "status": "known_candidate"
+    },
+    "e00068": {
+      "history": [
+        {
+          "nonce": "cc99f0dae2d64bdd89c0a4859d535568",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "8bbe7fd4aae28fad7e662d4125ac7cbe2ca206ff",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058574086
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "8bbe7fd4aae28fad7e662d4125ac7cbe2ca206ff",
+      "status": "known_candidate"
+    },
+    "e00070": {
+      "history": [
+        {
+          "nonce": "691fffbf67b24ce9ab6a46b0085603bc",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058577111
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
+      "status": "known_candidate"
+    },
+    "e00072": {
+      "history": [
+        {
+          "nonce": "f93f7f39f15441429f9d7559c73ca2c5",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "c9728a81ba0cca945a914a807591f1a8d63d9a71",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058580095
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "c9728a81ba0cca945a914a807591f1a8d63d9a71",
+      "status": "known_candidate"
+    },
+    "e00074": {
+      "history": [
+        {
+          "nonce": "0737ed9ef35b4a02a87537721b584ba4",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058582759
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
+      "status": "known_candidate"
+    },
+    "e00077": {
+      "history": [
+        {
+          "nonce": "6c5adf17c9234896936d56c571b6ca69",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "b49745b81f3652be65884a9f6226e699b9df5496",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058585704
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "b49745b81f3652be65884a9f6226e699b9df5496",
+      "status": "known_candidate"
+    },
+    "e00079": {
+      "history": [
+        {
+          "nonce": "28ea708cfac347edbad767b6077d490c",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058588548
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
+      "status": "known_candidate"
+    },
+    "e00082": {
+      "history": [
+        {
+          "nonce": "f053e2aea2ac4d68af1f4964971432fe",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "9cd17734a319f88834c2e1ade600e00e0028d35d",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058591532
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "9cd17734a319f88834c2e1ade600e00e0028d35d",
+      "status": "known_candidate"
+    },
+    "e00084": {
+      "history": [
+        {
+          "nonce": "3c23b665b7a24f6b8f543f200e2470e2",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058594377
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
+      "status": "known_candidate"
+    },
+    "e00087": {
+      "history": [
+        {
+          "nonce": "1d78e264878c4a5cbba3ae328d3c1be6",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "c541cf4e42730c5763239cb16e2edf890df45f48",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058597061
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "c541cf4e42730c5763239cb16e2edf890df45f48",
+      "status": "known_candidate"
+    },
+    "e00089": {
+      "history": [
+        {
+          "nonce": "880a0bd80f084a2693c488f60ea561a1",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "3fcf58e780dfd53f947445ad146882f03629b3a9",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058600215
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "3fcf58e780dfd53f947445ad146882f03629b3a9",
+      "status": "known_candidate"
+    },
+    "e00090": {
+      "history": [
+        {
+          "nonce": "d0ff0afbdfa24818ae3828b638fcee15",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "94a80eca8aa04638ef945cbfa9809d0cde0fbb2d",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058604201
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "94a80eca8aa04638ef945cbfa9809d0cde0fbb2d",
+      "status": "known_candidate"
+    },
+    "e00092": {
+      "history": [
+        {
+          "nonce": "88e4d0fc1fe84b95aa0162427e82d85f",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "b156f2d4953c40cb5359a3efcf149568f98b222a",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058607556
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "b156f2d4953c40cb5359a3efcf149568f98b222a",
+      "status": "known_candidate"
+    },
+    "e00094": {
+      "history": [
+        {
+          "nonce": "b74f99c4b23646159e0b7a8f6ef0fc84",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "3028c9fc7f875cf68a5466294cf14f4f374d95d9",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058610420
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "3028c9fc7f875cf68a5466294cf14f4f374d95d9",
+      "status": "known_candidate"
+    },
+    "e00096": {
+      "history": [
+        {
+          "nonce": "64f6ee7b0b4346a58c791f9a4f4696eb",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "547c62d50b91fd09497107287ed32b9d67adc037",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058613154
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "547c62d50b91fd09497107287ed32b9d67adc037",
+      "status": "known_candidate"
+    },
+    "e00097": {
+      "history": [
+        {
+          "nonce": "80411fc63e1b46b3a9e34e439a670cf1",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "5af6d618c4a12c884df5d67345fffb24d06531e7",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058616199
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "5af6d618c4a12c884df5d67345fffb24d06531e7",
+      "status": "known_candidate"
+    },
+    "e00101": {
+      "history": [
+        {
+          "nonce": "b6f4d1ec20e448f799e3d9baa39d0979",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "11ac5ebc6aa476073c5a4f9118a7f96b9249c66b",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058621267
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "11ac5ebc6aa476073c5a4f9118a7f96b9249c66b",
+      "status": "known_candidate"
+    },
+    "e00104": {
+      "history": [
+        {
+          "nonce": "74272058670d45899632d93adcbd1fdd",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "02787e7758b30af0e93d8cdafb50f6caf53161a6",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058624832
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "02787e7758b30af0e93d8cdafb50f6caf53161a6",
+      "status": "known_candidate"
+    },
+    "e00107": {
+      "history": [
+        {
+          "nonce": "968a1c2dc187406d83e7cf0000b1492a",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "098a1e29a93180e3c94555bef5553eb05c1a0c14",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058627936
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "098a1e29a93180e3c94555bef5553eb05c1a0c14",
+      "status": "known_candidate"
+    },
+    "e00108": {
+      "history": [
+        {
+          "nonce": "492db6d3ab2e47e18f30d9ace91ec0da",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "db747b2c6b7fbf43bbc992bb4feb5c095a94f654",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058630701
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "db747b2c6b7fbf43bbc992bb4feb5c095a94f654",
+      "status": "known_candidate"
+    },
+    "e00110": {
+      "history": [
+        {
+          "nonce": "914857d07d974d0c987947fd3e3351c3",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "9b94afa911c5e4d6360923a223b4b54254718cd1",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058634406
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "9b94afa911c5e4d6360923a223b4b54254718cd1",
+      "status": "known_candidate"
+    },
+    "e00112": {
+      "history": [
+        {
+          "nonce": "a75c2481eea440fcb592f47bc84b621d",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "4469cbeeb72bb3538d5996dbe39c1b69fba36f30",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058637210
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "4469cbeeb72bb3538d5996dbe39c1b69fba36f30",
+      "status": "known_candidate"
+    },
+    "e00113": {
+      "history": [
+        {
+          "nonce": "67fdf1929e2a451ba876890da8b7fdc6",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "8f225368b15a710f32d94797baba79e513b98eb9",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058640155
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "8f225368b15a710f32d94797baba79e513b98eb9",
+      "status": "known_candidate"
+    },
+    "e00117": {
+      "history": [
+        {
+          "nonce": "4ff81fdef177480692fe4b61c5a5ae83",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "278e6b8c592af8431163f0049bcc41e5223bbeb9",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058642979
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "278e6b8c592af8431163f0049bcc41e5223bbeb9",
+      "status": "known_candidate"
+    },
+    "e00118": {
+      "history": [
+        {
+          "nonce": "fd790b09744c4c61a756698b5c268edc",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "0dc72d9e1ed16370612fea922ec0e9b6a55b0439",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058645683
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "0dc72d9e1ed16370612fea922ec0e9b6a55b0439",
+      "status": "known_candidate"
+    },
+    "e00122": {
+      "history": [
+        {
+          "nonce": "3d864c0ae8e344a5ad35bb9b24b0fb7d",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "9dd524cdf25ea25e59b63658f1d1818cafcc5996",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058648537
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "9dd524cdf25ea25e59b63658f1d1818cafcc5996",
+      "status": "known_candidate"
+    },
+    "e00124": {
+      "history": [
+        {
+          "nonce": "b7095fa891f7461cbcf33ca28033d939",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "427e863666f4205961be12e8bd27dc9e26712313",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058651281
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "427e863666f4205961be12e8bd27dc9e26712313",
+      "status": "known_candidate"
+    },
+    "e00127": {
+      "history": [
+        {
+          "nonce": "1fdeb06bca3748e48ffbac493479929e",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "56837f72366ace88f693774afe17cfbe58901e88",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058654426
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "56837f72366ace88f693774afe17cfbe58901e88",
+      "status": "known_candidate"
+    },
+    "e00129": {
+      "history": [
+        {
+          "nonce": "73a4686548574d54bd05bd9311bff4b3",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "aa065c837a23073aba2aa6b082c98a36441158e7",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058657360
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "aa065c837a23073aba2aa6b082c98a36441158e7",
+      "status": "known_candidate"
+    },
+    "e00132": {
+      "history": [
+        {
+          "nonce": "5faa7faa98ea4f598a9895acbacfb039",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "d2d2363114aad5792068e40e762ae33f0431f995",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058660214
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "d2d2363114aad5792068e40e762ae33f0431f995",
+      "status": "known_candidate"
+    },
+    "e00133": {
+      "history": [
+        {
+          "nonce": "d49a4f8995794a68bd45841f8c3ff7f8",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "3c236b80db1832bd9b39ababe7dfa8d96b8d0267",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058662999
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "3c236b80db1832bd9b39ababe7dfa8d96b8d0267",
+      "status": "known_candidate"
+    },
+    "e00135": {
+      "history": [
+        {
+          "nonce": "caebd3f5d592469ba94a479dab215698",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "2cb5d8f12e94b918d03ca79d58aa58c0359ac739",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058665973
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "2cb5d8f12e94b918d03ca79d58aa58c0359ac739",
+      "status": "known_candidate"
+    },
+    "e00137": {
+      "history": [
+        {
+          "nonce": "3a0c8426c6b643ef86024f67174822bf",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "70b142143235d526de42a13d9b5f01ae30744a52",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058668867
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "70b142143235d526de42a13d9b5f01ae30744a52",
+      "status": "known_candidate"
+    },
+    "e00139": {
+      "history": [
+        {
+          "nonce": "6644182b55534953b7466fbba78f50d5",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "8658393c5d47a21c57b17a0b8299a0c68920fed6",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058671561
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "8658393c5d47a21c57b17a0b8299a0c68920fed6",
+      "status": "known_candidate"
+    },
+    "e00142": {
+      "history": [
+        {
+          "nonce": "3fbc13186d094f969bcb3c45f72f4391",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "3b93fb1eeefb65a886e17b479a76220a95ed6120",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058674646
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "3b93fb1eeefb65a886e17b479a76220a95ed6120",
+      "status": "known_candidate"
+    },
+    "e00144": {
+      "history": [
+        {
+          "nonce": "b36bc8e84b1c4f209dab9866d6051595",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "4f24397a96698f838162ed0f912fb3234939e964",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058677510
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "4f24397a96698f838162ed0f912fb3234939e964",
+      "status": "known_candidate"
+    },
+    "e00145": {
+      "history": [
+        {
+          "nonce": "80d01bf5466c4e728702d6317e30494f",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "a58b60dc394e53b330f56255395e03c1d1c962cd",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058680144
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "a58b60dc394e53b330f56255395e03c1d1c962cd",
+      "status": "known_candidate"
+    },
+    "e00147": {
+      "history": [
+        {
+          "nonce": "d8140676d0b34a67b4a972af455accd6",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "603eaef1f73b0b0d8bb566948eecbba40129e97c",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058682638
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "603eaef1f73b0b0d8bb566948eecbba40129e97c",
+      "status": "known_candidate"
+    },
+    "e00151": {
+      "history": [
+        {
+          "nonce": "013be8f8a5e64b4c85e507a3ea3db3d0",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "f900c2078bfbc57822f5a493850acff42adfee3f",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058685342
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "f900c2078bfbc57822f5a493850acff42adfee3f",
+      "status": "known_candidate"
+    },
+    "e00152": {
+      "history": [
+        {
+          "nonce": "64854dbba7c649f0a3c7209f6a40ffb6",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "4556f501ea586db192a502597ae8b0f794067e75",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058687795
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "4556f501ea586db192a502597ae8b0f794067e75",
+      "status": "known_candidate"
+    },
+    "e00153": {
+      "history": [
+        {
+          "nonce": "63ffabccf0bc424b8aca1bbd059393c8",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "6b7238921c538d39f6075a99078387f893904051",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058690249
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "6b7238921c538d39f6075a99078387f893904051",
+      "status": "known_candidate"
+    },
+    "e00157": {
+      "history": [
+        {
+          "nonce": "1d0bcbc752aa492a87b5f1609ff1c286",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "4a4e184fcc6dd7751b7666147a47d1c3a3872818",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058692973
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "4a4e184fcc6dd7751b7666147a47d1c3a3872818",
+      "status": "known_candidate"
+    },
+    "e00160": {
+      "history": [
+        {
+          "nonce": "e50914e506f445de9e4d7ead10d1b85b",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "9464fc9d8eb735d6fffc8be578894404c7998387",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058695737
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "9464fc9d8eb735d6fffc8be578894404c7998387",
+      "status": "known_candidate"
+    },
+    "e00162": {
+      "history": [
+        {
+          "nonce": "3d2ebaf77fa041f393e223ec7a6e00d9",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "1e3af171e23c7d2eae648c635a3d1dae26525162",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058698912
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "1e3af171e23c7d2eae648c635a3d1dae26525162",
+      "status": "known_candidate"
+    },
+    "e00167": {
+      "history": [
+        {
+          "nonce": "4cb01b71e8314b10ace0ef46cbb3e37d",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Dry-run confirmed active non-published address",
+          "utc_ns": 1798721658058766292
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e00186": {
+      "history": [
+        {
+          "nonce": "8225946981d440d4a27fb962f00614d3",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "cbefebc4e35c0dde8ffedf4d2893be7d0e672dd1",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058701766
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "cbefebc4e35c0dde8ffedf4d2893be7d0e672dd1",
+      "status": "known_candidate"
+    },
+    "e00197": {
+      "history": [
+        {
+          "nonce": "9c1230819325403395bf1e7d5c0c3f7a",
+          "op": "seed",
+          "owner": "maison-residentielle",
+          "pin": "f5143bed5fd8f5046cd9c205374e7cac8b7325af",
+          "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
+          "utc_ns": 1798721658058706994
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": "f5143bed5fd8f5046cd9c205374e7cac8b7325af",
+      "status": "candidate"
+    },
+    "e00224": {
+      "history": [
+        {
+          "nonce": "60dcad3dd1c841b8adb0bf56fe238a08",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "07a92422701e95bdb0665893a47eb9d664dd67a1",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058710629
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "07a92422701e95bdb0665893a47eb9d664dd67a1",
+      "status": "known_candidate"
+    },
+    "e00283": {
+      "history": [
+        {
+          "nonce": "b61988a932584eb5b0d5156e4cf969c5",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "157f81d5d0edf6c5650ace9710acd120ae09621b",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058713684
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "157f81d5d0edf6c5650ace9710acd120ae09621b",
+      "status": "known_candidate"
+    },
+    "e00319": {
+      "history": [
+        {
+          "nonce": "fd490afd509047dd976d979fd64db2ac",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "32ec09dfaf634ac9dc8068bc7e0723273af01daf",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058716578
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "32ec09dfaf634ac9dc8068bc7e0723273af01daf",
+      "status": "known_candidate"
+    },
+    "e00391": {
+      "history": [
+        {
+          "nonce": "3b1117e828c54668b6ca81bd46e1ecc6",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "62a2b9824fd2383d1d5e854c60fe1c7797ca2e98",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058719603
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "62a2b9824fd2383d1d5e854c60fe1c7797ca2e98",
+      "status": "known_candidate"
+    },
+    "e00404": {
+      "history": [
+        {
+          "nonce": "5b24644a8bec4f079bedfbc46d3e28a5",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "06bacd2dcd06c25aac87c192e405a706b17959c4",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058722467
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "06bacd2dcd06c25aac87c192e405a706b17959c4",
+      "status": "known_candidate"
+    },
+    "e00433": {
+      "history": [
+        {
+          "nonce": "057666adc32f47cc926733e70c0ddaf5",
+          "op": "seed",
+          "owner": "atelier-artisan",
+          "pin": "289c2de74a0c85d6e18736863db5b922a2c70e58",
+          "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
+          "utc_ns": 1798721658058725962
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": "289c2de74a0c85d6e18736863db5b922a2c70e58",
+      "status": "candidate"
+    },
+    "e00476": {
+      "history": [
+        {
+          "nonce": "f1bd3b5318bb43b9b50c3d056a16081a",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "8454f11bfdbabdde5884b96c4354d4aea443a5e1",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058729287
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "8454f11bfdbabdde5884b96c4354d4aea443a5e1",
+      "status": "known_candidate"
+    },
+    "e00537": {
+      "history": [
+        {
+          "nonce": "648aa8416c384804b6e6392470c2e721",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "a5b1f2c6dc0ee8b36af986de7df7715a8da8cfc4",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058731701
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "a5b1f2c6dc0ee8b36af986de7df7715a8da8cfc4",
+      "status": "known_candidate"
+    },
+    "e00651": {
+      "history": [
+        {
+          "nonce": "a91a71a11c014fdc9f62b8add74f5d12",
+          "op": "seed",
+          "owner": "architecture-interieurs",
+          "pin": "d61a8c911f206d9a45dd35eacf8f6c1e2237658a",
+          "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
+          "utc_ns": 1798721658058735867
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": "d61a8c911f206d9a45dd35eacf8f6c1e2237658a",
+      "status": "candidate"
+    },
+    "e00827": {
+      "history": [
+        {
+          "nonce": "a07f15b93efa46b0a3043e6367a9bc68",
+          "op": "seed",
+          "owner": "maison-residentielle",
+          "pin": "493b87ca253790cc49e77307961d327a7b1960d6",
+          "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
+          "utc_ns": 1798721658058738801
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": "493b87ca253790cc49e77307961d327a7b1960d6",
+      "status": "candidate"
+    },
+    "e00919": {
+      "history": [
+        {
+          "nonce": "b384f4dde79b43e3a9624b1fb852d784",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Dry-run confirmed active non-published address",
+          "utc_ns": 1798721658058760153
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e01624": {
+      "history": [
+        {
+          "nonce": "41a69e20a43e400f85a13d93ebf4dfb2",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "6561e774237b762833becbc4a89e275718132fb8",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058741595
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "6561e774237b762833becbc4a89e275718132fb8",
+      "status": "known_candidate"
+    },
+    "e01668": {
+      "history": [
+        {
+          "nonce": "552f270ba94343cabcb4af5aec146539",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Dry-run confirmed active non-published address",
+          "utc_ns": 1798721658058763338
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03468": {
+      "history": [
+        {
+          "nonce": "c4da85eccde44363984cc86f8ffe9928",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "340f8b3aacb21788250c76c7bd8e23993a04f9d3",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058744059
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "340f8b3aacb21788250c76c7bd8e23993a04f9d3",
+      "status": "known_candidate"
+    },
+    "l0001": {
+      "history": [
+        {
+          "nonce": "6d31a0fe8b2e425eb4c8d7e89b2a65df",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "97b725a0baaa5423278236a876e2a9c4d7819736",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058747023
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "97b725a0baaa5423278236a876e2a9c4d7819736",
+      "status": "known_candidate"
+    },
+    "l0002": {
+      "history": [
+        {
+          "nonce": "3859a72d84014114a98076241796715f",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "22bc9e84bd50c2cdad6d91b3157e4bedeae1201d",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058749667
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "22bc9e84bd50c2cdad6d91b3157e4bedeae1201d",
+      "status": "known_candidate"
+    },
+    "l0003": {
+      "history": [
+        {
+          "nonce": "5a70f0d6c04e48d482d0163cce6380c0",
+          "op": "seed",
+          "owner": "unassigned",
+          "pin": "c009d4188fed3a215cb07711c9e01cd2839f1237",
+          "reason": "Dry-run observed published candidate, not QA validation",
+          "utc_ns": 1798721658058752531
+        }
+      ],
+      "owner": "unassigned",
+      "pin": "c009d4188fed3a215cb07711c9e01cd2839f1237",
+      "status": "known_candidate"
+    },
+    "r0000": {
+      "history": [
+        {
+          "nonce": "0bb23470daa84712ac75e16ac27f6adb",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Dry-run confirmed active non-published address",
+          "utc_ns": 1798721658058770378
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    }
+  },
+  "schema": "aincrad.reservations/1"
+}
