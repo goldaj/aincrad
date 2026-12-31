@@ -1264,11 +1264,19 @@
           "owner": "maison-residentielle",
           "reason": "Maison du premier soir: foyer en cours d installation, caisses de transport ouvertes, linge et vaisselle deballes, tapis roule, etagere en montage et table de premiere soiree; fiction domestique sans boutique.",
           "utc_ns": 1798727414372799800
+        },
+        {
+          "nonce": "d777d121d7a249b3a5551fa36c4dc2cd",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "1800c906ecaa08d95d3fc2efcc16dc1ec202b623",
+          "reason": "V4 exact candidate installation originale; 94 interlots stricts zero, capsule 28 views/17 stations, corrected coplanars, native pending",
+          "utc_ns": 1798728000172681100
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "1800c906ecaa08d95d3fc2efcc16dc1ec202b623",
+      "status": "candidate"
     },
     "e00189": {
       "history": [
