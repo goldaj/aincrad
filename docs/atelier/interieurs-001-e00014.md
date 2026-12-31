@@ -1,0 +1,9 @@
+# E00014 — Logis communautaire des trois cheminées (invention du jeu)
+
+**Protocole avant fabrication.** Coque Cite1 de la ville de départ, porte E00014. Dimensions 20,310 × 12,597 m, rez 3,696 m et deux niveaux de 3,076 m. Seuil monde (2680,330475159,1188,764345703), normale (0,320778293,-0,947154310), ID 100014. Conservation de la façade. Intérieur isolé, sans vue extérieure inventée.
+
+Usage : cohabitation de plusieurs familles de voyageurs, cuisine commune et foyer de conversation, chambres individuelles où les visiteurs séjournent, non auberge commerciale (pas de comptoir, enseigne ni service). Répartition en grandes zones claires et circulation centrale ; pièces collectives au rez ; chambres et linge en hauteur ; deux escaliers distincts. Palette chaux, pin miel, olive et bleu-gris, linge ivoire en tons irréguliers. Meubles originaux notamment table à gradins des convives, fourneau à trois bouches, lit à joues gravées, banc d’angle, garde-manger suspendu, jeux de table et coffres à motifs. Éviter alignement excessif, traversée des oreillers/têtes ou rideaux, clairs-obscurs excessifs. Les dimensions des ouvertures suivent la coque mais choisir vitrage nu et rideaux selon l’aménagement.
+
+Critères de refus : incohérence d’emprise ou niveaux, géométrie invalide, mobilier peu distinct, fenêtre ou cloison traversée, circulation mécanique bloquée. Précontrôles : export Blender, sondes natives portes et volées, analyse de parcours et stations, sommets GLB près des baies, surface et confidentialité source. Le passage E aller-retour, les appuis, et la qualité artistique doivent être revus dans Godot par intégration avant main. Ne pas confondre contrôle mathématique et rendu.
+
+Référence technique officielle : Godot Using 3D transforms, https://docs.godotengine.org/en/stable/tutorials/3d/using_transforms.html ; conserver le repère homogène d’atelier (avant +Z local, seuil 0, pénétration -Z, Basis(Vector3.UP,-pose[3])).
