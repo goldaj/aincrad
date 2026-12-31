@@ -1320,3 +1320,7 @@ Adresse originale 100109, intérieur non canonique, carte indépendante, accès 
 ### Logis des trois cheminées (E00014) — 31 décembre 2026
 
 Adresse originale 100014, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00014.md) et [recette finale](essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026).
+
+### Les trois terres d’aromates (E00728) — 31 décembre 2026
+
+Adresse originale 100728, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00728.md) et [recette finale](essais.md#les-trois-terres-daromates-e00728--contrôle-final-du-31-décembre-2026).

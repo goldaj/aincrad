@@ -2792,3 +2792,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00109** — [Recette finale](../plateau/essais.md#foyer-des-chemins-de-traverse-e00109--contrôle-final-du-31-décembre-2026) : 783/783, 48 nouvelles vues, 366.08 m à pied et régression E00120 182/182. Revue indépendante favorable.
 
 - **Assistant · E00014** — [Recette finale](../plateau/essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026) : 780/780, 52 nouvelles vues, 413.99 m à pied et régression E00109 224/224. Revue indépendante favorable.
+
+- **Assistant · E00728** — [Recette finale](../plateau/essais.md#les-trois-terres-daromates-e00728--contrôle-final-du-31-décembre-2026) : 543/543, 60 nouvelles vues, 136.80 m à pied et régression E00014 216/216. Revue indépendante favorable.

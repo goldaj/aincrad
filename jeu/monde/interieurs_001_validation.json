@@ -279,6 +279,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "dc11c1f485dc2f40a0f4c1e3d2cf38f9b74739600da01b5c6990811f1e53b73b"
+    },
+    "E00728": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00728.glb": "1e6f226d551b2e040a4ef827eb427ef29d7892f6f61174900605b1a0e8dedbbe"
+      },
+      "preuve": "docs/plateau/essais.md#les-trois-terres-daromates-e00728--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "06fa6553e3c66eef7b22dac3317054e39ea83b3bbea82feb0b85700fa210b0a4"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
