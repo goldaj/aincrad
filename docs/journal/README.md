@@ -2505,3 +2505,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Relecture PDF V5** — [p. 65–72](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-6572), six pages textuelles et deux planches, 72/204. Place et sortie du 074, cinq mètres entre personnages non cote, lumière du bois, talus et arbuste confirmés. **724 PDF locales avant F9**, aucune image supplémentaire.
 
 - **31 décembre 2026 · Romans ultérieurs — F9** — [p. 1–8](../sources/retours.md#début-de-la-relecture-séquentielle-du-pdf-f9--pages-18), 8/376 ; carte liminaire de Rulid et illustrations attribuées à l'Underworld ou monde réel, aucune transposition. **732 PDF locales cumulées ;16 112 éléments ODT**. Aucun média, cote, tracé, note, choix ou modèle modifié.
+
+- **31 décembre 2026 · Animation** — [AJ07 15:31–16:17](../visuel/07.md#contre-lecture-de-la-forge--31-décembre-2026), 24 instants dont19 nouveaux ; sous-face boisée du plafond de l'atelier 048, une image privée intégrée au constat. **4 571 examens locaux (3 441 réguliers +1 130 ciblés),348 images privées.** Aucun tracé, cote, note, choix ou modèle modifié. Audio non lu.
