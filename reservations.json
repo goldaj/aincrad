@@ -950,10 +950,18 @@
           "pin": "36fe10c78bcf5dd3e7ce4519cdce1660c076f2fa",
           "reason": "V3 historique raccords physiques mesures, 45/52 lots et route exacts, reexport exact, double preuve independante favorable (numerique et 12 paires CPU labels aveugles), native obligatoire",
           "utc_ns": 1798749276659076000
+        },
+        {
+          "nonce": "eb1b918f42cb4e028ad62f3c95248bbc",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "6aaddc07d40d158604a2ff02b043caffe5a7fb93",
+          "reason": "Revision V4b ciblee de cinq rideaux E44, autorisation coordinateur et delegation technique owner; plan intact; QA native a refaire.",
+          "utc_ns": 1798759460421513400
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "36fe10c78bcf5dd3e7ce4519cdce1660c076f2fa",
+      "pin": "6aaddc07d40d158604a2ff02b043caffe5a7fb93",
       "status": "candidate"
     },
     "e00045": {
