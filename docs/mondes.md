@@ -119,3 +119,5 @@ La carte de F9 p. 6 indique le voisinage de Rulid et la direction de Zakkaria. C
 
 
 **Les cercles de Ruis na Ríg ne cotent pas le chalet originel.** [S24JPSONY · aperçu Sony](https://ebookstore.sony.jp/title/10237006/id/LT000129925001067508/), carte liminaire et §2 : village entièrement distinct dans Unital Ring, enceinte circulaire ~60 m, cour ~15 m / ~180 m², maison transférée à une position d'environ 25 km au-delà du départ des transférés ALO. Aucun périmètre ni trajet de l'ancien 022 n'en découle. Le souvenir de §1, en revanche, porte explicitement sur le premier SAO (tour 001 et fauteuil 022). [Dossier](sources/retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026).
+
+**Le jardin scolaire, le café et le chalet de Nagano sont terrestres.** T4 §2260–2261, 2350–2353, 2330 et 2395 : aucun transfert spatial au château. §2251 (cloche 001), §2299 (repas 074), §2391 (ambiance Algade) sont des rappels localisés ou comparatifs, pas une visite dans l'ancien SAO. [Lecture §2201–2400](sources/retours.md#relecture-séquentielle-du-témoin-t4--22012400).

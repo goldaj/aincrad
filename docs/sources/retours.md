@@ -220,3 +220,14 @@ Les 200 éléments non vides suivants ont été effectivement relus le 30 décem
 - **Unital Ring uniquement :** la carte liminaire, attribuée à Kawahara Reki, indique un village créé autour de la maison en rondins après la conversion. Son enceinte circulaire est de l'ordre de 60 m de diamètre ; quatre secteurs cardinaux, voies radiales repérées comme des heures, anneau intérieur et périphérique. Le texte §2 donne une cour intérieure de 15 m de diamètre et environ 180 m², avec haut mur de pierre et installations de production en périphérie. Ce sont deux échelles distinctes (enceinte du village et cour), non deux mesures du chalet du SAO initial. La maison est arrivée dans ce nouveau monde avec une avance d'environ 25 km par rapport au point de départ des transférés ALO ; cela ne mesure aucun parcours ancien. Carte et illustrations non copiées.
 
 [001](../../etages/001.md) · [022](../../etages/022.md) · [Mondes](../mondes.md). Aucun nouveau plan, cote, score, média ni compteur local modifié.
+
+## Relecture séquentielle du témoin T4 — §2201–2400
+
+200 éléments non vides effectivement relus le 31 décembre 2026 ; 2 400/2 650. Retour hospitalier puis scènes scolaires et café du monde réel. Trois rappels de l'ancien Aincrad ont été contrôlés :
+
+- §2251 : comparaison subjective de la sonnerie scolaire avec une cloche de la Cité du Départ (001). Le témoin appelle le lieu une chapelle, sans adresse ou identification explicite avec l'église du district est 7 ; aucun horaire, mécanisme ou rayon audible.
+- §2299–2300 : souvenir alimentaire explicitement situé au 74ᵉ, reproduit dans le monde réel. Aucun emplacement précis du repas, mobilier ou commerce supplémentaire dans le rappel.
+- §2391 : un accompagnement musical entendu dans le café terrestre est identifié par le personnage comme associé à Algade et à des musiciens non joueurs de l'ancien SAO. Indice d'ambiance narrative, pas une localisation d'orchestre, de scène ou de haut-parleurs dans Algade. Aucune musique recherchée ni reproduite.
+- §2330 : le refuge forestier de Kayaba est un chalet réel dans la préfecture de Nagano, non la maison du 22ᵉ. Les jardins et la cafétéria scolaire (§2260–2261, 2350–2353) ainsi que la scène arrière du café (§2395) sont également terrestres. §2354 est un nom d'illustration sans image incorporée.
+
+[Fiche 001](../../etages/001.md) · [050](../../etages/050.md) · [074](../../etages/074.md) · [Distinction des mondes](../mondes.md) · [Registre](../lectures.md). **T4 2 400/2 650 ; 13 519 éléments ODT cumulés, 652 pages PDF locales.** Aucun nouveau média, cote, tracé, note ou modèle modifié. Suite §2401–2650.
