@@ -8,6 +8,15 @@ import json
 import math
 import re
 from pathlib import Path
+import importlib.util
+from functools import lru_cache
+
+@lru_cache(maxsize=1)
+def _verifier_finitions():
+    spec=importlib.util.spec_from_file_location("finition_locale_001",Path(__file__).with_name("finition_locale_001.py"))
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.verifier
 
 FORMAT = "aincrad.adresses_interieurs/1"
 CHAMPS = (
@@ -65,6 +74,7 @@ def adresse(cle, p):
     if "parcours" in p and (not isinstance(p["parcours"], list) or not p["parcours"]
                            or not all(finies(q, 2) or finies(q, 3) for q in p["parcours"])):
         raise ValueError(f"invalid walking QA route: {cle}")
+    if "finitions_locales" in p: _verifier_finitions()(p)
     return {k: p[k] for k in CHAMPS if k in p}
 
 
