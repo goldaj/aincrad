@@ -283,3 +283,7 @@ Deux cents nouveaux éléments du témoin français (600/2 343) relus le 31 déc
 ## Relecture séquentielle du témoin T5 — §601–800
 
 Deux cents éléments supplémentaires relus le 31 décembre 2026 (800/2 343). L'ensemble de la fenêtre relève de GGO : le §627–629 revient sur la cité en ruines située sous la capitale SBC Gurokken et son espace circulaire ; les §714–715 et §796–800 décrivent un autre secteur aride, ruines et bâtiment à niveaux. Aucun de ces passages ne décrit les sous-sols ou les tours d'Aincrad. Le §668 contient un nom de fichier d'illustration, mais aucun visuel embarqué dans ce témoin. Aucune nouvelle cote, connexion ou référence spatiale de SAO initial. **14 569 éléments ODT cumulés ; 660 pages PDF locales.** Aucun fichier original copié, aucune modification de carte, note ou média. Suite §801–1000.
+
+## Relecture séquentielle du témoin T5 — §801–1000
+
+Deux cents nouveaux éléments relus le 31 décembre 2026 (1 000/2 343). §801–822 poursuit la scène en GGO ; au §823 débute le chapitre 4 dans le monde réel. École, rue commerciale, habitation, salle d'arcade, bibliothèque municipale et salon de thé (§824–968) sont des décors terrestres et non des lieux du château. Les échanges ultérieurs portent sur GGO. Les §813 et 937 sont des noms de fichiers d'illustrations sans image embarquée dans cet ODT. Aucun nouveau repère spatial du SAO initial. **14 769 éléments ODT cumulés ; 668 pages PDF locales.** Aucun fichier original copié, aucune cote, carte, note ou média modifié. Suite §1001–1200.
