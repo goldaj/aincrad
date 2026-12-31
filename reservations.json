@@ -551,11 +551,19 @@
           "owner": "architecture-interieurs",
           "reason": "Pilote V3 autorise par coordinateur; foyer de l allumeur de lanternes, non canonique",
           "utc_ns": 1798731130420495000
+        },
+        {
+          "nonce": "ea152d2cd9ad4f679fc54f23b7828c90",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "21a18d9e4f588ab2e9c8596dcd85d816b979a61f",
+          "reason": "V6 exact preflight: 29 feet, 29 camera centers, 21 CPU images, native QA pending",
+          "utc_ns": 1798732770968892300
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "21a18d9e4f588ab2e9c8596dcd85d816b979a61f",
+      "status": "candidate"
     },
     "e00070": {
       "history": [
