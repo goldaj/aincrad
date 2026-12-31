@@ -1,0 +1,12 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+import times us 124177/12309 serialized buffers bytes { "vertex_data": 363600, "attribute_data": 363600, "index_data": 88848 }/{ "vertex_data": 363600, "attribute_data": 363600, "index_data": 88848 }
+flags 0 formats 34896613439 source surfaces 1 split 2 transforms equal true
+surface 0 vertex 29436 source 30300 array diff [0, 1, 2, 3, 4, 5] used uv codes { 1.99890089035034: 11088, 20.9996795654297: 17772, 8.9998607635498: 2964, 42.0: 11448 } triangle count 14424
+surface 1 vertex 864 source 30300 array diff [0, 1, 2, 3, 4, 5] used uv codes { 6.0: 1152 } triangle count 384
+oriented triangle all-attribute multiset exact false unmatched before/after 14808/14808
+import times us 118500/11126 serialized buffers bytes { "vertex_data": 606000, "attribute_data": 606000, "index_data": 88848 }/{ "vertex_data": 606000, "attribute_data": 606000, "index_data": 88848 }
+flags 64 formats 34359742527 source surfaces 1 split 2 transforms equal true
+surface 0 vertex 29436 source 30300 array diff [0, 1, 2, 3, 4, 5] used uv codes { 2.0: 11088, 21.0: 17772, 9.0: 2964, 42.0: 11448 } triangle count 14424
+surface 1 vertex 864 source 30300 array diff [0, 1, 2, 3, 4, 5] used uv codes { 6.0: 1152 } triangle count 384
+oriented triangle all-attribute multiset exact true unmatched before/after 0/0

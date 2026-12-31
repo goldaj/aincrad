@@ -1,0 +1,91 @@
+[gd_scene format=4]
+
+[ext_resource type="Shader" path="res://glass_local.gdshader" id="1_4l0vg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rupkn"]
+shading_mode = 0
+albedo_color = Color(0.22, 0.31, 0.43, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3djsd"]
+render_priority = 0
+shader = ExtResource("1_4l0vg")
+shader_parameter/tint = null
+shader_parameter/alpha_face = null
+shader_parameter/alpha_edge = null
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5dl3i"]
+resource_name = "SerieOpticalFixture_0"
+_surfaces = [{
+"aabb": AABB(-1, -1, 0, 2, 2, 1e-05),
+"attribute_data": PackedByteArray("zMzM/wAAAAAAAAAAAAAAQAAAAADMzMz/q6qqPgAAgD8AAABAAAAAAMzMzP+rqio/AAAAAAAAAEAAAAAAzMzM/wAAgD8AAIA/AAAAQAAAAADMzMz/AAAAAAAAAAAAAMBAAAAAAMzMzP+rqqo+AACAPwAAwEAAAAAAzMzM/6uqKj8AAAAAAADAQAAAAADMzMz/AACAPwAAgD8AAMBAAAAAAA=="),
+"format": 34359742527,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAACAAMA"),
+"material": SubResource("StandardMaterial3D_rupkn"),
+"name": "_opaque",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAvwAAgL8AAAAAAACAvwAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAgL8AAAAA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgA==")
+}, {
+"aabb": AABB(-1, -1, 0, 2, 2, 1e-05),
+"attribute_data": PackedByteArray("zMzM/wAAAAAAAAAAAAAAQAAAAADMzMz/q6qqPgAAgD8AAABAAAAAAMzMzP+rqio/AAAAAAAAAEAAAAAAzMzM/wAAgD8AAIA/AAAAQAAAAADMzMz/AAAAAAAAAAAAAMBAAAAAAMzMzP+rqqo+AACAPwAAwEAAAAAAzMzM/6uqKj8AAAAAAADAQAAAAADMzMz/AACAPwAAgD8AAMBAAAAAAA=="),
+"format": 34359742527,
+"index_count": 6,
+"index_data": PackedByteArray("BAAFAAYABAAGAAcA"),
+"material": SubResource("ShaderMaterial_3djsd"),
+"name": "_glass",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AACAvwAAgL8AAAAAAACAvwAAgD8AAAAAAAAAAAAAgD8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgL8AAAAAAAAAAAAAgD8AAAAAAACAPwAAgD8AAAAAAACAPwAAgL8AAAAA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgA==")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jabwj"]
+shading_mode = 0
+albedo_color = Color(1, 0.15, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j2wiu"]
+material = SubResource("StandardMaterial3D_jabwj")
+size = Vector3(0.86, 1.8, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rh3xq"]
+shading_mode = 0
+albedo_color = Color(0.1, 0.88, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b17nn"]
+material = SubResource("StandardMaterial3D_rh3xq")
+size = Vector3(0.86, 0.85, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybsda"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.15, 0.65, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yot44"]
+material = SubResource("StandardMaterial3D_ybsda")
+size = Vector3(0.86, 0.85, 0.07)
+
+[node name="Proof" type="Node3D" unique_id=1934042856]
+
+[node name="OpticalFixture" type="MeshInstance3D" parent="." unique_id=1401293805]
+mesh = SubResource("ArrayMesh_5dl3i")
+
+[node name="BehindOpaque" type="MeshInstance3D" parent="." unique_id=1935306132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -0.22)
+mesh = SubResource("BoxMesh_j2wiu")
+
+[node name="BehindGlassUpper" type="MeshInstance3D" parent="." unique_id=406680354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.46, -0.22)
+mesh = SubResource("BoxMesh_b17nn")
+
+[node name="BehindGlassLower" type="MeshInstance3D" parent="." unique_id=460533744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.46, -0.22)
+mesh = SubResource("BoxMesh_yot44")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=34312075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.8)
+current = true
+fov = 55.0
+
+[node name="@DirectionalLight3D@3" type="DirectionalLight3D" parent="." unique_id=1085677769]
+transform = Transform3D(0.9396926, -0.17101006, 0.2961981, 0, 0.8660254, 0.5, -0.34202012, -0.4698463, 0.81379765, 0, 0, 0)

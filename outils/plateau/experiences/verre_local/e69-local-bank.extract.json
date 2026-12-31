@@ -1,0 +1,65 @@
+{
+  "schema": "local-glass-bank/1",
+  "source_sha256": "04ff36f487b88d876f2850aa3fdab1c17d41323f087cb716f29e40c66bc8d669",
+  "output_sha256": "bb2c4cd39eeb38fc551c22cd2d98a4452f67a013b4c6aeab290f1511f1fe7c72",
+  "mesh_name": "SerieVestiaire69_0",
+  "layer": 6,
+  "view_proofs": [
+    {
+      "source_view": 62,
+      "isolated_view": 0,
+      "sha256": "a3f024e4b58ab9967a14f84230526b6161315325f04596966d94ee525d3b5a8f",
+      "bytes": 363600
+    },
+    {
+      "source_view": 63,
+      "isolated_view": 1,
+      "sha256": "3d6ccc178a08cfffb4bba761260668f6b4b0989456de79824c6326c245d80a71",
+      "bytes": 363600
+    },
+    {
+      "source_view": 64,
+      "isolated_view": 2,
+      "sha256": "bcb674d08b48871fc0fbfbfdd78ca38ffef3f0fdc4b75b32f8f70bf3591cce5c",
+      "bytes": 242400
+    },
+    {
+      "source_view": 65,
+      "isolated_view": 3,
+      "sha256": "46859ac702482f4dae34ff06105cc3394771b1418de945c47e137bc9bf2759c8",
+      "bytes": 242400
+    },
+    {
+      "source_view": 66,
+      "isolated_view": 4,
+      "sha256": "fdf92fe543e654d2db61811d262ac693ea9f20389edb77dd6e5feb71fadd3145",
+      "bytes": 242400
+    },
+    {
+      "source_view": 67,
+      "isolated_view": 5,
+      "sha256": "5733b8c073e0282bb389ee1cd39335f3c52e99ec49c3209b563aca3e8270e493",
+      "bytes": 88848
+    }
+  ],
+  "source_accessor_map": {
+    "62": 0,
+    "63": 1,
+    "64": 2,
+    "65": 3,
+    "66": 4,
+    "67": 5
+  },
+  "source_material_map": {
+    "0": 0
+  },
+  "original_node": {
+    "mesh": 11,
+    "name": "SerieVestiaire69_0"
+  },
+  "isolated_node": {
+    "mesh": 0,
+    "name": "SerieVestiaire69_0"
+  },
+  "limitation": "Only one root rigid node, untextured material without extensions. Future actual GLB with textures or nested nodes refuses, not reconstituted."
+}

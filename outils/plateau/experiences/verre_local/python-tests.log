@@ -1,0 +1,23 @@
+test_bad_indices (test_split_glb.Partition.test_bad_indices) ... ok
+test_duplicate (test_split_glb.Partition.test_duplicate) ... ok
+test_exact (test_split_glb.Partition.test_exact) ... ok
+test_legacy_identical (test_split_glb.Partition.test_legacy_identical) ... ok
+test_malformed_contract (test_split_glb.Partition.test_malformed_contract) ... ok
+test_missing_layer (test_split_glb.Partition.test_missing_layer) ... ok
+test_mixed (test_split_glb.Partition.test_mixed) ... ok
+test_morph_and_skin (test_split_glb.Partition.test_morph_and_skin) ... ok
+test_multiple_codes (test_split_glb.Partition.test_multiple_codes) ... ok
+test_noninteger_boundary (test_split_glb.Partition.test_noninteger_boundary) ... ok
+test_window (test_split_glb.Partition.test_window) ... ok
+test_exact (test_extract_local_bank.Extract.test_exact) ... ok
+test_extension_refused (test_extract_local_bank.Extract.test_extension_refused) ... ok
+test_multiple_nodes_refused (test_extract_local_bank.Extract.test_multiple_nodes_refused) ... ok
+test_nonroot (test_extract_local_bank.Extract.test_nonroot) ... ok
+test_texture_refused (test_extract_local_bank.Extract.test_texture_refused) ... ok
+test_undeclared_refused (test_extract_local_bank.Extract.test_undeclared_refused) ... ok
+test_zero_skin_refused (test_extract_local_bank.Extract.test_zero_skin_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.007s
+
+OK
