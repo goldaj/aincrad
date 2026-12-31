@@ -153,7 +153,7 @@ def echantillons_savon(m,mode):
 
 def construit():
     d=Interieur(100041,"Savonnerie du pain de rose","Porte du savonnier",SEUIL,DEHORS,ambiance="boutique",recul=2.45)
-    d.plan.update(court="Savonnerie",superpose=True,largeur_entree=.78,largeur_sortie=.78,portee=3.5,accueil=1.71,regard=-.02,
+    d.plan.update(court="Savonnerie",superpose=True,largeur_entree=.78,largeur_sortie=.78,portee=3.5,accueil=1.71,regard=-0.12,orientation_accueil=0.9,
         eclairage={"fond":"c0aaab","ambiant":"e7d8c7","energie":.32,"brume":"b9a3a1","densite":.0024,"lueur":.35},
         axe=[[0,0],[0,-1.71],[0,-3.15],[-5.85,-3.15],[-5.85,-8.2]],
         parcours=[[0,-3.15,0],[-5.85,-3.15,0],[-5.85,-8.2,0],[-4.78,-8.2,0],[2.8,-8.2,H0],[3.75,-8.2,H0],
@@ -232,10 +232,10 @@ def construit():
     for y in (0,H0):
         for x in (-4.2,4.2):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.83)
     stations=[("Seuil",0,-1.71,0),("Etal",-4.3,-2.15,0),("Pains",-3.2,-3.7,0),("Paquets",2.65,-3.13,0),("Moule",2.6,-6.92,0),("Coupe",1.25,-10.0,0),("Volée",-5.85,-8.2,0),("Palier",3.75,-8.2,H0),("Emballage",3.7,-1.05,H0),("Logis",-4.75,-3.37,H0),("Réserve",2.1,-10.48,H0),("Coffre",-4.2,-5.75,H0)]
-    targets=[(0,1.4,-4.0),(-4.3,1.5,-1.30),(-3.2,1.05,-4.65),(2.65,1.05,-4.18),(4.35,1.02,-7.2),(1.25,1.40,-11.15),(-1.0,2.2,-8.2),(4.2,H0+1.35,-5.35),(3.7,H0+1.12,-2.05),(-4.75,H0+1.10,-1.95),(1.85,H0+1.35,-11.58),(-5.55,H0+.44,-4.95)]
+    targets=[(-3.110775,1.191151,-4.178559),(-4.3,1.5,-1.30),(-3.2,1.05,-4.65),(2.65,1.05,-4.18),(4.35,1.02,-7.2),(1.25,1.40,-11.15),(-1.0,2.2,-8.2),(4.2,H0+1.35,-5.35),(3.7,H0+1.12,-2.05),(-4.75,H0+1.10,-1.95),(1.85,H0+1.35,-11.58),(-5.55,H0+.44,-4.95)]
     for k,(nom,x,z,y) in enumerate(stations):
         d.repere(nom,x,z,y)
-        d.vue(("arrivee","etal","pains","paquets","moule","coupe","escalier","palier","emballage","logis","reserve","coffre")[k],(x,y+1.67,z),targets[k],64)
+        d.vue(("arrivee","etal","pains","paquets","moule","coupe","escalier","palier","emballage","logis","reserve","coffre")[k],(x,y+1.67,z),targets[k],72 if k==0 else 64)
     return d
 
 def verifier(d):
