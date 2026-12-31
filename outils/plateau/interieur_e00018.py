@@ -9,7 +9,7 @@ import interieurs_001_blender as atelier
 from interieurs_001_blender import Interieur,profil,cercle,cadre,losange,flamme
 from ensembles_blender import SCENES
 from charpente_logis import Baie as _Baie,mur,huis,sol,poutres,garde,escalier,suspension,place,croisee,point
-from mobilier_interieur import lame,cierge,vase
+from mobilier_interieur import lame,cierge,vase,parchemin
 from objets_logis import panier,linge
 from maillage import BOIS,CHAUX,GRÈS,BLOC,FER,LAITON,ÉTOFFE,ÉMAIL,PLEIN,VITRE,melange
 KEY="e00018";ID=100018;SCENE="E00018";NOM="Maison des veines de pierre"
@@ -226,8 +226,14 @@ def foyer(d):
             m.taille_douce((0,2.24+j*.16,-.35),(2.71-.28*j,.158,.77),PIERRES[(j+1)%5],GRÈS,coupe=.022)
         m.taille_douce((0,2.93,-.40),(1.72,.40,.74),"9c9587",GRÈS,coupe=.025)
         for i in range(5):
-            m.poutre((-.48+i*.22,.28,-.04),(-.40+i*.21,.48,.21),.071,NOYER,BOIS)
-        flamme(m,(0,.42,.08),.56,base="b64c25",milieu="ffb345",coeur="fff2be")
+            m.poutre((-.56+i*.24,.28,-.21+.035*i),(-.36+i*.15,.35+.025*(i%3),.12+.09*sin(i)),.076+.008*(i%2),NOYER,BOIS)
+        for i in range(11):
+            m.boule(((i-5)*.095,.27+.018*(i%3),.08*sin(i*1.25)),(.065,.037,.06),("b44d29" if i%3 else "5d4237"),GRÈS,9,5)
+        for u in (-.57,.54):
+            m.poutre((u,.23,-.33),(u,.23,.36),.047,FERNOIR,FER)
+            m.poutre((u,.23,.29),(u,.49,.29),.045,FERNOIR,FER)
+        for x,z,h in ((-.28,.01,.25),(-.05,.14,.38),(.23,-.06,.22)):
+            flamme(m,(x,.39,z),h,base="953f24",milieu="df8b38",coeur="f7ce81",brins=5)
         for s in (-1,1):
             with m.repere(s*1.13,2.20,.12):plaque_strates(m,PIERRES[int(s)+1],1)
     d.lumiere((-7.48,1.15,-6.78),"ffc58b",4.0,1.75)
@@ -307,30 +313,189 @@ def tapis(d,x,z,y,w,l,ton):
                 k=.05*sin(i*1.7+j)
                 m.face([(u-.04,.041,v-.09+k),(u+.06,.041,v-.06+k),(u+.055,.041,v+.065+k),(u-.04,.041,v+.035+k)],PIERRES[(i+j)%5],ÉTOFFE)
 
+def carte_gisement(m,w,h,variant,ton):
+    m.taille_douce((0,0,-.045),(w+.075,h+.075,.082),NOYER,BOIS,coupe=.022)
+    m.bloc((0,0,.011),(w,h,.026),LIN,ÉTOFFE)
+    for j in range(4):
+        vv=(j-1.5)*h*.18
+        pts=[((i/12-.5)*w*.85,vv+.046*sin(i*.82+variant*.8+j),.029)for i in range(13)]
+        m.courbe(pts,.014,PIERRES[(j+variant)%5],GRÈS,6)
+    for i in range(5):
+        x=(i-2)*w*.16;y0=.13*h*cos(i*1.1+variant)
+        m.boule((x,y0,.049),(.029,.029,.016),OR if i%2 else ton,GRÈS,9,5)
+def panneau_gisement(d,x,y,z,a,w,h,v):
+    m=d.lot("CartesGisementReleves","Ornement")
+    with m.repere(x,y,z,a):carte_gisement(m,w,h,v,ARDOISE)
+def flanc_pierre(d):
+    m=d.lot("EchantillonsFlancVeines","Charpente")
+    for j,x in enumerate((-5.85,-4.05,-2.25,-.53)):
+        ht=H*(1.6-x)/8.8
+        yy=.22+ht*.37
+        m.taille_douce((x,yy,-8.28),(.86,.43,.075),ARDOISE,BOIS,coupe=.026,k=2)
+        for s in (-1,1):m.bloc((x+s*.30,yy,-8.348),(.08,.30,.076),NOYER,BOIS)
+        for k in range(3):
+            u=x+(k-1)*.23
+            m.taille_douce((u,yy+.033,-8.226),(.18,.20,.039),PIERRES[(j+k)%5],GRÈS,coupe=.020,k=1)
+            for i in range(3):
+                m.bloc((u,yy+.016+(i-1)*.047,-8.199),(.125,.013,.012),melange(PIERRES[(j+k+i+1)%5],1.12),GRÈS)
+            m.bloc((u,yy-.13,-8.224),(.14,.053,.023),LIN,ÉTOFFE)
+        m.poutre((x-.35,yy+.17,-8.225),(x+.35,yy+.17,-8.225),.016,OR,LAITON)
+def caisse(d,x,z,y,a,w,dep,h,variant):
+    m=d.lot("CaissesReserveEtiquettes","Mobilier")
+    with place(d,m,x,z,y,w,dep,h,a):
+        m.taille_douce((0,h*.48,0),(w-.035,h*.93,dep-.04),PIN,BOIS,coupe=.026)
+        for s in (-1,1):
+            m.bloc((s*(w*.5-.06),h*.49,dep*.5-.01),(.12,h*.95,.06),ARDOISE,BOIS)
+        for k in range(4):
+            m.bloc((0,h*(.12+k*.23),dep*.5+.011),(w-.11,.037,.027),NOYER,BOIS)
+        m.taille_douce((0,h-.006,0),(w,.068,dep),NOYER,BOIS,coupe=.026)
+        u=(-.16 if variant%2 else .16)*w
+        m.bloc((u,h*.65,dep*.5+.031),(.25,.13,.017),LIN,ÉTOFFE)
+        for k in range(3):m.bloc((u+.018,h*.65+(k-1)*.027,dep*.5+.042),(.18,.011,.008),ARDOISE,BOIS)
+def reserve(d,x,z,y,a,variant):
+    m=d.lot("BuffetsArchivesEtBacs","Mobilier")
+    with place(d,m,x,z,y,3.55,.89,1.42,a):
+        for s in (-1,1):
+            m.taille_douce((s*1.60,.62,0),(.18,1.23,.83),NOYER,BOIS,coupe=.028)
+        m.taille_douce((0,.18,0),(3.50,.14,.84),PIN,BOIS,coupe=.024)
+        m.taille_douce((0,.72,0),(3.50,.13,.88),PIN,BOIS,coupe=.024)
+        m.taille_douce((0,1.35,0),(3.55,.14,.89),NOYER,BOIS,coupe=.032)
+        for j in range(5):
+            u=(j-2)*.61
+            m.taille_douce((u,.48,0),(.56,.39,.78),OCRE if variant else ARDOISE,BOIS,coupe=.022)
+            m.bloc((u,.51,.404),(.18,.057,.024),NOYER,BOIS)
+            m.bloc((u,.40,.405),(.20,.10,.018),LIN,ÉTOFFE)
+            for i in range(3):m.bloc((u,.40+(i-1)*.021,.418),(.14,.010,.008),OMBRE,BOIS)
+        for j in range(3):
+            u=(j-1)*1.0;hh=.39+.05*((j+variant)%2)
+            m.taille_douce((u,.795+hh*.50,-.02),(.88,hh,.71),NOYER if j%2 else ARDOISE,BOIS,coupe=.026)
+            m.bloc((u,.79+hh*.63,.344),(.62,.060,.033),PIN,BOIS)
+            m.bloc((u,.79+hh*.34,.345),(.21,.105,.019),LIN,ÉTOFFE)
+        if variant==0:
+            with m.repere(-.95,1.422,0):plaque_strates(m,PIERRES[2],1)
+            parchemin(m,0,1.422,.05,.80,.49,ouvert=True,teinte=ARDOISE)
+            with m.repere(1.05,1.421,0):fossile(m,PIERRES[3],1)
+        else:
+            parchemin(m,-.80,1.421,0,.58,.41,ouvert=False,teinte=VERT)
+            with m.repere(.15,1.423,0):linge(m,.54,.42,3)
+            vase(m,1.05,1.421,.0,.27,OCRE,anse=True)
+def ecritoire(d,x,z,y,a,variant):
+    m=d.lot("EcritoireCarnetsMineraux","Mobilier")
+    with place(d,m,x,z,y,2.63,.66,1.04,a):
+        for u in (-1.13,1.13):
+            m.taille_douce((u,.46,0),(.18,.92,.59),NOYER,BOIS,coupe=.026)
+        m.taille_douce((0,.91,0),(2.62,.20,.64),PIN,BOIS,coupe=.034,k=2)
+        m.bloc((0,.27,0),(2.31,.10,.55),ARDOISE,BOIS)
+        for i in range(5):
+            u=-.91+i*.16
+            hh=.22+.035*((i+variant)%4)
+            m.taille_douce((u,.324+hh*.5,0),(.125,hh,.36),PIERRES[(i+variant)%5],BOIS,coupe=.010)
+            m.bloc((u,.324+hh*.62,.189),(.087,.054,.014),OR,BOIS)
+        with m.repere(.69,.324,0):linge(m,.64,.40,2)
+        parchemin(m,-.20,1.013,0,.80,.49,ouvert=True,teinte=VERT if variant else ARDOISE)
+        parchemin(m,-.85,1.013,-.02,.52,.33,ouvert=False,teinte=OCRE)
+        cierge(m,.85,1.013,.02,.28,allume=True)
+        if variant==0:
+            with m.repere(.37,1.014,.06):plaque_strates(m,PIERRES[4],1)
+        else:
+            vase(m,.32,1.012,.03,.19,VERT,anse=True)
+def table_lecture(d,x,z,y,variant):
+    m=d.lot("GueridonsLectureDifferents","Mobilier")
+    with place(d,m,x,z,y,.78,.72,.72,0):
+        for i in range(3):
+            a=i*tau/3+.3
+            m.poutre((.30*cos(a),.04,.28*sin(a)),(.22*cos(a),.60,.22*sin(a)),.067,NOYER,BOIS)
+        if variant:
+            m.taille_douce((0,.663,0),(.76,.11,.70),PIN,BOIS,coupe=.08,k=2)
+        else:profil(m,0,.62,0,[(0,.35),(.07,.38),(.10,.35)],PIN,BOIS,14)
+        parchemin(m,-.09,.724,0,.49,.34,ouvert=True,teinte=ARDOISE if variant else OCRE)
+        cierge(m,.24,.724,-.14,.20,allume=True)
+def lit_personnel(d,x,z,y,a,ton,variant):
+    # Deux lits différents de celui à ailes minérales ; mêmes emprises réservées.
+    grand=variant==1;w=1.79 if grand else 1.21;L=2.14 if grand else 1.94
+    m=d.lot("LitDrapCouvertEtTraverse" if grand else "LitEtroitBanquetteVoyage","Mobilier")
+    with place(d,m,x,z,y,w+.16,L+.14,2.18 if grand else 1.03,a):
+        if grand:
+            for u in (-w*.48,w*.48):
+                for v in (-L*.47,L*.47):
+                    m.taille_douce((u,1.02,v),(.145,2.04,.15),NOYER,BOIS,coupe=.038)
+                    m.boule((u,2.065,v),(.082,.10,.082),PIN,BOIS,12,7)
+                m.bloc((u,2.03,0),(.105,.10,L),ARDOISE,BOIS)
+            m.bloc((0,2.03,-L*.46),(w,.11,.14),NOYER,BOIS)
+            m.bloc((0,2.03,L*.46),(w,.11,.14),NOYER,BOIS)
+            # Une seule bande textile au-dessus de la tête, entrée et côtés ouverts.
+            for j in range(5):
+                u=(j-2)*w*.165
+                m.boule((u,1.86,-L*.46),(w*.093,.13,.067),ton,ÉTOFFE,14,7)
+        else:
+            for u in (-w*.47,w*.47):
+                m.taille_douce((u,.32,0),(.14,.52,L),NOYER,BOIS,coupe=.027)
+            m.taille_douce((0,.71,-L*.46),(w+.03,.61,.13),VERT,BOIS,coupe=.035,k=2)
+            m.bloc((0,.52,L*.47),(w+.01,.29,.12),NOYER,BOIS)
+            m.bloc((0,.19,0),(w,.34,L-.22),ARDOISE,BOIS)
+            m.bloc((0,.20,L*.37),(w-.13,.14,.09),PIN,BOIS)
+        m.bloc((0,.42,0),(w-.13,.22,L-.18),LIN,ÉTOFFE)
+        # Couverture réellement distincte : patchwork plat à bord festonné pour double, traversin unique et jeté plié pour simple.
+        for j in range(5 if grand else 4):
+            u=((j+.5)/(5 if grand else 4)-.5)*w*.87
+            m.boule((u,.565,L*.19),(w*(.089 if grand else .109),.077,L*.248),melange(ton,.90+.12*(j%3)),ÉTOFFE,16,8)
+        if grand:
+            for u in (-w*.22,w*.22):
+                m.boule((u,.60,-L*.258),(w*.18,.109,.195),IVOIRE,ÉTOFFE,16,8)
+            m.taille_douce((0,.91,-L*.47),(w-.11,.58,.125),OCRE,BOIS,coupe=.038)
+            for k in range(5):m.bloc(((k-2)*w*.16,.92,-L*.47+.07),(.06,.29-.04*abs(k),.016),OR,BOIS)
+        else:
+            m.boule((0,.59,-L*.25),(w*.37,.12,.19),IVOIRE,ÉTOFFE,18,8)
+            m.taille_douce((0,.60,L*.32),(w*.77,.09,.43),ARDOISE,ÉTOFFE,coupe=.028)
+def chevet_personnel(d,x,z,y,a,variant):
+    m=d.lot("ChevetsHabitesPierre","Mobilier")
+    with place(d,m,x,z,y,.70,.61,.74,a):
+        m.taille_douce((0,.32,0),(.67,.62,.57),NOYER,BOIS,coupe=.032)
+        m.taille_douce((0,.69,0),(.70,.10,.61),PIN,BOIS,coupe=.021)
+        m.bloc((0,.43,.293),(.51,.28,.05),ARDOISE if variant else OCRE,BOIS)
+        m.boule((0,.49,.327),(.037,.028,.021),OR,LAITON,10,5)
+        parchemin(m,-.12,.744,.01,.35,.27,ouvert=False,teinte=VERT if variant else OCRE)
+        cierge(m,.20,.744,-.06,.19,allume=True)
+def meuble_voyage(d,x,z,y,a):
+    m=d.lot("ConsoleVoyagePierres","Mobilier")
+    with place(d,m,x,z,y,2.63,.66,1.04,a):
+        for u in (-1.13,1.13):m.taille_douce((u,.46,0),(.18,.92,.59),NOYER,BOIS,coupe=.026)
+        m.taille_douce((0,.91,0),(2.62,.20,.64),PIN,BOIS,coupe=.034,k=2)
+        m.bloc((0,.27,0),(2.31,.10,.55),ARDOISE,BOIS)
+        with m.repere(-.71,.324,0):linge(m,.67,.40,3)
+        m.taille_douce((.62,.54,0),(.91,.42,.44),ARDOISE,BOIS,coupe=.033)
+        m.bloc((.62,.57,.239),(.82,.14,.027),PIN,BOIS)
+        parchemin(m,-.81,1.012,.0,.54,.36,ouvert=False,teinte=OCRE)
+        vase(m,.18,1.013,.02,.24,VERT,anse=True)
+        cierge(m,.94,1.013,-.03,.27,allume=True)
 def construire(cle=KEY):
     assert cle==KEY
-    d=Maison(ID,NOM,"Maison de la cité, E00018",ANCHOR,NORMAL,ambiance="ferme",recul=2.15)
+    d=Maison(ID,NOM,"Maison des veines de pierre, sortie E00018",ANCHOR,NORMAL,ambiance="ferme",recul=2.15)
     d.plan.update(court="Veines de pierre",superpose=True,largeur_entree=1.10,largeur_sortie=1.09,portee=3.02,accueil=2.12,
         axe=[[0,0],[0,-2.12],[0,-5.4]],eclairage={"fond":"a4aaa9","ambiant":"dee3dd","energie":.39,"brume":"b8c2c3","densite":.0024,"lueur":.34})
     architecture(d)
+    flanc_pierre(d);panneau_gisement(d,2.821,1.93,-5.24,pi/2,1.32,.82,0)
     salon(d);foyer(d);tapis(d,-5.9,-3.15,0,4.1,3.46,ARDOISE)
     vitrine(d,8.86,-3.02,0,pi/2,0)
-    vitrine(d,7.23,-10.07,0,0,2)
+    reserve(d,7.23,-10.07,0,0,0)
     table_examen(d)
     console_lanternes(d,6.92,-.85,0,pi)
     # Les étages privés : bibliothèque d'objets, lecture, chambre et rangement.
     for n,y in ((1,H),(2,H+H2)):
         siege(d,-7.4,-1.85,y,pi,ARDOISE if n==1 else OCRE)
-        console_lanternes(d,-6.12,-4.42,y,0)
+        ecritoire(d,-6.12,-4.42,y,0,n-1)
+        table_lecture(d,-6.11,-1.85,y,n-1)
+        panneau_gisement(d,-3.33,y+1.93,-1.16,pi/2,.84,.63,n)
         tapis(d,-6.00,-2.95,y,2.63,2.61,OCRE)
-        lit(d,6.83,-1.94,y,pi,ARDOISE if n==1 else OCRE,True)
+        if n==1:lit(d,6.83,-1.94,y,pi,ARDOISE,True);chevet_personnel(d,8.28,-1.70,y,pi,0)
+        else:lit_personnel(d,6.83,-1.94,y,pi,OCRE,1);chevet_personnel(d,5.40,-1.73,y,pi,1)
         commode(d,8.80,-4.0,y,pi/2)
         if n==1:
-            vitrine(d,7.14,-10.05,y,0,1)
-            console_lanternes(d,8.83,-7.15,y,pi/2)
+            reserve(d,7.14,-10.05,y,0,1)
+            meuble_voyage(d,8.83,-7.15,y,pi/2)
         else:
-            lit(d,7.2,-9.6,y,0,VERT,False)
-            console_lanternes(d,8.88,-7.15,y,pi/2)
+            lit_personnel(d,7.2,-9.6,y,0,VERT,2)
+            meuble_voyage(d,8.88,-7.15,y,pi/2)
     for x,z,y,plafond,ton,r,energie in [
         (-6.5,-3.3,0,H,"ffd8a4",5.4,1.75),(-6.9,-7.2,0,H,"ffd6aa",4.8,1.55),
         (0,-3.2,0,H,"e8e5d6",5.8,1.72),(6.2,-3.5,0,H,"e2f0ef",5.0,1.65),
@@ -347,14 +512,14 @@ def construire(cle=KEY):
       ("Galerie haute",2.28,-6.42,H+H2),("Lecture haute",-5.25,-3.10,H+H2),("Chambre haute",4.85,-3.35,H+H2),
       ("Chambre arrière",5.15,-8.7,H+H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
-    vues=[("entree",0,-2.12,0,0,1.40,-6.0,72),("salon",-3.63,-3.23,0,-6.45,.95,-3.05,75),
+    vues=[("entree",0,-2.12,0,0,1.40,-6.0,72),("flanc",0,-5.0,0,-2.25,1.28,-8.28,74),("salon",-3.63,-3.23,0,-6.45,.95,-3.05,75),
       ("foyer",-6.6,-6.78,0,-8.7,1.30,-6.78,70),("cabinet",4.44,-3.46,0,6.37,1.03,-4.65,72),
       ("vitrine",7.3,-3.02,0,8.86,1.48,-3.02,72),("archives",5.15,-8.4,0,7.23,1.45,-10.07,72),
-      ("palier",-8.05,-9.16,H,-4.2,H+1.2,-6.42,76),("lecture",-5.25,-3.10,H,-7.40,H+1.0,-1.85,72),
-      ("chambre",4.85,-3.35,H,6.83,H+1.12,-1.94,74),("reserve",5.18,-8.6,H,7.14,H+1.5,-10.05,73),
+      ("palier",-8.05,-9.16,H,-4.2,H+1.2,-6.42,76),("lecture",-5.25,-3.10,H,-6.55,H+1.05,-2.65,74),
+      ("ecritoire",-5.25,-3.10,H,-6.12,H+1.11,-4.42,72),("chambre",4.85,-3.35,H,6.83,H+1.12,-1.94,74),("reserve",5.18,-8.6,H,7.14,H+1.5,-10.05,73),
       ("montee",-8.05,-6.42,H,-.7,H+2.10,-6.42,74),("galerie-haute",2.28,-6.42,H+H2,0,H+H2+1.25,-3.0,73),
-      ("lecture-haute",-5.25,-3.10,H+H2,-7.4,H+H2+1.0,-1.85,73),
-      ("chambre-haute",4.85,-3.35,H+H2,6.83,H+H2+1.12,-1.94,74),
+      ("lecture-haute",-5.25,-3.10,H+H2,-6.55,H+H2+1.05,-2.65,74),
+      ("ecritoire-haut",-5.25,-3.10,H+H2,-6.12,H+H2+1.10,-4.42,72),("chambre-haute",4.85,-3.35,H+H2,6.83,H+H2+1.12,-1.94,74),
       ("chambre-arriere",5.15,-8.7,H+H2,7.2,H+H2+1.04,-9.6,73),("sortie",0,-3.5,0,0,1.32,-.1,70)]
     for nom,x,z,y,tx,ty,tz,f in vues:d.vue(nom,(x,y+1.67,z),(tx,ty,tz),f)
     d.plan["parcours"]=[[0,-2.12],[-3.63,-3.23],[-3.63,-5.4],[-6.6,-6.78],[-3.63,-5.4],[0,-5.0],[2.25,-3.23],[4.44,-3.23],[4.44,-2.50],[7.3,-2.50],[7.3,-3.02],[7.3,-2.50],[4.44,-2.50],[2.25,-3.23],[2.25,-7.7],[5.15,-7.7],[5.15,-8.4],[2.25,-7.7],[2.3,-9.16],[1.6,-9.16,0],[-7.2,-9.16,H],[-8.05,-9.16,H],[-8.05,-6.42,H],[-8.05,-3.22,H],[-5.25,-3.10,H],[-4.0,-3.10,H],[-2.25,-3.10,H],[2.2,-3.24,H],[4.85,-3.35,H],[2.2,-3.24,H],[2.2,-7.58,H],[5.18,-7.58,H],[5.18,-8.6,H],[2.2,-7.58,H],[2.2,-3.24,H],[-2.25,-3.1,H],[-8.05,-3.22,H],[-8.05,-6.42,H],[-7.2,-6.42,H],[1.6,-6.42,H+H2],[2.28,-6.42,H+H2],[2.2,-3.24,H+H2],[4.85,-3.35,H+H2],[2.2,-3.24,H+H2],[2.2,-7.58,H+H2],[5.15,-7.58,H+H2],[5.15,-8.7,H+H2],[2.2,-7.58,H+H2],[2.2,-3.24,H+H2],[-2.25,-3.1,H+H2],[-4.0,-3.1,H+H2],[-5.25,-3.1,H+H2],[-4.0,-3.1,H+H2],[-2.25,-3.1,H+H2],[2.2,-3.24,H+H2],[2.28,-6.42,H+H2],[1.6,-6.42,H+H2],[-7.2,-6.42,H],[-8.05,-6.42,H],[-8.05,-9.16,H],[-7.2,-9.16,H],[1.6,-9.16,0],[2.3,-9.16],[0,-5.0],[0,-2.12]]
@@ -366,5 +531,5 @@ def lancer():
     atelier.RECETTES[KEY]=(SCENE,"interieur_e00018");SCENES[SCENE]="interieurs_001"
     plan=atelier.fabriquer(KEY,sortie)
     dossier=sortie/"jeu/monde/interieurs_001_additions";dossier.mkdir(parents=True,exist_ok=True)
-    (dossier/(KEY+".json")).write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8")
+    (dossier/(KEY+".json")).write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
 if __name__=="__main__":lancer()
