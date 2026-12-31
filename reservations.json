@@ -2054,11 +2054,19 @@
           "pin": "1f6daad50ca7c2aa6ddb84c5af143052d2d47e44",
           "reason": "Assistance V2 revue technique et A/B CPU independante, cavites et jonction plafond, recette native a rejouer.",
           "utc_ns": 1798732966649162100
+        },
+        {
+          "nonce": "d83dd6af59a54d0394aba43bd57d79ac",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "d44176ee7ee9ee97db16f588434a305c2566c988",
+          "reason": "QA native V2 879/879, 70 vues, 240.37m, regression 140/140, main/dot et empreintes exactes verifies.",
+          "utc_ns": 1798733906232279700
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "1f6daad50ca7c2aa6ddb84c5af143052d2d47e44",
-      "status": "candidate"
+      "pin": "d44176ee7ee9ee97db16f588434a305c2566c988",
+      "status": "merged"
     },
     "l0006": {
       "history": [
