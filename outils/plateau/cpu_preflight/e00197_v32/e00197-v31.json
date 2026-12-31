@@ -1,0 +1,179 @@
+{
+  "tag": "e00197-v31",
+  "plan_id": 100197,
+  "plan_sha256": "3ec1ca313f745e040a428ab65e0232ce05f22dbe1fd5f958c0e3d2571631f2ee",
+  "glb_sha256": "ec8f87978a9293fe3f4ffef961a6320db141b5bcac836878f132b71c36d02470",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 32,
+  "visible_lots": 31,
+  "collider_lots_hidden": 1,
+  "visible_instances": 89,
+  "series_transform_verified": 89,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 387958,
+  "setup_s": 0.8128521290000208,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-croute-caisse",
+      "plan_pose": [
+        4.55,
+        1.67,
+        -2.95,
+        5.91,
+        1.2,
+        -2.96,
+        44,
+        0
+      ],
+      "image": "e00197-v31-detail-croute-caisse.png",
+      "seconds": 16.28528933400048,
+      "sha256": "2bb20bef3adc5769417e4b13e81ccda5bc538e62f6614ff626d2f61c2ffa225b",
+      "bytes": 481121
+    },
+    {
+      "name": "detail-croute-claie",
+      "plan_pose": [
+        8.18,
+        1.67,
+        -3.42,
+        9.48,
+        1.05,
+        -3.42,
+        44,
+        0
+      ],
+      "image": "e00197-v31-detail-croute-claie.png",
+      "seconds": 16.504010779000055,
+      "sha256": "015e091d5707c5ae1703f458ef6a71da886082dfc99ab1d7c76fd323ef87e232",
+      "bytes": 473349
+    },
+    {
+      "name": "detail-comptoir-assemblage",
+      "plan_pose": [
+        4.55,
+        1.67,
+        -2.95,
+        5.7,
+        0.48,
+        -3.38,
+        48,
+        0
+      ],
+      "image": "e00197-v31-detail-comptoir-assemblage.png",
+      "seconds": 15.344377225999779,
+      "sha256": "65daf8d8a8ad2fefdfe529f2b14d8cf8495d5c1642c1317b2b9f4856b303c2bc",
+      "bytes": 459428
+    },
+    {
+      "name": "detail-four-voussoirs",
+      "plan_pose": [
+        -6.57,
+        1.67,
+        -4.42,
+        -7.46,
+        1.68,
+        -4.42,
+        48,
+        0
+      ],
+      "image": "e00197-v31-detail-four-voussoirs.png",
+      "seconds": 14.061481939999794,
+      "sha256": "4da6fc051894e7e07683472c0bbb9e36d46ef57b29a8318bab9bb92ca4656fab",
+      "bytes": 518785
+    },
+    {
+      "name": "detail-four-cavite",
+      "plan_pose": [
+        -6.57,
+        1.67,
+        -4.42,
+        -7.88,
+        1.18,
+        -4.42,
+        46,
+        0
+      ],
+      "image": "e00197-v31-detail-four-cavite.png",
+      "seconds": 15.470125207999445,
+      "sha256": "558949b9265309ded9cccf9fc64c538e00f4a6fb5173b8d0cfb090eb0d3320e4",
+      "bytes": 482719
+    },
+    {
+      "name": "detail-petrin-farine",
+      "plan_pose": [
+        -2.67,
+        1.67,
+        -3.2,
+        -4.41,
+        1.02,
+        -3.2,
+        49,
+        0
+      ],
+      "image": "e00197-v31-detail-petrin-farine.png",
+      "seconds": 15.197214171999804,
+      "sha256": "9baa9eac5ea444965f51c46d9817e5e929650cd03d0393dd8779b7877d99b481",
+      "bytes": 496507
+    },
+    {
+      "name": "detail-farinier-coutures",
+      "plan_pose": [
+        -8.1,
+        1.67,
+        -7.5,
+        -8.1,
+        0.6,
+        -8.78,
+        45,
+        0
+      ],
+      "image": "e00197-v31-detail-farinier-coutures.png",
+      "seconds": 16.264434796000387,
+      "sha256": "50672c640c5e81b7646521438d758919be6881224954fde73b92174994cc2967",
+      "bytes": 451759
+    },
+    {
+      "name": "detail-banc-tenons",
+      "plan_pose": [
+        5.4,
+        5.958072558,
+        -0.92,
+        6.1,
+        4.768072558,
+        -0.92,
+        46,
+        0
+      ],
+      "image": "e00197-v31-detail-banc-tenons.png",
+      "seconds": 16.171912844999497,
+      "sha256": "9034c9492eb414abc1b00c8c0c31355d9efa0513cfe5e8761dfc55eb840184e1",
+      "bytes": 447842
+    },
+    {
+      "name": "detail-literie-pli",
+      "plan_pose": [
+        -5.62,
+        5.958072558,
+        -1.83,
+        -7.2,
+        5.068072558,
+        -1.45,
+        48,
+        0
+      ],
+      "image": "e00197-v31-detail-literie-pli.png",
+      "seconds": 15.640086000000338,
+      "sha256": "4fe6d2b8e0ba2e3fa0de6830d95806186422f73eb6958f7d3ee92defd5549d0b",
+      "bytes": 477610
+    }
+  ]
+}

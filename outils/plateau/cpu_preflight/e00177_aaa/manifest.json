@@ -1,0 +1,29 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00177-aaa",
+      "id": 100177,
+      "commit": "0b8f56d106e0ba9650915c9339b95caa6ca9ea43",
+      "glb": "e00177-aaa/e00177.glb",
+      "plan": "e00177-aaa/e00177.json",
+      "glb_sha256": "41c0d58b9ec0cebf51a2768cbee4c6adc7ec9030179a6bf3a26bfb6a40073266",
+      "plan_sha256": "46125448fdfa4a26fc327567181b40e0cf9c8359a04d63d5691f4738f74f8cb8",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "cape": "cape",
+        "veste": "veste",
+        "capuche": "capuche",
+        "entraide": "entraide",
+        "reparation": "reparation",
+        "detail-cape": "detail-cape",
+        "detail-veste": "detail-veste",
+        "detail-bottes": "detail-bottes",
+        "detail-besace": "detail-besace",
+        "detail-carte": "detail-carte",
+        "detail-literie": "detail-literie",
+        "detail-reparations": "detail-reparations"
+      }
+    }
+  ]
+}

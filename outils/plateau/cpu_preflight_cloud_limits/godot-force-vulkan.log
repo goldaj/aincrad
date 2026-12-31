@@ -1,0 +1,7 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:110)
+   GDScript backtrace (most recent call first):
+       [0] run (res://probe.gd:10)
+RENDER_PROBE {"adapter":"","display":"headless","image_empty":true,"image_null":true,"rendering_method":"forward_plus"}

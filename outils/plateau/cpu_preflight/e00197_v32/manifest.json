@@ -1,0 +1,28 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00197-v32",
+      "id": 100197,
+      "commit": "b5e09b2506574c1264884724eb1fe8f2663673b6",
+      "glb": "e00197-v32/e00197.glb",
+      "plan": "e00197-v32/e00197.json",
+      "glb_sha256": "018165068cb159e37bd17b8ea4bee73289ad697b270e95cd90528b60e37681e3",
+      "plan_sha256": "f0fe78158b5ba2a249ec7c5394f92b7dfdb126a86531c852287515e99f02e166",
+      "views": {
+        "detail-croute-caisse": "detail-croute-caisse",
+        "detail-croute-claie": "detail-croute-claie",
+        "detail-four-cavite": "detail-four-cavite",
+        "detail-four-voussoirs": "detail-four-voussoirs",
+        "detail-petrin-farine": "detail-petrin-farine",
+        "detail-literie-pli": "detail-literie-pli",
+        "parents": "parents",
+        "enfant": "enfant",
+        "invite": "invite",
+        "linge-haut": "linge-haut",
+        "repas-famille": "repas-famille",
+        "reserve-haute": "reserve-haute"
+      }
+    }
+  ]
+}
