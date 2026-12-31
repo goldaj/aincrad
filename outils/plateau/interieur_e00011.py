@@ -255,7 +255,7 @@ def armoire_logis(m):
 
 def construire():
     d=Interieur(ID,"Forge du foyer rouge","Porte de la quincaillerie",SEUIL,DEHORS,ambiance="boutique",recul=1.65)
-    d.plan.update(court="Forge domestique",largeur_entree=1.26,largeur_sortie=1.26,portee=3.04,accueil=1.35,eclairage={"fond":"a78771","ambiant":"c5a78b","energie":.235,"brume":"947969","densite":.0024,"lueur":.57})
+    d.plan.update(superpose=True,court="Forge domestique",largeur_entree=1.26,largeur_sortie=1.26,portee=3.04,accueil=1.35,eclairage={"fond":"a78771","ambiant":"c5a78b","energie":.235,"brume":"947969","densite":.0024,"lueur":.57})
     for niveau,y,ht,col,lambris in ((0,0,H-.22,"868078",.72),(1,H,ETAGE-.19,"d2bda5",.65)):
         sx=2.301433355/2.26;sz=12.296827265/10.24;fy=H/3.829
         def baies(j,n,w,e):
