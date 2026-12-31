@@ -1404,3 +1404,7 @@ Adresse originale 100189, intérieur non canonique, carte indépendante, accès 
 ### Le foyer des rondes de nuit (E00069) — 31 décembre 2026
 
 Adresse originale 100069, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00069.md) et [recette finale](essais.md#le-foyer-des-rondes-de-nuit-e00069--contrôle-final-du-31-décembre-2026).
+
+### Maison du premier soir (E00188) — 31 décembre 2026
+
+Adresse originale 100188, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00188.md) et [recette finale](essais.md#maison-du-premier-soir-e00188--contrôle-final-du-31-décembre-2026).

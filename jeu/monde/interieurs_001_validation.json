@@ -573,6 +573,20 @@
       },
       "preuve": "docs/plateau/essais.md#le-foyer-des-rondes-de-nuit-e00069--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "f09ab26f28f88c55cbc478efc0e22521f9c55d66e82c8e9577ec2bf4436c4703"
+    },
+    "E00188": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00188.glb": "c82478e8d9b66950657f543ce0a8b550a79b37afb0d015a231e9dc64810fbb8d"
+      },
+      "preuve": "docs/plateau/essais.md#maison-du-premier-soir-e00188--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "286a43d1e9ad125a9c2f10a4d4534ac7578a131805c029533b0f74479f283333"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

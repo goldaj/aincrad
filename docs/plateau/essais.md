@@ -2885,3 +2885,37 @@ carte/niveaux, marche, jour/soir, macro et avis indépendant), puis fusion
 main seulement si favorable. Aucun changement de plan et aucun autre chantier.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `434ad483beee8e649df3f952097aaa6cf6cd8f474395cb43f0418b119c22bf0e`, plan QA `7a325786564dd71c16d5191a30885431b18885834d71b75be6562e3b458ec04c`, revue indépendante `ecb2add6c4f2117e505319c1863655255dfc139b35f0367ae643bd455d456b01`. Reçu de régression prospectif `47c78d44d6e9ea35e8d2724370d75f540f1054b54486502c750d34fb1c1b62b2`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Maison du premier soir E00188 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `175e888c43c6bb50fbd893ef5a45f6559e4818ba`. [Fiche](../atelier/interieurs-001-e00188.md). GLB `c82478e8d9b66950657f543ce0a8b550a79b37afb0d015a231e9dc64810fbb8d`, plan canonique `286a43d1e9ad125a9c2f10a4d4534ac7578a131805c029533b0f74479f283333`. Recette isolée : 850/850 contrôles, 72 nouvelles vues, 292.25 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 104/104, 0 vues | `91a9e08ef2d6899b45b4e7a2f571fe15f8bf15de7b80e43f5e0ee6355de8b3df` |
+| marche | 222/222, 0 vues | `6ba3bb152bf5059aedf4b00cdf0677d02e06670340ffccb5bb2456cc6a200a7a` |
+| jour | 262/262, 36 vues | `bb091dad8590075686a6301030f27762e9f390eb67017de69b5dfe8d2d8baedc` |
+| soir | 262/262, 36 vues | `85edd96670bece5ed027e33c1248c48144b5eec57e84043e650df3fb41a8fe83` |
+| Régression E00069 | 200/200 | `f581686fcb25f048decf6c092bba1621b58d8faea5afb19240c5e65a2de931fb` |
+
+# E00188 — Maison du premier soir, candidat V4
+
+## Identité et portée
+Adresse Cite8, entrée 100188, coque vérifiée 17.074488822 × 11.378758609 m, deux niveaux. Foyer d'occupants qui emménagent : caisses ouvertes, poteries, rouleau de tapis à moitié étalé, étagère en montage, repas provisoire et chambres à deux états (lit monté et matelas provisoire avec montants encore séparés). Invention originale non canonique, sans nouvelle mécanique de quête.
+
+## Artefacts épinglés
+- Branche auteur `dot/interieurs001-residentiel-40`, commit candidat distant `1800c906ecaa08d95d3fc2efcc16dc1ec202b623`, registre candidate `728843ded99678490ab6d9751e9662774b655158`.
+- GLB `jeu/art/interieurs_001/e00188.glb`, SHA256 `c82478e8d9b66950657f543ce0a8b550a79b37afb0d015a231e9dc64810fbb8d`.
+- Plan `jeu/monde/interieurs_001_additions/e00188.json`, SHA256 `61b98373127655dd55ba823296f46b96e996b371d52ddb70a16561824ff97810`.
+- Source `sources/plateau/E00188.blend`, SHA256 `65a342eba81ef9abd035a61d6f1823a18d04001ba3a513d006e7f76741e70c22`.
+- Recette `outils/plateau/interieur_e00188.py`; fiche candidate `docs/atelier/interieurs-001-e00188.md`. [Fiche exacte](https://github.com/goldaj/aincrad/blob/1800c906ecaa08d95d3fc2efcc16dc1ec202b623/docs/atelier/interieurs-001-e00188.md).
+
+## Précontrôles auteur (pas validation native)
+27 maillages, 181536 triangles stockés, 189502 triangles théoriques après instances hors culling, 18364536 octets. 25 fenêtres, 23 marches, 204+237 sondes portes/volée, 45 enveloppes, 1603 positions AABB, 17 repères et 28 positions caméra à 1.67m dont 11 macros. Capsule .31/1.79 : aucun défaut autre que deux contacts aux pieds de volée (.2824m, cas à confirmer en marche native). 43 objets,94 paires strictes inter-lots zéro. 194 contacts textile/bois sous ou au sommet du matelas, zéro au-dessus du seuil H+.7575m. Profil aucune dégénérescence, normal non unit, UV0 triangle nul. Blend portable. Composition ne signale aucun mur >3m nu, quatre diagnostics sur circulation volontaire.
+
+Contrôle coplanarités V3→V4 sur dix lots : caisse36→0, étagère49→9 (dessous appuis), assises12→0, commode4→0, lit22→10 (faces opposées support matelas posé sur tapis). Autres alertes documentées sur jonctions physiques et sous-face. Rouleaux et coffre détaillés, formes et matière générées, pas de modèle externe. Diminution du poids maillage 196320→181536 tris V1→V4. Pas de certification esthétique automatique.
+
+## Revue avant finalisation
+Prévol CPU indépendant demandé sur pin exact : arrivée à l'aveugle avant titre et deux indices, détail caisses, tapis, sac, montage, repas, souvenirs, linge, lit, matelas, montants, coffre, galerie. Résultat CPU exact: 13 vues relues. À l'aveugle avant titre: conditionnement/déménagement/préparation de caisses ou dépôt de voyage. Indices: caisses ouvertes au premier plan avec poignées/étiquettes et objets empaquetés; planches/cadre vertical et coffre/rangement arrière. Interprétation première installation domestique non immédiate en seule arrivée, exploration clarifie matelas au sol/montants, meuble en montage, vaisselle/linge et repas. Sac facetté et linge plié simple dans proxy, aucun noir/clip apparent. Aucun verdict esthétique ou shaders natif. Contrôle native jour/soir, marche et accès E aller-retour, carte distincte, revue macro et globale obligatoires avant intégration. Ne compléter le verdict, les métriques et la fusion qu'après résultats exacts. Aucun PASS native préaffirmé.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `75d97274b31f90e4b406c87e230b52ce344e59ba3623d24900a41fcb23cc5479`, plan QA `fddfab68fbfd974099b34714e604ccab0ed4f806f77c1e9cd3881f63219e1f46`, revue indépendante `159592b39d398cd06a2c2c8a1ae991504bee093b874e92431955b6ca2ba7c504`. Reçu de régression prospectif `d9284df078a36058d8e425574f59e3ba342cdf5ed3deec26dc66026fbabfa88f`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
