@@ -2,6 +2,8 @@
 
 L'outil planifie, exécute en série et agrège les preuves existantes du moteur. Il ne dessine aucun décor, n'approuve jamais une maison, ne régénère aucun asset/registre et ne fusionne aucune branche. Un résultat `revue_visuelle_requise` signifie seulement que les quatre phases techniques sont vertes et les fichiers de preuve présents. Le responsable compare ensuite **toutes les vues jour et soirée** et les parcours au niveau de qualité artistique du projet; il consigne son verdict et fait la fusion de cette maison séparément.
 
+Avant une QA de lot, [la file de staging des candidats](STAGING_CANDIDATS_001.md) prépare les artefacts exacts dans un worktree de QA dédié, régénère une seule fois le manifeste et ne publie rien. Elle exige ensuite la revue visuelle avant un rejeu isolé sur une base récente.
+
 ## Rejouer
 
 Préparer une branche d'intégration propre, inclure les fragments/GLB et régénérer le manifeste via `index_interieurs_additions.py`, puis importer le projet Godot. L'outil refuse un cache local ne correspondant pas au GLB (contrôle source/destination MD5 de Godot, complété par SHA-256 des fichiers réellement testés).
