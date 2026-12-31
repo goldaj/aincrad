@@ -319,11 +319,25 @@ def affiche(m,genre=0):
     m.taille_douce((0,1.02,0),(1.44,2.04,.10),NOYER,BOIS,k=1,coupe=.032)
     m.taille_douce((0,1.06,.062),(1.25,1.78,.036),CREME,BOIS,k=1,coupe=.018)
     for s in (-1,1):m.taille_douce((s*.64,.22,-.04),(.13,.20,.16),OR,BOIS,k=1,coupe=.021)
-    for i,x in enumerate((-.38,0,.38)):
-        y=1.41
-        m.disque(x,y,.10,.126,(FUMEE,ROUILLE,VERT)[i],BOIS,28,.028)
-        m.taille_douce((x,y-.30,.12),(.23,.34,.055),(FUMEE,ROUILLE,VERT)[i],BOIS,k=1,coupe=.024)
-    for j in range(4):m.taille_douce((0,.58+j*.12,.10),(.82-.08*(j%2),.027,.023),BRUN,BOIS,k=0,coupe=.006)
+    if genre==0:
+        for i,x in enumerate((-.38,0,.38)):
+            y=1.41
+            m.disque(x,y,.10,.126,(FUMEE,ROUILLE,VERT)[i],BOIS,28,.028)
+            m.taille_douce((x,y-.30,.12),(.23,.34,.055),(FUMEE,ROUILLE,VERT)[i],BOIS,k=1,coupe=.024)
+        for j in range(4):m.taille_douce((0,.58+j*.12,.10),(.82-.08*(j%2),.027,.023),BRUN,BOIS,k=0,coupe=.006)
+    else:
+        # Tableau de préparation d'un autre récit inventé : décor montagne,
+        # lune, silhouette-oiseau et chemin, pas copie de l'affiche publique.
+        z=.09
+        m.face([(-.54,.95,z),(-.28,1.52,z),(-.03,1.13,z),(.20,1.64,z),(.54,.95,z)],FUMEE,BOIS)
+        m.face([(-.34,1.40,z+.003),(-.28,1.52,z+.003),(-.17,1.34,z+.003),(-.28,1.37,z+.003)],LIN,BOIS)
+        m.face([(.08,1.47,z+.003),(.20,1.64,z+.003),(.33,1.45,z+.003),(.20,1.48,z+.003)],LIN,BOIS)
+        m.disque(-.38,1.77,z+.006,.102,OR,LAITON,32,.012)
+        for x,y in ((.33,1.81),(.13,1.72)):
+            m.courbe([(x-.11,y,z+.016),(x,y-.065,z+.016),(x+.11,y,z+.016)],.009,ENCRE,BOIS,8,lisser=True)
+        m.courbe([(-.51,.59,z+.018),(-.26,.78,z+.018),(.04,.64,z+.018),(.32,.89,z+.018),(.50,.78,z+.018)],.018,ROUILLE,BOIS,8,lisser=True)
+        for i,x in enumerate((-.43,0,.43)):
+            m.disque(x,.41,z+.014,.049,(ROUGE,VERT,OR)[i],BOIS,20,.015)
 
 def console_entree(m):
     for x in (-1.34,1.34):
@@ -361,7 +375,7 @@ def armoire_poupees(m):
         pose_sur(m,x,1.56,0,.15,acteur_vitrine,((i+1)%3,True),1.56,2.77)
     m.taille_douce((0,2.93,0),(3.21,.17,.98),NOYER,BOIS,k=0,coupe=.033)
 
-def etabli_costumes(m):
+def etabli_costumes(m,wip=False):
     for x in (-1.44,1.44):
         for z in (-.51,.51):m.taille_douce((x,.45,z),(.19,.90,.19),NOYER,BOIS,k=1,coupe=.025)
     planche(m,(0,.93,0),3.25,1.34,.14)
@@ -378,6 +392,23 @@ def etabli_costumes(m):
         m.fut((x,1.00,.31),(x,1.18,.31),.064,.064,BOISF,BOIS,26)
         m.fut((x,1.02,.31),(x,1.16,.31),.074,.074,(ROUGE,OR)[j],ÉTOFFE,30)
         for a in range(5):m.fut((x,1.033+a*.025,.31),(x,1.043+a*.025,.31),.077,.077,(ROUGE,OR)[j],ÉTOFFE,24)
+    if wip:
+        # Croix de manipulation en cours sur la surface centrale, extrémité
+        # de fil visible et petite articulation démontée, sans toucher acteurs.
+        m.taille_douce((-.06,1.019,-.37),(.56,.038,.074),BOISF,BOIS,k=0,coupe=.009)
+        m.taille_douce((-.06,1.045,-.37),(.075,.036,.45),BRUN,BOIS,k=2,coupe=.009)
+        for x,z in ((-.28,-.37),(.17,-.37),(-.06,-.55),(-.06,-.18)):
+            m.fut((x,1.044,z),(x,1.061,z),.014,.014,OR,LAITON,14)
+            cercle(m,(x,1.065,z),(1,0,0),(0,0,1),.019,.005,LIN,ÉTOFFE,18)
+        # Fil cousu en boucle sur bobine et croisée, pas fil suspendu.
+        m.courbe([(.05,1.10,.31),(.14,1.039,.21),(.13,1.012,.03),(-.03,1.016,-.11),(-.06,1.062,-.18)],.0045,ROUGE,ÉTOFFE,9,lisser=True)
+        # Deux demi-articulations et le petit tampon de montage, posés
+        # horizontalement dans la zone libre avant droite.
+        for x in (.76,1.02):
+            m.fut((x,1.00,.44),(x,1.07,.44),.045,.039,BOISF,BOIS,20)
+            cercle(m,(x,1.070,.44),(1,0,0),(0,0,1),.021,.005,FERF,FER,18)
+        m.poutre((1.22,1.027,.32),(1.22,1.027,.61),.043,BRUN,BOIS)
+        m.taille_douce((1.22,1.065,.36),(.11,.10,.10),BOISF,BOIS,k=0,coupe=.019)
 
 def reserve_costumes(m):
     for x in (-1.44,1.44):m.taille_douce((x,1.32,0),(.20,2.64,.88),NOYER,BOIS,k=1,coupe=.034)
@@ -477,6 +508,17 @@ def coffre_conteur(m):
     m.taille_douce((0,.80,.453),(.26,.26,.055),OR,BOIS,k=1,coupe=.030)
     m.courbe([(-.085,.76,.49),(-.082,.69,.52),(0,.66,.54),(.082,.69,.52),(.085,.76,.49)],.020,OR,LAITON,12,lisser=True)
 
+    # Linge roulé et petit souvenir personnel au milieu du galbe (z=0).
+    # Appui central de couvercle 0.991+0.041 = 1.032 m, pas un objet flottant.
+    m.fut((-.60,1.092,0),(.06,1.092,0),.060,.060,FUMEE,ÉTOFFE,36)
+    for x in (-.51,-.04):cercle(m,(x,1.092,0),(0,1,0),(0,0,1),.060,.006,LIN,ÉTOFFE,36)
+    for x in (-.602,.062):
+        m.courbe([(x,1.092+(.006+.050*j/84)*cos(6*pi*j/84),(.006+.050*j/84)*sin(6*pi*j/84))for j in range(85)],.0028,LIN,ÉTOFFE,6,lisser=True)
+    # Petit médaillon de scène dans une boîte à souvenir basse, lié au métier.
+    m.taille_douce((.42,1.080,0),(.35,.096,.29),NOYER,BOIS,k=0,coupe=.022)
+    m.taille_douce((.42,1.139,0),(.37,.022,.31),ROUGE,BOIS,k=0,coupe=.009)
+    m.fut((.42,1.15,0),(.42,1.168,0),.076,.071,OR,LAITON,28)
+    cercle(m,(.42,1.169,0),(1,0,0),(0,0,1),.054,.003,LIN,LAITON,26)
 def chevet_lecture(m):
     for x in (-.31,.31):
         for z in (-.24,.24):m.taille_douce((x,.31,z),(.13,.62,.13),NOYER,BOIS,k=1,coupe=.025)
@@ -489,7 +531,19 @@ def chevet_lecture(m):
     m.fut((-.18,.87,-.10),(-.18,1.10,-.10),.032,.032,NOYER,BOIS,16)
     ell(m,(-.18,1.19,-.10),(.125,.14,.125),"f2d6ae",VITRE,n=36,k=18)
     m.fut((-.18,1.31,-.10),(-.18,1.35,-.10),.112,.054,OR,LAITON,28)
-    m.taille_douce((.19,.836,.09),(.22,.032,.31),CUIR,BOIS,k=1,coupe=.013)
+    # Cage de laiton sur le globe, elle suit le profil et est reliée aux
+    # deux montures conservées. Petit carnet de scène à dos/reliure et signet.
+    for j in range(4):
+        a=j*tau/4
+        m.courbe([(-.18+.083*cos(a),1.08,-.10+.083*sin(a)),(-.18+.126*cos(a),1.18,-.10+.126*sin(a)),(-.18+.080*cos(a),1.30,-.10+.080*sin(a))],.006,OR,LAITON,9,lisser=True)
+    cercle(m,(-.18,1.18,-.10),(1,0,0),(0,0,1),.126,.005,OR,LAITON,32)
+    m.taille_douce((.19,.832,.09),(.27,.024,.35),CUIR,BOIS,k=0,coupe=.012)
+    for j in range(4):
+        m.taille_douce((.19,.847+j*.004,.09),(.255,.004,.33),LIN,ÉTOFFE,k=0,coupe=.002)
+    m.taille_douce((.19,.873,.09),(.27,.022,.35),ROUGE,BOIS,k=0,coupe=.009)
+    m.poutre((.078,.883,-.065),(.078,.883,.245),.009,OR,LAITON)
+    m.face([(.19,.885,.025),(.237,.885,.09),(.19,.885,.155),(.143,.885,.09)],OR,BOIS)
+    m.bloc((.215,.848,.266),(.032,.009,.057),FUMEE,ÉTOFFE)
 
 def salon_conteur(m):
     # Table à tréteaux et deux sièges en vis-à-vis, carnet de récit ouvert.
@@ -503,13 +557,79 @@ def salon_conteur(m):
             for dz in (-.21,.21):m.taille_douce((x,.22,z+dz),(.105,.44,.105),NOYER,BOIS,k=1,coupe=.020)
         m.taille_douce((0,.46,z),(.70,.10,.53),BRUN,BOIS,k=0,coupe=.031)
         ell(m,(0,.558,z),(.32,.048,.22),FUMEE,ÉTOFFE,n=36,k=16)
-    # Pages épaisses, véritables contours et lignes sur les faces.
+    # Carnet ouvert à la bonne hauteur. Les feuilles partent d'une vraie
+    # reliure, les marques sont suivant les surfaces courbes (pas de lignes
+    # flottantes), et le motif raconte un autre décor miniature.
+    y=.925;cz=-.16
+    m.taille_douce((0,y+.012,cz),(.72,.024,.50),CUIR,BOIS,k=0,coupe=.010)
+    def page(s,u,v):
+        x=s*(.008+.335*u)
+        z=cz+(v-.5)*.455
+        yy=y+.03+.035*exp(-u*5)+.011*u*u+.003*sin(v*pi)*sin(u*pi)
+        return x,yy,z
     for s in (-1,1):
-        m.taille_douce((s*.17,.944,-.16),(.32,.038,.45),CREME,BOIS,k=0,coupe=.009)
-        for j in range(7):
-            m.poutre((s*.17-.113,.967,-.32+j*.039),(s*.17+.103,.967,-.32+j*.039),.006,BRUN,BOIS)
-    m.fut((.48,.925,.20),(.48,1.07,.20),.052,.065,"a59c7b",GRÈS,24)
-
+        for i in range(18):
+            for j in range(12):
+                u=i/18;v=j/12
+                q=[page(s,u,v),page(s,u+1/18,v),page(s,u+1/18,v+1/12),page(s,u,v+1/12)]
+                if s>0:q.reverse()
+                m.face(q,melange(CREME,.98+.018*sin(i*.27+j*.31)),ÉTOFFE)
+        # Bloc de feuilles fermé par des chants courbes jusqu'à la reliure,
+        # pas de page suspendue au-dessus du couvercle.
+        for side in (0,1,2,3):
+            n=18 if side<2 else 12
+            def ep(t):
+                return page(s,t,side)if side<2 else page(s,side-2,t)
+            for k in range(n):
+                a,b=ep(k/n),ep((k+1)/n)
+                m.face([a,b,(b[0],y+.024,b[2]),(a[0],y+.024,a[2])],LIN,ÉTOFFE)
+        for v in (0,1):
+            m.courbe([page(s,i/18,v)for i in range(19)],.002,LIN,ÉTOFFE,6,lisser=True)
+        for i in range(4):
+            zz=cz-.19+.009*i
+            m.poutre((s*.03,y+.026+i*.004,zz),(s*.325,y+.029+i*.003,zz),.0025,LIN,ÉTOFFE)
+        # Geste d'écriture sur page gauche, notes courtes sur page droite.
+        for j in range(6 if s<0 else 3):
+            v=.17+j*.105;start=.16+.03*sin(j);end=.83-.13*((j+1)%3)
+            pts=[]
+            for k in range(13):
+                u=start+(end-start)*k/12;xx,yy,zz=page(s,u,v+.008*sin(k*.9+j))
+                pts.append((xx,yy+.0025,zz))
+            m.courbe(pts,.0019,BRUN,ÉTOFFE,6,lisser=True)
+    # Petit dessin de montagne/lune sur la page en cours, relief des traits.
+    pts=[(.22,.53),(.42,.79),(.62,.57),(.78,.89),(.90,.53)]
+    a=[]
+    for u,v in pts:
+        x,yy,z=page(1,u,v);a.append((x,yy+.003,z))
+    for j in range(len(a)-1):m.poutre(a[j],a[j+1],.0045,FUMEE,ÉTOFFE)
+    center=page(1,.34,.86)
+    cercle(m,(center[0],center[1]+.003,center[2]),(1,0,0),(0,0,1),.023,.003,OR,ÉTOFFE,20)
+    m.courbe([(0,y+.071,-.382),(0,y+.069,.073),(0,y+.034,.10)],.008,ROUGE,ÉTOFFE,8,lisser=True)
+    # Gobelet effectivement creux, lèvre intérieure et fond.
+    def gobelet(m):
+        tour(m,(0,0,0),[(0,.048),(.016,.052),(.10,.059),(.145,.066),(.149,.061),(.145,.049),(.034,.040),(.022,.003)],"a59c7b",GRÈS,40,boucher=True,nuance=.036)
+    pose_sur(m,.48,.925,.20,0,gobelet,(),.925)
+    # Encrier creux et plume/calamus sur le bord opposé, attachés à la table.
+    def encrier(m):
+        tour(m,(0,0,0),[(0,.052),(.022,.066),(.060,.059),(.080,.041),(.101,.044),(.105,.037),(.102,.026),(.035,.023),(.020,.004)],FUMEE,ÉMAIL,36,boucher=True)
+        m.fut((0,.027,0),(0,.030,0),.020,.020,ENCRE,ÉMAIL,24)
+    pose_sur(m,-.53,.925,.15,0,encrier,(),.925)
+    m.poutre((-.37,.933,.29),(-.12,.933,.08),.008,BRUN,BOIS)
+    with m.repere(-.09,.934,.055,-.85):
+        # Plume bombée à rachis, silhouette et nervures de part et d'autre.
+        def feather(i,j):
+            t=i/16;w=0. if i in (0,16) else .041*sin(pi*t)**.66
+            return (j*w,0. if i in (0,16) else .012*(1-j*j)*sin(pi*t),.30*t)
+        for i in range(16):
+            for a,b in ((-1,0),(0,1)):
+                q=[feather(i,a),feather(i+1,a),feather(i+1,b),feather(i,b)]
+                # Deux extrémités ont un sommet commun; ne pas exporter de
+                # triangles écrasés aux pôles.
+                dd=[]
+                for p in q:
+                    if p not in dd:dd.append(p)
+                if len(dd)>=3:m.face(dd,LIN,ÉTOFFE)
+        m.courbe([feather(i,0)for i in range(17)],.003,BRUN,BOIS,7,lisser=True)
 def tapis(m,x,y,z,w,l,colour=FUMEE):
     m.bloc((x,y+.018,z),(w,.036,l),colour,ÉTOFFE)
     for s in (-1,1):
@@ -583,14 +703,14 @@ def construire():
     # Rez-de-chaussée haut ouvert, étage organisé en atelier et logis clos.
     mur(d,2.80,-3.80,6.20,U-.22,y=H,a=pi/2,cloison=True,ep=.19,bois=FUMEE,lambris=.75,baies=[huis(.13,1.74,2.60,modele="PorteLogisConteur")])
     meuble("ArmoireMarionnettes",(-8.37,H,-3.57),-pi/2,armoire_poupees,(3.22,3.03,.98),("Acteurs",-6.91,-3.57))
-    meuble("EtabliCostumes",(-3.85,H,-4.15),0,etabli_costumes,(3.27,2.06,1.35),("Finition",-3.85,-2.74))
+    meuble("EtabliPreparation",(-3.85,H,-4.15),0,etabli_costumes,(3.27,2.06,1.35),("Finition",-3.85,-2.74),True)
     meuble("ReserveCostumes",(-8.33,H,-8.26),-pi/2,reserve_costumes,(3.13,2.68,.96),("Textiles",-6.85,-8.26))
     meuble("ConsoleBillets",(-2.87,H,-8.35),0,console_entree,(3.18,2.28,1.14),("Récits",-2.87,-6.86))
     meuble("LitConteur",(6.51,H,-3.77),0,lit_conteur,(1.96,1.78,2.38),("Chambre",4.92,-3.77))
     meuble("ChevetConteur",(8.25,H,-4.93),0,chevet_lecture,(.85,1.36,.74),("Chevet",8.25,-3.64))
-    meuble("CoffreConteur",(8.20,H,-1.35),pi,coffre_conteur,(1.50,1.05,.88),("Linge",8.20,-2.57))
+    meuble("CoffreConteur",(8.20,H,-1.35),pi,coffre_conteur,(1.50,1.18,.88),("Linge",8.20,-2.57))
     meuble("SalonConteur",(6.20,H,-8.36),0,salon_conteur,(1.57,1.10,2.43),("Lecture",6.20,-6.58))
-    meuble("AffichePersonnages",(.70,H,-2.15),0,affiche,(1.48,2.05,.23),("Scénarios",.70,-.92))
+    meuble("AfficheScenario",(.70,H,-2.15),0,affiche,(1.48,2.05,.23),("Scénarios",.70,-.92),1)
     tapis(d.lot("TapisChambre"),4.91,H,-3.65,1.15,2.48,FUMEE)
     tapis(d.lot("TapisSalon"),6.20,H,-8.36,2.74,3.06,ROUGE)
     for y,ceil,poses in ((0,H-.26,((-5.20,-7.45,1.86),(-5.2,-4.62,1.50),(-8.0,-5.56,1.30),(3.65,-2.87,1.48),(7.2,-3.78,1.60),(6.88,-7.12,1.50),(7.0,-9.60,1.20),(0,-2.40,1.06))),(H,H+U-.25,((-7,-3.57,1.40),(-3.85,-4.15,1.55),(-7,-8.26,1.30),(-2.87,-8.35,1.45),(6.51,-3.77,1.26),(8.2,-1.35,1.22),(6.20,-8.36,1.44),(.70,-2.15,1.25)))):
@@ -615,6 +735,7 @@ def construire():
         ("flanc",(.75,1.67,-9.52),(.75,1.07,-10.78),61,0),
         ("acteurs",(-6.91,H+1.67,-3.57),(-8.37,H+1.57,-3.57),64,1),
         ("finition",(-3.85,H+1.67,-2.74),(-4.72,H+1.66,-4.15),61,1),
+        ("montage_detail",(-3.85,H+1.67,-2.74),(-3.60,H+1.07,-4.27),55,1),
         ("textiles",(-6.85,H+1.67,-8.26),(-8.33,H+1.48,-8.26),62,1),
         ("recits",(-2.87,H+1.67,-6.86),(-3.50,H+1.77,-8.42),62,1),
         ("chambre",(4.92,H+1.67,-3.77),(6.51,H+.85,-3.77),65,1),
