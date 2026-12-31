@@ -741,6 +741,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-des-filets-bleus-e00021--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "982ebd4de88478be347c178156e6c0541e6a7e767170d758213e8c37025107fa"
+    },
+    "E00020": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00020.glb": "4465a2a2961c1e6e95b4714e90e519d21e95eb075bbc39e7542da0adfa7bad38"
+      },
+      "preuve": "docs/plateau/essais.md#maison-de-la-rosace-de-fil-e00020--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "ec984e6bb644d3440a45b9c40fbcbf569792587ca72885c11b3d0cfc533b8406"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

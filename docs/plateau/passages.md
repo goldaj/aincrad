@@ -1452,3 +1452,7 @@ Adresse originale 100663, intérieur non canonique, carte indépendante, accès 
 ### Logis des filets bleus (E00021) — 31 décembre 2026
 
 Adresse originale 100021, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00021.md) et [recette finale](essais.md#logis-des-filets-bleus-e00021--contrôle-final-du-31-décembre-2026).
+
+### Maison de la rosace de fil (E00020) — 31 décembre 2026
+
+Adresse originale 100020, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00020.md) et [recette finale](essais.md#maison-de-la-rosace-de-fil-e00020--contrôle-final-du-31-décembre-2026).

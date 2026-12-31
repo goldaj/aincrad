@@ -2858,3 +2858,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00663** — [Recette finale](../plateau/essais.md#le-brossier-des-passages-e00663--contrôle-final-du-31-décembre-2026) : 820/820, 76 nouvelles vues, 211.68 m à pied et régression E00028 152/152. Revue indépendante favorable.
 
 - **Assistant · E00021** — [Recette finale](../plateau/essais.md#logis-des-filets-bleus-e00021--contrôle-final-du-31-décembre-2026) : 626/626, 40 nouvelles vues, 252.12 m à pied et régression E00663 210/210. Revue indépendante favorable.
+
+- **Assistant · E00020** — [Recette finale](../plateau/essais.md#maison-de-la-rosace-de-fil-e00020--contrôle-final-du-31-décembre-2026) : 558/558, 48 nouvelles vues, 193.14 m à pied et régression E00021 176/176. Revue indépendante favorable.
