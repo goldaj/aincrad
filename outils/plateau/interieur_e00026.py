@@ -278,7 +278,7 @@ def construit():
         for x in (-6.3,6.3):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.85)
     stations=[("Seuil",0,-1.71,0),("Chevalet",-5.1,-3.02,0),("Carte",5.0,-2.92,0),("Relief",2.4,-5.1,0),("Relevé",-4.32,-7.3,0),
          ("Volée basse",-8.5,-5.0,0),("Palier bas",2.25,-5.0,H0),("Relevé gauche",-5.82,-3.18,H0),("Relevé droit",5.55,-3.23,H0),("Archives",-7.5,-7.2,H0),
-         ("Relief haut",5.85,-9.80,H0),("Volée haute",4.1,-9.2,H0),("Palier haut",-6.3,-9.2,H2),("Alcôve",-8.30,-4.52,H2),("Table",4.8,-6.5,H2),("Baldaquin",7.0,-3.0,H2)]
+         ("Relief haut",5.85,-9.80,H0),("Volée haute",4.1,-9.2,H0),("Palier haut",-6.3,-9.2,H2),("Alcôve",-8.30,-4.52,H2),("Table",4.8,-6.5,H2),("Baldaquin",6.4,-3.0,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for n,p,q,fov in [
         ("arrivee",(0,1.67,-1.71),(3.974129,1.230887,-1.593908),72),
@@ -296,7 +296,7 @@ def construit():
         ("palier2",(-6.3,H2+1.67,-9.2),(-9.78,H2+.82,-9.80),65),
         ("alcove",(-8.30,H2+1.67,-4.52),(-8.30,H2+1.25,-3.2),65),
         ("table",(4.8,H2+1.67,-6.5),(6.70,H2+.90,-7.0),64),
-        ("baldaquin",(7.0,H2+1.67,-3.0),(8.35,H2+.85,-3.0),62)]:
+        ("baldaquin",(6.4,H2+1.67,-3.0),(8.35,H2+.85,-3.0),62)]:
         d.vue(n,p,q,fov)
     return d
 
