@@ -1,0 +1,213 @@
+{
+  "tag": "e00827-aaa",
+  "plan_id": 100827,
+  "plan_sha256": "19a7a8728954af4b23a41c62eadff21823db8b37b400b2955b397512d0860479",
+  "glb_sha256": "70cbe0d942c0ac53b433fe57aece7bcb050a2cbe721d8d158ff8bbbfedf77b6f",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 37,
+  "series_transform_verified": 37,
+  "max_native_transform_error_m": 1.1680077279964342e-06,
+  "visible_triangles_instanced": 94818,
+  "setup_s": 0.5676877860005334,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.06,
+        -4.404709932756952,
+        1.5120921493837503,
+        -4.413927490702493,
+        68.0,
+        0
+      ],
+      "image": "e00827-aaa-arrivee_reconstruite.png",
+      "seconds": 12.602436850999766,
+      "sha256": "223aa1522935918e2404a9746b9aebe5d2b204d8104f140fcbc629c2f2a816e6",
+      "bytes": 471296
+    },
+    {
+      "name": "etabli",
+      "plan_pose": [
+        -2.6,
+        1.67,
+        -4.1,
+        -3.85,
+        1.24,
+        -4.1,
+        73,
+        0
+      ],
+      "image": "e00827-aaa-etabli.png",
+      "seconds": 12.304691757999535,
+      "sha256": "e3814f27e0ece65d8eaaf14d71fffcfaeea8e2fe5db879b9525fca18f23ca1be",
+      "bytes": 457048
+    },
+    {
+      "name": "pendules",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -2.3,
+        4.7,
+        1.36,
+        -2.65,
+        70,
+        0
+      ],
+      "image": "e00827-aaa-pendules.png",
+      "seconds": 12.198882908999622,
+      "sha256": "d08194c0af021a06f5699d62a2552337aca2107280941e351bcb7d4e12727473",
+      "bytes": 453486
+    },
+    {
+      "name": "detail-mouvement",
+      "plan_pose": [
+        -2.6,
+        1.67,
+        -4.1,
+        -4.04,
+        1.2,
+        -3.8,
+        46,
+        0
+      ],
+      "image": "e00827-aaa-detail-mouvement.png",
+      "seconds": 13.257068170999446,
+      "sha256": "cb21699a033157633d20af63e4bdd496e8a23948f020734e295f6707c12f1a67",
+      "bytes": 457970
+    },
+    {
+      "name": "detail-etabli-tenons",
+      "plan_pose": [
+        -2.6,
+        1.67,
+        -4.1,
+        -3.33,
+        0.75,
+        -4.1,
+        46,
+        0
+      ],
+      "image": "e00827-aaa-detail-etabli-tenons.png",
+      "seconds": 12.793207340000663,
+      "sha256": "18309f7532c6cad4ef5fe123287636ffc006dc1686a6425bad0be8d8ffe97878",
+      "bytes": 431834
+    },
+    {
+      "name": "detail-roues-clefs",
+      "plan_pose": [
+        -2.6,
+        1.67,
+        -4.1,
+        -3.98,
+        1.055,
+        -4.86,
+        46,
+        0
+      ],
+      "image": "e00827-aaa-detail-roues-clefs.png",
+      "seconds": 13.179365670000152,
+      "sha256": "44f33f9c82f0bc1c3557dbcfb793b392a297b6ec5c6791bedb128f1c01b2c8a6",
+      "bytes": 466154
+    },
+    {
+      "name": "detail-cadran",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -2.3,
+        4.44,
+        1.69,
+        -1.8,
+        45,
+        0
+      ],
+      "image": "e00827-aaa-detail-cadran.png",
+      "seconds": 13.187381417000324,
+      "sha256": "af21a84ea9ead4166d75d358d9be79badaf130ee17c7297f827848f262c425a7",
+      "bytes": 431202
+    },
+    {
+      "name": "detail-balancier",
+      "plan_pose": [
+        3.48,
+        1.67,
+        -3.25,
+        4.55,
+        0.66,
+        -3.25,
+        44,
+        0
+      ],
+      "image": "e00827-aaa-detail-balancier.png",
+      "seconds": 11.459421966000264,
+      "sha256": "ac8d3002f94a3f3056ba9fc6c12d22042637ced21865a10ac8cb7fb8e05eb8dd",
+      "bytes": 449034
+    },
+    {
+      "name": "detail-portative",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -5.2,
+        4.52,
+        1.29,
+        -5.69,
+        46,
+        0
+      ],
+      "image": "e00827-aaa-detail-portative.png",
+      "seconds": 12.834104778999972,
+      "sha256": "0216dde1ce627700bfbed9418c87b8e0cabcfe38f6a8874df1eecf511835d63d",
+      "bytes": 434843
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -2.2,
+        5.6479143050000005,
+        -2.12,
+        -3.85,
+        4.837914305,
+        -2.1,
+        50,
+        0
+      ],
+      "image": "e00827-aaa-detail-lit.png",
+      "seconds": 12.118251142999725,
+      "sha256": "d02ae06e3e506ef69b9dab4a2c69f3cf675217943383f436d9aa31be33f08d9e",
+      "bytes": 453977
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.24,
+        5.6479143050000005,
+        -2.15,
+        3.43,
+        4.857914305,
+        -2.15,
+        47,
+        0
+      ],
+      "image": "e00827-aaa-detail-repas.png",
+      "seconds": 14.440093748000436,
+      "sha256": "389d50855b1f6a966ffaa6854c77936090b087686444348dd62d2f980c73dc41",
+      "bytes": 464479
+    }
+  ]
+}

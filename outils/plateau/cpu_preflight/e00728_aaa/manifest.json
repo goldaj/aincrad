@@ -1,0 +1,20 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00728-aaa",
+      "id": 100728,
+      "commit": "e8e8e766d49d0e1650ffae49c0d222b53dbcfd30",
+      "glb": "e00728-aaa/e00728.glb",
+      "plan": "e00728-aaa/e00728.json",
+      "glb_sha256": "1e6f226d551b2e040a4ef827eb427ef29d7892f6f61174900605b1a0e8dedbbe",
+      "plan_sha256": "aa49ce0e0ac6bbf53eeccd4ad4902c62565a46f36cfca19bcb9ff561a366f395",
+      "views": {
+        "pots-detail": "pots-detail",
+        "contrechamp": "contrechamp",
+        "tiroirs-bas": "tiroirs-bas",
+        "logis": "logis"
+      }
+    }
+  ]
+}

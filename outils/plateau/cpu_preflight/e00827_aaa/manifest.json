@@ -1,0 +1,27 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00827-aaa",
+      "id": 100827,
+      "commit": "493b87ca253790cc49e77307961d327a7b1960d6",
+      "glb": "e00827-aaa/e00827.glb",
+      "plan": "e00827-aaa/e00827.json",
+      "glb_sha256": "70cbe0d942c0ac53b433fe57aece7bcb050a2cbe721d8d158ff8bbbfedf77b6f",
+      "plan_sha256": "19a7a8728954af4b23a41c62eadff21823db8b37b400b2955b397512d0860479",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "etabli": "etabli",
+        "pendules": "pendules",
+        "detail-mouvement": "detail-mouvement",
+        "detail-etabli-tenons": "detail-etabli-tenons",
+        "detail-roues-clefs": "detail-roues-clefs",
+        "detail-cadran": "detail-cadran",
+        "detail-balancier": "detail-balancier",
+        "detail-portative": "detail-portative",
+        "detail-lit": "detail-lit",
+        "detail-repas": "detail-repas"
+      }
+    }
+  ]
+}

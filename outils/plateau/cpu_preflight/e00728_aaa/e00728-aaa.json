@@ -1,0 +1,94 @@
+{
+  "tag": "e00728-aaa",
+  "plan_id": 100728,
+  "plan_sha256": "aa49ce0e0ac6bbf53eeccd4ad4902c62565a46f36cfca19bcb9ff561a366f395",
+  "glb_sha256": "1e6f226d551b2e040a4ef827eb427ef29d7892f6f61174900605b1a0e8dedbbe",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 48,
+  "visible_lots": 47,
+  "collider_lots_hidden": 1,
+  "visible_instances": 172,
+  "series_transform_verified": 172,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 294106,
+  "setup_s": 0.8010048019996248,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "pots-detail",
+      "plan_pose": [
+        3.48,
+        1.67,
+        -2.46,
+        4.7,
+        1.38,
+        -2.3,
+        56,
+        0
+      ],
+      "image": "e00728-aaa-pots-detail.png",
+      "seconds": 15.040075403000628,
+      "sha256": "d3712f0c31eababaa00703098000a6fb7153c4e2925b0cf0ba1ebfb0998639ea",
+      "bytes": 458413
+    },
+    {
+      "name": "contrechamp",
+      "plan_pose": [
+        6.4,
+        1.67,
+        -3.65,
+        4.08,
+        1.38,
+        -4.87,
+        56,
+        0
+      ],
+      "image": "e00728-aaa-contrechamp.png",
+      "seconds": 14.29936182900019,
+      "sha256": "de4fc858bcab5038412f770a1018bd954e39bd0ebdc794ff64c1cac1fdce9a5f",
+      "bytes": 489768
+    },
+    {
+      "name": "tiroirs-bas",
+      "plan_pose": [
+        8.35,
+        1.67,
+        -2.62,
+        8.35,
+        0.55,
+        -1.1,
+        56,
+        0
+      ],
+      "image": "e00728-aaa-tiroirs-bas.png",
+      "seconds": 16.05465644800006,
+      "sha256": "f7330f9ebd2d5f77ba22ffbefd5e0640a8d4db295d451d23eca74300691b7c62",
+      "bytes": 446090
+    },
+    {
+      "name": "logis",
+      "plan_pose": [
+        -8.0,
+        5.967920921,
+        -3.18,
+        -8.0,
+        5.1179209210000005,
+        -1.68,
+        64,
+        0
+      ],
+      "image": "e00728-aaa-logis.png",
+      "seconds": 14.324110245000156,
+      "sha256": "2523cf412969afabea94f8baf3d942f440056634aa767de7527612698d3ee229",
+      "bytes": 480014
+    }
+  ]
+}

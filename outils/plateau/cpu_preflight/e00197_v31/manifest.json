@@ -1,0 +1,25 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00197-v31",
+      "id": 100197,
+      "commit": "f5143bed5fd8f5046cd9c205374e7cac8b7325af",
+      "glb": "e00197-v31/e00197.glb",
+      "plan": "e00197-v31/e00197.json",
+      "glb_sha256": "ec8f87978a9293fe3f4ffef961a6320db141b5bcac836878f132b71c36d02470",
+      "plan_sha256": "3ec1ca313f745e040a428ab65e0232ce05f22dbe1fd5f958c0e3d2571631f2ee",
+      "views": {
+        "detail-croute-caisse": "detail-croute-caisse",
+        "detail-croute-claie": "detail-croute-claie",
+        "detail-comptoir-assemblage": "detail-comptoir-assemblage",
+        "detail-four-voussoirs": "detail-four-voussoirs",
+        "detail-four-cavite": "detail-four-cavite",
+        "detail-petrin-farine": "detail-petrin-farine",
+        "detail-farinier-coutures": "detail-farinier-coutures",
+        "detail-banc-tenons": "detail-banc-tenons",
+        "detail-literie-pli": "detail-literie-pli"
+      }
+    }
+  ]
+}

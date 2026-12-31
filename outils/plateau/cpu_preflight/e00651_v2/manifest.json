@@ -1,0 +1,26 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00651-v2",
+      "id": 100651,
+      "commit": "d61a8c911f206d9a45dd35eacf8f6c1e2237658a",
+      "glb": "e00651-v2/e00651.glb",
+      "plan": "e00651-v2/e00651.json",
+      "glb_sha256": "43964b7a540c47ee7d56f88f151f09201cd6893fb4cb197d02c2f91015e1e090",
+      "plan_sha256": "49084b4379bd4497e7291787dd3d8e38402504d19da55aec527c624937a868fc",
+      "views": {
+        "detail_assemblage": "detail_assemblage",
+        "detail_bureau": "detail_bureau",
+        "detail_etagere": "detail_etagere",
+        "detail_etui": "detail_etui",
+        "detail_lit": "detail_lit",
+        "detail_ouie": "detail_ouie",
+        "detail_outils": "detail_outils",
+        "detail_repas": "detail_repas",
+        "detail_siege": "detail_siege",
+        "detail_support": "detail_support"
+      }
+    }
+  ]
+}

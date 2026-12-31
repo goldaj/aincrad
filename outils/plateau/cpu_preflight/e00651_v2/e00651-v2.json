@@ -1,0 +1,196 @@
+{
+  "tag": "e00651-v2",
+  "plan_id": 100651,
+  "plan_sha256": "49084b4379bd4497e7291787dd3d8e38402504d19da55aec527c624937a868fc",
+  "glb_sha256": "43964b7a540c47ee7d56f88f151f09201cd6893fb4cb197d02c2f91015e1e090",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 3,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 6.848052318737541e-07,
+  "visible_triangles_instanced": 97426,
+  "setup_s": 0.78042018799988,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail_assemblage",
+      "plan_pose": [
+        -0.72,
+        1.67,
+        -4.14,
+        -2.24,
+        1.12,
+        -4.2,
+        44,
+        0
+      ],
+      "image": "e00651-v2-detail_assemblage.png",
+      "seconds": 18.55922350199944,
+      "sha256": "634bd60d8e80ebfd7dec4bd9f7ccc0bc08c8a665d6c063d6b7162d7e9323ec80",
+      "bytes": 501636
+    },
+    {
+      "name": "detail_bureau",
+      "plan_pose": [
+        0.8,
+        6.106406189,
+        -2.08,
+        0.8,
+        5.486406189,
+        -3.22,
+        42,
+        1
+      ],
+      "image": "e00651-v2-detail_bureau.png",
+      "seconds": 18.199456201999965,
+      "sha256": "27015acd12c6106f44637e8039085e63e6817857ad4bd101b76b7d5990bc6ea3",
+      "bytes": 458596
+    },
+    {
+      "name": "detail_etagere",
+      "plan_pose": [
+        -3.52,
+        1.67,
+        -2.65,
+        -4.83,
+        1.02,
+        -2.65,
+        48,
+        0
+      ],
+      "image": "e00651-v2-detail_etagere.png",
+      "seconds": 18.466181243999927,
+      "sha256": "44f3e9bfb77c88cd9b4ceda59c9e592ee642bf9869bdb0ccc2b4565175512887",
+      "bytes": 473577
+    },
+    {
+      "name": "detail_etui",
+      "plan_pose": [
+        3.1,
+        1.67,
+        -4.92,
+        4.2,
+        0.72,
+        -4.92,
+        45,
+        0
+      ],
+      "image": "e00651-v2-detail_etui.png",
+      "seconds": 17.93236824500036,
+      "sha256": "bfe5d05fe84d4e6b0626376dfa755072b2eaff0b2d98d746bc33da89d10a24b6",
+      "bytes": 459748
+    },
+    {
+      "name": "detail_lit",
+      "plan_pose": [
+        -2.53,
+        6.106406189,
+        -2.75,
+        -3.89,
+        5.316406189,
+        -2.75,
+        48,
+        1
+      ],
+      "image": "e00651-v2-detail_lit.png",
+      "seconds": 17.524882875999538,
+      "sha256": "83b96308171b211feffec0fb959cc477e5263b8b73838d7f89f43ffaffd79349",
+      "bytes": 426721
+    },
+    {
+      "name": "detail_ouie",
+      "plan_pose": [
+        2.25,
+        1.67,
+        -1.26,
+        2.05,
+        1.05,
+        -2.47,
+        45,
+        0
+      ],
+      "image": "e00651-v2-detail_ouie.png",
+      "seconds": 17.728159471000254,
+      "sha256": "5ff91ec46d0eb7ffefc45a1b92e06b0db5663b68fe9d752001b4545d2e27e42f",
+      "bytes": 476164
+    },
+    {
+      "name": "detail_outils",
+      "plan_pose": [
+        -3.52,
+        1.67,
+        -2.65,
+        -3.05,
+        1.1,
+        -4.22,
+        48,
+        0
+      ],
+      "image": "e00651-v2-detail_outils.png",
+      "seconds": 18.7261982480004,
+      "sha256": "287fc6411e6652d5f2345e0dc31e71350e427b1347b103097e09b347e05fccdc",
+      "bytes": 497723
+    },
+    {
+      "name": "detail_repas",
+      "plan_pose": [
+        3.05,
+        6.106406189,
+        -2.89,
+        4.45,
+        5.396406189,
+        -2.89,
+        45,
+        1
+      ],
+      "image": "e00651-v2-detail_repas.png",
+      "seconds": 18.115680308000265,
+      "sha256": "460d3708662f155ca49b9bdf01e9b5811030a2337e0ecdfea5e9886bbeaa4696",
+      "bytes": 462950
+    },
+    {
+      "name": "detail_siege",
+      "plan_pose": [
+        -2.48,
+        1.67,
+        -1.62,
+        -2.48,
+        0.67,
+        -2.72,
+        48,
+        0
+      ],
+      "image": "e00651-v2-detail_siege.png",
+      "seconds": 17.356068365999818,
+      "sha256": "16dcccbd6f3822b7e6701f7d53f7ed2c0912c4ddab70ea4b296d1f2c312d3863",
+      "bytes": 476448
+    },
+    {
+      "name": "detail_support",
+      "plan_pose": [
+        3.68,
+        1.67,
+        -1.62,
+        4.78,
+        1.12,
+        -1.62,
+        45,
+        0
+      ],
+      "image": "e00651-v2-detail_support.png",
+      "seconds": 17.068167112999618,
+      "sha256": "f5d8d4541e89cab266c6f510b371ea7e51a97aca387e2b803c58e97b9bd81fdd",
+      "bytes": 457672
+    }
+  ]
+}
