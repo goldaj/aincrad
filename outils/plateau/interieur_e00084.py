@@ -83,13 +83,13 @@ def bobine(m,mode):
 
 def table_pêche(m,mode):
     for x in (-.84,.84):
-        for z in (-.33,.33):m.poutre((x,.018,z),(x,.83,z),.12,BOIS_D,BOIS)
+        for z in (-.33,.33):m.poutre((x,-.001,z),(x,.83,z),.12,BOIS_D,BOIS)
     m.taille_douce((0,.87,0),(2.23,.15,.91),MIEL,BOIS,coupe=.045)
     m.taille_douce((-.37,.959,0),(.84,.018,.69),LIN,ÉTOFFE,coupe=.025)
     for j in range(4):
         with m.repere(-.65+j*.20,.956,(-1)**j*.10):flotteur(m,j%3)
     for j in range(2):
-        with m.repere(.43+j*.40,.947,-.06):bobine(m,j)
+        with m.repere(.43+j*.40,.944,-.06):bobine(m,j)
     m.courbe([(-.9,.966,.25),(-.7,.966,.31),(-.52,.966,.27),(-.39,.966,.34),(-.15,.966,.27)],.008,CREME,ÉTOFFE,6)
 
 def paniers(m,mode):
@@ -106,7 +106,7 @@ def étagère(m,mode):
     for y in (.16,.81,1.45,2.06):m.taille_douce((0,y,0),(2.08,.085,.68),MIEL,BOIS,coupe=.025)
     for i in range(3):
         for j in range(4):
-            with m.repere((j-1.5)*.43,.21+i*.64,.025):bobine(m,(i+j+mode)%3)
+            with m.repere((j-1.5)*.43,.2015 if i==0 else .21+i*.64,.025):bobine(m,(i+j+mode)%3)
     m.taille_douce((0,2.12,0),(2.15,.13,.69),NOIX,BOIS,coupe=.035)
 
 def panneau(m,mode):
@@ -175,33 +175,39 @@ def construit():
     meuble(Meuble("banc","coffre_siege",1.74,.60,.56,84001,PALETTE),1.0,-4.45,0)
     serie("FiletPeche1",filet,1,-1.85,-10.80,0,2.30,.65,2.43)
     meuble(Meuble("table","treteaux",1.90,.83,.94,84002,PALETTE),-4.45,-10.65,0)
-    d.serie("BobinePeche0",(-4.45,.946,-10.65),0,bobine,0)
+    d.serie("BobinePeche0",(-4.45,.939,-10.65),0,bobine,0)
     # Family and keeper's own tackle, reserve dry nets behind landing.
     meuble(Meuble("lit","alcove",1.62,2.12,1.47,84003,LOGIS),-4.65,-1.52,H0,pi/2)
+    # Deck between frame and mattress; +/-1 mm overlap at measured interfaces.
+    d.lots["SerieMVa65609c6f95292e80bc3"].bloc((0,.5012025,0),(1.48,.019595,1.98),LOGIS.ossature,BOIS)
     meuble(Meuble("rangement","coffre",1.35,.67,.67,84004,LOGIS),-2.55,-1.22,H0)
     meuble(Meuble("lit","montants",1.0,1.87,1.08,84005,LOGIS),-1.10,-2.5,H0,pi/2)
+    d.lots["SerieMV4aa4550dd224b046c9a5"].bloc((0,.4139343,0),(.90,.0165314,1.76),LOGIS.ossature,BOIS)
     meuble(Meuble("rangement","commode",1.55,.65,1.10,84006,LOGIS),-5.73,-3.95,H0,-pi/2)
     meuble(Meuble("table","pied_central",1.49,1.13,.89,84007,LOGIS),2.20,-1.68,H0)
-    d.serie("RepasPeche",(2.20,H0+.896,-1.68),0,repas,0)
+    d.serie("RepasPeche",(2.20,H0+.889,-1.68),0,repas,0)
     meuble(Meuble("banc","coffre_siege",1.55,.60,.56,84008,LOGIS),2.20,-2.87,H0)
     serie("TablePeche",table_pêche,0,5.05,-4.65,H0,2.24,.92,1.32,pi/2)
     serie("RackCannes0",rack_cannes,0,5.60,-8.74,H0,2.08,.73,2.55,pi/2)
     serie("FiletPeche1",filet,1,3.68,-10.78,H0,2.30,.65,2.43)
     serie("EtagerePeche0",étagère,0,-3.80,-10.72,H0,2.16,.71,2.20)
     meuble(Meuble("rangement","coffre",1.90,.67,.69,84009,LOGIS),5.40,-1.60,H0,pi/2)
-    for y,x,z,a,k,hy in [(0,-.24,-6.84,0,0,1.4),(0,-6.44,-1.65,-pi/2,1,1.63),(0,6.44,-2.95,pi/2,2,1.64),(0,-.25,-11.48,0,2,1.65),
-              (H0,-6.44,-1.55,-pi/2,1,1.61),(H0,-6.44,-5.30,-pi/2,2,1.58),(H0,6.44,-3.05,pi/2,1,1.62),(H0,-.3,-11.48,0,0,1.62)]:
+    for y,x,z,a,k,hy in [(0,-.24,-6.94,0,0,1.4),(0,-6.51546656,-1.65,-pi/2,1,1.63),(0,6.51546656,-2.95,pi/2,2,1.64),(0,-.25,-11.548552046,0,2,1.65),
+              (H0,-6.51546656,-1.55,-pi/2,1,1.61),(H0,-6.51546656,-5.30,-pi/2,2,1.58),(H0,6.51546656,-3.05,pi/2,1,1.62),(H0,-.3,-11.548552046,0,0,1.62)]:
         d.serie("PanneauPeche"+str(k),(x,y+hy,z),a,panneau,k)
+    # Two distinct small timber standoffs join the stair-side ornament to the stringer.
+    for px in (-.84,.36):
+        d.lot("MontagePanneauPeche","Ornements").bloc((px,1.4,-7.10),(.12,.16,.112),NOIX,BOIS)
     t=d.lot("DecorPeche","Ornements")
     for j in range(10):
         for e in (-1,1):
             with t.repere(e*.69,.018,-1.28-j*.20,e*pi/4):t.bloc((0,0,0),(.12,.020,.20),BLEU if j%2 else VERT,GRÈS)
     t.taille_douce((-4.55,H0+.015,-3.15),(1.65,.026,.64),BLEU,ÉTOFFE,coupe=.015)
     for x in (-5.21,-4.94,-4.67,-4.40,-4.13,-3.86):t.bloc((x,H0+.034,-3.39),(.14,.012,.12),CREME,ÉTOFFE)
-    for y,h,locs in [(0,H0,[(-3.72,-1.39),(3.8,-1.45),(-4.15,-4.75),(4.35,-4.70),(5.75,-8.36),(-3.4,-10.6)]),
-             (H0,H,[(-4.65,-1.52),(2.2,-1.68),(5.05,-4.65),(5.60,-8.74),(-3.8,-10.72)])]:
+    for y,h,locs in [(0,H0,[(-3.72,-1.39),(3.8,-1.45),(-4.15,-4.75),(4.35,-4.70),(5.75,-8.36),(-3.5,-10.7)]),
+             (H0,H,[(-4.65,-1.52),(2.2,-1.68),(5.15,-4.65),(5.60,-8.54),(-3.8,-11.02)])]:
         for x,z in locs:
-            h0=y+h-.66;d.serie("LanternePecheH" if y else "LanternePecheB",(x,h0,z),0,lanterne,.38,.46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
+            h0=y+h-.66;d.serie("LanternePecheH" if y else "LanternePecheB",(x,h0,z),0,lanterne,.38,.47 if y else .354,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
     for y in (0,H0):
         for x in (-4.3,4.3):d.lumiere((x,y+2.10,-.62),"f1e4c6",4.0,.95)
     stations=[("Seuil",0,-1.71,0),("Cannes gauche",-3.72,-2.75,0),("Cannes droite",3.8,-2.75,0),("Filet",-3.25,-3.70,0),("Assemblage",4.35,-3.68,0),("Bobines",3.85,-7.72,0),("Réserve",3.60,-9.12,0),("Volée",-6.17,-7.90,0),
