@@ -520,11 +520,31 @@
           "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058509941
+        },
+        {
+          "asset_sha256": "2695469d13a67a1e0593b7fa5f57bb3492cbb85b6a4d0f773ddc38ed94403eec",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "0f491275bfc5944e418fa828acfcf7294f239add3f019f2d73e1f9a2549cae25",
+          "inventory_source_commit": "658d55ed1095351085dd78ee082dc23646cb599d",
+          "inventory_summary_sha256": "ea2ca18beaf91f6f74cc8a338b4959fb0a9ff65ce0180746e28e69ee23e62776",
+          "main_pin": "eefbaf85aefdfae1bf51f6a3eddbd3b9882e9318",
+          "nonce": "0189ddd3e9d442349dd98b3e9088e3c3",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-potions",
+          "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
+          "plan_sha256": "9004930ad28fd5813c7b7a09cb16ba7deb6ce690fed0743f52614e84fbc7d27b",
+          "prior_candidate_pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "f47e013bcb1626d602d3cb874b2510235cb84832",
+          "reason": "Reprise historique E36 autoris\u00e9e par coordinateur: fixations lanternes, presse et liasses, matelas et panneaux \u00e0 appuis mesur\u00e9s. G\u00e9om\u00e9trie murs, m\u00e9tier, voie et regard conserv\u00e9s, QA native obligatoire.",
+          "refs_sha256": "99abaf28e394bf682a491b691b0878b0b7fed8fcedfe865028c40a16c69dfc54",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-07",
+          "utc_ns": 1798744772089260200
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-potions",
       "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00037": {
       "history": [
