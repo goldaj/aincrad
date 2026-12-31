@@ -1484,3 +1484,7 @@ Adresse originale 100029, intérieur non canonique, carte indépendante, accès 
 ### Papeterie du feuillet blond (E00036) — 31 décembre 2026
 
 Adresse originale 100036, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00036.md) et [recette finale](essais.md#papeterie-du-feuillet-blond-e00036--contrôle-final-du-31-décembre-2026).
+
+### L’atelier des empreintes de cire (E05124) — 31 décembre 2026
+
+Adresse originale 105124, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e05124.md) et [recette finale](essais.md#latelier-des-empreintes-de-cire-e05124--contrôle-final-du-31-décembre-2026).

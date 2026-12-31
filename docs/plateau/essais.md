@@ -3516,3 +3516,37 @@ SHA exacts:
 Dossier preuves local privé : `D:\Codex\tmp\Eclaire-Aincrad-e00036-reprise`. Original historique `D:\Codex\tmp\Eclaire-Aincrad-e00036-preflight-historical` ; baseline et claim receipt préservés. Aucun main/GPU.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `e36473cefc513dc6bd1e3eae0f8a567e4a5a351cea05b7c372bb044db7c5ec5e`, plan QA `ae2fb7cf03d480147fa46aef119889dcb18c300e7fdb94c7bc9d86320a0659a0`, revue indépendante `c741656d120341de0c201bb7e7864dca7cbd4ee084e2fd09a70b0707ffe669dd`. Reçu de régression prospectif `d0d7ec2bff6b9ba637e29851b9d74bf38683a5c5eeef63ee25f1433a897c3e98`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## L’atelier des empreintes de cire E05124 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `6819ef9395e6068fdf6ca1f8fbd08f66ad633d3a`. [Fiche](../atelier/001/e05124.md). GLB `76ab8305a5c203370fe6ba9e76afc9178ac0179942b6bb39e497ee14628cfa21`, plan canonique `a99930821ac97e6b84b82bf288f3a6197b5fd3170f70bbd6836f4a7b1ce059a5`. Recette isolée : 685/685 contrôles, 66 nouvelles vues, 248.77 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 77/77, 0 vues | `3183857bfed97b9afeaac2b642fd9451fa9b61c68d3e1f0449efc03002dcaa9c` |
+| marche | 178/178, 0 vues | `200d2aae14485e09918ad56e270728286e0d04ab2c52a86b930e6efff2862abe` |
+| jour | 215/215, 33 vues | `3d8fc53d8ccc6cbc609951548c336359c851c8b2ecbafd585419d645d2482530` |
+| soir | 215/215, 33 vues | `2a7d4fb1f8f5017829e8f91b0a07acc24db9eb78f85b052b11a5bbc53e240f45` |
+| Régression E00036 | 146/146 | `c18a3b81b50b7c9dcd0b0a35b88ae388a6ab016eb7397cd1afd08ec965d7f926` |
+
+# E05124 V9 - finition locale du banc prive
+
+**Candidat distant, QA native V9 non effectuee.** Exact V8 parent 8d0a2cfff767987b5062f31547741f9f0a3f984c, branche dot/interieurs001-empreintes-e05124, V9 distant fd09ddcd01ab368db0f5f7bc384764ae71957f54 arbre6ed29a3db09639d95b249d08020d9f7fef6c729f. 3 M seulement fiche/recette/plan. Moteur generique publie main/dot `991904d7d37b5bc19c3a2d42cb975b329d8ad21a`; FF autorise et verifie de la branche candidate, CAS registre `17f8123029d59fcac2daf1bdef791045818ad62b` parent `9b3ee9f8f58a13f280dd72105531bc9a915a18de`, seule entree e05124 modifiee, owner architecture-interieurs candidate, main/dot inchanges. Recu publication SHA `e051211de62d40eb5eb59674a4994311fbf843cc2e6d8f4813948c3897ff617a`. Pas de QA native V9.
+
+La V8 a corrige les liaisons physiques ciblees; son macro banc prive conserve des scintillements blancs. Huit bras natifs independants A/B/C/D jour/soir : 1296 controles, 128 captures, 248.77m par processus, angles macro fixes et +/-7 degres. ROI seuil fixe stock79/67, A0 78/52, B/C/D0/0. C2 seule suppression de la pente de scan bois couche2 instance exacte : visuellement propre, reflet de rail conserve, grain/albedo/rugosite/speculaire inchanges. B1 supprimait aussi un reflet legitime, D3 laisse trace pale malgre score0. Controls non-cibles delta<=7 par canal hors banc visible. Sensibilite aux normales du scan/specularite, pas cause unique certifiee ni resultat native V9.
+
+Le plan V9 est canonique identique sauf ajout `finitions_series:[{"serie":"SerieBancPrive5124_0","instance":0,"bois_pente":0.0}]`, pose unique [-8.1,4.074978987,-3.8,-1.5707963267948966]. GLB UV2 raw exact : 580 triangles couche2, 152 couche9, 680 couche21, zero mixte. Recette AST identique apres retrait de l'unique affectation metadata finale. Aucune modification du plan de parcours, d'Appuis, de geometrie, de visage/couleur, de lumiere ni de shader dans ce commit candidat. Le moteur generique externe doit valider et consommer le contrat optionnel, sans override partage ni modification du comportement par defaut des autres plans.
+
+Rejeu CPU Blender4.3.2 1 fil source f5696ed7/toolkit817e0766 : 28 objets, 74637 faces, 850 sondes portes, 186 sondes volees. GLB V8 produit a l'octet et plan V9 genere a l'octet. Blender V8 conserve a l'octet (registre banques/poses/masques, pas plan); son propre reexport avec plan V9 externe produit le GLB V8 exact, plan externe non modifie. Blender regenerable mais le fichier .blend d'une nouvelle fabrication est differemment hash, non adopte. Aucune geometrie nouvelle; relecture shader/validation de schema et regression moteur a mener par outillage, revue native finale obligatoire.
+
+| Livrable | SHA256 |
+|---|---|
+| GLB inchange | 76ab8305a5c203370fe6ba9e76afc9178ac0179942b6bb39e497ee14628cfa21 |
+| Blend inchange | ed7aac73b448a772fac2f9027af04e1ccb9eecd747f0b013f5c1597ad3467c0b |
+| Plan V9 | a536ba60b7b1e19128e17e3dbc5a92282ff70363eddec14c2a590613b1f3f953 |
+| Recette V9 | 82fc4429a0ffde998e585086b03128e6d0dda9aad27a7275647824a4573145e7 |
+| Fiche | 6563a4783be0a435dc04b6d70c3dda7a4387538ee2124bb7b2ee0a46e950553a |
+
+Preuves originales diagnostic natif D:\Codex\tmp\Eclaire-E5124-material-probe-evidence\RESULTS-DESIGN.md SHA4e0138c72c2f453700f70e405f76fe6738faef153cf672984e4a2323dd01d255; comparateur f3c70c634387b067ac73be6d281353c0ac9026e4e5c16d222016084cd652cecc. Candidate preparation locale D:\Codex\tmp\Eclaire-Aincrad-E5124-v9-prep, receipt local9e96a0a44c35d1e1bf494291435f250dfedfd01e6e59532f77b5c6e38143d576, source metadata cc1827becc99deb2bf3f3371e0d288a3b7e1ad7c6553bb7346bb8caee90bd112, replay/reexport283c3dc26e97b4309491cdda0670a6e348cad671d2dd84248c28f430d496c81f. QA reentree/route/plan/graphique profil jour et soir, source shader compile et controls stock, revue artistique independante et regression requises. Attention: ne pas fusionner E5124 metadata sur moteur ne consommant pas ce champ.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `32a1983b1dfd7e2a06bb2b416b08f9b38007c4b0bc6641bcfcb150cd95df0404`, plan QA `960039ef14bcd237fd25e65805d8fd56cd8270b0eacfde0c344f832e85dc4bfd`, revue indépendante `b6c91748e422615f25302cd6b26a626c5e68d1f684c4e3dd79e1ef9f180c37e0`. Reçu de régression prospectif `cfbc54bb063f36ac084e7a705a2acbf0a5d1a9418124e8fc2c92e15c3f88640c`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

@@ -853,6 +853,20 @@
       },
       "preuve": "docs/plateau/essais.md#papeterie-du-feuillet-blond-e00036--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "760839028a7ab8a9dd620b95798c56294fee2f81ec951aa4506186a280cbcaf4"
+    },
+    "E05124": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e05124.glb": "76ab8305a5c203370fe6ba9e76afc9178ac0179942b6bb39e497ee14628cfa21"
+      },
+      "preuve": "docs/plateau/essais.md#latelier-des-empreintes-de-cire-e05124--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "a99930821ac97e6b84b82bf288f3a6197b5fd3170f70bbd6836f4a7b1ce059a5"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
