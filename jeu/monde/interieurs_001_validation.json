@@ -391,6 +391,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "3712bd966b18856a7671c279ef3ef4ed24c71a04d4ada2f167da8874bf3b9b99"
+    },
+    "E00919": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00919.glb": "ac14c33384b6c54574457fb9516f3df55809634504a0a234e0f926ed964c057d"
+      },
+      "preuve": "docs/plateau/essais.md#la-maison-aux-tesselles-vertes-e00919--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "2429c7936a76208a3d4d7434bfe84406c5e53ac6501ac6a66b1263c5f694e58c"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

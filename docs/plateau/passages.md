@@ -1352,3 +1352,7 @@ Adresse originale 100027, intérieur non canonique, carte indépendante, accès 
 ### Maison des deux veillées (E00198) — 31 décembre 2026
 
 Adresse originale 100198, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00198.md) et [recette finale](essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026).
+
+### La maison aux tesselles vertes (E00919) — 31 décembre 2026
+
+Adresse originale 100919, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00919.md) et [recette finale](essais.md#la-maison-aux-tesselles-vertes-e00919--contrôle-final-du-31-décembre-2026).

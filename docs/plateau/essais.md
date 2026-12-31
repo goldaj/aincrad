@@ -2565,3 +2565,21 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Maison des deux veillées : foyer d'un couple, cuisine à chaud avec chaudron suspendu, table pour deux usages, patère manteau/linge, chambre double, écritoire et objets personnels. V6 ciblée sur bureau : pieds raccourcis .656m, emboîtement .036m sous plateau, 38 paires coplanaires du plan cible à zéro, deux octogones sombres disparus au même cadrage CPU, 27/28 maillages inchangés, plan et parcours identiques. 59 paires zéro traversée stricte, 24 yeux dégagés, deux contacts pied rampe attendus. 15 vues CPU et A/B ciblé indépendant ; autres plans coplanaires à vérifier visuellement, aucune validation native présumée. Finition renforcée, lieu non canonique.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `7e2b275bbb088493fac761b9715a42555d345b31f6f8c924fcfb0122d769cf10`, plan QA `3549ed1b1c6267b69fcce9b708a74b64c55514175cc50194918f26a539d5a8b9`, revue indépendante `daa165d9fc6242856746974109a49dfa1d8c664225c38c0f1a7b75b1dc60290a`. Reçu de régression prospectif `1966c64877b5573d6f135f8b65e931065709ac8fe7eabf229157276e5e64bcb1`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## La maison aux tesselles vertes E00919 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `f7eefd1c749dc1442846323fd6cbea08cd9323c9`. [Fiche](../atelier/001/e00919.md). GLB `ac14c33384b6c54574457fb9516f3df55809634504a0a234e0f926ed964c057d`, plan canonique `2429c7936a76208a3d4d7434bfe84406c5e53ac6501ac6a66b1263c5f694e58c`. Recette isolée : 785/785 contrôles, 74 nouvelles vues, 232.25 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 91/91, 0 vues | `6bb9b8da8180a28369e426bdc077c39fc2b236c739d771e0bbf372556af4b8ec` |
+| marche | 204/204, 0 vues | `5bff45e9bd3ebd524f93b856587c49691f8c33c6816eb9946d492f0e3db8f551` |
+| jour | 245/245, 37 vues | `9f224ec7f50c277467cd37ac9c0b5f3ce30e4b660ae41c5e0d419fe3f6e1994e` |
+| soir | 245/245, 37 vues | `def6224abdda5d5191964e6fe02035d80c9da9b484d63a0fa6794b4ea610b321` |
+| Régression E00198 | 172/172 | `aa11615917e1d7a23af2f793188f426fc57f3f6f1c3e9214241c252d88069cf4` |
+
+Maison aux tesselles vertes, mosaïste et demeure familiale fictifs dans Cite2, deux niveaux. Médaillon en cours, rosace finie, casier et panneau échantillons, outils de taille et de tri, banc client, deux chambres et coin enfant à motif distinct. Tesselles jointives et reliefs réels, outil de tessellation générique, assemblages et détails de métier. Version V4 corrigée orientation chevalet et casier, 13 vues CPU jour +4 soir, 27 yeux sans alerte, 40143 triangles primaires /12 formes distinctes. Prévol ne prouve pas moteur ni beauté ; recette native jour/soir et revue artistique indépendante renforcée obligatoires. Aucun lieu canonique, gameplay ni certification AAA.
+
+Retouche V7 ciblée après refus artistiques du foyer : deux coffres réellement distincts et individuels, nouveau service repas quatre usages, ornements et tapis, objets céramique/linge. 24 anciens maillages avec accessors exacts (héros, lits, bureau enfant), mêmes routes/stations et vues historiques avec deux macros supplémentaires. Cadre monobloc du coffre enfant supprime les 14 paires coplanaires ciblées (aire .000650895 m² à zéro). 29/29 pieds, 15/40 poses, 13 familles, route analytique120,52m ; 23 vues CPU relues, aucun verdict natif présumé.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `72dfec96e66e1dd38eceff52279519fdc11d7b6c9e6c60bd2bce1a1a4925aaf6`, plan QA `7f947ca7d2cec088415add5d68986e42ce06d3ddd28e250f786d391b68e82f2e`, revue indépendante `a831486e995a1d3877b9e1b83980cdffd63a79586b662ec271a4f4bc635d4b4d`. Reçu de régression prospectif `d55bbf8bf6df69305c888bd5d3ed81d26e2e03f8fd3d9212f5023a74d2904e96`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

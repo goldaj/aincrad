@@ -2808,3 +2808,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00027** — [Recette finale](../plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026) : 791/791, 52 nouvelles vues, 359.36 m à pied et régression E00197 222/222. Revue indépendante favorable.
 
 - **Assistant · E00198** — [Recette finale](../plateau/essais.md#maison-des-deux-veillées-e00198--contrôle-final-du-31-décembre-2026) : 675/675, 64 nouvelles vues, 189.90 m à pied et régression E00027 220/220. Revue indépendante favorable.
+
+- **Assistant · E00919** — [Recette finale](../plateau/essais.md#la-maison-aux-tesselles-vertes-e00919--contrôle-final-du-31-décembre-2026) : 785/785, 74 nouvelles vues, 232.25 m à pied et régression E00198 172/172. Revue indépendante favorable.
