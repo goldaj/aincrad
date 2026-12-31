@@ -1,0 +1,299 @@
+{
+  "schema": "aincrad.air1_storage_bench/1",
+  "sources": {
+    "e00003": {
+      "air_bytes": 797196,
+      "header_bytes": 17870,
+      "raw_shape_bytes": 12284118,
+      "max_raw_shape_bytes": 9827635,
+      "shape_count": 28,
+      "air_sha256": "6169845eb6bebc1b79e28a8b2e94438f1da8d0ac8c7e2e1b25d71ef24a97e513"
+    },
+    "e00004": {
+      "air_bytes": 1287720,
+      "header_bytes": 20334,
+      "raw_shape_bytes": 16134327,
+      "max_raw_shape_bytes": 1755997,
+      "shape_count": 32,
+      "air_sha256": "b18e6b47659928baa64c2e2142ef3ae3f8758079f9fa18e5d6ad08aa653c4b52"
+    },
+    "e00016": {
+      "air_bytes": 626423,
+      "header_bytes": 52462,
+      "raw_shape_bytes": 5963348,
+      "max_raw_shape_bytes": 1040753,
+      "shape_count": 87,
+      "air_sha256": "4fc2ead200c7ea2f84f8a9b93ed22a0689d0865a331ff738966236e921214b76"
+    }
+  },
+  "per_house": {
+    "e00003": [
+      {
+        "variant": "outer_gzip9",
+        "bytes": 775242,
+        "baseline_bytes": 797196,
+        "reduction_pct": 2.75390242801018,
+        "pack_s": 0.02404941199984023,
+        "roundtrip_restore_s": 0.00775434499973926,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "outer_zstd9",
+        "bytes": 771000,
+        "baseline_bytes": 797196,
+        "reduction_pct": 3.286017491307036,
+        "pack_s": 0.03729948499949387,
+        "roundtrip_restore_s": 0.0002706220002437476,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "outer_xz6",
+        "bytes": 741704,
+        "baseline_bytes": 797196,
+        "reduction_pct": 6.9608979473053,
+        "pack_s": 0.14676557300026616,
+        "roundtrip_restore_s": 0.017967284999940603,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "zstd9_independent_raw",
+        "bytes": 459996,
+        "baseline_bytes": 797196,
+        "reduction_pct": 42.29825538512486,
+        "pack_s": 0.06748923899976944,
+        "roundtrip_restore_s": 0.4022980110003118,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "zstd9_independent_heldout_dict32k",
+        "bytes": 474214,
+        "baseline_bytes": 797196,
+        "reduction_pct": 40.51475421351838,
+        "pack_s": 0.0745549769999343,
+        "roundtrip_restore_s": 0.40115719700042973,
+        "roundtrip_exact": true,
+        "dictionary_bytes": 32768,
+        "training_samples": 512,
+        "training_s": 0.16191463099949033,
+        "training_houses": [
+          "e00004",
+          "e00016"
+        ]
+      },
+      {
+        "variant": "solid_raw_zstd9",
+        "bytes": 438105,
+        "baseline_bytes": 797196,
+        "reduction_pct": 45.04425511417518,
+        "pack_s": 0.12983137300034286,
+        "roundtrip_restore_s": 0.39398926900048536,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "solid_raw_xz6",
+        "bytes": 282700,
+        "baseline_bytes": 797196,
+        "reduction_pct": 64.53820641347924,
+        "pack_s": 1.2772099889998572,
+        "roundtrip_restore_s": 0.3985892189994047,
+        "roundtrip_exact": true
+      }
+    ],
+    "e00004": [
+      {
+        "variant": "outer_gzip9",
+        "bytes": 1263308,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 1.895753735284067,
+        "pack_s": 0.03458514500016463,
+        "roundtrip_restore_s": 0.003889382000124897,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "outer_zstd9",
+        "bytes": 1276140,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 0.8992638151150922,
+        "pack_s": 0.0025504080003884155,
+        "roundtrip_restore_s": 9.01040002645459e-05,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "outer_xz6",
+        "bytes": 1256824,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 2.399279346441774,
+        "pack_s": 0.17333238599985634,
+        "roundtrip_restore_s": 0.024341440000171133,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "zstd9_independent_raw",
+        "bytes": 1066823,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 17.154117354704436,
+        "pack_s": 0.13670485599959648,
+        "roundtrip_restore_s": 0.7060882089999723,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "zstd9_independent_heldout_dict32k",
+        "bytes": 1123491,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 12.753471251514304,
+        "pack_s": 0.143329759000153,
+        "roundtrip_restore_s": 0.606555856000341,
+        "roundtrip_exact": true,
+        "dictionary_bytes": 32768,
+        "training_samples": 512,
+        "training_s": 0.1142611780005609,
+        "training_houses": [
+          "e00003",
+          "e00016"
+        ]
+      },
+      {
+        "variant": "solid_raw_zstd9",
+        "bytes": 1074950,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 16.523001894821853,
+        "pack_s": 0.13815436699951533,
+        "roundtrip_restore_s": 0.5670360539998001,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "solid_raw_xz6",
+        "bytes": 850864,
+        "baseline_bytes": 1287720,
+        "reduction_pct": 33.92476625353338,
+        "pack_s": 3.458601454000018,
+        "roundtrip_restore_s": 0.6132119819994841,
+        "roundtrip_exact": true
+      }
+    ],
+    "e00016": [
+      {
+        "variant": "outer_gzip9",
+        "bytes": 586118,
+        "baseline_bytes": 626423,
+        "reduction_pct": 6.434150725627886,
+        "pack_s": 0.015585008999551064,
+        "roundtrip_restore_s": 0.0019522429993230617,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "outer_zstd9",
+        "bytes": 592764,
+        "baseline_bytes": 626423,
+        "reduction_pct": 5.373206283932741,
+        "pack_s": 0.003153120999741077,
+        "roundtrip_restore_s": 0.0001442339998902753,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "outer_xz6",
+        "bytes": 583632,
+        "baseline_bytes": 626423,
+        "reduction_pct": 6.831007162891534,
+        "pack_s": 0.06400298000062321,
+        "roundtrip_restore_s": 0.010757958000795043,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "zstd9_independent_raw",
+        "bytes": 555525,
+        "baseline_bytes": 626423,
+        "reduction_pct": 11.317911379371449,
+        "pack_s": 0.051300582000294526,
+        "roundtrip_restore_s": 0.20370043300044927,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "zstd9_independent_heldout_dict32k",
+        "bytes": 573415,
+        "baseline_bytes": 626423,
+        "reduction_pct": 8.462013687236903,
+        "pack_s": 0.05951633399945422,
+        "roundtrip_restore_s": 0.19360089000019798,
+        "roundtrip_exact": true,
+        "dictionary_bytes": 32768,
+        "training_samples": 512,
+        "training_s": 0.10866116299985151,
+        "training_houses": [
+          "e00003",
+          "e00004"
+        ]
+      },
+      {
+        "variant": "solid_raw_zstd9",
+        "bytes": 400052,
+        "baseline_bytes": 626423,
+        "reduction_pct": 36.13708308922246,
+        "pack_s": 0.04103470300015033,
+        "roundtrip_restore_s": 0.19594300999960979,
+        "roundtrip_exact": true
+      },
+      {
+        "variant": "solid_raw_xz6",
+        "bytes": 319632,
+        "baseline_bytes": 626423,
+        "reduction_pct": 48.97505359796814,
+        "pack_s": 1.034508845000346,
+        "roundtrip_restore_s": 0.23677369199958775,
+        "roundtrip_exact": true
+      }
+    ]
+  },
+  "panel": [
+    {
+      "variant": "panel_solid_gzip_blocks_zstd9",
+      "bytes": 2619497,
+      "baseline_bytes": 2711339,
+      "reduction_pct": 3.38733002402134,
+      "pack_s": 0.02067889599948103,
+      "roundtrip_restore_s": 0.0059674800004358985,
+      "roundtrip_exact": true
+    },
+    {
+      "variant": "panel_solid_raw_zstd9",
+      "bytes": 1926330,
+      "baseline_bytes": 2711339,
+      "reduction_pct": 28.952816302203455,
+      "pack_s": 0.3042114310001125,
+      "roundtrip_restore_s": 1.2086862249998376,
+      "roundtrip_exact": true
+    },
+    {
+      "variant": "panel_solid_gzip_blocks_xz6",
+      "bytes": 2557580,
+      "baseline_bytes": 2711339,
+      "reduction_pct": 5.67096183841268,
+      "pack_s": 0.42301825899994583,
+      "roundtrip_restore_s": 0.053040166999380745,
+      "roundtrip_exact": true
+    },
+    {
+      "variant": "panel_solid_raw_xz6",
+      "bytes": 1445736,
+      "baseline_bytes": 2711339,
+      "reduction_pct": 46.67815422564276,
+      "pack_s": 5.653810895999413,
+      "roundtrip_restore_s": 1.2495030160007445,
+      "roundtrip_exact": true
+    }
+  ],
+  "panel_air_bytes": 2711339,
+  "cross_house_exact_duplicates": [
+    {
+      "shape": "e4c2c4bf592918a90bfebf78729071e36671685a66d620a1f9e8dcd56c685601",
+      "first": "e00003",
+      "other": "e00004",
+      "duplicate_compressed_bytes": 41206
+    }
+  ],
+  "raw_panel_unique_bytes": 34024101,
+  "negative_corruption_refused": true,
+  "zstd_version": "0.25.0",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "notes": "Trusted authoring benchmark, storage only. Native AIR1 restored verbatim for runtime; no geometry changed. Timing wall-clock single pass, not statistically representative."
+}
