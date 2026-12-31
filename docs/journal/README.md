@@ -2726,3 +2726,9 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 
 - **31 décembre 2026 · Annexes** — [V5 p.169–176](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-169176), 176/204, 075 matière comparée à l'obsidienne, grandes colonnes, brume du sol, porte et dôme. Une planche non retenue. **932 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+### Intégration des plateaux 001, 004 et 005 · 31 décembre 2026
+
+- **Utilisateur** - Conserver les travaux interrompus sur leurs branches, réunir les trois chantiers dans `main`, vérifier un nouvel exécutable Windows, puis resynchroniser les branches avec la version intégrée.
+- **Assistant** - Sauvegarder 111 fichiers de travail avant fusion ; intégrer aussi le raccord `essais/005-raccord`. Préserver les deux sections de référence concurrentes des passages. Export 0.8.0 et [227 contrôles réussis, zéro écart](../plateau/essais.md#intégration-windows-080--31-décembre-2026). Les tests n'établissent ni une validation artistique complète, ni une diffusion publique de l'exécutable.

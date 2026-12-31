@@ -2035,3 +2035,22 @@ Le propriétaire a validé sur son PC la promenade 0.3.4 sous réserve de [18 fi
 | `Aincrad.exe` | 104 458 752 | `1171fbcc11204e3ec66de4d9ad4c14b34042fe79dfc821ca78aa12c59126b30c` |
 | `Aincrad.pck` | 708 827 780 | `1923f2816f04bba79a504d9e1ddc54dad874ae6f4f14857082263ed4c6b6c426` |
 | [Archive Windows 0.3.5](https://github.com/goldaj/aincrad/releases/download/v0.3.5-plateau/Aincrad-v0.3.5-Windows-x64.zip) | 652 534 551 | `6b2a486bc65096bdd51322c2be48d0d2dd1e0b0b875bdce07a8f7dc1a46be00a` |
+
+
+## Intégration Windows 0.8.0 — 31 décembre 2026
+
+Intégration des trois chantiers interrompus : 001 (`fc75dc20`), 004 (`90300f4a`), 005 (`337f8cab`), et du raccord indépendant 004–005 (`75018b68`). Les trois instantanés ont été conservés sur leurs branches avant fusion. Les deux sections documentaires concurrentes des passages ont été conservées. Les dix fichiers d'import absents des nouvelles ressources de Karluin sont suivis (`c943ce5f`). La version 0.8.0 a été exportée sous Godot 4.8 stable à partir de cette arborescence.
+
+| Contrôle sur l'exécutable Windows exporté | Réussis | Écarts |
+|---|---:|---:|
+| `--controle --court` (Vulkan Forward+, GTX 1070, bureau isolé) | 204 | 0 |
+| `--controle --rovia --porte` (sans affichage, raccord 003–004) | 10 | 0 |
+| `--controle --karluin --porte` (sans affichage, raccord 004–005) | 13 | 0 |
+| Total | 227 | 0 |
+
+Import, export et les trois contrôles : code de sortie zéro. Les journaux d'erreurs des trois contrôles sont vides. Les tests de passages vérifient les transitions et le retour, pas l'intégralité des décors. Aucun nouvel essai casque physique, ni validation artistique exhaustive, ni mesure de performances. L'export est local ; la distribution publique 0.7.0 demeure inchangée.
+
+| Fichier | Octets | SHA-256 |
+|---|---:|---|
+| `Aincrad.exe` | 104 458 752 | `d11322ff544730371950d9ecf96b2715def163449c9d1356eb0b2612f53655c1` |
+| `Aincrad.pck` | 2 682 208 612 | `1e60b3bd8fce05e283914dd51b8b3e3229dbdfda10242eebb7a00ed6d0e9eb41` |
