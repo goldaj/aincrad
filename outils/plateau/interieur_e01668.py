@@ -328,6 +328,65 @@ def lit_douce(m,mode):
     for x in ((-.37,.37) if mode==0 else (0,)):coussin(m,x,.78,-d*.34,w*.40 if mode==0 else w*.65,d*.25,.18,LIN,mode+1)
 
 
+def livre_recette(m,mode):
+    # Open owner's recipe ledger, sewn spine and ruled abstract marks (no legible text).
+    m.taille_douce((0,.012,0),(.43,.024,.30),'664338',BOIS,coupe=.012,k=0)
+    for e in (-1,1):
+        x=e*.103
+        m.taille_douce((x,.035,0),(.198,.024,.27),'ddc5a0',ÉTOFFE,coupe=.010,k=0)
+        for k in range(6):
+            z=-.1+k*.031;length=.101+.028*cos(k*1.7+e)
+            m.poutre((x-.064,.048,z),(x-.064+length,.048,z+.004),.0035,'8b674b',ÉTOFFE)
+        for k in range(4):m.poutre((x-e*.093,.027,-.105+k*.070),(x-e*.093,.043,-.102+k*.070),.006,'986b46',ÉTOFFE)
+    m.courbe([(0,.046,-.131),(.006,.055,-.05),(0,.047,.13)],.007,BRUN,ÉTOFFE,8)
+    m.courbe([(.04,.049,.10),(.08,.048,.155),(.11,.032,.17)],.006,VIN,ÉTOFFE,8)
+
+
+def bourse_logis(m,mode):
+    # Soft stitched purse, gathered neck and twin tie ring, patron's savings.
+    ondulation(m,[(.001,.064),(.025,.100),(.079,.111),(.136,.091),(.166,.059),(.178,.067)],.09,'805045',ÉTOFFE,28,8,True,.06)
+    for a in range(0,8):
+        r=.098;theta=tau*a/8
+        m.courbe([(r*.65*sin(theta),.014,r*.65*cos(theta)),(r*sin(theta),.078,r*cos(theta)),(.062*sin(theta),.16,.062*cos(theta))],.0025,'b18569',ÉTOFFE,6)
+    m.courbe([(.067*sin(tau*k/24),.158,.067*cos(tau*k/24)) for k in range(25)],.008,LIN,ÉTOFFE,7)
+    m.courbe([(.054,.158,0),(.091,.146,.043),(.12,.078,.09)],.006,LIN,ÉTOFFE,7)
+    m.courbe([(.054,.158,0),(.077,.17,-.045),(.10,.097,-.076)],.006,LIN,ÉTOFFE,7)
+
+
+def carnet_apprenti(m,mode):
+    # Smaller closed notebook with depressed strap and beginner's hand mark.
+    m.taille_douce((0,.010,0),(.25,.020,.20),ARD,BOIS,coupe=.012,k=0)
+    m.taille_douce((0,.03,0),(.229,.027,.181),CREME,ÉTOFFE,coupe=.008,k=0)
+    m.taille_douce((0,.05,0),(.25,.018,.20),ARD,BOIS,coupe=.012,k=0)
+    for k in range(4):m.poutre((-.115,.025,-.068+k*.043),(-.115,.046,-.068+k*.043),.006,LIN,ÉTOFFE)
+    m.taille_douce((.045,.061,0),(.031,.009,.199),BRUN,ÉTOFFE,coupe=.003,k=0)
+    m.boule((.045,.068,.025),(.012,.006,.012),OR,LAITON,10,5)
+
+
+def tablier_plie(m,mode):
+    # Folded work apron with layered hem, ties gathered above cloth, visible patched pocket.
+    for k in range(3):
+        m.taille_douce((0,.022+k*.036,0),(.43-.014*k,.044,.27-.012*k),melange(SAUGE,1+.06*k),ÉTOFFE,coupe=.023,k=0)
+    m.taille_douce((-.027,.119,.024),(.21,.014,.124),LIN,ÉTOFFE,coupe=.013,k=0)
+    m.courbe([(-.115,.129,-.034),(-.115,.13,.08),(.072,.13,.08),(.072,.129,-.034)],.0035,BRUN,ÉTOFFE,6)
+    m.courbe([(-.16,.108,-.07),(-.184,.109,.035),(-.085,.129,.095),(.116,.13,.044)],.008,LIN,ÉTOFFE,7)
+    m.courbe([(.15,.108,-.07),(.17,.115,.01),(.102,.13,.07),(.025,.13,.035)],.008,LIN,ÉTOFFE,7)
+
+
+def pate_en_cours(m,mode):
+    # Distinct half-finished cutting board at upper station; manuscript-like cook marks in flour.
+    outil(m,2)
+    m.taille_douce((-.066,.054,0),(.25,.020,.17),'d9b786',PATE,coupe=.015,k=0)
+    for i in range(2):
+        x=-.13+.117*i
+        pts=[(x+.032*sin(tau*k/30)*(1+.23*cos(tau*k/30*5)),.065,.032*cos(tau*k/30)*(1+.23*cos(tau*k/30*5))) for k in range(31)]
+        m.courbe(pts,.0025,'9f764c',PATE,6)
+    for i in range(8):
+        x=.07+.14*((i*.618)%1);z=.088*cos(i*2.7)
+        m.boule((x,.046,z),(.009,.002,.006),FARINE,PATE,8,4)
+    with m.repere(.124,.047,0):ondulation(m,[(0,.035),(.028,.035),(.028,.030),(0,.030)],.16,CUIV,CUIVRE,30,5,False,.03)
+
+
 def nappe_repas(m,mode):
     # Occupied domestic table: cups, bowls with crumbs, small jug and folded fabric.
     m.taille_douce((0,.025,0),(.62,.035,.43),VIN,ÉTOFFE,coupe=.029,k=0)
@@ -335,7 +394,10 @@ def nappe_repas(m,mode):
         with m.repere(e*.27,.045,0):tour(m,(0,0,0),[(0,.043),(.022,.073),(.070,.098),(.082,.096),(.082,.082),(.027,.039)],CREME,ÉMAIL,28,boucher=True,nuance=.025)
         with m.repere(e*.28,.045,-.22):tour(m,(0,0,0),[(0,.049),(.014,.059),(.142,.075),(.154,.071),(.154,.061),(.03,.046)],BLEU,ÉMAIL,22,boucher=True,nuance=.025)
     if DETAIL:
-        with m.repere(0,.040,.18):douce(m,2)
+        with m.repere(0,.043,.19):
+            tour(m,(0,0,0),[(0,.067),(.012,.088),(.039,.108),(.045,.109),(.045,.094),(.027,.058)],CREME,ÉMAIL,26,boucher=True,nuance=.025)
+            for i,c in enumerate(('bc873f','9f5d42','a98953','a86d42','b6a95c')):
+                a=tau*i/5;m.boule((.057*sin(a),.045,.057*cos(a)),(.021,.017,.024),c,FRUIT,12,7)
     with m.repere(0,.045,-.16):tour(m,(0,0,0),[(0,.075),(.03,.10),(.19,.109),(.26,.066),(.31,.065),(.32,.051),(.24,.044),(.07,.058)],CREME,ÉMAIL,26,boucher=True,nuance=.035)
 
 
@@ -410,7 +472,7 @@ def construit():
     def preparer_table(x,z,y,a=0.,mode=0):
         serie('BanqueDouces1',banque,1,x,z,y,2.80,1.22,1.025,a)
         poser('OutilDouces',outil,0,x,z,y,a,-.69,1.025,.17)
-        poser('OutilDouces',outil,2,x,z,y,a,.30,1.025,.24)
+        poser('PateEnCoursDouces',pate_en_cours,0,x,z,y,a,.30,1.025,.24) if mode==1 else poser('OutilDouces',outil,2,x,z,y,a,.30,1.025,.24)
         poser('MouleDouces',moule,mode%2,x,z,y,a,.81,1.025,-.18,.20)
         poser('MouleDouces',moule,(mode+1)%2,x,z,y,a,.31,1.025,-.22,-.12)
         poser('BolDouces',pot_cuivre,1,x,z,y,a,-.91,1.025,-.23)
@@ -451,11 +513,15 @@ def construit():
     serie('LitDouces0',lit_douce,0,5.68,-8.55,H2,1.80,2.17,1.49)
     serie('LitDouces1',lit_douce,1,2.28,-9.63,H2,1.30,2.04,1.20)
     meuble(Meuble('rangement','commode',1.46,.65,1.06,1668004,LOGIS),6.70,-5.75,H2,pi/2)
+    poser('LivreRecetteDouces',livre_recette,0,6.70,-5.75,H2,pi/2,-.33,1.062,.015,.07)
+    poser('BoursePatronDouces',bourse_logis,0,6.70,-5.75,H2,pi/2,.27,1.061,.015,-.12)
     meuble(Meuble('rangement','coffre',1.35,.67,.68,1668005,LOGIS),3.88,-8.70,H2)
     meuble(Meuble('table','pied_central',1.83,1.23,.90,1668006,LOGIS),-.55,-6.85,H2)
     d.serie('NappeDouces',(-.55,H2+.893,-6.85),0,nappe_repas,0)
     meuble(Meuble('banc','coffre_siege',1.74,.50,.54,1668007,LOGIS),-.55,-8.03,H2)
     meuble(Meuble('rangement','commode',1.72,.67,1.14,1668008,LOGIS),-6.64,-8.55,H2,-pi/2)
+    poser('TablierApprentiDouces',tablier_plie,0,-6.64,-8.55,H2,-pi/2,-.35,1.140,.015,.06)
+    poser('CarnetApprentiDouces',carnet_apprenti,0,-6.64,-8.55,H2,-pi/2,.29,1.140,.02,-.11)
     meuble(Meuble('rangement','coffre',1.31,.59,.65,1668009,LOGIS),-5.50,-5.55,H2)
     meuble(Meuble('table','treteaux',1.48,.78,.79,1668010,LOGIS),-.94,-10.40,H2)
     meuble(Meuble('banc','treteaux_banc',1.30,.46,.48,1668011,LOGIS),-.94,-9.43,H2)
@@ -498,18 +564,18 @@ def construit():
         ('Vitrine gauche','vitrine-gauche',-5.55,-4.18,0,(-6.58,1.22,-5.20),60),
         ('Vitrine droite','vitrine-droite',5.38,-3.65,0,(6.68,1.22,-3.65),60),
         ('Escalier bas','escalier1',6.30,-10.48,0,(-1.40,2.12,-10.48),62),
-        ('Palier atelier','palier1',-2.20,-10.48,H0,(-5.65,H0+1.22,-7.30),67),
+        ('Palier atelier','palier1',-2.20,-10.48,H0,(3.70,H0+1.16,-6.75),64),
         ('Reserve','reserve',-5.65,-5.91,H0,(-5.65,H0+1.06,-7.30),60),
         ('Moules haut','moules-haut',-5.63,-3.12,H0,(-5.63,H0+1.08,-4.50),58),
-        ('Garniture','garniture',3.70,-5.35,H0,(3.70,H0+1.12,-6.75),61),
+        ('Garniture','garniture',3.70,-5.35,H0,(4.0,H0+1.08,-6.51),51),
         ('Boites haut','boites-haut',3.45,-2.76,H0,(3.45,H0+1.17,-3.86),58),
         ('Escalier haut','escalier2',-3.15,-1.45,H0,(4.48,H0+1.88,-1.45),62),
         ('Palier logis','palier2',5.35,-1.45,H2,(4.0,H2+1.14,-7.8),68),
         ('Lit patron','lit1',5.68,-6.94,H2,(5.68,H2+.85,-8.55),62),
         ('Lit apprenti','lit2',2.28,-8.05,H2,(2.28,H2+.82,-9.63),61),
         ('Repas','repas',-.55,-5.23,H2,(-.55,H2+.96,-6.85),63),
-        ('Commode','commode',5.20,-5.75,H2,(6.70,H2+1.05,-5.75),63),
-        ('Rangement','rangement',-5.24,-8.55,H2,(-6.64,H2+1.1,-8.55),60)
+        ('Commode','commode',5.20,-5.75,H2,(6.70,H2+1.13,-5.75),52),
+        ('Rangement','rangement',-5.24,-8.55,H2,(-6.64,H2+1.21,-8.55),52)
     ]
     # Avoid duplicate station name/position for the same two views; distinct keys still inspect all food families.
     for n,key,x,z,y,target,fov in views:
