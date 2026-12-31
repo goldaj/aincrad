@@ -278,7 +278,7 @@ def sechoir(d):
 
 def poele(d):
     m=d.lot("PoeleFaienceTerre","Mobilier")
-    with place(d,m,6.20,-4.34,0,1.52,1.21,3.44,pi/2):
+    with place(d,m,6.05,-4.34,0,1.52,1.21,3.44,pi/2):
         m.bloc((0,.10,0),(1.50,.20,1.18),PIERRE,GRÈS)
         m.taille_douce((0,.65,0),(1.26,.93,1.01),TERRECUITE,ÉMAIL,coupe=.06)
         for k in range(4):
@@ -341,17 +341,23 @@ def serre(d,x,z,y,a):
             m.poutre((u,2.46,.36),(u,2.66,-.13),.051,MOUSSE,BOIS)
             m.poutre((u,2.46,-.37),(u,2.66,-.13),.051,MOUSSE,BOIS)
     def world(u,v,w): return (x+u*cos(a)-w*sin(a),y+v,z+u*sin(a)+w*cos(a))
+    # Les étagères basses accueillent des jeunes plants, pas de grandes tiges.
+    # Les trois portées de plantes originales sont conservées sous deux échelles.
     for j,h in enumerate((.235,.775,1.465)):
-        for i in range(6):
-            u=(i-2.5)*.42
+        for i in range(4):
+            u=(i-1.5)*.615
             shape=(i+j)%3
-            # Les pots de l'étage supérieur sont devant le fond, pas en dehors de la serre.
-            d.serie(("PotRubans","PotCorolles","PotTiges")[shape],world(u,h,.04),a+(i%3)*.69,plante,shape)
-
-    # Six petits semis sous le faîte, sans tige traversant le vitrage.
-    for i in range(6):
-        u=(i-2.5)*.42
-        d.serie("PotSemis",world(u,2.155,.0),a+(i%3)*.51,semis)
+            suffix="Bas" if j==0 else "Moyen"
+            scale=.52 if j==0 else .67
+            d.serie(("PotRubans","PotCorolles","PotTiges")[shape]+suffix,world(u,h+.006,0),a+(i%3)*.69,plante_compacte,shape,scale)
+    for i in range(5):
+        u=(i-2)*.44
+        d.serie("PotSemis",world(u,2.161,0),a+(i%3)*.51,semis)
+def plante_compacte(m,forme,scale):
+    # Le modèle canonique reste intact : instanciation d'une taille uniforme de jeune plant.
+    debut=len(m.sommets)
+    plante(m,forme)
+    m.sommets[debut:]=[tuple(scale*v for v in q) for q in m.sommets[debut:]]
 def semis(m):
     pot_cannelures(m,.145,.12,OCRE)
     for j in range(5):
@@ -374,9 +380,9 @@ def bac_champignons(d,x,z,y,a):
                 m.bloc((u,1.005,k*.418),(.68,.075,.044),BLANC,ÉMAIL)
     def world(u,v,w):return (x+u*cos(a)-w*sin(a),y+v,z+u*sin(a)+w*cos(a))
     for j in range(3):
-        for k in range(9):
-            u=(j-1)*.75+.23*sin(k*2.4)
-            v=.29*cos(k*2.4)
+        for k in range(6):
+            u=(j-1)*.75+(-.148 if k%2==0 else .148)+.005*sin(k*2.4+j)
+            v=(k//2-1)*.255+.005*cos(k*2.4+j)
             d.serie(("ChampignonMouche","ChampignonBrun","ChampignonPale")[(j+k)%3],world(u,1.005,v),
                 a+k*1.13,champignon,(j+k)%3)
 
@@ -439,19 +445,19 @@ def construire(cle=KEY):
     cabinet_herbier(d,-6.02,-3.10,0,-pi/2)
     bureau(d)
     chaise_feuilles(d,-4.66,-2.08,0,0)
-    herbier_mural(d,-6.92,2.50,-4.2,-pi/2,1)
+    herbier_mural(d,-6.82,2.50,-4.2,-pi/2,1)
     herbier_mural(d,-4.25,2.30,-.27,pi,2)
-    herbier_mural(d,-1.58,2.22,-.27,pi,4)
+    herbier_mural(d,-1.90,2.22,-1.10,-pi/2,4)
     sechoir(d)
     table_rustique(d)
     poele(d)
     herbier_mural(d,4.25,2.27,-.27,pi,3)
     tapis_vegetal(d,3.72,-2.64,0,2.65,3.47)
     # Les pots et le bac sont exclusivement à l'intérieur de cette maison.
-    serre(d,6.12,-2.52,H,pi/2)
+    serre(d,5.92,-2.52,H,pi/2)
     bac_champignons(d,4.25,-5.31,H,0)
     chambre(d)
-    herbier_mural(d,-6.91,H+1.86,-4.0,-pi/2,5)
+    herbier_mural(d,-6.82,H+1.86,-4.0,-pi/2,5)
     tapis_vegetal(d,-3.97,-3.45,H,2.67,1.47)
     tapis_vegetal(d,.10,-3.40,H,2.20,3.55)
     for i,(x,z) in enumerate(((.86,-.55),(1.66,-.55),(2.43,-.56))):
@@ -462,7 +468,7 @@ def construire(cle=KEY):
         (-4.65,-7.3,0,H,"ffd8a9",4.1,1.75),(0,-3.1,0,H,"f3ddba",5.2,1.73),
         (4.51,-3.40,0,H,"ffd49c",4.3,1.65),(1.7,-5.7,0,H,"ead5ad",4.0,1.38),
         (-4.45,-3.13,H,H+H2,"f3dbb6",4.5,1.61),(.4,-3.9,H,H+H2,"e6edcc",4.9,1.58),
-        (5.5,-2.73,H,H+H2,"def0d3",4.0,1.50),(4.1,-5.50,H,H+H2,"e7e5cd",3.9,1.47)]:
+        (4.80,-2.73,H,H+H2,"def0d3",4.0,1.50),(4.1,-5.50,H,H+H2,"e7e5cd",3.9,1.47)]:
         suspension(d,x,z,plafond-1.13,plafond-.19,taille=.43,teinte=teinte,rayon=rayon,niveau=energie,mouvement=.38)
     d.lumiere((5.52,H+1.70,-2.52),"e8f4d8",3.25,.72)
     stations=[("Accueil",0,-2.04,0),("Herbier",-3.12,-2.6,0),("Tiroirs",-4.75,-3.6,0),
@@ -482,10 +488,10 @@ def construire(cle=KEY):
         [-3.61,-5.58],[-3.55,-6.85],[-4.60,-7.36],[-3.55,-6.60],[-1.45,-6.42],
         [0,-5.05],[2.84,-2.32],[2.84,-4.38],[4.58,-4.38],[2.84,-4.38],[0,-5.05],
         [-1.40,-6.42],[-1.58,-7.65],[-1.40,-7.65,0],[5.28,-7.65,H],[6.02,-7.65,H],
-        [6.02,-6.00,H],[6.02,-4.30,H],[4.25,-3.97,H],[4.75,-2.52,H],[3.3,-2.52,H],
+        [6.02,-6.00,H],[6.02,-4.40,H],[4.25,-4.40,H],[4.25,-3.97,H],[4.75,-2.52,H],[3.3,-2.52,H],
         [.75,-3.35,H],[-1.50,-3.35,H],[-3.28,-3.35,H],[-1.50,-3.35,H],
         [-1.5,-6.45,H],[-3.30,-6.45,H],[-3.30,-5.60,H],[-3.30,-6.45,H],[-2.75,-6.45,H],
-        [-2.75,-3.35,H],[-1.5,-3.35,H],[3.3,-3.37,H],[6.02,-4.30,H],[6.02,-7.65,H],
+        [-2.75,-3.35,H],[-1.5,-3.35,H],[3.3,-3.37,H],[3.3,-4.40,H],[6.02,-4.40,H],[6.02,-7.65,H],
         [5.28,-7.65,H],[-1.40,-7.65,0],[-1.58,-7.65],[-1.40,-6.42],[0,-4.8],[0,-2.04]]
     return d
 
