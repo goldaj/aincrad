@@ -2074,11 +2074,19 @@
           "pin": "4688f63c86deaff0d92b7cab72a3181e13576fe6",
           "reason": "V11 retouche ciblee des trois textiles, 10 paires CPU A/B independantes favorables, plan/Appuis exacts, QA native V11 requise",
           "utc_ns": 1798741453436356500
+        },
+        {
+          "nonce": "db2c2cf08e0741b7b8172837dd94a329",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "f9aacf49c4cf47833cd160f33e7c8fa777440182",
+          "reason": "V11 820/820 controles natifs 76 images, marche 211.68m, avis artistique independant favorable, regression E28 152, quatre blobs exacts dans main",
+          "utc_ns": 1798742752488998100
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "4688f63c86deaff0d92b7cab72a3181e13576fe6",
-      "status": "candidate"
+      "pin": "f9aacf49c4cf47833cd160f33e7c8fa777440182",
+      "status": "merged"
     },
     "e00827": {
       "history": [
