@@ -20,8 +20,8 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
 | G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
 | G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
-| V5 | SAO 1 · Aincrad V5, français | 204 pages ; [64 pages relues séquentiellement](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-5764) | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
-| F9 | SAO 9 · Alicization Beginning, anglais | 376 pages | P. 161–163 et 248, Grandum et la sonnerie des villes. Carte p. 6 exclue |
+| V5 | SAO 1 · Aincrad V5, français | 204 pages ; [72 pages relues séquentiellement](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-6572) | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
+| F9 | SAO 9 · Alicization Beginning, anglais | 376 pages ; [8 pages relues séquentiellement](sources/retours.md#début-de-la-relecture-séquentielle-du-pdf-f9--pages-18) | P. 161–163 et 248, Grandum et la sonnerie des villes. Carte p. 6 exclue |
 | F10 | SAO 10 · Alicization Running, anglais | 323 pages | P. 102, 209, 247, 267. Souvenirs du château et limites d’attribution. Carte p. 7 exclue |
 
 [Contrôle des 13 fichiers et concordance des trois PDF ajoutés](sources/scans.md) · [Aria, de la ferme à la falaise](sources/aria.md)
@@ -178,3 +178,5 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 **SAO 25, S25JPSONY (31 décembre).** [Aperçu japonais Sony](https://ebookstore.sony.jp/title/10237006/id/LT000139544001171395/) : carte liminaire et au moins 15 positions textuelles effectivement examinées, lecture partielle. Même édition BJN25, pas de nouveau compteur local. [Relevé](sources/retours.md#contre-lecture-de-sao-25-dans-laperçu-sony--31-décembre-2026).
 
 **SAO 23, S23JPSONY (31 décembre).** [Aperçu japonais Sony](https://ebookstore.sony.jp/title/10237006/id/LT000123489001003564/) : carte liminaire v2, sept positions textuelles §1 examinées, lecture partielle. Même édition BJN23. Aucun nouveau compteur local. [Relevé](sources/retours.md#contre-lecture-de-sao-23-dans-laperçu-sony--31-décembre-2026).
+
+**PDF V5, p. 65–72 (31 décembre).** Six pages textuelles et deux planches examinées, 72/204. [Contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-6572). **F9, p. 1–8 (31 décembre).** Couvertures et planches liminaires, carte de Rulid et début du prologue, 8/376. [Contrôle](sources/retours.md#début-de-la-relecture-séquentielle-du-pdf-f9--pages-18). **732 pages PDF locales distinctes (322 F1 + 330 F2 + 72 V5 + 8 F9) ; 16 112 éléments ODT.** Suite V5 p. 73–80 et F9 p. 9–16.
