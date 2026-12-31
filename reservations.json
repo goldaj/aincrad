@@ -333,11 +333,31 @@
           "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058434509
+        },
+        {
+          "asset_sha256": "ba3c6a0bdf2e1be80374ab2fd4daf1cf787b78c129fff8ddcc5594c7915d6243",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "ab3de4e05fa2e78fa54e60785af8100b63f3d6c16c0e2943c337fdb129f4e8d8",
+          "inventory_source_commit": "692309b201ff08bb57e554155ae79d3e51a2ee10",
+          "inventory_summary_sha256": "adf02963b03c16041fbc8ddf5854286dcb47a8b2fd266a9111a5bfa55be2b97e",
+          "main_pin": "1849fd7c0b5259cb9ef62fb2a8e1ce1f9f9e0d5f",
+          "nonce": "1909f2291e6a423bb3fea249c4179d2c",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-artisan",
+          "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
+          "plan_sha256": "7411f9cad9b77761c81c2686ac2d527bc009214e631745c69f8ac4d8b48cbf07",
+          "prior_candidate_pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "8041038eda611bbb980584256cae399ae06746d5",
+          "reason": "Reprise historique coordonn\u00e9e E29 apr\u00e8s pr\u00e9vol physique exact; corrections appuis et jonction plafond, sans validation automatique.",
+          "refs_sha256": "9bcc4c4d7b9088a2eaaf09abc5ac6bacb8109a9ada36a7b3bc512c38d74397e2",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-08-e00029",
+          "utc_ns": 1798743856736400100
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-artisan",
       "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00031": {
       "history": [
