@@ -932,11 +932,31 @@
           "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058533737
+        },
+        {
+          "asset_sha256": "2062311692fd8b5f37892a5d43ac85b7ab42f1bb42a037976f0698dc71eb4852",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "0f491275bfc5944e418fa828acfcf7294f239add3f019f2d73e1f9a2549cae25",
+          "inventory_source_commit": "658d55ed1095351085dd78ee082dc23646cb599d",
+          "inventory_summary_sha256": "ea2ca18beaf91f6f74cc8a338b4959fb0a9ff65ce0180746e28e69ee23e62776",
+          "main_pin": "e4f6b420ed9b2776d183fd6e4de5884f5bde5e5a",
+          "nonce": "ae414c32c5634e70928183c9435ca8ac",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-potions",
+          "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
+          "plan_sha256": "8acb383970ca0b7ef26120fa8b33d9ab9d02efd708b5ac56452a83f2085a2562",
+          "prior_candidate_pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "38634059a204ed5054bd05182e18ef49d0ce42fe",
+          "reason": "Reprise coordonnee E46: corrections historiques ciblees des raccords, appliques et appuis de tonnellerie mesures; aucune validation QA.",
+          "refs_sha256": "abfc6ed6127a46c39671c9f01efc0afd1e364af88b22defe01be372c1e0100d9",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-14-e00046",
+          "utc_ns": 1798749779003142100
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-potions",
       "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00047": {
       "history": [
