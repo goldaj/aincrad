@@ -309,7 +309,7 @@ def construire():
     d.bloc((1.38,.34,-4.32),(.69,.68,.69));d.repere("Assise",2.32,-4.32)
     d.serie("PanneauRosaces",(1.69,1.72,-5.27),0,panneau_rosaces)
     d.serie("Etui",(-6.62,0,-5.92),-pi/2,coffre_etui)
-    d.bloc((-6.62,.25,-5.92),(.81,.50,1.85));d.serie("Flutes",(-6.62,.49,-5.92),-pi/2,flutes)
+    d.bloc((-6.62,.25,-5.92),(.81,.50,1.85));d.serie("Flutes",(-6.62,.495,-5.92),-pi/2,flutes)
     nattes(d.lot("TapisVente"),3.65,0,-2.40,2.18,2.65,BORDEAUX)
     nattes(d.lot("TapisAccueil"),0,0,-1.25,1.42,1.64,NUIT)
     # Niveau de détente et rangement, luths sur une autre rangée (réutilisation des meshes).
@@ -327,7 +327,7 @@ def construire():
     d.bloc((5.41,H+.70,-2.70),(1.58,1.40,2.20));d.repere("Logis",3.95,-2.70,H)
     d.serie("Etui",(5.84,H,-4.89),pi/2,coffre_etui)
     d.bloc((5.84,H+.25,-4.89),(.81,.50,1.85));d.repere("Étuis",4.40,-4.89,H)
-    d.serie("Flutes",(5.84,H+.49,-4.89),pi/2,flutes)
+    d.serie("Flutes",(5.84,H+.495,-4.89),pi/2,flutes)
     nattes(d.lot("TapisEssai"),-.84,H,-3.52,2.24,2.42,NUIT)
     nattes(d.lot("TapisLogis"),3.81,H,-2.60,.98,2.42,BORDEAUX)
     # Ambiance distincte, lanternes concentrées dans les zones de travail.
