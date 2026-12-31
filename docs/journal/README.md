@@ -2838,3 +2838,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00188** — [Recette finale](../plateau/essais.md#maison-du-premier-soir-e00188--contrôle-final-du-31-décembre-2026) : 850/850, 72 nouvelles vues, 292.25 m à pied et régression E00069 200/200. Revue indépendante favorable.
 
 - **Assistant · E00237** — [Recette finale](../plateau/essais.md#relais-des-messagers-e00237--contrôle-final-du-31-décembre-2026) : 865/865, 74 nouvelles vues, 300.74 m à pied et régression E00188 222/222. Revue indépendante favorable.
+
+- **Assistant · E00245** — [Recette finale](../plateau/essais.md#maison-des-champignons-de-cueillette-e00245--contrôle-final-du-31-décembre-2026) : 659/659, 58 nouvelles vues, 174.09 m à pied et régression E00237 230/230. Revue indépendante favorable.

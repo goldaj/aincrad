@@ -601,6 +601,20 @@
       },
       "preuve": "docs/plateau/essais.md#relais-des-messagers-e00237--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "f672348a20a83a85231fb6a379b6dd1dcb9327d847073e6822d3777159348955"
+    },
+    "E00245": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00245.glb": "bb19c6a2af556a449f74bd7b8f6dbfd52f060da86d0f6d94a5530dd28f202c2d"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-champignons-de-cueillette-e00245--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "019c4cda37b938cfd544513a972e8e138790ec1a95f78fb90c8f11a1ff675113"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
