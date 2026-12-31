@@ -217,3 +217,6 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **F9, p.97–104 (31 décembre).** Huit pages textuelles (104/376) ; [contre-lecture](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-97104), Dicey Café réel et souvenirs GGO/ALO, aucun décor du premier Aincrad. **924 PDF locales distinctes (322 F1+330 F2+168 V5+104 F9),16 112 éléments ODT.** Suite F9 p.105–112 et V5 p.169–176.
+
+
+**V5, p.169–176 (31 décembre).** Sept pages textuelles et une planche non retenue (176/204) ; [contre-lecture](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-169176), 075 couloir, matière, brume et courbure du dôme, aucun nouveau nombre architectural. **932 PDF locales distinctes (322 F1+330 F2+176 V5+104 F9),16 112 éléments ODT.** Suite V5 p.177–184 et F9 p.105–112.

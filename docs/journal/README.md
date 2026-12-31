@@ -2616,3 +2616,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans** — [F9 p.97–104](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-97104), 104/376, Dicey Café réel et rappels GGO/ALO. **924 PDF locales,16 112 éléments ODT.** Aucun apport spatial à Aincrad, aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Annexes** — [V5 p.169–176](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-169176), 176/204, 075 matière comparée à l'obsidienne, grandes colonnes, brume du sol, porte et dôme. Une planche non retenue. **932 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
