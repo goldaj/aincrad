@@ -1,0 +1,140 @@
+{
+  "source_sha256": "d3232876f20ebcbda246eeb203450cad4edc9d5bec7696c006f1c2c876b4e880",
+  "source_bytes": 5635083,
+  "variants": [
+    {
+      "codec": "zstd9",
+      "bytes": 5154392,
+      "compress_ms": 121.37125300068874,
+      "decode_ms": [
+        2.355857999646105,
+        3.6603839998861076,
+        1.0587309998300043
+      ],
+      "sha256": "9eb94bcaa68c7f3b468a924919a8651e7c1c369193ae990e90916e4838069fcf"
+    },
+    {
+      "codec": "xz6",
+      "bytes": 4919596,
+      "compress_ms": 1580.5913929998496,
+      "decode_ms": [
+        126.16276799963089,
+        136.02807200004463,
+        129.143871999986
+      ],
+      "sha256": "4cfd102ba79f27e3cb048a2e83b6941aadca76fdd067af5cc056db86435e6d9a"
+    },
+    {
+      "codec": "gzip6",
+      "bytes": 5361585,
+      "compress_ms": 163.68817300008232,
+      "decode_ms": [
+        20.9907230000681,
+        21.012766999774612,
+        20.70271600041451
+      ],
+      "sha256": "14b0812fb3a55a6b869b7642a23ad63d875d71b020483bfadd8bb015e6ed19eb"
+    }
+  ],
+  "cases": [
+    {
+      "appuis_triangles": 2392,
+      "byte_hash_exact": true,
+      "load_ms": 33.173,
+      "lod_surfaces": 0,
+      "lots": 33,
+      "memory_mib": 69.4737615585327,
+      "mode": "cold",
+      "prepare_ms": 86.772,
+      "reason": "",
+      "shadow_meshes": 33,
+      "surfaces": 33,
+      "triangles": 189732
+    },
+    {
+      "appuis_triangles": 2392,
+      "byte_hash_exact": true,
+      "load_ms": 44.61,
+      "lod_surfaces": 0,
+      "lots": 33,
+      "memory_mib": 69.4771184921265,
+      "mode": "warm",
+      "prepare_ms": 18.264,
+      "reason": "",
+      "shadow_meshes": 33,
+      "surfaces": 33,
+      "triangles": 189732
+    },
+    {
+      "appuis_triangles": 2392,
+      "byte_hash_exact": false,
+      "load_ms": 68.824,
+      "lod_surfaces": 0,
+      "lots": 33,
+      "memory_mib": 69.4749937057495,
+      "mode": "fallback",
+      "prepare_ms": 20.608,
+      "reason": "cache_hash",
+      "shadow_meshes": 33,
+      "surfaces": 33,
+      "triangles": 189732
+    }
+  ],
+  "corrupt_unchanged": true,
+  "glb_sha256": "10e8d5f8d660e4b444c89340bb8d201fb51cfbb5db277b5a94b485fe125a522c",
+  "glb_bytes": 18791400,
+  "split_blocks": {
+    "detail": {
+      "bytes": 3838150,
+      "names": [
+        "SerieBancRepos_0",
+        "SerieBuffetCuivre_0",
+        "SerieChevetDinanderie_0",
+        "SerieComptoirCuivre_0",
+        "SerieEtabliDinandier_0",
+        "SerieLitDinanderie_0",
+        "SeriePanneauRepousse_0",
+        "SerieReserveCuivre_0",
+        "SerieTablePolissage_0",
+        "SerieTableRepasDinanderie_0",
+        "SerieVaisselierFoyer_0",
+        "SerieVitrineCuivre_0"
+      ],
+      "sha256": "a93553333f9a08802c588a48bd19ba7008ae1cf145459da27efee0e5bc3397d9"
+    },
+    "rest": {
+      "bytes": 1806911,
+      "names": [
+        "Appuis_0",
+        "Boiseries_0",
+        "Degres_0",
+        "Pans_0",
+        "SerieAppliqueEscalier_0",
+        "SerieCoffreDinanderie_0",
+        "SerieCroiseeDinanderie00Clos_0",
+        "SerieCroiseeDinanderie00Depoli_0",
+        "SerieCroiseeDinanderie01Depoli_0",
+        "SerieCroiseeDinanderie10Depoli_0",
+        "SerieCroiseeDinanderie11Depoli_0",
+        "SerieCroiseeDinanderie20Depoli_0",
+        "SerieCroiseeDinanderie21Clos_0",
+        "SerieCroiseeDinanderie21Depoli_0",
+        "SerieCroiseeVenteDinanderie_0",
+        "Solives_0",
+        "Sols_0",
+        "Suspensions_0",
+        "TapisAtelier_0",
+        "TapisLogis_0",
+        "TapisVente_0"
+      ],
+      "sha256": "33ac132a59099e344584bfb584483f5a6387b6259706128e34344a4047af69fc"
+    }
+  },
+  "isolated_split_equal_mesh_count": 33,
+  "isolated_split_dependencies": {
+    "res://detail.scn": [],
+    "res://rest.scn": []
+  },
+  "bank_union_checks": 8,
+  "bank_union_failed": 0
+}

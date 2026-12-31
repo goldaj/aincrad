@@ -1,0 +1,65 @@
+{
+  "engine": "Godot 4.8 stable official Windows",
+  "checks": 66,
+  "failed": 0,
+  "raw_glb_present": false,
+  "preimported_glb_present": true,
+  "windows_exe": {
+    "bytes": 104544768,
+    "sha256": "582330ed96d4981bc408e6db5cf2c46033c5e46c43254f229a6ab1ee1711f9eb"
+  },
+  "pck": {
+    "bytes": 19320088,
+    "sha256": "8db034c447a8d763928faa4d2462d17680afd8c3f84c18aec09c7115fdc260ba"
+  },
+  "cases": [
+    {
+      "key": "e00016",
+      "mode": "cold",
+      "checks": 14,
+      "elapsed_ms": 5594.139,
+      "log_sha": "7c99644c2389ed7b68a6f1ac03ced0be12328406f065781c8b5fccd8693d8815",
+      "stdout_sha": "4e47c1963c1d9a1227cf919dbd253f158f7cc5d27cf26f32802ff3125ae7ece3"
+    },
+    {
+      "key": "e00016",
+      "mode": "warm",
+      "checks": 13,
+      "elapsed_ms": 204.567,
+      "log_sha": "56e962e961d104dc0a3fb330dde2b4e59d58653e08a497f1a3a9d2a993c0092a",
+      "stdout_sha": "1f9d4f155740c041015d10e04bc5e309f15103d000e16a9f8a9dffe78666466f"
+    },
+    {
+      "key": "e00404",
+      "mode": "cold",
+      "checks": 14,
+      "elapsed_ms": 1088.243,
+      "log_sha": "e9c214f7e5f8c673dd779a3e7367218a425ba72f0c34b19433203c0ea047c603",
+      "stdout_sha": "08fe9f078ae23b7d20da76fef5546c6fbabecf4fc3f614b6e1c590c65f931adf"
+    },
+    {
+      "key": "e00404",
+      "mode": "warm",
+      "checks": 13,
+      "elapsed_ms": 33.949,
+      "log_sha": "ef7cbc55873698d2c6c2f978d84abacbb9877af0dff905f684d5e3ec21407a52",
+      "stdout_sha": "9b4271f35a1d438c9a1dad229cb6361cb64ed8c160b93c752c59125a34bc005d"
+    },
+    {
+      "key": "e00404",
+      "mode": "fallback",
+      "checks": 12,
+      "elapsed_ms": 32.464,
+      "reason": "corruption",
+      "log_sha": "1b44e13b9fc6e2e03987a873ed9ad53190bc8bddf6ca6e654b0b8ad71c19246d",
+      "original_cache_sha_unchanged": "cfdf11cd99d509e9c867b56b5dfccb94871ea9bd4ef3b534aa9f586ff3e71984",
+      "corrupt_copy_cache_sha_unchanged": "970ae92db33b0ab51e8c2e7621299380e2cb9759c7d31dc38d2ca3fb7f10b2eb"
+    }
+  ],
+  "import_stdout": "22ddeed5b540488e00ba8f0d6c23e00fbb9de9f9f5e5f1bd7097f8fcaf273770",
+  "export_stdout": "1b814bac4bc6c19e0222004afb6fe68ca35b72ed2b0b6c510d8d7341ba062538",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "corruption_tested": true,
+  "graphics_tested": false,
+  "reported_by": "coordinateur test natif PC"
+}
