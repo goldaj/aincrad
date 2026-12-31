@@ -174,7 +174,7 @@ def carte_debout(m,mode):
 
 def construit():
     d=Interieur(100026,"Cartographie des chemins d'encre","Porte du cartographe",SEUIL,DEHORS,ambiance="boutique",recul=2.70)
-    d.plan.update(court="Cartographe",superpose=True,largeur_entree=1.38,largeur_sortie=1.38,portee=3.5,accueil=1.71,regard=-.02,
+    d.plan.update(court="Cartographe",superpose=True,largeur_entree=1.38,largeur_sortie=1.38,portee=3.5,accueil=1.71,regard=-0.11,orientation_accueil=-1.6,
         eclairage={"fond":"a4bac0","ambiant":"e0e5df","energie":.31,"brume":"a0aaa4","densite":.0024,"lueur":.32},
         axe=[[0,0],[0,-1.71],[0,-3.1],[-8.5,-3.1],[-8.5,-5.0]],
         parcours=[[0,-3.1,0],[-8.5,-3.1,0],[-8.5,-5.0,0],[-7.6,-5.0,0],[1.3,-5.0,H0],[2.25,-5.0,H0],
@@ -281,7 +281,7 @@ def construit():
          ("Relief haut",5.85,-9.80,H0),("Volée haute",4.1,-9.2,H0),("Palier haut",-6.3,-9.2,H2),("Alcôve",-8.30,-4.52,H2),("Table",4.8,-6.5,H2),("Baldaquin",7.0,-3.0,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for n,p,q,fov in [
-        ("arrivee",(0,1.67,-1.71),(.8,1.35,-5.0),66),
+        ("arrivee",(0,1.67,-1.71),(3.974129,1.230887,-1.593908),72),
         ("chevalet",(-5.1,1.67,-3.02),(-5.1,1.35,-1.85),62),
         ("carte",(5.0,1.67,-2.92),(5.0,1.45,-1.78),64),
         ("relief",(2.4,1.67,-5.1),(4.35,1.2,-5.1),59),
