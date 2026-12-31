@@ -3291,3 +3291,31 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 - Dossier preuves local `D:\Codex\tmp\Eclaire-Aincrad-rempaillage-stage` : `poses-05-report.json`, `windows-tapis-05-report.json`, `lamps-05-report.json`, `camera-05-report.json`, `support-04-report.json`, `capsule-04-report.json`, `viewfeet-04-report.json`, `normal-04-report.json`, `profile-04.json`, `blind-l0004-day.png`, `blind-l0004-lit05.png`, `visual-final04`, `visual-final05`, témoins correspondants. Source éditable + plan + GLB exact branch; rien à fusionner avant native QA, E aller/retour, carte, parcours et captures jour/soir intégrales.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `921661dc8511c2ecf386a8e3e96770d7b590f9f2bb74e64252f0f6c2606dd7d5`, plan QA `7b0de0df955315300fcdb058d67397ae724240ada8da17f75a6b7e0e295e209e`, revue indépendante `73d9b3e8d00982aca2bd685c73facba5783d83c2d5334b5d4c82e7f4c0fb1904`. Reçu de régression prospectif `f3116f3a2d9948840d88a9bd72d032052612dff39aa4406fb4ed45c4675e9609`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Les fleurs du seuil E05109 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `540e9d2543b1723d137d9f95a77b4fa954f984c0`. [Fiche](../atelier/001/e05109.md). GLB `cb7a97672cd13a2a6e501220f8cb12ed1fc3dbd89a2ab9bb1044a7902965b754`, plan canonique `0591ea476d5bcccae4bb3fe3aa8c206fa2985d2c3feedf85a3860fa822a5edf4`. Recette isolée : 705/705 contrôles, 66 nouvelles vues, 226.52 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 79/79, 0 vues | `87513427a63f0d8f5b7b095c68bbc54951d72ec5894e217c9a371529264655ec` |
+| marche | 184/184, 0 vues | `bc70f225e673c79f96194f9a8c8ff272245daf9af4c0e840bd1208a547b95c0a` |
+| jour | 221/221, 33 vues | `6d70c63e4f41c39fb1057694702082f91791e57cb4a254aaecca9880cdb65021` |
+| soir | 221/221, 33 vues | `ea72704cc35051a9393430b1d83ac85dc6c420b23f2c4a03226d706747438e4c` |
+| Régression L0004 | 116/116 | `7d03d03b1902ac463388ff582a4067d4cdd77241c06b2a229e18a954e0963353` |
+
+# E05109 V6 - appui textile prospectif
+
+Atelier floral non canonique, candidat V6 sur `dot/interieurs001-florale-e05109`, pin distant `57477dbba866cbd70c8092d40f455d174f5b517c`, parent direct `81ca5236699edfdc16f975b749dc5eca0406da2e`. Registry candidate `e95e7ab0739766da6e8baa40c514739bfa96557d` owner architecture-interieurs. Retouche preventive artisan assistance, adoption owner apres revue independante et verification.
+
+GLB `cb7a97672cd13a2a6e501220f8cb12ed1fc3dbd89a2ab9bb1044a7902965b754` (58 763 404 B; meme taille que V5), plan LF `08b8b75ee20cdef4d2e60589624060f09aa7a228e36db3de4ef5198cf85254cb` byte-identique, Blend `c6cf5eaa6350ee642824f4a4ce1e910b8bec745333da0ab10d72e30b7dc03fb4`, source `152979895f8ca23b4fad50bcbe864c4afd1f3609f6962ef4f6cb032e60ddb6f2`, fiche `c7c2c46d66fc0fcd29a4e1c1ee0b7807181e747e05ac5574c6e05a6a3a23df3f`. Exact 4 M uniquement. No-op Blender4.3.2 baseline GLB et plan identiques. Owner relecture des accessors/index brut confirme 26/27 lots exacts, seule SerieLit5109_0 change; materiaux/noeuds exacts, source deux offsets Y -26.8mm, commentaire seul. Couette et etole ensemble, oreiller et silhouettes preserves, Appuis, plan, route, metier intact. Aucune retouche toiture; quatre bandes et temoins vertical 396/396 V5.
+
+1278 paires projetees peau inferieure a aire positive entre matelas composant7 et couette8, min27.793→.993mm sans negatif; dessus min16.993mm 1248 paires, 57 paires sous2mm. Oreiller min0, etole compression faible deja presente min-1.60mm et max+4.78mm, aucune nouvelle penetration. Rapports auteur clearance `76632109556b893091c47ecd3c00b2d40083a7c896bea0c31507033efa43d443`, parity `c77fdad371895f972e184d1eff8c12781556619fd9903a5584ca2f520a70148b`, finish `5837d3f3e70f62bbc0d0b70de2a2960259b4c868040e73bc2754e1c84d53385e`: 5396 triangles lit zero degeneres/petites/UV0 degeneres/couches UV2 non entieres ou mixtes, zero normales nulles/nonunitaires. Projections paire non-union et ROIs selects, pas de certification physique. 46/46 poses visuelles, max erreur1.07385e-6m.
+
+Inventaire A/B independant favorable: 4 PNG rehashes, detail_lit jour/soir memes tuples et reglages 640x360, Cycles CPU4.3.2, 12spp, seed42, 1 fil. Descente discrete et apparence de support, aucun nouveau trou/bande/intersection convaincant. Jour V5 `f2afa67d6d343e20f3c94e3dc9aae56b74cdbf36bce860d5b9a001f5f59abe7b`, V6 `01a6bbc89ceccff6c8d404d1f974cf593bef0dc73b94e8232fe1134c4301d03a`; soir V5 `6676acbc1ef60560c97a33ead5dab5907cd116126a3a4145437e06fa0017203a`, V6 `8e07da77cd6d042860fb354516d99adff3c31809a623b0a675050a682cd031ad`.
+
+Transfert `libfile_11b9f0dc47988191bac99fa42e47c654` SHA `c7edaefd208788c76d4b176d68769efccdab3e92d7f54f1c918e8a64eaa7113c`, manifest `5ea0692ecdb21a4f6f03572a0fdf363eafc4182f7dab5f198775da539ff98eb0`, 18/18 fichiers exacts + manifest, staging `D:\Codex\tmp\Eclaire-Aincrad-E5109-v6-transfer`. GitHub advisory warning GLB56.04MiB (same size V5), no reduction.
+
+**Candidat, pas validation native** : banc natif complet E, plan, marche, captures jour/soir et macros, avis artistique independant. Aucun jugement AAA ou fusion automatique.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `1c4ea79c0e4615510f7b78a83f64b0726f783947b3d36df37e38b28d8c934710`, plan QA `af9c6e9652cd44d5bf5a43347afe63a84bc1903877ef1ebcb5bd0ee8f41904e0`, revue indépendante `c4142a89d2d8f5d8581f300cffd94f556d7231d98ac886a7c3aed3d4669e9f45`. Reçu de régression prospectif `9b53e3a920ec9075b91fe7fde0606f1d2b09cef740d4c6f8b750f825e5d4a6b2`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

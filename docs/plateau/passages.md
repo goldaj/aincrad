@@ -1460,3 +1460,7 @@ Adresse originale 100020, intérieur non canonique, carte indépendante, accès 
 ### Logette des sièges retrouvés (L0004) — 31 décembre 2026
 
 Adresse originale 300004, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0004.md) et [recette finale](essais.md#logette-des-sièges-retrouvés-l0004--contrôle-final-du-31-décembre-2026).
+
+### Les fleurs du seuil (E05109) — 31 décembre 2026
+
+Adresse originale 105109, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e05109.md) et [recette finale](essais.md#les-fleurs-du-seuil-e05109--contrôle-final-du-31-décembre-2026).

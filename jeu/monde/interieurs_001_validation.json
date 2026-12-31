@@ -769,6 +769,20 @@
       },
       "preuve": "docs/plateau/essais.md#logette-des-sièges-retrouvés-l0004--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "42224410ee1df10f18de449089a8c17bdcd5484e80401cd0660459f0638034d7"
+    },
+    "E05109": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e05109.glb": "cb7a97672cd13a2a6e501220f8cb12ed1fc3dbd89a2ab9bb1044a7902965b754"
+      },
+      "preuve": "docs/plateau/essais.md#les-fleurs-du-seuil-e05109--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "0591ea476d5bcccae4bb3fe3aa8c206fa2985d2c3feedf85a3860fa822a5edf4"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
