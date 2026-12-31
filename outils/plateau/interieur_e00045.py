@@ -197,7 +197,7 @@ def sangles_mur(m,mode):
 
 def construit():
     d=Interieur(100045,"Maroquinerie des chemins verts","Porte du maroquinier",SEUIL,DEHORS,ambiance="boutique",recul=2.65)
-    d.plan.update(court="Maroquinerie",superpose=True,largeur_entree=1.16,largeur_sortie=1.16,portee=3.5,accueil=1.71,regard=-.02,
+    d.plan.update(court="Maroquinerie",superpose=True,largeur_entree=1.16,largeur_sortie=1.16,portee=3.5,accueil=1.71,regard=-0.11,orientation_accueil=-1.6,
         eclairage={"fond":"b7bda0","ambiant":"e7dac0","energie":.33,"brume":"b6b99f","densite":.0024,"lueur":.35},
         axe=[[0,0],[0,-1.71],[0,-3.15],[-8.15,-3.15],[-8.15,-4.95]],
         parcours=[[0,-3.15,0],[-8.15,-3.15,0],[-8.15,-4.95,0],[-6.75,-4.95,0],[2.15,-4.95,H0],[3.18,-4.95,H0],
@@ -316,10 +316,10 @@ def construit():
     for y in (0,H0,H2):
         for x in (-5.3,5.3):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.83)
     stations=[("Seuil",0,-1.71,0),("Besaces",-4.7,-2.15,0),("Sacs",5.3,-2.15,0),("Etabli",5.7,-5.30,0),("Sangles",-3.8,-6.66,0),("Volée basse",-8.15,-4.95,0),("Palier bas",3.18,-4.95,H0),("Peaux",-5.3,-2.65,H0),("Assemblage",6.4,-3.0,H0),("Réserve",-7.0,-6.75,H0),("Volée haute",7.35,-8.41,H0),("Palier haut",-4.20,-8.41,H2),("Alcôve",-7.5,-2.90,H2),("Voyage",-1.85,-3.58,H2),("Lecture",2.82,-1.72,H2),("Lit",6.95,-2.90,H2)]
-    targets=[(.4,1.4,-4.4),(-4.7,1.45,-1.2),(5.3,1.45,-1.2),(5.7,1.11,-6.4),(-3.8,1.14,-7.7),(-1,2.2,-4.95),(5.0,H0+1.4,-1.46),(-5.3,H0+1.35,-1.46),(7.95,H0+1.12,-3.0),(-7.0,H0+1.1,-7.85),(1,H0+2.2,-8.41),(-7.12,H2+.85,-8.65),(-7.5,H2+1.05,-1.52),(-1.85,H2+1.15,-2.54),(2.82,H2+1.05,-2.75),(6.95,H2+1,-1.52)]
+    targets=[(3.974129,1.230887,-1.593908),(-4.7,1.45,-1.2),(5.3,1.45,-1.2),(5.7,1.11,-6.4),(-3.8,1.14,-7.7),(-1,2.2,-4.95),(5.0,H0+1.4,-1.46),(-5.3,H0+1.35,-1.46),(7.95,H0+1.12,-3.0),(-7.0,H0+1.1,-7.85),(1,H0+2.2,-8.41),(-7.12,H2+.85,-8.65),(-7.5,H2+1.05,-1.52),(-1.85,H2+1.15,-2.54),(2.82,H2+1.05,-2.75),(6.95,H2+1,-1.52)]
     for k,(nom,x,z,y) in enumerate(stations):
         d.repere(nom,x,z,y)
-        d.vue(("arrivee","besaces","sacs","etabli","sangles","escalier1","palier1","peaux","assemblage","reserve","escalier2","palier2","alcove","voyage","lecture","lit")[k],(x,y+1.67,z),targets[k],70 if k==0 else 64)
+        d.vue(("arrivee","besaces","sacs","etabli","sangles","escalier1","palier1","peaux","assemblage","reserve","escalier2","palier2","alcove","voyage","lecture","lit")[k],(x,y+1.67,z),targets[k],72 if k==0 else 64)
     return d
 
 def verifier(d):
