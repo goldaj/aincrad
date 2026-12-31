@@ -100,20 +100,20 @@ def table_bouquets(m):
         m.poutre((x,.997,z),(x+.07,1.016,z-.53),.018,VERT,BOIS)
         fleur(m,x+.07,1.033,z-.53,i,.080)
         with m.repere(x,1.019,z-.20,pi/2):feuille(m,0,0,0,.13,.17,0,i)
-    with m.repere(.89,.99,-.13,0):arrosoir(m,1)
+    with m.repere(.60,.99,-.13,0):arrosoir(m,1)
     for k in range(3):m.courbe([(.36+i*.04,1.02,.28+k*.08+.055*sin(i*.80)) for i in range(12)],.012,(ROSE,LIN,SAUGE)[k],ÉTOFFE,5)
 def reserve(m):
     for x in (-1.25,1.25):m.taille_douce((x,1.25,0),(.16,2.50,.65),BOISF,BOIS,coupe=.027)
     m.bloc((0,1.25,-.32),(2.52,2.49,.07),VERT,BOIS)
-    for y in (.16,.84,1.57,2.49):m.bloc((0,y,0),(2.69,.105,.69),BOISF,BOIS)
-    for j,y in enumerate((.23,.91,1.63)):
+    for y in (.16,.96,1.57,2.49):m.bloc((0,y,0),(2.69,.105,.69),BOISF,BOIS)
+    # Deux arrosoirs vers les bords, parallèles au rayon; pas de bec dépassant côté client.
+    for x,a,k in ((-.63,pi,0),(.63,0,1)):
+        with m.repere(x,.23,0,a):arrosoir(m,k)
+    for j,y in enumerate((1.03,1.63)):
         for i in range(3):
             x=(i-1)*.83
-            if j==0:
-                with m.repere(x,y,0,i*.8):arrosoir(m,i)
-            else:
-                m.taille_douce((x,y+.19,0),(.67,.37,.53),(LIN,ROSE,SAUGE)[(i+j)%3],ÉTOFFE,coupe=.06)
-                m.bloc((x,y+.38,0),(.065,.012,.51),OR,ÉTOFFE)
+            m.taille_douce((x,y+.19,0),(.67,.37,.53),(LIN,ROSE,SAUGE)[(i+j)%3],ÉTOFFE,coupe=.06)
+            m.bloc((x,y+.38,0),(.065,.012,.51),OR,ÉTOFFE)
 def suspension_fleur(m):
     for k in range(3):
         x=(k-1)*.74
@@ -189,17 +189,17 @@ def construire():
         if abs(abs(a)-pi/2)<.01:w,l=l,w
         d.bloc((x,y+ht*.5,z),(w,ht,l));d.repere(station[0],station[1],station[2],y)
     d.plan["vues"]["montee"][0]=-4.836;d.plan["vues"]["descente"][0]=4.866
-    meuble("EtalBouquets",(-4.91,0,-2.83),-pi/2,etal,(3.0,2.52,1.23),("Bouquets",-3.45,-2.83))
+    meuble("EtalBouquets",(-4.91,0,-2.83),-pi/2,etal,(3.0,2.67,1.74),("Bouquets",-3.45,-2.83))
     meuble("ComptoirFleur",(.0,0,-3.24),0,comptoir,(2.75,2.21,1.16),("Commande",0,-1.89))
-    meuble("TableBouquets",(4.55,0,-3.70),pi/2,table_bouquets,(2.64,1.32,1.30),("Preparation",3.17,-3.7))
-    meuble("ReserveFleurs",(4.97,0,-6.36),pi/2,reserve,(2.72,2.57,.80),("Arrosoirs",3.60,-6.36))
+    meuble("TableBouquets",(4.55,0,-3.70),pi/2,table_bouquets,(2.64,1.67,1.30),("Preparation",3.17,-3.7))
+    meuble("ReserveFleurs",(4.97,0,-6.36),pi/2,reserve,(2.81,2.57,.85),("Arrosoirs",3.60,-6.36))
     meuble("Jardinieres",(-4.89,0,-5.70),-pi/2,jardiniere_etage,(2.30,1.91,.90),("Compositions",-3.45,-5.7))
     meuble("SuspensionFleur",(0,0,-6.22),0,suspension_fleur,(2.4,2.55,.60),("Suspensions",0,-4.95))
     m=d.lot("TapisVente");tapis(m,0,0,-1.40,2.01,1.77);tapis(m,-2.62,0,-4.88,1.29,2.73);tapis(m,2.64,0,-4.88,1.23,2.65)
-    meuble("ReserveFleurs",(-5.09,H,-5.80),-pi/2,reserve,(2.72,2.57,.80),("Rubans",-3.78,-5.80))
-    meuble("TableBouquets",(-2.20,H,-4.00),0,table_bouquets,(2.64,1.32,1.30),("Atelier",-2.20,-2.71))
+    meuble("ReserveFleurs",(-5.09,H,-5.80),-pi/2,reserve,(2.81,2.57,.85),("Rubans",-3.78,-5.80))
+    meuble("TableBouquets",(-2.20,H,-4.00),0,table_bouquets,(2.64,1.67,1.30),("Atelier",-2.20,-2.71))
     meuble("LitFleuristes",(4.31,H,-4.8),0,lit_fleur,(1.78,1.31,2.25),("Logis",2.80,-4.8))
-    meuble("ChevetFleuri",(5.48,H,-6.47),0,chevet,(.82,1.82,.74),("Chevet",5.70,-5.17))
+    meuble("ChevetFleuri",(5.48,H,-6.47),0,chevet,(.82,2.19,.76),("Chevet",5.70,-5.17))
     meuble("RepasFleuristes",(0,H,-6.34),0,repas,(2.22,1.22,1.33),("Repas",0,-5.13))
     meuble("SuspensionFleur",(-.10,H,-1.0),pi,suspension_fleur,(2.40,2.55,.60),("Sechage",-.1,-2.13))
     meuble("Jardinieres",(4.97,H,-2.25),pi/2,jardiniere_etage,(2.30,1.91,.90),("Ornement",3.52,-2.25))
