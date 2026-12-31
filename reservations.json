@@ -1239,6 +1239,20 @@
       "pin": "cbefebc4e35c0dde8ffedf4d2893be7d0e672dd1",
       "status": "known_candidate"
     },
+    "e00189": {
+      "history": [
+        {
+          "nonce": "a88c9721614b4418a64860aa0eaacfc5",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Foyer des releves, petites colocation de guilde des guides de jour: preparation des sorties, inventaire commun, tableau de tours et veste de marche, repas et couchettes distinctes; non canonique.",
+          "utc_ns": 1798726457834349600
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00191": {
       "history": [
         {
