@@ -1243,10 +1243,18 @@
           "pin": "1b5e14f0b02b4af6eb91e0b4d61ec5d0915316bf",
           "reason": "V2 capes capuche et accessoires apres revue CPU, 220 paires zero et correction lit intra-lot, recette native requise",
           "utc_ns": 1798724144082918400
+        },
+        {
+          "nonce": "fa16ad0a1a9845cd99efc5b5d475357c",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "98f7093f72a87d660886726881377cc6a35614b5",
+          "reason": "V3.3 correction couture torse projection exacte, objets personnels et creux gobelets; 28 exact meshes, all instances/route unchanged, native pending",
+          "utc_ns": 1798729845039093300
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "1b5e14f0b02b4af6eb91e0b4d61ec5d0915316bf",
+      "pin": "98f7093f72a87d660886726881377cc6a35614b5",
       "status": "candidate"
     },
     "e00186": {
