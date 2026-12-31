@@ -2541,3 +2541,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Jeux** — [IC2S1/2](../sources/integral-factor-plans.md#deux-prairies-et-le-repère-du-forgeron-au-2ᵉ) : sept captures examinées, anciennes feuilles des prairies à cavités et sèche, repère de forgeron près du transfert. Vue directe dans fiche 002, variante IF distincte. **2408 sources /2224 URL.** Aucun modèle 3D, tracé, cote, note, choix ou média modifié.
 
 - **31 décembre 2026 · Annexes** — [V5 p.113–120](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-113120),120/204 : étage et sièges d'Algade, rendez-vous porte ouest de Grandum non durée de trajet ; planche sans décor utile. **820 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+- **31 décembre 2026 · Jeux** — [IC2S3/4](../sources/integral-factor-plans.md#grotte-naturelle-et-labyrinthe-du-2ᵉ), huit captures examinées, trois inaccessibles : accès et feuille de grotte naturelle, labyrinthe 002, seuil et salle Asterios. Liens directs fiche 002. **2410 sources /2226 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.

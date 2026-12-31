@@ -731,3 +731,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IC1S7/IC1S8** — [Itinéraire vers le boss du 1ᵉʳ](integral-factor-plans.md#itinéraire-vers-le-boss-du-1ᵉʳ), 12 captures examinées, ancien itinéraire fonctionnel et topologie de la feuille du boss. **2406 sources /2222 URL**, aucune feuille IFM1 nouvelle.
 
 **IC2S1/IC2S2** — [Deux prairies et le repère du forgeron au 2ᵉ](integral-factor-plans.md#deux-prairies-et-le-repère-du-forgeron-au-2ᵉ), sept captures, variantes de feuilles connues et scène de PNJ ; **2408 sources /2224 URL**, aucune feuille nouvelle.
+
+**IC2S3/IC2S4** — [Grotte naturelle et labyrinthe du 2ᵉ](integral-factor-plans.md#grotte-naturelle-et-labyrinthe-du-2ᵉ), huit captures examinées sur onze tentatives ; plan et vues avec cartouches, variante IF. **2410 sources /2226 URL**, aucune feuille nouvelle.
