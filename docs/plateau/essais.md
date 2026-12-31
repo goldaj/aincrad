@@ -3640,3 +3640,19 @@ SHA exacts:
 Dossier preuves local privé : `D:\Codex\tmp\Eclaire-Aincrad-e00041-reprise`. Original historique `D:\Codex\tmp\Eclaire-Aincrad-e00041-preflight-historical` ; baseline et claim receipt préservés. Aucun main/GPU.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `066630cff0a6c5bec32427c26a6fb50622c370f31800a29645a6d622e7fda30e`, plan QA `07c771736c3fde8585f0d7c59b380be79f2eced4acb6f5302ffec645930645af`, revue indépendante `f40e615c3d20248f4ff24f6ed08bdb5f14d776a488be2702d0c4e2c226fb1aff`. Reçu de régression prospectif `dad300f1ee1e8e6ffdbac5d2ef25894c38723fb8301cae9f1707f3f95e2357d8`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Logis du rucher de cire E00042 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `76d49cf6c5c0261e0718c4efac6e847356317121`. [Fiche](../atelier/interieurs-001-e00042.md). GLB `a5aa0d4eb028e61528e6d06d2bfa3ef9ce67329c458c6f0928638cd7fc4f5898`, plan canonique `81cb75fac7e7353737357ce0a6802cf807df3ec7bf86f0a5a1107d4112887078`. Recette isolée : 911/911 contrôles, 56 nouvelles vues, 401.35 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 79/79, 0 vues | `87513427a63f0d8f5b7b095c68bbc54951d72ec5894e217c9a371529264655ec` |
+| marche | 256/256, 0 vues | `1c374282390c0e45e7398500c65e3f2b7d0e7c02263726f215132ee13f1eda6f` |
+| jour | 288/288, 28 vues | `ff76ea816bb5aef7db4f74f5b43c4b35610ffda0c7b9f20b243010ad7a59c4e7` |
+| soir | 288/288, 28 vues | `37ae73cb20cdd7941865f9be0fe09d8765a8daaa3229e2b507fabdfc584ee719` |
+| Régression E00041 | 112/112 | `c0afa4932365146029900542d0e64a9f6804d0890c61bda1897b780284f63e76` |
+
+Le logis du rucher de cire conserve ses trois niveaux, deux chambres et les espaces de repas, de préparation, de stockage et de vente de la cire et du miel. Les 28 vues de jour et 28 du soir ont été relues : mobilier différencié, bancs, ruches, étagères et cuve restent lisibles. La correction V5 des rideaux est visible à la montée ; la géométrie exacte Blender 4.5.17 établit zéro intersection avec les appuis et 30,098 mm de marge. Les trois plans et les commandes E apparaissent correctement. Aucun jugement de finition AAA ; contrôle selon le périmètre historique du candidat déjà commencé avant le relèvement du standard.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `c4d13cc7e06f48529705078aa43bd68c0a85cce77154457a124616403313ecd9`, plan QA `b82606408a4f160f99b253463b0a1029ad25b74675a151f5db50a2210867696d`, revue indépendante `55c44188c03b0ce81a6b009a7aea5c2925c455d6d28eca40baf3c7a9e559cef5`. Reçu de régression prospectif `2d010ab5d5a9a6987b882401926f2691090680b694fe8727831a4216465f457a`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

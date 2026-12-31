@@ -1496,3 +1496,7 @@ Adresse originale 100033, intérieur non canonique, carte indépendante, accès 
 ### Savonnerie du pain de rose (E00041) — 31 décembre 2026
 
 Adresse originale 100041, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00041.md) et [recette finale](essais.md#savonnerie-du-pain-de-rose-e00041--contrôle-final-du-31-décembre-2026).
+
+### Logis du rucher de cire (E00042) — 31 décembre 2026
+
+Adresse originale 100042, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00042.md) et [recette finale](essais.md#logis-du-rucher-de-cire-e00042--contrôle-final-du-31-décembre-2026).

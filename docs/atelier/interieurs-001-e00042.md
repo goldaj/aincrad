@@ -41,3 +41,7 @@ Reproduction sans modification : dépendances du parent de création `4582bf31d1
 ## Correction ciblee V5 (candidate, validation native requise)
 
 L'ancien controle natif V4 a revele le passage des rideaux au travers des appuis. Le code local de cette recette raccourcit seulement les tissus de 346 mm, maintien du haut et de la tringle. Le plan original est strictement conserve. Source Blender 4.5.17 LTS : reexport temoin de V4 identique a l'octet pour GLB et JSON ; sortie V5 modifiee uniquement dans le lot SerieCroiseeAvant0Jour_0, 41/42 lots et 37/47 composants de la baie identiques. Les strictes traversees des deux tissus (156/160) et pompons (34/38) contre l'appui deviennent zero ; marge basse mesuree +30.098 mm, aucun changement de traversee avec Pans pour les quatre poses (0 vers 0). Materiaux, noeuds, plan et Appuis inchanges. Cette verification ciblee de geometrie ne constitue ni une recette native de jeu ni une validation artistique : V5 reste candidate, revue independante et controle reel necessaires avant toute publication.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#logis-du-rucher-de-cire-e00042--contrôle-final-du-31-décembre-2026) : 911/911, 56 nouvelles vues, 401.35 m à pied, régression E00041 112/112.

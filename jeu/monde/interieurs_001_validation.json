@@ -895,6 +895,20 @@
       },
       "preuve": "docs/plateau/essais.md#savonnerie-du-pain-de-rose-e00041--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "73741f0c9d40f82559997ac59138494991ea756a3556a526e8bc78370b3fd64c"
+    },
+    "E00042": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00042.glb": "a5aa0d4eb028e61528e6d06d2bfa3ef9ce67329c458c6f0928638cd7fc4f5898"
+      },
+      "preuve": "docs/plateau/essais.md#logis-du-rucher-de-cire-e00042--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "81cb75fac7e7353737357ce0a6802cf807df3ec7bf86f0a5a1107d4112887078"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
