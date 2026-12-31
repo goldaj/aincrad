@@ -1224,10 +1224,18 @@
           "pin": "f5143bed5fd8f5046cd9c205374e7cac8b7325af",
           "reason": "Dry-run confirmed owner and exact branch candidate, not QA validation",
           "utc_ns": 1798721658058706994
+        },
+        {
+          "nonce": "b31d10caa0c1413ea846e6853a350bde",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "b5e09b2506574c1264884724eb1fe8f2663673b6",
+          "reason": "V3.2 retouche artistique apres refus natif; prevol geometrique exact valide, nouvelle revue native requise",
+          "utc_ns": 1798723075626204500
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "f5143bed5fd8f5046cd9c205374e7cac8b7325af",
+      "pin": "b5e09b2506574c1264884724eb1fe8f2663673b6",
       "status": "candidate"
     },
     "e00224": {
