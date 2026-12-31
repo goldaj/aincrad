@@ -1652,11 +1652,19 @@
           "pin": "b6174b30929a9d0aed5ff2560902113e8ae3122c",
           "reason": "V6 joint 55/55 et textile 2401/2401; contre-revue CPU ind\u00e9pendante favorable, QA native n\u00e9cessaire",
           "utc_ns": 1798736840077903400
+        },
+        {
+          "nonce": "3ddc5d8ef8224715bc9b440648c0888c",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "f3dbf1392a18620cc04a7d45ddb645a2292cc709",
+          "reason": "V6 exact main/dot, QA native 865/865 74 vues 300.74m revue favorable et regression E188 222/222, GLB et plan canonique verifies",
+          "utc_ns": 1798737438223242700
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "b6174b30929a9d0aed5ff2560902113e8ae3122c",
-      "status": "candidate"
+      "pin": "f3dbf1392a18620cc04a7d45ddb645a2292cc709",
+      "status": "merged"
     },
     "e00245": {
       "history": [
