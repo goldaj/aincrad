@@ -1400,10 +1400,18 @@
           "pin": "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
           "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798725444013196900
+        },
+        {
+          "nonce": "49202481051742faa6a3ebcdcb5b7c78",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "a204b62660f7553fcc713dca5bc071530c8a4702",
+          "reason": "V2 retouche preventive des carnets et repas apres pre-revue CPU, plan inchang\u00e9, premi\u00e8re QA native attendue.",
+          "utc_ns": 1798733330643821200
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
+      "pin": "a204b62660f7553fcc713dca5bc071530c8a4702",
       "status": "candidate"
     },
     "e00194": {
