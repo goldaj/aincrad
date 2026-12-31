@@ -261,7 +261,7 @@ def construit():
         for x in (-5.65,5.65):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.85)
     stations=[("Seuil",0,-1.71,0),("Etal",-4.1,-2.67,0),("Double étal",4.45,-3.05,0),("Meules",7.20,-3.56,0),("Paniers",4.45,-4.03,0),
          ("Volée basse",-7.15,-4.5,0),("Palier bas",2.25,-4.5,H0),("Presse",5.08,-3.05,H0),("Cuve",-4.85,-2.95,H0),("Affinage",-6.7,-6.5,H0),
-         ("Seconde presse",5.65,-6.65,H0),("Volée haute",3.3,-7.65,H0),("Palier haut",-5.65,-7.65,H2),("Lit",-7.12,-3.6,H2),("Table",4.0,-5.4,H2),("Second lit",4.75,-2.38,H2)]
+         ("Seconde presse",3.75,-8.05,H0),("Volée haute",3.3,-7.65,H0),("Palier haut",-5.65,-7.65,H2),("Lit",-7.12,-3.6,H2),("Table",4.0,-5.4,H2),("Second lit",4.75,-2.38,H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
     for n,p,q,fov in [
         ("arrivee",(0,1.67,-1.71),(-.58,1.25,-5.0),66),
@@ -274,7 +274,7 @@ def construit():
         ("presse",(5.08,H0+1.67,-3.05),(5.08,H0+1.35,-1.70),65),
         ("cuve",(-4.85,H0+1.67,-2.95),(-4.85,H0+1.0,-1.64),63),
         ("affinage",(-6.7,H0+1.67,-6.5),(-7.98,H0+1.15,-8.66),61),
-        ("presse2",(5.65,H0+1.67,-6.65),(5.65,H0+1.35,-8.05),64),
+        ("presse2",(3.75,H0+1.67,-8.05),(5.65,H0+1.35,-8.05),67),
         ("escalier2",(3.3,H0+1.67,-7.65),(-1.0,H0+2.1,-7.65),60),
         ("palier2",(-5.65,H2+1.67,-7.65),(-7.77,H2+.82,-7.75),65),
         ("lit",(-7.12,H2+1.67,-3.6),(-7.12,H2+1.25,-2.20),65),
@@ -309,6 +309,6 @@ def main():
     verifier_surfaces(sortie/"jeu/art/interieurs_001"/f"{CLE}.glb")
     fichier=sortie/"jeu/monde/interieurs_001_additions"/f"{CLE}.json"
     fichier.parent.mkdir(parents=True,exist_ok=True)
-    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
     print(CLE,len(objets),"lots",sum(len(l.faces) for l in d.lots.values()),"faces",flush=True)
 if __name__=="__main__":main()
