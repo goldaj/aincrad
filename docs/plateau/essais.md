@@ -3468,3 +3468,51 @@ A/B CPU 4 paires 480×300, 8spp, même poses et éclairage dont macro basse; rev
 Recu publication : branche proprietaire distante fa324f4f231c3fff4aa6acc00d0df4a6276fda82, registre CAS 7ddb7a416ad3a0a5550d1ed13d782a0bf4e1bfd6 parent dff61414e8f4a73ea710b4257c8b9907c7edc86a, owner atelier-artisan, statut candidate, seul E29 change. main et dot/interieurs001 restent 7d3121440686a8814844200308b8b7f9d3d0edde. Aucune fusion.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `ecb511d3fe55f6ac6cde1b72ed50074f3e1096e1f4846aa97d55242dd028c6d6`, plan QA `b5956971314a0f2fb4f6e62cf0f36f83bde6621a66645fc5c5187c24aa7ec148`, revue indépendante `74988198c0b833f74e73785694f31ab95c347856405c483f1b33d13fe9ececd2`. Reçu de régression prospectif `315047a402627d0ec79c465e99317b1dc6c9db3fb3570221ba214b938eda5957`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Papeterie du feuillet blond E00036 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `df817bc007644076ecf4ac258f94864cec24a101`. [Fiche](../atelier/001/e00036.md). GLB `1c3dc775761b06aad0b742f0328a6b5ed052fe84b50d027899d91d95d4c98938`, plan canonique `760839028a7ab8a9dd620b95798c56294fee2f81ec951aa4506186a280cbcaf4`. Recette isolée : 552/552 contrôles, 46 nouvelles vues, 231.13 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 60/60, 0 vues | `0fe63dc903553297c3da7e557e5ce3e737aaf422c8ee16bfc0022685b7fda40c` |
+| marche | 146/146, 0 vues | `cdd5411f2b9970fb8cd269902999fcb74364aef733fbbbc355c5999d282246f3` |
+| jour | 173/173, 23 vues | `bbc10bcd32f30741bdd079d4bc659fc01970d1a3bebc469d6935c48c3a9dd252` |
+| soir | 173/173, 23 vues | `975c013e91d20df9f23e48e8c858223db44ad4880c7c134b2dfe8204a26efd27` |
+| Régression E00029 | 192/192 | `1278a5cc50758127348a0a0f422fb13603cbcac6a725b0dccc786c387be95406` |
+
+# E00036 V3 - correctif minimal entree, candidat publie, QA native a rejouer
+
+- Exact remote dot/interieurs001-metiers-07 pin `2d8237b038a4f8af090d3f171ff7409bc06ca9c2`, tree `8445f72d87a719184c466fec3e49368b88d76687`, parent V2 `7c2471687a45c327306f7aca2435b030b8181a15`; normal FF only, three scoped paths (source, plan, fiche). Registry candidate `9b3ee9f8f58a13f280dd72105531bc9a915a18de`, parent `db9116a1b129244eb64394641ecd11317cd4d5c9`, only E36 append, history and all other entries exact. main/dot `e4f6b420ed9b2776d183fd6e4de5884f5bde5e5a` unchanged.
+- Native prior V2 exact QA HEAD `586e33e96863448aca57ecfcdda4256353305e21`, geometry60/60 then marche145/146 (sole `entree sans rebond (0.0,0.000427,-1.709961)` failure), no visual verdict. Logs stdout0d933ca0eddc83029d16797587d6b270966c9b6db020aafa329382c2c928022d stderr1f37bc9065c3003089708c61ff1b417c18975892eedd0ed09b35159d61b02643.
+- Actual `jeu/plateau/interieurs_001.gd`: outward view dot axis must be <0.12 at entry. `orientation_accueil=-1.7`, pitch=-0.12 -> +0.12791793; yaw now -1.55 -> -0.02064528, margin0.14064528. Yaw delta +0.15rad, native spawn stays facing roughly the same direction with slight inward component. No source model geometry change, no pose/station/route/light/other plan change. Blender4.5.17 1 thread source replay exactly reproduces old GLB and new canonical plan. No GPU or native claim here; rerun native E/keyboard and full day/soir evaluation mandatory.
+- GLB exact unchanged `1c3dc775761b06aad0b742f0328a6b5ed052fe84b50d027899d91d95d4c98938`, Blend exact unchanged `160a08cdf7b4fb002535484925db24e8c236cde32280838be17aa8ba85dda7fb`, new plan `d4c061171df3aa87ef21a022278a618edd1fb4d318887686c1427bc0f84dae5c`, source `b87ed19c49ac313a3ac623a23dab86ba56119c8f31f80aafa20c1bac1d34ddb8`, fiche `976b95d80f6ce11afd863d46b1c76308395ebabab7eea154100d3f284d1b3976`. Yaw-proof SHA `d0d9dc0288825585e5cb34dca98b248cc2e77396b224127390d297e838df1c63`, local v3-yaw. Source replay `v3-yaw-replay-final2.log`. Verified receipt `registry-candidate-v3-yaw-verified.json`. All under D:\Codex\tmp\Eclaire-Aincrad-e00036-reprise.
+
+## Historical V2 resume (conserved below; superseded on native arrival yaw only)
+# E00036 V2 — candidat historique publié, QA native en attente
+- Commit distant exact `7c2471687a45c327306f7aca2435b030b8181a15`, parent historique `7364082b893a2f8bce0d4d69799d972f0b539b9b`, cinq fichiers seuls. Branche distante vérifiée `dot/interieurs001-metiers-07`, FF seul. Claim historique strict coordonné owner atelier-potions au registre `ee23a0c3d7e27ad55ddbbf9e585285999f824468`. Candidate CAS vérifié `4b4d9f425ba66cde8a7af7de9ddcc3245291dc1d` parent `bbcffd55ffef1068de3e43fc537a10a3e02b2946`, owner atelier-potions, historique préservé.
+- Porte E00036 ID100036, Cite, Papeterie du feuillet blond (invention), anciens standards préservés. GLB 8 246 112 octets, 47 lots/39 419 faces, 84 512 triangles uniques. Fiche existante `docs/atelier/001/e00036.md`, recette et source Blender éditable. Reconstruction historique GLB identique, plan identique LF (seule fin de ligne CRLF du no-op normalisée). Reproduction V2 GLB/plan octets exacts Blender4.5.17 1 thread.
+- 43/47 accessors/mode/indices/material exacts ; seuls presse, deux lits, lanterne haute. Nœuds, scène, matériaux, murs, Appuis_0 et structure entière exacts. Plan uniquement séries (liasses/panneaux/une lampe) et un point lumineux (x6.1→6.3). 34 waypoints, 14 stations, 14 vues, yaw −1.7 et regard −.12 inchangés. Aucun changement de façade; moteur natif obligatoire.
+- Haut : longueur lien +24mm, 25/25 appuis −5mm vs21/25 +19mm ; cinquième lampe x déplacée .20 vers plafond plein, même lumière déplacée. 9 lampes basses/intermédiaires et 45/45 points engagés identiques. Périmètres structure 1584/1584 mêmes. Presse feuille fond +7.5→−.5mm, séparations +1→−.5, feuille/plaque +23.5→−1, vis/plaque +10→−2, 49/49 (vis37). Cinq liasses +10→−1mm, 37–49 points. 2 lits 17.595mm jour cadre/matelas comblé par sommier bois 22mm, 4 rails→sommiers −2.405mm, sommiers→matelas −2mm (49/49 chacun), couvertures intactes. Cinq panneaux 25/25 +3.978–20mm → −.997–1.022mm. Aucun agrandissement d'emprise.
+- Interlots 62 objects 156 paires, 1082 contacts stricts, tous ROI explicites (601 anciens ancrages lampes basses, 164 hauts, 61 panneaux sur parement, 256 liasses au niveau exact plateau). Aucun croisement non classé, ni fenêtre/marche/garde. Capsule .31×1.79, marge .34 : 0 stations proches, quatre témoins raccord rampe identiques; profile quatre familles 4792 triangles zéro aire/normal/UV défaut selon seuils outil. Diagnostics de géométrie uniquement, pas certif globale.
+- Revue CPU comparative indépendante Outillage **7/7 favorable ciblé ancienne norme** (presse, tri, alcôve, lecture, lit, palier2, arrivée), mêmes caméras, presse et liasses mieux posées, sommier discret, rôle conservé, aucun nouveau clip grossier. Blender Cycles 560×315/8 samples, 1 CPU, approximation lumière, ne remplace pas Godot. Rejouer E aller/retour, carte dédiée et déplacement réel, profils jour/soir complets, avis indépendant natif avant publication main.
+
+SHA exacts:
+- `v2\jeu\art\interieurs_001\e00036.glb` : `1c3dc775761b06aad0b742f0328a6b5ed052fe84b50d027899d91d95d4c98938`
+- `v2\jeu\monde\interieurs_001_additions\e00036.json` : `34c67a111faf57f5a641289cb46e6f61c6167823dc69d92f80b28948e4b544bb`
+- `v2\sources\plateau\PapetierE00036.blend` : `160a08cdf7b4fb002535484925db24e8c236cde32280838be17aa8ba85dda7fb`
+- `src\outils\plateau\interieur_e00036.py` : `9c35d82ef72f8410f456c98c80681a928fc8835f8846d4740014d80ad34a7030`
+- `src\docs\atelier\001\e00036.md` : `4246ef657ef1c12c0066add85a9ba3368f1ce4f452fd581b7e100d777caff8b8`
+- `probe-v2.json` : `54c59316849ceb0a37c72b0d358751f83fced453807dc9fdcfeae49865a9e6a3`
+- `panel-v2.json` : `e3994ecefd373d05bd05604dd200b70d1c2f7bfb2fbf54b9bc50fbe9e1acb892`
+- `support-v2.json` : `303d8344511dd3e3b1c98e0c27e7d9e9f8ac24eed73d86333a36ced1d6387fd9`
+- `contact-roi-v2.json` : `07a0301dfe0d0d47f671f56f52bfca40421c9da867cfd3cb740aa5d005f26653`
+- `parity-v1-v2.json` : `e20961d4d9016254f87a990757a062c7a332279b551aed5dd27e3c7d801ba13b`
+- `v2\qa-residential-full-interlots.json` : `265b847f8587d3e4c2a7e76d09a394ea95ec32fb49a09ee8889d0a23f405b125`
+- `v2\qa-capsule-vues-review.json` : `936290b19447487a4f945d9dd41b4c9981bcab557256d05a78392bb5321d7983`
+- `finish-v2.json` : `46accb8c53bec76d1ed4a0dbf5dc9bc148c86c09aee81894ed9bb0385e1e9915`
+- `visual-hashes-v2.json` : `e5c72fef05e3b5e36305a419bc91326b4e466d21b6ee90115b7cf648bfebddba`
+
+Dossier preuves local privé : `D:\Codex\tmp\Eclaire-Aincrad-e00036-reprise`. Original historique `D:\Codex\tmp\Eclaire-Aincrad-e00036-preflight-historical` ; baseline et claim receipt préservés. Aucun main/GPU.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `e36473cefc513dc6bd1e3eae0f8a567e4a5a351cea05b7c372bb044db7c5ec5e`, plan QA `ae2fb7cf03d480147fa46aef119889dcb18c300e7fdb94c7bc9d86320a0659a0`, revue indépendante `c741656d120341de0c201bb7e7864dca7cbd4ee084e2fd09a70b0707ffe669dd`. Reçu de régression prospectif `d0d7ec2bff6b9ba637e29851b9d74bf38683a5c5eeef63ee25f1433a897c3e98`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

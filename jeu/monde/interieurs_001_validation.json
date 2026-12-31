@@ -839,6 +839,20 @@
       },
       "preuve": "docs/plateau/essais.md#jouetterie-du-théâtre-de-poche-e00029--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "8a70057e4f2399028d82d5849d23f016f59bc0e2d911d510269777d1f8d4b0b1"
+    },
+    "E00036": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00036.glb": "1c3dc775761b06aad0b742f0328a6b5ed052fe84b50d027899d91d95d4c98938"
+      },
+      "preuve": "docs/plateau/essais.md#papeterie-du-feuillet-blond-e00036--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "760839028a7ab8a9dd620b95798c56294fee2f81ec951aa4506186a280cbcaf4"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

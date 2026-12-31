@@ -1480,3 +1480,7 @@ Adresse originale 100037, intérieur non canonique, carte indépendante, accès 
 ### Jouetterie du théâtre de poche (E00029) — 31 décembre 2026
 
 Adresse originale 100029, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00029.md) et [recette finale](essais.md#jouetterie-du-théâtre-de-poche-e00029--contrôle-final-du-31-décembre-2026).
+
+### Papeterie du feuillet blond (E00036) — 31 décembre 2026
+
+Adresse originale 100036, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00036.md) et [recette finale](essais.md#papeterie-du-feuillet-blond-e00036--contrôle-final-du-31-décembre-2026).
