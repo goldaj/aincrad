@@ -6457,11 +6457,19 @@
           "owner": "atelier-potions",
           "reason": "Vague 1 production originale des interieurs ordinaires; QA native et artistique differes, aucune publication avant validation.",
           "utc_ns": 1798753179150582500
+        },
+        {
+          "nonce": "2a5b8caee49c4e3ab78a5b37f0b6f011",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "213f45f3d9b6cc3a4d9be7e39a606b2898cb7122",
+          "reason": "authored candidate batch 8196bb1f1a4b170efb3be3c15854cfb14b0e907abe40299e20ffab0334b86c5a",
+          "utc_ns": 1798755071536524300
         }
       ],
       "owner": "atelier-potions",
-      "pin": null,
-      "status": "reserved"
+      "pin": "213f45f3d9b6cc3a4d9be7e39a606b2898cb7122",
+      "status": "candidate"
     },
     "e10157": {
       "history": [
