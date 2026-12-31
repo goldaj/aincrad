@@ -754,6 +754,48 @@ def coffre_famille(m):
       for y in (.24,.65):m.boule((x,y,.403),(.019,.019,.013),FERNOIR,FER,10,5)
     m.disque(0,.62,.38,.073,BRONZE,LAITON,18,.024)
     m.bloc((0,.62,.397),(.018,.048,.010),FERNOIR,FER)
+def coffre_parents(m):
+    coffre_famille(m)
+    # Coffret de famille en bois sombre, couvercle à incrustation et attaches.
+    m.taille_douce((-.37,.935,.01),(.40,.116,.34),NOYER,BOIS,k=0,coupe=.027)
+    m.taille_douce((-.37,1.008,.01),(.425,.031,.36),BOIS_P,BOIS,k=0,coupe=.013)
+    m.disque(-.37,.978,.195,.026,BRONZE,LAITON,16,.012)
+    for x in (-.48,-.26):m.taille_douce((x,1.027,.01),(.038,.008,.26),BRONZE,LAITON,k=0,coupe=.003)
+    # Deux lettres pliées dont une retenue d'un simple fil rouge.
+    for j in range(2):
+      with m.repere(.30,.876+j*.015,.02+j*.020,.11+j*.09):
+        m.taille_douce((0,.009,0),(.31,.018,.23),BLANC,ÉTOFFE,k=0,coupe=.005)
+        m.courbe([(-.145,.019,-.10),(0,.021,0),(.145,.019,-.10)],.0025,'ae946e',BOIS,8,lisser=True)
+    m.courbe([(.20,.910,-.09),(.30,.911,-.10),(.40,.913,-.08),(.44,.916,.02),(.31,.916,.12),(.20,.911,.10)],.004,TERRE,ÉTOFFE,8,lisser=True)
+
+def coffre_enfant(m):
+    coffre_famille(m)
+    # Chariot jouet en bois et cube de formes rangées, distincts des pierres du bureau.
+    # Roues cylindriques avec essieux, leur bord inférieur touche la toile.
+    for x in (-.53,-.17):
+      m.fut((x,.937,-.146),(x,.937,.146),.019,.019,NOYER,BOIS,12)
+      for sign in (-1,1):
+        m.fut((x,.937,sign*.138),(x,.937,sign*.176),.061,.061,BOIS_P,BOIS,22)
+        m.fut((x,.937,sign*.177),(x,.937,sign*.183),.022,.022,TERRE,BOIS,12)
+    m.taille_douce((-.35,.965,0),(.43,.055,.25),VERT,BOIS,k=0,coupe=.017)
+    m.taille_douce((-.333,1.025,-.105),(.366,.09,.037),BOIS_P,BOIS,k=0,coupe=.012)
+    m.taille_douce((-.333,1.028,.105),(.366,.095,.037),BOIS_P,BOIS,k=0,coupe=.012)
+    m.taille_douce((-.54,1.026,0),(.037,.095,.20),BOIS_P,BOIS,k=1,coupe=.011)
+    m.courbe([(-.14,.99,0),(-.035,.967,.01),(.014,.903,.012)],.006,LIN,ÉTOFFE,8,lisser=True)
+    # Mini coffre à formes colorées à côté du jouet, matière bois non répétée.
+    m.taille_douce((.34,.919,.03),(.39,.085,.29),NOYER,BOIS,k=0,coupe=.018)
+    # Cadre monobloc creux, section biseautée, quatre côtés vraiment continus.
+    # Pas de coins superposés : anneaux extérieur, feuillure et intérieur.
+    c=contour_galbe(.39,.29,exposant=6.,n=32)
+    prof=((.960,.94,.93),(.966,1,1),(1.000,1,1),(1.005,.96,.96),(1.005,.84,.80),(.999,.80,.75),(.966,.80,.75),(.960,.84,.80))
+    r=[[(.34+x*sx,y,.03+z*sz) for x,z in c] for y,sx,sz in prof]
+    for i in range(len(r)):
+      a=r[i];b=r[(i+1)%len(r)]
+      for j in range(len(c)):
+        k=(j+1)%len(c);m.face([a[j],b[j],b[k],a[k]],BOIS_P,BOIS)
+    for x,z,col in ((.23,0,OCRE),(.39,-.02,BLEU),(.34,.10,TERRE)):
+        m.taille_douce((x,.995,z),(.092,.074,.094),col,BOIS,k=0,coupe=.016)
+
 def repas(m):
     # Repas familial à quatre places, plateau allongé et assiettes de terre émaillée.
     for x in (-.82,.82):
@@ -768,6 +810,19 @@ def repas(m):
     m.courbe([(.10,1.23,-.22),(.19,1.23,-.22),(.21,1.13,-.22),(.14,1.08,-.22)],.019,TERRE,ÉMAIL,12,lisser=True)
     m.boule((0,1.048,.20),(.14,.050,.09),"b27a46",PATE,22,10)
     for x in (-.07,0,.07):m.courbe([(x,1.089,.15),(x+.030,1.098,.20),(x+.008,1.087,.25)],.006,"d1a26d",PATE,8)
+    for x in (-.32,.32):
+      for z in (-.27,.27):
+        revolution_ouverte(m,[(0,0),(0,.043),(.022,.065),(.11,.072),(.13,.068),(.14,.062),(.12,.052),(.030,.035),(.018,0)],(x,.962,z),VERT if x*z>0 else BLEU,ÉMAIL,n=32)
+    # Écuelles occupées, parts différentes, couverts et linge par place.
+    for x in (-.64,.64):
+      for z in (-.23,.23):
+        m.fut((x+(.215 if x>0 else -.215),.974,z-.075),(x+(.215 if x>0 else -.215),.974,z+.105),.009,.008,NOYER,BOIS,10)
+        if x*z>0:
+          m.taille_douce((x-.031,.999,z),(.112,.042,.085),BLANC,PATE,k=0,coupe=.010)
+        else:
+          m.boule((x+.035,.998,z),(.071,.030,.049),'c08d5b',PATE,16,8)
+    m.taille_douce((.92,.976,.06),(.122,.026,.13),LIN,ÉTOFFE,k=0,coupe=.009)
+    for j in range(2):couture(m,(.87,.992,.025+j*.045),(.97,.992,.025+j*.045),TERRE,ÉTOFFE,intervalle=.034,longueur=.013,rayon=.002)
 
 def bureau_enfant(m):
     for x in (-.54,.54):
@@ -788,7 +843,7 @@ def bureau_enfant(m):
 
 def ameu(d):
     for a in [("Table919",table_travail,1.85,-2.62,0,0),("Panneau919",galerie_panneau,-7.75,-1.91,0,-pi/2),("Rose919",pupitre_rose,-5.70,-3.95,0,-.08),("Casier919",casier,8.75,-1.55,0,pi/2),("Coupe919",coupe_pierre,6.20,-3.77,0,0),("Mortier919",mortier,9.78,-5.73,0,0),("Banc919",banc,4.2,-1.55,0,pi),
-              ("Double919",lit_double,-8.25,-2.50,H,0),("Coffre919",coffre_famille,-5.55,-4.74,H,0),("Repas919",repas,0,-2.10,H,0),("Banc919",banc,0,-.82,H,0),("Banc919",banc,0,-3.52,H,pi),("Enfant919",lit_enfant,7.85,-2.50,H,0),("Bureau919",bureau_enfant,6.15,-5.34,H,0),("Coffre919",coffre_famille,9.40,-4.93,H,pi/2)]:poser_auto(d,*a)
+              ("Double919",lit_double,-8.25,-2.50,H,0),("CoffreParents919",coffre_parents,-5.55,-4.74,H,0),("Repas919",repas,0,-2.10,H,0),("Banc919",banc,0,-.82,H,0),("Banc919",banc,0,-3.52,H,pi),("Enfant919",lit_enfant,7.85,-2.50,H,0),("Bureau919",bureau_enfant,6.15,-5.34,H,0),("CoffreEnfant919",coffre_enfant,9.40,-4.93,H,pi/2)]:poser_auto(d,*a)
     # Luminaire focal au médaillon, tons plus froids à la taille et chauds au logement.
     for y,c,poses in ((0,H-.23,[(1.85,-2.62,"ffe1b3",2.0,5.0),(-7.75,-1.91,"f9ecdc",1.55,4.8),(-5.70,-3.95,"f3e8cd",1.4,4.7),(6.20,-3.77,"e3ecdf",1.65,4.6),(9.78,-5.73,"f3e1c4",1.1,4.0)]),(H,H+U-.23,[(-8.25,-2.5,"ffe3bf",1.25,4.2),(0,-2.10,"ffdfaf",1.65,4.8),(7.85,-2.5,"ffe2bc",1.25,4.0),(6.15,-5.34,"e4ecdd",1.3,3.7)])):
       for x,z,ton,energie,rayon in poses:suspension(d,x,z,c-.39,c,taille=.43,teinte=ton,niveau=energie,rayon=rayon,mouvement=.38)
@@ -796,6 +851,30 @@ def ameu(d):
     m=d.lot("TapisEchantillons919")
     m.taille_douce((-7.70,.016,-3.29),(3.68,.032,2.70),VERT,ÉTOFFE,k=0,coupe=.037)
     for z in (-4.53,-2.05):couture(m,(-9.31,.036,z),(-6.09,.036,z),LIN,ÉTOFFE,intervalle=.061,longueur=.023)
+    # Tapis de chambre différenciés : petite bordure tissée, absence de plateaux bloquants.
+    m=d.lot('TextilesFamille919')
+    for x,z,w,l,ton,c in ((-8.20,-2.14,2.50,2.70,TERRE,LIN),(7.65,-2.05,1.80,2.30,VERT,OCRE)):
+      m.taille_douce((x,H+.014,z),(w,.028,l),ton,ÉTOFFE,k=0,coupe=.030)
+      for zz in (z-l*.44,z+l*.44):couture(m,(x-w*.44,H+.031,zz),(x+w*.44,H+.031,zz),c,ÉTOFFE,intervalle=.052,longueur=.018)
+    # Panneaux originaux de souvenirs, fixés au mur par entretoises, entre les baies.
+    # Plan local front −.10, face intérieure −.20 ; dos affleurant à −.20.
+    m=d.lot('SouvenirsFamille919')
+    for x,kind in ((-7.03,0),(7.03,1)):
+      y=H+1.62;z=-.29
+      m.taille_douce((x,y,z),(.65,.52,.085),NOYER,BOIS,k=0,coupe=.021)
+      for xx in (x-.22,x+.22):m.taille_douce((xx,y,-.217),(.075,.085,.035),NOYER,BOIS,k=0,coupe=.006)
+      m.taille_douce((x,y,z-.047),(.53,.40,.012),LIN,ÉTOFFE,k=0,coupe=.006)
+      if kind==0:
+        # Deux collines stylisées et le souvenir d'une maison: compositions de bois et tesselles.
+        for k in range(5):
+          xx=x-.20+k*.10; yy=y-.11+.065*sin(k*1.4);m.taille_douce((xx,yy,z-.059),(.087,.084,.013),VERT if k%2 else BLEU,BOIS,k=0,coupe=.012)
+        m.taille_douce((x+.12,y+.028,z-.061),(.14,.14,.016),BOIS_P,BOIS,k=0,coupe=.010)
+        m.face([(x+.025,y+.09,z-.072),(x+.215,y+.09,z-.072),(x+.12,y+.17,z-.072)],TERRE,BOIS)
+      else:
+        # Trois formes apprises par l'enfant, coloris différents du jeu de table.
+        for k,col in enumerate((OCRE,TERRE,BLEU)):
+          xx=x-.16+k*.16;yy=y+.018*sin(k*2);m.disque(xx,yy,z-.064,.046+.010*k,col,BOIS,10,.014)
+          m.courbe([(xx-.045,yy-.105,z-.066),(xx,yy-.13,z-.066),(xx+.045,yy-.105,z-.066)],.005,NOYER,BOIS,6,lisser=True)
 
 def macro_depuis_station(d,nom,base,but,fov):
     v=d.plan['vues'][base]
@@ -810,6 +889,8 @@ def construire(cle=CLE):
              ("Chambre parents","double",-6.92,-2.50,H,(-8.25,H+.9,-2.50)),("Coffre parents","coffre",-5.55,-3.53,H,(-5.55,H+.85,-4.74)),("Repas famille","repas",1.58,-2.10,H,(0,H+1.06,-2.10)),("Banc famille","bancF",1.36,-.82,H,(0,H+.72,-.82)),("Chambre enfant","enfant",6.60,-2.50,H,(7.85,H+.82,-2.50)),("Jeu de formes","bureau",6.15,-4.15,H,(6.15,H+1.02,-5.34)),("Coffre enfant","coffreE",8.16,-4.93,H,(9.40,H+.85,-4.93))]
     chemin(d,entries,VOLS)
     for id,base,but,fov in [("detail_tesselles","table",(1.98,1.11,-2.62),42),("detail_panneau","panneau",(-7.75,1.14,-1.91),55),("detail_rose","rose",(-5.7,.989,-3.95),42),("detail_casier","casier",(8.75,1.12,-1.55),57),("detail_coupe","coupe",(6.20,1.18,-3.77),43),("detail_mortier","mortier",(9.78,1.06,-5.73),45),("detail_banc","banc",(4.2,.72,-1.55),44),("detail_double","double",(-8.25,H+.9,-2.50),45),("detail_coffre","coffre",(-5.55,H+.85,-4.74),44),("detail_repas","repas",(0,H+1.06,-2.10),43),("detail_enfant","enfant",(7.85,H+.82,-2.50),45),("detail_bureau","bureau",(6.15,H+1.02,-5.34),43)]:macro_depuis_station(d,id,base,but,fov)
+    macro_depuis_station(d,"detail_souvenir_parents","coffre",(-5.55,H+.935,-4.74),44)
+    macro_depuis_station(d,"detail_jouet_enfant","coffreE",(9.40,H+.97,-4.93),44)
     return d
 
 if __name__=="__main__":main()
