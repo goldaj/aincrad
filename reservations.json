@@ -1606,10 +1606,18 @@
           "pin": "09f2065409092fba4a4602abd320688d8eeaa156",
           "reason": "Candidat cinq fichiers publie: relais courrier, colombier statique, prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798731214979366500
+        },
+        {
+          "nonce": "8995638c36304c85b996f3c83f045505",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "b6174b30929a9d0aed5ff2560902113e8ae3122c",
+          "reason": "V6 joint 55/55 et textile 2401/2401; contre-revue CPU ind\u00e9pendante favorable, QA native n\u00e9cessaire",
+          "utc_ns": 1798736840077903400
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "09f2065409092fba4a4602abd320688d8eeaa156",
+      "pin": "b6174b30929a9d0aed5ff2560902113e8ae3122c",
       "status": "candidate"
     },
     "e00245": {
