@@ -97,14 +97,21 @@ def accroche(d,nom,fn,x,z,y,a):
 def chemin(d,entries,vols):
     # Recherche de trajectoires horizontales bornée sur les boîtes de plan,
     # rayon conservateur .28 m (le contrôle native demeure obligatoire).
-    radius=.28; step=.17
+    radius=.395; step=.13
     from functools import lru_cache
     @lru_cache(maxsize=120000)
     def libre(x,z,y):
+        # Les trajectoires horizontales évitent l'emprise des volées,
+        # y compris sous les marches: Godot peut s'engager sur leur rampe.
+        # Les seuls points franchissant ce masque sont les transitions
+        # explicites pied/haut de chaque escalier, jamais un trajet de pièce.
+        for px,py,pz,qx,qy,qz,w in d.plan["volees"]:
+            if abs(y-py)>.02 and abs(y-qy)>.02:continue
+            if min(px,qx)-.53 < x < max(px,qx)+.53 and min(pz,qz)-w/2-.53 < z < max(pz,qz)+w/2+.53:return False
         if not any(abs(yy-y)<.02 and abs(x-cx)<=w/2+.001 and abs(z-cz)<=dep/2+.001
                    for cx,cz,w,dep,yy in d.plan["pieces"]):return False
         for cx,cz,w,dep,lo,h in d.plan["murs"]:
-            if lo+h>=y+.025 and lo<y+1.76 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
+            if lo+h>=y+.025 and lo<y+1.79 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
         return True
     def segment(a,b,y):
         n=max(1,math.ceil(math.dist(a,b)/.08))
@@ -293,7 +300,7 @@ def ameu(d):
       ("Hex133",hex_table,-5.9,-2.98,0,0),("Banquette133",banc_demi_lune,-7.76,-2.98,0,pi/2),
       ("Pupitre133",pupitre,5.24,-3.55,0,pi),("Chaise133",chaise_tacticien,5.24,-2.43,0,pi),
       ("Boulier133",boulier,7.94,-4.62,0,0),("Rouleaux133",rouleaux,-7.75,-6.82,0,0),
-      ("Armoire133",armoire_planes,-4.45,-6.82,0,0),("Folio133",meuble_folio,5.55,-6.75,0,0),
+      ("Armoire133",armoire_planes,-4.45,-6.82,0,0),("Folio133",meuble_folio,3.35,-6.75,0,0),
       ("Console133",console_lecture,-6.2,-2.5,H,0),("Chaise133",chaise_tacticien,-6.2,-1.36,H,pi),
       ("Folio133",meuble_folio,-8.45,-4.8,H,pi/2),("Lit133",lit_tacticien,6.25,-2.65,H,0),
       ("Coffre133",coffre_cartes,8.35,-2.15,H,0),("Bac133",bac_eau,6.25,-5.35,H,0),
@@ -314,7 +321,7 @@ def construire(cle=CLE):
     entries=[
      ("Salon transversal","entree",0,-1.7,0,(-5.9,1,-2.98)),("Table de tactique","table",-3.81,-2.98,0,(-5.9,1,-2.98)),("Banquette","banc",-7.7,-1.2,0,(-7.2389,.6123,-3.1316)),
      ("Pupitre de comptes","pupitre",3.68,-3.55,0,(5.24,1,-3.55)),("Boulier","boulier",7.94,-3.32,0,(7.94,1,-4.62)),("Archives roulées","rouleaux",-7.75,-7.62,0,(-7.75,1,-6.82)),
-     ("Plans","plans",-4.45,-7.70,0,(-4.45,1,-6.82)),("Folios","folios",5.55,-7.62,0,(5.55,1,-6.75)),
+     ("Plans","plans",-4.45,-7.70,0,(-4.45,1,-6.82)),("Folios","folios",4.85,-6.75,0,(3.35,1,-6.75)),
      ("Lecture","lecture",-4.65,-2.5,H,(-6.2,H+1,-2.5)),("Bibliothèque","bibliotheque",-7.1,-4.8,H,(-8.45,H+1,-4.8)),("Cabinet","cabinet",1.01,-3.3,H,(-.44,H+1,-3.3)),("Couchage","lit",4.84,-2.65,H,(6.25,H+.75,-2.65)),("Coffre","coffre",8.35,-3.33,H,(8.35,H+.55,-2.15)),("Lavoir","lavoir",4.9,-5.35,H,(6.25,H+.95,-5.35))]
     chemin(d,entries,VOLS);return d
 
