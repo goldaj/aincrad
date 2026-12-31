@@ -22,8 +22,52 @@ PLANCHES=("bc9b71","c4ab80","b79665","c9ac85","bfa47b")
 DALLES=("b49b87","baa58e","c5ae98","bd9d85","ac917d")
 def croisee_nue(m,w,h,typ,ton,ep):
     croisee(m,w,h,"vue",ton,ep);m.bloc((0,0,-.049),(w,h,.019),"f4d18c",VITRE)
+# E42 : seule la retombe des baies jour est raccourcie de 346 mm; cadre, vitrage,
+# tringle, attaches et haut du tissu conservent leurs parametres historiques.
+def croisee_courte(m, w, h, typ, ton, ep):
+    """Laisser la vue ouverte, garder les gonds et la traverse à l'intérieur."""
+    from charpente_logis import cadre, lame, rang, retombe, BOIS_NOIR, CHENE, CIDRE, NOYER, FER_NOIR, OR, BRONZE
+    r, t = w * 0.5, h * 0.5
+    cadre(m, 0, 0, 0, w + 0.047, h + 0.047, 0.097, BOIS_NOIR, profondeur=ep + 0.018)
+    cadre(m, 0, 0, ep * 0.5, w + 0.218, h + 0.202, 0.104, CHENE, profondeur=0.132)
+    cadre(m, 0, 0, ep * 0.5 + 0.068, w + 0.255, h + 0.249, 0.029, CIDRE, profondeur=0.035)
+    lame(m, (0, -t - 0.072, 0.139), (w + 0.383, 0.125, ep + 0.298), CHENE)
+    m.bloc((0, -t - 0.149, 0.181), (w + 0.157, 0.036, 0.217), BOIS_NOIR, BOIS)
+    if typ == "clos":
+        for i in range(8):
+            x = w * ((i + 0.5) / 8 - 0.5)
+            m.bloc((x, 0, -0.021), (w * 0.125 - 0.004, h, 0.074), melange(ton, 0.78 + 0.19 * (i % 3)), BOIS)
+        for s in (-1, 1):
+            m.bloc((0, h * s * 0.321, 0.06), (w - 0.018, 0.076, 0.054), NOYER, BOIS)
+            for x in (-0.37, 0.37):
+                m.disque(x * w, h * s * 0.321, 0.094, 0.018, FER_NOIR, FER, 6, 0.037)
+        return
+    if typ == "jour":
+        m.bloc((0, 0, -0.049), (w, h, 0.019), "f4d18c", VITRE)
+    for s in (-1, 1):
+        m.bloc((s * (r - 0.031), 0, 0), (0.044, h, 0.078), ton, BOIS)
+        m.bloc((0, t * s * 0.912, 0.012), (w - 0.061, 0.036, 0.064), ton, BOIS)
+        m.bloc((s * 0.449 * w, -t - 0.219, 0.151), (0.082, 0.188, 0.225), BOIS_NOIR, BOIS)
+        for j in (-1, 1):
+            m.bloc((s * (r - 0.014), h * j * 0.351, 0.047), (0.093, 0.126, 0.041), FER_NOIR, FER)
+            m.disque(s * (r - 0.03), h * j * 0.351, 0.073, 0.014, OR, LAITON, 6, 0.017)
+    if typ != "libre":
+        m.bloc((0, h * 0.219, 0.029), (w, 0.041, 0.045), NOYER, BOIS)
+        m.bloc((0, 0, 0.029), (0.042, h, 0.059), NOYER, BOIS)
+        m.bloc((0.0, -0.101, 0.086), (0.066, 0.142, 0.052), FER_NOIR, FER)
+        rang(m, (0.0, -0.077, 0.123), (0.091, -0.17, 0.142), 0.018, BRONZE, LAITON, 7)
+    if typ in ("jour", "rideau", "libre"):
+        rang(m, (-r - 0.374, t + 0.247, 0.265), (r + 0.374, t + 0.247, 0.265), 0.023, NOYER, BOIS, 9)
+        for s in (-1, 1):
+            u = s * (r + 0.069)
+            m.boule((s * (r + 0.374), t + 0.247, 0.265), (0.058, 0.041, 0.041), OR, LAITON)
+            retombe(m, u, -t + 0.110, 0.497, h + 0.070, ton, s, passe=0.267)
+
 class Baie(_Baie):
     def poser(self,d,origine,a,ep):
+        if self.type=="jour":
+            d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,croisee_courte,self.w,self.h,self.type,self.couleur,ep)
+            return
         if self.type!="journu":return super().poser(d,origine,a,ep)
         d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,croisee_nue,self.w,self.h,self.type,self.couleur,ep)
 class Maison(Interieur):
