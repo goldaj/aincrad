@@ -349,7 +349,7 @@ def construit():
         for i in range(4):
             for j in range(2):
                 u=(j-.5)*1.48
-                d.serie("PainClaie"+str((i+j)%3),(x+cos(a)*u,.39+.58*i,z+sin(a)*u),a,plateau_pain,(i+j)%3)
+                d.serie("PainClaie"+str((i+j)%3),(x+cos(a)*u,.362+.58*i,z+sin(a)*u),a,plateau_pain,(i+j)%3)
     for i,(x,z) in enumerate([(-7.88,-7.22),(-7.86,-8.0),(-7.83,-8.75),(6.65,-10.37),(7.35,-10.34)]):
         d.serie("SacDuFournil"+str(i%3),(x,0,z),.25*i,sac_grain,i%3)
         d.bloc((x,.425,z),(.69,.85,.69))
@@ -365,13 +365,13 @@ def construit():
         with a.repere(-.72,1.02,0):plateau_pain(a,1)
         with a.repere(.74,1.02,-.02):plateau_pain(a,2)
     with place(d,a,-2.75,-5.65,H0,2.74,1.05,1.04):pétrin(a)
-    for x,z,angle in [(-7.88,-6.9,-pi/2),(7.87,-4.55,pi/2),(-5.4,-.54,pi)]:
+    for x,z,angle in [(-7.88,-6.9,-pi/2),(7.87,-4.55,pi/2),(-6.31,-.54,pi)]:
         with place(d,a,x,z,H0,3.23,.84,2.6,angle):rayonnage(a)
         for j in range(4):
             for i in range(2):
                 u=(i-.5)*1.45
-                d.serie("PainClaie"+str((i+j+1)%3),(x+u*cos(angle),H0+.39+.58*j,z+u*sin(angle)),angle,plateau_pain,(i+j+1)%3)
-    for i,(x,z) in enumerate([(-7.0,-1.12),(-7.8,-1.2),(-7.8,-2.0),(7.85,-9.66),(7.85,-10.40),(6.9,-10.43)]):
+                d.serie("PainClaie"+str((i+j+1)%3),(x+u*cos(angle),H0+.362+.58*j,z+u*sin(angle)),angle,plateau_pain,(i+j+1)%3)
+    for i,(x,z) in enumerate([(-7.0,-1.62),(-7.8,-1.62),(-7.8,-2.36),(7.85,-9.66),(7.85,-10.40),(6.9,-10.43)]):
         d.serie("SacDuFournil"+str(i%3),(x,H0,z),.20*i,sac_grain,i%3)
         d.bloc((x,H0+.425,z),(.68,.85,.68))
     with place(d,a,-5.92,-3.45,H0,1.61,.80,.76):coffre(a,1.56,TERRA)
