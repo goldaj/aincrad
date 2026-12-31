@@ -351,7 +351,16 @@ def lit_gardien(m,genre=0):
     nx=44;nz=32
     def pt(i,j):
         u=i/nx;v=j/nz;d=.105*max(0,1-min(u,1-u)/.15)**2
-        return Vector(((u-.5)*(w+.04),h+.15-d+.012*sin(6*pi*u+.30*sin(tau*v))*sin(pi*u)*sin(pi*v),.16+(v-.5)*1.78))
+        x=(u-.5)*(w+.04)
+        haut=h+.15-d+.012*sin(6*pi*u+.30*sin(tau*v))*sin(pi*u)*sin(pi*v)
+        if genre==1 and abs(x)<=(w-.06)*.5:
+            # Dessus exact du matelas à chanfrein .078: plateau, puis pente 45°.
+            # Sur le seul lit double, éviter la bande de tissu traversant le
+            # matelas au droit de la dernière couture. Le tombant hors
+            # empreinte reste inchangé; la couture suit ce même profil.
+            dessus=h+.12-max(0.,abs(x)-((w-.06)*.5-.078))
+            haut=max(haut,dessus+.006)
+        return Vector((x,haut,.16+(v-.5)*1.78))
     for i in range(nx):
         for j in range(nz):
             ids=((i,j),(i,j+1),(i+1,j+1),(i+1,j));pts=[pt(*a) for a in ids]
