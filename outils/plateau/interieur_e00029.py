@@ -130,7 +130,7 @@ def rocking_horse(m):
     for s in (-1,1):
         pts=[(-1.04+2.08*k/30,.1065+.24*((k-15)/15)**2,s*.40) for k in range(31)]
         m.courbe(pts,.075,NOIX,BOIS,10)
-        for x in (-.60,.60):m.poutre((x,.14,s*.40),(x*.72,.60,s*.27),.083,PIN,BOIS)
+        for x in (-.60,.60):m.poutre((x,.14,s*.40),(x*.72,.745,s*.08),.083,PIN,BOIS) # montant vers le volume du corps
     for x in (-.55,.55):m.poutre((x,.16,-.40),(x,.16,.40),.09,NOIX,BOIS)
     m.boule((-.10,.76,0),(.67,.23,.27),PIN,BOIS,18,8)
     m.courbe([(.37,.75,0),(.57,.98,0),(.63,1.22,0),(.74,1.29,0)],.15,PIN,BOIS,12)
@@ -179,7 +179,7 @@ def plateau_blocs(m):
         x=-.9+j*.60
         for k in range(2+(j%2)):
             m.taille_douce((x,.851+.12*k,-.20),(.23,.115,.23),TEINTES[(j+k)%5],BOIS,coupe=.014)
-        m.fut((x,.85+.12*(2+j%2),-.20),(x,1.05+.12*(2+j%2),-.20),.15,.016,ROUGE,BOIS,4)
+        m.fut((x,.7885+.12*(2+j%2),-.20),(x,.9885+.12*(2+j%2),-.20),.15,.016,ROUGE,BOIS,4) # posé sur le dernier cube
     for x in (-.68,.32):
         m.fut((x,.81,.24),(x,.99,.24),.135,.135,VERT,BOIS,16)
         m.fut((x,.99,.24),(x,1.16,.24),.13,.027,OR,BOIS,4)
