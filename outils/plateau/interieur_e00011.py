@@ -65,7 +65,7 @@ def foyer(m):
         for t in (a,b):
             m.face([p(ri,t,z0),p(ri,t,z1),p(ro,t,z1),p(ro,t,z0)],BRIQUE,GRÈS)
     m.taille_douce((0,2.44,-.06),(3.08,.24,1.75),ARDOISE,GRÈS,coupe=.04)
-    for j,(w,h,hh) in enumerate(((2.9,2.71,.30),(2.49,2.99,.29),(2.08,3.28,.29),(1.65,3.57,.29))):
+    for j,(w,h,hh) in enumerate(((2.9,2.71,.30),(2.49,2.99,.29),(2.08,3.28,.29),(1.65,3.43,.24))):
         m.taille_douce((0,h,-.14),(w,hh,1.54-j*.12),("76534a","80594c","704c43","684a40")[j],GRÈS,coupe=.036)
     # Linteau en fer et grille frontale basse, sans fermeture du décor.
     for s in (-1,1):
@@ -291,10 +291,10 @@ def construire():
     galerie(d,adresse,(-3.80,3.80,-9.54,1.74),teinte="866047",lames=("9d7758","b18a62","a47b58","b08c68"))
     # Axe local +Z des meubles exposé à la circulation : mur gauche -pi/2,
     # mur droit +pi/2, conformément à Basis(Vector3.UP,-pose[3]).
-    d.serie("FoyerMaconnerie",(-6.60,0,-5.70),-pi/2,foyer)
-    d.bloc((-6.60,1.90,-5.70),(1.88,3.80,3.36))
+    d.serie("FoyerMaconnerie",(-6.46,0,-5.70),-pi/2,foyer)
+    d.bloc((-6.46,1.78,-5.70),(1.88,3.56,3.36))
     d.repere("Foyer et charbon",-4.94,-5.70)
-    d.lumiere((-5.38,1.32,-5.70),"ff8b45",5.2,4.35,.85)
+    d.lumiere((-5.24,1.32,-5.70),"ff8b45",5.2,4.35,.85)
     d.serie("EnclumeBillot",(-2.70,0,-4.10),.35,enclume)
     d.bloc((-2.70,.57,-4.10),(1.83,1.15,1.05))
     d.repere("Enclume",-1.02,-4.1)
@@ -340,7 +340,7 @@ def construire():
         for j,(x,z) in enumerate(((-2.83,-2.18),(3.98,-3.44),(-2.30,-6.82),(3.83,-7.72))):
             suspension(d,x,z,ceiling-.53,ceiling,taille=.49,teinte=("ffd28a" if y==0 else "ffebbe"),niveau=((.95,1.58,1.11,1.30)[j] if y==0 else (1.12,1.63,.93,1.21)[j]),rayon=5.0)
     d.vue("entree",(0,1.67,-1.46),(-4.85,1.43,-5.20),68)
-    d.vue("foyer",(-4.49,1.67,-5.70),(-6.60,1.21,-5.70),59)
+    d.vue("foyer",(-4.49,1.67,-5.70),(-6.46,1.21,-5.70),59)
     d.vue("enclume",(-.98,1.67,-4.10),(-2.70,1.04,-4.10),55)
     d.vue("soufflet",(-4.75,1.67,-2.62),(-6.28,1.10,-2.62),57)
     d.vue("etabli",(4.65,1.67,-3.78),(6.54,1.05,-3.74),62)
