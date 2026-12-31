@@ -12,8 +12,8 @@ if os.environ.get("AINCRAD_SOURCE_TOOLS"):
     sys.path.append(os.environ["AINCRAD_SOURCE_TOOLS"])
 from interieurs_001_blender import Interieur, exemplaires, cercle, flamme
 from ensembles_blender import preparer, livrer, SCENES
-from maillage import BOIS, FER, LAITON, CHAUX, GRÈS, ÉTOFFE, ÉMAIL, LAMPE
-from charpente_logis import Baie, huis, mur, sol, suspension
+from maillage import VITRE, BOIS, FER, LAITON, CHAUX, GRÈS, ÉTOFFE, ÉMAIL, LAMPE
+from charpente_logis import Baie, huis, mur, sol, suspension, croisee, point
 from boutiques import galerie
 from surfaces import verifier_surfaces
 CLE="e00011"
@@ -253,6 +253,19 @@ def armoire_logis(m):
             m.disque(s*.41,y,.401,.038,BRONZE,LAITON,10,.02)
     m.taille_douce((0,2.26,0),(1.78,.13,.72),CHENE,BOIS,coupe=.032)
 
+def croisee_atelier(m,w,h,typ,ton,ep):
+    croisee(m,w,h,"vue",ton,ep)
+    palette=("b4c7bf","c6cbbb") if typ=="depoli_froid" else ("dbc3a3","cbb49d")
+    m.bloc((0,h*.25,-.049),(w,h*.50,.019),palette[0],VITRE)
+    m.bloc((0,-h*.25,-.049),(w,h*.50,.019),palette[1],VITRE)
+
+class BaieAtelier(Baie):
+    def poser(self,d,origine,a,ep):
+        if not self.type.startswith("depoli"):
+            return super().poser(d,origine,a,ep)
+        d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,croisee_atelier,
+                self.w,self.h,self.type,self.couleur,ep)
+
 def construire():
     d=Interieur(ID,"Forge du foyer rouge","Porte de la quincaillerie",SEUIL,DEHORS,ambiance="boutique",recul=1.65)
     d.plan.update(superpose=True,court="Forge domestique",largeur_entree=1.26,largeur_sortie=1.26,portee=3.04,accueil=1.35,eclairage={"fond":"a78771","ambiant":"c5a78b","energie":.235,"brume":"947969","densite":.0024,"lueur":.57})
@@ -266,8 +279,8 @@ def construire():
                     res.append(huis(0,2.301433355,2.937622682,ferme=True,couleur="a13d39",modele="PorteFoyer"))
                     continue
                 ferme=(i+4*4+j*5+niveau*3)%11==3
-                typ="clos" if ferme else "jour"
-                res.append(Baie(u,min(1.37*e,w/n*.426),(1.548 if niveau else 1.937)*fy,(1.376 if niveau else 1.481)*fy,typ,f"Foyer{niveau}{int(j%2)}"+typ.capitalize(),"a13d39"))
+                typ="clos" if ferme else (("depoli_chaud" if j in (1,3) else "jour") if niveau==0 else "jour")
+                res.append(BaieAtelier(u,min(1.37*e,w/n*.426),(1.548 if niveau else 1.937)*fy,(1.376 if niveau else 1.481)*fy,typ,f"Foyer{niveau}{int(j%2)}"+typ.title().replace("_",""),"a13d39"))
             return res
         mur(d,0,R,2*B,ht,y=y,a=pi,baies=baies(0,5,16.945066827,sx),ton=col,lambris=lambris,bois=CHENE)
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,16.945066827,sx),ton=col,lambris=lambris,bois=CHENE)
@@ -278,16 +291,16 @@ def construire():
     galerie(d,adresse,(-3.80,3.80,-9.54,1.74),teinte="866047",lames=("9d7758","b18a62","a47b58","b08c68"))
     # Axe local +Z des meubles exposé à la circulation : mur gauche -pi/2,
     # mur droit +pi/2, conformément à Basis(Vector3.UP,-pose[3]).
-    d.serie("FoyerMaconnerie",(-6.60,0,-3.60),-pi/2,foyer)
-    d.bloc((-6.60,1.90,-3.60),(1.88,3.80,3.36))
-    d.repere("Foyer et charbon",-4.94,-3.60)
-    d.lumiere((-5.38,1.32,-3.60),"ff8b45",5.2,4.35,.85)
+    d.serie("FoyerMaconnerie",(-6.60,0,-5.70),-pi/2,foyer)
+    d.bloc((-6.60,1.90,-5.70),(1.88,3.80,3.36))
+    d.repere("Foyer et charbon",-4.94,-5.70)
+    d.lumiere((-5.38,1.32,-5.70),"ff8b45",5.2,4.35,.85)
     d.serie("EnclumeBillot",(-2.70,0,-4.10),.35,enclume)
     d.bloc((-2.70,.57,-4.10),(1.83,1.15,1.05))
     d.repere("Enclume",-1.02,-4.1)
-    d.serie("SouffletChevalet",(-6.28,0,-6.34),-pi/2,soufflet)
-    d.bloc((-6.28,.86,-6.34),(1.44,1.72,1.66))
-    d.repere("Soufflet",-4.78,-6.34)
+    d.serie("SouffletChevalet",(-6.28,0,-2.62),-pi/2,soufflet)
+    d.bloc((-6.28,.86,-2.62),(1.44,1.72,1.66))
+    d.repere("Soufflet",-4.78,-2.62)
     d.serie("EtabliFerrures",(6.54,0,-3.74),pi/2,etabliferrures)
     d.bloc((6.54,.70,-3.74),(1.37,1.40,3.18))
     d.repere("Ferronnerie",5.02,-3.74)
@@ -298,7 +311,7 @@ def construire():
     m=d.lot("PavageFoyer")
     for j in range(5):
         for i in range(6):
-            m.bloc((-5.47+i*.49,.015,-5.62+j*.44),(.468,.028,.42),
+            m.bloc((-5.47+i*.49,.015,-7.12+j*.44),(.468,.028,.42),
                    ("893f2f","725448","975842","6e4a3e")[(i+j)%4],GRÈS)
     # Logis supérieur : alcôve séparée par une cloison basse et grande table de repas.
     mur(d,-3.79,-2.70,3.9,1.38,y=H,a=-pi/2,ton="bda48a",lambris=.79,bois=CHENE,cloison=True)
@@ -325,17 +338,17 @@ def construire():
             tapis.poutre((-4.44+s*.19,H+.04,z),(-4.44,H+.04,z+.12),.012,PRUNE,ÉTOFFE)
     for y,ceiling in ((0,H-.28),(H,H+ETAGE-.20)):
         for j,(x,z) in enumerate(((-2.83,-2.18),(3.98,-3.44),(-2.30,-6.82),(3.83,-7.72))):
-            suspension(d,x,z,ceiling-.53,ceiling,taille=.49,teinte=("ffd28a" if y==0 else "ffebbe"),niveau=2.67,rayon=5.8)
-    d.vue("entree",(0,1.67,-1.46),(-4.85,1.43,-3.48),68)
-    d.vue("foyer",(-4.49,1.67,-3.60),(-6.60,1.21,-3.60),59)
+            suspension(d,x,z,ceiling-.53,ceiling,taille=.49,teinte=("ffd28a" if y==0 else "ffebbe"),niveau=((.95,1.58,1.11,1.30)[j] if y==0 else (1.12,1.63,.93,1.21)[j]),rayon=5.0)
+    d.vue("entree",(0,1.67,-1.46),(-4.85,1.43,-5.20),68)
+    d.vue("foyer",(-4.49,1.67,-5.70),(-6.60,1.21,-5.70),59)
     d.vue("enclume",(-.98,1.67,-4.10),(-2.70,1.04,-4.10),55)
-    d.vue("soufflet",(-4.75,1.67,-6.34),(-6.28,1.10,-6.34),57)
+    d.vue("soufflet",(-4.75,1.67,-2.62),(-6.28,1.10,-2.62),57)
     d.vue("etabli",(4.65,1.67,-3.78),(6.54,1.05,-3.74),62)
     d.vue("ustensiles",(4.62,1.67,-6.95),(6.56,1.64,-6.93),58)
     d.vue("alcove",(-4.43,H+1.67,-3.63),(-5.71,H+.87,-2.65),59,1)
     d.vue("reserve",(-5.09,H+1.67,-5.63),(-6.59,H+1.24,-5.63),57,1)
     d.vue("logis",(0.85,H+1.67,-3.61),(3.43,H+.91,-3.47),64,1)
-    d.plan["parcours"]=[[0,-3.0],[-.98,-4.1],[-.98,-2.65],[-4.20,-2.65],[-4.94,-3.60],[-4.78,-6.34],[0,-6.5],[5.05,-6.93],[5.02,-3.74],[1.0,-5.8],[0,-8.25],[-4.73,-8.25],[-4.73,-9.54],[-3.80,-9.54],[3.80,-9.54,H],[4.77,-9.54,H],[4.77,-8.18,H],[1.94,-6.33,H],[1.94,-3.47,H],[0,-5.06,H],[-4.42,-5.06,H],[-4.42,-2.65,H],[-4.42,-5.06,H],[-5.25,-5.63,H],[-4.42,-5.06,H],[0,-5.06,H],[1.94,-6.33,H],[4.77,-8.18,H],[4.77,-9.54,H],[3.80,-9.54,H],[-3.80,-9.54],[-4.73,-9.54],[-4.73,-8.25],[0,-8.25],[0,-1.35]]
+    d.plan["parcours"]=[[0,-3.0],[-.98,-4.1],[-.98,-2.65],[-4.20,-2.65],[-4.78,-2.62],[-4.94,-5.70],[0,-6.5],[5.05,-6.93],[5.02,-3.74],[1.0,-5.8],[0,-8.25],[-4.73,-8.25],[-4.73,-9.54],[-3.80,-9.54],[3.80,-9.54,H],[4.77,-9.54,H],[4.77,-8.18,H],[1.94,-6.33,H],[1.94,-3.47,H],[0,-5.06,H],[-4.42,-5.06,H],[-4.42,-2.65,H],[-4.42,-5.06,H],[-5.25,-5.63,H],[-4.42,-5.06,H],[0,-5.06,H],[1.94,-6.33,H],[4.77,-8.18,H],[4.77,-9.54,H],[3.80,-9.54,H],[-3.80,-9.54],[-4.73,-9.54],[-4.73,-8.25],[0,-8.25],[0,-1.35]]
     return d
 
 def main():
