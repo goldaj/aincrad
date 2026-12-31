@@ -20,7 +20,7 @@ Un **§** désigne un paragraphe non vide, titre compris, en commençant à 1 da
 | S | Aria, récit annexe, français | 1 188 § | Géographie au §128–132, passage au 2ᵉ aux §1107–1109 et 1174. Le découpage diffère de G1 |
 | G1 | Progressive 1, Aria in the Starless Night, anglais | 1 164 § | Même trame que S, du premier labyrinthe à l’arrivée au 2ᵉ |
 | G2 | Progressive 1, interlude Reason for the Whiskers, anglais | 169 § | Urbus, déplacements vers l’ouest et le rebord sud. Ce fichier s’arrête à l’interlude |
-| V5 | SAO 1 · Aincrad V5, français | 204 pages ; [80 pages relues séquentiellement](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-7380) | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
+| V5 | SAO 1 · Aincrad V5, français | 204 pages ; [88 pages relues séquentiellement](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8188) | Note p. 4, vue du château p. 5, texte parallèle à T1, chapitres et postface |
 | F9 | SAO 9 · Alicization Beginning, anglais | 376 pages ; [24 pages relues séquentiellement](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-1724) | P. 161–163 et 248, Grandum et la sonnerie des villes. Carte p. 6 exclue |
 | F10 | SAO 10 · Alicization Running, anglais | 323 pages | P. 102, 209, 247, 267. Souvenirs du château et limites d’attribution. Carte p. 7 exclue |
 
@@ -184,3 +184,5 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 **PDF V5, p. 73–80 (31 décembre).** Six pages textuelles, deux planches, 80/204 ; [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-7380). **F9, p. 9–16 (31 décembre).** Huit pages du prologue, 16/376 ; [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-916), Underworld seulement. **748 pages PDF locales distinctes (322 F1 + 330 F2 + 80 V5 + 16 F9), 16 112 éléments ODT.** Suite V5 p. 81–88 et F9 p. 17–24.
 
 **F9, p. 17–24 (31 décembre).** Sept pages textuelles et une planche examinées, 24/376 ; [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-1724). **756 PDF locales distinctes (322 F1 + 330 F2 + 80 V5 + 24 F9)** ; 16 112 éléments ODT. Suite p. 25–32.
+
+**PDF V5, p. 81–88 (31 décembre).** Huit pages textuelles, 88/204. [Contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-8188). **764 PDF locales (322 F1 + 330 F2 + 88 V5 + 24 F9)** ; 16 112 éléments ODT. Suite V5 p. 89–96.
