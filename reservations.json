@@ -699,11 +699,19 @@
           "pin": "ad96e1219b9ef449c147dbe5c22db8a6e4ca8255",
           "reason": "E37 historical pre-cutoff V2: 52 perimeter rays closed, 35 lamp caps and 50 decor mount samples attached; 22/27 exact mesh payload, 191 intentional ROI crossings and zero unexplained, 29 feet/stations clean, route preserved; 8 matched blind CPU pairs favorable independent, native required.",
           "utc_ns": 1798744572318335200
+        },
+        {
+          "nonce": "30dfa120b1f04acdbb03af95d551c613",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "00714f8930ba8adf929661da626b32aa37d5e3cb",
+          "reason": "QA native exacte 89783b9c, 713/713 checks 48 vues jour/soir 218.67m, regression E32 172/172, validation artistique native favorable; publication main/dot 00714f89, comparaison quatre artefacts byte exact.",
+          "utc_ns": 1798748737764770400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "ad96e1219b9ef449c147dbe5c22db8a6e4ca8255",
-      "status": "candidate"
+      "pin": "00714f8930ba8adf929661da626b32aa37d5e3cb",
+      "status": "merged"
     },
     "e00040": {
       "history": [
