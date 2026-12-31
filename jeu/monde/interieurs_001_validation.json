@@ -55,6 +55,20 @@
       },
       "preuve": "docs/plateau/essais.md#fournil-des-trois-braises-e00007--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "f0edc0d11f0ec761e9ed559e48208025bbf18f9de47ebaeef7232dedadcdef69"
+    },
+    "E00008": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00008.glb": "d2e3e5da0afc90898a5c888475a3b6fc0bd4aeef3deba094f5f6340b0b0276a3"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-cartes-célestes-e00008--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "56d7af65ffd27837d2fd917ff15c2809dea10212f286e4cdba9f1cffa232536d"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
