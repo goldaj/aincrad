@@ -1513,11 +1513,19 @@
           "owner": "atelier-artisan",
           "reason": "Dry-run confirmed active non-published address",
           "utc_ns": 1798721658058770378
+        },
+        {
+          "nonce": "64ef8973b45c47c38c936cf534f3b9b4",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "6596fbe4d3835c3a5cc0e63d09834690802bf63d",
+          "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798722195939969600
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "6596fbe4d3835c3a5cc0e63d09834690802bf63d",
+      "status": "candidate"
     }
   },
   "schema": "aincrad.reservations/1"
