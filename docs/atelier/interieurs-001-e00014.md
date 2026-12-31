@@ -44,3 +44,7 @@ Le contrôle réel de la version précédente a donné 212/212 marche, 413,99 m 
 - V1 nouveaux cadres en fenêtre et cloison, V2 déplacement arrière hors fenêtre de référence, V3 cadres latéraux décalés des jonctions de cloison. 45 maillages / 183208 triangles ; 91014 faces avant triangulation, 2771 sondes portes et 432 volées. 80 enveloppes dans coque, aucun argument poutre >=2m. Proxy capsule rayon .31/H1,79 et marge .34 : zéro station ni parcours non-pied, seules 4 transitions pieds .2849/.2917 m. Interlots 77 lots/poses et 182 paires : seuls 26 croisements déjà présents de patère, fixation arrière volontaire à la paroi (env. 15 mm) ; aucun autre croisement. Baies et tapis/gardes zéro. Source Blender portable.
 - Les plans avant/après ont exactement les mêmes parcours, stations, volées, pièces, lumières. Seules série de lits, enveloppes de mobilier, rue, orientation_accueil et vues changent. GLB source et plan changés ; 17 vues d'intention. Le contrôle réel jour/soir et nouvelle revue indépendante restent obligatoires ; aucun PASS de cette version revendiqué.
 - SHA256 GLB 4e818a151359c43c5f61e42e9467d207207411c0a7539c56edc4a9981c912d58 ; source 0521dc8e0791677f84ed5d4644efc2d5ac4f555030275f0e0748baa11e47d488 ; plan 1f151afb46ca7df9b232cf6c46d090a13c8feef92bc66c130eda45e141a6e755.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026) : 780/780, 52 nouvelles vues, 413.99 m à pied, régression E00109 224/224.

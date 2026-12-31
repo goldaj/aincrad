@@ -265,6 +265,20 @@
       },
       "preuve": "docs/plateau/essais.md#foyer-des-chemins-de-traverse-e00109--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "45dcde9cc2a6f8c18c9ef7f9e5f8cc6c9fe978ff056864f38b840eb512f25001"
+    },
+    "E00014": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00014.glb": "4e818a151359c43c5f61e42e9467d207207411c0a7539c56edc4a9981c912d58"
+      },
+      "preuve": "docs/plateau/essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "dc11c1f485dc2f40a0f4c1e3d2cf38f9b74739600da01b5c6990811f1e53b73b"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

@@ -2790,3 +2790,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00120** — [Recette finale](../plateau/essais.md#maison-de-la-guilde-du-méridien-e00120--contrôle-final-du-31-décembre-2026) : 651/651, 44 nouvelles vues, 229.91 m à pied et régression E00081 164/164. Revue indépendante favorable.
 
 - **Assistant · E00109** — [Recette finale](../plateau/essais.md#foyer-des-chemins-de-traverse-e00109--contrôle-final-du-31-décembre-2026) : 783/783, 48 nouvelles vues, 366.08 m à pied et régression E00120 182/182. Revue indépendante favorable.
+
+- **Assistant · E00014** — [Recette finale](../plateau/essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026) : 780/780, 52 nouvelles vues, 413.99 m à pied et régression E00109 224/224. Revue indépendante favorable.

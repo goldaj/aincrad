@@ -1316,3 +1316,7 @@ Adresse originale 100120, intérieur non canonique, carte indépendante, accès 
 ### Foyer des chemins de traverse (E00109) — 31 décembre 2026
 
 Adresse originale 100109, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00109.md) et [recette finale](essais.md#foyer-des-chemins-de-traverse-e00109--contrôle-final-du-31-décembre-2026).
+
+### Logis des trois cheminées (E00014) — 31 décembre 2026
+
+Adresse originale 100014, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00014.md) et [recette finale](essais.md#logis-des-trois-cheminées-e00014--contrôle-final-du-31-décembre-2026).
