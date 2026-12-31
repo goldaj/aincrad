@@ -1615,11 +1615,19 @@
           "owner": "architecture-interieurs",
           "reason": "Atelier original de vannerie et foyer, Logette5 porte decalee; reserve avant fabrication",
           "utc_ns": 1798722043229772500
+        },
+        {
+          "nonce": "0019966601454cc38f45276202d2052c",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "62862a67af13b7136a54fd416d48c15e0e75acd8",
+          "reason": "V7 vannerie et foyer; prevol 0 alertes, 22 pieds, 19 vues CPU; QA native en attente",
+          "utc_ns": 1798724418163497800
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "62862a67af13b7136a54fd416d48c15e0e75acd8",
+      "status": "candidate"
     },
     "r0000": {
       "history": [
