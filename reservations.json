@@ -1330,10 +1330,18 @@
           "pin": "4407f39e724619c28aade7eeed0f23289a78cf34",
           "reason": "Maison originale du couple, V5 prevol exact, textile et foyer, revue CPU puis native requises",
           "utc_ns": 1798725431940458900
+        },
+        {
+          "nonce": "83e1fd70abe34fca8d0daad764573482",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "d01ea84adb1392be08501e899c5384852d3918ff",
+          "reason": "V6 local desk coplanarity fixed after 15 CPU views; 27/28 mesh accessors unchanged, plan exact, native QA pending",
+          "utc_ns": 1798726375270176400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "4407f39e724619c28aade7eeed0f23289a78cf34",
+      "pin": "d01ea84adb1392be08501e899c5384852d3918ff",
       "status": "candidate"
     },
     "e00224": {
