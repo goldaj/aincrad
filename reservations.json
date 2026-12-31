@@ -1876,11 +1876,19 @@
           "pin": "e5862a42a5a5a7edacf273cc40d7c379658096b5",
           "reason": "V9 correctif cibl\u00e9 literie apr\u00e8s refus natif V7; A/B CPU ind\u00e9pendant favorable, 26/27 payloads exacts dont Appuis, plan inchang\u00e9, contr\u00f4le analytique et topographie favorables; QA native requise.",
           "utc_ns": 1798740732672496100
+        },
+        {
+          "nonce": "51a51e7aa0824fdb8b2e4274ee53a3ce",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "11b22d6e85ea89a49b12f91624b2e7ba1f4ac378",
+          "reason": "Publication V9 v\u00e9rifi\u00e9e main/dot exacts, 676/676, 56 captures, 186.44m, r\u00e9gression E31 186/186; GLB et plan canonique valid\u00e9s.",
+          "utc_ns": 1798741445135364100
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "e5862a42a5a5a7edacf273cc40d7c379658096b5",
-      "status": "candidate"
+      "pin": "11b22d6e85ea89a49b12f91624b2e7ba1f4ac378",
+      "status": "merged"
     },
     "e00283": {
       "history": [
