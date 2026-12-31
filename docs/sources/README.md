@@ -763,3 +763,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IFADO10D/B** — [Trajet et arène 010 en 2018](integral-factor-plans.md#10ᵉ--trajet-et-arène-de-2018), deux relevés historiques textuels, forme quadrangulaire approximative et bifurcation. **2429 sources /2245 URL**, aucune feuille IFM nouvelle.
+
+
+**IFADO11B/610** — [Repères historiques de six étages](integral-factor-plans.md#11ᵉ--arène-historique-et-repères-des-secteurs-6-à-10), arène 011 et repères d'interface 006–010, deux billets textuels de 2018. **2431 sources /2247 URL**, aucune feuille IFM nouvelle.

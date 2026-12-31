@@ -2601,3 +2601,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Jeux** — [010, deux relevés 2018](../sources/integral-factor-plans.md#10ᵉ--trajet-et-arène-de-2018) : ancienne distinction de branches puis chemin unique, arène approximativement quadrangulaire. Liens fiche 010, aucun nouveau dessin. **2429 sources /2245 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Jeux** — [IFADO11B/610](../sources/integral-factor-plans.md#11ᵉ--arène-historique-et-repères-des-secteurs-6-à-10) : arène 011 approximativement circulaire, approche longue ; repères historiques de carte aux 006–010. Liens dans les six fiches existantes, deux sources textuelles, aucune image ou feuille nouvelle. **2431 sources /2247 URL.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
