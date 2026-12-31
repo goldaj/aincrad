@@ -20,3 +20,14 @@ Selected plan JSON format and integer id must exactly match E (100000+number) or
 Tests use synthetic ZIPs and fake historical registry JSON only.
 
 L extension preserves all earlier E-only receipts at their original code pin. R keys remain outside this stock verifier until separately scoped.
+
+
+## Reprendre apres un reset de calcul cloud
+
+Avant tout rendu ou export d'une vague, sauvegarder hors du compute volatil les recettes, profils et lignes d'inventaire exactes, tous les modules partages epingles, les versions Blender/toolkit et le pin du registre. Les identifiants et locators d'archives restent dans la carte privee autorisee, jamais dans le depot public. Une construction locale ou en memoire ne compte pas comme stock durable.
+
+A chaque sous-lot d'au plus dix adresses exportees, former immediatement l'archive avec les cinq artefacts exacts par adresse, calculer SHA256 et octets de l'archive et de chaque membre, conserver le manifeste de transfert et la preuve de stockage durable. Ne pas attendre la fin d'une vague de trente. Conserver les sources compactes et les modules uniques par leur empreinte dans le flux normal de stock. Ne retirer les duplicatas locaux qu'apres verification de disponibilite des archives et sources, sans supprimer la seule copie.
+
+Apres un reset, repartir des archives durables deja identifiees, reverifier les SHA et membres, reconstruire le contrat authored-stock/2 a partir des octets originaux et de l'ancien registre epingle, puis recalculer la preuve. Ne pas reconstruire silencieusement une archive perdue ni conserver son ancien compteur/SHA. Une adresse dont les payloads n'ont jamais ete sauvegardes reste reservee/non comptee ; si elle doit etre regeneree, creer une version prospective explicite, nouveau manifeste/SHA/provenance, et garder les anciennes versions connues distinctes. Cette reprise ne vaut ni recette native, ni avis artistique, ni publication.
+
+L'index de stock continu (STOCK_INDEX.md) reunit ces preuves sans transformer une absence de validation en verdict et propose uniquement une file de travail consultative. Toute materialisation et tout passage en candidat restent soumis au controle frais du registre et aux validations individuelles.
