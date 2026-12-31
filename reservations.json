@@ -2190,11 +2190,19 @@
           "pin": "b40ecdc1daa55746491ef2972d2cf3410a09050d",
           "reason": "V2 retouche artistique ciblee, preuves CPU et macro montage, nouvelle QA native attendue.",
           "utc_ns": 1798733070561061800
+        },
+        {
+          "nonce": "ac66c914b7424b188aba876d78287c7d",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "59b3ebf6ff42ba8bf1a6d27ffd0098caa97bc051",
+          "reason": "QA native V2 860/860, 70 vues, 333.69m, revue f7a2205b, main/dot et empreintes exactes verifies.",
+          "utc_ns": 1798734149602788600
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "b40ecdc1daa55746491ef2972d2cf3410a09050d",
-      "status": "candidate"
+      "pin": "59b3ebf6ff42ba8bf1a6d27ffd0098caa97bc051",
+      "status": "merged"
     },
     "r0004": {
       "history": [
