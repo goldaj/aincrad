@@ -605,10 +605,18 @@
           "refs_sha256": "9ccb9971f3f7e345abf22a29ae8fec1a643b7c309204579c7134342317b869bf",
           "source_ref": "refs/heads/dot/interieurs001-artisan-11-e00035",
           "utc_ns": 1798747612463263300
+        },
+        {
+          "nonce": "135f6a290a63472c932afaaabd62cc29",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "89d5c36326f9363672ae195285f80b55bf6fe1f3",
+          "reason": "V3 cibl\u00e9e: joint plafond, attaches, bases et pieds; plan identique. Contre-revue CPU ind\u00e9pendante favorable, QA native requise.",
+          "utc_ns": 1798748407929068300
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "b675cab03382591d6df4c4cdb02dd403ef390624",
+      "pin": "89d5c36326f9363672ae195285f80b55bf6fe1f3",
       "status": "candidate"
     },
     "e00036": {
