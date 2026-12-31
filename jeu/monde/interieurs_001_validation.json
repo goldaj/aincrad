@@ -405,6 +405,20 @@
       },
       "preuve": "docs/plateau/essais.md#la-maison-aux-tesselles-vertes-e00919--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "2429c7936a76208a3d4d7434bfe84406c5e53ac6501ac6a66b1263c5f694e58c"
+    },
+    "R0000": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/r0000.glb": "2a46cc0ed6357c0c3b6fbadd9ef59164ce125cfa1a4a7bce6d39615473f42b3b"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-maquettes-de-bâtisseurs-r0000--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "3898ef2a52486bd7f578097656f87fd274593088bfa415ddbf98bb2200c4e601"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

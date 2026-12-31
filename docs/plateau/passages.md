@@ -1356,3 +1356,7 @@ Adresse originale 100198, intérieur non canonique, carte indépendante, accès 
 ### La maison aux tesselles vertes (E00919) — 31 décembre 2026
 
 Adresse originale 100919, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00919.md) et [recette finale](essais.md#la-maison-aux-tesselles-vertes-e00919--contrôle-final-du-31-décembre-2026).
+
+### Atelier des maquettes de bâtisseurs (R0000) — 31 décembre 2026
+
+Adresse originale 200000, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r0000.md) et [recette finale](essais.md#atelier-des-maquettes-de-bâtisseurs-r0000--contrôle-final-du-31-décembre-2026).
