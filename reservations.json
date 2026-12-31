@@ -578,11 +578,19 @@
           "pin": "c528503fa3f42fd40f93dbbbf5ecd5154691de3a",
           "reason": "V4 correction historique appuis confiseries (149 composants, 2656 points), jonction 396 rayons, revues ind\u00e9pendantes num\u00e9riques et CPU favorables; native requise.",
           "utc_ns": 1798745747961998600
+        },
+        {
+          "nonce": "0e3bebf09953422bba64e16b1ba12eee",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "40d432a8e2a23804256060ce2a5016296a6fe645",
+          "reason": "QA native 704/704, 50 PNG, 239.15 m, revue root et inventaire favorables, r\u00e9gression E5124 178/178; preuve finale 089b73ddfe4cb86060f754b00031a1f61fd9f4c087e6fd07ed3fdf0a0238a04e. Quatre blobs candidats exacts publi\u00e9s main et dot.",
+          "utc_ns": 1798752010420799300
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "c528503fa3f42fd40f93dbbbf5ecd5154691de3a",
-      "status": "candidate"
+      "pin": "40d432a8e2a23804256060ce2a5016296a6fe645",
+      "status": "merged"
     },
     "e00035": {
       "history": [
