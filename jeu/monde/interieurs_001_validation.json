@@ -615,6 +615,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-champignons-de-cueillette-e00245--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "019c4cda37b938cfd544513a972e8e138790ec1a95f78fb90c8f11a1ff675113"
+    },
+    "E00190": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00190.glb": "8e2a60838e2855c8996429b023ed8302557f473afd3a4e6f7759907483365f90"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-pas-sûrs-e00190--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "61c98804d5801429abbfbc01a54e4889e5a27bd0bc23e12f0a8c2d2e797084c8"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

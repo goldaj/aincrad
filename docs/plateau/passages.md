@@ -1416,3 +1416,7 @@ Adresse originale 100237, intérieur non canonique, carte indépendante, accès 
 ### Maison des champignons de cueillette (E00245) — 31 décembre 2026
 
 Adresse originale 100245, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00245.md) et [recette finale](essais.md#maison-des-champignons-de-cueillette-e00245--contrôle-final-du-31-décembre-2026).
+
+### Maison des pas sûrs (E00190) — 31 décembre 2026
+
+Adresse originale 100190, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00190.md) et [recette finale](essais.md#maison-des-pas-sûrs-e00190--contrôle-final-du-31-décembre-2026).

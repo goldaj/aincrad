@@ -14,3 +14,7 @@ V5 assistance finale après prévol CPU : le GLB garde 26/28 charges de géomét
 A/B CPU iso-caméra sur detail-poids et detail-plots : première retouche, revue indépendante favorable aux vrais plateaux de bois; les poids plus facettés conservaient une ligature trop régulière et un contraste faible. Deuxième retouche limitée au lot des poids, trois bindings de fibre à longueur/position différentes laissant apparaître le bois et nuances de pierre/fer plus lisibles (27/28 lots identiques à cette première retouche). Revue indépendante relative favorable : finition de plateau plus convaincante, poids moins industriels; la grande masse droite reste sombre en proxy, contrôle rapproché jour/soir natif impératif. Les témoins CPU ne valident pas matériau réel du jeu, circulation native, physique ou esthétique finale. Aucun verdict natif ni publication main à ce stade.
 
 SHA-256 GLB V5 8e2a60838e2855c8996429b023ed8302557f473afd3a4e6f7759907483365f90 ; plan inchangé 16887ca8766138b1c62ba668885adfb5a883833f6d1035aa85b7111543b3d399 ; Blend 299bec6811d5a559f9668ea1abf9ca2bdb524cb8ef8dbb3c19030d8842b30afc ; source 680416d0b9fadd0f73d44ce2d00551e0fd4cbbc322eb2c6a1f7bed5b11cb7bc5.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-pas-sûrs-e00190--contrôle-final-du-31-décembre-2026) : 891/891, 76 nouvelles vues, 313.61 m à pied, régression E00245 174/174.
