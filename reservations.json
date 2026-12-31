@@ -1617,11 +1617,19 @@
           "pin": "44eb19d0901647097f0758bf56529f3749855a57",
           "reason": "V10 prevol auteur et revue CPU independante comparaison favorable; 55 contacts 56 rayons, recette native requise, aucune fusion",
           "utc_ns": 1798738681133304800
+        },
+        {
+          "nonce": "e2b411663d764be9afc39d8b6332bfb1",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "0ae050e2e64c8222d1cb139da069ad3bfda6acff",
+          "reason": "V10 publie main et dot exact: 764/764 controles natifs 70 images 210.65m; GLB fragment Blend et source verifies, fiche integration.",
+          "utc_ns": 1798739604252562300
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "44eb19d0901647097f0758bf56529f3749855a57",
-      "status": "candidate"
+      "pin": "0ae050e2e64c8222d1cb139da069ad3bfda6acff",
+      "status": "merged"
     },
     "e00224": {
       "history": [
