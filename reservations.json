@@ -447,10 +447,18 @@
           "refs_sha256": "f2871c2d22b83c04195ed6f2c0f82cb44e866216915172a144814569bdbcbda7",
           "source_ref": "refs/heads/dot/interieurs001-artisan-09-e00032",
           "utc_ns": 1798743931028808500
+        },
+        {
+          "nonce": "e78b8fb66e764601ae04beb6c923afbb",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "ecbf27d0702b17d0b9e28a5e0893331a9126d11b",
+          "reason": "V4 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 9/9 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
+          "utc_ns": 1798744504532176400
         }
       ],
       "owner": "atelier-potions",
-      "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
+      "pin": "ecbf27d0702b17d0b9e28a5e0893331a9126d11b",
       "status": "candidate"
     },
     "e00033": {
