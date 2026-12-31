@@ -236,6 +236,66 @@ func capture(nom:String) -> void:
 	var fichier:=sortie.path_join("2-"+vu+"-"+nom+".png")
 	controle(root.get_texture().get_image().save_png(fichier)==OK,"capture "+nom)
 
+# Les vues de recette ne doivent jamais porter les titres de lieu du HUD.
+# Attendre leur disparition naturelle, sans déplacer le joueur ni effacer le HUD.
+func capture_marche(nom:String) -> void:
+	if not images: return
+	var delai:=Engine.physics_ticks_per_second*8
+	while delai>0 and (m.hud.temps>0. or m.hud.depuis>0.):
+		await physics_frame
+		delai-=1
+	controle(m.hud.temps<=0. and m.hud.depuis<=0.,"extinction des avis avant "+nom)
+	await capture(nom)
+
+func touche(code:Key,unicode:=0) -> void:
+	var e:=InputEventKey.new()
+	e.keycode=code
+	e.unicode=unicode
+	e.pressed=true
+	root.push_input(e)
+	var relache:=e.duplicate() as InputEventKey
+	relache.pressed=false
+	root.push_input(relache)
+
+# Option --clavier : événements réels de la fenêtre, pas un signal text_submitted simulé.
+func tester_clavier(cle:String,d:Dictionary) -> void:
+	jeu.commande_forcee=true
+	var recherche:=m.panneau.get_node_or_null("RechercheInterieur") as LineEdit
+	if not controle(recherche!=null,"champ de recherche clavier"):
+		jeu.commande_forcee=false
+		return
+	recherche.grab_focus()
+	await process_frame
+	touche(KEY_M,109)
+	await process_frame
+	controle(jeu.attente and m.page=="plan" and recherche.text=="m","M saisi sans fermer le plan")
+	touche(KEY_TAB,9)
+	await process_frame
+	controle(jeu.attente and m.souterrain==cle and root.gui_get_focus_owner()!=recherche,"Tab quitte le champ sans changer de lieu")
+	recherche.grab_focus()
+	recherche.text=d.nom
+	touche(KEY_ENTER,13)
+	await process_frame
+	controle(jeu.attente and m.souterrain==cle and m.reperes.has(int(d.id)),"Entrée trouve le nom sur la carte")
+	# Après la recherche, la commande globale M redevient disponible.
+	touche(KEY_M,109)
+	await process_frame
+	controle(not jeu.attente,"M hors champ ferme le plan")
+	touche(KEY_M,109)
+	await process_frame
+	m.choisir_passage(cle)
+	await process_frame
+	recherche=m.panneau.get_node_or_null("RechercheInterieur") as LineEdit
+	if controle(recherche!=null,"champ retrouvé après M"):
+		recherche.grab_focus()
+		touche(KEY_ESCAPE)
+		await process_frame
+		controle(not jeu.attente,"Échap ferme même si le champ est actif")
+	jeu.commande_forcee=false
+	jeu._menu("plan")
+	m.choisir_passage(cle)
+	await process_frame
+
 func face(angle:float,inclinaison:=0.) -> void:
 	j.cap=angle
 	j.tangage=inclinaison
@@ -417,6 +477,7 @@ func etudier(cle:String,d:Dictionary) -> void:
 	jeu._menu("plan")
 	m.choisir_passage(cle)
 	await process_frame
+	if args.has("--clavier"): await tester_clavier(cle,d)
 	if not controle(m.reperes.has(id),"bouton extérieur"): return
 	m.reperes[id].pressed.emit()
 	await attendre(24)
@@ -481,7 +542,7 @@ func etudier(cle:String,d:Dictionary) -> void:
 	if not args.has("--court") and not trajet.is_empty():
 		var succes:=await marcher(trajet)
 		if succes:
-			await capture("fond")
+			await capture_marche("fin_parcours")
 			if cle in ["enseignes","infusions"]:
 				# Tester les deux rues en continu, avec libération et reprise depuis le revers.
 				var retour:Dictionary=d.issues[0]
@@ -502,6 +563,7 @@ func etudier(cle:String,d:Dictionary) -> void:
 			j.placer(depart+Vector3.UP*.06,PI,0.,true)
 			await attendre()
 	face(PI)
+	await capture_marche("sortie_interieure")
 	if not await franchir(id,false):
 		p.liberer()
 		return

@@ -162,6 +162,19 @@ static func dessiner(c:Control) -> void:
 		c.draw_line(point-axe.orthogonal()*6.,point+axe.orthogonal()*6.,PORTE,5.,true)
 		c.draw_line(point,point+axe*7.,PORTE,2.,true)
 	if not c.mini:
+		if d.get("superpose",false):
+			var niveaux:Array[float]=[]
+			for a:Array in d.pieces:
+				var h:=float(a[4]) if a.size()>4 else 0.
+				if not niveaux.has(h): niveaux.append(h)
+			niveaux.sort()
+			if not niveaux.is_empty():
+				var proche:=0
+				for i in niveaux.size():
+					if absf(niveaux[i]-c.altitude)<absf(niveaux[proche]-c.altitude): proche=i
+				var niveau_nom:="Niveau %d • %+.2f m"%[proche,niveaux[proche]]
+				c.draw_rect(Rect2(10,8,183,25),Color(FOND,.95))
+				c.draw_string(c.police,Vector2(17,26),niveau_nom,HORIZONTAL_ALIGNMENT_LEFT,169.,13,PORTE)
 		var nord:Vector2=Vector2(d.dehors[0],-d.dehors[1]).normalized()
 		var compas:=Vector2(c.size.x-30.,40.)
 		c.draw_line(compas,compas+nord*14.,SABLE,2.,true)
