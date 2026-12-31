@@ -1472,3 +1472,7 @@ Adresse originale 105219, intérieur non canonique, carte indépendante, accès 
 ### Mosaïsterie des ondes (E00032) — 31 décembre 2026
 
 Adresse originale 100032, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00032.md) et [recette finale](essais.md#mosaïsterie-des-ondes-e00032--contrôle-final-du-31-décembre-2026).
+
+### Logis du gardien des heures (E00037) — 31 décembre 2026
+
+Adresse originale 100037, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00037.md) et [recette finale](essais.md#logis-du-gardien-des-heures-e00037--contrôle-final-du-31-décembre-2026).

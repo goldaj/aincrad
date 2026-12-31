@@ -53,3 +53,7 @@ Recette native jour/soir, marche et revue indépendante toujours obligatoires ; 
 ### Contrôle CPU A/B indépendant (avant recette moteur)
 
 Huit positions strictement appariées, 16 images vérifiées par SHA, Blender CPU Cycles un fil, 480 × 270, 8 échantillons, 368,05 s. Cinq postes ciblés (dos de cadran, plaques, supports de suspension rez/haut, raccord plafond) et trois vues historiques (entrée, atelier, chambre). Ordre A/B aléatoire par paire, clé révélée au relecteur après verrouillage de toutes les observations. Deux paires (supports de suspension) préfèrent V2 en aveugle pour fixation lisible ; les six autres sont équivalentes, aucune dégradation graphique convaincante, identité de maison ancienne conservée. L'aspect de l'entrée, sabliers et chambre reste inchangé à cette résolution. La faible résolution ne prouve pas les joints millimétriques, contrôlés séparément par rayons. Rapports V1 `798aaf6d2cc909ba9bc0aac6f577fae53daa817b0124406d6ed20d725b3dae53` et V2 `d12eca4848a7d301c430127c59c6c073328103a614616f8e6d16249d7a191328`, synthèse aveugle `0fe49a725323c4887271e547180f5a6bef1d70cf13d6301c6827f3a56daa5151`, clé `48daa5f2b588c5c6310aed2508d398ce3758381e8c4013aff4cf726a1f296126`. Les preuves CPU n'établissent ni le shader ni un PASS natif.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#logis-du-gardien-des-heures-e00037--contrôle-final-du-31-décembre-2026) : 713/713, 48 nouvelles vues, 218.67 m à pied, régression E00032 172/172.

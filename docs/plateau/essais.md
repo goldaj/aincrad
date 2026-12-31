@@ -3385,3 +3385,40 @@ SHA exacts:
 Dossier preuves local privé : `D:\Codex\tmp\Eclaire-Aincrad-e00032-reprise`. Original historique `D:\Codex\tmp\Eclaire-Aincrad-e00032-preflight-historical` ; préserver baseline et échecs V2. Aucun merge main ou GPU réalisé.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `32f6e83e68f0bc92438cd19b78ab27b717cf308179729e82d3ccee2c7c82c55d`, plan QA `db647da0df1c0410fe5187e2224031c065b63489d3b8d8ab173870614336eeea`, revue indépendante `790e154569f4071fdd7bb89baa6527c54d2bd8b7294240846afc9c3b8b553519`. Reçu de régression prospectif `ee45a9e3745cc703e699ed8656e9cc5c84da2974293f8b9ad38ba3372756442f`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Logis du gardien des heures E00037 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `89783b9c1fa207be554a1970a7572e7e3443f0e1`. [Fiche](../atelier/interieurs-001-e00037.md). GLB `ddebefc30fb5a1356a92f8487fcea00b72b51bbafb0594b72e00c04e43bfe0f6`, plan canonique `ed55ec085c1e70715879a79a865e51e4f43e767698e5879995bba7e93b9ff1d5`. Recette isolée : 713/713 contrôles, 48 nouvelles vues, 218.67 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 63/63, 0 vues | `e6826951de02804cbe118ee67e74cc016e2c0a00826ed8658f4c9bc4e919412f` |
+| marche | 198/198, 0 vues | `7523c8cfa7efebe10ea5a4c33b3d4bd49479ae174ebe2880a3bd0ce8b1f5d7b5` |
+| jour | 226/226, 24 vues | `e2edf800129cf0c88a14a0914c2cf05f18c6fb87fec5b7207c2fb22014a47572` |
+| soir | 226/226, 24 vues | `bbc78093e05b9a2ecb4612d41ede1de2c2e98cce151d998d09182f6af133990c` |
+| Régression E00032 | 172/172 | `288e1b10db7d3e2289d63cfa5f8423d6f34ff24e5a35d46cb39ef705c3eb3c32` |
+
+# E00037 — Logis du gardien des heures, reprise historique V2
+
+Pin candidat `ad96e1219b9ef449c147dbe5c22db8a6e4ca8255` descendant direct `04d6b846ad2b2e19e562b7023a4a41b8425e9e4d` (branche dot/interieurs001-residentiel-09). Prévol et revue CPU favorables ; la recette native complète reste nécessaire. Fiche `docs/atelier/interieurs-001-e00037.md`. Création ancienne non canonique, ne pas appliquer rétroactivement la grille AAA prospective.
+
+Artifacts exacts :
+- `docs/atelier/interieurs-001-e00037.md` : `00185f4abd1f1e421fbe2d821cb0b1e4470b0cb5d4a5df51aa4a28b223933c3c`
+- `jeu/art/interieurs_001/e00037.glb` : `ddebefc30fb5a1356a92f8487fcea00b72b51bbafb0594b72e00c04e43bfe0f6`
+- `jeu/monde/interieurs_001_additions/e00037.json` : `71c2bbe6f2dd0fab44f3e83b20c6d7ea001da96a08b57ac03b018c7c47ce2206`
+- `outils/plateau/interieur_e00037.py` : `32cffe59417cef96c0460f5b85b38399e031724ed5e30d6a851e1f20b44eaeec`
+- `sources/plateau/E00037.blend` : `0fb3a5ad356fac752cdf3cff889c61708bac7a5c0521973015ab79bd73fb6330`
+
+Plan canonique `ed55ec085c1e70715879a79a865e51e4f43e767698e5879995bba7e93b9ff1d5`. Cinq paths M seulement, aucun fichier commun.
+
+- No-op reproduit GLB et JSON historiques exacts (Blender4.5.17 1 fil ; deps85b30a5a, toolkit817e076). 22/27 payload exact, changements Appuis/Sols/Solives et deux lots de fixations. 8660/8660 anciens triangles cadrans et 320/320 plaques exacts, +60 chacun. Plan seulement pieces (planchers), routes/stations/caméras/lumières/séries et yaw entrée -1.24784385 conservés.
+- 52/52 rayons périphérie (sols des trois niveaux/toit) couverts versus zéro auparavant, 35/35 lamp caps en contact (3 corrections), 25/25 pendules et 25/25 plaques ancrées. Max défaut ancien 119 mm lampe, 116.778 mm cadran, 110.499 mm plaque. 191 strict crossings = 44 cadrans/paroi +147 plaques/volée, 0 hors ROIs des supports. Structure hors ROI historique 198+110 lampes conservé, 0 ailleurs.
+- 92596 triangles, zéro aire/normale/UV0/mixed layer problématique, 58 bounds0,1247 AABB0,330 sondes volées. 29/29 eyes/feet 0 via diagnostic; 5/5 macros additionnelles pieds propres. 4 anciennes transitions pied-de-volée .2692/.2777 au proxy .31/1.79, marche réelle requise, pas exonération. 35/78 same-facing old warnings cadrans/solives inchangées.
+- A/B CPU 8 poses identiques,16 PNG SHA vérifiées, 480×270 8spp, 368.05s, 2 paires à l'aveugle V2 préférence pour fixations lampes +6 équivalentes. Relecture indépendante architecture favorable après révélation; angles, couleurs, travail, chambre conservés. Source et éclairage historique inchangés.
+- Rapports : montages `1734fc0fa9d4b15566f9804700485922077bdb3e077efec1defba55b8ca0ac76`, ROI montage `fd2aded4bd93d8fb8669053e9978a5046915508bcd7130571a8851d838fe7f31`, ROI structure `85652272c32a174886304bb620a0616327465a53d3d0ed277e2e84f230c07e4a`, capsule `d4c21e4d5cf53673bbfeeb9d2ea8fc2720a4f37e028c69c5f0a22a76d4fb7513`, parité `7113e42c3fbab43455f233089ff2a53b5d6b1ebee1e7789a9f7c494ef93008bd`, revue aveugle `0fe49a725323c4887271e547180f5a6bef1d70cf13d6301c6827f3a56daa5151`. Dossier stage `D:/Codex/tmp/Eclaire-Aincrad-e00037-reprise` (rapports et PNG non retouchés).
+
+Recette native jour/soir, marche/appuis réels et contrôle artistique indépendants indispensables avant validation définitive. Vérifier particulièrement les quatre transitions au pied des volées, montage des suspensions, cadrans/plaques, plafond dans les jeux d'éclairage et absence d'anomalie visible des anciens coplanaires.
+
+Candidat publié sur branche propriétaire et registre exact `cca9fde3c3528d91649495f358cd639150863109` (CAS append-only, seule entrée E37 modifiée). Main non modifié par le producteur ; aucune validation native revendiquée.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `4e351114ca171764826a16e1f10a86b40981d1e0952d878d1e5f861891636e9a`, plan QA `bb5f446a5ed3aad8818355cc26cc95ef65160a2421498ebaaf17494211fa5323`, revue indépendante `97912ab5b510b17327dfff8896f751f4e8263ae440d9ee38075fcd392fb9d60f`. Reçu de régression prospectif `447896a5802e0e28404ea9e4f1b44b637c0653bfea15966b162042a66acfcd86`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
