@@ -74,11 +74,31 @@
           "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058398826
+        },
+        {
+          "asset_sha256": "d36da385bc79a63b62d1d8a635515e304e2fb2cc1f75841717eae8e9a4c97370",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "48dff047b862d87b42298b03f692d3be79c875681536fcf109ca8cc0b1c9b52b",
+          "inventory_source_commit": "b6edbf1589bd92cb4cbc584f2d19f47ad4b2877e",
+          "inventory_summary_sha256": "0ca90f40b3d9aaddf2281acb513ccc0941e1a7258fb9e8b6c2d49ff984c833d6",
+          "main_pin": "d5b8fc069c2339cae2c30e84e4679bd5cf47a109",
+          "nonce": "c2a87f4425ac4b269bf66f476ad5d612",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
+          "plan_sha256": "2f38ee4520c1c0b2a3e4e9f394e3088d34610dde1c56e06576291b7dddb363da",
+          "prior_candidate_pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "0fba45c56422ad5ab619c298e577f803a0e8dedc",
+          "reason": "Reprise coordonnee E21 historique: joints, fixations murales et plafonniers mesures; conserver metier, meubles et vue arrivee; QA native obligatoire.",
+          "refs_sha256": "e397bb093490ac2c66ab7b0e0a8b04bc729649571a195227e025926ee2c73015",
+          "source_ref": "refs/heads/dot/interieurs001-residentiel-06",
+          "utc_ns": 1798741004562494900
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00026": {
       "history": [
