@@ -1261,6 +1261,20 @@
       "pin": "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
       "status": "candidate"
     },
+    "e00194": {
+      "history": [
+        {
+          "nonce": "83dc50e1ee954da397febc119fe3e121",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Maison-atelier non canonique du service des fontaines et des porteurs d eau, trois niveaux; maquettes de bassins, jarres, outils, logis commun.",
+          "utc_ns": 1798725511606743400
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00197": {
       "history": [
         {
