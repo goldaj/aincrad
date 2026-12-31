@@ -1814,10 +1814,18 @@
           "pin": "0178a0f2ced3c47efea5b243df589b041dca75fa",
           "reason": "V8 CPU and independent A/B; exact GLB and plan checks, awaiting native QA",
           "utc_ns": 1798723419997640000
+        },
+        {
+          "nonce": "769229b3eff3416db7c3cc709741ba61",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "b139f2d8e4cacc85c5a9294ddfb0ea173abdbdb5",
+          "reason": "V10 corrections occupation logis et palier apres refus artistique v8, prevol 5/5, nouveau controle natif requis",
+          "utc_ns": 1798731976774411600
         }
       ],
       "owner": "atelier-potions",
-      "pin": "0178a0f2ced3c47efea5b243df589b041dca75fa",
+      "pin": "b139f2d8e4cacc85c5a9294ddfb0ea173abdbdb5",
       "status": "candidate"
     },
     "e03468": {
