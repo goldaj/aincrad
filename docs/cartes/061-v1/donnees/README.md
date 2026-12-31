@@ -5,7 +5,7 @@
 
 ## Implantation retenue
 
-Le lac du roman japonais couvre presque tout le plateau. L’île au centre vient du passage poursuivi en traduction. Je sépare le vieux château de la tour en retenant l’idée de lecteur d’un second îlot à l’écart du premier. Deux traversées en barque donnent accès aux quais. La rive proche du seuil et les caps des barques sont proposés.
+Le lac du roman japonais couvre presque tout le plateau. L’île au centre vient du passage poursuivi en traduction. Je sépare le vieux château de la tour en retenant l’idée de lecteur d’un second îlot à l’écart du premier. Deux traversées en barque donnent accès aux quais. [F208, version de lecteur](../../lecteurs.md#f208--deux-îles-et-des-rives-en-falaise) envisage deux îles à rives abruptes et une traversée bloquée par le récit ; comparaison seulement, ne pas appliquer ces contraintes au trajet actuel. La rive proche du seuil et les caps des barques sont proposés.
 
 Distinguer le granite blanc des arbres, préserver le nord de l’avenue et l’est du quartier résidentiel. Conserver la porte en hauteur, le palier à rampe croisée et la vue du séjour sur les toits. L’illustration de façade laisse le nombre total de niveaux ouvert. La tour et la ville doivent pouvoir se lire séparément sur le lac.
 
