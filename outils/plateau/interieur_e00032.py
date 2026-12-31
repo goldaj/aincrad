@@ -16,6 +16,7 @@ from maillage import BOIS,FER,LAITON,CHAUX,GRÈS,ÉTOFFE,VITRE,ÉMAIL
 from charpente_logis import Baie,huis,mur,sol,suspension,croisee,point
 from boutiques import galerie
 from surfaces import verifier_surfaces
+from profils import tour
 CLE="e00032";SCENE="E00032";ID=100032
 H=3.749982846;U=3.045820488;B=7.15;F=-11.80;R=-.19
 SEUIL=(3046.603776703,1202.386791992);DEHORS=(.268079203,-.963396876)
@@ -275,29 +276,29 @@ def chevet_ondes(m):
     cercle(m,(-.18,1.04,0),(1,0,0),(0,0,1),.16,.014,OCRE,ÉTOFFE,18)
     m.taille_douce((.19,.74,.08),(.30,.055,.22),TURQ,BOIS,coupe=.015)
 def coffre_linge_ondes(m):
-    m.taille_douce((0,.35,0),(1.35,.69,.76),CHENE,BOIS,coupe=.04)
+    m.taille_douce((0,.3475,0),(1.35,.695,.76),CHENE,BOIS,coupe=.04)
     m.taille_douce((0,.73,0),(1.39,.10,.80),NOIX,BOIS,coupe=.03)
     for i in range(7):m.bloc(((i-3)*.17,.35,.393),(.14,.20,.030),TEINTES[i%6],GRÈS)
-    for j in range(4):m.taille_douce((-.06,.82+j*.062,.03),(.72,.058,.47),IVOIRE if j%2 else TURQ,ÉTOFFE,coupe=.025)
+    for j in range(4):m.taille_douce((-.06,.808+j*.057,.03),(.72,.058,.47),IVOIRE if j%2 else TURQ,ÉTOFFE,coupe=.025)
 def table_tasse(m):
     for x in (-.46,.46):
-        for z in (-.30,.30):m.poutre((x,.024,z),(x*.95,.69,z),.088,NOIX,BOIS)
+        for z in (-.30,.30):m.poutre((x,.0015,z),(x*.95,.69,z),.088,NOIX,BOIS)
     m.taille_douce((0,.75,0),(1.17,.16,.85),CHENE,BOIS,coupe=.040)
     for i in range(6):
         for j in range(4):m.bloc(((i-2.5)*.11,.836,(j-1.5)*.12),(.101,.016,.111),TEINTES[(i+j)%6],GRÈS)
-    m.fut((-.28,.85,.05),(-.28,.884,.05),.14,.16,IVOIRE,ÉMAIL,16)
-    m.fut((.20,.85,-.16),(.20,1.01,-.16),.054,.078,TURQ,ÉMAIL,16)
-    m.courbe([(.276,.876,-.16),(.32,.90,-.16),(.31,.97,-.16),(.275,.98,-.16)],.012,IVOIRE,ÉMAIL,6)
+    m.fut((-.28,.843,.05),(-.28,.877,.05),.14,.16,IVOIRE,ÉMAIL,16)
+    tour(m,(.20,.843,-.16),[(0,.054),(.014,.057),(.146,.078),(.16,.078),(.16,.066),(.144,.066),(.022,.043)],TURQ,ÉMAIL,32,boucher=True)
+    m.courbe([(.255,.869,-.16),(.32,.893,-.16),(.31,.963,-.16),(.275,.973,-.16)],.012,IVOIRE,ÉMAIL,6)
 def tabouret_tesselles(m):
     for x in (-.27,.27):
-        for z in (-.26,.26):m.poutre((x,.025,z),(x,.45,z),.072,NOIX,BOIS)
+        for z in (-.26,.26):m.poutre((x,.025 if z<0 else 0,z),(x,.45,z),.072,NOIX,BOIS)
     m.taille_douce((0,.49,0),(.75,.14,.72),TURQ,ÉTOFFE,coupe=.054)
     for j in range(5):m.bloc(((j-2)*.13,.563,0),(.08,.013,.50),IVOIRE,ÉTOFFE)
 def construire():
     d=Interieur(ID,"Mosaïsterie des ondes","Porte de la mosaïsterie",SEUIL,DEHORS,ambiance="boutique",recul=1.56)
     d.plan.update(superpose=True,court="Mosaïsterie",largeur_entree=1.15,largeur_sortie=1.15,portee=2.88,accueil=1.27,
                   eclairage={"fond":"bfcecc","ambiant":"e1ded1","energie":.275,"brume":"b2bfc0","densite":.002,"lueur":.32})
-    for niveau,y,ht,col,lambris in ((0,0,H-.22,"d2dad6",.80),(1,H,U-.19,"e3d8c3",.66)):
+    for niveau,y,ht,col,lambris in ((0,0,H-.22,"d2dad6",.80),(1,H,U-.147,"e3d8c3",.66)):
         sx=2.119377722/2.26;sz=12.711724310/10.24;fy=H/3.829
         def baies(j,n,w,e):
             res=[]
@@ -317,6 +318,14 @@ def construire():
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("b0b6b0","c3c0b5","bac2bd","aeb7b4"),module=(.81,.58),joindre=.008)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.80,3.80,-10.08,1.62),teinte=CHENE,lames=("b2a183","c2af8d","af9e82","c3b294"))
+    # Relief mural conservé; première applique abaissée sous la solive.
+    assert len(d.plan['series']['SerieAppliqueEscalier_0'])==2
+    assert abs(d.plan['series']['SerieAppliqueEscalier_0'][0][1]-3.011746620662)<1e-5
+    d.plan['series']['SerieAppliqueEscalier_0'][0][0]=-3.90
+    d.plan['series']['SerieAppliqueEscalier_0'][0][1]-=.35
+    assert abs(d.plan['lumieres'][0][1]-2.852746620662)<1e-5
+    d.plan['lumieres'][0][0]=-3.90
+    d.plan['lumieres'][0][1]-=.35
     # Pavement démonstrateur à joints réels, deux motifs différents et bande d'accueil.
     m=d.lot("PavementOndes")
     mosa_xz(m,0,0,-3.85,4.35,4.62,0,.137)
@@ -360,7 +369,7 @@ def construire():
     # Lampes réparties sur les zones de travail et les panneaux, angles à l'œil.
     for y,ceil,poses in ((0,H-.27,((-4.03,-3.58,1.48),(4.13,-3.54,1.57),(-2.87,-6.58,1.38),(2.85,-6.82,1.54),(.0,-8.32,1.05))),
                           (H,H+U-.25,((-3.42,-3.67,1.40),(1.64,-5.10,1.21),(4.56,-4.17,1.08)))):
-        for x,z,e in poses:suspension(d,x,z,ceil-.45,ceil,taille=.38,teinte="fbe5c2" if y==0 else "ffebbb",niveau=e,rayon=4.8)
+        for x,z,e in poses:suspension(d,x,z,ceil-.45,ceil+(.102 if y>0 else 0),taille=.38,teinte="fbe5c2" if y==0 else "ffebbb",niveau=e,rayon=4.8)
     d.vue("entree",(0,1.67,-1.43),(0,1.0,-5.05),69)
     d.vue("pavement",(0,1.67,-1.90),(0,.10,-4.45),67)
     d.vue("etoile",(-3.67,1.67,-3.20),(-5.43,1.37,-3.20),58)
