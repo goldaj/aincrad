@@ -246,7 +246,7 @@ def alembic(m):
         for k in range(12):
             a=k*tau/12
             m.boule((.292*cos(a),1.10,.292*sin(a)),(.028,.025,.028),DORURE,LAITON,8,4)
-        m.courbe([(0,1.64,0),(.15,1.94,0),(.53,2.01,0),(.72,1.84,0),(1.20,1.40,0),(1.87,1.28,0)],[.085,.073,.065,.060,.055,.05],CUIV,CUIVRE,14,lisser=True)
+
     with m.repere(1.13,.14,0):
         # Cuvette de condensation ouverte, douelles dessinées et tube en spirale.
         profil(m,[(0,.45),(.06,.48),(.82,.51),(.85,.45),(.10,.39)],VERDE,BOIS,24)
@@ -255,10 +255,29 @@ def alembic(m):
         for i in range(18):
             a=i*tau/18
             m.courbe([(.451*cos(a),.07,.451*sin(a)),(.507*cos(a),.81,.507*sin(a))],.012,NOYER,BOIS,5)
-        pts=[(.23*sin(tau*i/32),1.12-.007*i,.23*cos(tau*i/32)) for i in range(125)]
-        m.courbe(pts,.032,CUIV,CUIVRE,9,lisser=True)
-        m.courbe([(0,.24,.25),(0,.21,.56),(.08,.11,.73)],.035,DORURE,LAITON,10)
-        with m.repere(.10,0,.92): bouteille(m,1,"ad844e",.6)
+        with m.repere(.10,0,.86):
+            profil(m,[(0,.075),(.025,.105),(.115,.122),(.12,.106),(.035,.078)],"ad844e",ÉMAIL,16)
+    # Une seule topologie de conduite relie le chapiteau, le coude haut, la
+    # spirale et la sortie. Les points sont tous dans le repere de l'ensemble :
+    # pas de discontinuites entre deux reperes de chaudron/bac.
+    tete=[(-.72,2.08,0),(-.57,2.38,0),(-.19,2.45,0),(0,2.28,0),
+          (.48,1.84,0),(1.15,1.72,0),(1.39,1.58,.04),(1.36,1.43,.16)]
+    spire=[(1.13+.23*sin(tau*i/32),1.26-.007*i,.23*cos(tau*i/32)) for i in range(125)]
+    retour=[(.91,.37,.34),(.92,.34,.57),(1.07,.32,.68),(1.23,.30,.78),(1.23,.29,.86)]
+    points=tete+spire+retour
+    rayons=[.085,.073,.065,.060,.055,.050,.043,.036]+[.032]*len(spire)+[.032]*len(retour)
+    m.courbe(points,rayons,CUIV,CUIVRE,12,lisser=True)
+    m.taille_douce((1.23,.07,.86),(.26,.14,.23),CHENE,BOIS,coupe=.022)
+    # Trappe de chauffe fer, joint et verrou sur le parement de maçonnerie.
+    with m.repere(-.72,.25,-.854,pi):
+        m.taille_douce((0,0,.013),(.80,.35,.052),"403d36",FER,coupe=.07)
+        m.taille_douce((0,0,.044),(.65,.27,.046),"5c5145",FER,coupe=.045)
+        for x in (-.20,-.10,0,.10,.20):
+            m.taille_douce((x,-.018,.071),(.024,.135,.020),"292626",FER,coupe=.005)
+        for x in (-.30,.30):
+            for y in (-.101,.101):
+                m.boule((x,y,.073),(.023,.023,.014),DORURE,LAITON,8,4)
+        m.courbe([(-.09,.066,.079),(-.09,.066,.105),(.09,.066,.105),(.09,.066,.079)],.016,CUIV,LAITON,8)
     # Conduite et panneau des outils, fonction visuelle seulement, pas une recette de chimie.
 
 def panneau_herbier(m):
@@ -270,12 +289,22 @@ def panneau_herbier(m):
             y=(j-.5)*.695
             m.bloc((x,y,.075),(.58,.60,.028),LIN,ÉTOFFE)
             m.courbe([(x,y-.25,.104),(x-.06,y-.09,.105),(x+.028,y+.23,.104)],.014,"5a704b",LIMBE,6)
-            for k in range(4):
-                dy=y-.16+k*.10
-                s=(-1)**k
-                m.face([(x,dy,.112),(x+.15*s,dy+.049,.114),(x+.086*s,dy+.11,.111)],"7b945b",LIMBE)
-                m.face([(x+.086*s,dy+.11,.109),(x+.15*s,dy+.049,.109),(x,dy,.11)],"6e844f",LIMBE)
-            m.boule((x+.028,y+.21,.12),(.044,.045,.02),MAUVE,PETALE,8,5)
+            specimen=i+3*j
+            tons=("7b945b","9b9e53","537855","7c8571","9c7951","718c63")
+            for k in range(3+specimen%3):
+                dy=y-.17+k*.34/(3+specimen%3)
+                s=(-1)**(k+specimen)
+                long=.095+.028*(specimen%3)+.014*(k%2)
+                leve=.065+.018*((specimen+k)%3)
+                m.face([(x,dy,.112),(x+long*s,dy+.049,.114),(x+long*.57*s,dy+leve,.111)],tons[specimen],LIMBE)
+                m.face([(x+long*.57*s,dy+leve,.109),(x+long*s,dy+.049,.109),(x,dy,.11)],"6e844f",LIMBE)
+            if specimen%3==0:
+                m.boule((x+.028,y+.21,.12),(.044,.045,.02),MAUVE,PETALE,8,5)
+            elif specimen%3==1:
+                for a in range(3):
+                    m.boule((x-.017+a*.044,y+.22-.022*(a%2),.12),(.023,.026,.016),DORURE,PETALE,7,5)
+            else:
+                m.taille_douce((x+.028,y+.22,.118),(.040,.080,.027),"758e66",LIMBE,coupe=.008)
 
 def rosace(m, cx,cz,y,r):
     # Incrustation affleurante : étoile à six branches avec pétales en pierre mate.
@@ -389,6 +418,23 @@ def constructeur():
                     else:flacon_ventru(a,POTIONS[(i+int(x))%8],.86)
     for x,z,w,h,ang in [(-8.96,-6.16,2.40,2.55,-pi/2),(5.8,-8.11,4.4,2.49,0),(2.75,-.53,2.92,2.47,pi)]:
         with place(d,a,x,z,H1,w,.75,h,ang):tiroirs(a,w,h)
+    # Pan visible derrière le bec : deux consoles avec herbier d'outillage,
+    # flacons et gerbes suspendues, sans toucher ni les baies ni le parcours.
+    with decor.repere(BORD-.25,H1,-5.60,pi/2):
+        decor.taille_douce((0,2.14,-.045),(2.70,1.20,.12),NOYER,BOIS,coupe=.045)
+        for x in (-1.24,1.24):
+            decor.taille_douce((x,2.16,.045),(.13,1.19,.18),VERDE,BOIS,coupe=.026)
+        for y in (1.66,2.24):
+            decor.taille_douce((0,y,.10),(2.62,.085,.36),CHENE,BOIS,coupe=.022)
+        for j in range(6):
+            with decor.repere(-1.06+j*.40,1.71,.12):bouteille(decor,(j+1)%4,POTIONS[(j+3)%8],.72)
+        for j in range(5):
+            with decor.repere(-.96+j*.48,2.29,.12):fiole(decor,POTIONS[(j+1)%8])
+        for x in (-1.08,-.50,.65,1.08):
+            decor.courbe([(x,1.66,.08),(x,1.52,.08),(x,1.52,.18)],.020,DORURE,LAITON,6)
+        for j,x in enumerate((-.96,-.44,.68,1.12)):
+            with decor.repere(x,1.51,.19,.3*j):botte(decor,30+j)
+    d.bloc((BORD-.30,H1+1.94,-5.60),(.54,1.55,2.74),plan=False)
     # Table à séchage haute, gerbes, outils déjà déposés.
     with place(d,a,-2.62,-3.13,H1,2.90,1.45,0.96):
         établi(a,2.82)
