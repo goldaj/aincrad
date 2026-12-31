@@ -11,3 +11,10 @@ Préflight : refus si obstacle natif, route/capsule statique, flanc de rampe, ga
 - Rejouer : blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieur_e00047.py -- RACINE_SORTIE. Dépendance agent-toolkit 817e076633d78a16231f258a8daaad2108c82e45 (scène). Contrôle inter-lots avec agent-toolkit b427d8a17114e4428ea801fa788791e201e5eaf6, source Blender contrôlée portable.
 - Vérification réelle E aller/retour, montée/descente, portes, appuis et 22 vues joueur jour/soir à tester par le parent. Le contrôle qualité artistique réel reste obligatoire avant main ; aucun PASS de jeu ni de rendu revendiqué.
 - SHA256 GLB 5d114aa1dcd30941f9213f6d200890f0fe06166a0ce5b6ccca7ce40e10c107ec ; source 647bcd6eb934afa827a394743d3f2fd985f2d6a4cc784a6178da01e61e1f2858 ; plan 3185b77b92d7a3c79c1cbe40ba2e14acc55a2c17d57e231029755fc7f532d5b6.
+
+
+## Prévol capsule réelle et détours de circulation
+
+L'occupant vannier rejoint le coin de reprises et les joncs, passe aux corbeilles et repas puis rangement, atelier et claies en haut. Au rez détour x6,68 puis z -8,81 autour du meuble ; au premier niveau contour du buffet par la voie latérale extérieure x9,42 et z -5,20, plutôt que raccourci coupant le flanc. Proxy capsule exact : seules quatre transitions pieds .2853/.2907, aucune autre station/segment sous .34.
+
+Vérification recette : construction native Blender 4.5.17 un fil sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule rayon .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant 3185b77b92d7a3c79c1cbe40ba2e14acc55a2c17d57e231029755fc7f532d5b6, après dcb2c3a1b3bf8656975a6dcb1cd6ec7ffbd0fe0b926bf9008b8e2d14ad6a0d88.
