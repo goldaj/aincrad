@@ -46,12 +46,26 @@ class Maison(Interieur):
         try: super().verifier()
         finally: self.plan["id"]=ID
 
+# Une croisee nue conserve le vitrage diffus, le cadre et les ferrures.
+# Les rideaux restent reserves aux emplacements libres de meubles.
+from charpente_logis import Baie as _Baie, croisee, point
+def croisee_nue(m,w,h,typ,ton,ep):
+    croisee(m,w,h,"vue",ton,ep)
+    m.bloc((0,0,-.049),(w,h,.019),"f4d18c",VITRE)
+class Baie(_Baie):
+    def poser(self,d,origine,a,ep):
+        if self.type!="journu":
+            return super().poser(d,origine,a,ep)
+        d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,
+            croisee_nue,self.w,self.h,self.type,self.couleur,ep)
+
 def fenetre(n,cote,i,span,nb):
     # Cite3: mesurer le corps d'origine 16,64 ×10,24, rez 3,591.
     sx,sz,sy=W/16.64,D/10.24,H/3.591
     u=span*((i+.5)/nb-.5)
     w=min(1.37,(16.64 if cote%2==0 else 10.24)/nb*.426)*(sx if cote%2==0 else sz)
     typ="clos" if (i+3*4+cote*5+n*3)%11==3 else "jour"
+    if typ=="jour" and (n,cote,i) in {(0,0,3),(0,3,1),(1,0,0),(1,0,1),(1,0,3),(2,0,1)}:typ="journu"
     cle=f"{'Avant' if cote%2==0 else 'Pignon'}{int(n>0)}{typ.capitalize()}"
     return Baie(-u,w,(1.937 if n==0 else 1.548)*sy,(1.481 if n==0 else 1.376)*sy,typ,cle,BLEU)
 
@@ -307,12 +321,12 @@ def lit_horizon(d,x,z,y,grand=True,a=0):
                 m.taille_douce((s*w*.48,h*.5,t*L*.47),(.158,h,.16),CHATAIGNE,BOIS,coupe=.035)
                 m.boule((s*w*.48,h+.065,t*L*.47),(.10,.12,.10),CUIVRE,BOIS,10,6)
         m.bloc((0,.40,0),(w-.12,.19,L-.17),LIN,ÉTOFFE)
-        m.bloc((0,.59,L*.13),(w-.14,.13,L*.65),BLEU,ÉTOFFE)
+        m.bloc((0,.59,L*.20),(w-.14,.13,L*.53),BLEU,ÉTOFFE)
         for i in range(8):
             u=w*((i+.5)/8-.5)*.9
-            m.boule((u,.64,L*.13),(w*.068,.065,L*.30),NUIT if i%2 else BLEU,ÉTOFFE,12,7)
+            m.boule((u,.64,L*.20),(w*.068,.065,L*.26),NUIT if i%2 else BLEU,ÉTOFFE,12,7)
         for s in (-1,1):
-            m.boule((s*w*.22,.60,-L*.31),(w*.206,.125,.30),IVOIRE,ÉTOFFE,18,9)
+            m.boule((s*w*.22,.60,-L*.25),(w*.206,.125,.30),IVOIRE,ÉTOFFE,18,9)
         m.bloc((0,.91,-L*.47),(w+.06,.57,.14),CERISE,BOIS)
         for j in range(6):
             u=w*((j+.5)/6-.5)*.92
@@ -359,28 +373,28 @@ def construire(cle=KEY):
     with m.repere(0,H,-3.75): rose(m,1.19,ton=CERISE)
     table_cartographe(d)
     armoire_cartes(d,-8.93,-7.87,0,-pi/2)
-    armoire_cartes(d,-6.88,-10.07,0,0)
+    armoire_cartes(d,-6.88,-9.88,0,0)
     instruments(d)
     pupitre(d,5.75,-1.02,0,pi)
     banc_lecture(d,8.86,-2.80,0,pi/2)
     carte_mur(d,-6.66,2.05,-5.71,0,2.20,1.28,1)
-    carte_mur(d,-9.82,2.36,-4.5,-pi/2,1.46,1.00,3)
-    carte_mur(d,6.0,2.23,-.27,pi,1.55,1.30,7)
+    carte_mur(d,-9.82,2.36,-4.89,-pi/2,1.46,1.00,3)
+    carte_mur(d,6.10,2.23,-.27,pi,1.33,1.30,7)
     # Fiche de route au mur droit, pas sur le battant.
     # Les cartes physiques sont sur les parois, jamais dans l'ouverture.
     armoire_cartes(d,-8.92,-3.34,H,-pi/2,"atlas")
-    armoire_cartes(d,-6.21,-.57,H,pi,"atlas")
+    armoire_cartes(d,-6.10,-1.03,H,pi,"atlas")
     banc_lecture(d,-6.21,-4.96,H,0)
     repas(d)
     pupitre(d,5.55,-1.01,H,pi)
-    carte_mur(d,6.05,H+1.79,-.26,pi,1.45,.94,2)
+    carte_mur(d,6.10,H+1.79,-.26,pi,1.26,.94,2)
     carte_mur(d,-3.31,H+1.9,-5.20,pi/2,1.34,.88,6)
     lit_horizon(d,-6.67,-2.09,H+H2,grand=True,a=pi)
     lit_horizon(d,6.45,-1.87,H+H2,grand=False,a=pi)
     armoire_cartes(d,-8.90,-7.9,H+H2,-pi/2,"atlas")
     pupitre(d,6.73,-8.94,H+H2)
     banc_lecture(d,7.2,-4.05,H+H2,0)
-    carte_mur(d,-6.08,H+H2+1.89,-.27,pi,1.40,1.03,4)
+    carte_mur(d,-6.10,H+H2+1.89,-.27,pi,1.40,1.03,4)
     for x,z,y,plafond,teinte,rayon in [
         (-6.5,-2.95,0,H,"e0eef4",5.2),(-6.19,-7.97,0,H,"ffd6a8",5.6),(0,-3.84,0,H,"f7cf9f",5.6),
         (6.2,-4.25,0,H,"e5ecdf",4.8),(2.41,-7.96,0,H,"efd5a8",4.7),
