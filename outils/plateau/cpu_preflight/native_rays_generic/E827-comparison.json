@@ -1,0 +1,29 @@
+{
+  "ray_count": 200,
+  "same_first_mesh": 200,
+  "same_mesh_and_distance_under_tolerance": 199,
+  "tolerance_m": 0.001,
+  "max_in_tolerance_error_m": 0.0002379417419460239,
+  "differences": [
+    {
+      "view": "detail-repas",
+      "native": {
+        "distance_m": 1.02607846260071,
+        "mesh": "TableHorlogerMaison_0__0",
+        "sample": [
+          0.0,
+          -0.4
+        ]
+      },
+      "proxy": {
+        "sample": [
+          0.0,
+          -0.4
+        ],
+        "distance_m": 1.192447543144226,
+        "mesh": "TableHorlogerMaison_0__0"
+      },
+      "distance_error_m": 0.16636908054351607
+    }
+  ]
+}

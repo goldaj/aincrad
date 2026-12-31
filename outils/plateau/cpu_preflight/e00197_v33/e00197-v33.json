@@ -1,0 +1,196 @@
+{
+  "tag": "e00197-v33",
+  "plan_id": 100197,
+  "plan_sha256": "bba3524d18931c48b32677c2b0306f26c6aac7e08ff09abbdc328e4cfb9b25ed",
+  "glb_sha256": "c6c27338e1126d25ad5841b4c7659409a1adddb0bfd73c2ab82e493fac52f6ce",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 35,
+  "visible_lots": 34,
+  "collider_lots_hidden": 1,
+  "visible_instances": 86,
+  "series_transform_verified": 86,
+  "max_native_transform_error_m": 1.0731448012521597e-06,
+  "visible_triangles_instanced": 433436,
+  "setup_s": 1.1078466059989296,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "parents",
+      "plan_pose": [
+        -5.62,
+        5.958072558,
+        -1.83,
+        -7.2,
+        5.368072558,
+        -1.8,
+        73,
+        0
+      ],
+      "image": "e00197-v33-parents.png",
+      "seconds": 32.03070057900004,
+      "sha256": "6d44858832e43ecf5b6574fc0bb92fda8cab47a4204e94c667e97deebbaf4d88",
+      "bytes": 490053
+    },
+    {
+      "name": "enfant",
+      "plan_pose": [
+        -5.6,
+        9.524776397,
+        -1.83,
+        -7.2,
+        8.934776397,
+        -1.8,
+        73,
+        0
+      ],
+      "image": "e00197-v33-enfant.png",
+      "seconds": 31.554760816999988,
+      "sha256": "7369f3d111d9236abaa6d4d9c4c1cbd419d4054745a6940673ad27a8869cbaed",
+      "bytes": 497937
+    },
+    {
+      "name": "invite",
+      "plan_pose": [
+        5.6,
+        9.524776397,
+        -1.83,
+        7.2,
+        8.934776397,
+        -1.8,
+        73,
+        0
+      ],
+      "image": "e00197-v33-invite.png",
+      "seconds": 33.83547206000003,
+      "sha256": "fa5b56ddacc23aab30c55a4a5b519c61466f7b796db99c8db2778ee0a36ea2bb",
+      "bytes": 499373
+    },
+    {
+      "name": "detail-literie-pli",
+      "plan_pose": [
+        -5.62,
+        5.958072558,
+        -1.83,
+        -7.2,
+        5.068072558,
+        -1.45,
+        48,
+        0
+      ],
+      "image": "e00197-v33-detail-literie-pli.png",
+      "seconds": 32.25100317500073,
+      "sha256": "295a21233d2e68828c6053ba96de5a5cf2102392c84409de3d56ee1ee7da3854",
+      "bytes": 477093
+    },
+    {
+      "name": "linge-haut",
+      "plan_pose": [
+        7.2,
+        9.524776397,
+        -7.77,
+        7.2,
+        8.554776397,
+        -8.92,
+        73,
+        0
+      ],
+      "image": "e00197-v33-linge-haut.png",
+      "seconds": 34.028886570000395,
+      "sha256": "aebad1b413325f67f31a60928dc1b3779d31c135ce7380e4c4029f1a368460b3",
+      "bytes": 446654
+    },
+    {
+      "name": "reserve-haute",
+      "plan_pose": [
+        -7.2,
+        9.524776397,
+        -7.77,
+        -7.2,
+        8.554776397,
+        -8.92,
+        73,
+        0
+      ],
+      "image": "e00197-v33-reserve-haute.png",
+      "seconds": 34.68017403399972,
+      "sha256": "0232448515e7cd25f7326800432319264d6b7bd0207eb8e1eda338888d9a9d97",
+      "bytes": 465592
+    },
+    {
+      "name": "repas-famille",
+      "plan_pose": [
+        5.4,
+        5.958072558,
+        -2,
+        7.2,
+        5.328072558,
+        -2.0,
+        73,
+        0
+      ],
+      "image": "e00197-v33-repas-famille.png",
+      "seconds": 33.52117953599918,
+      "sha256": "6f2a2b5c2d8df4109e19a236889da09fa57ec8ace2d618ce4746f034b8362cf9",
+      "bytes": 470201
+    },
+    {
+      "name": "detail-chevet-parents",
+      "plan_pose": [
+        -5.62,
+        5.958072558,
+        -1.83,
+        -8.73,
+        5.138072557999999,
+        -3.04,
+        47,
+        0
+      ],
+      "image": "e00197-v33-detail-chevet-parents.png",
+      "seconds": 32.838337830000455,
+      "sha256": "3f11edfd5a269a4f3ccc14e8256e363d34fd43e12274468b687a881fd84f473e",
+      "bytes": 493028
+    },
+    {
+      "name": "detail-chevet-enfant",
+      "plan_pose": [
+        -5.6,
+        9.524776397,
+        -1.83,
+        -8.34,
+        8.714776397,
+        -3.04,
+        46,
+        0
+      ],
+      "image": "e00197-v33-detail-chevet-enfant.png",
+      "seconds": 32.144089745999736,
+      "sha256": "b62aad59db5a723ff8268b7842b290d098cae8454a225c6ea23ff4efbadc5f97",
+      "bytes": 488718
+    },
+    {
+      "name": "detail-chevet-invite",
+      "plan_pose": [
+        5.6,
+        9.524776397,
+        -1.83,
+        8.34,
+        8.714776397,
+        -3.04,
+        46,
+        0
+      ],
+      "image": "e00197-v33-detail-chevet-invite.png",
+      "seconds": 32.221146100000624,
+      "sha256": "47df8e14b71456bcc36642507ed824d093a82e502fc28cfecd428ba1d4c43cb3",
+      "bytes": 490312
+    }
+  ]
+}

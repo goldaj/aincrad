@@ -1,0 +1,230 @@
+{
+  "tag": "e00197-v32",
+  "plan_id": 100197,
+  "plan_sha256": "f0fe78158b5ba2a249ec7c5394f92b7dfdb126a86531c852287515e99f02e166",
+  "glb_sha256": "018165068cb159e37bd17b8ea4bee73289ad697b270e95cd90528b60e37681e3",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 33,
+  "visible_lots": 32,
+  "collider_lots_hidden": 1,
+  "visible_instances": 88,
+  "series_transform_verified": 88,
+  "max_native_transform_error_m": 1.0731448012521597e-06,
+  "visible_triangles_instanced": 411034,
+  "setup_s": 0.9282830390002346,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-croute-caisse",
+      "plan_pose": [
+        4.55,
+        1.67,
+        -2.95,
+        5.91,
+        1.2,
+        -2.96,
+        44,
+        0
+      ],
+      "image": "e00197-v32-detail-croute-caisse.png",
+      "seconds": 16.124831589000678,
+      "sha256": "218a4c1fc5f00a3fbf49b5b9d3aa3a27be57d4074dadc88885457baf98b5970c",
+      "bytes": 478852
+    },
+    {
+      "name": "detail-croute-claie",
+      "plan_pose": [
+        8.18,
+        1.67,
+        -3.42,
+        9.48,
+        1.05,
+        -3.42,
+        44,
+        0
+      ],
+      "image": "e00197-v32-detail-croute-claie.png",
+      "seconds": 16.25174846600021,
+      "sha256": "8e85d469878ba51b59153dec8f69a7f0445973426425983101f04290d782d321",
+      "bytes": 469530
+    },
+    {
+      "name": "detail-four-cavite",
+      "plan_pose": [
+        -6.57,
+        1.67,
+        -4.42,
+        -7.88,
+        1.18,
+        -4.42,
+        46,
+        0
+      ],
+      "image": "e00197-v32-detail-four-cavite.png",
+      "seconds": 16.072124504000385,
+      "sha256": "513913cba8946d23618faecad67436adc43b01063356a3000410836f8f1948a7",
+      "bytes": 483485
+    },
+    {
+      "name": "detail-four-voussoirs",
+      "plan_pose": [
+        -6.57,
+        1.67,
+        -4.42,
+        -7.46,
+        1.68,
+        -4.42,
+        48,
+        0
+      ],
+      "image": "e00197-v32-detail-four-voussoirs.png",
+      "seconds": 14.5090880989992,
+      "sha256": "4bc7606e08f4bdc3fa5ca93d5cc79af5e66cee331cce9ce8cbae665521381547",
+      "bytes": 519702
+    },
+    {
+      "name": "detail-petrin-farine",
+      "plan_pose": [
+        -2.67,
+        1.67,
+        -3.2,
+        -4.41,
+        1.02,
+        -3.2,
+        49,
+        0
+      ],
+      "image": "e00197-v32-detail-petrin-farine.png",
+      "seconds": 18.465889265000442,
+      "sha256": "2545675ee557d98b7698ba90c6a0fc2ae9368cdffa74f1bc9ff3c0f7fc3edae1",
+      "bytes": 496256
+    },
+    {
+      "name": "detail-literie-pli",
+      "plan_pose": [
+        -5.62,
+        5.958072558,
+        -1.83,
+        -7.2,
+        5.068072558,
+        -1.45,
+        48,
+        0
+      ],
+      "image": "e00197-v32-detail-literie-pli.png",
+      "seconds": 17.53586653399907,
+      "sha256": "7fb7094a1d7d7a81a9aa0d97a14115e169d148ef7452f173e08cfc2e449f6d2b",
+      "bytes": 473518
+    },
+    {
+      "name": "parents",
+      "plan_pose": [
+        -5.62,
+        5.958072558,
+        -1.83,
+        -7.2,
+        5.368072558,
+        -1.8,
+        73,
+        0
+      ],
+      "image": "e00197-v32-parents.png",
+      "seconds": 16.55438399800005,
+      "sha256": "a4f5713c2f39f7813aab59dd388a7a1501e4da782e3db0b86db07fcbe18c599c",
+      "bytes": 489534
+    },
+    {
+      "name": "enfant",
+      "plan_pose": [
+        -5.6,
+        9.524776397,
+        -1.83,
+        -7.2,
+        8.934776397,
+        -1.8,
+        73,
+        0
+      ],
+      "image": "e00197-v32-enfant.png",
+      "seconds": 16.55985607599905,
+      "sha256": "abf82135905940696855fa4a09a9095216931280662a2efc3be96b55ab0a5a2a",
+      "bytes": 496893
+    },
+    {
+      "name": "invite",
+      "plan_pose": [
+        5.6,
+        9.524776397,
+        -1.83,
+        7.2,
+        8.934776397,
+        -1.8,
+        73,
+        0
+      ],
+      "image": "e00197-v32-invite.png",
+      "seconds": 16.87809228599872,
+      "sha256": "ce6080f384932a1b2c17e2027f0e18ee748795d05b42bf1a6a0efd9c25192505",
+      "bytes": 498361
+    },
+    {
+      "name": "linge-haut",
+      "plan_pose": [
+        7.2,
+        9.524776397,
+        -7.77,
+        7.2,
+        8.554776397,
+        -8.92,
+        73,
+        0
+      ],
+      "image": "e00197-v32-linge-haut.png",
+      "seconds": 17.146135750999747,
+      "sha256": "4504beaf46eacff72cd2333fb9f024e7566fa88de11d7cd425aa11a8e21947cb",
+      "bytes": 441962
+    },
+    {
+      "name": "repas-famille",
+      "plan_pose": [
+        5.4,
+        5.958072558,
+        -2,
+        7.2,
+        5.328072558,
+        -2.0,
+        73,
+        0
+      ],
+      "image": "e00197-v32-repas-famille.png",
+      "seconds": 17.552466719000222,
+      "sha256": "58a42dc409ec27e522b17dd16f222dfcf4e358f4715295597e6a6febd000afcf",
+      "bytes": 469360
+    },
+    {
+      "name": "reserve-haute",
+      "plan_pose": [
+        -7.2,
+        9.524776397,
+        -7.77,
+        -7.2,
+        8.554776397,
+        -8.92,
+        73,
+        0
+      ],
+      "image": "e00197-v32-reserve-haute.png",
+      "seconds": 17.861789850001514,
+      "sha256": "70e55cb6a3b930779657f5dc11d9508195d6a157ad73d9cbc195ed11049efdce",
+      "bytes": 459048
+    }
+  ]
+}

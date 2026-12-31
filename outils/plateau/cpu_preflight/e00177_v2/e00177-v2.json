@@ -1,0 +1,247 @@
+{
+  "tag": "e00177-v2",
+  "plan_id": 100177,
+  "plan_sha256": "46125448fdfa4a26fc327567181b40e0cf9c8359a04d63d5691f4738f74f8cb8",
+  "glb_sha256": "18a0cf0d6e643c71a48c7b566425576b618af4df7356230c88380e12f80e6a04",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 32,
+  "visible_lots": 31,
+  "collider_lots_hidden": 1,
+  "visible_instances": 80,
+  "series_transform_verified": 80,
+  "max_native_transform_error_m": 1.353957258653706e-06,
+  "visible_triangles_instanced": 301192,
+  "setup_s": 1.0828582149988506,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "cape",
+      "plan_pose": [
+        -3.85,
+        1.67,
+        -2.65,
+        -5.22,
+        1.32,
+        -2.65,
+        73,
+        0
+      ],
+      "image": "e00177-v2-cape.png",
+      "seconds": 34.03201596799954,
+      "sha256": "efce6c2c05eedd83f469e8e5e64b2c7f67a485f8a3ca71c8136bfbdef4c53643",
+      "bytes": 481378
+    },
+    {
+      "name": "capuche",
+      "plan_pose": [
+        -7.12,
+        1.67,
+        -2.2,
+        -7.12,
+        1.3,
+        -0.99,
+        73,
+        0
+      ],
+      "image": "e00177-v2-capuche.png",
+      "seconds": 36.06574648399874,
+      "sha256": "b2f2e34720c2babfaadc22b0d4ec1ddf9d880d1c5082319fb2f07e7566a6e3c1",
+      "bytes": 460353
+    },
+    {
+      "name": "detail-cape",
+      "plan_pose": [
+        -3.85,
+        1.67,
+        -2.65,
+        -5.1,
+        1.42,
+        -2.65,
+        45,
+        0
+      ],
+      "image": "e00177-v2-detail-cape.png",
+      "seconds": 33.67641868699866,
+      "sha256": "4e18c2bffcd300d546b2f9d677e331a6416902fafedca8b77ba77b511b222a24",
+      "bytes": 476523
+    },
+    {
+      "name": "detail-bottes",
+      "plan_pose": [
+        -8.25,
+        1.67,
+        -2.25,
+        -9.5,
+        0.5,
+        -1.64,
+        44,
+        0
+      ],
+      "image": "e00177-v2-detail-bottes.png",
+      "seconds": 35.018012563999946,
+      "sha256": "368508a5b455002612296c83ec254de02a37bd5d0806fd8010a705ce075aa8f0",
+      "bytes": 469931
+    },
+    {
+      "name": "detail-besace",
+      "plan_pose": [
+        -8.25,
+        1.67,
+        -2.25,
+        -9.49,
+        1.15,
+        -2.85,
+        45,
+        0
+      ],
+      "image": "e00177-v2-detail-besace.png",
+      "seconds": 32.68180664799911,
+      "sha256": "7e70087777fc8d1ae0ae52802823f63a5656fc25c8177d4e1ebc64517d351157",
+      "bytes": 480845
+    },
+    {
+      "name": "detail-literie",
+      "plan_pose": [
+        -5.5,
+        5.3483203,
+        -1.75,
+        -7.02,
+        4.5083203,
+        -1.75,
+        46,
+        0
+      ],
+      "image": "e00177-v2-detail-literie.png",
+      "seconds": 34.53655320299913,
+      "sha256": "ca1f41a524549fa78d387784dfe5dbf1daf010bca37c89c16faa4bcf0921e0c9",
+      "bytes": 455608
+    },
+    {
+      "name": "detail-reparations",
+      "plan_pose": [
+        7.02,
+        8.533944398,
+        -2.5,
+        7.02,
+        7.873944398,
+        -1.4,
+        46,
+        0
+      ],
+      "image": "e00177-v2-detail-reparations.png",
+      "seconds": 33.631621217999054,
+      "sha256": "3f8dabe69d0b11915b104f3319a89f2e61066d0d8f4a53d58e65e60c74f2c47d",
+      "bytes": 425287
+    },
+    {
+      "name": "reparation",
+      "plan_pose": [
+        7.02,
+        8.533944398,
+        -2.5,
+        7.02,
+        7.903944398,
+        -1.4,
+        73,
+        0
+      ],
+      "image": "e00177-v2-reparation.png",
+      "seconds": 33.273920625000756,
+      "sha256": "f55e24d54cfdb524421ec9f0a9752f19a9664b708ce77f4d4b6d7d45dc38dd80",
+      "bytes": 464069
+    },
+    {
+      "name": "entraide",
+      "plan_pose": [
+        4.8,
+        1.67,
+        -2.68,
+        6.65,
+        1.07,
+        -2.68,
+        73,
+        0
+      ],
+      "image": "e00177-v2-entraide.png",
+      "seconds": 30.9761323849998,
+      "sha256": "cc544dd9e83f260f350c0ee38bda9c2d9498bb9207e148b03487be1ffaf9677f",
+      "bytes": 476904
+    },
+    {
+      "name": "veste",
+      "plan_pose": [
+        -3.85,
+        1.67,
+        -4.08,
+        -5.22,
+        1.32,
+        -4.08,
+        73,
+        0
+      ],
+      "image": "e00177-v2-veste.png",
+      "seconds": 33.97371096700044,
+      "sha256": "331bec368bdce6c1b1642cee3f55d1c60dc20dce1cbecf54b1109c8bb2f538da",
+      "bytes": 477730
+    },
+    {
+      "name": "detail-veste",
+      "plan_pose": [
+        -3.85,
+        1.67,
+        -4.08,
+        -5.05,
+        1.38,
+        -4.08,
+        45,
+        0
+      ],
+      "image": "e00177-v2-detail-veste.png",
+      "seconds": 36.03828365700065,
+      "sha256": "0cf33865e4e54d328648b5495d3dc54cbd22e9977d895449c1156fe31b0f1579",
+      "bytes": 460956
+    },
+    {
+      "name": "detail-carte",
+      "plan_pose": [
+        4.8,
+        1.67,
+        -2.68,
+        6.55,
+        1.02,
+        -2.68,
+        47,
+        0
+      ],
+      "image": "e00177-v2-detail-carte.png",
+      "seconds": 33.69633277200046,
+      "sha256": "d344fd2855ca4fa09ae31be6e2138bfb4c62391fe5ff7fd083d815a364d5696d",
+      "bytes": 465559
+    },
+    {
+      "name": "arrival",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.06,
+        -4.963618234339464,
+        1.5120921493837503,
+        -2.6122121394405244,
+        68.0,
+        0
+      ],
+      "image": "e00177-v2-arrival.png",
+      "seconds": 34.185721910998836,
+      "sha256": "915671493bfd36ae0cf3646fdd88d11b0250e6ef9bf663207419508fac7745f2",
+      "bytes": 479849
+    }
+  ]
+}
