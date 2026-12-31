@@ -1170,6 +1170,20 @@
       "pin": "a3e36ea24bccdd1fb5afb3c776c56fe3ee9419a5",
       "status": "candidate"
     },
+    "e00177": {
+      "history": [
+        {
+          "nonce": "1d04c6baa8cc4ea6a08caccad249416a",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Domicile anciens aventuriers, conservatoire tenues de voyage et salon entraide, snapshot 99c43900/31b538c0",
+          "utc_ns": 1798722048720416500
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00186": {
       "history": [
         {
