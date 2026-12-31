@@ -1,0 +1,5 @@
+# Plateaux et jetons décoratifs – primitive géométrique
+
+Deux primitives métriques indépendantes Blender/moteur : `grille_hexagonale(r,anneaux,jeu)` calcule un motif hexagonal fini et des joints géométriques visibles, rayons et paramètres bornés. `palets_origines(r,h,lobes=3,phase=0,n=48)` produit une forme fermée à quatre anneaux et deux centres, faces orientées, et `ajouter_palet` l'adapte au lot natif. Aucune règle, probabilité, score, mise d'argent ou jeu réel implémenté, aucune reproduction de marque. L'appelant conçoit la silhouette et la composition finales, ne duplique pas mécaniquement des modèles finis.
+
+`python -B test_jeux_plateaux.py` vérifie le compte des cases et espacement analytique, les arêtes orientées de palet et domaines refusés, les signatures distinctes. Benchmark de trois variantes en mémoire. Les tests ne certifient ni rendu artistique ni collision. Contrôler à part les contacts de supports, appuis joueurs et poses caméra; la QA native indépendante demeure obligatoire.

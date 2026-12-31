@@ -1,0 +1,29 @@
+{
+  "scope": "geométries décoratives en mémoire; temps local et non natif",
+  "variants": [
+    {
+      "anneaux": 1,
+      "cases": 7,
+      "points_palet": 194,
+      "faces_palet": 240,
+      "temps_s": 0.00035461600054986775,
+      "sha256": "463ce4f8d26f864d16a241c6395fcc24c950fdbb564feca36335da1c814cf015"
+    },
+    {
+      "anneaux": 3,
+      "cases": 37,
+      "points_palet": 194,
+      "faces_palet": 240,
+      "temps_s": 0.000355447999027092,
+      "sha256": "cc5de831f0860654dbf28958dfbe0abbff95c0798466c497fdd49a1ff766a054"
+    },
+    {
+      "anneaux": 5,
+      "cases": 91,
+      "points_palet": 194,
+      "faces_palet": 240,
+      "temps_s": 0.0005058610004198272,
+      "sha256": "c947f6761fed0f7e68d11eaa8b0d25c66919b0efa50110593af1603947ca5fd8"
+    }
+  ]
+}
