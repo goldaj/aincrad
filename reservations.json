@@ -510,10 +510,18 @@
           "refs_sha256": "30b0c51a0dde4f35f524cc86847e4f3e474e219124709fda947dbcf5d7d6e3ab",
           "source_ref": "refs/heads/dot/interieurs001-artisan-10-e00033",
           "utc_ns": 1798744697876465600
+        },
+        {
+          "nonce": "3653d95c309f4924bb4eae02099b40bb",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "c528503fa3f42fd40f93dbbbf5ecd5154691de3a",
+          "reason": "V4 correction historique appuis confiseries (149 composants, 2656 points), jonction 396 rayons, revues ind\u00e9pendantes num\u00e9riques et CPU favorables; native requise.",
+          "utc_ns": 1798745747961998600
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "68a631650e118650940edd99e39ef3659b771338",
+      "pin": "c528503fa3f42fd40f93dbbbf5ecd5154691de3a",
       "status": "candidate"
     },
     "e00035": {
