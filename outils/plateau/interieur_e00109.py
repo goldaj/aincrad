@@ -391,9 +391,25 @@ def fauteuil_niche(m):
     m.taille_douce((0,.94,-.34),(.88,.52,.22),RUST,ÉTOFFE,coupe=.08)
     for x in (-.49,.49):m.courbe([(x,.47,.35),(x,.82,.22),(x,.89,-.30)],.072,OAK,BOIS,8)
 
+
+def signal_depart(m):
+    # Petit banc d'arrivée muni de bottes, sac à rabat et manteau roulé;
+    # le rack principal de l'autre pièce garde son propre usage.
+    for x in (-.48,.48):
+        m.taille_douce((x,.20,0),(.15,.40,.48),DARK,BOIS,coupe=.035)
+    m.taille_douce((0,.48,0),(1.22,.16,.64),OAK,BOIS,coupe=.047)
+    bottes(m,-.30,.56,.05,RUST)
+    m.taille_douce((.34,.83,.03),(.50,.54,.33),MOSS,ÉTOFFE,coupe=.063)
+    m.taille_douce((.34,1.02,.18),(.48,.16,.11),BLUE,ÉTOFFE,coupe=.034)
+    for x in (.20,.48):
+        m.courbe([(x,.66,.23),(x,1.03,.22),(x,1.08,.04)],.025,LINEN,ÉTOFFE,8)
+    m.fut((-.03,.63,-.17),(.40,.63,-.17),.10,.10,LINEN,ÉTOFFE,18)
+    m.fut((.06,.63,-.17),(.095,.63,-.17),.103,.103,BLUE,ÉTOFFE,18)
+
 def ameu(d):
     # Les appuis sont dérivés à la volée des sommets réellement sculptés.
     for spec in [
+      ("SignalDepart109",signal_depart,1.55,-3.75,0,0),
       ("BottesCite109",rack_bottes,-6.9,-1.27,0,0),("PortiqueCite109",manteaux,-8.65,-4.07,0,pi/2),
       ("BancPrepa109",banc_prepa,-5.75,-3.42,0,0),("Lavage109",bassin,-5.85,-8.70,0,0),
       ("Rouleaux109",baluchons,-9.05,-9.03,0,0),("Tonnelets109",tonnelets,-8.9,-7.0,0,0),
@@ -422,11 +438,11 @@ def ameu(d):
 
 def construire(cle=CLE):
     d=Interieur(ID,"Foyer des chemins de traverse","Porte du foyer",SEUIL,DEHORS,ambiance="boutique",recul=2.0)
-    d.plan.update(superpose=True,court="Foyer partagé",largeur_entree=1.20,largeur_sortie=1.20,portee=3.2,accueil=1.7,
+    d.plan.update(superpose=True,court="Foyer partagé",largeur_entree=1.20,largeur_sortie=1.20,portee=3.2,accueil=1.7,orientation_accueil=-0.803293,regard=-0.22066,
                   eclairage={"fond":"aeb5a5","ambiant":"e2c9a6","energie":.26,"brume":"b9bca9","densite":.002,"lueur":.32})
     architecture(d);ameu(d)
     entries=[
-      ("Vestibule","entree",0,-1.70,0,(-5.75,.82,-3.42)),("Équipement","bottes",-5.30,-1.35,0,(-6.90,.88,-1.27)),
+      ("Vestibule","entree",0,-1.70,0,(1.895933,1.079041,-3.529263)),("Équipement","bottes",-5.30,-1.35,0,(-6.90,.88,-1.27)),
       ("Préparation","prepa",-4.15,-3.42,0,(-5.75,.82,-3.42)),("Lavage","lavage",-5.85,-7.40,0,(-5.85,1.0,-8.70)),
       ("Roulés","roules",-7.7,-9.03,0,(-9.05,.82,-9.03)),("Repas","repas",5.2,-3.30,0,(6.83,1.0,-3.30)),
       ("Cuisine partagée","cuisine",-6.5,-3.53,H,(-8.1,H+1,-2.38)),("Pupitre de route","route",-7.85,-7.0,H,(-7.85,H+1,-8.47)),
