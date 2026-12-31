@@ -1,0 +1,19 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00167-v21",
+      "id": 100167,
+      "commit": "6a0ad0f29dddd143b9373d21fdd9ee8dc60358af",
+      "glb": "e00167-v21/e00167.glb",
+      "plan": "e00167-v21/e00167.json",
+      "glb_sha256": "f9c0da25de741fbdd8659e95f4d18e320b45411dc1cf0d807df1c9545c222b05",
+      "plan_sha256": "55a1241ce78d60f25601650a0568673efae23f2375aab15bbe893c78ec2c56b4",
+      "views": {
+        "detail-lit": "detail-lit",
+        "parents": "parents",
+        "enfant": "enfant"
+      }
+    }
+  ]
+}

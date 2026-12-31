@@ -1,0 +1,20 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "r0003-aaa",
+      "id": 200003,
+      "commit": "90e1691e68a711e1f5b5bc199c03af6903e99e5a",
+      "glb": "r0003-aaa/r0003.glb",
+      "plan": "r0003-aaa/r0003.json",
+      "glb_sha256": "5145c9e6cc83fb9d0b8bac3790507c29e2d5d19a2fac21f291ee1e963a497713",
+      "plan_sha256": "3051597d0437370472ff76b05a7578403873b0a4d9482056165610cab2cf9168",
+      "views": {
+        "scene": "scene",
+        "personnage_detail": "personnage_detail",
+        "renard_detail": "renard_detail",
+        "oiseau_detail": "oiseau_detail"
+      }
+    }
+  ]
+}

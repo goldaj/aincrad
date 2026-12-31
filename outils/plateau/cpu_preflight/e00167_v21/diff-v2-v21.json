@@ -1,0 +1,82 @@
+{
+  "v2_sha256": "93e1ae9ec8187aea1bb5f5c7c84e551409ec41b0eae0f24eda7ddd6171d73707",
+  "v21_sha256": "f9c0da25de741fbdd8659e95f4d18e320b45411dc1cf0d807df1c9545c222b05",
+  "plan_sha256_unchanged": "55a1241ce78d60f25601650a0568673efae23f2375aab15bbe893c78ec2c56b4",
+  "mesh_count": 30,
+  "unchanged_meshes": [
+    "Appuis_0",
+    "BalustresMemoiresTenons_0",
+    "BancCoffretsCollection_0",
+    "BancCoussinsSouvenirs_0",
+    "Boiseries_0",
+    "BuffetsMemoiresJointifs_0",
+    "CadresPlacagesDivers_0",
+    "Degres_0",
+    "EtabliPlacagesPresse_0",
+    "PanneauxMemoiresVollee_0",
+    "Pans_0",
+    "RayonPlacagesRangements_0",
+    "SecretaireSouvenirs_0",
+    "SerieCoffretMemoireOcto0_0",
+    "SerieCoffretMemoireOcto1_0",
+    "SerieCoffretMemoireOuverte0_0",
+    "SerieCoffretMemoireRect0_0",
+    "SerieCoffretMemoireRect1_0",
+    "SerieCroiseeAvant0Clos_0",
+    "SerieCroiseeAvant0Jour_0",
+    "SerieCroiseeAvant0Journu_0",
+    "SerieCroiseeAvant1Journu_0",
+    "SerieCroiseePignon0Journu_0",
+    "SerieCroiseePignon1Journu_0",
+    "Solives_0",
+    "Sols_0",
+    "Suspensions_0",
+    "TableFamilleSouvenirs_0",
+    "TapisMemoiresChevron_0"
+  ],
+  "changes": [
+    {
+      "mesh": "LitsSouvenirsChevets_0",
+      "attributes": [
+        {
+          "attr": "POSITION",
+          "old": [
+            33472,
+            3
+          ],
+          "new": [
+            33472,
+            3
+          ],
+          "max_abs": 0.2542400360107422
+        },
+        {
+          "attr": "NORMAL",
+          "old": [
+            33472,
+            3
+          ],
+          "new": [
+            33472,
+            3
+          ],
+          "max_abs": 0.9223266243934631
+        },
+        {
+          "attr": "TEXCOORD_0",
+          "old": [
+            33472,
+            2
+          ],
+          "new": [
+            33472,
+            2
+          ],
+          "max_abs": 0.1955692172050476
+        }
+      ]
+    }
+  ],
+  "materials_json_equal": true,
+  "nodes_json_equal": true
+}

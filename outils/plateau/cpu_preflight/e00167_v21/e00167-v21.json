@@ -1,0 +1,77 @@
+{
+  "tag": "e00167-v21",
+  "plan_id": 100167,
+  "plan_sha256": "55a1241ce78d60f25601650a0568673efae23f2375aab15bbe893c78ec2c56b4",
+  "glb_sha256": "f9c0da25de741fbdd8659e95f4d18e320b45411dc1cf0d807df1c9545c222b05",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 62,
+  "series_transform_verified": 62,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 132954,
+  "setup_s": 0.8669080290001148,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -4.62,
+        5.764300565,
+        -2.15,
+        -6.25,
+        4.9143005650000005,
+        -2.15,
+        48,
+        0
+      ],
+      "image": "e00167-v21-detail-lit.png",
+      "seconds": 33.33466895099991,
+      "sha256": "b8da34024c6232b187a2d8e711c12dbaff30646d67715aab2cf95419aefeec89",
+      "bytes": 442832
+    },
+    {
+      "name": "parents",
+      "plan_pose": [
+        -4.62,
+        5.764300565,
+        -2.15,
+        -6.25,
+        4.9943005650000005,
+        -2.15,
+        73,
+        0
+      ],
+      "image": "e00167-v21-parents.png",
+      "seconds": 31.015512906000367,
+      "sha256": "c1d521334e5fbf40a1e43e8426176abba24992a87ccbea3fd10afeebeae13172",
+      "bytes": 460664
+    },
+    {
+      "name": "enfant",
+      "plan_pose": [
+        4.85,
+        5.764300565,
+        -2.1,
+        6.35,
+        4.9943005650000005,
+        -2.1,
+        73,
+        0
+      ],
+      "image": "e00167-v21-enfant.png",
+      "seconds": 30.887197003999972,
+      "sha256": "4b041b0c41263902fdf4f6d8333c9584640a0c3b067edff4dcd8a629e1cb28af",
+      "bytes": 476867
+    }
+  ]
+}

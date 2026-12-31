@@ -1,0 +1,1741 @@
+{
+  "device": "headless physics only",
+  "engine": {
+    "build": "official",
+    "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+    "hex": 264192,
+    "major": 4,
+    "minor": 8,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.8-stable (official)",
+    "timestamp": 0
+  },
+  "glb_sha256": "631ebb42e33f0eb23b8dc68d4162a1691571b88d0a455205f58e9a182a68cf17",
+  "instances": 37,
+  "lots": 24,
+  "plan_sha256": "50bd5d39db355606729245065675a0a035c6afb147c1367ef00a7583cca9f9be",
+  "triangles": 134614,
+  "views": [
+    {
+      "name": "detail-cadran",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -2.3,
+        4.44,
+        1.69,
+        -1.8,
+        45.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.85515522956848,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.17392563819885,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.30267786979675,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.42681097984314,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.58293390274048,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.15847563743591,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.13555812835693,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.21904957294464,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.38200235366821,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.58825302124023,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.14146089553833,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.12421214580536,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.2059770822525,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.37001407146454,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.56537580490112,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.16788697242737,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.04825127124786,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.14639627933502,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.36073911190033,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.59452199935913,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.23676514625549,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.14012694358826,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.24721896648407,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.79501509666443,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.67435765266418,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pendules",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -2.3,
+        4.7,
+        1.36,
+        -2.65,
+        70.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 3.31983852386475,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.21328854560852,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.50608801841736,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.75593388080597,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.72907662391663,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.83128666877747,
+          "mesh": "ConsoleHorlogesMoulures_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.99600899219513,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.2659900188446,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.79291021823883,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.67248642444611,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.56704044342041,
+          "mesh": "SerieHorlogePortative1_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.49315786361694,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.10229825973511,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.1798654794693,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.28091907501221,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.80867385864258,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.41797697544098,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.20371079444885,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.15298652648926,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.25783884525299,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.72837853431702,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.40611612796783,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.29764175415039,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.07862901687622,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.18577778339386,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -2.2,
+        5.647914305,
+        -2.12,
+        -3.85,
+        4.837914305,
+        -2.1,
+        50.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.45018970966339,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.20587313175201,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.17559742927551,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.24744129180908,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.45018982887268,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.26738595962524,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.49362087249756,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.45068514347076,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.46140110492706,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.33499622344971,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.31641340255737,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.02530956268311,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.95629870891571,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.02617526054382,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 4.09447240829468,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.46300482749939,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.34836745262146,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.61652112007141,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.74646329879761,
+          "mesh": "LitHorlogerTournes_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.72683548927307,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.57818341255188,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.32313537597656,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.29650187492371,
+          "mesh": "SerieCroiseePignon1Journu_0__2",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.43891835212708,
+          "mesh": "SerieCroiseePignon1Journu_0__2",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.69414472579956,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.24,
+        5.647914305,
+        -2.15,
+        3.43,
+        4.857914305,
+        -2.15,
+        47.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.42935609817505,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.09335112571716,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.09775161743164,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.09335112571716,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.8043133020401,
+          "mesh": "BancHeuresFuseaux_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.86432826519012,
+          "mesh": "BancHeuresFuseaux_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.22680759429932,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.02607846260071,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.27013289928436,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.84510910511017,
+          "mesh": "BancHeuresFuseaux_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.20026731491089,
+          "mesh": "BancHeuresFuseaux_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.58121252059937,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.47358286380768,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.58121252059937,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.20026731491089,
+          "mesh": "BancHeuresFuseaux_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.89249134063721,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.47495126724243,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.0179648399353,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.47495126724243,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.63813185691833,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.71303462982178,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.33048939704895,
+          "mesh": "SerieCroiseePignon1Journu_0__1",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.1969518661499,
+          "mesh": "SerieCroiseePignon1Journu_0__1",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.34013319015503,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.7130343914032,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "linge",
+      "plan_pose": [
+        3.41,
+        5.647914305,
+        -5.14,
+        4.6,
+        4.877914305,
+        -5.14,
+        71.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.50667643547058,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.05519509315491,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.88076913356781,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.05519461631775,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.506676197052,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.09933614730835,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.44405055046082,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.29788708686829,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.44405055046082,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.09933614730835,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.17871594429016,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.4076976776123,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.25543105602264,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.4076976776123,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.17871594429016,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.82718825340271,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.25163531303406,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.02373003959656,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.25163531303406,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.02370262145996,
+          "mesh": "SerieCroiseePignon1Journu_0__1",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.58363628387451,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.11829328536987,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.93851244449615,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.9836767911911,
+          "mesh": "CartouchesHorlogerPendules_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.49827098846436,
+          "mesh": "SerieCroiseePignon1Journu_0__1",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.97,
+        5.647914305,
+        -6.34,
+        0.0,
+        5.127914305,
+        -3.0,
+        73.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 3.80143070220947,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.09311056137085,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.81770920753479,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.09311008453369,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.80143094062805,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.883455991745,
+          "mesh": "TableHorlogerMaison_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.19338321685791,
+          "mesh": "BancHeuresFuseaux_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 4.41771268844604,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 4.84152269363403,
+          "mesh": "TapisHeuresTissage_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 6.27612400054932,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 6.30495500564575,
+          "mesh": "SerieCroiseeAvant1Journu_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 6.65612077713013,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 9.23004722595215,
+          "mesh": "SerieCroiseeAvant1Clos_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 7.72761201858521,
+          "mesh": "CommodeHeuresLinge_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 9.53428363800049,
+          "mesh": "SerieCroiseePignon1Journu_0__3",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 6.21515512466431,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 6.7575740814209,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 5.16131734848022,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 7.54667234420776,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 9.38039970397949,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.7402822971344,
+          "mesh": "Solives_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.28083038330078,
+          "mesh": "Solives_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.98871517181396,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.2808301448822,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.03213834762573,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-cadran-face-premier",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -1.8,
+        4.44,
+        1.55,
+        -1.8,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.45812487602234,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.28632414340973,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.34985935688019,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.28632462024689,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.45812487602234,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.07631278038025,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.2070038318634,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.11963701248169,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.14960920810699,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.27684879302979,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.50311875343323,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.16909801959991,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.05131423473358,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.16909801959991,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.34502077102661,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.4830105304718,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.16270804405212,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.09788060188293,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.16270804405212,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.32618260383606,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.51280641555786,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.09181880950928,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.04978096485138,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.09181880950928,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.35409641265869,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-cadran-face-second",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -3.25,
+        4.44,
+        1.55,
+        -3.25,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.86388301849365,
+          "mesh": "ConsoleHorlogesMoulures_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.18417537212372,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.34985935688019,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.18417537212372,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.97370147705078,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.27684879302979,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.12223863601685,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.12900602817535,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.12223088741302,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.91515576839447,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.34502100944519,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.0902681350708,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.05131375789642,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.09026908874512,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.3969395160675,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.32618260383606,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.08878672122955,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.07850587368011,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.088747382164,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.42212867736816,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.35409641265869,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.07584059238434,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.04978096485138,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.07584059238434,
+          "mesh": "HorlogesDomestiquesBoitiers_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.49617218971252,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    }
+  ]
+}

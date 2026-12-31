@@ -1,0 +1,2 @@
+# E167 V2.1 : prévol CPU exact
+V1→V2 : presse vis/leviers, ferrures, repas enrichis. V2→V2.1 29/30 meshes accessors identiques, unique lot LitsSouvenirsChevets_0 modifié POSITION/NORMAL/TEXCOORD_0; indices UV2 couleurs conservés. Comparaison non-lit V2 reste valide pour géométrie seule, pas une certification de V2.1. Trois vues V2.1 lit/parents/enfant : contour dégagé des poteaux, oreillers arrondis, chambre enfant distincte. Natif nécessaire pour shaders/ombres et verdict qualité.

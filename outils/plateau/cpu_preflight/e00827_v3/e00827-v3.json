@@ -1,0 +1,162 @@
+{
+  "tag": "e00827-v3",
+  "plan_id": 100827,
+  "plan_sha256": "50bd5d39db355606729245065675a0a035c6afb147c1367ef00a7583cca9f9be",
+  "glb_sha256": "631ebb42e33f0eb23b8dc68d4162a1691571b88d0a455205f58e9a182a68cf17",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 37,
+  "series_transform_verified": 37,
+  "max_native_transform_error_m": 1.1680077279964342e-06,
+  "visible_triangles_instanced": 134614,
+  "setup_s": 0.7510881779999181,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-cadran",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -2.3,
+        4.44,
+        1.69,
+        -1.8,
+        45,
+        0
+      ],
+      "image": "e00827-v3-detail-cadran.png",
+      "seconds": 13.848122323001007,
+      "sha256": "9e821eed14d7f06163ddf44f94f0fb71133c7320a25313bf1b2859c4161f94f9",
+      "bytes": 432288
+    },
+    {
+      "name": "pendules",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -2.3,
+        4.7,
+        1.36,
+        -2.65,
+        70,
+        0
+      ],
+      "image": "e00827-v3-pendules.png",
+      "seconds": 14.05459606399927,
+      "sha256": "15542c7184ab242fdf709ea0c4c5f35ec0021b25071eca1bef44c14197624a25",
+      "bytes": 453778
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -2.2,
+        5.6479143050000005,
+        -2.12,
+        -3.85,
+        4.837914305,
+        -2.1,
+        50,
+        0
+      ],
+      "image": "e00827-v3-detail-lit.png",
+      "seconds": 16.874919556999885,
+      "sha256": "9da9fdc329a9f7857eaf92c214b914561268f7fb3acb0ebe1a73344e1ef4f0c8",
+      "bytes": 452014
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.24,
+        5.6479143050000005,
+        -2.15,
+        3.43,
+        4.857914305,
+        -2.15,
+        47,
+        0
+      ],
+      "image": "e00827-v3-detail-repas.png",
+      "seconds": 17.389387338000233,
+      "sha256": "ae2111a033ba333e232848e59cbb2db420c48d19861f0a19de5ce44dc2497830",
+      "bytes": 468681
+    },
+    {
+      "name": "linge",
+      "plan_pose": [
+        3.41,
+        5.6479143050000005,
+        -5.14,
+        4.6,
+        4.877914305,
+        -5.14,
+        71,
+        0
+      ],
+      "image": "e00827-v3-linge.png",
+      "seconds": 14.761673176999466,
+      "sha256": "9a2674f1544a003263eeb6d59dae552a1f463204041a7e80f91f091ef2c5459f",
+      "bytes": 441480
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.97,
+        5.6479143050000005,
+        -6.34,
+        0,
+        5.127914305,
+        -3.0,
+        73,
+        0
+      ],
+      "image": "e00827-v3-galerie.png",
+      "seconds": 15.004597781000484,
+      "sha256": "0de198e9a98779b7f463cf36f8a5fdf35c98e426563e9cf8b0a2521d37057387",
+      "bytes": 486200
+    },
+    {
+      "name": "detail-cadran-face-premier",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -1.8,
+        4.44,
+        1.55,
+        -1.8,
+        46,
+        0
+      ],
+      "image": "e00827-v3-detail-cadran-face-premier.png",
+      "seconds": 14.681783349000398,
+      "sha256": "77b8fb15766df40242ee4b28410c3fea332715c4ad18cb40140202bf232e3d3b",
+      "bytes": 429777
+    },
+    {
+      "name": "detail-cadran-face-second",
+      "plan_pose": [
+        3.35,
+        1.67,
+        -3.25,
+        4.44,
+        1.55,
+        -3.25,
+        46,
+        0
+      ],
+      "image": "e00827-v3-detail-cadran-face-second.png",
+      "seconds": 14.84670175500105,
+      "sha256": "b446426e894cbccf2bacfd5d8129c7e43e0d1108595f698b33ac8efe25b33bfe",
+      "bytes": 453487
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00827-v3",
+      "id": 100827,
+      "commit": "d479d7ed058bb71293c1109baa0165fd6e8839db",
+      "glb": "e00827-v3/e00827.glb",
+      "plan": "e00827-v3/e00827.json",
+      "glb_sha256": "631ebb42e33f0eb23b8dc68d4162a1691571b88d0a455205f58e9a182a68cf17",
+      "plan_sha256": "50bd5d39db355606729245065675a0a035c6afb147c1367ef00a7583cca9f9be",
+      "views": {
+        "detail-cadran": "detail-cadran",
+        "pendules": "pendules",
+        "detail-lit": "detail-lit",
+        "detail-repas": "detail-repas",
+        "linge": "linge",
+        "galerie": "galerie",
+        "detail-cadran-face-premier": "detail-cadran-face-premier",
+        "detail-cadran-face-second": "detail-cadran-face-second"
+      }
+    }
+  ]
+}

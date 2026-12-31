@@ -1,0 +1,94 @@
+{
+  "tag": "r0003-aaa",
+  "plan_id": 200003,
+  "plan_sha256": "3051597d0437370472ff76b05a7578403873b0a4d9482056165610cab2cf9168",
+  "glb_sha256": "5145c9e6cc83fb9d0b8bac3790507c29e2d5d19a2fac21f291ee1e963a497713",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 3,
+  "seed": 42,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 55,
+  "series_transform_verified": 55,
+  "max_native_transform_error_m": 1.3486991523486091e-06,
+  "visible_triangles_instanced": 338221,
+  "setup_s": 1.1842236520005827,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "scene",
+      "plan_pose": [
+        -5.2,
+        1.67,
+        -3.7,
+        -5.2,
+        2.01,
+        -8.6,
+        66,
+        0
+      ],
+      "image": "r0003-aaa-scene.png",
+      "seconds": 24.175181423999675,
+      "sha256": "489526ed45790bfe4925dbd68b569b435febaf49a58c3a4830f79c3ec4d474a8",
+      "bytes": 526251
+    },
+    {
+      "name": "personnage_detail",
+      "plan_pose": [
+        -5.2,
+        1.67,
+        -6.82,
+        -6.32,
+        1.75,
+        -8.47,
+        41,
+        0
+      ],
+      "image": "r0003-aaa-personnage_detail.png",
+      "seconds": 25.170777418001308,
+      "sha256": "796f61b80544f06600c3428fc56a205094736bf4424878c82b2ad948721f6469",
+      "bytes": 519927
+    },
+    {
+      "name": "renard_detail",
+      "plan_pose": [
+        -5.2,
+        1.67,
+        -6.82,
+        -5.2,
+        1.7,
+        -8.47,
+        38,
+        0
+      ],
+      "image": "r0003-aaa-renard_detail.png",
+      "seconds": 25.375722484999642,
+      "sha256": "393a018b485d743bcd758a1f3655e66b82a4140265485f7cc86b80ccb3de94d2",
+      "bytes": 524869
+    },
+    {
+      "name": "oiseau_detail",
+      "plan_pose": [
+        -5.2,
+        1.67,
+        -6.82,
+        -4.1,
+        1.79,
+        -8.47,
+        40,
+        0
+      ],
+      "image": "r0003-aaa-oiseau_detail.png",
+      "seconds": 24.10164392600018,
+      "sha256": "cb85f43587730e0a061653a3567c625e336d9065bfe16bf2adc338b27dcb49ba",
+      "bytes": 514228
+    }
+  ]
+}

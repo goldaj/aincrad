@@ -1,0 +1,60 @@
+{
+  "tag": "e00827-v2-extra",
+  "plan_id": 100827,
+  "plan_sha256": "19a7a8728954af4b23a41c62eadff21823db8b37b400b2955b397512d0860479",
+  "glb_sha256": "478c919200baf0f49c1b62361b28c23b37ba038a58f6384032a8ef5b9b8efc48",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 37,
+  "series_transform_verified": 37,
+  "max_native_transform_error_m": 1.1680077279964342e-06,
+  "visible_triangles_instanced": 123458,
+  "setup_s": 0.6713080819990864,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "linge",
+      "plan_pose": [
+        3.41,
+        5.6479143050000005,
+        -5.14,
+        4.6,
+        4.877914305,
+        -5.14,
+        71,
+        0
+      ],
+      "image": "e00827-v2-extra-linge.png",
+      "seconds": 28.54016136700011,
+      "sha256": "51c21cd4871dff322056dac566b046af0470829bbb776d77954fcce01cb7fec9",
+      "bytes": 440095
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.97,
+        5.6479143050000005,
+        -6.34,
+        0,
+        5.127914305,
+        -3.0,
+        73,
+        0
+      ],
+      "image": "e00827-v2-extra-galerie.png",
+      "seconds": 33.9848217130002,
+      "sha256": "bc24c2439d386e86731356f1f29227263646459a2884854ef213e6fde93741f3",
+      "bytes": 486046
+    }
+  ]
+}
