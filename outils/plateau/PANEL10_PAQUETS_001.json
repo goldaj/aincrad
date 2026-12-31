@@ -1,0 +1,174 @@
+{
+  "format": "aincrad.panel_pck_reel/1",
+  "statut": "10 montages réels; aucune validation de gameplay",
+  "manifest": {
+    "format": "aincrad.paquets_interieurs/1",
+    "moteur_hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+    "lieux": {
+      "e00003": {
+        "id": 100003,
+        "fichier": "e00003.pck",
+        "plan_sha256": "d20a0b061e4052ec564a6099bf16b7197b6d94ac6b60944ee9e3de0fe2ecda0c",
+        "octets": 3143128,
+        "sha256": "122bf74009ba8cf7eeceef986b0da17522fe713480f0e2a5d9b2a5339a29b949"
+      },
+      "e00002": {
+        "id": 100002,
+        "fichier": "e00002.pck",
+        "plan_sha256": "ac0d3a60233b846cc12e94c2509eb0813775fea41726f4c0edf786ec13fbf552",
+        "octets": 5922840,
+        "sha256": "e7476c72d73786cadcca32c6c663d24c5fa7c364ac35f525553c4a57c1e5ef61"
+      },
+      "e00004": {
+        "id": 100004,
+        "fichier": "e00004.pck",
+        "plan_sha256": "2dbbc8cc2b2c3a1bc8c913bbca53d2d72352d0bec47bf7f9e16abb01eed3d1ed",
+        "octets": 2866040,
+        "sha256": "6b639bda346e5d475784ed7869d76722d5d5c6c15648a457c09649ecbce32aca"
+      },
+      "e00015": {
+        "id": 100015,
+        "fichier": "e00015.pck",
+        "plan_sha256": "89bd361cee06789a41837cfb2221923a1ce7350e2ee7a23b903ee0aef9273930",
+        "octets": 6235800,
+        "sha256": "743621da98d91ec49cd4d2206c5272edaa235ab9b213ca013c7d379e2b7e2358"
+      },
+      "e00023": {
+        "id": 100023,
+        "fichier": "e00023.pck",
+        "plan_sha256": "876e7e77fbe376e2a3a17364f5719e7c283d7b4fa3987724c462b8e2b356ca5e",
+        "octets": 1392824,
+        "sha256": "b4015ba8421e28e0cd6c30e093d2bc78ea8414567e8b842c7d4f41730234efdb"
+      },
+      "e00025": {
+        "id": 100025,
+        "fichier": "e00025.pck",
+        "plan_sha256": "34908daa44d9f11203beec0d922a3d0194f4d7a4e95e982e0f9f0dd50d3d60f8",
+        "octets": 2083352,
+        "sha256": "300a6f4930a968d68fa69f2bb66c13a56455c7317bdac07a457753d1994b5dce"
+      },
+      "e00026": {
+        "id": 100026,
+        "fichier": "e00026.pck",
+        "plan_sha256": "5704677023cfb8d8ecba22ff8a945290c892023621723b36e26250ade341b32a",
+        "octets": 2821464,
+        "sha256": "51ee7187e12671af95ac14eda6bf2a8013890b874fd4a9def969b48c35973815"
+      },
+      "e00024": {
+        "id": 100024,
+        "fichier": "e00024.pck",
+        "plan_sha256": "ade76cb0dfca8de73f7f6d7798fdb7791e3c5d6b096f7972a741755807cbd61c",
+        "octets": 7174072,
+        "sha256": "27e1224c29ce905826d664327339208db886fcd925b4de11006150172b39a88c"
+      },
+      "e00018": {
+        "id": 100018,
+        "fichier": "e00018.pck",
+        "plan_sha256": "e2184c6521101cfe1067be1cde6be7ae1650fea7bf679481f49579c5ab8a56cd",
+        "octets": 3254680,
+        "sha256": "74326270bae39eda07fc25f2513a51520a8ee4ef64cf4ffe4e167720347b786d"
+      },
+      "e00021": {
+        "id": 100021,
+        "fichier": "e00021.pck",
+        "plan_sha256": "dbad16afef3b7f57aa352801c6e3ad1c057593b906118872e8d4e3884b0be97f",
+        "octets": 4952312,
+        "sha256": "e7417615475e15718db5f0288632b48104c2e3a57549623062e51e990342c446"
+      }
+    }
+  },
+  "provenance": {
+    "e00023": {
+      "commit": "f780c53e48e1253fb281a4ff85e7300a0aa0d24e",
+      "glb": {
+        "octets": 5326392,
+        "sha256": "5b382033c15fe4eb410a49b38132c828e57569e25ab1bfd7f317b5808da69ddf"
+      },
+      "plan": {
+        "octets": 20040,
+        "sha256": "876e7e77fbe376e2a3a17364f5719e7c283d7b4fa3987724c462b8e2b356ca5e"
+      },
+      "statut": "candidat; montage uniquement"
+    },
+    "e00025": {
+      "commit": "32f032706af45a88dbce37c6233251c43fca0e93",
+      "glb": {
+        "octets": 7419504,
+        "sha256": "4a4cb89f06533a349157352b3cbc48e6cc51eebc7ca9201265054ca80c9b60bc"
+      },
+      "plan": {
+        "octets": 21593,
+        "sha256": "34908daa44d9f11203beec0d922a3d0194f4d7a4e95e982e0f9f0dd50d3d60f8"
+      },
+      "statut": "candidat; montage uniquement"
+    },
+    "e00026": {
+      "commit": "0d3935d05ef7188e93249143cc2c99cdbda4250d",
+      "glb": {
+        "octets": 10612548,
+        "sha256": "a09a82e10f634c40cf66486ad771a9afb2321e0b8e45c3f84f8d05d0660855ca"
+      },
+      "plan": {
+        "octets": 11991,
+        "sha256": "5704677023cfb8d8ecba22ff8a945290c892023621723b36e26250ade341b32a"
+      },
+      "statut": "candidat; montage uniquement"
+    },
+    "e00024": {
+      "commit": "c284397f",
+      "glb": {
+        "octets": 23599044,
+        "sha256": "c5de7ab480d306c7516afeaca2fde898b693d76b04ae2e905c03afee63fd9330"
+      },
+      "plan": {
+        "octets": 9453,
+        "sha256": "ade76cb0dfca8de73f7f6d7798fdb7791e3c5d6b096f7972a741755807cbd61c"
+      },
+      "statut": "candidat; montage uniquement"
+    },
+    "e00018": {
+      "commit": "cbe6baedceeb2f106d1ad23f9edc178154cc3d7a",
+      "glb": {
+        "octets": 12101504,
+        "sha256": "03a1671469b5593e2424707b2acc676f5090997122f44817baf592e72233249b"
+      },
+      "plan": {
+        "octets": 22535,
+        "sha256": "e2184c6521101cfe1067be1cde6be7ae1650fea7bf679481f49579c5ab8a56cd"
+      },
+      "statut": "candidat; montage uniquement"
+    },
+    "e00021": {
+      "commit": "b35224c02b3d74fc997a9156fdcb5524aef69a6c",
+      "glb": {
+        "octets": 16582468,
+        "sha256": "d36da385bc79a63b62d1d8a635515e304e2fb2cc1f75841717eae8e9a4c97370"
+      },
+      "plan": {
+        "octets": 11684,
+        "sha256": "dbad16afef3b7f57aa352801c6e3ad1c057593b906118872e8d4e3884b0be97f"
+      },
+      "statut": "candidat; montage uniquement"
+    },
+    "e00003": {
+      "pack_reutilise": true,
+      "plan_sha256": "d20a0b061e4052ec564a6099bf16b7197b6d94ac6b60944ee9e3de0fe2ecda0c",
+      "statut": "montage uniquement; résultats gameplay distincts antérieurs"
+    },
+    "e00002": {
+      "pack_reutilise": true,
+      "plan_sha256": "ac0d3a60233b846cc12e94c2509eb0813775fea41726f4c0edf786ec13fbf552",
+      "statut": "montage uniquement; résultats gameplay distincts antérieurs"
+    },
+    "e00004": {
+      "pack_reutilise": true,
+      "plan_sha256": "2dbbc8cc2b2c3a1bc8c913bbca53d2d72352d0bec47bf7f9e16abb01eed3d1ed",
+      "statut": "montage uniquement; résultats gameplay distincts antérieurs"
+    },
+    "e00015": {
+      "pack_reutilise": true,
+      "plan_sha256": "89bd361cee06789a41837cfb2221923a1ce7350e2ee7a23b903ee0aef9273930",
+      "statut": "montage uniquement; résultats gameplay distincts antérieurs"
+    }
+  }
+}
