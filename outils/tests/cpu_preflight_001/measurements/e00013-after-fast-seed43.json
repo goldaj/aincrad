@@ -1,0 +1,41 @@
+{
+  "tag": "e00013-after-fast-seed43",
+  "plan_id": 100013,
+  "plan_sha256": "cb05136a903195ebce1e4e5ead4d0aeec8a992629ac08ae8fb962a75bcb4c43d",
+  "glb_sha256": "c61b39c60c54041e4658a7bd1c4730d62412d3ad731afe3b8b13ed7f6cdfce9f",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 6,
+  "seed": 43,
+  "lots": 43,
+  "visible_lots": 42,
+  "collider_lots_hidden": 1,
+  "visible_instances": 83,
+  "visible_triangles_instanced": 175170,
+  "setup_s": 0.6167636329998913,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.04,
+        -4.970395992293133,
+        1.5120921493837503,
+        -2.5274504108204825,
+        68,
+        0
+      ],
+      "image": "e00013-after-fast-seed43-arrivee_reconstruite.png",
+      "seconds": 1.972614775000011,
+      "sha256": "bd0f2cb79b0a635493ac1fd6b07c90743f432955d72c17b7e917a6a4e837baeb",
+      "bytes": 306820
+    }
+  ]
+}

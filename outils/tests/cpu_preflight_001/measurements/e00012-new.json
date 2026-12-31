@@ -1,0 +1,74 @@
+{
+  "tag": "e00012-new",
+  "plan_id": 100012,
+  "plan_sha256": "b4e3a72c1e1aee5362503b4e873d972af28187fbc0dd134fb61d143a9eda416f",
+  "glb_sha256": "421f5b5b776fa13eefbcaed46fc8ba5ff461e1a07dac9caef2df816a5385c02b",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 6,
+  "lots": 75,
+  "visible_lots": 74,
+  "collider_lots_hidden": 1,
+  "visible_instances": 74,
+  "visible_triangles_instanced": 159754,
+  "setup_s": 0.712726678999843,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "entree",
+      "plan_pose": [
+        0,
+        1.66,
+        -0.91,
+        1.3,
+        1.52,
+        -5.75,
+        65,
+        0
+      ],
+      "image": "e00012-new-entree.png",
+      "seconds": 8.525497016999907,
+      "sha256": "b9499c5c11a729f7c9e1633aaf27596e3c3ae4ed70adae29173926a1a845ff93",
+      "bytes": 478527
+    },
+    {
+      "name": "contact_W003",
+      "plan_pose": [
+        -2.65,
+        1.66,
+        -2.8,
+        -2.2957510548,
+        1.5,
+        -0.448,
+        60,
+        0
+      ],
+      "image": "e00012-new-contact_W003.png",
+      "seconds": 8.82797140599996,
+      "sha256": "69076dfa6f3d2b384f9d9af27d6e09076a104956a9a61d13e864a5ccc54fcd81",
+      "bytes": 463442
+    },
+    {
+      "name": "piece_1_0",
+      "plan_pose": [
+        -1.2298,
+        5.541231597,
+        -1.72,
+        -2.467996,
+        5.1612315970000004,
+        -1.0950125000000002,
+        74,
+        1
+      ],
+      "image": "e00012-new-piece_1_0.png",
+      "seconds": 8.894054423999933,
+      "sha256": "39a46d8faf34aad13eaf22ae0ef101b5ec94f5a22eafa38beb49e155c5a461ac",
+      "bytes": 467101
+    }
+  ]
+}

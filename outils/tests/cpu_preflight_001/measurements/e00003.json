@@ -1,0 +1,73 @@
+{
+  "tag": "e00003",
+  "plan_id": 100003,
+  "plan_sha256": "a9d74e47e76d92aa6ecb7450c3198328391695d7b745280b32cca072aba5a61c",
+  "glb_sha256": "b61c1fee9ad9d5af048fc5e2f08d8cf712e6bd4f917ff182cb701cada7cf72ef",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 6,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "visible_triangles_instanced": 135800,
+  "setup_s": 0.8013165030001801,
+  "views": [
+    {
+      "name": "entree",
+      "plan_pose": [
+        0,
+        1.67,
+        -1.24,
+        0.8,
+        1.06,
+        -4.35,
+        66,
+        0
+      ],
+      "image": "e00003-entree.png",
+      "seconds": 10.45341755100003,
+      "sha256": "cc82e3994fc5c1d4de28499931aa95ccb151c08547e15f50961e06ae0a3a55e1",
+      "bytes": 488030
+    },
+    {
+      "name": "coupe",
+      "plan_pose": [
+        -1.5,
+        1.67,
+        -3.27,
+        -3.35,
+        0.95,
+        -3.55,
+        59,
+        0
+      ],
+      "image": "e00003-coupe.png",
+      "seconds": 9.917822759000046,
+      "sha256": "f398f1666a1e7840dc962105960f8b0d7a4e747ecf9e26edeefeb1655b970fb4",
+      "bytes": 464487
+    },
+    {
+      "name": "atelier_haut",
+      "plan_pose": [
+        0.35,
+        5.686981,
+        -2.97,
+        3.55,
+        4.9669810000000005,
+        -3.45,
+        58,
+        1
+      ],
+      "image": "e00003-atelier_haut.png",
+      "seconds": 9.756575141999974,
+      "sha256": "3f27159450f7fc87d1b35af966b28d779fb119ace64268db18893eeea26929a1",
+      "bytes": 460897
+    }
+  ]
+}

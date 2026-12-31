@@ -1,0 +1,356 @@
+{
+  "e00013": {
+    "detail": {
+      "signal": {
+        "mae_rgb": 76.41458188657407,
+        "p99_max_rgb": 195.0,
+        "pixels_max_gt8_pct": 93.16666666666666,
+        "pixels_exact": false
+      },
+      "noise": {
+        "mae_rgb": 6.683198784722222,
+        "p99_max_rgb": 43.0,
+        "pixels_max_gt8_pct": 38.07855902777778,
+        "pixels_exact": false
+      },
+      "signal_to_noise_mae": 11.433833460297132
+    },
+    "fast": {
+      "signal": {
+        "mae_rgb": 78.58009516460905,
+        "p99_max_rgb": 205.0,
+        "pixels_max_gt8_pct": 95.6550925925926,
+        "pixels_exact": false
+      },
+      "noise": {
+        "mae_rgb": 15.632067901234567,
+        "p99_max_rgb": 96.0,
+        "pixels_max_gt8_pct": 72.82947530864197,
+        "pixels_exact": false
+      },
+      "signal_to_noise_mae": 5.026852215656193
+    },
+    "secondary_fixed": {
+      "mae_rgb": 0.0,
+      "p99_max_rgb": 0.0,
+      "pixels_max_gt8_pct": 0.0,
+      "pixels_exact": true
+    }
+  },
+  "e00024": {
+    "detail": {
+      "signal": {
+        "mae_rgb": 69.82327690972222,
+        "p99_max_rgb": 189.0,
+        "pixels_max_gt8_pct": 98.78125,
+        "pixels_exact": false
+      },
+      "noise": {
+        "mae_rgb": 10.114933449074075,
+        "p99_max_rgb": 63.0,
+        "pixels_max_gt8_pct": 51.47612847222223,
+        "pixels_exact": false
+      },
+      "signal_to_noise_mae": 6.902989254577239
+    },
+    "fast": {
+      "signal": {
+        "mae_rgb": 71.85492026748972,
+        "p99_max_rgb": 198.0,
+        "pixels_max_gt8_pct": 98.61728395061729,
+        "pixels_exact": false
+      },
+      "noise": {
+        "mae_rgb": 23.951414609053497,
+        "p99_max_rgb": 132.0,
+        "pixels_max_gt8_pct": 78.11188271604938,
+        "pixels_exact": false
+      },
+      "signal_to_noise_mae": 3.000028242186955
+    },
+    "secondary_fixed": {
+      "mae_rgb": 0.0,
+      "p99_max_rgb": 0.0,
+      "pixels_max_gt8_pct": 0.0,
+      "pixels_exact": true
+    }
+  },
+  "e00012": {
+    "entree": {
+      "mae_rgb": 0.001099537037037037,
+      "p99_max_rgb": 0.0,
+      "pixels_max_gt8_pct": 0.0030381944444444445,
+      "pixels_exact": false
+    },
+    "contact_W003": {
+      "mae_rgb": 6.003812210648148,
+      "p99_max_rgb": 126.0,
+      "pixels_max_gt8_pct": 14.679253472222223,
+      "pixels_exact": false
+    },
+    "piece_1_0": {
+      "mae_rgb": 12.53620949074074,
+      "p99_max_rgb": 145.0,
+      "pixels_max_gt8_pct": 24.66362847222222,
+      "pixels_exact": false
+    }
+  },
+  "lot06_repro": {
+    "e00014-lot06": {
+      "report": {
+        "tag": "e00014-lot06",
+        "plan_id": 100014,
+        "plan_sha256": "1f151afb46ca7df9b232cf6c46d090a13c8feef92bc66c130eda45e141a6e755",
+        "glb_sha256": "4e818a151359c43c5f61e42e9467d207207411c0a7539c56edc4a9981c912d58",
+        "blender": "4.3.2",
+        "device": "Cycles CPU",
+        "resolution": [
+          480,
+          270
+        ],
+        "samples": 8,
+        "threads": 6,
+        "seed": 42,
+        "lots": 45,
+        "visible_lots": 44,
+        "collider_lots_hidden": 1,
+        "visible_instances": 79,
+        "visible_triangles_instanced": 228512,
+        "setup_s": 0.807654262999904,
+        "view_source": "frozen explicit",
+        "views": [
+          {
+            "name": "arrivee_reconstruite",
+            "plan_pose": [
+              0.0,
+              1.752,
+              -2.1,
+              4.804139603600267,
+              1.5120921493837503,
+              -3.464802876730614,
+              68.0,
+              0
+            ],
+            "image": "e00014-lot06-arrivee_reconstruite.png",
+            "seconds": 1.8276473270000224,
+            "sha256": "2970dce72bcf198154fa7eaf1cce66f500b64e59794392f57eb730629007fc2f",
+            "bytes": 324701
+          },
+          {
+            "name": "secondaire",
+            "plan_pose": [
+              -6.5,
+              1.67,
+              -5.05,
+              -8.6,
+              1.4,
+              -5.05,
+              70,
+              0
+            ],
+            "image": "e00014-lot06-secondaire.png",
+            "seconds": 1.6213975390000996,
+            "sha256": "da6effff70b2ef1ed917add568ecfde64ee45e0ece9aeff0e9d3c3c3b28290f9",
+            "bytes": 332491
+          }
+        ]
+      },
+      "pixels_exact": {
+        "arrivee_reconstruite": true,
+        "secondaire": true
+      }
+    },
+    "e00026-lot06": {
+      "report": {
+        "tag": "e00026-lot06",
+        "plan_id": 100026,
+        "plan_sha256": "8c91ed842da4e60a37f626616fab15ae24e8d2442f2f7db7d78c90fd7ba6c3c2",
+        "glb_sha256": "a09a82e10f634c40cf66486ad771a9afb2321e0b8e45c3f84f8d05d0660855ca",
+        "blender": "4.3.2",
+        "device": "Cycles CPU",
+        "resolution": [
+          480,
+          270
+        ],
+        "samples": 8,
+        "threads": 6,
+        "seed": 42,
+        "lots": 48,
+        "visible_lots": 47,
+        "collider_lots_hidden": 1,
+        "visible_instances": 83,
+        "visible_triangles_instanced": 144792,
+        "setup_s": 0.5649867349998203,
+        "view_source": "frozen explicit",
+        "views": [
+          {
+            "name": "arrivee_reconstruite",
+            "plan_pose": [
+              0.0,
+              1.752,
+              -1.71,
+              4.967661390498253,
+              1.203108495814126,
+              -1.564884783756057,
+              68.0,
+              0
+            ],
+            "image": "e00026-lot06-arrivee_reconstruite.png",
+            "seconds": 1.8964917280000009,
+            "sha256": "1ec53d7708298c13407d8134da8dfdecb073747f3cf45072be3f0c40d41db604",
+            "bytes": 349537
+          },
+          {
+            "name": "secondaire",
+            "plan_pose": [
+              2.4,
+              1.67,
+              -5.1,
+              4.35,
+              1.2,
+              -5.1,
+              59,
+              0
+            ],
+            "image": "e00026-lot06-secondaire.png",
+            "seconds": 1.731338247999929,
+            "sha256": "fc115863ba6b433c902288c26bb72afa5bc08ff7d2cfe0110fdda51e1b831541",
+            "bytes": 340174
+          }
+        ]
+      },
+      "pixels_exact": {
+        "arrivee_reconstruite": true,
+        "secondaire": true
+      }
+    },
+    "e00120-lot06": {
+      "report": {
+        "tag": "e00120-lot06",
+        "plan_id": 100120,
+        "plan_sha256": "ed2479f591c283f377747e6880b589a106ab6b94a8f481aca8ef22c3d1a61c29",
+        "glb_sha256": "c790366f4f927ee5f5432a5819142d3e4fddafcb97ce5366570e580f920a501c",
+        "blender": "4.3.2",
+        "device": "Cycles CPU",
+        "resolution": [
+          480,
+          270
+        ],
+        "samples": 8,
+        "threads": 6,
+        "seed": 42,
+        "lots": 26,
+        "visible_lots": 25,
+        "collider_lots_hidden": 1,
+        "visible_instances": 54,
+        "visible_triangles_instanced": 74204,
+        "setup_s": 0.5060810090001269,
+        "view_source": "frozen explicit",
+        "views": [
+          {
+            "name": "arrivee_reconstruite",
+            "plan_pose": [
+              0.0,
+              1.752,
+              -1.7,
+              0.0,
+              1.5120921493837503,
+              -6.6942411058350695,
+              68.0,
+              0
+            ],
+            "image": "e00120-lot06-arrivee_reconstruite.png",
+            "seconds": 1.7483737640000072,
+            "sha256": "80498f5327263525d06411c151909ab204652e236f13961111eaefd4aeceb62b",
+            "bytes": 318388
+          },
+          {
+            "name": "secondaire",
+            "plan_pose": [
+              8.25,
+              1.67,
+              -6.8,
+              8.25,
+              1.03,
+              -8.14,
+              65,
+              0
+            ],
+            "image": "e00120-lot06-secondaire.png",
+            "seconds": 1.4795806960000846,
+            "sha256": "cc18e58b8bee9008a7dd78a6d41f3e0e37da9b7930a5f725e9f6f566a022f66a",
+            "bytes": 320483
+          }
+        ]
+      },
+      "pixels_exact": {
+        "arrivee_reconstruite": true,
+        "secondaire": true
+      }
+    },
+    "e00109-lot06": {
+      "report": {
+        "tag": "e00109-lot06",
+        "plan_id": 100109,
+        "plan_sha256": "7605c92d65ac71606463b21c715ecac2f3c4eeab7bc76d60b50268543b2ca122",
+        "glb_sha256": "004f8c59148005a173e5e15815963d62bece60d84a195a7ee6d9bf4ab22a974b",
+        "blender": "4.3.2",
+        "device": "Cycles CPU",
+        "resolution": [
+          480,
+          270
+        ],
+        "samples": 8,
+        "threads": 6,
+        "seed": 42,
+        "lots": 31,
+        "visible_lots": 30,
+        "collider_lots_hidden": 1,
+        "visible_instances": 72,
+        "visible_triangles_instanced": 102780,
+        "setup_s": 0.5677317210002002,
+        "view_source": "frozen explicit",
+        "views": [
+          {
+            "name": "arrivee_reconstruite",
+            "plan_pose": [
+              0.0,
+              1.752,
+              -1.7,
+              0.0,
+              1.5120921493837503,
+              -6.6942411058350695,
+              68.0,
+              0
+            ],
+            "image": "e00109-lot06-arrivee_reconstruite.png",
+            "seconds": 1.827760888000057,
+            "sha256": "f104d6a153a0d767bc73f011ccf32ec9e8398ded274209e9195f53161b157590",
+            "bytes": 310941
+          },
+          {
+            "name": "secondaire",
+            "plan_pose": [
+              -7.85,
+              5.437982202,
+              -7.0,
+              -7.85,
+              4.767982202,
+              -8.47,
+              65,
+              1
+            ],
+            "image": "e00109-lot06-secondaire.png",
+            "seconds": 1.636639551999906,
+            "sha256": "0e4489bc4e33b94538525a0b0320a5a7777a66be095df8588cc9c1383dbe8baa",
+            "bytes": 327255
+          }
+        ]
+      },
+      "pixels_exact": {
+        "arrivee_reconstruite": true,
+        "secondaire": true
+      }
+    }
+  }
+}

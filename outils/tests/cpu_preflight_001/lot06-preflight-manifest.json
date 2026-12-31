@@ -1,0 +1,93 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00014-lot06",
+      "id": 100014,
+      "commit": "27302063d24eeffb06c40adcbffcaaac086b126b",
+      "glb": "e00014-lot06/e00014.glb",
+      "plan": "e00014-lot06/e00014.json",
+      "glb_sha256": "4e818a151359c43c5f61e42e9467d207207411c0a7539c56edc4a9981c912d58",
+      "plan_sha256": "1f151afb46ca7df9b232cf6c46d090a13c8feef92bc66c130eda45e141a6e755",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "secondaire": [
+          -6.5,
+          1.67,
+          -5.05,
+          -8.6,
+          1.4,
+          -5.05,
+          70,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "e00026-lot06",
+      "id": 100026,
+      "commit": "978c29fd92acececd0647db58223055b391cca0b",
+      "glb": "e00026-lot06/e00026.glb",
+      "plan": "e00026-lot06/e00026.json",
+      "glb_sha256": "a09a82e10f634c40cf66486ad771a9afb2321e0b8e45c3f84f8d05d0660855ca",
+      "plan_sha256": "8c91ed842da4e60a37f626616fab15ae24e8d2442f2f7db7d78c90fd7ba6c3c2",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "secondaire": [
+          2.4,
+          1.67,
+          -5.1,
+          4.35,
+          1.2,
+          -5.1,
+          59,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "e00120-lot06",
+      "id": 100120,
+      "commit": "842ff75e180cc1b0cda26ca74d42633ebb6ae878",
+      "glb": "e00120-lot06/e00120.glb",
+      "plan": "e00120-lot06/e00120.json",
+      "glb_sha256": "c790366f4f927ee5f5432a5819142d3e4fddafcb97ce5366570e580f920a501c",
+      "plan_sha256": "ed2479f591c283f377747e6880b589a106ab6b94a8f481aca8ef22c3d1a61c29",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "secondaire": [
+          8.25,
+          1.67,
+          -6.8,
+          8.25,
+          1.03,
+          -8.14,
+          65,
+          0
+        ]
+      }
+    },
+    {
+      "tag": "e00109-lot06",
+      "id": 100109,
+      "commit": "60acff57059c313cae3cdc028e9ae7e88167b6cb",
+      "glb": "e00109-lot06/e00109.glb",
+      "plan": "e00109-lot06/e00109.json",
+      "glb_sha256": "004f8c59148005a173e5e15815963d62bece60d84a195a7ee6d9bf4ab22a974b",
+      "plan_sha256": "7605c92d65ac71606463b21c715ecac2f3c4eeab7bc76d60b50268543b2ca122",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "secondaire": [
+          -7.85,
+          5.437982202,
+          -7.0,
+          -7.85,
+          4.767982202,
+          -8.47,
+          65,
+          1
+        ]
+      }
+    }
+  ]
+}

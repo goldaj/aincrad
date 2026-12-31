@@ -1,0 +1,73 @@
+{
+  "tag": "e00004",
+  "plan_id": 100004,
+  "plan_sha256": "99bfb3b1f3113d6d98c928da3a1ae31e91f5be9d7a35cac73979e4c98fd30dea",
+  "glb_sha256": "83e3c17285ae9fb1f19a8d87d5475de17b3df11437777dfe6f4cc81041500685",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 6,
+  "lots": 32,
+  "visible_lots": 31,
+  "collider_lots_hidden": 1,
+  "visible_instances": 52,
+  "visible_triangles_instanced": 145718,
+  "setup_s": 0.6075210960000277,
+  "views": [
+    {
+      "name": "entree",
+      "plan_pose": [
+        0,
+        1.67,
+        -1.43,
+        -1.8,
+        1.36,
+        -4.55,
+        69,
+        0
+      ],
+      "image": "e00004-entree.png",
+      "seconds": 11.210818392000192,
+      "sha256": "1fe6fd8bf798122a73a7901c6848d7833cf8fbbe6ed3fca22d29d9d2c09dfdfd",
+      "bytes": 498254
+    },
+    {
+      "name": "cuves",
+      "plan_pose": [
+        -3.4,
+        1.67,
+        -3.58,
+        -5.43,
+        0.88,
+        -4.0,
+        63,
+        0
+      ],
+      "image": "e00004-cuves.png",
+      "seconds": 10.941473517000077,
+      "sha256": "a6c63b148bf86a9c6d71326d18a1e2c11137321681cb225d59c3d657412cbdb5",
+      "bytes": 471786
+    },
+    {
+      "name": "metier",
+      "plan_pose": [
+        -2.85,
+        6.070401683,
+        -3.14,
+        -4.65,
+        5.770401683,
+        -3.1,
+        57,
+        1
+      ],
+      "image": "e00004-metier.png",
+      "seconds": 11.572601302000066,
+      "sha256": "c24b0e5ba4dcfcd582693a24fba5971113f60abda56ca2149f948aae7c9c9244",
+      "bytes": 488657
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "e00014",
+    "commit": "27302063d24eeffb06c40adcbffcaaac086b126b",
+    "sources": {
+      "jeu/monde/interieurs_001_additions/e00014.json": {
+        "sha256": "1f151afb46ca7df9b232cf6c46d090a13c8feef92bc66c130eda45e141a6e755",
+        "bytes": 20367,
+        "download_seconds": 7.11937773600016
+      },
+      "jeu/art/interieurs_001/e00014.glb": {
+        "sha256": "4e818a151359c43c5f61e42e9467d207207411c0a7539c56edc4a9981c912d58",
+        "bytes": 18624832,
+        "download_seconds": 8.598319807000053
+      }
+    }
+  },
+  {
+    "id": "e00026",
+    "commit": "978c29fd92acececd0647db58223055b391cca0b",
+    "sources": {
+      "jeu/monde/interieurs_001_additions/e00026.json": {
+        "sha256": "8c91ed842da4e60a37f626616fab15ae24e8d2442f2f7db7d78c90fd7ba6c3c2",
+        "bytes": 12031,
+        "download_seconds": 7.242836704999945
+      },
+      "jeu/art/interieurs_001/e00026.glb": {
+        "sha256": "a09a82e10f634c40cf66486ad771a9afb2321e0b8e45c3f84f8d05d0660855ca",
+        "bytes": 10612548,
+        "download_seconds": 8.268286389000195
+      }
+    }
+  },
+  {
+    "id": "e00120",
+    "commit": "842ff75e180cc1b0cda26ca74d42633ebb6ae878",
+    "sources": {
+      "jeu/monde/interieurs_001_additions/e00120.json": {
+        "sha256": "ed2479f591c283f377747e6880b589a106ab6b94a8f481aca8ef22c3d1a61c29",
+        "bytes": 12978,
+        "download_seconds": 7.198182088000067
+      },
+      "jeu/art/interieurs_001/e00120.glb": {
+        "sha256": "c790366f4f927ee5f5432a5819142d3e4fddafcb97ce5366570e580f920a501c",
+        "bytes": 6157180,
+        "download_seconds": 8.265776897000023
+      }
+    }
+  },
+  {
+    "id": "e00109",
+    "commit": "60acff57059c313cae3cdc028e9ae7e88167b6cb",
+    "sources": {
+      "jeu/monde/interieurs_001_additions/e00109.json": {
+        "sha256": "7605c92d65ac71606463b21c715ecac2f3c4eeab7bc76d60b50268543b2ca122",
+        "bytes": 20329,
+        "download_seconds": 7.291066598000043
+      },
+      "jeu/art/interieurs_001/e00109.glb": {
+        "sha256": "004f8c59148005a173e5e15815963d62bece60d84a195a7ee6d9bf4ab22a974b",
+        "bytes": 8666984,
+        "download_seconds": 8.36004243100001
+      }
+    }
+  }
+]
