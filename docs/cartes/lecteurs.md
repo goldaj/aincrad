@@ -904,6 +904,8 @@ Des jardins et des cours en partie ruinés flottent au-dessus du vide. Des motte
 
 **Contrôle** — [Notice IF japonaise reprise · 14](https://mochiyuki39.com/saoif-floor14-news/) · [やかん · IF, 14ᵉ](https://ameblo.jp/ayakanryuuzi/entry-12867868874.html) · [D200](../divergences.md#d200)
 
+**Autre mention, non retenue** — [SAO Intensive, chapitre 6, 神谷 キリン](https://syosetu.org/novel/398698/8.html) : texte direct, lignes 39–42, 97, 121–137 et 304–323. Le récit appelle Floria la ville principale du 14ᵉ, en contradiction avec son attribution au 47ᵉ dans le roman et l'animé. Il imagine une clairière à autel dans le bois du sud-ouest et une vallée brumeuse vers le nord-ouest du bois. Ne pas importer ces positions, ni identifier l'autel à l'arène IF. Une phrase éditoriale de traduction s'insère dans la narration à 335–337 ; elle appelle une prudence accrue sur ce témoin, sans établir à elle seule une méthode de production. Pas de nouvelle option de dessin ni de corroboration indépendante des autres chapitres de cette même fiction. Licence non établie, lien seul.
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 015
