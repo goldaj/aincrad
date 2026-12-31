@@ -1,5 +1,5 @@
 import copy,json,pathlib,struct,subprocess,tempfile,unittest
-from claim_known_candidate import plan_claim,apply_claim,parse,sha,STATIC,QA_PATH,FRAG,REF
+from claim_known_candidate import plan_claim,apply_claim,parse,sha,STATIC,QA_PATH,FRAG,REF,external_output
 from snapshot_exclusions import Git as AuditGit
 from reservations import Git as WriteGit
 from test_apply_reconciliation import run,raw,RaceWriter,DriftBeforeCAS
@@ -24,7 +24,7 @@ class Fixture:
         run(self.repo,"add",".");run(self.repo,"commit","-m","candidate")
         self.candidate=run(self.repo,"rev-parse","HEAD");run(self.repo,"push","origin",self.candidate+":"+SOURCE)
         self.writer=WriteGit(self.repo);self.audit=AuditGit(self.repo)
-        self.seed={"schema":"aincrad.reservations/1","entries":{K:{"owner":"unassigned","status":"known_candidate","pin":self.candidate,"history":[{"op":"seed","owner":"unassigned","pin":self.candidate,"nonce":"1"*32}]},OTHER:{"owner":"test-agent","status":"reserved","pin":None,"history":[{"op":"reserve","owner":"test-agent","nonce":"2"*32}]}}}
+        self.seed={"schema":"aincrad.reservations/1","entries":{K:{"owner":"unassigned","status":"known_candidate","pin":self.candidate,"history":[{"op":"seed","owner":"unassigned","pin":self.candidate,"nonce":"1"*32}]},OTHER:{"owner":"test-agent","status":"reserved","pin":None,"history":[{"op":"reserve","owner":"test-agent","nonce":"2"*32,"utc_ns":1000}]}}}
         self.reg=self.writer.make(None,self.seed);assert self.writer.publish(self.reg).returncode==0
         self.inventory=({K,OTHER},{"source_commit":self.main,"inventory_sha256":"a"*64},"b"*64)
         self.d=self.propose()
@@ -44,7 +44,7 @@ class T(unittest.TestCase):
     def tearDownClass(cls):
         cls.f.close()
     def test_01_parse(self):
-        for bad in (b"[]",b"null",b'{"a":1,"a":2}',b'{"x":NaN}'):
+        for bad in (b"[]",b"null",b'{"a":1,"a":2}',b'{"x":NaN}',b'{"x":1e309}'):
             with self.assertRaises(ValueError):parse(bad)
     def test_02_invalid_owner_source_inventory(self):
         for fields in ({"owner":"unassigned"},{"owner":"coordinateur"},{"source_ref":"refs/heads/main"},{"source_ref":"refs/heads/missing"},{"inventory":(set(),self.f.inventory[1],self.f.inventory[2])}):
@@ -60,6 +60,31 @@ class T(unittest.TestCase):
         self.assertEqual(self.f.latest()[0],self.f.reg)
     def test_05_confirm(self):
         with self.assertRaisesRegex(ValueError,"explicit"):self.f.apply(confirm=False)
+    def test_041_strict_json_type_tampering(self):
+        for value in (1,1.0,False,None):
+            d=copy.deepcopy(self.f.d);d["dry_run_only"]=value
+            with self.assertRaisesRegex(ValueError,"boolean true"):self.f.apply(d)
+        d=copy.deepcopy(self.f.d)
+        d["proposed_registry"]["entries"][OTHER]["history"][0]["utc_ns"]=1000.0
+        with self.assertRaisesRegex(ValueError,"altered"):self.f.apply(d)
+        d=copy.deepcopy(self.f.d);d["event"]["nonce"]=int("1"*32);d["proposed_registry"]["entries"][K]["history"][-1]=d["event"]
+        with self.assertRaisesRegex(ValueError,"invalid reviewed event"):self.f.apply(d)
+        with self.assertRaisesRegex(ValueError,"explicit"):self.f.apply(confirm=1)
+        self.assertEqual(self.f.latest()[0],self.f.reg)
+    def test_042_external_output(self):
+        f=self.f
+        for path in (f.repo/"proposal.json", f.repo/".git"/"proposal.json",f.bare/"proposal.json"):
+            with self.assertRaisesRegex(ValueError,"outside"):external_output(f.audit,path)
+        self.assertEqual(external_output(f.audit,P(f.tmp.name)/"proposal.json").parent,P(f.tmp.name).resolve())
+        # Exercise nested path and resolved symlink where supported.
+        link=P(f.tmp.name)/"linked"
+        try:
+            link.symlink_to(f.repo,target_is_directory=True)
+        except OSError:
+            pass
+        else:
+            with self.assertRaisesRegex(ValueError,"outside"):external_output(f.audit,link/"proposal.json")
+            link.unlink()
     def test_052_bad_candidate_artifact_and_main(self):
         class Audit:
             def __init__(self,g,pin,path,value):self.g=g;self.pin=pin;self.path=path;self.value=value

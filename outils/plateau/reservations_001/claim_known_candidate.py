@@ -1,9 +1,9 @@
 """Coordinator-only claim of an unmerged historical candidate; exact pins, dry then explicit CAS."""
-import argparse, copy, json, pathlib, re, struct, time, uuid
+import argparse, copy, json, math, pathlib, re, struct, time, uuid
 from snapshot_exclusions import Git as AuditGit, KEY, REF, REG, FRAG, STATIC, load_inventory, sha
 from reservations import Git as WriteGit, validate, OWNER
-from apply_reconciliation import validate_reconstructed, without_registry
-from reconcile_known_candidate import QA_PATH, PIN
+from apply_reconciliation import without_registry
+from reconcile_known_candidate import QA_PATH, PIN, canonical
 
 P=pathlib.Path
 MAIN="refs/heads/main"
@@ -21,7 +21,11 @@ def parse(raw):
         return d
     def invalid(x):
         raise ValueError("nonfinite JSON")
-    result=json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid)
+    def finite_float(value):
+        y=float(value)
+        require(math.isfinite(y),"nonfinite JSON float")
+        return y
+    result=json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid,parse_float=finite_float)
     require(isinstance(result,dict),"JSON root not object")
     return result
 
@@ -30,7 +34,7 @@ def inventory_proof(csv_file,summary_file):
     summary_raw=summary_file.read_bytes()
     parsed=parse(summary_raw)
     inv,s=load_inventory(csv_file,summary_file)
-    require(s==parsed and csv_file.read_bytes()==csv_raw and summary_file.read_bytes()==summary_raw,"inventory changed during read")
+    require(canonical(s)==canonical(parsed) and csv_file.read_bytes()==csv_raw and summary_file.read_bytes()==summary_raw,"inventory changed during read")
     return inv,s,sha(summary_raw)
 
 def plan_claim(g,key,registry,main,candidate,source_ref,owner,reason,inventory):
@@ -74,18 +78,47 @@ def plan_claim(g,key,registry,main,candidate,source_ref,owner,reason,inventory):
     validate(proposal)
     return {"schema":SCHEMA,"dry_run_only":True,"key":key,"baseline_registry_pin":registry,"main_pin":main,"refs_sha256":digest,"proposed_registry":proposal,"event":event}
 
+def validate_reconstructed_strict(original,fresh,key):
+    require(original.get("dry_run_only") is True,"dry_run_only must be boolean true")
+    a=original["event"];b=fresh["event"]
+    facts=lambda event:canonical({k:v for k,v in event.items() if k not in ("nonce","utc_ns")})
+    require(facts(a)==facts(b),"proposal facts differ from fresh proof")
+    expected=copy.deepcopy(fresh)
+    expected["event"]=a
+    expected["proposed_registry"]["entries"][key]["history"][-1]=a
+    require(canonical(original)==canonical(expected),"proposal altered registry/history or other key")
+    validate(original["proposed_registry"])
+
+def external_output(g,path):
+    # Resolve symlinks/junctions before checking, and detect any other working tree
+    # or recognizable bare repository on the ancestor chain.
+    path=path.resolve()
+    repo=P(g.repo).resolve()
+    git_dir=P(g.run("rev-parse","--absolute-git-dir").decode().strip()).resolve()
+    common=P(g.run("rev-parse","--git-common-dir").decode().strip())
+    common=(repo/common).resolve() if not common.is_absolute() else common.resolve()
+    roots={repo,git_dir,common}
+    bare=g.run("rev-parse","--is-bare-repository").decode().strip()
+    require(bare in ("true","false"),"cannot determine Git repository boundary")
+    if bare=="false":
+        roots.add(P(g.run("rev-parse","--show-toplevel").decode().strip()).resolve())
+    require(not any(path==r or r in path.parents for r in roots),"proposal output must be outside repository and Git directories")
+    for parent in path.parents:
+        require(not (parent/".git").exists() and not ((parent/"HEAD").is_file() and (parent/"objects").is_dir() and (parent/"refs").is_dir()),"proposal output must be outside any Git checkout or bare repository")
+    return path
+
 def apply_claim(audit,writer,raw,expected_sha,key,registry,main,candidate,source_ref,owner,refs_sha,inventory,confirm=False):
-    require(confirm,"coordinator explicit approval and exact-ref protection attestation required")
+    require(confirm is True,"coordinator explicit approval and exact-ref protection attestation required")
     require(sha(raw)==expected_sha,"reviewed proposal SHA mismatch")
     approved=parse(raw)
     require(isinstance(approved.get("event"),dict),"invalid event")
     event=approved["event"]
-    require(re.fullmatch(r"[0-9a-f]{32}",str(event.get("nonce",""))) and type(event.get("utc_ns")) is int and event["utc_ns"]>0,"invalid reviewed event")
+    require(isinstance(event.get("nonce"),str) and re.fullmatch(r"[0-9a-f]{32}",event["nonce"]) and type(event.get("utc_ns")) is int and event["utc_ns"]>0,"invalid reviewed event")
     digest,refs=audit.heads()
     require(digest==refs_sha,"approved refs stale")
     fresh=plan_claim(audit,key,registry,main,candidate,source_ref,owner,event.get("reason"),inventory)
     require(fresh["refs_sha256"]==refs_sha,"fresh refs changed")
-    validate_reconstructed(approved,fresh,key)
+    validate_reconstructed_strict(approved,fresh,key)
     require(audit.heads()==(digest,refs),"refs drift before commit")
     new=writer.make(registry,approved["proposed_registry"])
     require(audit.heads()==(digest,refs),"refs drift before CAS")
@@ -93,7 +126,7 @@ def apply_claim(audit,writer,raw,expected_sha,key,registry,main,candidate,source
     tip,observed=writer.read()
     ok=tip is not None and (tip==new or writer.run("merge-base","--is-ancestor",new,tip,check=False).returncode==0)
     actual=observed.get("entries",{}).get(key,{}) if observed else {}
-    require(ok and event in actual.get("history",[]) and actual.get("status")=="candidate" and actual.get("owner")==owner and actual.get("pin")==candidate,"CAS not verified or concurrent advance; do not retry old proposal")
+    require(ok and any(canonical(h)==canonical(event) for h in actual.get("history",[])) and actual.get("status")=="candidate" and actual.get("owner")==owner and actual.get("pin")==candidate,"CAS not verified or concurrent advance; do not retry old proposal")
     after_digest,after=audit.heads()
     return {"applied":True,"commit":new,"verified_registry_tip":tip,"key":key,"candidate_pin":candidate,"owner":owner,"nonce":event["nonce"],"transport_recovered":push.returncode!=0,"other_refs_changed_after_push":without_registry(after)!=without_registry(refs),"post_refs_sha256":after_digest}
 
@@ -116,7 +149,7 @@ def main():
         if x.mode=="plan":
             require(not x.confirm_coordinator_apply and x.reason and not x.expected_proposal_sha256 and not x.expected_refs_sha256,"plan is dry only")
             d=plan_claim(g,*fields,x.reason,inventory)
-            with x.proposal.open("x",encoding="utf-8") as file:
+            with external_output(g,x.proposal).open("x",encoding="utf-8") as file:
                 json.dump(d,file,indent=2,ensure_ascii=False);file.write("\n")
             print(json.dumps(d["event"],indent=2))
         else:
