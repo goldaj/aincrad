@@ -8,6 +8,15 @@ const PORTE:=Color("8cf0dc")
 const SABLE:=Color("ecc888")
 const BLEU:=Color("a7cef0")
 
+# Le bouton Retour global commence à x=867 (menus.gd).
+# Tous les contrôles d'entête gardent leurs propres surfaces d'interaction.
+const TITRE_MENU:="Intérieurs du 001"
+const CADRE_TITRE:=Rect2(36,13,293,61)
+const CADRE_RECHERCHE:=Rect2(341,28,204,42)
+const CADRE_PASSAGES:=Rect2(557,28,140,42)
+const CADRE_PLATEAU:=Rect2(708,28,144,42)
+
+
 static func ouvrir(m:Control,cle:String) -> void:
 	m.choisir_passage(cle)
 
@@ -28,18 +37,28 @@ static func presenter(m:Control) -> void:
 		m._label(m.panneau,"Plan indisponible",39,142,581,80,28,m.BLANC,m.titre)
 		return
 	var dedans:bool=m.passages.site==m.souterrain
-	m._label(m.panneau,"Intérieurs du premier plateau",36,13,469,61,34,m.BLANC,m.titre)
-	m._bouton(m.panneau,"Passages",Rect2(557,28,140,42),func():m.choisir_passage("Grotte"),false,true)
-	m._bouton(m.panneau,"Plateau 001",Rect2(708,28,144,42),func():m.region_plan(0),false,true)
+	m._label(m.panneau,TITRE_MENU,CADRE_TITRE.position.x,CADRE_TITRE.position.y,CADRE_TITRE.size.x,CADRE_TITRE.size.y,34,m.BLANC,m.titre)
+	m._bouton(m.panneau,"Passages",CADRE_PASSAGES,func():m.choisir_passage("Grotte"),false,true)
+	m._bouton(m.panneau,"Plateau 001",CADRE_PLATEAU,func():m.region_plan(0),false,true)
 	# Accès direct : ne pas imposer des milliers de pages à parcourir.
 	var recherche:=LineEdit.new()
-	recherche.position=Vector2(864,28)
-	recherche.size=Vector2(178,42)
+	recherche.name="RechercheInterieur"
+	recherche.position=CADRE_RECHERCHE.position
+	recherche.size=CADRE_RECHERCHE.size
 	recherche.placeholder_text="N° / nom"
 	recherche.tooltip_text="Identifiant ou nom du bâtiment, puis Entrée"
+	recherche.add_theme_font_override("font",m.texte)
+	recherche.add_theme_font_size_override("font_size",16)
+	recherche.add_theme_color_override("font_color",m.BLANC)
+	recherche.add_theme_color_override("font_placeholder_color",m.CLAIR)
+	recherche.add_theme_color_override("caret_color",m.OR)
+	recherche.add_theme_stylebox_override("normal",m._style(Color("26404ad6"),5,Color("c2d5d426"),1))
+	recherche.add_theme_stylebox_override("focus",m._style(Color.TRANSPARENT,5,m.OR,2))
 	recherche.text_submitted.connect(func(texte:String):
 		var cle:String=m.passages.interieurs.rechercher(texte)
-		if cle.is_empty(): recherche.placeholder_text="Introuvable"
+		if cle.is_empty():
+			recherche.text=""
+			recherche.placeholder_text="Introuvable"
 		else: ouvrir(m,cle))
 	m.panneau.add_child(recherche)
 	var premiere:=floori(n/4.)*4
