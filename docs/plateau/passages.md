@@ -1260,3 +1260,7 @@ Première revue demandant une composition plus habitée, une carte mieux filtré
 ### Maison de la branche d'olivier (E00001) — 31 décembre 2026
 
 Adresse originale, porte 100001, façade Cite10 ; logis familial non canonique à deux niveaux (0 et 4,184 m), alcôves, couture, foyer, salle à manger et chambres. Entrée et sortie E, carte indépendante, retour au seuil. [Fiche de fabrication](../atelier/interieurs-001-e00001.md) ; [contrôles finaux et revue indépendante](essais.md#maison-de-la-branche-dolivier-e00001--contrôle-final-du-31-décembre-2026) : 501/501, 38 vues. Aucun lieu reconnu ni façade modifiée.
+
+### Usages imaginés et identité des intérieurs ordinaires (31 décembre 2026)
+
+Le propriétaire demande de concevoir les bâtiments selon leurs futurs occupants et rôles : guildes, aventuriers, couples, familles, artisans et autres usages cohérents avec SAO. [Cadrage de fabrication et critères de revue](../atelier/usages-interieurs-001.md). Les créations restent des extrapolations non canoniques ; elles ne constituent pas encore des mécaniques du jeu final.

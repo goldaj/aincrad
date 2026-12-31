@@ -66,6 +66,8 @@ La [stratégie des 100 étages](docs/strategie-long-terme.md) distingue les éta
 
 Au 001, appliquer [l’exigence des lieux emblématiques](docs/plateau/revue.md#contrôle-de-reconnaissance-des-lieux-emblématiques) à **chaque construction ou reprise**. Inclure les raccords, les pièces secondaires, les détours et les extérieurs. Horunka est le minimum historique. Contrôler silhouettes, lumière, matières, détails de près, vues latérales, accès et retours. En l’absence d’image, composer un lieu singulier et motiver les choix. Avant présentation, faire la revue critique et les corrections en atelier, puis une revue de direction distincte de l’avis du joueur.
 
+Pour les intérieurs ordinaires du 001, appliquer aussi le [cadrage des occupants, usages et diversité](docs/atelier/usages-interieurs-001.md) : concevoir des lieux habités selon le jeu final (guildes, aventuriers, couples, familles, métiers), sans inventer d'attribution canonique ni déclarer du gameplay non livré.
+
 ### Qualité des plateaux du 004 au 100
 
 [Décision du propriétaire du 30 décembre 2026](docs/journal/README.md#finition-de-chaque-plateau-à-partir-du-004--30-décembre-2026). **Horunka fixe la qualité minimale de la promenade**, jusque dans les rues secondaires, les rives et les trajets qui séparent deux destinations. **Dépasser ce niveau pour chaque point d’intérêt, paysage remarquable, lieu idyllique et scène issue des œuvres.** Le propriétaire a jugé les décors du 002 et du 003 très en retrait. Ne pas les reprendre dans le chantier du 004.

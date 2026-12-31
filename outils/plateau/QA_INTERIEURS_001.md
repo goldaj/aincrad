@@ -37,3 +37,5 @@ Hypothèse : une file séquentielle et réutilisable élimine les commandes manu
 Tests sans GPU : `python -B outils/tests/test_file_qa_interieurs_001.py`, `python -B -m unittest discover -s outils/tests -p test_controle_isole.py`. Les rapports réels précédents géométrie E00002 (52/0) et accès E00003 (121/0) ont également été relus sans modification et leurs bilans reconnus; une capture E00002 1440 × 810 a passé le contrôle de structure et d'empreinte. Ce rejeu vérifie le parseur; ce n'est pas une nouvelle QA de ces maisons. Gain de temps réel de la file à mesurer après premier lot, pas d'estimation inventée.
 
 Une vue de recette partageant un nom réservé du parcours (p. ex. `arrivee`) est enregistrée avec le préfixe `vue-`. Les deux images sont exigées : aucune preuve de marche n’est écrasée par une caméra de recette. Les doublons après préfixage restent refusés.
+
+Le [brouillon de preuve technique](PREUVE_QA_INTERIEUR_001.md) recalcule et vérifie les empreintes des reçus, journaux et captures d’une recette historique, puis produit le tableau exact. Aucun changement de registre ni autorisation de fusion.

@@ -2173,3 +2173,18 @@ Godot 4.8 Vulkan Forward+ GTX 1070, équilibré 1440 × 810 en bureau isolé, in
 Le premier parcours échouait à une station ; correction puis parcours intégral. Revue artistique initiale défavorable : vestibule, couture, chambres et foyer trop dépouillés. Ajout de cadres, patères, détails familiaux, tissus, outils de couture, chevets et feu asymétrique ; nouvelle correction des croisements ciblés. Zéro traversée non coplanaire sur les 35 paires ciblées à la revue finale, sans prétention de preuve globale. Revue indépendante des 38 vues favorable ; les deux cartes et les retouches sont lisibles. Identité familiale propre, feu décoratif stylisé. Aucun verdict joueur, Ultra, VR ni attribution canonique.
 
 Manifeste `c5ca59cfcdbb4d3e96d72c7d37744a2c345118e7dc33fccd43c5c9f166f69c42`, revue `86724433c829c6e9e9e7c6e41d9a0324d559acaaa9af0ae96067fee151a2c5a4`, audit `901d3275c7a3b088a2a7446cd2c268673c86dd43aa9fb0fc6aa3f45608f1d548`, rapport file `3710f40293a017fe1610a64a530c7b273e7a5bee9ea6b0e348da822e27707ea4`. Six maisons, 56 signatures de mobilier primaire, 15 paires disjointes (Jaccard 0), audit `19d43115e42214c13d6198ae27ff6f8f96b0b68d175a8d68aba888780bca4830`. Les signatures ne démontrent pas l'absence de tout petit détail commun. Preuves locales non publiées.
+
+## Lot de recette 001 n° 1 — 31 décembre 2026, tentative non validée
+
+Six maisons assemblées sur la seule branche de QA locale `f3874d44`, import commun (descendant de `ed88a606`, six remaps Godot uniquement). Provenance vérifiée du rapport `ef23ac71eb06a28d2e6231dfaea2ab4f87581e01834661a99a6f3026c00e1ba6` ; 4 candidates ont passé les quatre phases (2 443 contrôles sans écart, 178 vues) mais aucune n'a reçu de verdict artistique favorable, 2 autres arrêtées après échec technique. Aucun ajout au registre des maisons validées. Les contrôles et les retouches restent associés à leurs branches individuelles, non à un statut de livraison.
+
+| Adresse | Mesure technique | Verdict / raison de reprise |
+|---|---|---|
+| E00010 | 540/540, 46 vues, 169,36 m | Art refusé : cadrage du lit obstrué, flanc escalier et logement nus, instruments vus de dos. |
+| E00011 | 509/509, 38 vues, 200,92 m | Art refusé : identité forge forte mais logis et escalier insuffisamment habités. |
+| E00015 | 632/632, 44 vues, 233,40 m | Art refusé : usages du logis et réserve pauvres, objets répétitifs, flanc escalier. |
+| E00018 | 762/762, 50 vues, 369,15 m | Art refusé : chambres peu différenciées, coin lecture et réserves répétitifs, foyer et flanc escalier. |
+| E00023 | 49/49 géométrie, marche 126/127, 118,84 m parcourus | Point de route `[0.75, -6.96, 4.190846782]` non atteint ; jour/soir non lancés. |
+| E00024 | 66/68 géométrie | Repère Seconde presse et cadrage presse2 : volumes occupés ; marche et images non lancées. |
+
+Le lot est une qualification de l'outillage et des causes d'échec seulement. Les quatre revues indépendantes ont examiné les images jour/soir et les cartes. Les nouveaux octets des retouches exigent de nouveaux contrôles et une nouvelle revue ; pas de réutilisation de leur précédent verdict comme approbation. Preuves locales non publiées.
