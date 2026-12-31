@@ -1654,10 +1654,18 @@
           "pin": "0beed7e3d5f8e12799251eca960a10622b58c4bf",
           "reason": "V6 cap preventif 132/132 centre et 264/264 temoins, plan exact, A/B independant favorable, QA native requise",
           "utc_ns": 1798737425232086900
+        },
+        {
+          "nonce": "a85598a71673448b8677dcbddb8318cc",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "e9f671a3f8ee556771af079dea5f76b8be69b475",
+          "reason": "V7c assistance directe, usages prives et repas enrichis, preuves supports 40 et CPU independantes 8/8 favorables, QA native requise",
+          "utc_ns": 1798739216055209800
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "0beed7e3d5f8e12799251eca960a10622b58c4bf",
+      "pin": "e9f671a3f8ee556771af079dea5f76b8be69b475",
       "status": "candidate"
     },
     "e00237": {
