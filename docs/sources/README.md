@@ -752,3 +752,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IFADO13** — [Arène du 13ᵉ en 2019](integral-factor-plans.md#arène-du-13ᵉ-état-de-jeu-en-2019), schéma textuel, zone annulaire temporaire non architecture. **2419 sources /2235 URL.**
+
+
+**ANAGEN2018/STAIR/PATIO** — [Generalife, comparaison hors canon](../../etages/004.md) ; trois photographies effectivement examinées, notices sur l'escalier et le patio, variation de la perception de l'eau entre deux niveaux. **2422 sources /2238 URL.**
