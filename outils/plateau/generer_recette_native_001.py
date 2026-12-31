@@ -96,17 +96,29 @@ def lire(path):return path.read_text(encoding="utf-8-sig")
 def empreinte(s):return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
+TEMPLATE_CAPSULE=TEMPLATE.with_name("recette_native_001_tronc_capsule.py.txt")
+TEMPLATES={"v1":TEMPLATE,"capsule":TEMPLATE_CAPSULE}
+
+def extraire_version(source,key,version="auto"):
+    versions=list(TEMPLATES) if version=="auto" else [version]
+    matches=[]
+    for v in versions:
+        try:matches.append((v,extraire(source,lire(TEMPLATES[v]),key)))
+        except ValueError:pass
+    if len(matches)!=1:raise ValueError("Recette différente du tronc exact ou version ambiguë")
+    return matches[0]
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     q=p.add_subparsers(dest="action",required=True)
     s=q.add_parser("generer")
     s.add_argument("--fragment",type=Path,required=True);s.add_argument("--inventaire",type=Path,required=True)
-    s.add_argument("--sortie",type=Path,required=True)
-    s=q.add_parser("extraire");s.add_argument("--recette",type=Path,required=True);s.add_argument("--cle",required=True);s.add_argument("--sortie",type=Path,required=True)
+    s.add_argument("--sortie",type=Path,required=True);s.add_argument("--tronc",choices=tuple(TEMPLATES),default="capsule")
+    s=q.add_parser("extraire");s.add_argument("--recette",type=Path,required=True);s.add_argument("--cle",required=True);s.add_argument("--sortie",type=Path,required=True);s.add_argument("--tronc",choices=("auto",*TEMPLATES),default="auto")
     a=p.parse_args()
     try:
-        m=lire(TEMPLATE)
         if a.action=="generer":
+            m=lire(TEMPLATES[a.tronc])
             f=lire(a.fragment);key=constants(f)["CLE"]
             with a.inventaire.open(encoding="utf-8-sig",newline="") as flux:
                 rows=[r for r in csv.DictReader(flux) if r["origin"]==key.upper()]
@@ -114,7 +126,8 @@ def main():
             if a.sortie.name!="interieur_"+key+".py":raise ValueError("Nom de recette incorrect")
             out=assembler(f,m,rows[0])
         else:
-            out=extraire(lire(a.recette),m,a.cle)
+            version,out=extraire_version(lire(a.recette),a.cle,a.tronc)
+            print("Tronc",version)
         # Sortie nouvelle, jamais écraser une recette auteur.
         with a.sortie.open("x",encoding="utf-8",newline="\n") as f:f.write(out)
         print("SHA-256 LF",empreinte(out),"; aucune fabrication ou publication")

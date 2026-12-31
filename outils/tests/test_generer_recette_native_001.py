@@ -33,8 +33,8 @@ class Fake:
     def repere(self,*a):pass
     def vue(self,*a):pass
 
-def fonction(name,env):
-    astree=ast.parse(q.lire(q.TEMPLATE))
+def fonction(name,env,template=q.TEMPLATE):
+    astree=ast.parse(q.lire(template))
     node=next(n for n in astree.body if isinstance(n,ast.FunctionDef) and n.name==name)
     ns=dict(env)
     exec(compile(ast.Module(body=[node],type_ignores=[]),"<fixture>","exec"),ns)
@@ -81,6 +81,35 @@ class Test(unittest.TestCase):
         d=Fake();d.plan["murs"]=[[-3.,-4.,2.,2.,0,2.]]
         f=fonction("chemin",{"LEVELS":(0,4),"CLE":"test","heapq":heapq,"math":math})
         entries=[("A","a",0,-1.,0,(1,1,1)),("B","b",-3.,-4.,0,(1,1,1)),("C","c",3.,-3.,4,(1,5,1))]
+        with self.assertRaisesRegex(ValueError,"bloquée"):f(d,entries,((-2.,2.,-7.,1.56),))
+
+
+    def test_explicit_v1_and_capsule_reversible(self):
+        for version,t in q.TEMPLATES.items():
+            src=q.assembler(FRAGMENT,q.lire(t),ROW)
+            self.assertEqual(q.extraire_version(src,"e00100"),(version,FRAGMENT))
+            self.assertEqual(q.extraire_version(src,"e00100",version),(version,FRAGMENT))
+            with self.assertRaisesRegex(ValueError,"différente"):
+                q.extraire_version(src,"e00100","capsule" if version=="v1" else "v1")
+
+    def test_capsule_avoids_stair_rectangle_before_planned_ascent(self):
+        d=Fake();d.plan["volees"]=[[-2.,.001,-7.,2.,4.001,-7.,1.56]]
+        f=fonction("chemin",{"LEVELS":(0,4),"CLE":"test","heapq":heapq,"math":math},q.TEMPLATE_CAPSULE)
+        entries=[("A","a",0,-1.,0,(1,1,1)),("B","b",3.1,-7.,0,(2,1,-7)),("C","c",3.,-3.,4,(1,5,1))]
+        f(d,entries,((-2.,2.,-7.,1.56),))
+        r=d.plan["parcours"]
+        # Horizontal path cannot cut across the flight footprint, except explicit foot edge.
+        for a,b in zip(r,r[1:]):
+            if a[2]!=b[2] or a[:2]==[-2.,-7.] or b[:2]==[-2.,-7.] or a[:2]==[2.,-7.] or b[:2]==[2.,-7.]:continue
+            for i in range(101):
+                x,z=(a[j]+(b[j]-a[j])*i/100 for j in (0,1))
+                self.assertFalse(-2.53<x<2.53 and -8.31<z<-5.69,(a,b))
+        self.assertIn([3.1,-7.,0],r)
+        self.assertEqual(r[0],r[-1])
+    def test_capsule_blocks_near_station_in_stair_projection(self):
+        d=Fake();d.plan["volees"]=[[-2.,.001,-7.,2.,4.001,-7.,1.56]]
+        f=fonction("chemin",{"LEVELS":(0,4),"CLE":"test","heapq":heapq,"math":math},q.TEMPLATE_CAPSULE)
+        entries=[("A","a",0,-1.,0,(1,1,1)),("B","b",0,-6.0,0,(1,1,1)),("C","c",3.,-3.,4,(1,5,1))]
         with self.assertRaisesRegex(ValueError,"bloquée"):f(d,entries,((-2.,2.,-7.,1.56),))
 
 if __name__=="__main__":unittest.main()

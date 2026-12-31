@@ -46,3 +46,26 @@ Comparaison avant/ après sur **deux cas différents**, pas essai statistique :
 | Validation réelle jeu | non | non | non |
 
 Les temps excluent la création des modèles, l'investigation, les audits, les captures, le temps de calcul futur de Godot et le Git. Les premiers échecs de portes/stations ont été lus et corrigés, ce qui montre que le tronc ne supprime pas le besoin d'auteur. La comparaison de signatures à 14 autres maisons donne zéro chevauchement primaire. Limite majeure : la géométrie des bâtiments extérieurs reste nominale, pas une vérification d'occlusion exacte des façades. Le tronc est une accélération potentielle, pas une preuve de cadence des 19 745 maisons, et aucun rendu ou niveau de qualité artistique n'est présumé. L'intégrateur doit vérifier les parcours, E, carte séparée, restitution, jour/soir et décors de tous les niveaux avant publication.
+## Tronc capsule (option de fabrication actuelle)
+
+Deux troncs sont conservés sans réécrire les anciennes recettes : `v1` historique et `capsule` pour nouveaux candidats. `generer --tronc capsule` est le défaut ; `generer --tronc v1` reproduit le tronc ancien. `extraire` détecte uniquement un préfixe et suffixe exacts sur l’une de ces deux variantes, accepte `--tronc v1` ou `--tronc capsule` pour imposer la variante et retourne une erreur si le fragment n’est pas exactement identifiable. Le CLI imprime la variante extraite ; pour reproduire une source historique, choisir explicitement la même variante. Aucune migration d'une recette publiée n'est automatique.
+
+DX : capsule réelle Godot (rayon .31, hauteur 1.79), A* sur AABB du plan avec marge .395, pas .13 m ; toute projection de volée aux deux niveaux est interdite aux déplacements horizontaux avec marge .53 m. Seuls les segments explicites d'accès au pied/haut et transitions de niveau franchissent ce masque. Les volumes auxiliaires de collision réellement exportés restent nécessaires pour le diagnostic. Ce n'est pas une simulation de déplacement Godot.
+
+Mesure contradictoire après les rejets réels E00120 et E00109 : audit Agent Toolkit capsule-route-diagnostic fc49c2a3 sur les triangles Appuis_0, rayon .31, hauteur 1.79, probe .34, échantillonnage .05 m, tolérance support .025.
+
+| Candidat | Segments horizontaux sous rayon avant/ après | Stations sous rayon avant/ après | Nouvelle géométrie |
+|---|---:|---:|---|
+| E00120 | 15 → 2 | 0 → 0 | trajet/cadrage uniquement à ce stade |
+| E00109 | 26 → 4 | 0 → 0 | trajet seul à ce stade |
+| E00107 | 19 → 2 | 0 → 0 | trajet/cadrage uniquement |
+| E00133 | 17 → 2 | 1 → 0 | casier folios déplacé pour libérer couloir |
+| E00186 | 18 → 2 | 0 → 0 | trajet seul |
+| E00224 | - → 2 | - → 0 | recette authored directe capsule |
+| E00283 | - → 2 | - → 0 | recette authored directe capsule |
+
+Tous les résidus sont des segments explicites d'approche du pied ; les transitions de hauteur ne sont pas certifiées, et les véritables verdicts de marche/graphique restent obligatoires. Mesures avant les modifications supplémentaires E120/E109 d'objets d'accueil ; les nouveaux plans conservent 2/4 résidus et aucune station. Les anciens diagnostics AABB .225 m étaient insuffisants.
+
+10/10 tests (7 historiques conservés, 3 nouveaux) : exactitude réversible des deux variantes, projection de volée à contourner, station dangereuse refusée. Deux nouvelles recettes E224 et E283 ont été extraites/réassemblées à l'octet; test sur inventaire réel libre sans publication ni exécution. Le tronc aide à ne pas répéter des erreurs, mais il n'assure pas l'agencement, l'art, la qualité de représentation, la caméra, le moteur ou la validité de l'adresse finale.
+
+Pour les nouveaux lots : (1) récit d'usage et disposition d'après coque, (2) recette issue du tronc capsule avec modèles originaux, (3) export Blender avec appuis automatiques et sondes portes/volées, (4) diagnostic triangle capsule + intersections poses + diversité géométrique, (5) cadrage cible 33×19 rayons opaques, réviser les vues qui ne désignent pas l'objet annoncé, (6) réexport source indépendant à l'octet, (7) intégrer candidat seulement après QA réelle. Cette suite réduit les retours mais ne remplace ni jugement humain/agent sur rendu, ni native QA.
