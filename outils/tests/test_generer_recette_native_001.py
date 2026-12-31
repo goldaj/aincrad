@@ -112,4 +112,33 @@ class Test(unittest.TestCase):
         entries=[("A","a",0,-1.,0,(1,1,1)),("B","b",0,-6.0,0,(1,1,1)),("C","c",3.,-3.,4,(1,5,1))]
         with self.assertRaisesRegex(ValueError,"bloquée"):f(d,entries,((-2.,2.,-7.,1.56),))
 
+
+    def test_strict_clip_corner_and_tangent(self):
+        f=fonction("coupe_rectangle_ouvert",{},q.TEMPLATE_CAPSULE_STRICT)
+        rect=(-2.53,2.53,-8.31,-5.69)
+        self.assertTrue(f((-2.60,-5.72),(-2.21,-5.59),*rect))
+        self.assertTrue(f((-2.21,-5.59),(-2.60,-5.72),*rect))
+        self.assertFalse(f((-3.,-5.69),(3.,-5.69),*rect))  # bord exact
+        self.assertFalse(f((-3.,-4.),(-2.53,-5.69),*rect)) # contact coin
+        self.assertTrue(f((0.,-7.),(0.,-7.),*rect))
+        self.assertFalse(f((0.,-5.),(0.,-5.),*rect))
+        self.assertTrue(f((-3.,-7.),(3.,-7.),*rect))
+        self.assertFalse(f((-3.,-5.68),(3.,-5.68),*rect))
+    def test_strict_three_levels_reversed_flight(self):
+        d=Fake();d.plan["pieces"].append([0,0,20,20,8.])
+        d.plan["volees"]=[[-2.,.001,-7.,2.,4.001,-7.,1.56],[2.,4.001,-2.,-2.,8.001,-2.,1.56]]
+        clip=fonction("coupe_rectangle_ouvert",{},q.TEMPLATE_CAPSULE_STRICT)
+        f=fonction("chemin",{"LEVELS":(0,4,8),"CLE":"test","heapq":heapq,"math":math,"coupe_rectangle_ouvert":clip},q.TEMPLATE_CAPSULE_STRICT)
+        entries=[("A","a",0,-1.,0,(1,1,1)),("B","b",3.1,-7.,0,(2,1,-7)),("C","c",-3.,-2.,4,(1,5,1)),("D","d",3.,-4.,8,(1,9,1))]
+        f(d,entries,((-2.,2.,-7.,1.56),(2.,-2.,-2.,1.56)))
+        r=d.plan["parcours"]
+        self.assertEqual(r[0],r[-1])
+        for _,_,x,z,y,_ in entries:self.assertIn([x,z,y],r)
+        for a,b in zip(r,r[1:]):
+            if a[2]!=b[2]:continue
+            for px,py,pz,qx,qy,qz,w in d.plan["volees"]:
+                if abs(a[2]-py)>.02 and abs(a[2]-qy)>.02:continue
+                if a[:2] in ([px,pz],[qx,qz]) or b[:2] in ([px,pz],[qx,qz]):continue
+                self.assertFalse(clip(tuple(a[:2]),tuple(b[:2]),min(px,qx)-.53,max(px,qx)+.53,min(pz,qz)-w/2-.53,max(pz,qz)+w/2+.53),(a,b))
+
 if __name__=="__main__":unittest.main()
