@@ -778,3 +778,13 @@ Huit pages du lecteur p. 321–328 effectivement examinées le 30 décembre 2026
 - **8ᵉ :** フリーベン est de nouveau nommé comme ville d'attache de Silica, sans acquisition de logement personnel. Le fait de séjourner dans une auberge du 35ᵉ durant deux semaines ne situe pas la résidence au même endroit et ne mesure aucun trajet. Le 50ᵉ est nommé comme lieu d'attache habituel de Kirito, sans bâtiment ni localisation plus fine.
 
 [Fiche 035](../../etages/035.md) · [Fiche 047](../../etages/047.md) · [Fiche 008](../../etages/008.md) · [D19](../divergences.md#d19) · [D110](../divergences.md#d110) · [D206](../divergences.md#d206). Aucun extrait, illustration, cote, tracé, note, modèle ou choix modifié.
+
+## Début de la relecture séquentielle du PDF V5 — pages 1–8
+
+31 décembre 2026 : huit pages effectivement rendues et examinées, dont couverture, page illustrée de personnage et titre aux p. 1–3 ; p. 4–8 lues en grand format. V5 est un exemplaire français transmis, distinct des références commerciales et témoin parallèle de T1/F1, sans filiation indépendante établie.
+
+- **p. 4** : diamètre de base environ 10 km et 99 plateaux au-dessus ; note du traducteur distinguant le premier étage du rez-de-chaussée au sens français. Escalier unique entre deux étages, dans le donjon, et connexion des portails après arrivée dans la ville supérieure. Aucun détail supplémentaire sur leur géométrie.
+- **p. 5** : [même illustration liminaire de silhouette que F1 p. 7](https://github.com/goldaj/aincrad-visual-references/blob/06ea60f6b1a6d885e6b8b4650ffbcb0896e874ae/chateau/light-novel/F1-p007-silhouette-chateau.jpg) avec cartouche français différent, mentionnant 99 étages pour le château. Contradiction interne avec le texte p. 4 (1+99) ; voir [D66](../divergences.md#d66). La perspective ne permet pas de mesurer les diamètres ou d'assigner un numéro à chaque débord. Pas de nouvelle copie de l'image déjà référencée.
+- **p. 6–8, ch. 1 (front au 74ᵉ)** : passage sombre, air froid, lumière vacillante d'une torche et surface humide réfléchissante ; pas d'épaisseur d'eau établie. Pause contre un mur, souhait de retourner en ville avant la nuit, puis mouvement vers l'entrée du labyrinthe. Aucun trajet complet ni durée observée ; les distances de combat ne sont pas des dimensions architecturales. [Fiche 074](../../etages/074.md).
+
+**V5 8/204 ; 660 pages PDF locales séquentiellement examinées (652 F1/F2 +8 V5).** Aucun nouveau fichier source, aucune copie de média, cote, tracé, note, choix ou modèle modifié. Suite p. 9–16.
