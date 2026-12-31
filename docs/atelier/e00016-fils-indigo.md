@@ -32,3 +32,25 @@ Depuis le checkout projet avec le module mobilier qualifié, le [lanceur additif
 3ead0e3aedbc4d619245a0fd18878f8adcd30fe9278a6f339d030ff247ddf0a3  jeu/monde/interieurs_001_additions/e00016.json
 4c82457df37b8c519b75b38439a7888adc9b01b0dba0b4f084413ff4ae2e9099  sources/plateau/FilsIndigoE00016.blend
 ```
+
+## Reprise historique V2 — appuis et parcours explicite (31 décembre 2026)
+
+**Candidat, pas validation native.** Reprise coordonnée du pin historique `2a1bfda8dbbfb60641798969a595984d7e702dbc`, avant le cadre de finition renforcé. Pas de refonte : identité, mobilier, teintes, métier à tisser, façades et implantation inchangés. Le no-op a été refabriqué avec Blender 4.3.2 CPU, deux fils, source `ddc478c0d4fb409b392c7598abfa3a6f52fedf3b`, module mobilier `6519bd887d5da822d2a53f96c4052f7e03a6b089`, outillage additif `86b7f9c4270f076189b76af9acfd301ff741ba55`, Toolkit `817e076633d78a16231f258a8daaad2108c82e45` : GLB et JSON identiques octet pour octet au pin originel. Le réexport de la source V2 `.blend` reproduit également le GLB et le JSON V2 à l'octet.
+
+- Les trois plafonniers de galerie du dernier étage, x=.08, z=-3.05/-6.8/-9.44, avaient 8.999 mm de jour jusqu'à la sous-face effective du plafond. Seule la longueur des attaches augmente de 11 mm, sans déplacement des sources de lumière : 15/15 rayons ciblés donnent désormais 2.001 mm d'engagement. Les 15 autres suspensions restent telles quelles.
+- Les deux matelas des lits de série présentaient respectivement 12.109 et 15.757 mm de séparation minimale mesurée des traverses latérales, sans sommier porteur. Quatre petites traverses de bois par lit sont ajoutées, traversant les deux rails de manière dissimulée et supportant le matelas avec 1 mm d'engagement à leur centre. La surface supérieure du matelas garde une garde de 161/209 mm. Tous les textiles, cadres et poses existants sont conservés.
+- 118/121 lots ont leurs accessors et indices strictement identiques, dont `Appuis_0` et le métier. Les 2 620/2 620 triangles anciens des lits restent exacts (attributs et orientation des triangles), +96 triangles; dans le lot suspensions, 7 788/7 992 triangles complets sont inchangés, 204 remplacés localement en haut des trois attaches. Aucune autre intersection stricte non-coplanaire nouvelle trouvée entre lots sur les triangles modifiés, hors contacts cap-plafond volontaires (96 paires) et `Appuis`, inchangé. Les contacts bois/rails/matelas et l'engagement caché de 1 mm du bois dans le panneau d'alcôve sont voulus; ce n'est pas une certification générale de montage ni de collision.
+- Le seul changement de plan est l'ajout d'un `parcours` explicite de 184 points, 340,01 m nominaux, passant aux 50 stations (18/16/16), deux paliers intermédiaires, quatre volées en montée puis retour inversé jusqu'au seuil. Les segments de même niveau et paliers : 6 373 échantillons au pas ≤.05 m, capsule statique .31 m / 1.79 m, garde min .3121817 m (recherche bornée à .36), 0 alerte. 8 transitions ascendantes/descendantes **non évaluées par ce proxy**, obligatoirement vérifier physiquement en jeu. L'échange de niveau, la carte, le retour rue et toutes les vues natives sont impératifs avant validation. Appuis exacts et autres propriétés du plan inchangées. Pré-vol antérieur : 62/62 stations/yeux sans alerte statique, 396/396 rayons verticaux de périmètre, pas de preuve générale d'étanchéité. Pas de modification de la trémie, des portes ou des pièces.
+
+Rapports auteur associés à la version exacte, SHA-256 :
+- contact/parité locale `d90cc0518d7fbf492043efb61b600154f2814cd164ee5e2e723051d0ab643cc6` ; parité triangles/attributs `6c477a1c1772c824922565a7485b8e55cb30f9a0b7c27c359f55ddaf0714cd2a` ; croisements différentiels `27aa2514aa435c3a0cb085963af7eb301e3d47f5f4351183f1d526f56413ebaa` ; parcours horizontal/volées `9dba9a071a0a9ffe9ad93f85c194793e766b762ba9f722c22c777ef9573f0bad`.
+
+Artefacts corrigés (les anciens hashes restent au-dessus pour audit historique) :
+
+```text
+f875d4cca43148addd171d62084fbc994dbfaf0fcc818a1fece5afc2b3836641  jeu/art/interieurs_001/e00016.glb
+7be7d51e800b97a11c07cc833d99d27fe101bd8205380853d44102c406ac6c9a  jeu/monde/interieurs_001_additions/e00016.json
+2cbfbff5d717697402b899bf2015b5029fc1a89d52efe20cf47cb32d889eaa10  sources/plateau/FilsIndigoE00016.blend
+```
+
+Contre-revue CPU indépendante en aveugle : 6 paires exactes, 12 PNG (480×270, 8 échantillons, 1 fil, profil neutre, même caméra et mêmes réglages); deux macros trop serrées conservées mais non notées, deux plans plus larges ajoutés. Les quatre paires inspectables ne montrent pas de dégradation convaincante des luminaires, du métier ni des deux lits. Pas de préférence significative ni de preuve visuelle des millimètres; les contacts sont évalués séparément ci-dessus. Reçu des paires SHA-256 `18a4c37f3aaaa8e79976dd8abf1e5ca699215c3db0362cdd29445c2f95fa7f6d`, clé révélée après verrouillage `0677037db566493a56e2d84646689519fa57fdf69dba5d89a67b9ff4a3d64470`. Pas de validation artistique globale, ni de shader Godot, ni de QA native.
