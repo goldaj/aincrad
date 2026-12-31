@@ -97,14 +97,21 @@ def accroche(d,nom,fn,x,z,y,a):
 def chemin(d,entries,vols):
     # Recherche de trajectoires horizontales bornée sur les boîtes de plan,
     # rayon conservateur .28 m (le contrôle native demeure obligatoire).
-    radius=.28; step=.17
+    radius=.395; step=.13
     from functools import lru_cache
     @lru_cache(maxsize=120000)
     def libre(x,z,y):
+        # Les trajectoires horizontales évitent l'emprise des volées,
+        # y compris sous les marches: Godot peut s'engager sur leur rampe.
+        # Les seuls points franchissant ce masque sont les transitions
+        # explicites pied/haut de chaque escalier, jamais un trajet de pièce.
+        for px,py,pz,qx,qy,qz,w in d.plan["volees"]:
+            if abs(y-py)>.02 and abs(y-qy)>.02:continue
+            if min(px,qx)-.53 < x < max(px,qx)+.53 and min(pz,qz)-w/2-.53 < z < max(pz,qz)+w/2+.53:return False
         if not any(abs(yy-y)<.02 and abs(x-cx)<=w/2+.001 and abs(z-cz)<=dep/2+.001
                    for cx,cz,w,dep,yy in d.plan["pieces"]):return False
         for cx,cz,w,dep,lo,h in d.plan["murs"]:
-            if lo+h>=y+.025 and lo<y+1.76 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
+            if lo+h>=y+.025 and lo<y+1.79 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
         return True
     def segment(a,b,y):
         n=max(1,math.ceil(math.dist(a,b)/.08))
