@@ -43,10 +43,10 @@ def tablette(m,mode):
 def pupitre(m,mode):
     # Writing table and integrated seat, sculptural silhouette; no UI interaction.
     for x in (-.53,.53):
-        for z in (-.27,.23):m.poutre((x,.02,z),(x*.95,.74,z),.11,BOIS_D,BOIS)
+        for z in (-.27,.23):m.poutre((x,-.006,z),(x*.95,.74,z),.11,BOIS_D,BOIS)
     m.taille_douce((0,.79,0),(1.24,.13,.69),MIEL,BOIS,coupe=.045)
     m.taille_douce((0,.875,-.26),(1.19,.06,.10),NOIX,BOIS,coupe=.022)
-    with m.repere(-.23,.86,.025,pi*.06):tablette(m,mode)
+    with m.repere(-.23,.854,.025,pi*.06):tablette(m,mode)
     if mode%2==0:
         m.taille_douce((.34,.88,.13),(.23,.05,.22),LIN,ÉTOFFE,coupe=.02)
     else:
@@ -54,7 +54,7 @@ def pupitre(m,mode):
             tour(m,(0,0,0),[(0,.071),(.035,.095),(.14,.08),(.175,.05),(.175,.043),(.04,.033)],NOIX,ÉMAIL,12,boucher=False,nuance=.025)
             m.courbe([(.0,.11,0),(.05,.29,-.03),(.13,.35,-.06)],.012,MIEL,BOIS,5)
     for x in (-.39,.39):
-        for z in (.47,.74):m.poutre((x,.02,z),(x,.45,z),.08,BOIS_D,BOIS)
+        for z in (.47,.74):m.poutre((x,-.006,z),(x,.45,z),.08,BOIS_D,BOIS)
     m.taille_douce((0,.48,.60),(.98,.11,.44),MIEL,BOIS,coupe=.042)
     m.taille_douce((0,.55,.60),(.87,.07,.37),(VERT,ROUGE,LIN)[mode%3],ÉTOFFE,coupe=.035)
 
@@ -64,7 +64,7 @@ def rang_livre(m,mode):
     m.taille_douce((0,1.10,-.27),(1.97,2.2,.09),BOIS_D,BOIS,coupe=.025)
     for y in (.16,.75,1.34,1.97):m.taille_douce((0,y,0),(1.97,.085,.65),MIEL,BOIS,coupe=.025)
     cols=(VERT,ROUGE,ARDOISE,MIEL,BOIS_D,LIN)
-    for j,y in enumerate((.21,.80,1.39)):
+    for j,y in enumerate((.2015,.7915,1.3815)):
         for i in range(9):
             if (i+j+mode)%6==0:continue
             x=(i-4)*.198;h=.32+.04*((i+3*j+mode)%4);w=.110+.013*((i+j)%3);c=cols[(i*3+j+mode)%6]
@@ -79,8 +79,8 @@ def lutrin(m,mode):
     tour(m,(0,.19,0),[(0,.19),(.20,.18),(.66,.13),(.81,.24)],BOIS_D,BOIS,10,boucher=True,nuance=.035)
     m.taille_douce((0,.99,0),(1.13,.14,.77),MIEL,BOIS,coupe=.06)
     m.taille_douce((0,1.10,-.25),(1.03,.095,.15),NOIX,BOIS,coupe=.025)
-    m.taille_douce((0,1.105,0),(.92,.10,.65),LIN,ÉTOFFE,coupe=.025)
-    with m.repere(0,1.163,0):livre(m,mode)
+    m.taille_douce((0,1.105,.003),(.92,.10,.65),LIN,ÉTOFFE,coupe=.025)
+    with m.repere(0,1.154,0):livre(m,mode)
     losange(m,0,.68,.26,.12,.19,OCRE,BOIS,.035)
 
 def planche(m,mode):
@@ -149,24 +149,37 @@ def construit():
     serie("RangLivreEtude1",rang_livre,1,-2.60,-9.43,0,2.08,.68,2.22)
     serie("RangLivreEtude2",rang_livre,2,4.2,-9.43,0,2.08,.68,2.22)
     meuble(Meuble("table","treteaux",1.74,.81,.93,74001,PALETTE),.50,-9.43,0)
-    d.serie("LivreEtude",(.50,.936,-9.43),.2,livre,1)
+    d.serie("LivreEtude",(.50,.929,-9.43),.2,livre,1)
     meuble(Meuble("banc","coffre_siege",1.50,.58,.55,74002,PALETTE),-3.2,-4.28,0)
     # Upper room: teacher's household, study and private shelves.
-    meuble(Meuble("lit","montants",1.40,2.08,1.26,74003,LOGIS),-3.72,-1.50,H0,pi/2)
+    lit_nom,_=meuble(Meuble("lit","montants",1.40,2.08,1.26,74003,LOGIS),-3.72,-1.50,H0,pi/2)
+    assert lit_nom=="SerieMVf4c53dbf0f23126715b9_0"
+    # Sommier en quatre lattes discrètes : rails locaux haut .474447, matelas bas .4914.
+    sommier=d.lots[lit_nom[:-2]]
+    for z_latte in (-.63,-.21,.21,.63):
+        sommier.bloc((0,.4805,z_latte),(1.32,.025,.13),LOGIS.ossature,BOIS)
     meuble(Meuble("rangement","coffre",1.37,.68,.70,74004,LOGIS),-1.60,-1.18,H0)
-    d.serie("CoffreLivreEtude",(-1.60,H0+.706,-1.18),0,coffre_livre,0)
+    d.serie("CoffreLivreEtude",(-1.60,H0+.699,-1.18),0,coffre_livre,0)
     serie("RangLivreEtude2",rang_livre,2,-5.07,-3.61,H0,2.08,.68,2.22,-pi/2)
     meuble(Meuble("table","pied_central",1.50,1.13,.89,74005,LOGIS),1.31,-1.58,H0)
-    d.serie("LivreEtude",(1.31,H0+.896,-1.58),0,livre,0)
+    d.serie("LivreEtude",(1.31,H0+.889,-1.58),0,livre,0)
     meuble(Meuble("banc","dossier",1.5,.58,1.03,74006,LOGIS),1.31,-2.74,H0)
     serie("PupitreEtude2",pupitre,2,4.1,-1.65,H0,1.27,1.45,1.18)
     serie("RangLivreEtude1",rang_livre,1,4.15,-9.43,H0,2.08,.68,2.22)
     meuble(Meuble("rangement","commode",1.51,.64,1.03,74007,LOGIS),5.03,-4.12,H0,pi/2)
-    d.serie("CoffreLivreEtude",(5.03,H0+1.036,-4.12),pi/2,coffre_livre,0)
+    d.serie("CoffreLivreEtude",(5.03,H0+1.029,-4.12),pi/2,coffre_livre,0)
     meuble(Meuble("banc","coffre_siege",1.60,.60,.56,74008,LOGIS),.70,-9.40,H0)
     for y,x,z,a,k,hy in [(0,-.24,-5.90,0,0,1.4),(0,-5.53,-1.65,-pi/2,1,1.63),(0,5.53,-2.65,pi/2,2,1.64),(0,-4.65,-9.90,0,2,1.65),
               (H0,-5.53,-1.55,-pi/2,1,1.61),(H0,-5.53,-5.35,-pi/2,2,1.58),(H0,5.53,-3.0,pi/2,1,1.62),(H0,-2.85,-9.90,0,0,1.62)]:
         d.serie("PlancheEtude"+str(k),(x,y+hy,z),a,planche,k)
+        # Quatre entretoises derrière chaque panneau, portées mesurées du dos -.105
+        # aux vrais parements; pas d'emprise hors panneau ni de modification Appuis.
+        mur_dos=-.355 if z==-5.90 else (-.190068817 if z==-9.90 else -.188133449)
+        dos_avant=-.102;dos_arriere=mur_dos-.004
+        with d.lot("Boiseries").repere(x,y+hy,z,a):
+            for bx in (-.48,.48):
+                for by in (-.30,.30):
+                    d.lots["Boiseries"].bloc((bx,by,(dos_avant+dos_arriere)*.5),(.10,.10,dos_avant-dos_arriere),NOIX,BOIS)
     t=d.lot("DecorEtude","Ornements")
     for j in range(9):
         for e in (-1,1):
@@ -176,7 +189,7 @@ def construit():
     for y,h,locs in [(0,H0,[(-3.58,-1.38),(3.76,-1.38),(3.76,-3.90),(1.75,-5.18),(-2.60,-9.43),(4.20,-9.43)]),
              (H0,H,[(-3.72,-1.50),(1.31,-1.58),(4.1,-1.65),(4.15,-9.43),(-3.8,-9.2)])]:
         for x,z in locs:
-            h0=y+h-.66;d.serie("LanterneEtudeH" if y else "LanterneEtudeB",(x,h0,z),0,lanterne,.38,.46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
+            h0=y+h-.66;d.serie("LanterneEtudeH" if y else "LanterneEtudeB",(x,h0,z),0,lanterne,.38,.47 if y else .46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
     for y in (0,H0):
         for x in (-3.7,3.7):d.lumiere((x,y+2.10,-.62),"f5e2be",4.0,.95)
     stations=[("Seuil",0,-1.71,0),("Pupitres gauche",-3.0,-2.64,0),("Pupitres droite",2.10,-2.52,0),("Démonstration",1.75,-4.32,0),("Pupitre isolé",2.55,-3.90,0),("Bibliothèque",3.60,-5.30,0),("Archives",3.80,-7.70,0),("Volée",-5.20,-7.00,0),
