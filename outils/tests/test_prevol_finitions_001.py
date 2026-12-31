@@ -43,6 +43,25 @@ class Contract(unittest.TestCase):
         self.assertEqual(self.execute(),2);r=parse((self.out/'rapport.json').read_bytes());self.assertEqual(r['diagnostics']['variation']['status'],'unavailable');self.assertEqual(r['diagnostics']['seam']['status'],'completed');self.assertFalse(r['publication_allowed'])
     def test_duplicate_manifest(self):
         with self.assertRaises(ValueError):parse(b'{"key":1,"key":2}')
+    def test_plan_types(self):
+        for data in (None,[],{'format':'aincrad.interieur/1','id':100001.0}):
+            self.plan.write_text(json.dumps(data),encoding='utf8');self.m['plan_sha256']=sha(self.plan)
+            with self.assertRaisesRegex(ValueError,'wrong plan identity'):
+                if self.manifest.exists():self.manifest.unlink()
+                self.execute()
+            self.assertFalse(self.out.exists())
+    def test_release_manifest_types(self):
+        f=self.root/'bad-revision.json'
+        for data in (None,[],{'revision':PIN,'files':[]}):
+            f.write_text(json.dumps(data),encoding='utf8')
+            with self.assertRaisesRegex(ValueError,'invalid release manifest'):verified_sources(self.toolkit,f)
+    def test_git_output_forbidden(self):
+        repo=self.root/'other-repo';repo.mkdir();(repo/'.git').write_text('gitdir: somewhere',encoding='utf8');self.out=repo/'scratch'
+        with self.assertRaisesRegex(ValueError,'Git checkout'):self.execute()
+        self.assertFalse(self.out.exists())
+    def test_plan_budget_before_hash(self):
+        self.plan.write_bytes(b' '*((16*1024*1024)+1))
+        with self.assertRaisesRegex(ValueError,'input byte budget'):self.execute()
     def test_tampered_toolkit(self):
         if 'AINCRAD_TEST_FINISH_TOOLKIT' not in os.environ:self.skipTest('explicit exact toolkit required')
         copies=self.root/'copies';copies.mkdir()

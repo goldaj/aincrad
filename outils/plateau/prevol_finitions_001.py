@@ -43,7 +43,7 @@ def verify_report(r,kind,asset,contract):
     else:req(isinstance(r.get('regions'),list) and bool(r['regions']) and r.get('advisory_only') is True,'missing seam results')
 
 def verified_sources(toolkit,revision):
-    m=parse(bounded(revision,65536));req(set(m)=={'revision','files'} and m['revision']==PIN and set(m['files'])==DEP_NAMES,'invalid release manifest')
+    m=parse(bounded(revision,65536));req(isinstance(m,dict) and set(m)=={'revision','files'} and m['revision']==PIN and isinstance(m['files'],dict) and set(m['files'])==DEP_NAMES,'invalid release manifest')
     out={}
     for name,want in m['files'].items():
         req(isinstance(want,str) and HEX.fullmatch(want),'invalid source digest')
@@ -53,14 +53,22 @@ def verified_sources(toolkit,revision):
 def run(stage,key,manifest,toolkit,output,revision):
     stage=stage.resolve();output=output.resolve();toolkit=toolkit.resolve();manifest=manifest.resolve()
     req(not output.exists() and not within(output,stage) and not within(stage,output) and not within(output,toolkit) and not within(toolkit,output),'fresh output outside stage/toolkit required')
+    # Reject output under a Git checkout (including invoked tool's checkout),
+    # even if the candidate is a detached scratch copy. No repository query or write.
+    for ancestor in (output,*output.parents):
+        req(not (ancestor/'.git').exists(),'output inside Git checkout forbidden')
+    for ancestor in Path(__file__).resolve().parents:
+        if (ancestor/'.git').exists():
+            req(not within(output,ancestor) and not within(ancestor,output),'output intersects tool repository');break
     req(re.fullmatch(r'e[0-9]{5}|[rl][0-9]{4}',key) and key!='e00000','invalid ordinary key')
     glb=(stage/f'jeu/art/interieurs_001/{key}.glb').resolve();plan=(stage/f'jeu/monde/interieurs_001_additions/{key}.json').resolve()
     req(within(glb,stage) and within(plan,stage),'candidate escapes stage')
     raw=bounded(manifest,65536);m=parse(raw)
     req(isinstance(m,dict) and set(m)=={'schema','key','glb_sha256','plan_sha256','contracts'} and m['schema']=='aincrad.prevol-finitions/1' and m['key']==key,'invalid candidate manifest')
     req(all(isinstance(m[k],str) and HEX.fullmatch(m[k]) for k in ('glb_sha256','plan_sha256')),'invalid asset digest')
-    req(glb.stat().st_size<=512*1024*1024 and sha(glb)==m['glb_sha256'] and sha(plan)==m['plan_sha256'],'candidate asset/plan SHA mismatch')
-    p=parse(bounded(plan,16*1024*1024));expected={'e':100000,'r':200000,'l':300000}[key[0]]+int(key[1:]);req(p.get('format')=='aincrad.interieur/1' and p.get('id')==expected,'wrong plan identity')
+    req(glb.stat().st_size<=512*1024*1024,'GLB byte budget')
+    plan_raw=bounded(plan,16*1024*1024);req(sha(glb)==m['glb_sha256'] and sha_bytes(plan_raw)==m['plan_sha256'],'candidate asset/plan SHA mismatch')
+    p=parse(plan_raw);expected={'e':100000,'r':200000,'l':300000}[key[0]]+int(key[1:]);req(isinstance(p,dict) and p.get('format')=='aincrad.interieur/1' and type(p.get('id')) is int and p['id']==expected,'wrong plan identity')
     c=m['contracts'];req(isinstance(c,dict) and set(c)<=set(TOOLS),'unknown diagnostic')
     # No-contract path makes no claim and does not load external modules.
     src=verified_sources(toolkit,revision) if c else {}
