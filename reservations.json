@@ -1308,11 +1308,19 @@
           "owner": "maison-residentielle",
           "reason": "Maison des pas surs - foyer aventuriers condition physique et equilibre non combatif, zone exercice, rangement, eau et linge, repas et chambres; usage fictif, aucune arme ni gameplay.",
           "utc_ns": 1798728215855436900
+        },
+        {
+          "nonce": "c5d6610666bd4355b4bee1c09f41eb01",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "72ccff10d8b5dd8da68346559bcb6516deb2dd9a",
+          "reason": "V4 exact candidate foyer exercice non combatif; 95 strict pairs zero, capsule 30 views/18 stations, corrected coplanars, native pending",
+          "utc_ns": 1798728685239641100
         }
       ],
       "owner": "maison-residentielle",
-      "pin": null,
-      "status": "reserved"
+      "pin": "72ccff10d8b5dd8da68346559bcb6516deb2dd9a",
+      "status": "candidate"
     },
     "e00191": {
       "history": [
