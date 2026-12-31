@@ -186,7 +186,9 @@ def construire():
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.56,3.56,-5.75,1.51),teinte=BOISBRUN,lames=("b8a47f","c4b391","b0a182","aa956d"),couvrir=False)
     galerie(d,adr,(3.25,-3.25,-1.63,1.51),teinte=BOISBRUN,lames=("b2a081","c4b391","b0a182","bbaa88"),bas_sol=H,face_rue=True)
-    for nom,x in (("montee",-4.496),("descente",4.526),("monteeHaut",4.186),("descenteHaut",-4.216)):d.plan["vues"][nom][0]=x
+    for nom,x in (("montee",-4.496),("descente",4.426),("monteeHaut",4.186),("descenteHaut",-4.216)):d.plan["vues"][nom][0]=x
+    d.plan["vues"]["descente"][2]=-5.65
+    d.plan["stations"][1][1:3]=[4.426,-5.65]
     def meuble(n,xyz,a,f,dim,station):
         d.serie(n,xyz,a,f);x,y,z=xyz;w,ht,l=dim
         if abs(abs(a)-pi/2)<.01:w,l=l,w
