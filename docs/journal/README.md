@@ -2535,3 +2535,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Jeux** — [IC1S7/8](../sources/integral-factor-plans.md#itinéraire-vers-le-boss-du-1ᵉʳ) : 12 captures examinées, ancien passage Tolbana/prairie/guide, feuille de première zone du boss et fond lumineux de la scène, références intégrées directement à la fiche 001. **2406 sources /2222 URL.** Aucun tracé, note, cote, choix, média ou modèle modifié.
 
 - **31 décembre 2026 · Annexes** — [V5 p.105–112](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-105112), 112/204 : confirmation indépendante de pagination mais non de texte pour la pièce d'Agil, le colisée et les espaces d'attente, planche non archivée. **804 PDF locales,16 112 ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+- **31 décembre 2026 · Romans** — [F9 p.41–48](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4148), 48/376 : approche d'une grotte de l'Underworld, source de la Ruhr, aucune donnée attribuée à Aincrad initial. **812 PDF locales,16 112 ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
