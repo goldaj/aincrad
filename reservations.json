@@ -1416,11 +1416,19 @@
           "pin": "a204b62660f7553fcc713dca5bc071530c8a4702",
           "reason": "V2 retouche preventive des carnets et repas apres pre-revue CPU, plan inchang\u00e9, premi\u00e8re QA native attendue.",
           "utc_ns": 1798733330643821200
+        },
+        {
+          "nonce": "02419344540944dfa53e5fe456ca3cfe",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "ea9eec128b72cd53be98fca08d4f72b58e3fa01c",
+          "reason": "QA native V2 667/667, 54 vues, 163.99m, revue 61c8091f et regression L6 148/148, main/dot et empreintes exactes verifies.",
+          "utc_ns": 1798734958510124700
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "a204b62660f7553fcc713dca5bc071530c8a4702",
-      "status": "candidate"
+      "pin": "ea9eec128b72cd53be98fca08d4f72b58e3fa01c",
+      "status": "merged"
     },
     "e00194": {
       "history": [
