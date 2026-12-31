@@ -1510,11 +1510,19 @@
           "pin": "e9b543f3f82febd2baed534407feff29563e3108",
           "reason": "V3 assistance directe, couture double lit corrigee, mesures et revue CPU independante favorables; recette native requise",
           "utc_ns": 1798738518043624300
+        },
+        {
+          "nonce": "704e56dabdc64e9683065f426e45bbed",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "ca499b833dae876406ee5aac9ca63aca6f2b5958",
+          "reason": "V3 exact main/dot 1242/1242 90 vues 517.62m, 5 checks et SHA GLB/plan verifies",
+          "utc_ns": 1798739284412320800
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "e9b543f3f82febd2baed534407feff29563e3108",
-      "status": "candidate"
+      "pin": "ca499b833dae876406ee5aac9ca63aca6f2b5958",
+      "status": "merged"
     },
     "e00197": {
       "history": [
