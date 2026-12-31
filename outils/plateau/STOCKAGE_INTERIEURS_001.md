@@ -1,0 +1,36 @@
+# Mesure et contrat de stockage des intérieurs ordinaires (001)
+
+## Épreuve GOLD-R&D — 31 décembre 2026
+
+Question : le poids GLB brut est-il représentatif de la distribution Godot, et peut-on rendre une maison absente du jeu de base accessible par un paquet séparé sans régénérer ce jeu ? Critères de succès : distinguer taille brute, cache et delta PCK (octets exacts), import initial sans `.godot` et rejeu avec cache, conserver le même cache importé aux SHA-256, constater l'absence de la ressource avant montage puis charger réellement sa scène après montage d'un pack séparé. Témoins : microprojet identique sans GLB, et montage avec `replace_files=false` dans ce microprojet. Pas de GPU, jeu complet ou nouvelle règle de chargement dans cette épreuve.
+
+```powershell
+python -B outils/plateau/mesurer_stockage_interieurs_001.py `
+    --repo . --godot "$godot_console" --sortie "$nouvelle_sortie" e00003 e00004
+```
+
+L'outil crée des microprojets disjoints et une sortie neuve **hors dépôt**. Il copie uniquement les GLB du prototype et les `.import` associés après vérification des octets sources, lance Godot en mode `--headless --editor --import` avec données utilisateur isolées, rejoue l'import, exporte le pack Windows et le monte depuis le témoin. Il conserve les commandes, les logs avec empreintes SHA-256, la révision Git source et les timings. Les quatre tests unitaires sont sans moteur : `python -B outils/tests/test_mesurer_stockage_interieurs_001.py`.
+
+Résultats mesurés sur Windows, Godot 4.8 stable (`6b1d9928d`), révision source du prototype `2d8c41bd59b89de8acf7f3331c93c8647ff686b1`. SHA-256 exécutable Godot `ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e`. Pack témoin : 1 476 octets. Les timings incluent démarrage/arrêt des processus; « froid » signifie cache Godot absent, pas cache disque OS purgé. Il ne faut pas soustraire l'import chaud pour déduire le temps de rendu ou d'ouverture en jeu.
+
+| Prototype | GLB source (octets) | Cache `.godot/imported` | Pack complet (octets) | Coût marginal PCK | Import froid / chaud | Export PCK | Montage et instance (processus inclus) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E00003 | 11 434 116 | 3 141 664 | 3 143 464 | 3 141 988 | 5,922 / 5,766 s | 6,062 s | 0,391 s ; 30 enfants |
+| E00004 | 10 078 724 | 2 864 596 | 2 866 392 | 2 864 916 | 6,703 / 5,657 s | 5,266 s | 0,375 s ; 32 enfants |
+
+- E00003 source SHA-256 `b61c1fee9ad9d5af048fc5e2f08d8cf712e6bd4f917ff182cb701cada7cf72ef`; pack `d76a48955b34388660fb3b1516dbfa38f2604d2c5774e6c65cd152cc487d4dbe`.
+- E00004 source SHA-256 `83e3c17285ae9fb1f19a8d87d5475de17b3df11437777dfe6f4cc81041500685`; pack `7c9fcf622b0a8f61eace744c399caaabcf4cf555f8c9cb743107690aec315b6d`.
+- 2/2 caches importés strictement identiques entre import initial et rejeu. 2/2 packs montés : `PACK_MONTE avant=false scene=true` avec 30 et 32 enfants racine; code 0, stderr vide. 4/4 tests unitaires réussis. Pas de capture, marche, VR ou mesure GPU; aucune maison n'est validée graphiquement par cet essai.
+
+Le coût marginal mesuré représente environ 27,5–28,4 % des GLB bruts. Extrapoler la moyenne de ces **deux seuls prototypes** aux 19 745 candidats gelés conduirait encore à environ 59,3 Go décimaux de PCK, en plus du jeu existant (et sans compter les sources éditables, Git, ni le manifeste). Ce n'est pas une prédiction du poids final : il faut élargir le panel par gabarit et métier, notamment les variantes riches en mobilier. Cette mesure suffit à écarter une distribution monolithique fondée sur une simple multiplication des GLB actuels.
+
+## Contrat proposé : packs optionnels à la demande (aucune implémentation moteur)
+
+1. Le jeu de base conserve les adresses stables, le plan documentaire et le moteur/additif; aucun dépôt public ne devrait porter 20 000 copies complètes lourdes d'assets. Un manifeste versionné indique clé, ID, version de recette/toolkit, plan et empreinte, chemins de ressources attendus, hash SHA-256/poids du pack, dépendances communes (version et hash) et version compatible du moteur/importateur. Il distingue `préparé`, `produit`, `QA technique`, `revue visuelle` et `publié` plutôt que déclarer toutes les adresses jouables.
+2. La génération tourne au préalable (worker Blender via recette déterministe, pas Blender chez le joueur). Réutiliser les bibliothèques de matériaux, textures, formes et meubles en variant réellement géométrie, composition et usage; mesurer le bénéfice de déduplication/différences de maillages sans dupliquer mécaniquement des intérieurs. Un cache de produits par hash de contenu permet une reprise et un réexport reproductible. Évaluer ce pipeline indépendamment des paquets de distribution.
+3. Le paquet final ne devrait contenir que ses ressources uniques et leurs remaps/imports cohérents; les communs ont un paquet de base séparé ou appartiennent au jeu. Le microprojet prouve qu'un PCK additionnel peut être monté auprès d'un hôte ne contenant pas l'asset. Il **ne** prouve pas l'export différentiel sans collisions du jeu final. Examiner paquets par maison, puis par îlot/district (réduire le nombre de fichiers et montages). Préparer les paquets avec le même moteur/importateur, sans scripts tierces parties, et rejeter tout chemin non prévu ou doublon.
+4. Avant montage, valider manifestes et hashes, chemins confinés à `art/interieurs_001/...` et métadonnées import/export nécessaires. Dans un futur prototype moteur, ne pas remplacer de ressources globales : `ProjectSettings.load_resource_pack(path,false)` avec contrôle d'identité du plan/asset. Un pack absent ou périmé n'est jamais un volume interchangeable ou une façade fictivement visitable; signaler l'indisponibilité et conserver la rue/position normale. Aucun accès réseau, installation automatique, purge ou permission nouvelle n'est décidé par ce contrat.
+5. Tester en microprojet puis jeu réel une paire de paquets, dépendances communes, même nom interdit, pack corrompu, pack absent, version différente et relecture après redémarrage. Vérifier E aller/retour, collisions, sauvegarde/reprise, scénario hors-ligne. Le moteur actuel libère les nœuds de la maison; monter un pack ne garantit pas la libération de ses métadonnées/ressources. Mesurer RSS/VRAM, durée d'ouverture à froid/chaud et comportement après 1/10/100 montages; n'introduire un cache disque borné/éviction qu'après avoir défini les états actifs, les limites et la reprise. Ne jamais prétendre qu'un pack monté peut être démonté sans vérifier l'API/effet réel.
+6. Seuil de décision : comparer export monolithique, sidecars par maison et sidecars par groupe sur un lot identique d'au moins 10 prototypes, vérifier rendu et collisions à parité. Si le partage paramétrique réduit substantiellement les octets et conserve la différenciation, préférer cette voie. Publier les deltas source/cache/PCK, durées et limites avant toute modification du runtime. Un dossier de paquets locaux à côté de l'exécutable est une piste pour l'essai, pas une promesse de téléchargement gratuit ni d'espace illimité.
+
+L'épreuve actuelle n'altère ni l'export officiel, ni le registre, ni les procédures de contrôle d'accès et de QA graphique. Elle justifie le pilote de paquets locaux, pas le passage immédiat à cette architecture.
