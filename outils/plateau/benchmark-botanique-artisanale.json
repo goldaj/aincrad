@@ -1,0 +1,29 @@
+{
+  "scope": "pure Python geometry, not Blender or renderer",
+  "witnesses": [
+    {
+      "name": "plat",
+      "vertices": 126,
+      "faces": 124,
+      "median_ms": 0.18044250009552343,
+      "sha256_vertices_faces": "f722428c20699242a5cab6006be6e791dd37b7ff4eb2f91341243e33411fd03d",
+      "repetitions": 10
+    },
+    {
+      "name": "creux",
+      "vertices": 126,
+      "faces": 124,
+      "median_ms": 0.1687855010459316,
+      "sha256_vertices_faces": "86c3413db7b19fef86250ed14aa0a19f045527f6eaba63b2c68ef801eac04529",
+      "repetitions": 10
+    },
+    {
+      "name": "feuille",
+      "vertices": 70,
+      "faces": 68,
+      "median_ms": 0.10037399988505058,
+      "sha256_vertices_faces": "7aa8fb77bf28499c54f4c5204ee281812f64b7dd7e39e50cbbeaf9666a4e4b33",
+      "repetitions": 10
+    }
+  ]
+}
