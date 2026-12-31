@@ -293,7 +293,7 @@ def construire():
     d.bloc((5.65,.71,-3.54),(1.09,1.42,2.16));d.repere("Méridienne",3.97,-3.54)
     d.serie("TableEtoilee",(4.22,0,-5.51),.31,table_marqueterie)
     d.bloc((4.22,.46,-5.51),(1.33,.92,1.33));d.repere("Table étoilée",2.89,-5.51)
-    d.serie("PanneauArches",(1.59,1.76,-7.70),0,panneau_arches)
+    d.serie("PanneauArches",(1.59,1.76,-7.65),0,panneau_arches)
     tapis_losanges(d.lot("TapisShowroom"),4.23,0,-3.32,2.10,2.64)
     tapis_losanges(d.lot("TapisAccueil"),0,0,-1.62,1.73,2.02)
     # Deux petites piles de bois près du rayonnage; pas de collision dans l'allée.
