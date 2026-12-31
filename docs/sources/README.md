@@ -685,3 +685,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **S24JPSONY** — [SAO 24, aperçu japonais Sony](retours.md#contre-lecture-de-sao-24-dans-laperçu-sony--31-décembre-2026) : carte liminaire et 24 positions textuelles jusqu'à fin gratuite. Souvenirs de la tour et du fauteuil du premier SAO ; les deux cercles chiffrés sont d'Unital Ring. Même édition BJN24. **2368 sources / 2184 URL**, compteurs locaux inchangés.
+
+**31 décembre, IF 35 :** [IC35S4–5](integral-factor-plans.md#35ᵉ--du-chemin-de-lune-au-labyrinthe-chapitres-45), 2 textes et 14/15 captures ciblées. Le labyrinthe principal et l'enclos ont des entrées fonctionnelles distinctes depuis le chemin de lune. **2370 sources / 2186 URL**, IFM35 5/2/2 inchangé ; ni média copié ni cote ou géométrie modifiée.
