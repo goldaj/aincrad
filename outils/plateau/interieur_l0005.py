@@ -1,7 +1,7 @@
 """L0005 - Cabinet des loupes de cuivre. Invention non canonique."""
 import json,sys,os
 from pathlib import Path
-from math import sin,cos,pi,tau,hypot,sqrt,exp
+from math import sin,cos,pi,tau,hypot,sqrt,exp,atan2
 from types import SimpleNamespace
 ICI=Path(__file__).resolve().parent
 sys.path.insert(0,str(ICI))
@@ -388,6 +388,98 @@ def lit_simple(m,k=0):
         else:
             for j in (-1,1):m.poutre((x-.10,1.02+j*.07,-.981),(x+.10,1.02+j*.07,-.981),.018,BRUN,BOIS)
 
+def gobelet_creux(m,p,r=.064,h=.156,c="b9a784",anse=True):
+    """Culot fermé séparément, bord arrondi, vraie cavité jusqu'à 14 mm du pied."""
+    x,y,z=p
+    tour(m,p,[(0,r*.73),(.009,r*.75),(h*.15,r*.81),(h*.60,r*.94),
+              (h*.94,r),(h,r*.98),(h,r*.83),(h*.92,r*.81),
+              (h*.54,r*.76),(.018,r*.64),(.014,r*.59)],c,GRÈS,40,
+         boucher=True,nuance=.012)
+    if anse:
+        pts=[(x+r*.86,y+h*.76,z),(x+r*1.35,y+h*.74,z),
+             (x+r*1.52,y+h*.53,z),(x+r*1.35,y+h*.30,z),(x+r*.79,y+h*.25,z)]
+        m.courbe(pts,.012,c,GRÈS,12,lisser=True)
+    # Anneau de cuisson appliqué à l'extérieur, pas de disque de surface.
+    tour(m,p,[(h*.115,r*.785),(h*.135,r*.795),(h*.16,r*.814)],
+         melange(c,.73),GRÈS,40,nuance=.008)
+
+
+def carnet_prive(m,p,w,l,ouvert=False,c=CUIR,diagramme=False):
+    x,y,z=p
+    m.taille_douce((x,y+.012,z),(w,.024,l),c,BOIS,k=0,coupe=.008)
+    if not ouvert:
+        m.taille_douce((x,y+.030,z),(w*.89,.020,l*.91),CREME,BOIS,k=0,coupe=.005)
+        m.taille_douce((x,y+.047,z),(w,.014,l),c,BOIS,k=0,coupe=.006)
+        for t in (-1,1):
+            m.poutre((x-w*.46,y+.055,z+t*l*.34),(x+w*.46,y+.055,z+t*l*.34),.006,OR,LAITON)
+        m.bloc((x,y+.058,z),(w*.38,.006,l*.20),BOISF,BOIS)
+        for j in range(2):
+            m.poutre((x-w*.14,y+.062,z+(j-.5)*.021),(x+w*.14,y+.062,z+(j-.5)*.021),.0025,ENCRE,BOIS)
+        return
+    for side in (-1,1):
+        cx=x+side*w*.245
+        m.taille_douce((cx,y+.036,z),(w*.48,.035,l*.95),IVOIRE,BOIS,k=0,coupe=.008)
+        for j in range(6):
+            zz=z-l*.35+j*l*.105
+            if side==1 and diagramme and j in (1,2,3,4):continue
+            u=w*(.16+.027*sin(j*2.7+side))
+            m.poutre((cx-u,y+.0545,zz),(cx+u,y+.0545,zz),.0026,ENCRE,BOIS)
+    if diagramme:
+        # Croquis fictif de monture sur page droite, sans prescription.
+        for u in (-1,1):
+            cx=x+w*.245+u*w*.090
+            m.courbe([(cx+w*.073*cos(i*tau/32),y+.055,z+w*.073*sin(i*tau/32))
+                      for i in range(33)],.0025,ENCRE,BOIS,6,cap=False,lisser=True)
+        m.courbe([(x+w*.245-w*.016,y+.055,z),(x+w*.245,y+.055,z-.017),
+                  (x+w*.245+w*.016,y+.055,z)],.0025,ENCRE,BOIS,6,lisser=True)
+    m.courbe([(x,y+.058,z-l*.38),(x+.018,y+.057,z),(x+.027,y+.057,z+l*.47),
+              (x+.033,y+.019,z+l*.53)],.006,ROUGE,ÉTOFFE,8,lisser=True)
+
+
+def rouleau_linge(m,p,length,r,c,angle=0):
+    """Nappe roulée : véritable spirale ouverte à ses deux extrémités, tranche cousue."""
+    # Axe dans le plan du plateau; bas du rouleau = y.
+    x,y,z=p
+    u=Vector((cos(angle),0,sin(angle)));v=Vector((-sin(angle),0,cos(angle)))
+    center=Vector((x,y+r,z))
+    def q(t,qax,thick=0):
+        rr=r*(.19+.81*t/(tau*2.25))+thick
+        return center+u*qax+Vector((0,rr*sin(t+pi),0))+v*rr*cos(t+pi)
+    n=104
+    for i in range(n):
+        t=tau*2.25*i/n;tt=tau*2.25*(i+1)/n
+        m.face([q(t,-length*.5),q(tt,-length*.5),q(tt,length*.5),q(t,length*.5)],c,ÉTOFFE)
+        for side in (-1,1):
+            a=side*length*.5
+            m.face([q(t,a),q(t,a,-.004),q(tt,a,-.004),q(tt,a)] if side==1 else
+                   [q(tt,a),q(tt,a,-.004),q(t,a,-.004),q(t,a)],melange(c,.82),ÉTOFFE)
+    for side in (-1,1):
+        m.courbe([q(tau*2.25*i/n,side*length*.485,.001) for i in range(n+1)],
+                 .0029,melange(c,.68),ÉTOFFE,6,lisser=True)
+
+
+def pli_linge(m,p,w,l,c,seed):
+    """Pile d'étoffes distinctes, surface légèrement cintrée, ourlet non chargé."""
+    x,y,z=p
+    for i in range(2):
+        wi=w*(1-.07*i);li=l*(1-.05*i);cx=x+.008*i;cz=z-.01*i
+        m.taille_douce((cx,y+.023+.039*i,cz),(wi,.046,li),melange(c,1-.10*i),
+                      ÉTOFFE,k=1,coupe=.014)
+        for sg in (-1,1):
+            m.courbe([(cx-wi*.41+j*wi*.82/16,y+.043+.039*i+.003*sin(j*.8+seed),
+                       cz+sg*(li*.43+.003*sin(j*.8))) for j in range(17)],.0035,
+                      melange(c,.68),ÉTOFFE,6,lisser=True)
+
+
+def affaire_fermee(m,p,w,l,c):
+    x,y,z=p
+    m.taille_douce((x,y+.049,z),(w,.098,l),c,BOIS,k=0,coupe=.023)
+    m.taille_douce((x,y+.107,z),(w+.009,.020,l+.006),melange(c,1.08),BOIS,k=0,coupe=.010)
+    for a in (-1,1):
+        m.taille_douce((x+a*w*.31,y+.117,z),(w*.09,.009,l*.97),NOYER,BOIS,k=0,coupe=.004)
+    m.taille_douce((x,y+.080,z+l*.50),(w*.18,.050,.014),OR,LAITON,k=0,coupe=.004)
+
+
 def coffre_logis(m,k=0):
     for x in (-.59,.59):
         for z in (-.31,.31):m.taille_douce((x,.065,z),(.14,.13,.14),NOYER,BOIS,k=1,coupe=.025)
@@ -398,8 +490,27 @@ def coffre_logis(m,k=0):
         m.disque(s*.42,.44,.426,.037,OR,LAITON,20,.014)
     m.taille_douce((0,.58,.421),(.18,.22,.057),OR,BOIS,k=1,coupe=.024)
     m.courbe([(-.08,.54,.456),(-.07,.46,.48),(0,.43,.49),(.07,.46,.48),(.08,.54,.456)],.021,BRONZE,LAITON,12,lisser=True)
-    tissu(m,-.30,.81,-.03,.47,.44,INDIGO if k==0 else LIN,seed=k)
-    m.taille_douce((.33,.834,.03),(.33,.048,.29),CUIR,BOIS,k=1,coupe=.014)
+    if k==0:
+        # Maître : linge roulé de travail mis de côté, journal fermé,
+        # étui personnel en cuir et petite lettre cachetée.
+        rouleau_linge(m,(-.43,.81,-.08),.45,.086,INDIGO,.11)
+        carnet_prive(m,(.06,.81,-.065),.32,.37,False,NOYER)
+        affaire_fermee(m,(.46,.81,.065),.31,.38,CUIR)
+        m.taille_douce((-.37,.816,.235),(.28,.011,.16),CREME,BOIS,k=0,coupe=.004)
+        m.poutre((-.48,.823,.195),(-.37,.823,.242),.0035,BRUN,BOIS)
+        m.poutre((-.26,.823,.195),(-.37,.823,.242),.0035,BRUN,BOIS)
+        m.fut((-.37,.822,.242),(-.37,.833,.242),.024,.027,ROUGE,BOIS,20)
+    else:
+        # Apprenti : linge plié et carnet d'étude ouvert sur croquis
+        # de monture. Objet d'entraînement distinct : lunettes non garnies.
+        pli_linge(m,(-.43,.81,-.043),.43,.48,LIN,2)
+        carnet_prive(m,(.12,.81,-.045),.52,.40,True,INDIGO,True)
+        a=.49;z=.14;r=.043;sep=.056
+        for sign in (-1,1):
+            cercle_section(m,(a+sign*sep,.82,z),r,.006,pi/2,BRONZE,True)
+        m.courbe([(a-sep+r,.82,z),(a,.825,z-.013),(a+sep-r,.82,z)],.005,OR,LAITON,10,lisser=True)
+        m.poutre((a-sep-r,.820,z),(a-sep-r-.012,.822,z+.10),.004,NOYER,BOIS)
+        m.poutre((a+sep+r,.820,z),(a+sep+r+.012,.822,z+.10),.004,NOYER,BOIS)
 
 def chevet_logis(m,k=0):
     # Deux petites consoles personnelles : table de chevet à tiroir ou
@@ -415,15 +526,16 @@ def chevet_logis(m,k=0):
         m.fut((-.14,.77,-.05),(-.14,.94,-.05),.022,.025,NOYER,BOIS,20)
         ell(m,(-.14,1.05,-.05),(.105,.12,.105),"f2d8af",VITRE,n=32,k=18)
         m.fut((-.14,1.16,-.05),(-.14,1.20,-.05),.093,.040,OR,LAITON,24)
-        m.taille_douce((.15,.744,.095),(.21,.038,.29),CUIR,BOIS,k=1,coupe=.016)
+        carnet_prive(m,(.15,.725,.076),.24,.32,True,CUIR)
+        m.poutre((.057,.784,-.085),(.22,.785,-.090),.007,NOYER,BOIS)
     else:
         for i in range(3):
             a=i*tau/3;x=.22*cos(a);z=.22*sin(a)
             m.poutre((x,0,z),(.14*cos(a),.53,.14*sin(a)),.068,NOYER,BOIS)
         m.fut((0,.52,0),(0,.60,0),.31,.31,BOISF,BOIS,46)
-        tissu(m,-.07,.60,.04,.32,.30,LIN,1)
-        cuvette(m,(.13,.60,-.03),.105,.075)
-        m.fut((.13,.60,-.03),(.13,.78,-.03),.046,.058,"b5c5bf",GRÈS,26)
+        pli_linge(m,(-.117,.60,.065),.205,.228,LIN,1)
+        cuvette(m,(.13,.60,-.055),.105,.075)
+        gobelet_creux(m,(.13,.625,-.055),.056,.144,"a3b8b2",False)
 
 def table_partage(m):
     for x in (-.53,.53):
@@ -438,8 +550,26 @@ def table_partage(m):
         ell(m,(0,.55,z),(.28,.044,.19),INDIGO if s<0 else POMME,ÉTOFFE,n=28,k=16)
     cuvette(m,(-.30,.965,-.12),.15,.10)
     cuvette(m,(.27,.965,-.07),.13,.095)
-    m.fut((.20,.965,.35),(.20,1.13,.35),.052,.065,"b8b29a",GRÈS,26)
-    m.taille_douce((-.30,.984,.28),(.25,.038,.29),CUIR,BOIS,k=0,coupe=.015)
+    # Deux bols partagés : ragoût sous lèvre et petits légumes visibles.
+    for cx,cz,r in ((-.30,-.12,.15),(.27,-.07,.13)):
+        # Rayon de liquide inférieur à la paroi interne à la cote.
+        m.fut((cx,1.014,cz),(cx,1.026,cz),r*.63,r*.70,"94734d",GRÈS,40)
+        for i,col in enumerate(("be8952","b8a47a","9c793c","6c8856","c19961")):
+            a=i*tau/5+.33;rx=r*.39*cos(a);rz=r*.37*sin(a)
+            ell(m,(cx+rx,1.030+.005*sin(i),cz+rz),(.019+.005*(i%2),.010,.018),
+                col,BOIS,n=18,k=10,seed=i)
+    gobelet_creux(m,(.20,.965,.32),.065,.156,"b8b29a",True)
+    m.taille_douce((-.30,.984,.28),(.30,.038,.30),NOYER,BOIS,k=0,coupe=.015)
+    # Pain individuel coupé, croûte et mie distinctes.
+    ell(m,(-.34,1.052,.28),(.084,.049,.104),"ab7846",BOIS,n=30,k=18,seed=3)
+    for i in range(2):
+        m.taille_douce((-.235+i*.008,1.026+.014*i,.265+i*.035),
+                      (.095,.024,.122),"d3ba83",BOIS,k=1,coupe=.010)
+    # Cuillères creusées en petite ellipse par véritable profil tourné.
+    for x,z,a in ((-.495,.13,-.28),(.485,.10,.26)):
+        m.poutre((x, .978,z-.08),(x+.075*sin(a),.978,z+.085),.011,BOISF,BOIS)
+        tour(m,(x,.969,z-.113),[(0,.018),(.004,.032),(.018,.031),
+               (.020,.027),(.011,.022),(.006,.011)],BOISF,BOIS,26,boucher=True)
 
 def armoire_logis(m):
     for x in (-.79,.79):m.taille_douce((x,.97,0),(.15,1.94,.76),NOYER,BOIS,k=1,coupe=.029)
@@ -480,9 +610,10 @@ class BaieLoupe(Baie):
 def construire():
     d=Interieur(ID,"Cabinet des loupes de cuivre","Logette L0005, porte des loupes",SEUIL,DEHORS,ambiance="boutique",recul=1.48)
     d.plan.update(superpose=True,court="Loupes",largeur_entree=1.43,largeur_sortie=1.43,portee=2.90,accueil=1.38,
-                    eclairage={"fond":"a7babe","ambiant":"e2d9c6","energie":.28,"brume":"b0beb9","densite":.002,"lueur":.32})
+                    eclairage={"fond":"a7babe","ambiant":"e2d9c6","energie":.28,"brume":"b0beb9","densite":.002,"lueur":.32},
+                    orientation_accueil=atan2(3.24,.47))
     sx,sy,sz=1.384944106,.956700027,1.331746275
-    for niveau,y,ht,col,lambris in ((0,0,H-.22,"cfcebd",.84),(1,H,U-.22,"b9c9c4",.71),(2,T,U-.21,"d5d0ba",.68)):
+    for niveau,y,ht,col,lambris in ((0,0,H-.22,"cfcebd",.84),(1,H,U-.22,"b9c9c4",.71),(2,T,U-.147,"d5d0ba",.68)):
         for cote in range(4):
             cols=(-3.007,0,3.007) if cote%2==0 else (-1.566,1.566)
             baies=[]
