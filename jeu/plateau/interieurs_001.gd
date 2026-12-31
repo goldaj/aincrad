@@ -350,7 +350,8 @@ static func regler(p:Node3D,qualite:int,ombres:bool,soir:float) -> void:
 	p.lanterne.shadow_normal_bias=.53
 	p.proche=Vector3.INF
 
-# Couche UV2.x entiere 2 sur un triangle reel, pas seulement un sommet inutilise.
+# Le shader classe round(UV2.x). L import compresse UV2 ; milieu ouvert
+# pour garantir la couche 2 sans ambiguite aux demi-entiers, sur les 3 sommets.
 static func a_bois_local(mesh:Mesh) -> bool:
 	if not mesh is ArrayMesh: return false
 	var maillage:ArrayMesh=mesh
@@ -369,7 +370,7 @@ static func a_bois_local(mesh:Mesh) -> bool:
 			for j:int in range(i,i+3):
 				var k:int=j if inds.is_empty() else inds[j]
 				if k<0 or k>=uv.size(): return false
-				bois=bois and is_finite(uv[k].x) and absf(uv[k].x-2.)<=.0001
+				bois=bois and is_finite(uv[k].x) and uv[k].x>1.5 and uv[k].x<2.5
 			if bois: return true
 	return false
 

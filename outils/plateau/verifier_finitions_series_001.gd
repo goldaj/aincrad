@@ -26,6 +26,10 @@ func triangle(codes:Array) -> ArrayMesh:
 	return mesh
 
 func _initialize() -> void:
+	verifier(Interieurs.a_bois_local(triangle([1.99986219406128,1.99986219406128,1.99986219406128])),"UV2 quantifiee dans classe shader")
+	verifier(Interieurs.a_bois_local(triangle([1.5001,2.,2.4999])),"interieur de classe 2")
+	for codes:Array in [[1.5,2.,2.],[2.5,2.,2.],[1.4999,2.,2.],[2.5001,2.,2.],[9.,9.,9.],[21.,21.,21.],[2.,9.,2.]]:
+		verifier(not Interieurs.a_bois_local(triangle(codes)),"classe non garantie "+str(codes))
 	var banque:Dictionary={"Banc":triangle([2.,2.,2.]),"Autre":triangle([9.,9.,9.]),"Mixte":triangle([2.,9.,2.]),"Inutilise":triangle([9.,9.,9.,2.])}
 	var d:Dictionary={"series":{"Banc":[[0.,0.,0.,0.],[1.,0.,0.,0.]],"Autre":[[0.,0.,0.,0.]],"Mixte":[[0.,0.,0.,0.]],"Inutilise":[[0.,0.,0.,0.]]}}
 	verifier(Interieurs.finitions_locales(d,banque)=={},"ancienne maison sans opt-in")
