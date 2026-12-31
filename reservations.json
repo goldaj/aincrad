@@ -543,6 +543,20 @@
       "pin": "8bbe7fd4aae28fad7e662d4125ac7cbe2ca206ff",
       "status": "known_candidate"
     },
+    "e00069": {
+      "history": [
+        {
+          "nonce": "e5692e690437424d83a9ca9f50802449",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Pilote V3 autorise par coordinateur; foyer de l allumeur de lanternes, non canonique",
+          "utc_ns": 1798731130420495000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00070": {
       "history": [
         {
