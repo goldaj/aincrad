@@ -419,11 +419,31 @@
           "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058498735
+        },
+        {
+          "asset_sha256": "84dab8c484a29e094ff78c8ad9fb6a8281d26a4e7bfc9c074188f0c9e8ec2f53",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "604b581d29ac0234b8ef8938a09afc74b275e1108dd8a73062eecc4d2439b57c",
+          "inventory_source_commit": "ddc478c0d4fb409b392c7598abfa3a6f52fedf3b",
+          "inventory_summary_sha256": "365c6f454eb375be98b3efee664f40065d7791e358191e826107ecf8df00c30d",
+          "main_pin": "1849fd7c0b5259cb9ef62fb2a8e1ce1f9f9e0d5f",
+          "nonce": "625b48c55e404eed83f731e75b585557",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-potions",
+          "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
+          "plan_sha256": "f37c875415bfc178dce7e93a36d0eb8ce17e655be7785bf8d765f18d15b17b7e",
+          "prior_candidate_pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "2f2e6abf6380a51490a23c6c49be396f33303542",
+          "reason": "Reprise historique E32 demandee par coordinateur: fermeture joint haut, trois caps sans appui, appuis table/tabouret/linge et applique. Aucun changement de programme, QA native obligatoire.",
+          "refs_sha256": "f2871c2d22b83c04195ed6f2c0f82cb44e866216915172a144814569bdbcbda7",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-09-e00032",
+          "utc_ns": 1798743931028808500
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-potions",
       "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00033": {
       "history": [
