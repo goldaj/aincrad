@@ -242,3 +242,13 @@ Les 200 éléments non vides suivants ont été effectivement relus le 30 décem
 - §2612 : projet de terminer les cent étages, pas preuve de leur disponibilité immédiate. La postface §2641–2650 explique l'intention narrative de Fairy Dance ; aucun repère spatial nouveau.
 
 [Château](../chateau.md) · [Mondes](../mondes.md) · [Registre](../lectures.md). **13 769 éléments ODT cumulés, 652 pages PDF locales.** Aucun fichier source copié ; aucun média, cote, tracé, note ou modèle modifié. Suite : témoin T5, puis illustrations locales restantes.
+
+## Contre-lecture de SAO 25 dans l’aperçu Sony — 31 décembre 2026
+
+**S25JPSONY** — [S25JPSONY · aperçu Sony](https://ebookstore.sony.jp/title/10237006/id/LT000139544001171395/), 川原礫 / abec, Dengeki Bunko, KADOKAWA, papier et numérique 10 décembre 2020. Couverture, titre, trois planches de personnages, carte de Centoria et notice, puis au moins 15 positions textuelles distinctes effectivement examinées au §1, jusqu'au combat en cours. Lecture partielle : la fin gratuite n'a pas été vérifiée. Même texte que BJN25, sans indépendance éditoriale.
+
+- **001 / 055 / 074 / 075, premier SAO.** Le narrateur distingue les boss rencontrés sur le terrain et ceux de la dernière partie intérieure des tours labyrinthiques. La chute de Zephan dans un puits vertical profond relève bien du 55ᵉ ; aucune profondeur n'est donnée. Fatal Scythe est cité pour le souterrain du 1ᵉʳ, Gleam Eyes pour le boss du 74ᵉ et Skull Reaper pour celui de la tour du 75ᵉ. Le passage ne donne ni accès précis au souterrain ni nouvelle coupe de tour.
+- **Unital Ring.** La taille du Life Harvester et sa comparaison approximative avec Skull Reaper ne fournissent pas une mesure fiable du boss ancien, encore moins de son arène. Les plaines, l'orage, la poursuite et le périmètre de la ville construite par les joueurs appartiennent à cette scène, non à Aincrad. Le rappel affirme également que les boss d'étage du Nouvel Aincrad ALO diffèrent de ceux du SAO initial.
+- **Carte liminaire.** Centoria et sa région sont dans Underworld (calendrier stellaire 582), avec voies, enceinte et cours d'eau propres à cet univers. Ne pas transférer son plan circulaire à la Cité du Départ.
+
+Aucun média recopié, aucune cote ou géométrie nouvelle.
