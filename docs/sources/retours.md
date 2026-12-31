@@ -351,3 +351,8 @@ Huit pages textuelles réellement examinées le 31 décembre (numérotation impr
 ## Relecture séquentielle du PDF F9 — pages 57–64
 
 Sept pages textuelles et une planche examinées le 31 décembre (numérotation imprimée 56–63). P.57–60 : sol gelé, fragments et objets au pied des restes du dragon, illustration d'objet et de personnages, sans vue générale supplémentaire. P.61–64 : deux petites issues opposées du lac souterrain, écoulement dans les deux sens ; absence de traces visibles sur glace et disparition de la réflexion des colonnes en revenant dans un passage. Vent perçu et lumière au loin, sans identification du débouché à ce point de lecture. Durée d'environ une heure évoquée par un personnage, non mesurée. **Underworld exclusivement**, pas de raccord à Aincrad ou mesure de ses grottes. [Mondes](../mondes.md). **F9 64/376 ; 844 PDF locales avant V5 p.129–136.** Suite p.65–72.
+
+
+## Relecture séquentielle du PDF F9 — pages 65–72
+
+Huit pages textuelles examinées le 31 décembre (numérotation imprimée 64–71). P.65–68 : succession de trois virages dans la grotte, lumière rouge à la sortie, terrain sombre et relief rocheux abrupt, eaux sombres et troncs clairs. P.69–72 : limite visuelle nette entre sol bleu-gris de la cavité et gravier noir du Dark Territory, manifestation violette temporaire près du plafond, retour par le lac et le passage opposé. Aucun élément nouveau de géographie d'Aincrad. La limite et la manifestation sont propres à l'Underworld ; ne pas en faire un seuil permanent ni une mesure d'un étage de SAO. [Mondes](../mondes.md). **F9 72/376 ; 860 PDF locales avant V5 p.137–144.** Suite p.73–80.

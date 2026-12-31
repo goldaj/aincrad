@@ -2576,3 +2576,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Jeux** — [IFADO13](../sources/integral-factor-plans.md#arène-du-13ᵉ-état-de-jeu-en-2019), témoignage 2019 : sortie latérale et zone annulaire de flammes temporaire distincte du bâti, lien fiche 013. **2419 sources /2235 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Romans et annexes** — [F9 p.65–72](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-6572) (72/376), frontière de l'Underworld ; [V5 p.137–144](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-137144) (144/204), deux planches non retenues, corroborations 022 et 061, D03/D102 conservées. **868 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
