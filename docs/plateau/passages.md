@@ -1324,3 +1324,7 @@ Adresse originale 100014, intérieur non canonique, carte indépendante, accès 
 ### Les trois terres d’aromates (E00728) — 31 décembre 2026
 
 Adresse originale 100728, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00728.md) et [recette finale](essais.md#les-trois-terres-daromates-e00728--contrôle-final-du-31-décembre-2026).
+
+### Dinanderie des reflets rouges (E00433) — 31 décembre 2026
+
+Adresse originale 100433, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00433.md) et [recette finale](essais.md#dinanderie-des-reflets-rouges-e00433--contrôle-final-du-31-décembre-2026).
