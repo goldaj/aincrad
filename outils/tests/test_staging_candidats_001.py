@@ -94,4 +94,54 @@ class Staging(unittest.TestCase):
         mauvais=q.lire(plan);mauvais["phases"]=[phases[0]]*4;plan.write_text(json.dumps(mauvais))
         with self.assertRaisesRegex(ValueError,"phases distinctes"):q.rejeu(m,r,plan,rapport,revue,"e00001",self.base,self.godot)
 
+    def fixture_import(self, extra=None, remap_extra=""):
+        m=self.plan();w=self.worktree();staging=self.root/"staging.json";r=q.stager(m,w,staging)
+        remap="jeu/art/interieurs_001/e00001.glb.import"
+        path=".godot/imported/e00001.glb-"+"a"*32+".scn"
+        text=f'importer="scene"\ntype="PackedScene"\nsource_file="res://art/interieurs_001/e00001.glb"\npath="res://{path}"\ndest_files=["res://{path}"]\nimport_script/path=""\nmaterials/extract=0\n_subresources={{}}\n'
+        (w/remap).write_text(text+remap_extra,encoding="utf-8",newline="\n")
+        if extra:
+            f=w/extra;f.parent.mkdir(parents=True,exist_ok=True);f.write_text("foreign\n")
+        q.git(w,"add",".");q.git(w,"commit","-qm","import metadata")
+        commit=q.git(w,"rev-parse","HEAD")
+        phases=[{"cle":"e00001","phase":p,"statut":"technique_ok"} for p in ("geometrie","marche","jour","soir")]
+        plan=self.root/"qa-plan.json";rapport=self.root/"rapport.json";revue=self.root/"revue.json"
+        q.ecrire(plan,{"commit":commit,"repo":str(w),"godot_sha256":self.moteur["sha256"],"godot_version":self.moteur["version"],
+                      "empreintes":{q.INDEX:r["manifeste_adresses_sha256"],**r["artefacts_worktree_sha256"],remap:q.fichier_sha(w/remap),"jeu/"+path:"b"*64,"jeu/"+path.removesuffix(".scn")+".md5":"c"*64},"phases":phases})
+        q.ecrire(rapport,{"commit":commit,"provenance_verifiee":True,"maisons":{"e00001":{"statut":"revue_visuelle_requise","phases":phases}}})
+        q.ecrire(revue,{"cle":"e00001","statut":"accepte","commit":commit,"rapport_sha256":q.fichier_sha(rapport),"plan_qa_sha256":q.fichier_sha(plan),
+                        "artefacts_sha256_git":{n:a["sha256_git"] for n,a in m["candidats"][0]["artefacts"].items()},"reviseur":"Fixture"})
+        return m,r,staging,plan,rapport,revue,remap,w
+
+    def test_import_attestation_and_replay_materializes_exact_remap(self):
+        m,r,staging,plan,rapport,revue,remap,w=self.fixture_import()
+        sha0=q.fichier_sha(staging);att=q.preuve_import(m,r,q.lire(plan),sha0,q.fichier_sha(plan))
+        a=self.root/"import.json";q.ecrire(a,att)
+        with self.assertRaisesRegex(ValueError,"Attestation import"):
+            q.rejeu(m,r,plan,rapport,revue,"e00001",self.base,self.godot)
+        new=q.rejeu(m,r,plan,rapport,revue,"e00001",self.base,self.godot,a,sha0)
+        self.assertEqual(q.fichier_sha(staging),sha0)
+        self.assertTrue(new["validation_anterieure"]["retest_obligatoire"])
+        w2=self.root/"qa2";self.git("worktree","add","-b","dot/interieurs001-qa-fixture2",str(w2),self.base)
+        r2=q.stager(new,w2,self.root/"rejeu-staging.json")
+        self.assertEqual(q.blob(w2,r2["commit"],remap)["blob"],att["remaps"][remap]["blob"])
+        self.assertTrue(r2["import_requis"])
+        self.assertFalse(r2["fusion_autorisee"])
+
+    def test_import_refuses_foreign_file(self):
+        m,r,staging,plan,*_=self.fixture_import("jeu/project.godot")
+        with self.assertRaisesRegex(ValueError,"non autorisé"):
+            q.preuve_import(m,r,q.lire(plan),q.fichier_sha(staging),q.fichier_sha(plan))
+
+    def test_import_refuses_foreign_remap(self):
+        m,r,staging,plan,*_=self.fixture_import("jeu/art/interieurs_001/e00002.glb.import")
+        with self.assertRaisesRegex(ValueError,"non autorisé"):
+            q.preuve_import(m,r,q.lire(plan),q.fichier_sha(staging),q.fichier_sha(plan))
+
+    def test_import_refuses_duplicate_remap_key(self):
+        m,r,staging,plan,*_=self.fixture_import(remap_extra='import_script/path="res://elsewhere.gd"\n')
+        with self.assertRaisesRegex(ValueError,"dupliquée"):
+            q.preuve_import(m,r,q.lire(plan),q.fichier_sha(staging),q.fichier_sha(plan))
+
+
 if __name__=="__main__":unittest.main()

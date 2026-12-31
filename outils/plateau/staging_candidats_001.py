@@ -134,6 +134,97 @@ def verifier_manifest(manif):
         if nouveau[k]!=manif[k]:raise ValueError("Manifeste modifié ou provenance différente: "+k)
 
 
+IMPORT_FORMAT="aincrad.attestation_import_001/1"
+
+
+def remap_meta(repo,commit,nom):
+    """Refuse les remaps externes, les autres maisons et les scripts d'import."""
+    a=blob(repo,commit,nom)
+    txt=git(repo,"cat-file","blob",a["blob"],brut=True).decode("utf-8")
+    cles=[l.split("=",1)[0] for l in txt.splitlines() if "=" in l]
+    if len(cles)!=len(set(cles)):
+        raise ValueError("Clé remap dupliquée: "+nom)
+    source="res://"+nom.removeprefix("jeu/").removesuffix(".import")
+    banque=PurePosixPath(source).name
+    m=re.search(r'^path="(res://\.godot/imported/'+re.escape(banque)+r'-[0-9a-f]{32}\.scn)"$',txt,re.M)
+    attendus=('importer="scene"','type="PackedScene"',f'source_file="{source}"','import_script/path=""','materials/extract=0','_subresources={}')
+    if not m or any(txt.splitlines().count(k)!=1 for k in attendus) or txt.splitlines().count(f'dest_files=["{m[1]}"]')!=1:
+        raise ValueError("Remap Godot non borné au candidat: "+nom)
+    return {**a,"source":nom.removesuffix(".import"),"cache":"jeu/"+m[1].removeprefix("res://")}
+
+
+def remaps_descendant(repo,stage_commit,qa_commit,candidats):
+    if git(repo,"rev-list","--parents","-n","1",qa_commit).split()!=[qa_commit,stage_commit]:
+        raise ValueError("Commit QA doit être le descendant direct unique du staging")
+    glbs={n:a for c in candidats for n,a in c["artefacts"].items() if n.startswith("jeu/art/interieurs_001/") and n.endswith(".glb")}
+    attendus={}
+    for nom,a in glbs.items():
+        if blob(repo,stage_commit,nom)!=a or blob(repo,qa_commit,nom)!=a:
+            raise ValueError("Source GLB du staging/import modifiée: "+nom)
+        remap=nom+".import"
+        if subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"cat-file","-e",stage_commit+":"+remap],capture_output=True).returncode:
+            attendus[remap]=nom
+    changements={}
+    for ligne in git(repo,"diff-tree","--no-commit-id","--name-status","--no-renames","-r",qa_commit).splitlines():
+        etat,nom=ligne.split("\t",1)
+        if etat!="A" or nom not in attendus:
+            raise ValueError("Descendant QA contient un changement non autorisé: "+ligne)
+        changements[nom]=remap_meta(repo,qa_commit,nom)
+    if not attendus or changements.keys()!=attendus.keys():
+        raise ValueError("Remaps générés manquants ou aucun remap attendu")
+    return changements
+
+
+def preuve_import(manif,staging,qa,staging_sha256,qa_sha256):
+    repo=Path(manif["repo"])
+    c0,c1=staging["commit"],qa["commit"]
+    if staging.get("candidats")!=manif["candidats"] or staging.get("base")!=manif["base"]:
+        raise ValueError("Candidat/staging ne concorde pas")
+    if qa.get("godot_sha256")!=manif["moteur"]["sha256"] or qa.get("godot_version")!=manif["moteur"]["version"] or Path(qa["repo"]).resolve()!=Path(staging["worktree"]).resolve():
+        raise ValueError("Plan QA, moteur ou worktree ne concordent pas")
+    for v in (c0,c1):
+        if not re.fullmatch(r"[a-f0-9]{40}",v) or revision(repo,v)!=v:raise ValueError("Commit QA/staging introuvable")
+    remaps=remaps_descendant(repo,c0,c1,manif["candidats"])
+    empreintes=qa["empreintes"]
+    if empreintes.get(INDEX)!=staging.get("manifeste_adresses_sha256"):
+        raise ValueError("Registre QA différent")
+    for nom,m in remaps.items():
+        raw=git(repo,"cat-file","blob",m["blob"],brut=True)
+        canon=raw.replace(b"\r\n",b"\n")
+        e=empreintes.get(nom)
+        if e not in {sha(raw),sha(canon),sha(canon.replace(b"\n",b"\r\n"))}:
+            raise ValueError("Empreinte brute de remap QA différente: "+nom)
+        for k in (m["cache"],m["cache"].removesuffix(".scn")+".md5"):
+            if not re.fullmatch(r"[a-f0-9]{64}",empreintes.get(k,"")):
+                raise ValueError("Cache importé non attesté par plan QA: "+k)
+        m["sha256_qa"]=e
+        m["cache_sha256_qa"]=empreintes[m["cache"]]
+        m["md5_fichier_sha256_qa"]=empreintes[m["cache"].removesuffix(".scn")+".md5"]
+    return {"format":IMPORT_FORMAT,"staging_sha256":staging_sha256,"plan_qa_sha256":qa_sha256,
+            "commit_staging_initial":c0,"commit_qa":c1,"remaps":remaps,
+            "fusion_autorisee":False,"publication_autorisee":False}
+
+
+def remaps_rejeu(manif,repo):
+    """Liste de remaps sélectionnés, ré-vérifiés dans les objets Git."""
+    r=manif.get("remaps_import_verifies")
+    if r is None:return {}
+    ajout=r["remaps"]
+    glbs={n:a for c in manif["candidats"] for n,a in c["artefacts"].items() if n.startswith("jeu/art/interieurs_001/") and n.endswith(".glb")}
+    c0,c1=r["commit_staging_initial"],r["commit_qa"]
+    if git(repo,"rev-list","--parents","-n","1",c1).split()!=[c1,c0]:
+        raise ValueError("Remaps de rejeu hors descendant direct")
+    if set(ajout)!=set(n+".import" for n in glbs if subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"cat-file","-e",c0+":"+n+".import"],capture_output=True).returncode):
+        raise ValueError("Remaps de rejeu étrangers ou manquants")
+    for nom,a in ajout.items():
+        source=nom.removesuffix(".import")
+        if source not in glbs or blob(repo,c1,source)!=glbs[source] or blob(repo,c0,source)!=glbs[source] or remap_meta(repo,c1,nom)!={k:a[k] for k in ("blob","sha256_git","octets","source","cache")}:
+            raise ValueError("Remap de rejeu non concordant: "+nom)
+        if subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"cat-file","-e",manif["base"]+":"+nom],capture_output=True).returncode==0 and blob(repo,manif["base"],nom)!={k:a[k] for k in ("blob","sha256_git","octets")}:
+            raise ValueError("Remap différent déjà présent sur nouvelle base: "+nom)
+    return ajout
+
+
 def stager(manif,worktree,preuve):
     verifier_manifest(manif)
     repo=Path(manif["repo"]).resolve();w=worktree.resolve(strict=True);preuve=preuve.resolve()
@@ -146,7 +237,8 @@ def stager(manif,worktree,preuve):
     if revision(w,"HEAD")!=manif["base"]:raise ValueError("Worktree QA non épinglé à la base du manifeste")
     # Tout est vérifié avant la première écriture. Si une opération échoue,
     # laisser la copie telle quelle pour audit, jamais de reset automatique.
-    autorises={INDEX}
+    remaps=remaps_rejeu(manif,repo)
+    autorises={INDEX,*remaps}
     for c in manif["candidats"]:
         chemins=sorted(c["artefacts"]);autorises.update(chemins)
         restaurer=[n for n in chemins if n not in c["presents"]]
@@ -155,6 +247,10 @@ def stager(manif,worktree,preuve):
             index=git(w,"ls-files","-s","--",nom).split()
             if len(index)<2 or index[1]!=a["blob"] or git(w,"hash-object","--path",nom,nom)!=a["blob"]:
                 raise ValueError("Octets staging non concordants: "+nom)
+    for nom,a in remaps.items():
+        git(w,"restore","--source="+manif["remaps_import_verifies"]["commit_qa"],"--staged","--worktree","--",nom)
+        if git(w,"hash-object","--path",nom,nom)!=a["blob"]:
+            raise ValueError("Octets remap de rejeu différents: "+nom)
     subprocess.run([sys.executable,"-B",str(w/"outils/plateau/index_interieurs_additions.py"),str(w)],check=True)
     git(w,"add","--",INDEX)
     modifs=set(git(w,"diff","--cached","--name-only").splitlines())
@@ -165,13 +261,13 @@ def stager(manif,worktree,preuve):
     propre(w)
     resultat={"format":FORMAT,"date":utc(),"base":manif["base"],"commit":revision(w,"HEAD"),"branche":branche(w),"worktree":str(w),
               "moteur":manif["moteur"],"candidats":manif["candidats"],"manifeste_adresses_sha256":fichier_sha(w/INDEX),"manifeste_adresses_blob":blob(w,revision(w,"HEAD"),INDEX),
-              "artefacts_worktree_sha256":{n:fichier_sha(w/n) for c in manif["candidats"] for n in c["artefacts"]},
+              "artefacts_worktree_sha256":{n:fichier_sha(w/n) for n in set(remaps)|{n for c in manif["candidats"] for n in c["artefacts"]}},
               "import_requis":True,"qa_requise":True,"fusion_autorisee":False,"publication_autorisee":False}
     ecrire(preuve,resultat)
     return resultat
 
 
-def rejeu(manif,staging,plan_qa_path,rapport_path,revue_path,cle,base,godot):
+def rejeu(manif,staging,plan_qa_path,rapport_path,revue_path,cle,base,godot,import_atteste=None,staging_sha256=None):
     verifier_manifest(manif)
     candidat=next((c for c in manif["candidats"] if c["cle"]==cle),None)
     if candidat is None or staging.get("candidats")!=manif["candidats"] or staging.get("base")!=manif["base"]:
@@ -182,7 +278,7 @@ def rejeu(manif,staging,plan_qa_path,rapport_path,revue_path,cle,base,godot):
         raise ValueError("Commit de staging introuvable")
     if subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"merge-base","--is-ancestor",manif["base"],commit],capture_output=True).returncode:
         raise ValueError("Staging hors base déclarée")
-    autorises={INDEX}
+    autorises={INDEX,*remaps_rejeu(manif,repo)}
     for c in manif["candidats"]:
         for nom,a in c["artefacts"].items():
             autorises.add(nom)
@@ -192,7 +288,18 @@ def rejeu(manif,staging,plan_qa_path,rapport_path,revue_path,cle,base,godot):
     if blob(repo,commit,INDEX)!=staging.get("manifeste_adresses_blob"):
         raise ValueError("Registre staging non concordant")
     qa=lire(plan_qa_path)
-    if qa.get("commit")!=staging.get("commit") or qa.get("godot_sha256")!=manif["moteur"]["sha256"] or qa.get("godot_version")!=manif["moteur"]["version"] or Path(qa.get("repo","")).resolve()!=Path(staging["worktree"]).resolve():
+    commit_qa=commit
+    attestation=None
+    if qa.get("commit")!=commit:
+        if import_atteste is None or staging_sha256 is None:
+            raise ValueError("Attestation import du descendant QA requise")
+        attestation=preuve_import(manif,staging,qa,staging_sha256,fichier_sha(plan_qa_path))
+        if lire(import_atteste)!=attestation:
+            raise ValueError("Attestation import différente")
+        commit_qa=attestation["commit_qa"]
+    elif import_atteste is not None:
+        raise ValueError("Attestation import inattendue, QA sur commit initial")
+    if qa.get("commit")!=commit_qa or qa.get("godot_sha256")!=manif["moteur"]["sha256"] or qa.get("godot_version")!=manif["moteur"]["version"] or Path(qa.get("repo","")).resolve()!=Path(staging["worktree"]).resolve():
         raise ValueError("Plan QA, moteur ou worktree ne concordent pas")
     attendus={"geometrie","marche","jour","soir"}
     qph=[x.get("phase") for x in qa.get("phases",[]) if x.get("cle")==cle]
@@ -205,15 +312,24 @@ def rejeu(manif,staging,plan_qa_path,rapport_path,revue_path,cle,base,godot):
         raise ValueError("Registre QA différent")
     rapport=lire(rapport_path);revue=lire(revue_path)
     p=rapport.get("maisons",{}).get(cle,{})
-    if rapport.get("commit")!=staging.get("commit") or not rapport.get("provenance_verifiee") or p.get("statut")!="revue_visuelle_requise" or len(p.get("phases",[]))!=4 or {x.get("phase") for x in p["phases"]}!=attendus or any(x.get("statut")!="technique_ok" or x.get("cle")!=cle for x in p["phases"]):
+    if rapport.get("commit")!=commit_qa or not rapport.get("provenance_verifiee") or p.get("statut")!="revue_visuelle_requise" or len(p.get("phases",[]))!=4 or {x.get("phase") for x in p["phases"]}!=attendus or any(x.get("statut")!="technique_ok" or x.get("cle")!=cle for x in p["phases"]):
         raise ValueError("QA technique complète et concordante requise")
     hashes={n:a["sha256_git"] for n,a in candidat["artefacts"].items()}
-    if revue.get("statut")!="accepte" or revue.get("cle")!=cle or revue.get("commit")!=staging["commit"] or revue.get("rapport_sha256")!=fichier_sha(rapport_path) or revue.get("plan_qa_sha256")!=fichier_sha(plan_qa_path) or revue.get("artefacts_sha256_git")!=hashes or not str(revue.get("reviseur","")).strip():
+    if revue.get("statut")!="accepte" or revue.get("cle")!=cle or revue.get("commit")!=commit_qa or revue.get("rapport_sha256")!=fichier_sha(rapport_path) or revue.get("plan_qa_sha256")!=fichier_sha(plan_qa_path) or revue.get("artefacts_sha256_git")!=hashes or not str(revue.get("reviseur","")).strip():
         raise ValueError("Revue visuelle explicite indépendante et concordante requise")
     spec=[x for x in spec_exact(manif) if x["cle"]==cle]
     nouveau=planifier(Path(manif["repo"]),base,spec,godot)
-    nouveau["validation_anterieure"]={"commit_qa":staging["commit"],"rapport_sha256":fichier_sha(rapport_path),"plan_qa_sha256":fichier_sha(plan_qa_path),"revue_sha256":fichier_sha(revue_path),
+    nouveau["validation_anterieure"]={"commit_qa":commit_qa,"rapport_sha256":fichier_sha(rapport_path),"plan_qa_sha256":fichier_sha(plan_qa_path),"revue_sha256":fichier_sha(revue_path),
         "runtime_identique":nouveau["moteur"]==manif["moteur"],"retest_obligatoire":True}
+    if attestation:
+        nouveau["remaps_import_verifies"]={
+            "commit_staging_initial":commit,"commit_qa":commit_qa,
+            "attestation_import_sha256":fichier_sha(import_atteste),
+            "remaps":{n:a for n,a in attestation["remaps"].items() if chemin_admis(cle,n)}}
+        remaps_rejeu(nouveau,repo)
+    elif manif.get("remaps_import_verifies"):
+        nouveau["remaps_import_verifies"]=manif["remaps_import_verifies"]
+        remaps_rejeu(nouveau,repo)
     return nouveau
 
 
@@ -221,7 +337,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest="action",required=True)
     q=sub.add_parser("planifier");q.add_argument("--repo",type=Path,required=True);q.add_argument("--base",default="origin/main");q.add_argument("--specification",type=Path,required=True);q.add_argument("--godot",type=Path,required=True);q.add_argument("--sortie",type=Path,required=True)
     q=sub.add_parser("stager");q.add_argument("--manifest",type=Path,required=True);q.add_argument("--worktree",type=Path,required=True);q.add_argument("--preuve",type=Path,required=True)
-    q=sub.add_parser("rejouer");q.add_argument("--manifest",type=Path,required=True);q.add_argument("--staging",type=Path,required=True);q.add_argument("--plan-qa",type=Path,required=True);q.add_argument("--rapport",type=Path,required=True);q.add_argument("--revue",type=Path,required=True);q.add_argument("--cle",required=True);q.add_argument("--base",default="origin/main");q.add_argument("--godot",type=Path,required=True);q.add_argument("--sortie",type=Path,required=True)
+    q=sub.add_parser("attester-import");q.add_argument("--manifest",type=Path,required=True);q.add_argument("--staging",type=Path,required=True);q.add_argument("--plan-qa",type=Path,required=True);q.add_argument("--sortie",type=Path,required=True)
+    q=sub.add_parser("rejouer");q.add_argument("--manifest",type=Path,required=True);q.add_argument("--staging",type=Path,required=True);q.add_argument("--plan-qa",type=Path,required=True);q.add_argument("--rapport",type=Path,required=True);q.add_argument("--revue",type=Path,required=True);q.add_argument("--import-atteste",type=Path);q.add_argument("--cle",required=True);q.add_argument("--base",default="origin/main");q.add_argument("--godot",type=Path,required=True);q.add_argument("--sortie",type=Path,required=True)
     a=p.parse_args()
     try:
         if a.action=="planifier":
@@ -229,10 +346,16 @@ def main():
             r=planifier(a.repo,a.base,lire(a.specification),a.godot);ecrire(a.sortie,r);print(len(r["candidats"]),"candidats, aucune écriture du jeu")
         elif a.action=="stager":
             r=stager(lire(a.manifest),a.worktree,a.preuve);print(r["commit"],"local, import et QA nécessaires")
+        elif a.action=="attester-import":
+            m=lire(a.manifest);source=Path(m["repo"]).resolve()
+            if source==a.sortie.resolve() or source in a.sortie.resolve().parents:raise ValueError("Preuve hors dépôt obligatoire")
+            verifier_manifest(m)
+            r=preuve_import(m,lire(a.staging),lire(a.plan_qa),fichier_sha(a.staging),fichier_sha(a.plan_qa))
+            ecrire(a.sortie,r);print(len(r["remaps"]),"remaps attestés; aucune fusion")
         else:
             source=Path(lire(a.manifest)["repo"]).resolve()
             if a.sortie.resolve()==source or source in a.sortie.resolve().parents:raise ValueError("Manifeste hors dépôt obligatoire")
-            r=rejeu(lire(a.manifest),lire(a.staging),a.plan_qa,a.rapport,a.revue,a.cle,a.base,a.godot);ecrire(a.sortie,r);print(a.cle,"rejeu préparé, nouvelle QA obligatoire")
+            r=rejeu(lire(a.manifest),lire(a.staging),a.plan_qa,a.rapport,a.revue,a.cle,a.base,a.godot,a.import_atteste,fichier_sha(a.staging));ecrire(a.sortie,r);print(a.cle,"rejeu préparé, nouvelle QA obligatoire")
         return 0
     except (OSError,ValueError,KeyError,StopIteration,subprocess.SubprocessError) as e:
         print(str(e),file=sys.stderr);return 2
