@@ -20,7 +20,7 @@ python -B -m unittest discover -s outils/tests -p test_finition_locale_001.py -v
 python -B -m unittest discover -s outils/tests -p test_index_interieurs_additions.py -v
 ```
 
-Le générateur refuse un changement des ancres et un fichier de variante déjà présent ; pour une mise à jour future, produire une nouvelle variante dans une copie propre, comparer et revoir les deux insertions. Tests 4/4 nouveaux (absence/existant, refus de paramètres, variantes exactes, liens statiques) + 5/5 index historiques. Aucune exécution Godot ni compilation shader effective ; syntaxe graphique, coût des instructions et visuel restent à confirmer. La version d'essai ne doit pas être fusionnée sur main avant une vraie qualification.
+Le générateur refuse un changement des ancres et un fichier de variante déjà présent ; pour une mise à jour future, produire une nouvelle variante dans une copie propre, comparer et revoir les deux insertions. Tests 4/4 nouveaux (absence/existant, refus de paramètres, variantes exactes, liens statiques) + 5/5 index historiques. Mini-hôte Godot headless : premier essai réel a détecté une redéfinition du paramètre couche (malgré exit0), corrigée type_couche. Nouvelle épreuve parser et ressource shader avec 27 uniformes, aucune erreur, code0. Cela n’est pas une compilation GPU Forward+ effective ; coût des instructions et visuel restent à confirmer. Le host reproductible ne lit que les includes et utilise le rendu dummy : `python -B outils/plateau/mini_hote_finition_001.py --repo . --godot-console <exe console> --sortie <dossier externe neuf>`. Son rapport doit refuser tout SHADER ERROR même exit0. La version d'essai ne doit pas être fusionnée sur main avant une vraie qualification.
 
 ## Protocole A/B à effectuer dès créneau accordé
 

@@ -4,7 +4,7 @@ No Blender/Godot execution. Old plans and original shader remain unchanged.
 from pathlib import Path
 import argparse,math
 FIELDS={'couche','echelle_uv','albedo','rugosite','relief','variation'}
-COUCHES={0,2,3,4,5,8,9,20,21,22,23,25,42,44}
+COUCHES={0,2,3,4,5,8,9,20,21,22,23,25,42,43,44}
 ANCHOR='uniform float phase_ailes=-1.;\n'
 CALL='\tif(lieu>=2) logis(couche,p,uv,UV,a,v,veine,grain,masse,c,n,e,met,rug);\n'
 

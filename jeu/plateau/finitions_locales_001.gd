@@ -1,6 +1,6 @@
 extends RefCounted
 ## Option locale à des séries de métier dans une maison ordinaire. Aucun effet sans déclaration.
-const COUCHES := [0,2,3,4,5,8,9,20,21,22,23,25,42,44]
+const COUCHES := [0,2,3,4,5,8,9,20,21,22,23,25,42,43,44]
 const CHAMPS := ["couche","echelle_uv","albedo","rugosite","relief","variation"]
 const DETAIL := "res://plateau/interieurs_001_detail.gdshader"
 
