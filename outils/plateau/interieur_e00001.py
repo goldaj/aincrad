@@ -240,9 +240,18 @@ def foyer(d):
             m.poutre((p,2.25,.43),(p+.14,2.17,.43),.022,OR,LAITON)
         for i in range(5):
             m.bloc(((i-2)*.265,2.78,-.40),(.257,1.02,.58),melange("c5aa8b",.95+.10*sin(i)),CHAUX)
-        for k in (-1,1):
-            m.fut((-.60,.24,k*.18),(.60,.24,-k*.18),.096,.083,NOYER,BOIS,10)
-        flamme(m,(0,.30,-.10),.57,base="d45f32",milieu="f3ab49",coeur="ffe6a1")
+        # Bois de foyer inégalement fendu, écorce, bouts charbonnés et tisons.
+        for i,(x0,z0,x1,z1,y,r) in enumerate(((-.59,-.18,.46,.03,.235,.085),(-.39,.24,.63,-.17,.23,.087),
+              (-.48,.10,.27,.25,.34,.067),(-.19,-.25,.44,-.07,.31,.073),(-.35,.01,.17,-.19,.41,.059))):
+            m.fut((x0,y,z0),(x1,y-.018,z1),r,r*.83,melange(NOYER,.63+.13*(i%3)),BOIS,10)
+            dx=x1-x0;dz=z1-z0;ll=(dx*dx+dz*dz)**.5
+            m.fut((x1-dx*.09,y-.015,z1-dz*.09),(x1+dx/ll*.013,y-.018,z1+dz/ll*.013),r*.84,r*.79,NOIR,BOIS,10)
+        for i in range(13):
+            x=.48*sin(i*1.76);z=.23*sin(i*2.39)
+            m.boule((x,.199+.021*(i%3),z),(.07+.012*(i%2),.024,.052),("6c4a36","a75d33","d98a42","f3ac58")[i%4],BOIS if i%2==0 else LAMPE,10,5)
+        for x,z,h in ((-.28,-.05,.35),(.05,-.13,.53),(.31,.06,.29)):
+            flamme(m,(x,.31,z),h,base="c64f2d",milieu="ef9f40",coeur="f9d487",brins=6)
+
         m.fut((0,1.57,-.15),(0,1.02,-.15),.018,.018,NOIR,FER,8)
         profil(m,0,.83,-.15,[(0,.24),(.08,.31),(.31,.28),(.37,.25)],"564b40",FER,28)
         # Deux jarres et une corbeille près du foyer.
@@ -389,6 +398,17 @@ def couture(d):
         for j in range(6):
             m.fut((.71,.89,(j-2.5)*.093),(.71,1.035,(j-2.5)*.093),.048,.043,SAUGE if j%2 else ARGILE,ÉTOFFE,12)
         cierge(m,-.72,.89,.16,.18,.028,allume=True)
+        # Étui ouvert, paire de ciseaux courbés, boutons et bobines de fil.
+        m.taille_douce((-.72,1.005,-.07),(.26,.066,.32),SAUGE,BOIS,coupe=.019)
+        for j in range(3):
+            u=-.78+j*.076
+            m.boule((u,1.051,-.11),(.031,.016,.029),MIEL,BOIS,9,5)
+        for s in (-1,1):
+            cercle(m,(.74+s*.055,.992,.28),(1,0,0),(0,0,1),.039,.009,OR,LAITON,14)
+            m.poutre((.74+s*.043,.992,.245),(.74-s*.032,.992,.092),.012,NOIR,FER)
+        m.bloc((-.81,.997,.14),(.09,.022,.15),ARGILE,ÉTOFFE)
+        for j in range(3):
+            m.poutre((-.845+j*.035,1.020,.11),(-.81+j*.035,1.020,.24),.004,OR,LAITON)
     m=d.lot("TabouretCouture","Mobilier")
     with place(d,m,-.7,-2.03,H,.53,.53,.51,0):
         for u,v in ((-.18,-.16),(.18,-.16),(0,.22)):
@@ -396,6 +416,93 @@ def couture(d):
         profil(m,0,.44,0,[(0,.23),(.04,.275),(.075,.245)],SAUGE,BOIS,17)
     d.lumiere((-.7,H+1.15,-1.05),"ffd4a2",2.4,.95)
 
+
+def tableau_familial(d,x,y,z,a,w,h,theme=0):
+    m=d.lot("CadresFamilleOlivier","Décors")
+    with m.repere(x,y,z,a):
+        cadre(m,0,0,0,w,h,.067,NOYER,profondeur=.075)
+        m.bloc((0,0,.043),(w-.15,h-.14,.027),CIRE,ÉTOFFE)
+        if theme==0:
+            # composition d'olivier originale, tronc et silhouette de couronne.
+            m.courbe([(0,-h*.32,.065),(-w*.03,-h*.06,.065),(w*.02,h*.08,.065),(0,h*.25,.065)],.027,CHENE,BOIS,8)
+            for s in (-1,1):
+                for i in range(3):
+                    a=i/3
+                    pts=[(0,-h*.09+a*h*.14,.065),(s*w*(.12+a*.035),h*(.02+a*.17),.066),(s*w*(.25+a*.06),h*(.06+a*.15),.067)]
+                    m.courbe(pts,.017,CHENE,BOIS,6)
+                    for k in range(3):
+                        u=pts[-1][0]+s*(k-1)*w*.04;v=pts[-1][1]+k*.037
+                        m.face([(u,v-.055,.071),(u+s*.07,v-.015,.071),(u+s*.115,v+.063,.071),(u,v+.05,.071)],SAUGE if k%2 else INDIGO,BOIS)
+        elif theme==1:
+            for i in range(3):
+                with m.repere((i-1)*w*.23,0,.022):rameau(m,0,0,.052,True)
+        else:
+            for j in range(5):
+                u=(j-2)*w*.12
+                m.face([(u,0,.071),(u-.045,-.045,.071),(u,-.12,.071),(u+.045,-.045,.071)],ARGILE,ÉTOFFE)
+                m.face([(u,0,.071),(u-.055,.07,.071),(u,.14,.071),(u+.055,.07,.071)],SAUGE,ÉTOFFE)
+def patere_famille(d,x,y,z,a,w=.95):
+    m=d.lot("PatereBranchesEtTissus","Décors")
+    with m.repere(x,y,z,a):
+        m.taille_douce((0,0,0),(w,.18,.075),NOYER,BOIS,coupe=.019)
+        for j in range(3):
+            u=(j-1)*w*.30
+            m.courbe([(u,0,.043),(u,-.055,.128),(u,.061,.16)],.024,OR,LAITON,8)
+            if j!=1:
+                for k in range(4):
+                    m.boule((u+(k-1.5)*.043,-.27,.15+.01*sin(k)),(.035,.31,.039),SAUGE if j==0 else INDIGO,ÉTOFFE,12,6)
+        rameau(m,0,.01,.044,True)
+def console_tissus(d,x,z,y,a):
+    m=d.lot("ConsoleBoitesRubans","Mobilier")
+    with place(d,m,x,z,y,1.36,.62,.85,a):
+        for s in (-1,1):
+            m.taille_douce((s*.55,.39,0),(.14,.77,.58),NOYER,BOIS,coupe=.026)
+        m.taille_douce((0,.78,0),(1.36,.15,.62),CHENE,BOIS,coupe=.024)
+        m.bloc((0,.24,0),(1.21,.12,.55),SAUGE,BOIS)
+        for s in (-1,1):
+            m.taille_douce((s*.33,.965,0),(.44,.20,.43),INDIGO if s<0 else SAUGE,BOIS,coupe=.025)
+            m.bloc((s*.33,1.078,0),(.47,.043,.46),CHENE,BOIS)
+            m.bloc((s*.33,.99,.225),(.069,.048,.023),OR,LAITON)
+        for j in range(3):
+            m.taille_douce((0,.34+j*.075,0),(.57-.028*j,.075,.39-.018*j),(CIRE,ARGILE,INDIGO)[j],ÉTOFFE,coupe=.018)
+        with m.repere(.43,.30,-.04):panier(m,.18,.19,anse=False,charge="pommes",teinte="be955e")
+def chevet_personnel(d,x,z,y,a,theme):
+    m=d.lot("ChevetsSouvenirsEnfance","Mobilier")
+    with place(d,m,x,z,y,.76,.56,.63,a):
+        for s in (-1,1):
+            m.taille_douce((s*.29,.28,0),(.14,.56,.51),NOYER,BOIS,coupe=.027)
+        m.taille_douce((0,.57,0),(.76,.11,.56),CHENE,BOIS,coupe=.022)
+        m.bloc((0,.36,0),(.58,.13,.48),SAUGE,BOIS)
+        m.bloc((0,.36,.25),(.083,.039,.037),OR,LAITON)
+        if theme==0:
+            vase(m,-.18,.628,0,.19,ARGILE,anse=True)
+            m.bloc((.17,.65,-.06),(.23,.044,.31),INDIGO,BOIS)
+            m.bloc((.17,.678,-.06),(.197,.012,.27),CIRE,ÉTOFFE)
+        else:
+            # Jouet en bois abstrait : toupie, trois petits blocs et bobine.
+            profil(m,-.17,.628,-.03,[(0,.02),(.06,.091),(.10,.083),(.14,.019)],MIEL,BOIS,15)
+            m.poutre((-.17,.755,-.03),(-.17,.84,-.03),.018,NOYER,BOIS)
+            for j in range(3):
+                m.taille_douce((.10+j*.076,.673,-.12),(.068,.086,.074),(SAUGE,ARGILE,INDIGO)[j],BOIS,coupe=.013)
+            m.bloc((.11,.65,.13),(.23,.043,.154),CIRE,ÉTOFFE)
+def motif_tapis(d,x,z,y,w,l):
+    m=d.lot("TapisVestibuleOlivier","Textiles")
+    with m.repere(x,y+.008,z):
+        m.bloc((0,.013,0),(w,.026,l),CIRE,ÉTOFFE)
+        for s in (-1,1):
+            m.bloc((s*(w*.5-.065),.033,0),(.055,.014,l-.05),SAUGE,ÉTOFFE)
+            m.bloc((0,.033,s*(l*.5-.065)),(w-.15,.014,.067),INDIGO,ÉTOFFE)
+        for j in range(6):
+            v=(j-2.5)*l*.13
+            for s in (-1,1):
+                m.face([(0,.041,v),(s*w*.16,.041,v-.045),(s*w*.29,.041,v-.16),(s*w*.17,.041,v+.052)],SAUGE if j%2 else INDIGO,ÉTOFFE)
+def flanc_olivier(d):
+    m=d.lot("PanneauxEscalierOlivier","Décors")
+    for x,y,w,h in ((1.85,.38,.72,.36),(3.1,.62,.92,.52),(4.34,.83,1.08,.61),(5.70,1.03,1.02,.67)):
+        with m.repere(x,y,-6.71):
+            cadre(m,0,0,0,w,h,.046,NOYER,profondeur=.04)
+            m.bloc((0,0,.024),(w-.115,h-.105,.015),SAUGE,BOIS)
+            rameau(m,0,0,.047,w<.9)
 
 def construire(cle=CLE):
     assert cle==CLE
@@ -417,6 +524,18 @@ def construire(cle=CLE):
     coffret(d,4.60,-1.02,H,0)
     tapis(d,-5.64,-4.06,2.9,1.65,H)
     couture(d)
+    tableau_familial(d,-2.595,2.18,-4.48,-pi/2,1.45,.95,0)
+    patere_famille(d,-2.595,1.76,-.97,-pi/2,.83)
+    patere_famille(d,2.61,1.74,-4.66,pi/2,.88)
+    flanc_olivier(d)
+    motif_tapis(d,0,-3.28,0,2.07,3.98)
+    console_tissus(d,1.58,-1.05,H,pi)
+    tableau_familial(d,-2.91,H+2.2,-1.32,-pi/2,1.33,.81,1)
+    tableau_familial(d,-3.19,H+2.16,-1.10,pi/2,.88,.68,0)
+    chevet_personnel(d,-4.66,-1.37,H,pi,0)
+    chevet_personnel(d,5.15,-6.05,H,0,1)
+    chevet_personnel(d,8.30,-3.86,H,pi/2,1)
+    motif_tapis(d,1.12,-2.85,H,1.12,2.12)
     # Petits détails personnels : patère à branches, pot de fleurs et paniers.
     m=d.lot("SouvenirsMaison","Objets")
     with m.repere(-1.41,.03,-.75):
