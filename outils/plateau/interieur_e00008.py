@@ -455,7 +455,7 @@ def construire(cle=KEY):
     console_cartes(d,8.75,-.91,0,pi,CERISE)
     banc_galerie(d,-1.86,-1.03,H+H2,pi,NUIT)
     console_cartes(d,-4.67,-1.16,H+H2,pi,CERISE)
-    tapis_carte(d,0,-3.30,H+H2,2.44,4.0,NUIT)
+    tapis_carte(d,0,-3.20,H+H2,2.44,3.60,NUIT)
     tapis_carte(d,-4.75,-3.65,H+H2,1.73,2.48,CERISE)
     tapis_carte(d,0,-3.25,0,2.18,3.8,BLEU)
     m=d.lot("RoseDesVents","Décors")
