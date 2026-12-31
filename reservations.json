@@ -425,11 +425,19 @@
           "pin": "fa324f4f231c3fff4aa6acc00d0df4a6276fda82",
           "reason": "V3b historique apres refus physique natif V2: raccord cheval et quatre toits, 27/29 lots et plan exacts, double preuve independante favorable 4/4 A/B labels aveugles, native obligatoire",
           "utc_ns": 1798747506124540800
+        },
+        {
+          "nonce": "0d9ba5006ab742098946455ca25f51bf",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "e4f6b420ed9b2776d183fd6e4de5884f5bde5e5a",
+          "reason": "Validation native V3b double revue independante favorable 693/693, 48 captures, 231.75 m, regression E37 198/198; owner source intacte, main/dot et quatre blobs verifies",
+          "utc_ns": 1798749236187492700
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "fa324f4f231c3fff4aa6acc00d0df4a6276fda82",
-      "status": "candidate"
+      "pin": "e4f6b420ed9b2776d183fd6e4de5884f5bde5e5a",
+      "status": "merged"
     },
     "e00031": {
       "history": [
