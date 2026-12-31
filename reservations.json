@@ -1438,10 +1438,18 @@
           "refs_sha256": "1db5f6b121ea6ee429fa25407c9cf9153b53777de63748af4a3c3150346bd8df",
           "source_ref": "refs/heads/dot/interieurs001-metiers-18",
           "utc_ns": 1798751391189522000
+        },
+        {
+          "nonce": "980af225dea9499e9f8ee1ef0acb6986",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "c56469a366213277e6cce705bce50a99ee6d8545",
+          "reason": "V4 historical targeted supports and lamp correction, exact no-op/reexport, independent numeric and 9 blind CPU pairs favorable; native QA required",
+          "utc_ns": 1798752216280263400
         }
       ],
       "owner": "atelier-potions",
-      "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
+      "pin": "c56469a366213277e6cce705bce50a99ee6d8545",
       "status": "candidate"
     },
     "e00087": {
