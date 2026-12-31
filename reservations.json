@@ -1474,11 +1474,19 @@
           "owner": "atelier-artisan",
           "reason": "Atelier non canonique de masques de fete decoratifs et demeure des artisans, doubles parois sculptees, attaches, peinture et usage familial.",
           "utc_ns": 1798728182603192100
+        },
+        {
+          "nonce": "bebb7cb0eb3d485c9871e85c5e919cdd",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "625b29c93c4e19c51e3c075adfa617bf9ffb6c78",
+          "reason": "Candidat cinq fichiers publie; masques a ouvertures reelles, prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798729616874512200
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "625b29c93c4e19c51e3c075adfa617bf9ffb6c78",
+      "status": "candidate"
     },
     "e00283": {
       "history": [
