@@ -1210,10 +1210,18 @@
           "pin": "0b8f56d106e0ba9650915c9339b95caa6ca9ea43",
           "reason": "Domicile compagnons preflight strict avant revue artiste",
           "utc_ns": 1798722474438286200
+        },
+        {
+          "nonce": "dba6261de5c14870bd0f0fe940c50f1d",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "1b5e14f0b02b4af6eb91e0b4d61ec5d0915316bf",
+          "reason": "V2 capes capuche et accessoires apres revue CPU, 220 paires zero et correction lit intra-lot, recette native requise",
+          "utc_ns": 1798724144082918400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "0b8f56d106e0ba9650915c9339b95caa6ca9ea43",
+      "pin": "1b5e14f0b02b4af6eb91e0b4d61ec5d0915316bf",
       "status": "candidate"
     },
     "e00186": {
