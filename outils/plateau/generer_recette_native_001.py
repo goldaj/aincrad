@@ -97,7 +97,8 @@ def empreinte(s):return hashlib.sha256(s.encode("utf-8")).hexdigest()
 
 
 TEMPLATE_CAPSULE=TEMPLATE.with_name("recette_native_001_tronc_capsule.py.txt")
-TEMPLATES={"v1":TEMPLATE,"capsule":TEMPLATE_CAPSULE}
+TEMPLATE_CAPSULE_STRICT=TEMPLATE.with_name("recette_native_001_tronc_capsule_exact.py.txt")
+TEMPLATES={"v1":TEMPLATE,"capsule":TEMPLATE_CAPSULE,"capsule-exact":TEMPLATE_CAPSULE_STRICT}
 
 def extraire_version(source,key,version="auto"):
     versions=list(TEMPLATES) if version=="auto" else [version]
@@ -113,7 +114,7 @@ def main():
     q=p.add_subparsers(dest="action",required=True)
     s=q.add_parser("generer")
     s.add_argument("--fragment",type=Path,required=True);s.add_argument("--inventaire",type=Path,required=True)
-    s.add_argument("--sortie",type=Path,required=True);s.add_argument("--tronc",choices=tuple(TEMPLATES),default="capsule")
+    s.add_argument("--sortie",type=Path,required=True);s.add_argument("--tronc",choices=tuple(TEMPLATES),default="capsule-exact")
     s=q.add_parser("extraire");s.add_argument("--recette",type=Path,required=True);s.add_argument("--cle",required=True);s.add_argument("--sortie",type=Path,required=True);s.add_argument("--tronc",choices=("auto",*TEMPLATES),default="auto")
     a=p.parse_args()
     try:
