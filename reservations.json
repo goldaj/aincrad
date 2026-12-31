@@ -100,11 +100,28 @@
           "pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058406778
+        },
+        {
+          "asset_sha256": "29cb9e29ea61d1599737ab50c7830454b5a4545ad615fbff428b86f870427a94",
+          "main_pin": "fbbf6636c728a488c87ab982c77edb16188d6d7a",
+          "nonce": "f1cb8e7b863a4a4a8269f9673141afda",
+          "op": "coordinator_reconcile_known_candidate",
+          "owner": "coordinateur",
+          "pin": "fbbf6636c728a488c87ab982c77edb16188d6d7a",
+          "plan_sha256": "b9d1ad380ea9b79fa44229e55b698f149661845a3f13f20d9cb496303e60c3cb",
+          "prior_candidate_pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "691fc9fbe7e5351d345130f818e055ff2cdb2f96",
+          "qa_proof": "docs/plateau/essais.md#logis-des-sonorit\u00e9s-de-bois-e00027--contr\u00f4le-final-du-31-d\u00e9cembre-2026",
+          "qa_registry_sha256": "a7907e94cbe20be0870e3e3aecfb1739950d299e9b5b7a927c334d7e7b14ca69",
+          "reason": "Published exact historical candidate after isolated native QA 791/791, 52 reviewed captures, ordinary pre-13:04 rubric, no ownership reassignment before this reconciliation",
+          "refs_sha256": "9fc9458f06327c20709370e01154e30a396463c371e9d8972ba3baac1ab1a221",
+          "utc_ns": 1798726497421525200
         }
       ],
-      "owner": "unassigned",
-      "pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
-      "status": "known_candidate"
+      "owner": "coordinateur",
+      "pin": "fbbf6636c728a488c87ab982c77edb16188d6d7a",
+      "status": "merged"
     },
     "e00028": {
       "history": [
