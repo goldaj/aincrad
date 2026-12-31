@@ -498,6 +498,12 @@ def construire():
             if cote==0 and niveau==0:baies.append(huis(0,1.884588938,2.767112912,ferme=True,modele="PorteFete",couleur=NOYER))
             ox,oz,w,a=((0,R,2*B,pi),(B,(R+F)/2,R-F,pi/2),(0,F,2*B,0),(-B,(R+F)/2,R-F,-pi/2))[cote]
             mur(d,ox,oz,w,ht,y=y,a=a,baies=baies,ton=col,bois=NOYER,lambris=lambris,ep=.19)
+    # V6 : joint visuel de chaux supérieur, gap mesuré 68 mm.
+    # Recouvrement local 5 mm de chaque face ; aucun changement Appuis.
+    bot=H+U-.225;top=H+U-.147;cy=(bot+top)/2;ht=top-bot
+    m=d.lot("Pans")
+    for zz in (R,F):m.bloc((0,cy,zz),(2*B,ht,.19),"d6c3b0",CHAUX)
+    for xx in (-B,B):m.bloc((xx,cy,(R+F)/2),(.19,ht,R-F),"d6c3b0",CHAUX)
     sol(d,-B,B,F,R,mat=GRÈS,teintes=("b8ada1","bdb3a5","a99d91","b0a498"),module=(.72,.60),joindre=.011)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.48,3.48,-6.62,1.47),teinte=BOISF,lames=("a78d76","b39680","9d846f","b29b88"))
