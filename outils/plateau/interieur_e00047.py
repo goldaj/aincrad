@@ -85,11 +85,38 @@ def architecture(d):
             # Two discrete front alcoves, wide passage in left-hand working room.
             mur(d,xw,-3.31,6.20,ht-.34,y=y,a=pi/2,cloison=True,ep=.18,bois=SAUGE if xw<0 else BRUN,lambris=.86,
                 baies=[huis(.29,2.36 if xw<0 and n==0 else 1.94,2.63,modele=f"Alcove{n}{int(xw>0)}")])
+    # Reprise historique : seules fermetures visuelles des jours mesurés.
+    # Appuis et plan restent intacts ; joint décalé des coins pour éviter faces coplanaires.
+    for niveau in (H,U,U+H2):
+        haut=niveau==U+H2
+        m=d.lot("Solives","Charpente") if haut else d.lot("Sols")
+        bas=niveau-(.181 if haut else .307)
+        dessus=niveau-(.023 if haut else .004)
+        for signe in (-1,1):
+            xx=signe*(W/2-.228)
+            m.bloc((xx,(bas+dessus)/2,(Z1-.043+Z0-.007)/2),(.066,dessus-bas,Z0-Z1+.036),BRUN,BOIS)
+        m.bloc(((X0+X1)/2,(bas+dessus)/2+.003,Z1-.0105),(X1-X0+.002,dessus-bas,.066),BRUN,BOIS)
+    m=d.lot("Solives","Charpente")
+    for h,z0,z1,portee in ((H-.34,ZA+E+.15,Z0,1.91),(U-.31,ZB+E+.15,Z0,1.87),(U+H2-.18,Z1,Z0,1.78)):
+        n=max(1,round((z1-z0)/portee))
+        for i in range(n):
+            z=z0+(i+.5)*(z1-z0)/n
+            for signe in (-1,1):
+                m.bloc((signe*(W/2-.224),h-.093,z),(.048,.175,.140),BRUN,BOIS)
+    # Couronnes de chaux en retrait des parois, au-dessus du volume marchable.
+    m=d.lot("Pans")
+    for n,y in enumerate(ETAGES):
+        ht=H if n==0 else H2
+        bas=y+ht-.345
+        haut=y+ht-(.175 if n==2 else .301)
+        for xx in (-3.35,3.35):
+            m.bloc((xx,(bas+haut)/2,-3.31),(.176,haut-bas,6.196),IVOIRE,CHAUX)
     m=d.lot("ClaiesFlancEscalier","Charpente")
     for x,z,y,hh in [(A+1.6,ZA+.89,0,H),(A+3.45,ZA+.89,0,H),(A+5.25,ZA+.89,0,H),(A+7.0,ZA+.89,0,H),(A+8.8,ZA+.89,0,H),(B-2.0,ZB+.89,H,H2),(B-4.1,ZB+.89,H,H2),(B-6.5,ZB+.89,H,H2)]:
         t=abs(x-(A if y==0 else B))/(B-A)
         yy=y+.22+hh*t*.30
         m.taille_douce((x,yy,z),(.68,.35,.035),BRUN,BOIS,coupe=.015)
+        m.bloc((x,yy,z-.05625),(.30,.18,.0875),BRUN,BOIS)
         for k in range(5):m.bloc((x+(k-2)*.12,yy,z+.022),(.028,.25,.016),JONC,BOIS)
         for k in range(3):m.bloc((x,yy+(k-1)*.075,z+.034),(.57,.024,.016),SAUGE,BOIS)
 def cage_tressee(m,w,d,h,ton,forme):
@@ -125,6 +152,8 @@ def panneau(d,x,y,z,a,w,h,v):
     m=d.lot("PanneauxClaiesTressees","Ornement")
     with m.repere(x,y-h*.5,z,a):
         m.taille_douce((0,h*.5,-.047),(w+.06,h+.06,.066),SAUGE if v else TERRE,BOIS,coupe=.021)
+        for vpos in (-h*.24,h*.24):
+            m.bloc((0,h*.5+vpos,-.0855),(w-.15,.077,.019),BRUN,BOIS)
         claie(m,w,h,v,JONC if v else LIN)
 def fagot(m,h,r,ton):
     for i in range(12):
@@ -348,7 +377,9 @@ def construire(cle=KEY):
     for x,z,p,t,r,e in [(-6.43,-3.60,H,"f4e5cb",5.2,1.82),(0,-2.83,H,"f3e5b7",5.6,1.82),(6.13,-3.30,H,"f2e7cb",5.2,1.82),(-8.04,-7.68,H,"f7e6bf",5.14,1.54),(8.06,-8.04,H,"eadfc2",5.03,1.50),
        (-6.35,-3.77,U,"e5edcf",5.0,1.72),(0,-2.74,U,"f4e2c3",5.4,1.70),(6.62,-3.20,U,"f5e5bb",5.1,1.66),(-8.10,-8.14,U,"e6edda",4.8,1.51),(8.55,-6.0,U,"e5e4ce",4.75,1.50),
        (-7.15,-3.13,U+H2,"f4e0b0",5.25,1.70),(0,-2.83,U+H2,"eddec4",5.2,1.67),(7.22,-3.30,U+H2,"f7e3bb",5.2,1.70),(-7.12,-9.75,U+H2,"e9dfc3",4.65,1.42),(7.3,-9.65,U+H2,"f2ddba",4.58,1.39)]:
-        suspension(d,x,z,p-.80,p-.24,taille=.43,rayon=r,niveau=e,teinte=t,mouvement=.38)
+        # Les 2 seuls caps sans appui ; les trois autres ont déjà une attache réelle aux solives.
+        flottant=p>U+.01 and x in (-7.15,7.22)
+        suspension(d,x,z,p-.80,p-(.176 if flottant else .24),taille=.43,rayon=r,niveau=e,teinte=t,mouvement=.38)
     stations=[("Entrée",0,-2.19,0),("Reprises",-4.42,-3.02,0),("Joncs",-8.07,-4.65,0),("Corbeilles",-7.23,-7.42,0),("Repas",4.02,-3.02,0),("Foyer",7.80,-5.22,0),("Rayonnage",7.30,-10.16,0),("Volée A",-4.55,ZA,0),
        ("Palier premier",7.86,ZA,H),("Etabli",-4.46,-3.02,H),("Claies",-7.70,-5.63,H),("Réserve",-6.8,-9.88,H),("Linge",6.55,-2.55,H),("Salon",7.86,-3.28,H),("Volée B",7.86,ZB,H),
        ("Palier second",-4.55,ZB,U),("Chambre ouest",-5.20,-3.02,U),("Chambre est",5.32,-3.02,U),("Repos haut",5.24,-5.22,U),("Linge arrière",-7.02,-9.76,U),("Lecture arrière",7.47,-9.75,U)]
