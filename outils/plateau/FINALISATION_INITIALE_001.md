@@ -4,7 +4,7 @@
 
 ## Préparer puis contrôler
 
-1. Figer les SHA complets non-merge et les cinq artefacts de **la seule** maison dans une spécification JSON hors dépôt (format de [staging](STAGING_CANDIDATS_001.md)). Utiliser la base `origin/main` actualisée, le worktree isolé et propre à cette base sur branche QA dédiée, jamais main. Exemple PowerShell, variables données par l'intégrateur :
+1. Figer les SHA complets non-merge et les cinq artefacts obligatoires et les dépendances facultatives nommées de **la seule** maison dans une spécification JSON hors dépôt (format de [staging](STAGING_CANDIDATS_001.md)). Utiliser la base `origin/main` actualisée, le worktree isolé et propre à cette base sur branche QA dédiée, jamais main. Exemple PowerShell, variables données par l'intégrateur :
 
 ```powershell
 python -B outils/plateau/staging_candidats_001.py planifier --repo "$source" --base origin/main --godot "$godot" --specification "$specification_unique" --sortie "$plan_staging"

@@ -40,6 +40,32 @@ class Staging(unittest.TestCase):
     def worktree(self):
         w=self.root/"qa";self.git("worktree","add","-b","dot/interieurs001-qa-fixture",str(w),self.base);return w
 
+    def test_exact_address_optional_sources(self):
+        for cle in ("e00012","l0004","r0121"):
+            paths=[f"outils/plateau/{cle}_blueprint.json",f"outils/plateau/fabriquer_{cle}.py",*[f"docs/atelier/{cle}-audit-{suffix}.json" for suffix in ("avant","apres","contract")]]
+            for path in paths:self.assertTrue(q.chemin_admis(cle,path),path)
+        for path in ("outils/plateau/e00013_blueprint.json","outils/plateau/fabriquer_e00013.py","docs/atelier/e00013-audit-avant.json","docs/atelier/e00012-audit-extra.json","docs/atelier/001/e00012-audit-avant.json","docs/atelier/e00012-any.json","outils/plateau/e00012_other.json","outils/plateau/e00012.py","outils/plateau/fabriquer_e00012_extra.py","outils/plateau/sub/e00012_blueprint.json","outils/plateau/../plateau/e00012_blueprint.json","outils/plateau/./e00012_blueprint.json","outils//plateau/e00012_blueprint.json","/outils/plateau/e00012_blueprint.json","outils\\plateau\\e00012_blueprint.json","docs/atelier/../atelier/e00012-audit-avant.json"):
+            self.assertFalse(q.chemin_admis("e00012",path),path)
+
+    def test_optional_sources_full_exact_stage(self):
+        paths=["outils/plateau/e00001_blueprint.json","outils/plateau/fabriquer_e00001.py",*[f"docs/atelier/e00001-audit-{suffix}.json" for suffix in ("avant","apres","contract")]]
+        for path in paths:self.ecrire(path,"{}" if path.endswith(".json") else "# source only")
+        self.git("add",".");self.git("commit","-qm","optional exact addresses");self.spec[0]["commits"].append(self.git("rev-parse","HEAD"))
+        m=self.plan();record=m["candidats"][0];self.assertEqual(len(record["artefacts"]),10)
+        self.assertTrue(set(paths)<=set(record["artefacts"]))
+        for path in paths:self.assertEqual(record["artefacts"][path],q.blob(self.repo,record["final"],path))
+        w=self.worktree();r=q.stager(m,w,self.root/"staging.json")
+        for path in paths:
+            self.assertEqual(q.blob(w,r["commit"],path),record["artefacts"][path])
+            self.assertEqual(r["artefacts_worktree_sha256"][path],hashlib.sha256((w/path).read_bytes()).hexdigest())
+        self.assertEqual(q.git(w,"status","--porcelain"),"")
+
+    def test_refuse_arbitrary_auxiliary_commit_path(self):
+        self.ecrire("outils/plateau/fabriquer_e00002.py","# another address")
+        self.git("add",".");self.git("commit","-qm","other address")
+        self.spec[0]["commits"].append(self.git("rev-parse","HEAD"))
+        with self.assertRaises(ValueError):self.plan()
+
     def test_isolation_paths_and_exact_stage(self):
         m=self.plan();w=self.worktree();preuve=self.root/"staging.json";r=q.stager(m,w,preuve)
         self.assertEqual(len(r["candidats"]),1);self.assertFalse(r["fusion_autorisee"]);self.assertTrue(r["qa_requise"])

@@ -48,11 +48,14 @@ def meme_git(a,b):
 
 def chemin_admis(cle,nom):
     p=PurePosixPath(nom)
-    if p.is_absolute() or ".." in p.parts or "\\" in nom or not p.name:return False
+    if p.is_absolute() or ".." in p.parts or "\\" in nom or not p.name or p.as_posix()!=nom:return False
     if p.parent==PurePosixPath("jeu/art/interieurs_001"):
         return p.name in {cle+".glb",cle+"_series.glb",cle+".glb.import",cle+"_series.glb.import"}
     if p.parent==PurePosixPath("jeu/monde/interieurs_001_additions"):return p.name==cle+".json"
-    if p.parent==PurePosixPath("outils/plateau"):return p.name=="interieur_"+cle+".py"
+    if p.parent==PurePosixPath("outils/plateau"):
+        return p.name in {"interieur_"+cle+".py","fabriquer_"+cle+".py",cle+"_blueprint.json"}
+    if p.parent==PurePosixPath("docs/atelier") and p.name in {cle+"-audit-avant.json",cle+"-audit-apres.json",cle+"-audit-contract.json"}:
+        return True
     if p.parent==PurePosixPath("sources/plateau"):return p.name.lower().endswith(cle+".blend")
     if p.parts[:2]==("docs","atelier") and p.suffix.lower()==".md":
         return re.search(r"(?<![a-z0-9])"+re.escape(cle)+r"(?![a-z0-9])",p.stem.lower()) is not None
