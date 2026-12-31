@@ -2,7 +2,7 @@
 
 [Atlas](../../README.md) · [Cartes et coupes](README.md) · [Fichier filtrable](../../donnees/propositions_fans.csv) · [Sources](../sources/README.md) · [Divergences](../divergences.md)
 
-**208 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
+**212 propositions ou vérifications sur 100 étages.** Pour 62 des étages dont le terrain reste à 0 % dans le premier SAO, au moins une option est décrite ici. Une carte de lecteur peut suggérer comment raccorder deux chemins, combler un vide ou choisir un relief. Elle ne modifie aucun des deux pourcentages de l’atlas.
 
 Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usage que nous pourrions en faire. Un repère d’orientation manquant reste manquant. Les mots *gauche*, *droite*, *haut* et *bas* désignent le dessin, sans convention géographique implicite. Les noms propres inventés appartiennent à leurs projets respectifs.
 
@@ -10,7 +10,7 @@ Le tableau sépare ce que le lecteur a réellement dessiné ou écrit de l’usa
 |---|---:|---|
 | Raccord | 8 | Complète un intervalle entre des repères du texte. Le tracé précis reste proposé. |
 | Détail | 26 | Idée de forme, de matière ou de distribution locale. Elle peut être examinée isolément. |
-| Variante | 90 | Autre parti pris, à tenir séparé du plan des romans. |
+| Variante | 94 | Autre parti pris, à tenir séparé du plan des romans. |
 | Libre | 55 | Proposition pour un secteur peu ou pas décrit. Aucun appui propre au premier SAO pour ce choix. |
 | À revoir | 24 | Source partielle, emplacement ou dessin non vérifié. |
 | Écarter | 5 | Mauvaise attribution ou incompatibilité suffisante pour ne pas reporter ce détail sur la carte. |
@@ -1020,6 +1020,19 @@ Le tableau de jeu de rôle place un ensemble souterrain à l'intérieur d'une mo
 
 **Contrôle** — [Autre source de la fiche](https://store.steampowered.com/news/app/2371630/view/5679673637648271183)
 
+
+### F211 · Fontaine et tour de l'horloge
+
+**Variante** · 神谷 キリン · *SAO Intensive*, chapitre 7, passage japonais directement lu le 31 décembre 2026.<br>
+[Chapitre 7](https://syosetu.org/novel/398698/9.html)
+
+Dans le quartier principal nommé Bariaque par l'auteur, fontaine et tour d'horloge servent de repère de rendez-vous ; une porte urbaine est évoquée ensuite.
+
+**Usage proposé** — Comparer un repère vertical près d'une place d'eau, sans déterminer le plan du bourg.<br>
+**Limite** — Lignes 48–54 et 93. Le cap et la distance de la porte ne sont pas donnés ; nom et architecture propres à la fiction. Fiction japonaise alternative du même chapitre, lien seul, licence de réutilisation non établie.
+
+**Contrôle** — [fiche 017](../../etages/017.md).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 018
@@ -1039,6 +1052,19 @@ Le texte distribue fossés et ouvrages défensifs autour d’un château à ence
 **Limite** — Aucun texte du premier SAO consulté ne donne ce plan. L’allusion à une forteresse sous une montagne entre les 11ᵉ et 19ᵉ ne fixe pas le 18ᵉ.
 
 **Contrôle** — [Index SAOP · 18](https://w.atwiki.jp/saop/pages/419.html)
+
+
+### F212 · Place pavée et restaurant proche
+
+**Variante** · 神谷 キリン · *SAO Intensive*, chapitre 7, passage japonais directement lu le 31 décembre 2026.<br>
+[Chapitre 7](https://syosetu.org/novel/398698/9.html)
+
+Place centrale à fontaine, restaurant voisin éclairé d'une lumière chaude, tables en bois et fenêtre sur rue éclairée de lampes ; un champ de neige au nord est évoqué séparément.
+
+**Usage proposé** — Comparer des haltes urbaines et le contraste entre chaleur intérieure et éclairage extérieur.<br>
+**Limite** — Lignes 109–128, 189–202, 256–283, 314–326. Relation à la zone enneigée non tracée ; pas de fondement pour étendre ce climat ou importer un commerce précis. Fiction japonaise alternative du même chapitre, lien seul, licence de réutilisation non établie.
+
+**Contrôle** — [fiche 018](../../etages/018.md).
 
 [Retour aux étages](#accès-par-étage)
 
@@ -1147,6 +1173,19 @@ Le lecteur imagine un plateau plat et aride, avec une ville dédiée aux musicie
 
 **Contrôle** — [Notice IF 23](https://saoif.nayu.fun/news/3883) · [Plans de joueurs](../sources/integral-factor-plans.md).
 
+
+### F213 · Du sous-bois au lac derrière la colline
+
+**Variante** · 神谷 キリン · *SAO Intensive*, chapitre 7, passage japonais directement lu le 31 décembre 2026.<br>
+[Chapitre 7](https://syosetu.org/novel/398698/9.html)
+
+Le terrain extérieur fictif passe d'un sous-bois à une prairie, puis une colline masque un lac bordé d'une aire dégagée et de rochers.
+
+**Usage proposé** — Étudier une révélation progressive du plan d'eau, variante de promenade distincte du plateau sec de F107.<br>
+**Limite** — Lignes 342–373, 406–443. Ni direction, dimensions, ni liaison avec la ville ou le château du jeu ; ce lac ne relève pas du canon. Fiction japonaise alternative du même chapitre, lien seul, licence de réutilisation non établie.
+
+**Contrôle** — [fiche 023](../../etages/023.md).
+
 ## Étage 024
 
 **[Fiche et passages de référence](../../etages/024.md)** · Le nord du quartier dans ALO · connaissance du SAO initial 0 %
@@ -1222,6 +1261,19 @@ L'auteur imagine une ville littorale et une plage accessible en zone sûre, avec
 **Limite** — Fiction croisée indépendante, passage d'ouverture lu ; dimensions, orientation et climat du texte propres à cette variante. Ne pas assimiler le littoral imaginé au passage de marée d'Integral Factor, ni déduire une voie en bordure de plateau. Aucune licence de réutilisation établie, aucun extrait ni asset repris.
 
 **Contrôle** — [Notice IF 26](https://store.steampowered.com/news/app/2371630/view/5219165352619832509) · [Carte du jeu](https://saoif.nayu.fun/map/?lang=ja#floor/26).
+
+
+### F214 · Pavillon de guilde près de la place
+
+**Variante** · 神谷 キリン · *SAO Intensive*, chapitre 7, passage japonais directement lu le 31 décembre 2026.<br>
+[Chapitre 7](https://syosetu.org/novel/398698/9.html)
+
+Dans la version de l'auteur, un cantonnement provisoire occupe le côté ouest de la place centrale : bâtiment clair de trois niveaux, flèche, vitrail, escalier de pierre. Fontaine en périphérie de place.
+
+**Usage proposé** — Comparer implantation de services autour d'un espace public, contrastes de volumes et lumière filtrée.<br>
+**Limite** — Lignes 520–543. Aucun plan, aucune cote ou orientation du canon, ni identité avec le QG établi de Grandzam ; pas de relation au passage de marée du jeu. Fiction japonaise alternative du même chapitre, lien seul, licence de réutilisation non établie.
+
+**Contrôle** — [fiche 026](../../etages/026.md).
 
 ## Étage 027
 
