@@ -2066,11 +2066,19 @@
           "pin": "62862a67af13b7136a54fd416d48c15e0e75acd8",
           "reason": "V7 vannerie et foyer; prevol 0 alertes, 22 pieds, 19 vues CPU; QA native en attente",
           "utc_ns": 1798724418163497800
+        },
+        {
+          "nonce": "50ad6a78dc0743b288b8a705a8dde02d",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "508dd43011ed4d816fc77da1289fe93158ca1a7f",
+          "reason": "L0224 V7 685 checks, 60 images, review native favorable; GLB and plan exact bytes verified, main ancestor bfedcfe2",
+          "utc_ns": 1798732742537470600
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "62862a67af13b7136a54fd416d48c15e0e75acd8",
-      "status": "candidate"
+      "pin": "508dd43011ed4d816fc77da1289fe93158ca1a7f",
+      "status": "merged"
     },
     "r0000": {
       "history": [
