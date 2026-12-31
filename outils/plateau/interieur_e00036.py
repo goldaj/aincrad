@@ -36,10 +36,10 @@ def presse(m,mode):
     m.taille_douce((0,2.25,0),(2.32,.30,.67),BOIS_D,BOIS,coupe=.08)
     m.taille_douce((0,.62,0),(1.72,.24,1.17),BOIS_D,BOIS,coupe=.06)
     for j in range(10):
-        y=.755+.016*j
+        y=.747+.0145*j
         m.bloc((.024*sin(j),y,.017*cos(j)),(1.35,.015,.96),TEINTES[5] if j%3==0 else IVOIRE,ÉTOFFE)
-    m.taille_douce((0,1.02,0),(1.65,.18,1.15),INDIGO,BOIS,coupe=.055)
-    m.fut((0,1.12,0),(0,2.72,0),.115,.115,CUIVRE,FER,16)
+    m.taille_douce((0,.974,0),(1.65,.18,1.15),INDIGO,BOIS,coupe=.055)
+    m.fut((0,1.062,0),(0,2.72,0),.115,.115,CUIVRE,FER,16)
     m.courbe([(.132*cos(tau*i/12),1.25+i*.011,.132*sin(tau*i/12)) for i in range(84)],.022,NOIX,FER,5)
     m.fut((-1.12,2.59,0),(1.12,2.59,0),.042,.042,BOIS_D,BOIS,12)
     for x in (-1.12,1.12):m.boule((x,2.59,0),(.094,.094,.094),CUIVRE,BOIS,12,6)
@@ -172,7 +172,7 @@ def construit():
     serie("PresseFeuillesA",presse,0,4.35,-4.78,0,2.40,1.60,2.76)
     serie("BacFeuillesA",bac,0,3.8,-7.0,0,2.30,1.42,1.35)
     meuble(Meuble("table","treteaux",2.4,.95,.94,36001,PALETTE),-1.6,-1.15,0)
-    for i in range(2):d.serie("Feuillet"+str(i),(-2.24+1.25*i,.944,-1.15),.13*i,feuillet,i)
+    for i in range(2):d.serie("Feuillet"+str(i),(-2.24+1.25*i,.933,-1.15),.13*i,feuillet,i)
     meuble(Meuble("banc","coffre_siege",1.58,.56,.58,36002,PALETTE),-.6,-8.45,0)
     meuble(Meuble("rangement","commode",1.88,.65,1.10,36003,PALETTE),7.10,-4.70,0,pi/2)
     # Etage de séchage : racks de papier, table de tri, paquets et assise.
@@ -180,20 +180,24 @@ def construit():
         serie("SechoirPapier"+str(k),sechoir,k,x,z,H0,2.40,.76,2.25,a)
     serie("CasierPapier2",casier,2,-7.19,-7.94,H0,2.5,.76,2.16,-pi/2)
     meuble(Meuble("table","etabli",2.35,.92,.95,36004,PALETTE),.45,-1.14,H0)
-    for i in range(2):d.serie("Feuillet"+str(i),(-.23+1.25*i,H0+.954,-1.14),.13*i,feuillet,i)
+    for i in range(2):d.serie("Feuillet"+str(i),(-.23+1.25*i,H0+.943,-1.14),.13*i,feuillet,i)
     meuble(Meuble("banc","dossier",1.80,.62,1.12,36005,PALETTE),-7.1,-2.03,H0,-pi/2)
     meuble(Meuble("rangement","coffre",1.70,.69,.78,36006,PALETTE),6.95,-1.65,H0,pi/2)
     # Habitation : deux couchages distincts, rangements, papier et table de lecture.
-    meuble(Meuble("lit","alcove",1.58,2.1,1.56,36007,LOGIS),-5.8,-1.68,H2,pi/2)
-    meuble(Meuble("lit","montants",1.45,2.06,1.37,36008,LOGIS),5.65,-1.8,H2,-pi/2)
+    def lit_appui(s,x,z,a):
+        nom,_=meuble(s,x,z,H2,a)
+        # Sommier plein entre cadre et matelas, silhouettes historiques conservées.
+        d.lots[nom[:-2]].taille_douce((0,.501,0),(s.largeur-.10,.022,s.profondeur-.10),LOGIS.ossature,BOIS,coupe=.004)
+    lit_appui(Meuble("lit","alcove",1.58,2.1,1.56,36007,LOGIS),-5.8,-1.68,pi/2)
+    lit_appui(Meuble("lit","montants",1.45,2.06,1.37,36008,LOGIS),5.65,-1.8,-pi/2)
     meuble(Meuble("rangement","commode",1.84,.70,1.18,36009,LOGIS),-6.85,-5.70,H2,-pi/2)
     meuble(Meuble("table","pied_central",1.64,1.22,.92,36010,LOGIS),1.95,-2.2,H2)
-    d.serie("Feuillet2",(1.95,H2+.924,-2.2),.18,feuillet,2)
+    d.serie("Feuillet2",(1.95,H2+.913,-2.2),.18,feuillet,2)
     meuble(Meuble("banc","treteaux_banc",1.54,.56,.52,36011,LOGIS),1.95,-3.35,H2)
     meuble(Meuble("rangement","etagere",2.05,.70,2.15,36012,LOGIS),6.95,-3.7,H2,pi/2)
     meuble(Meuble("rangement","coffre",1.72,.73,.68,36013,LOGIS),-6.1,-8.30,H2)
     # Décor textural en panneaux de papier, hors fenêtres et charpentes.
-    for y,x,z,a,k in [(0,0,-9.17,0,0),(0,7.75,-2.9,pi/2,1),(H0,-7.75,-1.25,-pi/2,2),(H2,2.28,-.36,pi,3),(H2,-7.75,-4.3,-pi/2,4)]:
+    for y,x,z,a,k in [(0,0,-9.1751,0,0),(0,7.755,-2.9,pi/2,1),(H0,-7.755,-1.25,-pi/2,2),(H2,2.28,-.339,pi,3),(H2,-7.755,-4.3,-pi/2,4)]:
         d.serie("FeuilletsMur"+str(k),(x,y+1.8,z),a,echantillon,k)
     t=d.lot("LosangesPapier","Ornements")
     for x in (-1,1):
@@ -201,10 +205,10 @@ def construit():
             with t.repere(x*.89,.017,-1.25-j*.13,x*pi/4):
                 t.bloc((0,0,0),(.10,.017,.18),ROUILLE if j%3 else INDIGO,GRÈS)
     for y,h,locs in [(0,H0,[(-4.2,-1.5),(4.3,-1.5),(-4.3,-7.9),(4.3,-7.9),(5.0,-4.5)]),
-       (H0,H,[(-5.2,-1.5),(3.3,-1.5),(-5.2,-8.45),(3.3,-5.7)]),(H2,H,[(-5.7,-1.6),(5.7,-1.6),(1.95,-2.3),(-5.3,-7.7),(6.1,-5.2)])]:
+       (H0,H,[(-5.2,-1.5),(3.3,-1.5),(-5.2,-8.45),(3.3,-5.7)]),(H2,H,[(-5.7,-1.6),(5.7,-1.6),(1.95,-2.3),(-5.3,-7.7),(6.30,-5.2)])]:
       for x,z in locs:
         haut=y+h-.67
-        d.serie("LanternePapierH" if y>=H2 else "LanternePapierB",(x,haut,z),0,lanterne,.38,.46,teinte="f4dfb7")
+        d.serie("LanternePapierH" if y>=H2 else "LanternePapierB",(x,haut,z),0,lanterne,.38,.484 if y>=H2 else .46,teinte="f4dfb7")
         d.lumiere((x,haut-.239,z),"f4dfb7",5.2,2.35,.15)
     for y in (0,H0,H2):
         for x in (-4.2,4.2):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.83)
@@ -241,6 +245,6 @@ def main():
     verifier_surfaces(sortie/"jeu/art/interieurs_001"/f"{CLE}.glb")
     fichier=sortie/"jeu/monde/interieurs_001_additions"/f"{CLE}.json"
     fichier.parent.mkdir(parents=True,exist_ok=True)
-    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
     print(CLE,len(objets),"lots",sum(len(l.faces) for l in d.lots.values()),"faces",flush=True)
 if __name__=="__main__":main()
