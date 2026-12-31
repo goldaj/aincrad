@@ -87,29 +87,68 @@ def stoff(m,grid,tone,mat=ÉTOFFE):
     return grid
 
 def cape(m,v):
-    """Three posed cloth silhouettes descend from wide shoulder pegs; asymmetrical folds + attached edging."""
-    tone=TONS[v];N,M=30,30;w0=.41;length=1.42 if v==0 else 1.24
-    def pt(i,j):
-        t=i/M;u=-1+2*j/N;x=u*(w0*(1-t)+(.58 if v==0 else .51)*t)
-        y=1.87-length*t+.035*cos(u*pi/2)*t+.019*sin(u*6.4+v)*t
-        z=.11+.06*t+.065*sin(u*3.1*pi+.7*t+v)*(.32+.68*t)+.019*sin(u*9*pi+2*t)
+    """Three-dimensional travelling cloak on shaped wooden hanger, with open lapels."""
+    tone=TONS[v];N,M=48,38;length=1.43 if v==0 else 1.23;neck=1.89 if v==0 else 1.83
+    def point_cape(i,j,inside=False):
+        t=i/M;edge=.30+(.65 if v==0 else .88)*t**.8
+        a=edge+(tau-2*edge)*j/N
+        shoulder=min(1.,t/.19);shoulder=shoulder*shoulder*(3-2*shoulder)
+        fall=max(0.,(t-.19)/.81)
+        rx=.135+(.33-.135)*shoulder+(.24 if v==0 else .18)*fall
+        rz=.115+.075*shoulder+.035*fall
+        fold=(.012+.027*fall)*sin(a*7+.9*t+v)+.007*sin(a*13-2.9*t)
+        r=(rx+fold,rz+fold*.75);depth=.011 if inside else 0.
+        x=(r[0]-depth)*sin(a);z=(r[1]-depth)*cos(a)+.045*t
+        y=neck-length*t+.035*cos(a+t)*fall+.025*sin(4*a+v)*fall**3
+        if v==2:y+=.055*sin(a)*fall # asymmetrical shorter travel cloak
         return x,y,z
-    grid=[[pt(i,j) for j in range(N+1)] for i in range(M+1)];stoff(m,grid,tone)
-    # Back face displaced only thickness, edge band stitched into drape.
-    back=[[(x,y,z-.012) for x,y,z in row] for row in grid];stoff(m,[row[::-1] for row in back],melange(tone,.77))
+    g=[[point_cape(i,j) for j in range(N+1)]for i in range(M+1)]
+    b=[[point_cape(i,j,True) for j in range(N+1)]for i in range(M+1)]
+    stoff(m,g,tone);stoff(m,[r[::-1]for r in b],melange(tone,.76))
+    # Bound curved lapels and hem with a continuous turned edge, not flat side bars.
     for i in range(M):
         for j in (0,N):
-            a,b=grid[i][j],grid[i+1][j];c,d=back[i+1][j],back[i][j]
-            m.face([a,b,c,d],melange(tone,.75),ÉTOFFE,uv=[(0,i/M),(.02,i/M),(.02,(i+1)/M),(0,(i+1)/M)])
-    for j in range(N):
-        a,b=grid[-1][j],grid[-1][j+1];c,d=back[-1][j+1],back[-1][j];m.face([a,b,c,d],melange(tone,.79),ÉTOFFE,uv=[(j/N,0),((j+1)/N,0),((j+1)/N,.012),(j/N,.012)])
-    for j in (1,N-1):
-        for i in range(M):
-            a,b=grid[i][j],grid[i+1][j];a=(a[0],a[1],a[2]+.003);b=(b[0],b[1],b[2]+.003);m.poutre(a,b,.006,LIN,ÉTOFFE)
-    # Fold-over shoulder fastening and woven closure at top; not body armour.
-    m.taille_douce((0,1.88,.12),(.32,.08,.12),melange(tone,.73),ÉTOFFE,coupe=.023)
-    for u in (-.11,.11):m.boule((u,1.84,.184),(.031,.025,.013),OR,LAITON,20,10)
-    m.poutre((-.10,1.82,.183),(.10,1.82,.183),.013,OR,LAITON)
+            a,c=g[i][j],g[i+1][j];d,e=b[i+1][j],b[i][j]
+            m.face([a,c,d,e],melange(tone,.70),ÉTOFFE,uv=[(0,i/M),(.02,i/M),(.02,(i+1)/M),(0,(i+1)/M)])
+    for i in (0,M):
+        for j in range(N):
+            a,c=g[i][j],g[i][j+1];d,e=b[i][j+1],b[i][j]
+            m.face([a,c,d,e],melange(tone,.79),ÉTOFFE,uv=[(j/N,0),((j+1)/N,0),((j+1)/N,.011),(j/N,.011)])
+    for j in (0,N):
+        m.courbe([g[i][j] for i in range(M+1)],.007,LIN if v==0 else melange(tone,.68),ÉTOFFE,9)
+    m.courbe(g[-1],.008,melange(tone,.77),ÉTOFFE,8)
+    # Collar lapel folded inward at neck, two brooches and joined cord.
+    for side,j in ((-1,N),(1,0)):
+        a0=g[0][j];a1=g[5][j]
+        m.courbe([a0,(side*.102,neck-.045,.147),a1],.017,melange(tone,.72),ÉTOFFE,12)
+        x,y,z=g[3][j];m.boule((x,y,z+.016),(.025,.025,.013),OR,LAITON,20,10)
+    p0,p1=g[3][N],g[3][0]
+    m.courbe([p0,((p0[0]+p1[0])*.5,min(p0[1],p1[1])-.045,max(p0[2],p1[2])+.025),p1],.009,OR,LAITON,10)
+    if v==2:
+        # Distinct hollow hood: oval face opening, curved cranial canopy and back tip.
+        # It rises naturally from shoulder collar and does not use a rectangular fabric panel.
+        N2,M2=44,22;cy=1.82
+        def hpt(i,k,inner=False):
+            t=i/M2;a=-pi/4+1.5*pi*k/N2;r=cos(pi*.5*t)
+            x=(.175-.011*inner)*r*cos(a)*(1+.12*sin(pi*t))
+            y=cy+(.19-.011*inner)*r*sin(a)+.015*sin(pi*t)
+            z=.166-.365*sin(pi*.5*t)+(.009 if inner else 0.)-.014*max(0.,sin(a))*r
+            return x,y,z
+        outer=[[hpt(i,k)for k in range(N2+1)]for i in range(M2)]
+        inner=[[hpt(i,k,True)for k in range(N2+1)]for i in range(M2)]
+        stoff(m,outer,tone);stoff(m,[r[::-1]for r in inner],melange(tone,.70))
+        for k in range(N2):
+            j=k+1
+            q=[outer[0][k],outer[0][j],inner[0][j],inner[0][k]]
+            m.face(q,melange(tone,.78),ÉTOFFE,uv=[(k/N2,0),(j/N2,0),(j/N2,.012),(k/N2,.012)])
+            m.face([outer[-1][k],outer[-1][j],hpt(M2,k)],tone,ÉTOFFE)
+            m.face([inner[-1][j],inner[-1][k],hpt(M2,k,True)],melange(tone,.7),ÉTOFFE)
+        # The neck stays open underneath, like an actual hood on a cloak, unlike a closed sphere.
+        for i in range(M2-1):
+            for k in (0,N2):
+                q=[outer[i][k],outer[i+1][k],inner[i+1][k],inner[i][k]]
+                m.face(q,melange(tone,.72),ÉTOFFE,uv=[(0,i/M2),(.01,i/M2),(.01,(i+1)/M2),(0,(i+1)/M2)])
+        m.courbe(outer[0],.011,melange(tone,.72),ÉTOFFE,10)
 
 def veste(m,v):
     """Tailored padded jacket mannequin torso built as turned elliptical fabric rings with actual panels."""
@@ -146,35 +185,87 @@ def mannequin(d,x,z,y,a,v):
     m=d.lot('SupportsTenuesCompagnons','Mobilier')
     with place(d,m,x,z,y,1.24,.82,1.98,a):
         m.taille_douce((0,.083,0),(.93,.165,.77),NOYER,BOIS,coupe=.046)
-        m.fut((0,.166,0),(0,1.95,0),.071,.058,PIN,BOIS,24)
-        m.poutre((-.42,1.86,0),(.42,1.86,0),.074,NOYER,BOIS)
-        for u in (-.39,.39):m.boule((u,1.86,0),(.053,.06,.052),OR,LAITON,24,12)
-        m.boule((0,1.96,0),(.083,.067,.083),NOYER,BOIS,28,12)
+        if v==1:
+            m.fut((0,.166,0),(0,1.95,0),.071,.058,PIN,BOIS,24)
+            m.poutre((-.42,1.86,0),(.42,1.86,0),.074,NOYER,BOIS)
+            for u in (-.39,.39):m.boule((u,1.86,0),(.053,.06,.052),OR,LAITON,24,12)
+            m.boule((0,1.96,0),(.083,.067,.083),NOYER,BOIS,28,12)
+        else:
+            neck=1.89 if v==0 else 1.83
+            m.fut((0,.166,0),(0,neck-.03,0),.071,.049,PIN,BOIS,24)
+            if v==0:
+                m.courbe([(-.195,neck-.20,0),(-.148,neck-.13,0),(-.068,neck-.05,0),(0,neck-.03,0),(.068,neck-.05,0),(.148,neck-.13,0),(.195,neck-.20,0)],.018,NOYER,BOIS,16)
+                m.boule((0,1.925,0),(.067,.041,.067),NOYER,BOIS,24,12)
+            else:
+                m.courbe([(-.20,1.59,0),(-.12,1.64,0),(0,1.66,0),(.12,1.64,0),(.20,1.59,0)],.020,NOYER,BOIS,14)
+                # Faceless carved head form sits inside the hollow hood.
+                m.boule((0,1.79,.070),(.082,.095,.044),NOYER,BOIS,28,12)
     d.serie('TenueCompagnon'+str(v),(x-.035*sin(a) if v!=1 else x,y,z+.035*cos(a) if v!=1 else z),a,cape if v!=1 else veste,v)
 
 def besace(m,v):
-    # Rounded bag silhouette, fabric flap curved and raised stitches, strap with real loop and brass hardware.
-    tone=CUIR if v==0 else OLIVE
-    m.taille_douce((0,.20,0),(.48,.40,.25),tone,ÉTOFFE,coupe=.078)
-    m.taille_douce((0,.33,.112),(.46,.22,.049),melange(tone,.80),ÉTOFFE,coupe=.048)
+    tone=CUIR if v==0 else OLIVE;N=44
+    dims=((.010,.15,.076),(.037,.212,.108),(.10,.233,.119),(.20,.236,.127),(.30,.225,.116),(.36,.202,.095),(.397,.165,.075))
+    rs=[]
+    for k,(y,rx,rz) in enumerate(dims):
+        row=[]
+        for i in range(N+1):
+            a=tau*i/N;c,si=cos(a),sin(a);r=1+.018*sin(5*a+k*.7)
+            row.append((rx*(1 if c>=0 else -1)*abs(c)**.63*r,y,rz*(1 if si>=0 else -1)*abs(si)**.65*r))
+        rs.append(row)
+    stoff(m,rs,tone);m.face(rs[0][:-1],melange(tone,.70),ÉTOFFE);m.face(rs[-1][:-1][::-1],melange(tone,.80),ÉTOFFE)
+    # side seam, shoulder strap anchors, leather flap curved over top/front.
+    for k in (0,N//2):
+        m.courbe([row[k] for row in rs],.006,melange(tone,.62),ÉTOFFE,10)
+    grid=[]
+    for i in range(23):
+        t=i/22;row=[]
+        for j in range(29):
+            u=-1+2*j/28;w=.177+.034*sin(pi*t)
+            x=u*w;y=.396-.184*t-.025*u*u*t
+            z=.077+.061*sin(t*pi/2)*sqrt(max(0.,1-u*u*.52))+.008
+            row.append((x,y,z))
+        grid.append(row)
+    stoff(m,grid,melange(tone,.79))
+    m.courbe(grid[-1],.006,LIN,ÉTOFFE,10)
+    for k in (0,28):m.courbe([r[k]for r in grid],.005,melange(tone,.64),ÉTOFFE,9)
     for s in (-1,1):
         for i in range(7):
-            y=.065+.041*i;m.poutre((s*.19,y,.128),(s*.207,y+.016,.128),.006,LIN,ÉTOFFE)
-        m.poutre((s*.13,.26,.139),(s*.13,.11,.143),.024,CUIR,BOIS)
-        m.taille_douce((s*.13,.185,.157),(.054,.048,.019),OR,LAITON,coupe=.009)
-    m.courbe([(-.18,.40,0),(-.17,.49,-.007),(-.10,.55,.014),(.07,.55,.015),(.18,.48,0),(.19,.40,0)],.020,CUIR,BOIS,12)
+            y=.078+.039*i;m.poutre((s*.178,y,.113),(s*.195,y+.014,.119),.004,LIN,ÉTOFFE)
+        m.taille_douce((s*.12,.180,.144),(.035,.145,.016),melange(tone,.63),ÉTOFFE,coupe=.008)
+        for t in (-1,1):m.poutre((s*.12+t*.020,.162,.157),(s*.12+t*.020,.209,.157),.008,OR,LAITON)
+        for yy in (.162,.209):m.poutre((s*.12-.020,yy,.157),(s*.12+.020,yy,.157),.008,OR,LAITON)
+        m.boule((s*.12,.185,.161),(.006,.006,.003),FERNOIR,FER,10,5)
+    m.courbe([(-.18,.37,0),(-.17,.48,-.012),(-.10,.55,.009),(.07,.55,.012),(.18,.47,0),(.19,.37,0)],.016,CUIR,BOIS,14)
 
 def bottes(m,v):
-    # Foot silhouette with toe, heel, ankle shaft and folded cuffs; worn seam and lacing.
-    for s in (-1,1):
-        u=s*.15;z0=.024*s
-        m.taille_douce((u,.038,z0+.05),(.23,.075,.46),FERNOIR,BOIS,coupe=.046)
-        m.taille_douce((u,.12,z0+.09),(.22,.15,.37),CUIR,ÉTOFFE,coupe=.065)
-        profil(m,u,.12,z0-.08,[(0,.101),(.10,.11),(.22,.10),(.36,.111),(.43,.119)],melange(CUIR,.90),ÉTOFFE,n=36)
-        m.fut((u,.52,z0-.08),(u,.565,z0-.08),.124,.126,melange(CUIR,.70),ÉTOFFE,36)
+    # Pair of individually skewed boot lasts, modeled curved toe and genuine hollow collar.
+    n=48
+    for side in (-1,1):
+        u=side*.15;z0=.018*side
+        def foot_ring(y,rx,rz,zc):
+            q=[]
+            for i in range(n+1):
+                a=tau*i/n;c,si=cos(a),sin(a)
+                x=rx*(1 if c>=0 else -1)*abs(c)**.72*(1+.07*max(0,si)*side)
+                z=rz*si+zc
+                q.append((u+x+.012*si*side,y,z0+z))
+            return q
+        sole=[foot_ring(y,rx,rz,zc)for y,rx,rz,zc in ((.006,.095,.208,.045),(.025,.114,.228,.045),(.064,.112,.226,.045),(.073,.10,.215,.045))]
+        stoff(m,sole,FERNOIR,BOIS);m.face(sole[0][:-1],FERNOIR,BOIS);m.face(sole[-1][:-1][::-1],FERNOIR,BOIS)
+        foot=[foot_ring(y,rx,rz,zc)for y,rx,rz,zc in ((.073,.099,.211,.045),(.091,.109,.213,.046),(.132,.108,.190,.034),(.172,.093,.149,.0),(.22,.071,.089,-.06))]
+        stoff(m,foot,melange(CUIR,.93));m.face(foot[-1][:-1][::-1],CUIR,ÉTOFFE)
+        # Shaft taper and folded collar; inner lining modeled below open cuff.
+        def sr(yy,rx,rz):
+            return [(u+rx*cos(tau*i/n),yy,z0-.079+rz*sin(tau*i/n))for i in range(n+1)]
+        rows=[sr(yy,rx,rz)for yy,rx,rz in ((.136,.097,.097),(.22,.102,.101),(.35,.099,.102),(.48,.111,.111),(.557,.117,.117),(.567,.106,.106),(.548,.096,.096),(.44,.091,.092))]
+        stoff(m,rows,melange(CUIR,.86+.05*v));m.face(rows[-1][:-1][::-1],melange(CUIR,.48),ÉTOFFE)
+        m.courbe(rows[3],.005,melange(CUIR,.70),ÉTOFFE,8);m.courbe(rows[5],.006,melange(CUIR,.66),ÉTOFFE,8)
         for k in range(4):
-            yy=.22+k*.073;m.poutre((u-.043,yy,z0+.035),(u+.041,yy+.035,z0+.035),.007,LIN,ÉTOFFE)
-            m.poutre((u+.043,yy,z0+.034),(u-.041,yy+.035,z0+.034),.007,LIN,ÉTOFFE)
+            yy=.236+k*.055;z=z0+.015
+            for sign in (-1,1):
+                m.boule((u+sign*.041,yy,z),(.009,.009,.005),OR,LAITON,12,6)
+            m.courbe([(u-.039,yy,z+.005),(u,yy+.018,z+.013),(u+.039,yy+.032,z+.005)],.004,LIN,ÉTOFFE,8)
+            m.courbe([(u+.039,yy,z+.005),(u,yy+.018,z+.015),(u-.039,yy+.032,z+.005)],.004,LIN,ÉTOFFE,8)
 
 def etagere(d,x,z,y,a,w=2.58,v=0):
     m=d.lot('RayonCompagnonsBesaces','Mobilier')
@@ -246,6 +337,31 @@ def coffre(d,x,z,y,a,w=2.2,v=0):
     if v!=2:
         u=w*.24;xx=x+u*cos(a);zz=z+u*sin(a);d.serie('CompagnonBesace'+str(v%2),(xx,y+.924,zz),a,besace,v%2)
 
+def coussin_compagnon(m,u,y,z,w,l,h,tone):
+    N,M=40,22
+    def vert(t,a):
+        c,si=cos(a),sin(a);r=max(0.,sin(t))
+        x=w*.5*(1 if c>=0 else -1)*abs(c)**.58*r**.72
+        zz=l*.5*(1 if si>=0 else -1)*abs(si)**.69*r**.75
+        yy=y+h*.5*cos(t)*(1-.13*cos(3*a)*r**2)+.007*sin(5*a)*r
+        return (u+x,yy,z+zz)
+    def data(t,a):
+        p=vert(t,a);eps=.0005
+        a1,a2=vert(t,a-eps),vert(t,a+eps);b1,b2=vert(max(0,t-eps),a),vert(min(pi,t+eps),a)
+        v=tuple(a2[i]-a1[i] for i in range(3));w0=tuple(b2[i]-b1[i] for i in range(3))
+        q=(v[1]*w0[2]-v[2]*w0[1],v[2]*w0[0]-v[0]*w0[2],v[0]*w0[1]-v[1]*w0[0]);l2=sqrt(sum(c*c for c in q))
+        return p,tuple(c/l2 for c in q) if l2>1e-10 else (0,1 if t<pi/2 else -1,0),(a/tau,t/pi*.6)
+    rings=[[data(pi*j/M,tau*k/N) for k in range(N)] for j in range(1,M)]
+    def face(ps,v):
+        m.face([p[0] for p in ps],melange(tone,v),ÉTOFFE,normales=[p[1] for p in ps],uv=[p[2] for p in ps])
+    for k in range(N):
+        j=(k+1)%N;face([data(0,tau*(k+.5)/N),rings[0][j],rings[0][k]],1.0)
+    for i,(r,s) in enumerate(zip(rings,rings[1:])):
+        for k in range(N):
+            j=(k+1)%N;face([r[k],r[j],s[j],s[k]],.84 if i==M//2-2 else .98+.018*sin(i))
+    for k in range(N):
+        j=(k+1)%N;face([data(pi,tau*(k+.5)/N),rings[-1][k],rings[-1][j]],.9)
+
 def lit(d,x,z,y,a,v):
     w,l=(1.87,2.16) if v==0 else (1.24,2.04);m=d.lot('CouchesCompagnonsRepos','Mobilier')
     with place(d,m,x,z,y,w,l,1.10,a):
@@ -259,9 +375,11 @@ def lit(d,x,z,y,a,v):
         m.taille_douce((0,.87,-l*.43),(w-.13,.31,.095),NOYER,BOIS,coupe=.032)
         for u in (-w*.27,0,w*.27):m.taille_douce((u,.87,-l*.43+.052),(w*.21,.20,.024),PIN,BOIS,coupe=.014)
         # Grid of folded quilt: support .7575, minimum surface above .772 and hem .759, no clipping.
-        N,M=24,28;z0=-.22;z1=l*.44;rx=w*.44
+        N,M=30,32;z0=-.22;z1=(l-.11)*.5+.009;rx=(w-.12)*.5+.008
         def pt(i,j):
-            u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M;env=sin(pi*i/N)**.55*sin(pi*j/M)**.55
+            u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M
+            taper=max(0.,min(1.,(z-(.43*l-.25))/.15));u*=1-.28*taper*taper*(3-2*taper)
+            env=sin(pi*i/N)**.55*sin(pi*j/M)**.55
             yy=.804+env*(.014*sin(z*18+u*5)+.01*sin(u*21-z*8))-.005*cos(u*5)*(j/M)**2;return u,yy,z
         rows=[[pt(i,j) for i in range(N+1)] for j in range(M+1)]
         for j in range(M):
@@ -271,10 +389,13 @@ def lit(d,x,z,y,a,v):
         border=rows[0]+[r[-1] for r in rows[1:]]+rows[-1][-2::-1]+[r[0] for r in rows[-2:0:-1]]
         for i,a0 in enumerate(border):
             b=border[(i+1)%len(border)];dist=sqrt((b[0]-a0[0])**2+(b[2]-a0[2])**2)
-            m.face([a0,b,(b[0],.759,b[2]),(a0[0],.759,a0[2])],TONS[v],ÉTOFFE,uv=[(0,(a0[1]-.759)/1.3),(dist/1.3,(b[1]-.759)/1.3),(dist/1.3,0),(0,0)])
+            def bas(q,k):
+                loose=(abs(q[0])>(w-.12)*.5 or q[2]>(l-.11)*.5) and abs(q[2]-z0)>.015
+                return .716+.014*sin(k*.38+v) if loose else .759
+            ya,yb=bas(a0,i),bas(b,i+1)
+            m.face([a0,b,(b[0],yb,b[2]),(a0[0],ya,a0[2])],TONS[v],ÉTOFFE,uv=[(0,(a0[1]-ya)/1.3),(dist/1.3,(b[1]-yb)/1.3),(dist/1.3,0),(0,0)])
         for u in ((-w*.22,w*.22) if v==0 else (0,)):
-            m.taille_douce((u,.825,-l*.28),(w*(.34 if v==0 else .63),.126,.45),LIN,ÉTOFFE,coupe=.059)
-            for t in (-.13,.13):m.poutre((u-w*.12,.873,-l*.28+t),(u+w*.12,.873,-l*.28+t),.005,melange(LIN,.7),ÉTOFFE)
+            coussin_compagnon(m,u,.825,-l*.28,w*(.34 if v==0 else .63),.44,.134,LIN if v==0 else "c9bdae")
 
 def reparations(d,x,z,y,a):
     m=d.lot('TableRepriseVoyage','Mobilier')
@@ -295,6 +416,14 @@ def reparations(d,x,z,y,a):
             u=.56+i*.13;m.fut((u,.984,-.14),(u,1.085,-.14),.045,.045,ton,ÉTOFFE,24)
             for yy in (.99,1.08):m.fut((u,yy-.005,-.14),(u,yy+.005,-.14),.056,.056,NOYER,BOIS,24)
         m.poutre((.42,1.001,.23),(.61,1.001,.27),.012,NOYER,BOIS)
+        # Folded offcut and sewn edge, small thimble and thread loops with textile texture.
+        m.face([(-.64,1.021,-.11),(-.44,1.027,-.13),(-.38,1.022,.03),(-.61,1.018,.06)],OLIVE,ÉTOFFE)
+        for i in range(7):m.poutre((-.62+i*.027,1.030,-.113),(-.618+i*.027,1.031,-.084),.004,LIN,ÉTOFFE)
+        m.fut((.20,.983,.29),(.20,1.053,.29),.032,.024,OR,LAITON,24)
+        for k in range(8):
+            a=tau*k/8
+            for yy in (1.004,1.020,1.036):m.boule((.20+.029*cos(a),yy,.29+.029*sin(a)),(.004,.004,.004),FERNOIR,FER,8,4)
+        m.courbe([(-.12+.043*cos(tau*i/32),1.005,.34+.031*sin(tau*i/32)) for i in range(33)],.005,LIN,ÉTOFFE,8)
 
 def panneau(d,x,z,y,a,v):
     m=d.lot('CadresCompagnonsMemoires','Ornement')
