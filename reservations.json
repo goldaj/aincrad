@@ -559,10 +559,18 @@
           "pin": "21a18d9e4f588ab2e9c8596dcd85d816b979a61f",
           "reason": "V6 exact preflight: 29 feet, 29 camera centers, 21 CPU images, native QA pending",
           "utc_ns": 1798732770968892300
+        },
+        {
+          "nonce": "9d664a5422eb4652ab0fc1a88e37d999",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "3c6e82cac951c04e31162f3adf2e30a3e5f9f67e",
+          "reason": "V7 targeted wardrobe and curtain bracket correction; owner 26/28 exact, independent A/B 10 images favorable, native QA pending",
+          "utc_ns": 1798734795886399500
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "21a18d9e4f588ab2e9c8596dcd85d816b979a61f",
+      "pin": "3c6e82cac951c04e31162f3adf2e30a3e5f9f67e",
       "status": "candidate"
     },
     "e00070": {
