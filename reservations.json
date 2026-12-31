@@ -894,10 +894,18 @@
           "refs_sha256": "d3f40f051be0c907b14683c29d2dfc1384bf9fc3942dfedd59b4fa50a7cef7bc",
           "source_ref": "refs/heads/dot/interieurs001-metiers-09",
           "utc_ns": 1798748286900106600
+        },
+        {
+          "nonce": "580e139380ec4ce09300bf06a974c45a",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "36fe10c78bcf5dd3e7ce4519cdce1660c076f2fa",
+          "reason": "V3 historique raccords physiques mesures, 45/52 lots et route exacts, reexport exact, double preuve independante favorable (numerique et 12 paires CPU labels aveugles), native obligatoire",
+          "utc_ns": 1798749276659076000
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
+      "pin": "36fe10c78bcf5dd3e7ce4519cdce1660c076f2fa",
       "status": "candidate"
     },
     "e00045": {
