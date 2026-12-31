@@ -2076,3 +2076,20 @@ Tests complémentaires : 160/160 contrôles index Godot sur 19 783 positions (19
 Revue indépendante : 14/14 vues du jour et 14/14 vues du soir, confrontées aux cinq témoins Horunka sur le même profil. Direction favorable à l'intégration : détails de chaussures, étagère sans collision de rideau, chambre et atelier, matériaux et garde-corps à l'échelle, entrée et retour lisibles, corrections UI validées. Le verre diffus et les vitrines extérieures héritées limitent la fidélité aux vues de rue ; aucune prétention canonique ni validation personnelle du joueur. Les éclairages plus nuancés du soir gardent la circulation lisible ; l'Ultra et la VR ne sont pas testés.
 
 Audit distinct de l'outillage central : code retour 0, `ok=true`, `issues=[]`, neuf signatures géométriques de mobilier primaire distinctes ; 15/15 paires primaires disjointes sur les six premiers candidats, une applique partagée non primaire. Manifeste final SHA-256 `b5e4def31b9dd5baaa129ae4e1d02277cd8c3a0e09562cffbd98bf089f694532`, revue indépendante `871f87dfeebfd8388841640f2e8cf12d19d676a040ae800164d5ced986a9af9e`, rapport d'audit `e6a999a58929ff9814d40aea28e127c7b6eb29bc42e8418b576d726f0e1f95f3` (preuves conservées localement). Validation de direction, distincte du retour du joueur.
+
+## Atelier des couleurs de rivière E00004 — contrôle final du 31 décembre 2026
+
+Godot 4.8 Vulkan Forward+ GTX 1070, Équilibré 1440 × 810 en bureau isolé, intégration `2d8c41bd`. Vérification de l'accès via E, carte locale, niveaux, marche clavier, sortie et retour de la rue. Fichier GLB exact `83e3c17285ae9fb1f19a8d87d5475de17b3df11437777dfe6f4cc81041500685`. [Fabrication et retouches](../atelier/001/e00004.md).
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| Géométrie sans écran | 47/47 | `7014ea456c62ab61c0bd62615fc78fa652f97a5fc716200c5085a8feb92fb24a` |
+| Accès et marche clavier sans écran | 144/144, 182,50 m | `c25f90599d1f5a46cd51eb689d0ef607a010fe9cdd6ec11c1e66dcb576c554a4` |
+| Cadrage réel, fixture collision | 9/9 | `32da5fc3e35e8278c441dcde70699ae2c89a1d8527acb127dbfbed5229a04de0` |
+| Rendu jour | 166/166, 182,50 m, 18 vues | `e78963741f35074c7b93e3ab4b667b625fef0d2f861317eacae53cba8591ca5f` |
+| Rendu soir | 166/166, 182,50 m, 18 vues | `6372fdc53110899650820456f81b12f8378ec17bc62fd25616d9de52cb247ed8` |
+| Régression accès cordonnerie E00003 | 104/104, 122,95 m | `d9b923a60d05c13cbb068b805d55bd67fe07d64ab308eb6c04d7f8338bca5ea7` |
+
+Première tentative artistique refusée malgré 151/151 jour et soir : vide autour des cuves et de l'escalier, capture de façade contre un mur. Reprise du décor, nouveau banc de recul libre (7,085 m, FOV 91°), puis nouvelle marche et 36 captures finales réellement relues. La revue indépendante confirme une qualité comparable à Horunka et à la cordonnerie : détail du métier à tisser, variations de tissus, cuves de tailles différentes, nuancier, zone de rinçage, panneaux et tapis, seuil et carte lisibles. Réalisme du liquide stylisé limité, vitres opaques et vitrines historiques extérieures héritées ; petit coin d'obstacle haut gauche non bloquant. Aucun verdict VR/Ultra ni avis joueur. Le banc de collisions n'est pas une preuve de l'absence de toute intersection de triangles. Aucun objet canonique modifié.
+
+Audit diversité indépendant : `ok=true`, `issues=[]`, 13 signatures géométriques primaires distinctes. Manifeste final SHA-256 `77020da3a99b11b095015828f870006ffea46dbe496fb87d8bf95173a213b9be`, revue `b9e130d4916b0220e0461d8feae001250ddc4bed54d2dff2790740da8e21e1b0`, audit `8acdfd0f866e43aae95cd137e9a39ffaab808e41727579f13546e59d74b0647d` ; preuves locales non publiées. 13 tests de la file QA passés, parse du banc exit 0. La file automatise le contrôle technique et n'approuve jamais une maison.

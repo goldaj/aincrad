@@ -13,6 +13,20 @@
       },
       "preuve": "docs/plateau/essais.md#cordonnerie-e00003--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "511abfc9e272d90d504eb5514a30c3672a9660873b92aca20f7b2474a1cd95de"
+    },
+    "E00004": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00004.glb": "83e3c17285ae9fb1f19a8d87d5475de17b3df11437777dfe6f4cc81041500685"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-couleurs-de-rivière-e00004--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "01fcc7457723ae4dfc234295074cce042bf840e0f8e1385455399d207fdd4670"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
