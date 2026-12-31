@@ -419,6 +419,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-maquettes-de-bâtisseurs-r0000--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "3898ef2a52486bd7f578097656f87fd274593088bfa415ddbf98bb2200c4e601"
+    },
+    "E00167": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00167.glb": "57ac4a521333e934e0555683a99c26060c2d2c89bbf049ec274631617ae139a9"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-coffrets-de-mémoire-e00167--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "72cf29fcd41cca8c9ca7eaa37852d60b05539d70e179d47b1d8d4c55970eaa26"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

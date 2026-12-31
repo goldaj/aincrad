@@ -26,3 +26,7 @@ Comparateur exact des accessors V2.1→V3 : 26 maillages identiques dont tous h�
 31 maillages,124614 triangles stockés,149442 après instances hors culling,12543316 octets; 442+237 sondes portes/volées,61 enveloppes,1618 positions AABB zéro,16 stations,28 yeux (24 anciennes+4 macros). Capsule .31/1.79 deux contacts attendus pieds volées .2847, aucun autre. 58 objets,157 paires strictes inter-lots zéro, tapis/gardes zéro. Lits 992 contacts textile/bois voulus sous et au sommet matelas, zéro plus haut (maillage bit-identique V2.1). Profil sans triangle dégénéré/petit, normales invalides, UV0 triangle nul. Blend portable. Coplanaire quatre lots retouchés: table 34 faces opposées surface/socle, coffrets privés80 faces opposées essieux roues, chevets43 faces opposées sous supports et petite jonction ferrure, secrétaire25 dessous socles étagère et cachet. Aucun nouveau secteur exposed à aire importante dans diag; pas de verdict native. Prévol CPU A/B demandé, contrôles exacts native jour/soir et décision artiste nécessaires avant publication.
 
 GLB SHA 57ac4a521333e934e0555683a99c26060c2d2c89bbf049ec274631617ae139a9 ; plan SHA3384cc049437f8a2e00064c292c843cf28dfd63a386b0cbca23f53e0b9b23051 ; Blend SHAaadfaee23f975cf19a80d13ae716fc52b641f7a1ee605a0f1700f3e3434546aa.
+
+### Validation finale
+
+[Recette complète et revue indépendante](../plateau/essais.md#maison-des-coffrets-de-mémoire-e00167--contrôle-final-du-31-décembre-2026) : 825/825, 72 nouvelles vues, 294.86 m à pied, régression R0000 214/214.

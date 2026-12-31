@@ -1360,3 +1360,7 @@ Adresse originale 100919, intérieur non canonique, carte indépendante, accès 
 ### Atelier des maquettes de bâtisseurs (R0000) — 31 décembre 2026
 
 Adresse originale 200000, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r0000.md) et [recette finale](essais.md#atelier-des-maquettes-de-bâtisseurs-r0000--contrôle-final-du-31-décembre-2026).
+
+### Maison des coffrets de mémoire (E00167) — 31 décembre 2026
+
+Adresse originale 100167, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00167.md) et [recette finale](essais.md#maison-des-coffrets-de-mémoire-e00167--contrôle-final-du-31-décembre-2026).
