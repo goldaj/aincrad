@@ -19,3 +19,12 @@ Contrôle mesh_intersections.py (mesh-intersections/1, croisements stricts non c
 ### Audit statique et séries transformées (Toolkit b427d8a)
 
 L'audit complet ciblé des séries réellement posées a trouvé 579 croisements sur trois paires : deux étagères contre les boiseries et une étagère contre le lit arrière. Étagère avant étage 1 décalée de x -7,67 vers -7,36 ; étagère ouest étage 2 repositionnée de (-7,86,-6,57) vers (-8,15,-7,08) pour dégager simultanément chambranle et lit, et conserver ses contenus instanciés. Contrôle final 104 lots/poses et 232 paires : **zéro croisement non coplanaire** ; 44 objets, 134856 triangles, 2363 portes/396 volées, source PASS, 1954 points/16 stations sans collision analytique. Le préflight compare triangles transformés, meubles entre eux, structure et fenêtres réellement posées ; assemblages structure/structure, sols/appuis et tapis exclus (contacts fonctionnels). Pas de certification visuelle globale. Nouveau SHA-256 GLB 29cb9e29ea61d1599737ab50c7830454b5a4545ad615fbff428b86f870427a94 ; source 11a0479b76d36856d0ae9c1706f8d0e934d3aff1c4fdb3d8919a7e21c0c9f5df ; plan d54c7821d3e73936d143db80a923cc085d87e26e7e090227c04f6493284de329.
+
+### Normalisation des artefacts texte UTF-8 / LF
+
+Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON canonique identique (égalité structurale vérifiée), seule normalisation de fin de ligne ; recette écrit désormais LF explicitement sur Windows. Aucun changement de géométrie ni de poses.
+
+- Plan brut avant : d54c7821d3e73936d143db80a923cc085d87e26e7e090227c04f6493284de329 ; après : a9c27d21d9497b12f688fcaedbc54647f1e97dcd0579f4c9388677bbdb3e4346.
+- Recette brute avant : faaac871b5dd0d195c5908ac846bcb8667f2544e53ab8cb0bd75da9cd0f6d6a6 ; après : dd5bc9ed2a2a4b36c91a76b39f5bf5a31e02b28d2f406534229816b339c8d44e.
+- Fiche brute avant : 4378a1382c17fcf58763586e988e5f998d3da6e068dcc5ba8e11d88e4cdcd17e (la présente section modifie la fiche).
+- SHA256 GLB 29cb9e29ea61d1599737ab50c7830454b5a4545ad615fbff428b86f870427a94 ; source 11a0479b76d36856d0ae9c1706f8d0e934d3aff1c4fdb3d8919a7e21c0c9f5df ; plan a9c27d21d9497b12f688fcaedbc54647f1e97dcd0579f4c9388677bbdb3e4346.
