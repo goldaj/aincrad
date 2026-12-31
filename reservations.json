@@ -560,10 +560,18 @@
           "refs_sha256": "99abaf28e394bf682a491b691b0878b0b7fed8fcedfe865028c40a16c69dfc54",
           "source_ref": "refs/heads/dot/interieurs001-metiers-07",
           "utc_ns": 1798744772089260200
+        },
+        {
+          "nonce": "bc7345d88ff24e88b619632c3061e7b6",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "7c2471687a45c327306f7aca2435b030b8181a15",
+          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
+          "utc_ns": 1798745240473812100
         }
       ],
       "owner": "atelier-potions",
-      "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
+      "pin": "7c2471687a45c327306f7aca2435b030b8181a15",
       "status": "candidate"
     },
     "e00037": {
