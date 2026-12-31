@@ -1634,6 +1634,20 @@
       "owner": "atelier-artisan",
       "pin": "90e1691e68a711e1f5b5bc199c03af6903e99e5a",
       "status": "candidate"
+    },
+    "r0004": {
+      "history": [
+        {
+          "nonce": "049d23cd8d884c07b211c9fed1a83ce8",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Atelier familial de materiel de peche et de rive; original, non canonique, qualite renforcee, carte independante",
+          "utc_ns": 1798723742686024900
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
     }
   },
   "schema": "aincrad.reservations/1"
