@@ -9,3 +9,10 @@ Avant génération. Cite3, 10,797511569 ×10,231172378 m, trois niveaux 3,697369
 - Rejouer : blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieur_e00087.py -- RACINE_SORTIE. Dépendance agent-toolkit 817e076633d78a16231f258a8daaad2108c82e45 (scène). Contrôle interlots b427d8a17114e4428ea801fa788791e201e5eaf6 ; source Blender testée portable.
 - 15 vues d'intention, E aller/retour, trois niveaux/deux volées, QA graphique jour/soir et qualité artistique réelle à faire par intégration avant main. Aucun PASS moteur ou visuel revendiqué.
 - SHA256 GLB 4285c80ad00a06c3846717b6dc3200fa38d58ee5c664c3690d8243dfe885e887 ; source 52156063fd06a9bf600525b213b057ac9fd8af775777ed17217d900db70d3a9d ; plan bdaa1bad212a8bbcd3d46caf1956bd7ebd818dbd3dddb11a2ae5fec5a7ae53b7.
+
+
+## Prévol capsule réelle et marge de circulation
+
+L'occupant passe aux rations et au nid, dépose accessoires et jouets, puis monte à ses chambres ; en haut les gamelles, panier de repos et perchoir vide constituent le coin secondaire. Nid et sa caméra avancés z -4,20 à -4,05 et retour orthogonal correspondant ; passages de galerie éloignés de la balustrade haute. Proxy exact : seules quatre transitions pieds des deux volées .2676/.2763, aucune autre alerte sous .34, aucune station sous .34.
+
+Validation recette : construction native Blender 4.5.17 un fil, sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule radius .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant bdaa1bad212a8bbcd3d46caf1956bd7ebd818dbd3dddb11a2ae5fec5a7ae53b7, après de80d18bd1347722384a139377327978f4424e18569fcf9dd6be0936b7292116.
