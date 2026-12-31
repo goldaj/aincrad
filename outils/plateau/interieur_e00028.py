@@ -6,6 +6,7 @@ import json,sys,os
 from pathlib import Path
 from math import sin,cos,pi,tau
 from types import SimpleNamespace
+from contextlib import contextmanager
 ICI=Path(__file__).resolve().parent
 sys.path.insert(0,str(ICI))
 if os.environ.get("AINCRAD_SOURCE_TOOLS"):
@@ -23,6 +24,22 @@ EBENE="514d43";NOIX="715b42";OR="c3a15e";ARGENT="b8bdb8";IVOIRE="dfd7be"
 FORET="466e63";SAUGE="abb9a2";BLEU="506978";PRUNE="74545a";FONCE="293f3c";ACIER="48504d"
 PALETTES=(("3b8c81","72b8a2","25715f","b1d5bc"),("6089b5","9fc7d6","2e5385","c1dde1"),
           ("a14f58","ce8185","763944","e0b0ad"),("a88a53","d7b97e","846a3f","e9dcb6"))
+CONTACTS=[]
+@contextmanager
+def appui(m,x,y,z,a,haut):
+    """Contact du pied réel, dans le repère vertical du support courant."""
+    origine=m.base[2][1] if m.base else 0.
+    cible=origine+haut
+    debut=len(m.sommets)
+    with m.repere(x,y,z,a):
+        yield
+    bas=min(q[2] for q in m.sommets[debut:]);delta=cible-bas
+    for i in range(debut,len(m.sommets)):
+        q=m.sommets[i];m.sommets[i]=(q[0],q[1],q[2]+delta)
+    reste=min(q[2] for q in m.sommets[debut:])-cible
+    assert abs(reste)<1e-6
+    CONTACTS.append([round(bas-cible,7),round(reste,7),round(haut,5)])
+
 def gemme(m,r,h,palette=0,coupe=0):
     """Taille originale à couronne, table et pavillon triangulés. Aucune texture."""
     colors=PALETTES[palette%4]
@@ -94,10 +111,10 @@ def plateau_bijoux(m,style=0):
     for j in range(4):
         x=-.32+j*.205
         m.taille_douce((x,.156,-.12),(.153,.032,.20),FONCE,ÉTOFFE,coupe=.012)
-        with m.repere(x,.175,-.12,(j-1)*.12):bague(m,(j+style)%4,ARGENT if j%2 else OR,j%3)
+        with appui(m,x,.175,-.12,(j-1)*.12,.172):bague(m,(j+style)%4,ARGENT if j%2 else OR,j%3)
     for j in range(3):
         x=-.30+.30*j
-        with m.repere(x,.16,.13,j*.13):bracelet(m,(j+style+1)%4,OR if j%2 else ARGENT,j%2)
+        with appui(m,x,.16,.13,j*.13,.148):bracelet(m,(j+style+1)%4,OR if j%2 else ARGENT,j%2)
 def cabinet_ecrins(m):
     # Deux étagères épaisses et présentoirs d'écrins, corniche à coins découpés.
     for x in (-1.32,1.32):
@@ -108,9 +125,9 @@ def cabinet_ecrins(m):
         m.taille_douce((0,y,0),(2.81,.10,.65),NOIX,BOIS,coupe=.025)
         m.bloc((0,y-.045,.336),(2.78,.036,.035),OR,LAITON)
     for x in (-.81,0,.81):
-        with m.repere(x,.37,.075):buste(m,FORET if x else PRUNE)
+        with appui(m,x,.37,.075,0,.36):buste(m,FORET if x else PRUNE)
     for j,x in enumerate((-.89,0,.89)):
-        with m.repere(x,1.18,.03):
+        with appui(m,x,1.18,.03,0,1.17):
             if j==1:
                 buste(m,PRUNE)
             else:
@@ -118,7 +135,7 @@ def cabinet_ecrins(m):
                 m.taille_douce((0,.25,-.13),(.59,.39,.066),FORET,ÉTOFFE,coupe=.026)
                 m.taille_douce((0,.248,.055),(.52,.026,.36),PRUNE,ÉTOFFE,coupe=.02)
                 for k in range(2):
-                    with m.repere(-.13+k*.24,.27,.055):bague(m,(j+k+1)%4,OR,k)
+                    with appui(m,-.13+k*.24,.27,.055,0,.261):bague(m,(j+k+1)%4,OR,k)
     for j in range(4):
         x=-1.05+j*.70
         m.taille_douce((x,2.04,0),(.53,.16,.47),EBENE,BOIS,coupe=.024)
@@ -139,8 +156,8 @@ def comptoir_cercle(m):
         m.disque(x,.68,.44,.038,OR,LAITON,12,.025)
     m.taille_douce((0,.94,0),(1.91,.16,.98),EBENE,BOIS,coupe=.075)
     m.taille_douce((0,1.028,.00),(1.76,.02,.83),FORET,ÉTOFFE,coupe=.045)
-    with m.repere(-.54,1.05,0,.10):buste(m,PRUNE)
-    with m.repere(.38,1.05,0,-.07):plateau_bijoux(m,1)
+    with appui(m,-.54,1.05,0,.10,1.038):buste(m,PRUNE)
+    with appui(m,.38,1.05,0,-.07,1.038):plateau_bijoux(m,1)
 def presentoir_gemmes(m):
     # Vitrine ouverte; petits socles, pierres distinctes taillées ou brutes.
     for x in (-1.11,1.11):
@@ -153,12 +170,12 @@ def presentoir_gemmes(m):
         x=-.98+j*.49
         m.taille_douce((x,1.02,-.16),(.38,.060,.30),IVOIRE,ÉTOFFE,coupe=.020)
         for k in range(2):
-            with m.repere(x-.082+k*.164,1.06,-.16,.19*(j+k)):
+            with appui(m,x-.082+k*.164,1.06,-.16,.19*(j+k),1.05):
                 gemme(m,.066+.010*(j%2),.098+.018*k,(j+k)%4,(j+k)%3)
     for j in range(4):
         x=-.86+j*.57
         m.taille_douce((x,1.017,.19),(.40,.052,.23),FORET,ÉTOFFE,coupe=.018)
-        with m.repere(x,1.05,.19):bracelet(m,j,ARGENT if j%2 else OR,j%3)
+        with appui(m,x,1.05,.19,0,1.043):bracelet(m,j,ARGENT if j%2 else OR,j%3)
 def panneau_trefles(m):
     m.taille_douce((0,0,0),(2.07,1.06,.062),EBENE,BOIS,coupe=.032)
     m.taille_douce((0,0,.038),(1.91,.90,.026),FORET,BOIS,coupe=.026)
@@ -187,7 +204,7 @@ def etabli_lapidaire(m):
     m.fut((-.91,1.31,-.17),(-.51,1.31,-.17),.034,.034,ACIER,FER,16)
     m.fut((-.77,1.31,-.17),(-.66,1.31,-.17),.215,.214,ACIER,FER,32)
     cercle(m,(-.65,1.31,-.17),(0,1,0),(0,0,1),.192,.012,ARGENT,FER,28)
-    with m.repere(.40,.99,0,.15):plateau_bijoux(m,2)
+    with appui(m,.40,.99,0,.15,.98):plateau_bijoux(m,2)
     for i,(x,z,a) in enumerate(((.93,-.36,.1),(1.11,.27,-.5),(-.22,.30,.7))):
         with m.repere(x,1.01,z,a):
             m.fut((0,0,-.115),(0,0,.01),.019,.015,NOIX,BOIS,10)
@@ -210,8 +227,8 @@ def commode_echantillons(m):
             m.disque(x,y,.401,.034,ARGENT,LAITON,10,.019)
             m.taille_douce((x,y+.073,.405),(.15,.050,.016),IVOIRE,ÉTOFFE,coupe=.008)
     m.taille_douce((0,1.38,0),(2.26,.10,.76),EBENE,BOIS,coupe=.03)
-    with m.repere(-.64,1.44,.02):plateau_bijoux(m,3)
-    with m.repere(.65,1.44,0):buste(m,FORET)
+    with appui(m,-.64,1.44,.02,0,1.43):plateau_bijoux(m,3)
+    with appui(m,.65,1.44,0,0,1.43):buste(m,FORET)
 def coffre_finition(m):
     # Petit bahut de finition à tiroirs et trois écrins ouverts, différent du cabinet de vente.
     for x in (-.77,.77):
@@ -226,7 +243,7 @@ def coffre_finition(m):
         m.taille_douce((x,1.14,.02),(.48,.16,.41),NOIX,BOIS,coupe=.024)
         m.taille_douce((x,1.27,-.15),(.47,.27,.055),FORET,ÉTOFFE,coupe=.023)
         m.taille_douce((x,1.225,.03),(.41,.026,.31),PRUNE,ÉTOFFE,coupe=.014)
-        with m.repere(x,1.25,.04):bracelet(m,k+1,ARGENT,k)
+        with appui(m,x,1.25,.04,0,1.238):bracelet(m,k+1,ARGENT,k)
 def lit_trefle(m):
     for x in (-.67,.67):
         for z in (-1.0,1.0):
@@ -287,11 +304,11 @@ def casier_lapidaires(m):
         x=(i-1.5)*.49
         m.taille_douce((x,1.15,0),(.43,.11,.59),EBENE,BOIS,coupe=.022)
         for j in range(3):
-            with m.repere(x+(j-1)*.12,1.24,.02,.14*i):gemme(m,.045,.10,i,2)
+            with appui(m,x+(j-1)*.12,1.24,.02,.14*i,1.205):gemme(m,.045,.10,i,2)
         m.taille_douce((x,1.61,0),(.39,.075,.53),IVOIRE,ÉTOFFE,coupe=.023)
         for j in range(4):
             a=j*tau/4
-            with m.repere(x+.11*cos(a),1.67,.11*sin(a),.3*j):gemme(m,.043,.095,(i+2)%4,1)
+            with appui(m,x+.11*cos(a),1.67,.11*sin(a),.3*j,1.6475):gemme(m,.043,.095,(i+2)%4,1)
 def chevet_trefle(m):
     for x in (-.31,.31):
         for z in (-.26,.26):m.taille_douce((x,.27,z),(.11,.54,.11),NOIX,BOIS,coupe=.024)
@@ -414,5 +431,6 @@ def main():
     verifier_surfaces(sortie/"jeu/art/interieurs_001"/(CLE+".glb"))
     fragment=sortie/"jeu/monde/interieurs_001_additions"/(CLE+".json");fragment.parent.mkdir(parents=True,exist_ok=True)
     fragment.write_text(json.dumps(piece.plan,ensure_ascii=False,allow_nan=False,indent=2)+"\n","utf-8",newline="\n")
+    print("CONTACTS",json.dumps(CONTACTS),flush=True)
     print(CLE,len(objets),"maillages",sum(len(o.faces) for o in piece.lots.values()),"faces",flush=True)
 if __name__=="__main__":main()
