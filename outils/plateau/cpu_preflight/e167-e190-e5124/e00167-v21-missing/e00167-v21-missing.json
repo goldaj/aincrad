@@ -1,0 +1,128 @@
+{
+  "tag": "e00167-v21-missing",
+  "plan_id": 100167,
+  "plan_sha256": "55a1241ce78d60f25601650a0568673efae23f2375aab15bbe893c78ec2c56b4",
+  "glb_sha256": "f9c0da25de741fbdd8659e95f4d18e320b45411dc1cf0d807df1c9545c222b05",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 62,
+  "series_transform_verified": 62,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 132954,
+  "setup_s": 0.6752486740006134,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        3.99,
+        1.67,
+        -3.1,
+        5.75,
+        0.93,
+        -3.1,
+        47,
+        0
+      ],
+      "image": "e00167-v21-missing-detail-repas.png",
+      "seconds": 15.745596541999475,
+      "sha256": "146f9aac91f77725c177fb066ebf6643f9dbf0a1a219b4da31ec4cebcd803db3",
+      "bytes": 468008
+    },
+    {
+      "name": "repas",
+      "plan_pose": [
+        3.99,
+        1.67,
+        -3.1,
+        5.75,
+        0.97,
+        -3.1,
+        74,
+        0
+      ],
+      "image": "e00167-v21-missing-repas.png",
+      "seconds": 15.461803080999744,
+      "sha256": "71b3453522c712e15af228cb4c35fa714c67da110b425ba324d32e6d51d3a206",
+      "bytes": 470763
+    },
+    {
+      "name": "lettre",
+      "plan_pose": [
+        5.63,
+        5.764300565,
+        -4.83,
+        5.63,
+        5.124300565,
+        -6.02,
+        73,
+        0
+      ],
+      "image": "e00167-v21-missing-lettre.png",
+      "seconds": 15.646014865000325,
+      "sha256": "dfa7b4e1df3836ade57913f20b3857467d5e9f3d8954149e7dc10a7728e1a027",
+      "bytes": 468839
+    },
+    {
+      "name": "secretaire",
+      "plan_pose": [
+        7.05,
+        5.764300565,
+        -3.57,
+        8.0,
+        5.124300565,
+        -3.44,
+        73,
+        0
+      ],
+      "image": "e00167-v21-missing-secretaire.png",
+      "seconds": 16.03619117600101,
+      "sha256": "b94826e53b0f0a7efe05d01e0961fed9b59ec03d1ef75922ac769693a689d723",
+      "bytes": 433482
+    },
+    {
+      "name": "detail-lettre",
+      "plan_pose": [
+        7.05,
+        5.764300565,
+        -3.57,
+        7.73,
+        5.024300565,
+        -3.07,
+        44,
+        0
+      ],
+      "image": "e00167-v21-missing-detail-lettre.png",
+      "seconds": 15.53620978500112,
+      "sha256": "ca9583a25e3333170b673f9b809158131f32d819999db256a9dbcca5237861f1",
+      "bytes": 434260
+    },
+    {
+      "name": "reserve-haute",
+      "plan_pose": [
+        -6.82,
+        5.764300565,
+        -6.16,
+        -8.12,
+        4.9943005650000005,
+        -6.16,
+        72,
+        0
+      ],
+      "image": "e00167-v21-missing-reserve-haute.png",
+      "seconds": 15.183395676000146,
+      "sha256": "8ee789c7a6cfd741c7a956ce12a6f91e1362f55632604327cff84a4d6f162281",
+      "bytes": 448636
+    }
+  ]
+}

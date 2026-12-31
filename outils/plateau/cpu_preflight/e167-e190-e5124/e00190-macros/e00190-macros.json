@@ -1,0 +1,247 @@
+{
+  "tag": "e00190-macros",
+  "plan_id": 100190,
+  "plan_sha256": "16887ca8766138b1c62ba668885adfb5a883833f6d1035aa85b7111543b3d399",
+  "glb_sha256": "ca49214390d6da7b1593a4097681ce92c1a2d3f33b22be2eff332068bb149fbd",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 4.915124923727108e-07,
+  "visible_triangles_instanced": 169713,
+  "setup_s": 0.8637267459998839,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-equilibre",
+      "plan_pose": [
+        -5.3,
+        1.67,
+        -2.76,
+        -5.3,
+        0.43,
+        -3.95,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-equilibre.png",
+      "seconds": 15.814926946000924,
+      "sha256": "ef66a72e7b30e7e5d3a8ede39cda58fcf2bcadccc6f1e54ab8f9a244d9639575",
+      "bytes": 418378
+    },
+    {
+      "name": "detail-poids",
+      "plan_pose": [
+        -7.35,
+        1.67,
+        -2.12,
+        -8.58,
+        1.12,
+        -2.12,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-poids.png",
+      "seconds": 17.37373996899987,
+      "sha256": "6027b9c3aacc921980a3cb3a50b63e68133446f2b95df2c8b5533588a8f9f14f",
+      "bytes": 429881
+    },
+    {
+      "name": "detail-sac",
+      "plan_pose": [
+        -7.35,
+        1.67,
+        -1.78,
+        -8.58,
+        0.59,
+        -1.78,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-sac.png",
+      "seconds": 16.780125650999253,
+      "sha256": "2fad4a00c0d00c9dae6603919e71ce63de83017f2ccfb36fbd576f0d6a861657",
+      "bytes": 438181
+    },
+    {
+      "name": "detail-plots",
+      "plan_pose": [
+        -5.12,
+        1.67,
+        -5.34,
+        -5.12,
+        0.43,
+        -6.48,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-plots.png",
+      "seconds": 16.1510389390005,
+      "sha256": "f8f10602f3c842bf595411ecd8da687073eb2dc686913b21066c8fa03977560a",
+      "bytes": 465590
+    },
+    {
+      "name": "detail-serviette",
+      "plan_pose": [
+        -7.3,
+        1.67,
+        -5.56,
+        -8.59,
+        1.22,
+        -5.56,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-serviette.png",
+      "seconds": 16.362132296999334,
+      "sha256": "4cb27d772cf12fb88b62633ddd7ffaa12fde065416f52148e361d666317df7b8",
+      "bytes": 419915
+    },
+    {
+      "name": "detail-bassin",
+      "plan_pose": [
+        7.22,
+        1.67,
+        -2.79,
+        8.39,
+        1.0,
+        -2.79,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-bassin.png",
+      "seconds": 17.076633082000626,
+      "sha256": "194381bc11f6ba4cf12b51cb884bd4987574875cde3846b48638702eec391dfb",
+      "bytes": 400913
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        3.22,
+        1.67,
+        -3.92,
+        4.6,
+        0.95,
+        -3.92,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-repas.png",
+      "seconds": 15.746098056999472,
+      "sha256": "a8374389aff67c917dccb8c00ed810c25bd3c45f3540181803dc34f7009a3f1d",
+      "bytes": 431959
+    },
+    {
+      "name": "detail-repos",
+      "plan_pose": [
+        7.63,
+        1.67,
+        -6.06,
+        7.63,
+        0.65,
+        -7.12,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-repos.png",
+      "seconds": 15.295922118000817,
+      "sha256": "c931a788404685c94b81661b39c073ce935784b5be5989be4e3a79f56d484ca1",
+      "bytes": 413704
+    },
+    {
+      "name": "detail-lits",
+      "plan_pose": [
+        -4.92,
+        6.318769887,
+        -2.02,
+        -6.57,
+        5.488769887,
+        -2.02,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-lits.png",
+      "seconds": 15.7380702749997,
+      "sha256": "f14a4f2f380568d69c878ad1276ffdef58bdfee8fcaec5f8d77ae3be55a73118",
+      "bytes": 432781
+    },
+    {
+      "name": "detail-lit-est",
+      "plan_pose": [
+        4.95,
+        6.318769887,
+        -2.08,
+        6.53,
+        5.478769887,
+        -2.08,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-lit-est.png",
+      "seconds": 15.86787405999894,
+      "sha256": "09c8a97896f2099fbc229a778ed420d7cb9c378a3af99a2a4c6dd110bd46a327",
+      "bytes": 407288
+    },
+    {
+      "name": "detail-journal",
+      "plan_pose": [
+        -6.86,
+        6.318769887,
+        -3.64,
+        -8.02,
+        5.728769887,
+        -3.64,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-journal.png",
+      "seconds": 16.772576319999644,
+      "sha256": "3ecc48e1334ee93af7a53a4bfcf07ed37b41df8010753dc41a17c6fa55d61738",
+      "bytes": 445128
+    },
+    {
+      "name": "detail-souvenir",
+      "plan_pose": [
+        6.84,
+        6.318769887,
+        -3.65,
+        8.04,
+        5.7187698870000006,
+        -3.65,
+        46,
+        0
+      ],
+      "image": "e00190-macros-detail-souvenir.png",
+      "seconds": 17.00954605900006,
+      "sha256": "14f6812ad780580428913e604ad92fb33b5c658ea3d109acb29ad34b6c5fbd7c",
+      "bytes": 447103
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.3,
+        6.318769887,
+        -6.91,
+        0,
+        5.778769887,
+        -3.8,
+        73,
+        0
+      ],
+      "image": "e00190-macros-galerie.png",
+      "seconds": 16.192594693999126,
+      "sha256": "29178b1c55a264ae1d398397dac5839a3745ce285a4312a02fe25e1536fd8ab3",
+      "bytes": 471867
+    }
+  ]
+}

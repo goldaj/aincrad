@@ -1,0 +1,43 @@
+{
+  "tag": "e00190-aaa",
+  "plan_id": 100190,
+  "plan_sha256": "16887ca8766138b1c62ba668885adfb5a883833f6d1035aa85b7111543b3d399",
+  "glb_sha256": "ca49214390d6da7b1593a4097681ce92c1a2d3f33b22be2eff332068bb149fbd",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 4.915124923727108e-07,
+  "visible_triangles_instanced": 169713,
+  "setup_s": 0.9822667629996431,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrival",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.16,
+        -4.715303763018499,
+        1.5120921493837503,
+        -3.8057079466528316,
+        68.0,
+        0
+      ],
+      "image": "e00190-aaa-arrival.png",
+      "seconds": 15.727011389999461,
+      "sha256": "f6d2f4033fea946dce8a3f1c7506d3e36ec660facbfc29498b1b7f4f516494bf",
+      "bytes": 479966
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "tag": "e00167-v3",
+  "plan_id": 100167,
+  "plan_sha256": "3384cc049437f8a2e00064c292c843cf28dfd63a386b0cbca23f53e0b9b23051",
+  "glb_sha256": "57ac4a521333e934e0555683a99c26060c2d2c89bbf049ec274631617ae139a9",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 31,
+  "visible_lots": 30,
+  "collider_lots_hidden": 1,
+  "visible_instances": 60,
+  "series_transform_verified": 60,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 147616,
+  "setup_s": 0.7362090719998378,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        3.99,
+        1.67,
+        -3.1,
+        5.75,
+        0.93,
+        -3.1,
+        47,
+        0
+      ],
+      "image": "e00167-v3-detail-repas.png",
+      "seconds": 14.645557384999847,
+      "sha256": "688fd730f84d08f9645d635af547364d7e0a48686fca02ce7854930a0150170a",
+      "bytes": 466595
+    },
+    {
+      "name": "repas",
+      "plan_pose": [
+        3.99,
+        1.67,
+        -3.1,
+        5.75,
+        0.97,
+        -3.1,
+        74,
+        0
+      ],
+      "image": "e00167-v3-repas.png",
+      "seconds": 14.327923475999341,
+      "sha256": "e154e746103598882df330250f22634d0b4f30ad0b0b1397fd068d8596e7731a",
+      "bytes": 469954
+    },
+    {
+      "name": "parents",
+      "plan_pose": [
+        -4.62,
+        5.764300565,
+        -2.15,
+        -6.25,
+        4.9943005650000005,
+        -2.15,
+        73,
+        0
+      ],
+      "image": "e00167-v3-parents.png",
+      "seconds": 15.625608190999628,
+      "sha256": "0eb49ad0aaae9a89d30a6a58cd9f3142474a3187d9b74db331b91994c7310838",
+      "bytes": 464398
+    },
+    {
+      "name": "enfant",
+      "plan_pose": [
+        4.85,
+        5.764300565,
+        -2.1,
+        6.35,
+        4.9943005650000005,
+        -2.1,
+        73,
+        0
+      ],
+      "image": "e00167-v3-enfant.png",
+      "seconds": 16.000069282999902,
+      "sha256": "1fd1db917f15b8460af7790dc47b24a5e8b71f1b74546f3baf3baddb215ffeed",
+      "bytes": 481116
+    },
+    {
+      "name": "lettre",
+      "plan_pose": [
+        5.63,
+        5.764300565,
+        -4.83,
+        5.63,
+        5.124300565,
+        -6.02,
+        73,
+        0
+      ],
+      "image": "e00167-v3-lettre.png",
+      "seconds": 16.60227386400038,
+      "sha256": "0697ae9fa5d1f5d309f25e10ce6fe77c3e584e8913a242f869e38d40870212c7",
+      "bytes": 469809
+    },
+    {
+      "name": "secretaire",
+      "plan_pose": [
+        7.05,
+        5.764300565,
+        -3.57,
+        8.0,
+        5.124300565,
+        -3.44,
+        73,
+        0
+      ],
+      "image": "e00167-v3-secretaire.png",
+      "seconds": 17.133576293999795,
+      "sha256": "cc261489c5eef745976b69d916140c191256f74eae4940a692dfa0066055c316",
+      "bytes": 435237
+    },
+    {
+      "name": "detail-lettre",
+      "plan_pose": [
+        7.05,
+        5.764300565,
+        -3.57,
+        7.73,
+        5.024300565,
+        -3.07,
+        44,
+        0
+      ],
+      "image": "e00167-v3-detail-lettre.png",
+      "seconds": 16.706293991001075,
+      "sha256": "df905e34b4e6ef4a3eb8ab7db324c67c91d34aea24a0bd5938c9a9ca0e024253",
+      "bytes": 437482
+    },
+    {
+      "name": "reserve-haute",
+      "plan_pose": [
+        -6.82,
+        5.764300565,
+        -6.16,
+        -8.12,
+        4.9943005650000005,
+        -6.16,
+        72,
+        0
+      ],
+      "image": "e00167-v3-reserve-haute.png",
+      "seconds": 16.973569047000638,
+      "sha256": "f67d8eb917472b9d97eabcb4659a03ebbee2e4db270c583a326742b16601690b",
+      "bytes": 453543
+    },
+    {
+      "name": "detail-secret-parent",
+      "plan_pose": [
+        5.63,
+        5.764300565,
+        -4.83,
+        5.63,
+        5.114300565000001,
+        -6.02,
+        45,
+        0
+      ],
+      "image": "e00167-v3-detail-secret-parent.png",
+      "seconds": 16.734990578999714,
+      "sha256": "4acfa4b22360f679d4fc083d5987979c13ac0c8d9aa1618901dee669fec2f7fb",
+      "bytes": 439251
+    },
+    {
+      "name": "detail-reserve-haute",
+      "plan_pose": [
+        -6.82,
+        5.764300565,
+        -6.16,
+        -7.93,
+        5.244300565,
+        -6.16,
+        45,
+        0
+      ],
+      "image": "e00167-v3-detail-reserve-haute.png",
+      "seconds": 16.242104246000963,
+      "sha256": "9f5b1d33249abd8944f1b9aa023508deba00ec050462a67057fa57fd494154f6",
+      "bytes": 444165
+    },
+    {
+      "name": "detail-chevet-parents",
+      "plan_pose": [
+        -5.08,
+        5.764300565,
+        -3.76,
+        -6.22,
+        5.004300565,
+        -3.76,
+        46,
+        0
+      ],
+      "image": "e00167-v3-detail-chevet-parents.png",
+      "seconds": 17.370782985000915,
+      "sha256": "19a6ca772058064a99403e7c0f4dca001f6bb22b52f24eafa543b750f8fa4365",
+      "bytes": 459157
+    },
+    {
+      "name": "detail-chevet-enfant",
+      "plan_pose": [
+        4.85,
+        5.764300565,
+        -3.76,
+        6.2,
+        4.984300565,
+        -3.76,
+        46,
+        0
+      ],
+      "image": "e00167-v3-detail-chevet-enfant.png",
+      "seconds": 16.56818352799928,
+      "sha256": "b0a3e5a66f13eff41afe802256c781fa0606dc314dcd9a9171bb323959e9e469",
+      "bytes": 463449
+    }
+  ]
+}

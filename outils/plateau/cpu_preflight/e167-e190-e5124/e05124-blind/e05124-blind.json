@@ -1,0 +1,43 @@
+{
+  "tag": "e05124-blind",
+  "plan_id": 105124,
+  "plan_sha256": "e6bae7c1b42d3436879809b39735e47c12b9d309f3188d4be2de59469fc88ed4",
+  "glb_sha256": "81d680ec78c911271468da5a41a4caf35e9a867fb939846ce6968fbd34603ec4",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 1.0925711858167266e-06,
+  "visible_triangles_instanced": 157536,
+  "setup_s": 0.9468293450008787,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrival",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.75,
+        -4.264205766011765,
+        0.21214791782908504,
+        -3.8584128509724835,
+        68.0,
+        0
+      ],
+      "image": "e05124-blind-arrival.png",
+      "seconds": 14.4520338300008,
+      "sha256": "95c7a308bac0cea504bdc2967e641aaa9ec20d797e6db32d20848a5472e8dd74",
+      "bytes": 479948
+    }
+  ]
+}
