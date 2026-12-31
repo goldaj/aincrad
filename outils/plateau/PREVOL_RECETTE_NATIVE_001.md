@@ -1,0 +1,68 @@
+# Prévol unifié des recettes natives ordinaires 001
+
+Ce rapport est un diagnostic **advisory**, avant la QA native indépendante du
+jeu. Il ne valide ni une maison ni sa publication. Le moteur, les sources
+et le répertoire candidat ne sont jamais modifiés. Le programme échoue si
+la sortie existe déjà, est située dans le candidat, ou inversement.
+
+## Exécution
+
+```powershell
+python outils/plateau/prevol_recette_native_001.py --stage $candidat --key e00404 `
+  --sortie $nouveauDossier --toolkit $toolkit `
+  --posed-audit outils/plateau/audit_interieurs_poses.py --focus $focusJson `
+  --reference $autreGLB --blender $blender --exporter outils/plateau/ensembles_blender.py
+```
+
+Le JSON de focus doit nommer **chaque vue**. Les valeurs sont une occurrence
+exacte (`SerieComptoir404_0#0`), le nom d'une série (occurrence la plus proche
+de la cible), ou `null` pour une vue architecturale. Cette déclaration est
+un travail d'auteur, pas une reconnaissance automatique du métier. `--decorative`
+répétable permet des exclusions explicitement consignées. `--reference` est
+répétable, `--blender` et `--exporter` optionnels ensemble. Pour une version
+compatible du prototype de diagnostic des aiguilles, on peut fournir
+`--spike-audit $script` ; son SHA et son rapport sont conservés. Une absence
+n'est pas un verdict positif. Le script d'aiguilles n'est pas nécessaire et
+n'est jamais découvert/exécuté automatiquement.
+
+## Contrôles
+
+- Contrat JSON ID, source Python UTF8 LF compilable et quatre artefacts exacts
+  (GLB, plan, recette, .blend). Portée actuelle : Cite E ordinaire, mono-banque,
+  avec volées horizontales sur X. Hors de ce domaine le prévol refuse.
+- Parcours échantillonné AABB .225 m (ancien proxy) et masque rectangulaire
+  **analytique** .53 m sur volées. Seuls prolongements axiaux et courts du pied
+  ou de la sortie sont explicités, transitions reconnues par leurs deux
+  extrémités. Pas d'exception générale pour un segment proche de l'escalier.
+- Capsule proxy triangle Appuis_0 rayon .31 m, hauteur 1.79 m, pas .05 m,
+  support .025 m ; seuls prolongements du pied bas explicitement recensés
+  peuvent être signalés séparément. Aucun repère touché ne disparaît.
+- Appuis de mobilier : sommets posés, six faces contenues, écart maximal .08 m
+  et boîte unique. Croisées et décorations déclarées hors de cette métrique.
+- Poses contre structure et entre elles via audit existant ; croisées exclues
+  de l'audit statique, mais présentes dans l'audit dynamique et gardes.
+- Signatures triangulées normalisées des séries, comparaison avec références
+  fournies (ne prouve ni diversité esthétique ni non-équivalence géométrique
+  après rotation/retriangulation). Examiner aussi les objets et le rôle.
+- Caméra premier impact opaque double face, grille 33×19, cadrage 16:9,
+  centre/cible déclaré, proximité .6 m, yaw/pitch d'accueil. Ne simule ni
+  matériaux ni éclairage ; le critère utile reste l'expérience réelle.
+- Réexport Blender CPU isolé byte-à-byte, facultatif. Pour un parcours complet,
+  fournir Blender et exporteur. Un échec est un flag, jamais un succès occulté.
+
+## Preuves
+
+Le reçu contient SHA256 des entrées, des modules réellement utilisés, du
+contrat de focus, des rapports, des logs, des commandes et des temps. Les
+entrées sont rehashées en fin de parcours. Un échec laisse un `failure.json`
+si le dossier de sortie vient bien d'être créé. Code retour 0 = diagnostics
+terminés, même avec drapeaux ; 2 = contrat/outil en échec. Les drapeaux ne se
+convertissent pas en verdict moteur. Les trois champs `game_qa_passed`,
+`visual_qa_passed`, `publication_allowed` sont toujours faux. L'outil compile
+la recette Python sans l'exécuter ; seul le réexport explicite lance Blender.
+
+Les tests unitaires incluent le contre-exemple de coin d'escalier esquivé par
+un échantillonnage, contact tangent, volée inversée, transition inconnue,
+interdiction d'exempter une collision au palier haut, dossier séparé et hash
+incompatible. Les candidats réels e00404 et e00476 ont été contrôlés en local
+hors GPU, sans publication, et leurs résultats sont dans le journal de lot.
