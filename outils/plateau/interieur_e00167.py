@@ -9,7 +9,7 @@ import interieurs_001_blender as atelier
 from interieurs_001_blender import Interieur,profil
 from ensembles_blender import SCENES
 from charpente_logis import Baie as _Baie,mur,huis,sol,poutres,garde,escalier,suspension,place,croisee,point
-from maillage import BOIS,GRÈS,LAITON,FER,ÉTOFFE,ÉMAIL,ROC,VITRE,melange
+from maillage import PATE,FRUIT,BOIS,GRÈS,LAITON,FER,ÉTOFFE,ÉMAIL,ROC,VITRE,melange
 KEY='e00167';ID=100167;SCENE='E00167';NOM='Maison des coffrets de mémoire'
 W,D=18.609066192,10.566620468;H,H2=4.094300565,3.158837698
 ANCHOR=(2967.065803833,1274.383388977);NORMAL=(-.562949184,-.826491510)
@@ -94,10 +94,14 @@ def inlay_radial(m,r,y,v):
 def boite_rect(m,v=0):
     w,l,h=.67,.45,.25;wood=NOYER if v==0 else MERISIER
     m.taille_douce((0,.027,0),(w,.054,l),wood,BOIS,coupe=.017)
+    m.bloc((0,.135,0),(w-.06,.172,l-.055),wood,BOIS)
     for s in (-1,1):
-        m.taille_douce((s*(w*.5-.028),.137,0),(.056,.178,l-.04),wood,BOIS,coupe=.014)
-        for t in (-1,1):m.taille_douce((s*(w*.5-.055),.10,t*(l*.5-.02)),(.043,.10,.040),MIEL,BOIS,coupe=.012)
-        m.taille_douce((0,.137,s*(l*.5-.028)),(w-.08,.178,.056),wood,BOIS,coupe=.014)
+        m.taille_douce((s*(w*.5-.028),.137,0),(.056,.178,l-.021),wood,BOIS,coupe=.014)
+        for t in (-1,1):
+            m.taille_douce((s*(w*.5-.031),.14,t*(l*.5-.024)),(.047,.156,.044),MIEL,BOIS,coupe=.010)
+            for yy in (.09,.18):
+                m.boule((s*(w*.5-.031),yy,t*(l*.5-.001)),(.008,.008,.003),NOYER,BOIS,10,5)
+        m.taille_douce((0,.137,s*(l*.5-.028)),(w-.054,.178,.056),wood,BOIS,coupe=.014)
     m.taille_douce((0,.238,0),(w-.015,.035,l-.015),wood,BOIS,coupe=.013)
     # Finely segmented strips instead of overlapping decorative skins; exact top at .2555.
     inlay_rect(m,w-.10,l-.10,.257,v)
@@ -106,8 +110,13 @@ def boite_rect(m,v=0):
     for u in (-w*.27,w*.27):
         m.taille_douce((u,.222,-l*.5),(.10,.064,.023),OR,LAITON,coupe=.008)
         m.fut((u-.041,.23,-l*.5-.012),(u+.041,.23,-l*.5-.012),.012,.012,OR,LAITON,16)
+        m.fut((u-.022,.23,-l*.5-.012),(u+.022,.23,-l*.5-.012),.014,.014,FERNOIR,FER,16)
+        for k in (-1,1):m.boule((u+k*.022,.204,-l*.5-.014),(.006,.006,.003),FERNOIR,FER,10,5)
     m.taille_douce((0,.193,l*.5),(.067,.080,.027),OR,LAITON,coupe=.012)
-    m.poutre((0,.169,l*.5+.017),(0,.204,l*.5+.017),.020,FERNOIR,FER)
+    m.boule((0,.204,l*.5+.016),(.011,.013,.003),FERNOIR,FER,14,7)
+    m.poutre((0,.169,l*.5+.016),(0,.195,l*.5+.016),.009,FERNOIR,FER)
+    for u in (-.023,.023):
+        for yy in (.169,.217):m.boule((u,yy,l*.5+.015),(.005,.005,.0028),NOYER,BOIS,10,5)
 
 def boite_oct(m,v=0):
     n=8;r=.30;h=.19
@@ -126,9 +135,15 @@ def boite_ouverte(m,v=0):
     w,l=.71,.50
     m.taille_douce((0,.027,0),(w,.054,l),NOYER,BOIS,coupe=.018)
     for s in (-1,1):
-        m.taille_douce((s*.326,.12,0),(.052,.185,l-.04),MERISIER,BOIS,coupe=.012)
-        m.taille_douce((0,.12,s*.224),(w-.058,.185,.052),MERISIER,BOIS,coupe=.012)
-    for u in (-.22,.22):m.fut((u-.046,.203,-.249),(u+.046,.203,-.249),.016,.016,OR,LAITON,20)
+        m.taille_douce((s*.326,.12,0),(.052,.185,l-.018),MERISIER,BOIS,coupe=.012)
+        m.taille_douce((0,.12,s*.224),(w-.040,.185,.052),MERISIER,BOIS,coupe=.012)
+    for u in (-.22,.22):
+        m.taille_douce((u,.177,-.249),(.095,.071,.017),OR,LAITON,coupe=.007)
+        m.fut((u-.046,.203,-.249),(u+.046,.203,-.249),.016,.016,OR,LAITON,20)
+        for d0 in (-.022,.022):m.boule((u+d0,.161,-.260),(.006,.006,.004),FERNOIR,FER,12,6)
+    for u in (-.327,.327):
+        for t in (-.224,.224):
+            m.taille_douce((u,.12,t),(.044,.17,.044),NOYER,BOIS,coupe=.012)
     # Lid rectangle hinged at back and leaning upward 62 degrees. Geometry in local X/Y/Z.
     ang=62*pi/180;co,si=cos(ang),sin(ang)
     def p(u,v,w0):return u,.207+v*si+w0*co,-.23+v*co-w0*si
@@ -187,10 +202,18 @@ def etabli(d,x,z,y,a):
         # Dry press represented as a compact decorative frame, jaws supported above tabletop.
         for u in (-.54,.12):
             m.taille_douce((u,1.095,-.23),(.10,.17,.54),NOYER,BOIS,coupe=.018)
-            m.fut((u,1.18,-.23),(u,1.44,-.23),.021,.020,FERNOIR,FER,20)
-            m.poutre((u-.09,1.43,-.23),(u+.09,1.43,-.23),.025,OR,LAITON)
+            m.fut((u,1.18,-.23),(u,1.44,-.23),.021,.020,FERNOIR,FER,24)
+            m.fut((u,1.159,-.23),(u,1.194,-.23),.045,.044,OR,LAITON,24)
+            m.fut((u,1.401,-.23),(u,1.45,-.23),.033,.032,NOYER,BOIS,24)
+            m.courbe([(u+.024*cos(tau*k/24),1.195+.202*k/144,-.23+.024*sin(tau*k/24)) for k in range(145)],.0045,OR,LAITON,8)
+            m.fut((u-.09,1.43,-.23),(u+.09,1.43,-.23),.012,.012,NOYER,BOIS,20)
+            for t in (-.091,.091):m.boule((u+t,1.43,-.23),(.022,.025,.023),MIEL,BOIS,16,8)
         m.taille_douce((-.21,1.18,-.23),(.77,.082,.48),ERABLE,BOIS,coupe=.019)
         m.taille_douce((-.21,1.095,-.23),(.52,.063,.35),MERISIER,BOIS,coupe=.014)
+        for i in range(3):m.taille_douce((-.21,1.134+i*.007,-.23),(.45-i*.019,.006,.29-i*.012),MTS[i],BOIS,coupe=.002)
+        for t in (-.228,.228):
+            m.taille_douce((-.21,1.184,-.23+t),(.71,.035,.031),NOYER,BOIS,coupe=.008)
+            for u in (-.51,.09):m.boule((u,1.207,-.23+t),(.013,.009,.012),OR,LAITON,12,6)
         # In-progress inlay panel, tessellated exact wood facets.
         m.taille_douce((-.48,1.034,.31),(.59,.045,.39),NOYER,BOIS,coupe=.012)
         with m.repere(-.48,1.058,.31):inlay_rect(m,.54,.34,0,1)
@@ -258,6 +281,14 @@ def table_repas(d,x,z,y):
             m.fut((u+.22,.875,.29),(u+.22,1.04,.29),.058,.064,ROSE,ÉMAIL,24)
             m.courbe([(u+.275,1.013,.29),(u+.322,.987,.29),(u+.303,.929,.29),(u+.275,.923,.29)],.014,ROSE,ÉMAIL,10)
         profil(m,0,.891,-.28,[(0,.072),(.025,.108),(.17,.126),(.25,.084),(.27,.092)],PETROLE,ÉMAIL,n=32)
+        m.courbe([(.08,1.12,-.28),(.17,1.12,-.28),(.20,1.04,-.28),(.15,.98,-.28),(.10,.99,-.28)],.018,PETROLE,ÉMAIL,12)
+        for u,w0 in ((-.72,.11),(.72,.085)):
+            for k in range(3):
+                q=u+.065*cos(k*2.1);t=-.03+.048*sin(k*2.1)
+                m.boule((q,.925,t),(.047,.035,.043),("bc8e3f","bca059","8b513d")[k],FRUIT,22,10)
+            m.poutre((u-.20,.895,.092),(u-.13,.908,.25),.011,NOYER,BOIS)
+        m.taille_douce((-.18,.905,.25),(.22,.024,.20),LIN,ÉTOFFE,coupe=.018)
+        m.boule((.15,.948,.21),(.075,.054,.084),"a97849",PATE,28,12,nuance=.026)
 
 def banc(d,x,z,y,a,w=1.86,v=0):
     m=d.lot('BancCoussinsSouvenirs','Mobilier')
@@ -274,6 +305,31 @@ def banc(d,x,z,y,a,w=1.86,v=0):
         for i in (-1,0,1):
             u=i*w*.22;m.face([(u-.045,.92,-.256),(u,.984,-.256),(u+.045,.92,-.256),(u,.857,-.256)],MIEL,BOIS)
 
+def oreiller(m,u,y,z,w,l,h,tone):
+    N,M=48,20
+    def vert(t,a):
+        c,si=cos(a),sin(a);r=max(0.,sin(t))
+        x=w*.5*(1 if c>=0 else -1)*abs(c)**.63*r**.77
+        zz=l*.5*(1 if si>=0 else -1)*abs(si)**.66*r**.77
+        yy=y+h*.5*cos(t)*(1-.13*cos(3*a)*r**2)+.007*sin(5*a)*r
+        return (u+x,yy,z+zz)
+    def data(t,a):
+        p=vert(t,a);eps=.0005
+        a1,a2=vert(t,a-eps),vert(t,a+eps);b1,b2=vert(max(0,t-eps),a),vert(min(pi,t+eps),a)
+        v=tuple(a2[i]-a1[i] for i in range(3));w0=tuple(b2[i]-b1[i] for i in range(3))
+        q=(v[1]*w0[2]-v[2]*w0[1],v[2]*w0[0]-v[0]*w0[2],v[0]*w0[1]-v[1]*w0[0]);l2=sqrt(sum(c*c for c in q))
+        return p,tuple(c/l2 for c in q) if l2>1e-10 else (0,1 if t<pi/2 else -1,0),(a/tau,t/pi*.6)
+    rings=[[data(pi*j/M,tau*k/N) for k in range(N)] for j in range(1,M)]
+    def face(ps,v):
+        m.face([p[0] for p in ps],melange(tone,v),ÉTOFFE,normales=[p[1] for p in ps],uv=[p[2] for p in ps])
+    for k in range(N):
+        j=(k+1)%N;face([data(0,tau*(k+.5)/N),rings[0][j],rings[0][k]],1.0)
+    for i,(r,s) in enumerate(zip(rings,rings[1:])):
+        for k in range(N):
+            j=(k+1)%N;face([r[k],r[j],s[j],s[k]],.84 if i==M//2-2 else .98+.018*sin(i))
+    for k in range(N):
+        j=(k+1)%N;face([data(pi,tau*(k+.5)/N),rings[-1][k],rings[-1][j]],.9)
+
 def lit(d,x,z,y,a,v):
     w,l=(1.92,2.18) if v==0 else (1.24,2.08);m=d.lot('LitsSouvenirsChevets','Mobilier')
     with place(d,m,x,z,y,w,l,1.08,a):
@@ -287,7 +343,7 @@ def lit(d,x,z,y,a,v):
         m.taille_douce((0,.86,-l*.43),(w-.13,.31,.095),NOYER,BOIS,coupe=.032)
         for u in (-w*.27,0,w*.27):m.taille_douce((u,.864,-l*.43+.052),(w*.22,.20,.024),MIEL,BOIS,coupe=.014)
         # Woven blanket with deformed geometric panels and hem; no separate painted fold ropes.
-        N,M=24,28;z0=-.22;z1=l*.44;rx=w*.44
+        N,M=30,32;z0=-.22;z1=(l-.11)*.5+.009;rx=(w-.12)*.5+.008
         def pt(i,j):
             u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M;env=sin(pi*i/N)**.55*sin(pi*j/M)**.55
             yy=.800+env*(.014*sin(z*18+u*5)+.010*sin(u*21-z*8))-.005*cos(u*5)*(j/M)**2;return u,yy,z
@@ -299,10 +355,12 @@ def lit(d,x,z,y,a,v):
         border=rows[0]+[r[-1] for r in rows[1:]]+rows[-1][-2::-1]+[r[0] for r in rows[-2:0:-1]]
         for i,a0 in enumerate(border):
             b=border[(i+1)%len(border)];dist=sqrt((b[0]-a0[0])**2+(b[2]-a0[2])**2)
-            m.face([a0,b,(b[0],.759,b[2]),(a0[0],.759,a0[2])],PETROLE if v==0 else PRUNE,ÉTOFFE,uv=[(0,(a0[1]-.759)/1.3),(dist/1.3,(b[1]-.759)/1.3),(dist/1.3,0),(0,0)])
+            # Deeper free edges, thin head hem; run from the exact mattress top .7575.
+            ya=.759 if abs(a0[2]-z0)<.015 else .714+.013*sin(i*.44)
+            yb=.759 if abs(b[2]-z0)<.015 else .714+.013*sin((i+1)*.44)
+            m.face([a0,b,(b[0],yb,b[2]),(a0[0],ya,a0[2])],PETROLE if v==0 else PRUNE,ÉTOFFE,uv=[(0,(a0[1]-ya)/1.3),(dist/1.3,(b[1]-yb)/1.3),(dist/1.3,0),(0,0)])
         for u in ((-w*.22,w*.22) if v==0 else (0,)):
-            m.taille_douce((u,.82,-l*.28),(w*(.34 if v==0 else .63),.126,.45),LIN,ÉTOFFE,coupe=.059)
-            for t in (-.13,.13):m.poutre((u-w*.12,.873,-l*.28+t),(u+w*.12,.873,-l*.28+t),.005,melange(LIN,.7),ÉTOFFE)
+            oreiller(m,u,.824,-l*.28,w*(.34 if v==0 else .63),.45,.134,LIN if v==0 else "d6c6b0")
 
 def table_lecture(d,x,z,y,a):
     m=d.lot('SecretaireSouvenirs','Mobilier')
