@@ -345,7 +345,10 @@ def lit(d,x,z,y,a,v):
         # Woven blanket with deformed geometric panels and hem; no separate painted fold ropes.
         N,M=30,32;z0=-.22;z1=(l-.11)*.5+.009;rx=(w-.12)*.5+.008
         def pt(i,j):
-            u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M;env=sin(pi*i/N)**.55*sin(pi*j/M)**.55
+            u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M
+            # Rounded foot corners clear the turned posts on both bed sizes.
+            taper=max(0.,min(1.,(z-(.43*l-.25))/.15));u*=1-.28*taper*taper*(3-2*taper)
+            env=sin(pi*i/N)**.55*sin(pi*j/M)**.55
             yy=.800+env*(.014*sin(z*18+u*5)+.010*sin(u*21-z*8))-.005*cos(u*5)*(j/M)**2;return u,yy,z
         rows=[[pt(i,j) for i in range(N+1)] for j in range(M+1)]
         for j in range(M):
@@ -356,8 +359,10 @@ def lit(d,x,z,y,a,v):
         for i,a0 in enumerate(border):
             b=border[(i+1)%len(border)];dist=sqrt((b[0]-a0[0])**2+(b[2]-a0[2])**2)
             # Deeper free edges, thin head hem; run from the exact mattress top .7575.
-            ya=.759 if abs(a0[2]-z0)<.015 else .714+.013*sin(i*.44)
-            yb=.759 if abs(b[2]-z0)<.015 else .714+.013*sin((i+1)*.44)
+            def bas(q,k):
+                loose=(abs(q[0])>(w-.12)*.5 or q[2]>(l-.11)*.5) and abs(q[2]-z0)>.015
+                return .714+.013*sin(k*.44) if loose else .759
+            ya,yb=bas(a0,i),bas(b,i+1)
             m.face([a0,b,(b[0],yb,b[2]),(a0[0],ya,a0[2])],PETROLE if v==0 else PRUNE,ÉTOFFE,uv=[(0,(a0[1]-ya)/1.3),(dist/1.3,(b[1]-yb)/1.3),(dist/1.3,0),(0,0)])
         for u in ((-w*.22,w*.22) if v==0 else (0,)):
             oreiller(m,u,.824,-l*.28,w*(.34 if v==0 else .63),.45,.134,LIN if v==0 else "d6c6b0")
