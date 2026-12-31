@@ -1440,3 +1440,7 @@ Adresse originale 100031, intérieur non canonique, carte indépendante, accès 
 ### Atelier des ailes de toile (E00246) — 31 décembre 2026
 
 Adresse originale 100246, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00246.md) et [recette finale](essais.md#atelier-des-ailes-de-toile-e00246--contrôle-final-du-31-décembre-2026).
+
+### Joaillerie du trèfle d'argent (E00028) — 31 décembre 2026
+
+Adresse originale 100028, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00028.md) et [recette finale](essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026).

@@ -699,6 +699,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-ailes-de-toile-e00246--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "5ad8a5596e98c45d69613d7a7f89f4ca4c6224da99048591153bcbea6d1802ac"
+    },
+    "E00028": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00028.glb": "7599577271165e3c5b097bb3713baf1eb768001cd63d80b90270508788c52ffa"
+      },
+      "preuve": "docs/plateau/essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "19e9dc675ab6e570b2029533475a5dbda4ed2ef2df9e877a7d8bde3607bc9929"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

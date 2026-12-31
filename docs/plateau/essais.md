@@ -3149,3 +3149,56 @@ Coussins rectangulaires arrondis asymétriques en deux peaux fermées, normales 
 A/B auteur et revue indépendante favorables, 4 PNG mêmes poses logis et logis_general, 720x450, FOV vertical, CPU Cycles16spp, même lumière. Oreillers doux et cousus, drapé ondulé et relief crédible, motif conservé, aucun nouvel défaut visible dans ces poses, **pas** verdict native ni certification AAA. Dossier exact D:Codex	mpEclaire-Aincrad-artisan41-e00246-v9, ancien V7 PNG D:Codex	mpEclaire-Aincrad-artisan41-e00246-v8. Rapports/hashes détaillés dans fiche. Rejouer QA native complète jour/soir, 5 gates et revue graphique indépendante avant merge/main.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `9508829d4fe4b6a6765e0b4508e0388bdcd902832e5cebe89942ba137f8e5be1`, plan QA `16f9d2d2e0c902299f03225973ef8b9e5c44e7fcd8b56bc088e9289c6026e9f0`, revue indépendante `c9a012ba6d7041d1d7e6f14c14b7e31cd68e1f09b3bf5f31cd70e9856a275b98`. Reçu de régression prospectif `2b865903a958dd836be9d452000065751001bcbe568dd77259a95f9965587b26`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Joaillerie du trèfle d'argent E00028 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `b705bcfbd51c1c03ebf66af3f934b71771436917`. [Fiche](../atelier/001/e00028.md). GLB `7599577271165e3c5b097bb3713baf1eb768001cd63d80b90270508788c52ffa`, plan canonique `19e9dc675ab6e570b2029533475a5dbda4ed2ef2df9e877a7d8bde3607bc9929`. Recette isolée : 564/564 contrôles, 46 nouvelles vues, 144.09 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 54/54, 0 vues | `4910e223fffd0d09751a41a926246a38e08a54c56c6f7049a3a1fb37e536b636` |
+| marche | 152/152, 0 vues | `8995e67dec89fd488710c650fefcc513b4b4e2abf6962cf8a9d09af7d555fd28` |
+| jour | 179/179, 23 vues | `fbced5d8c47924ec144187c0ebcad8670591e7ff43cc4e5be8d42d57fdbf23ca` |
+| soir | 179/179, 23 vues | `ec04b59fa55f340b840a1e1acc7eb5ebcf5ca49f778cd152baba3272e02aa19c` |
+| Régression E00246 | 182/182 | `48c0ada12b31dfa5a5c9a1b077440bf8ae8e0dc73c8910a1158d5689470ac2ee` |
+
+# E00028 — Joaillerie du trèfle d'argent — candidat historique V5b
+
+**Préparation en lecture seule, sans claim/écriture Git ou registre, sans fusion ni nouveau verdict natif.** Ancien standard historique, pas la grille AAA prospective. Réexécuter la recette native complète et revue indépendante.
+
+## Chaîne minimale exacte
+
+Référence distante dot/interieurs001-artisan-07-e00028 vérifiée au tip c452993190f885cbd290b8dc286bf09976a443f5. Registre historique known_candidate non assigné à 6920e16ee9e047210a01f57b55ce982c2e28f514 (pas tip actuel), voir preuve e28-historical-audit/proof.json SHA 3c36f12babd671728d0dd0a569308a390e510a262cd85a6ca77eb4ee2db590c8. Reconciliation/claim par coordinateur seulement.
+
+Depuis base ddc478c0d4fb409b392c7598abfa3a6f52fedf3b, 8 commits mono-parent successifs, tous exclusivement 5 chemins de E00028 :
+1. f7497fff1ffcf346630cfce9a99710a4e64c6f69 — création joaillerie (4 chemins).
+2. 52c3a65d1e492ff1a796fe2005c6476f77aa6168 — intersections (4 chemins).
+3. 70abf46b41ba792760f9303c13652fb89d981a7c — fiche (1 chemin).
+4. ab976e6c72c79b8f7a1ae66fc810ec1b68b89315 — réserve/logis (5 chemins).
+5. 38a4c64420742644a58008b8eee05d3ec273a9bf — capsule/vue (3 chemins).
+6. 6920e16ee9e047210a01f57b55ce982c2e28f514 — aiguilles des gemmes (4 chemins, ancien pin de registre).
+7. 95410d4815f2b211e3c50de63f9cc0a9b7e2d44f — contacts bijoux (4 chemins, plan inchangé).
+8. c452993190f885cbd290b8dc286bf09976a443f5 — erratum total des alertes 57→62 (fiche seule).
+
+Vérification rev-list, parents et diff-tree un à un : aucun chemin partagé. Diff final 5 fichiers (1907 insertions textuelles, 2 binaires), diff --check propre. Aucun commit intermédiaire d'un autre lieu. Le coordinateur peut intégrer la chaîne exacte dans cet ordre sur son intégration, après procédure de réconciliation.
+
+## Identité et artefacts
+
+Maison originale non canonique, ID100028 Cite2 ; seuil (2576.669957886,1210.278143616), dehors(-.349226313,.937038410), sol2.326920033m, coque11.250488538×9.622068886, rez4.453786558 + étage3.436188587, porte1.528011063×3.029591352. Joaillière résidente fictive, réception et vente, colliers/écrins et pierres originales, îlot trèfle, établi lapidaire, casier tri à 12 tiroirs, logement haut distinct. Palette bois sombre, métal clair, gemmes et tissus verts/prune. 15 vues, 13 stations, 37 points parcours. Aucune façade ni autre lieu changés.
+
+- jeu/art/interieurs_001/e00028.glb SHA 7599577271165e3c5b097bb3713baf1eb768001cd63d80b90270508788c52ffa, 8 613 456 octets.
+- jeu/monde/interieurs_001_additions/e00028.json SHA ac2fa10656d4a5c6687f1a8770404d9c8ce95917d1626eb36d85bc8467f2912f, plan canonique 19e9dc675ab6e570b2029533475a5dbda4ed2ef2df9e877a7d8bde3607bc9929, 20 395 octets. Octets identiques depuis 38a4c644.
+- sources/plateau/E00028.blend SHA 5a649f203c0d67f64dde06bafbbc763ee3f5e97d13e1ecff8916527649f5a4ff, 1 407 937 octets.
+- outils/plateau/interieur_e00028.py SHA 428d7295fbbf090f1358febd8483eea1424a954ed67d234870488633e2425046, 24 926 octets.
+- docs/atelier/001/e00028.md SHA fb110840e944c699752bc08ead00ef55fee0ef756aa5c2feef08d5c43cb101bb, 8 944 octets.
+- Stage exact vérifié D:Codex	mpEclaire-Aincrad-artisan07-e00028-staging. Source export Blender4.5.17 2f5ec98689b8, 30 maillages/42 457 faces. Artefacts Git et stage SHA concordants.
+
+## Historique et prévol, sans verdict artistique
+
+Premier refus visuel : aiguilles démesurées à cause du sommet gemme .84m au lieu de h*.84. Correction dimensionnelle avec 60/60 cas de régression (5 rayons/hauteurs, 4 palettes, 3 coupes) ; détecteur heuristique V5b zéro aiguilles SHA fa80c1b7b72fad8a166975b574a539f48cd4808c0bf3f60757db93c7fff00882. Deuxième native ancienne V4 564/564, refus artistique car 28 pierres flottantes réserve et autres bijoux en jeu. V5b ajuste exclusivement contact vertical bijoux avec 81 alignements (écart max35mm, résidu source <1µm), plan et architecture inchangés. Rejeu comparaison GLB : 7 maillages modifiés en POSITION/NORMAL seuls (cabinet écrins, îlot trèfle, vitrine gemmes, commode échantillons, établi lapidaire, casier lapidaire, coffre finition), 23 autres exacts, indices et autres attributs inchangés.
+
+**Nouveau contrôle lecture seule de l'asset exporté exact** : points bas de 38 vraies gemmes identifiées par composants soudés aux niveaux documentés, intersection barycentrique de leur projection XZ avec triangles de tous les autres composants, plus haute surface au-dessous. V4 10 pierres vente à +10mm, 12 réserve à +35mm, 16 réserve à +22.5mm ; V5b 38/38 points effectivement sur un triangle support, jeu maximum1.192e-7m (0.000119mm), minimum0. Rapport E00028-exact-point-contacts.json SHA e630e5e56185e3664d66654b2bb95ff59f416051c2d084e82b03a8c37b9bc22b, produit par E00028-contact-check.py à partir des deux GLB exact. Point contact n'implique pas stabilité physique, ni qualité, ne couvre pas tous les bijoux. Aucun nouveau défaut concret dans ce contrôle ciblé.
+
+Rapports support-gaps avant/après SHA 125b45da95cf43747aba0f04112eb4f68abe29c116bb1b13a97d4cb7a50ed682 / 8d7f4a4b606fd16859a50ab27844ac7591231988abc57db345d47f67e299ab02, 89→62 alertes : cabinet 17→11, casier13→13, coffre9→6, commode16→11, établi11→7, îlot10→5, vitrine13→9. Alerte géométrique heuristique de composants composites, cadre/assemblage ; n'affirme ni flottement ni absence de défaut. Correction et reprise native nécessaires, pas de réfection arbitraire. Poses 36 paires /13 instances zéro traversée stricte (SHA 5dba8a106c00ae259388ead2771a5e7546d377b2e012412837d9f77686b7eb92). Contrôles historiques 174 sondes volée, parcours 37 segments selon plan, 28 repères libres, deux alertes proxy pied rampe, aucune gêne rectangle ; réexécuter moteur. Ancien standard artistique : supports visibles, silhouette, lisibilité du métier et espace vécu, cohérence jour/soir, circulation réelle, carte séparée et touche E aller-retour, façade intouchée. Revue indépendante toutes captures sur nouvelle exacte requise, aucune validation V5b annoncée ici.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `50908d1ed2a4ec2a7dc4c91ce7791723e21f8dda39b88810ce551ba1df8b9070`, plan QA `8c4e637c9ad7854f9216475dba23a35096f7b50c8d48bc90645aacc89f1ef19f`, revue indépendante `13431ce61be9fe2e645390853eb4a7949f0ee435c7b9d9dcc67711d06d1c749f`. Reçu de régression prospectif `15d08f90c0dc66050286d4d9555a1a12a299cc3fe1df8d6d89818d116899c79c`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

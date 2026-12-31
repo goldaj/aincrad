@@ -2852,3 +2852,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00031** — [Recette finale](../plateau/essais.md#maison-des-faïences-peintes-e00031--contrôle-final-du-31-décembre-2026) : 668/668, 44 nouvelles vues, 272.66 m à pied et régression E00236 178/178. Revue indépendante favorable.
 
 - **Assistant · E00246** — [Recette finale](../plateau/essais.md#atelier-des-ailes-de-toile-e00246--contrôle-final-du-31-décembre-2026) : 676/676, 56 nouvelles vues, 186.44 m à pied et régression E00031 186/186. Revue indépendante favorable.
+
+- **Assistant · E00028** — [Recette finale](../plateau/essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026) : 564/564, 46 nouvelles vues, 144.09 m à pied et régression E00246 182/182. Revue indépendante favorable.
