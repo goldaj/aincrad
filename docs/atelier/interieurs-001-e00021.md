@@ -15,3 +15,12 @@ Critères de refus : emprise/niveau incompatible, mesh dégénéré, collision p
 ### Audit statique et séries transformées (Toolkit b427d8a)
 
 45 lots/poses et 51 paires : 307 croisements sur deux paires, frise décorative/chambranle et filet de l'étage/solives. Frises raccourcies et recentrées dans le pan libre ; filet haut abaissé de 0,37 m. Aucun déplacement de mobilier ni de route. Réexport 32 objets/161586 triangles, 1445 portes et 225 volées, source PASS, 1356 points/11 stations sans collision. Préflight final 51 paires : zéro croisement. Le diagnostic compare des croisements stricts non coplanaires de triangles transformés par les poses du plan, meubles entre eux, structure et fenêtres ; assemblages structure/structure, sols/appuis et tapis exclus (contacts fonctionnels). Pas de certification visuelle globale. Nouveau SHA-256 GLB d36da385bc79a63b62d1d8a635515e304e2fb2cc1f75841717eae8e9a4c97370 ; source d7c6ae8ef699b41908250b50bbdca36526f4fa00c82e4d7487ed494c54335f92 ; plan dbad16afef3b7f57aa352801c6e3ad1c057593b906118872e8d4e3884b0be97f.
+
+### Normalisation des artefacts texte UTF-8 / LF
+
+Recette et fiche : UTF-8 sans BOM, fins LF et LF final. Plan : contenu JSON canonique identique (égalité structurale vérifiée), seule normalisation de fin de ligne ; recette écrit désormais LF explicitement sur Windows. Aucun changement de géométrie ni de poses.
+
+- Plan brut avant : dbad16afef3b7f57aa352801c6e3ad1c057593b906118872e8d4e3884b0be97f ; après : 9c74e2a038baaf0816fa080dbb1b1c5481b8be1b9d65b56b3c1891efadc3ad72.
+- Recette brute avant : 174ba2a44c25b7ec6a6eddc53411574a79af3fd5d890587f12e8361ff2498c99 ; après : 3493f84de6f56028dfe0bb5ec7da95dac25e7408ac6d4716c7270e0b52209224.
+- Fiche brute avant : 6ea32cabc6c8147d91f9c642ee209bcf5ec0e831a185db88cc1f6c5b300fdfa5 (la présente section modifie la fiche).
+- SHA256 GLB d36da385bc79a63b62d1d8a635515e304e2fb2cc1f75841717eae8e9a4c97370 ; source d7c6ae8ef699b41908250b50bbdca36526f4fa00c82e4d7487ed494c54335f92 ; plan 9c74e2a038baaf0816fa080dbb1b1c5481b8be1b9d65b56b3c1891efadc3ad72.
