@@ -350,7 +350,7 @@ def ecritoire(d,x,z,y,a):
     m=d.lot("EcritoireLettresDeuxVeillees","Mobilier")
     with place(d,m,x,z,y,1.57,.82,1.11,a):
         for u in (-.64,.64):
-            for t in (-.31,.31):m.taille_douce((u,.40,t),(.14,.80,.14),NOYER,BOIS,coupe=.026)
+            for t in (-.31,.31):m.taille_douce((u,.328,t),(.14,.656,.14),NOYER,BOIS,coupe=.026)
         m.taille_douce((0,.71,0),(1.57,.18,.82),MIEL,BOIS,coupe=.036)
         m.taille_douce((0,.94,-.28),(1.49,.25,.24),AZUR,BOIS,coupe=.028)
         for u in (-.44,0,.44):
