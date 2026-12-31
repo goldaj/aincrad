@@ -1,7 +1,7 @@
 """E00167: Maison des coffrets de mémoire. Placages originaux et usages privés."""
 import sys,json,os
 from pathlib import Path
-from math import pi,tau,sin,cos,sqrt
+from math import pi,tau,sin,cos,sqrt,exp
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 if os.getenv('AINCRAD_RECETTES'):sys.path.append(os.environ['AINCRAD_RECETTES'])
@@ -258,9 +258,21 @@ def buffet(d,x,z,y,a,w=2.25,v=0):
             m.taille_douce((u,.737,.32),(w*.44,.15,.073),NOYER,BOIS,coupe=.018)
             m.poutre((u-.069,.74,.375),(u+.069,.74,.375),.021,OR,LAITON)
         m.taille_douce((0,.92,0),(w,.16,.71),NOYER,BOIS,coupe=.039)
-    if v!=2:
+    if v!=2 and y==0:
         for i in (-1,1):
             u=i*w*.21;xx=x+u*cos(a);zz=z+u*sin(a);instance_boite(d,xx,zz,y+1.001,a+.08*i,0 if i<0 else 1,v%2)
+
+def recipient(m,x,y,z,prof,ton,mat=ÉMAIL,n=44):
+    rows=[[(x+r*cos(tau*k/n),y+yy,z+r*sin(tau*k/n))for k in range(n)]for yy,r in prof]
+    normals=[]
+    for i,(yy,r) in enumerate(prof):
+        a,b=prof[max(0,i-1)],prof[min(len(prof)-1,i+1)];dy=b[0]-a[0];dr=b[1]-a[1];l=sqrt(dy*dy+dr*dr) or 1
+        normals.append([(dy*cos(tau*k/n)/l,-dr/l,dy*sin(tau*k/n)/l)for k in range(n)])
+    for i,(a,b)in enumerate(zip(rows,rows[1:])):
+        for k in range(n):
+            j=(k+1)%n;ps=[a[k],b[k],b[j],a[j]];ns=[normals[i][k],normals[i+1][k],normals[i+1][j],normals[i][j]]
+            m.face(ps,melange(ton,.91+.048*sin(i*.36)),mat,normales=ns)
+    m.face(rows[0],melange(ton,.8),mat);m.face(rows[-1][::-1],melange(ton,.84),mat)
 
 def table_repas(d,x,z,y):
     m=d.lot('TableFamilleSouvenirs','Mobilier')
@@ -275,20 +287,34 @@ def table_repas(d,x,z,y):
         m.taille_douce((0,.881,0),(.53,.022,1.08),PRUNE,ÉTOFFE,coupe=.006)
         for t in (-.42,.42):
             for i in range(-4,5):m.poutre((i*.053,.894,t),(i*.053+.008,.894,t+.028),.006,LIN,ÉTOFFE)
-        for u in (-.72,.72):
-            m.fut((u,.872,-.03),(u,.889,-.03),.163,.176,IV,ÉMAIL,40)
-            m.courbe([(u+.179*cos(tau*i/48),.902,-.03+.179*sin(tau*i/48)) for i in range(49)],.013,PETROLE,ÉMAIL,10)
-            m.fut((u+.22,.875,.29),(u+.22,1.04,.29),.058,.064,ROSE,ÉMAIL,24)
-            m.courbe([(u+.275,1.013,.29),(u+.322,.987,.29),(u+.303,.929,.29),(u+.275,.923,.29)],.014,ROSE,ÉMAIL,10)
-        profil(m,0,.891,-.28,[(0,.072),(.025,.108),(.17,.126),(.25,.084),(.27,.092)],PETROLE,ÉMAIL,n=32)
-        m.courbe([(.08,1.12,-.28),(.17,1.12,-.28),(.20,1.04,-.28),(.15,.98,-.28),(.10,.99,-.28)],.018,PETROLE,ÉMAIL,12)
-        for u,w0 in ((-.72,.11),(.72,.085)):
-            for k in range(3):
-                q=u+.065*cos(k*2.1);t=-.03+.048*sin(k*2.1)
-                m.boule((q,.925,t),(.047,.035,.043),("bc8e3f","bca059","8b513d")[k],FRUIT,22,10)
-            m.poutre((u-.20,.895,.092),(u-.13,.908,.25),.011,NOYER,BOIS)
-        m.taille_douce((-.18,.905,.25),(.22,.024,.20),LIN,ÉTOFFE,coupe=.018)
-        m.boule((.15,.948,.21),(.075,.054,.084),"a97849",PATE,28,12,nuance=.026)
+        # Truly hollow three settings, different food portions and usable spoon bowls.
+        for j,(u,t) in enumerate(((-.80,.21),(.79,-.26),(.30,.33))):
+            tone=(IV,"b3b0a1","c2a687")[j];rad=(.162,.172,.143)[j]
+            recipient(m,u,.873,t,[(0,.092),(.020,.135),(.048,rad),(.061,rad+.004),(.070,rad-.007),(.057,rad-.028),(.030,.093),(.024,.012)],tone,ÉMAIL,44)
+            for k in range(2+j%2):
+                phi=tau*k/(2+j%2)
+                m.boule((u+.05*cos(phi),.938,t+.056*sin(phi)),(.042+.006*(j%2),.034,.046),("bf8d47","a4774d","8e8d55")[(j+k)%3],FRUIT,24,12)
+            cx=u+(.23 if j==0 else -.24);cz=t+(-.15 if j==1 else .13)
+            recipient(m,cx,.873,cz,[(0,.042),(.019,.059),(.14,.075),(.158,.070),(.149,.055),(.034,.040),(.022,.007)],("a96e57","6b8a83","d7c6a9")[j],ÉMAIL,36)
+            sg=1 if j!=1 else -1
+            m.courbe([(cx+sg*.068,.92,cz),(cx+sg*.116,.924,cz),(cx+sg*.123,.987,cz),(cx+sg*.068,1.005,cz)],.013,("a96e57","6b8a83","d7c6a9")[j],ÉMAIL,12)
+            # Concave spoon with thick rim and handle, distinct from a mere stick.
+            su=u-.19 if j!=1 else u+.19;st=t-.10
+            for k in range(18):
+                p0=tau*k/18;p1=tau*(k+1)/18
+                q=[(su+.041*cos(p0),.899,st+.026*sin(p0)),(su+.019*cos(p0),.890,st+.013*sin(p0)),(su+.019*cos(p1),.890,st+.013*sin(p1)),(su+.041*cos(p1),.899,st+.026*sin(p1))]
+                m.face(q,ERABLE,BOIS)
+            m.boule((su,.887,st),(.020,.006,.014),ERABLE,BOIS,22,10)
+            m.poutre((su,.898,st+.025),(su+.014,.897,st+.161),.013,NOYER,BOIS)
+        # Shared hollow jug, real interior profile and sculpted handle.
+        recipient(m,-.18,.894,-.27,[(0,.078),(.028,.126),(.14,.153),(.31,.130),(.40,.083),(.418,.091),(.426,.078),(.414,.062),(.30,.105),(.12,.133),(.058,.024)],PETROLE,ÉMAIL,56)
+        m.courbe([(-.046,1.05,-.27),(.06,1.10,-.27),(.067,1.244,-.27),(-.088,1.281,-.27)],.018,PETROLE,ÉMAIL,14)
+        # Portion of bread on wooden platter and folded napkin with raised hem.
+        m.taille_douce((-.30,.893,.09),(.36,.041,.26),NOYER,BOIS,coupe=.035)
+        m.boule((-.30,.969,.09),(.120,.065,.09),"ad874b",PATE,34,14,nuance=.019)
+        m.boule((-.22,.956,.15),(.067,.038,.057),"c3a06b",PATE,28,12)
+        m.taille_douce((.10,.906,-.425),(.25,.023,.18),LIN,ÉTOFFE,coupe=.011)
+        m.courbe([(-.025,.922,-.36),(.10,.932,-.36),(.225,.922,-.36)],.005,ROSE,ÉTOFFE,8)
 
 def banc(d,x,z,y,a,w=1.86,v=0):
     m=d.lot('BancCoussinsSouvenirs','Mobilier')
@@ -367,23 +393,179 @@ def lit(d,x,z,y,a,v):
         for u in ((-w*.22,w*.22) if v==0 else (0,)):
             oreiller(m,u,.824,-l*.28,w*(.34 if v==0 else .63),.45,.134,LIN if v==0 else "d6c6b0")
 
-def table_lecture(d,x,z,y,a):
+def table_lecture(d,x,z,y,a,v):
+    # The child's cabinet is an open shelf and drawing station; the adult's a letter secretary.
     m=d.lot('SecretaireSouvenirs','Mobilier')
     with place(d,m,x,z,y,1.61,.80,1.23,a):
         for u in (-.66,.66):
             for t in (-.29,.29):m.taille_douce((u,.42,t),(.13,.84,.14),NOYER,BOIS,coupe=.027)
         m.taille_douce((0,.79,0),(1.60,.17,.79),MIEL,BOIS,coupe=.037)
-        m.taille_douce((0,1.03,-.25),(1.53,.28,.29),PETROLE,BOIS,coupe=.023)
-        for u in (-.4,0,.4):
-            m.taille_douce((u,1.025,-.091),(.37,.21,.045),NOYER,BOIS,coupe=.009)
-            m.boule((u,1.024,-.062),(.026,.026,.020),OR,LAITON,18,8)
-        # A family keepsake letter laid open on desk and stylized miniature carved bird, not title/text reproduction.
-        m.taille_douce((-.37,.891,.14),(.48,.021,.33),LIN,ÉTOFFE,coupe=.008)
-        for i in range(5):m.poutre((-.55,.904,.03+.042*i),(-.20-.025*(i%2),.904,.03+.042*i),.004,MIEL,BOIS)
-        m.boule((.34,.975,.11),(.14,.082,.062),NOYER,BOIS,28,12)
-        m.boule((.42,1.034,.11),(.055,.058,.052),MIEL,BOIS,20,10)
-        m.poutre((.46,1.036,.11),(.50,1.029,.11),.017,OR,BOIS)
-        for u in (.30,.37):m.poutre((u,.931,.11),(u,.885,.11),.013,NOYER,BOIS)
+        if v==1:
+            m.taille_douce((0,1.03,-.25),(1.53,.28,.29),PETROLE,BOIS,coupe=.023)
+            for u in (-.4,0,.4):
+                m.taille_douce((u,1.025,-.091),(.37,.21,.045),NOYER,BOIS,coupe=.009)
+                m.boule((u,1.024,-.062),(.026,.026,.020),OR,LAITON,18,8)
+            # Adult: folded sealed letter, opened pages with abstract handwriting, hollow inkwell and quill.
+            m.taille_douce((-.39,.891,.13),(.44,.024,.33),LIN,ÉTOFFE,coupe=.009)
+            for i in range(5):m.poutre((-.56,.908,.027+.044*i),(-.23-.031*(i%2),.908,.027+.044*i),.004,MIEL,BOIS)
+            m.taille_douce((.0,.889,.13),(.25,.020,.18),"d7c6a4",ÉTOFFE,coupe=.010)
+            for k in (-1,1):m.poutre((k*.11,.902,.045),(0,.902,.13),.003,NOYER,BOIS)
+            m.boule((0,.909,.13),(.022,.006,.022),ROSE,ÉMAIL,22,10)
+            recipient(m,.44,.878,.055,[(0,.039),(.015,.066),(.11,.077),(.15,.040),(.154,.039),(.151,.027),(.115,.058),(.03,.022),(.02,.006)],"536b63",ÉMAIL,44)
+            m.poutre((.44,1.00,.055),(.32,1.21,.087),.007,NOYER,BOIS)
+            # Curved feather silhouette with a raised rachis and asymmetric vanes.
+            for k in range(6):
+                yy=1.055+k*.027;uu=.414-k*.015
+                m.face([(uu,yy,.066),(uu-.055,yy+.018,.062),(uu-.014,yy+.048,.080)],LIN,ÉTOFFE)
+            m.taille_douce((.34,1.184,-.24),(.22,.023,.16),MIEL,BOIS,coupe=.008)
+            m.boule((.34,1.21,-.24),(.044,.018,.047),OR,LAITON,22,10)
+        else:
+            # Child: open cubby with geometric construction pieces and a little drawing slate.
+            for u in (-.68,.68):
+                m.taille_douce((u,1.035,-.26),(.13,.31,.29),MERISIER,BOIS,coupe=.023)
+            m.taille_douce((0,1.17,-.26),(1.45,.09,.28),NOYER,BOIS,coupe=.026)
+            m.taille_douce((0,1.00,-.39),(1.39,.24,.055),PRUNE,BOIS,coupe=.014)
+            for j,u in enumerate((-.43,-.10,.25,.49)):
+                t=-.24
+                m.taille_douce((u,.933+.028*(j%2),t),(.18,.10+.056*(j%2),.18),MTS[j],BOIS,coupe=.03)
+                m.face([(u-.063,.988+.056*(j%2),t-.058),(u+.06,.988+.056*(j%2),t-.058),(u,.988+.056*(j%2),t+.063)],MTS[(j+1)%4],BOIS)
+            # Slate supported by two hinged feet; original simple drawing, no real text.
+            for u in (-.57,-.19):m.poutre((u,.879,.10),(u,1.055,-.05),.042,NOYER,BOIS)
+            p0=[(-.62,.902,.26),(-.12,.902,.26),(-.12,1.085,-.11),(-.62,1.085,-.11)]
+            p1=[(u,yy+.025,t)for u,yy,t in p0]
+            m.face(p1,NOYER,BOIS);m.face(p0[::-1],MIEL,BOIS)
+            for i in range(4):
+                j=(i+1)%4;m.face([p0[i],p0[j],p1[j],p1[i]],MIEL,BOIS)
+            def card(u,t):return (u, .927+(.26-t)*.183/.37+.003,t)
+            m.face([card(-.58,.22),card(-.16,.22),card(-.16,-.075),card(-.58,-.075)],"a4a39a",ÉTOFFE)
+            m.courbe([card(-.54,.15),card(-.46,.01),card(-.37,.11),card(-.29,-.045),card(-.20,.12)],.006,IV,ÉTOFFE,8)
+            m.poutre((-.06,.889,.18),(.16,.889,.12),.013,NOYER,BOIS)
+            m.taille_douce((.38,.896,.10),(.29,.037,.27),ERABLE,BOIS,coupe=.014)
+            for k in range(4):
+                t=.10+(k%2-.5)*.11;u=.38+(k//2-.5)*.12
+                m.taille_douce((u,.955,t),(.096,.08,.096),MTS[k],BOIS,coupe=.017)
+
+def coffret_personnel(m,x,z,v):
+    # A new intimate box, hinged lid and actual lining/contents, distinct from production stock.
+    with m.repere(x,0,z):
+        w,l=.53,.40
+        m.taille_douce((0,.027,0),(w,.054,l),NOYER,BOIS,coupe=.015)
+        for u in (-w*.45,w*.45):m.taille_douce((u,.116,0),(.049,.17,l-.015),MERISIER,BOIS,coupe=.012)
+        for t in (-l*.44,l*.44):m.taille_douce((0,.115,t),(w-.032,.17,.047),MERISIER,BOIS,coupe=.012)
+        m.taille_douce((0,.069,0),(w-.13,.029,l-.12),PRUNE if v==0 else PETROLE,ÉTOFFE,coupe=.015)
+        for u in (-.17,.17):
+            m.taille_douce((u,.16,-l*.5),(.069,.051,.021),OR,LAITON,coupe=.007)
+            m.fut((u-.033,.189,-l*.5-.006),(u+.033,.189,-l*.5-.006),.011,.011,OR,LAITON,20)
+        ang=72*pi/180;co,si=cos(ang),sin(ang)
+        def p(u,v,d):return u,.19+v*si+d*co,-.186+v*co-d*si
+        pp=[(-w*.5,0),(-w*.5,l),(w*.5,l),(w*.5,0)];a=[p(u,v,-.014)for u,v in pp];b=[p(u,v,.014)for u,v in pp]
+        m.face(a,NOYER,BOIS);m.face(b[::-1],NOYER,BOIS)
+        for i in range(4):
+            j=(i+1)%4;m.face([a[i],a[j],b[j],b[i]],MIEL,BOIS)
+        for k in range(6):
+            for j in range(4):
+                u0=-.22+k*.073;u1=u0+.073;v0=.045+j*.082;v1=v0+.082
+                m.face([p(u0,v0,-.017),p(u0,v1,-.017),p(u1,v1,-.017),p(u1,v0,-.017)],MTS[(k+j+v)%4],BOIS)
+        if v==0:
+            # Pendant and ribbon kept in the lining; a tiny circular wood-inlay medallion.
+            m.fut((-.10,.087,.015),(-.10,.105,.015),.067,.067,OR,LAITON,38)
+            m.fut((-.10,.106,.015),(-.10,.111,.015),.049,.049,MERISIER,BOIS,36)
+            for k in range(5):
+                t=tau*k/5;m.face([(-.10,.113,.015),(-.10+.037*cos(t),.113,.015+.037*sin(t)),(-.10+.020*cos(t+.43),.113,.015+.020*sin(t+.43))],ERABLE,BOIS)
+            m.courbe([(-.16,.098,.035),(-.18,.098,-.035),(-.10,.096,-.071),(.035,.097,-.058),(.12,.096,.018),(.12,.094,.084)],.007,LIN,ÉTOFFE,10)
+            m.taille_douce((.117,.097,.027),(.15,.024,.20),LIN,ÉTOFFE,coupe=.008)
+            m.boule((.117,.113,.027),(.018,.006,.02),ROSE,ÉMAIL,18,8)
+        else:
+            for k in range(3):
+                u=-.13+k*.125
+                m.taille_douce((u,.114,.05),(.083,.059,.095),MTS[k],BOIS,coupe=.026)
+                m.face([(u-.033,.146,.025),(u+.033,.146,.025),(u,.146,.075)],MTS[(k+1)%4],BOIS)
+            m.taille_douce((0,.094,-.08),(.30,.031,.13),LIN,ÉTOFFE,coupe=.012)
+            m.courbe([(-.12,.113,-.08),(0,.121,-.07),(.12,.113,-.08)],.005,PRUNE,ÉTOFFE,8)
+
+def jouet_enfant(m,x,y,z):
+    # Carved rolling rabbit with real turned wheel axles and small upright ears.
+    with m.repere(x,y,z):
+        m.taille_douce((0,.065,0),(.36,.09,.23),ERABLE,BOIS,coupe=.024)
+        for u in (-.112,.112):
+            m.fut((u,.075,-.145),(u,.075,.145),.017,.017,NOYER,BOIS,22)
+            for t in (-.14,.14):
+                m.fut((u,.075,t-.022),(u,.075,t+.022),.059,.059,MERISIER,BOIS,32)
+                m.fut((u,.075,t-.025),(u,.075,t+.025),.018,.018,OR,LAITON,22)
+        m.boule((-.02,.169,0),(.13,.096,.077),ERABLE,BOIS,42,18)
+        m.boule((.095,.206,0),(.07,.071,.061),MIEL,BOIS,36,16)
+        m.boule((-.147,.169,0),(.038,.037,.039),MIEL,BOIS,28,12)
+        for t in (-.030,.030):m.boule((.095,.298,t),(.027,.073,.018),MERISIER,BOIS,28,14)
+        for t in (-.054,.054):m.boule((.125,.221,t),(.012,.012,.007),NOYER,BOIS,20,10)
+        m.boule((.163,.201,0),(.011,.013,.012),ROSE,BOIS,18,8)
+        m.courbe([(.16,.072,.0),(.22,.063,.05),(.29,.035,.16)],.008,PRUNE,ÉTOFFE,10)
+
+def buffet_prive_decor(d,x,z,y,a,v):
+    m=d.lot('SouvenirsPrivesHabites','Mobilier')
+    with m.repere(x,y+1.001,z,a):
+        if v==0:
+            coffret_personnel(m,-.48,-.02,0)
+            # Folded written keepsake and small framed original landscape, not copied images.
+            m.taille_douce((.36,.017,.09),(.43,.033,.28),LIN,ÉTOFFE,coupe=.010)
+            for k in range(4):m.poutre((.19,.038,.0+k*.051),(.52-.024*(k%2),.038,.0+k*.051),.004,NOYER,BOIS)
+            m.boule((.36,.040,.17),(.024,.006,.022),ROSE,ÉMAIL,20,8)
+            m.taille_douce((.43,.197,-.18),(.42,.34,.058),NOYER,BOIS,coupe=.024)
+            m.bloc((.43,.197,-.145),(.34,.26,.014),LIN,ÉTOFFE)
+            for j in range(3):
+                u=.43+(j-1)*.101;m.face([(u-.048,.092,-.136),(u,.278+.014*cos(j),-.136),(u+.049,.092,-.136)],BLEU,ÉTOFFE)
+            m.taille_douce((.43,.030,-.18),(.47,.06,.17),MIEL,BOIS,coupe=.022)
+        elif v==1:
+            jouet_enfant(m,-.40,0,.03)
+            coffret_personnel(m,.39,-.02,1)
+        else:
+            # High storage: useful linen with folded curved faces, open memento box and household jar.
+            for j in range(4):
+                u=-.59+.006*sin(j*1.6);t=.01+.008*cos(j);w=.67-.013*j;l=.49-.013*j
+                m.taille_douce((u,.046+j*.078,t),(w,.085,l),(LIN,"c8b7a4","a7b3a5",PRUNE)[j],ÉTOFFE,coupe=.038)
+                for t0 in (-l*.40,l*.40):
+                    m.courbe([(u-w*.43,.051+j*.078,t+t0),(u,.066+j*.078,t+t0),(u+w*.43,.052+j*.078,t+t0)],.005,LIN,ÉTOFFE,8)
+            coffret_personnel(m,.15,-.02,1)
+            recipient(m,.79,.002,0,[(0,.066),(.021,.101),(.10,.129),(.29,.119),(.32,.107),(.325,.094),(.315,.085),(.11,.106),(.04,.023)],"9b9f88",ÉMAIL,44)
+            m.courbe([(.91,.077,0),(.977,.135,0),(.966,.247,0),(.896,.281,0)],.014,"9b9f88",ÉMAIL,12)
+
+def chevet_personnel(d,x,z,y,a,v):
+    m=d.lot('ChevetsHabitesMemoires','Mobilier');w,l=(.79,.65) if not v else (.73,.62)
+    with place(d,m,x,z,y,w,l,1.30,a):
+        if v==0:
+            for u in (-w*.36,w*.36):
+                for t in (-l*.32,l*.32):m.taille_douce((u,.10,t),(.11,.20,.12),NOYER,BOIS,coupe=.026)
+            m.taille_douce((0,.40,0),(w-.05,.43,l-.06),PETROLE,BOIS,coupe=.036)
+            for j in range(2):
+                yy=.31+j*.18
+                m.taille_douce((0,yy,l*.5),(.63,.14,.037),MIEL,BOIS,coupe=.018)
+                m.poutre((-.084,yy,l*.5+.023),(.084,yy,l*.5+.023),.013,OR,LAITON)
+        else:
+            m.taille_douce((0,.29,0),(w-.06,.56,l-.04),MERISIER,BOIS,coupe=.049)
+            m.taille_douce((0,.31,l*.5),(.60,.33,.041),PRUNE,BOIS,coupe=.024)
+            m.boule((0,.31,l*.5+.032),(.028,.028,.022),OR,LAITON,22,10)
+        m.taille_douce((0,.70,0),(w,.15,l),NOYER,BOIS,coupe=.033)
+        if not v:
+            # Parent bedside: bound personal book and candle, ceramic cup.
+            m.taille_douce((-.16,.798,-.06),(.34,.040,.31),PRUNE,BOIS,coupe=.014)
+            for k in range(4):m.taille_douce((-.16,.824+k*.006,-.06),(.31,.005,.28),LIN,ÉTOFFE,coupe=.002)
+            m.taille_douce((-.16,.855,-.06),(.34,.021,.31),PRUNE,BOIS,coupe=.011)
+            m.courbe([(-.24,.867,-.19),(-.24,.869,.07),(-.21,.86,.12)],.006,OR,ÉTOFFE,8)
+            m.fut((.20,.777,-.11),(.20,.810,-.11),.072,.079,OR,LAITON,30)
+            m.fut((.20,.81,-.11),(.20,1.112,-.11),.039,.035,LIN,ÉTOFFE,26)
+            m.poutre((.20,1.112,-.11),(.20,1.137,-.11),.007,FERNOIR,FER)
+            recipient(m,.16,.780,.19,[(0,.041),(.016,.052),(.11,.066),(.13,.061),(.12,.049),(.03,.033),(.02,.007)],IV,ÉMAIL,32)
+        else:
+            # Child bedside: small memory puzzle and a folded cloth with a visible corner seam.
+            m.taille_douce((-.16,.793,-.08),(.32,.035,.31),LIN,ÉTOFFE,coupe=.015)
+            for k in range(3):
+                m.courbe([(-.29,.818,-.17+k*.08),(-.16,.828,-.17+k*.08),(-.03,.82,-.17+k*.08)],.005,PRUNE,ÉTOFFE,8)
+            m.taille_douce((.17,.798,.12),(.26,.044,.23),ERABLE,BOIS,coupe=.018)
+            for k in range(4):
+                u=.17+(k//2-.5)*.11;t=.12+(k%2-.5)*.095
+                m.taille_douce((u,.854,t),(.093,.069,.083),MTS[k],BOIS,coupe=.018)
+            m.boule((.20,.866,-.14),(.067,.091,.052),MIEL,BOIS,34,16)
+            m.boule((.20,.945,-.14),(.047,.048,.045),ERABLE,BOIS,30,14)
+            for u in (.179,.221):m.boule((u,.952,-.100),(.006,.006,.004),NOYER,BOIS,14,7)
 
 def panneau(d,x,z,y,a,v):
     m=d.lot('CadresPlacagesDivers','Ornement')
@@ -429,8 +611,10 @@ def construire(cle=KEY):
     for c in (-1,1):panneau(d,c*(W/2-.31),-5.0,2.10,pi/2*c,int(c>0))
     tapis(d,0,-2.5,0,2.39,3.04,0);tapis(d,3.55,-4.84,0,1.90,1.72,1)
     # Family chambers: parents' chest and children's letter desk, landing bench and private linen.
-    lit(d,-6.25,-2.15,H,pi,0);buffet(d,-4.36,-.96,H,pi,1.76,1);lit(d,6.35,-2.10,H,pi,1);table_lecture(d,8.0,-3.44,H,pi/2)
-    buffet(d,4.35,-.96,H,pi,1.58,0);banc(d,0,-.96,H,pi,2.26,1);buffet(d,-8.12,-6.16,H,-pi/2,2.08,2);table_lecture(d,5.63,-6.02,H,0);banc(d,8.0,-5.70,H,pi/2,1.65,0)
+    lit(d,-6.25,-2.15,H,pi,0);buffet(d,-4.36,-.96,H,pi,1.76,1);lit(d,6.35,-2.10,H,pi,1);table_lecture(d,8.0,-3.44,H,pi/2,0)
+    buffet(d,4.35,-.96,H,pi,1.58,0);banc(d,0,-.96,H,pi,2.26,1);buffet(d,-8.12,-6.16,H,-pi/2,2.08,2);table_lecture(d,5.63,-6.02,H,0,1);banc(d,8.0,-5.70,H,pi/2,1.65,0)
+    buffet_prive_decor(d,-4.36,-.96,H,pi,0);buffet_prive_decor(d,4.35,-.96,H,pi,1);buffet_prive_decor(d,-8.12,-6.16,H,-pi/2,2)
+    chevet_personnel(d,-6.22,-3.76,H,0,0);chevet_personnel(d,6.20,-3.76,H,0,1)
     for i in (-1,1):panneau(d,i*2.09,-.30,H+1.91,pi,i+1);panneau(d,i*W/4,-D+.33,H+1.90,0,int(i>0))
     for c in (-1,1):panneau(d,c*(W/2-.31),-5.00,H+1.86,pi/2*c,int(c>0))
     tapis(d,0,-2.13,H,2.14,2.22,1);tapis(d,0,-6.40,H,2.91,1.38,0)
@@ -438,7 +622,7 @@ def construire(cle=KEY):
     stations=[('Entrée',0,-2.05,0),('Établi',-3.20,-3.15,0),('Collection ouest',-7.30,-2.04,0),('Placages',-6.82,-4.00,0),('Réserve',-6.75,-6.32,0),('Repas',3.99,-3.10,0),('Collection est',7.42,-2.24,0),('Buffet privé',6.82,-5.25,0),('Pied volée',-6.18,ZA,0),('Palier',6.08,ZA,H),('Galerie haute',6.08,-7.17,H),('Lettre',5.63,-4.83,H),('Parents',-4.62,-2.15,H),('Enfant',4.85,-2.10,H),('Secrétaire',7.05,-3.57,H),('Réserve haute',-6.82,-6.16,H)]
     for n,x,z,y in stations:d.repere(n,x,z,y)
     vues=[('entree',(0,1.67,-2.05),(-4.87,1.28,-3.15),74),('etabli',(-3.20,1.67,-3.15),(-4.87,1.28,-3.15),74),('collection-ouest',(-7.30,1.67,-2.04),(-7.42,1.20,-1.0),73),('placages',(-6.82,1.67,-4.0),(-8.19,1.0,-3.58),72),('reserve',(-6.75,1.67,-6.32),(-8.0,.96,-6.32),72),('repas',(3.99,1.67,-3.10),(5.75,.97,-3.10),74),('collection-est',(7.42,1.67,-2.24),(7.42,1.20,-1.0),73),('buffet',(6.82,1.67,-5.25),(8.05,1.1,-5.25),73),('montee',(-6.18,1.67,ZA),(0,2.00,ZA),72),('galerie',(6.08,H+1.67,-7.17),(0,H+1.12,-3.2),74),('parents',(-4.62,H+1.67,-2.15),(-6.25,H+.90,-2.15),73),('enfant',(4.85,H+1.67,-2.1),(6.35,H+.90,-2.10),73),('secretaire',(7.05,H+1.67,-3.57),(8.0,H+1.03,-3.44),73),('lettre',(5.63,H+1.67,-4.83),(5.63,H+1.03,-6.02),73),('reserve-haute',(-6.82,H+1.67,-6.16),(-8.12,H+.9,-6.16),72),('sortie',(0,1.67,-4.5),(0,1.30,-.10),73),
-        ('detail-coffret-ouvert',(-3.20,1.67,-3.15),(-4.69,1.19,-4.14),45),('detail-presse',(-3.20,1.67,-3.15),(-5.10,1.21,-2.94),46),('detail-placage',(-3.20,1.67,-3.15),(-4.56,1.065,-2.67),46),('detail-coffrets-intarsia',(-7.30,1.67,-2.04),(-7.42,1.05,-1.0),43),('detail-rayon-bois',(-6.82,1.67,-4.0),(-8.19,.90,-3.58),45),('detail-repas',(3.99,1.67,-3.10),(5.75,.93,-3.10),47),('detail-lit',(-4.62,H+1.67,-2.15),(-6.25,H+.82,-2.15),48),('detail-lettre',(7.05,H+1.67,-3.57),(7.73,H+.93,-3.07),44)]
+        ('detail-coffret-ouvert',(-3.20,1.67,-3.15),(-4.69,1.19,-4.14),45),('detail-presse',(-3.20,1.67,-3.15),(-5.10,1.21,-2.94),46),('detail-placage',(-3.20,1.67,-3.15),(-4.56,1.065,-2.67),46),('detail-coffrets-intarsia',(-7.30,1.67,-2.04),(-7.42,1.05,-1.0),43),('detail-rayon-bois',(-6.82,1.67,-4.0),(-8.19,.90,-3.58),45),('detail-repas',(3.99,1.67,-3.10),(5.75,.93,-3.10),47),('detail-lit',(-4.62,H+1.67,-2.15),(-6.25,H+.82,-2.15),48),('detail-lettre',(7.05,H+1.67,-3.57),(7.73,H+.93,-3.07),44),('detail-secret-parent',(5.63,H+1.67,-4.83),(5.63,H+1.02,-6.02),45),('detail-reserve-haute',(-6.82,H+1.67,-6.16),(-7.93,H+1.15,-6.16),45),('detail-chevet-parents',(-5.08,H+1.67,-3.76),(-6.22,H+.91,-3.76),46),('detail-chevet-enfant',(4.85,H+1.67,-3.76),(6.20,H+.89,-3.76),46)]
     for n,e,t,f in vues:d.vue(n,e,t,f)
     d.plan['parcours']=[[0,-2.05],[-3.20,-3.15],[-3.20,-5.12],[-6.82,-5.12],[-6.82,-4],[-6.82,-2.04],[-7.30,-2.04],[-6.82,-2.04],[-6.82,-6.32],[-6.75,-6.32],[-6.18,-7.15],[-6.18,ZA],[A,ZA,0],[B,ZA,H],[6.08,ZA,H],[6.08,-7.17,H],[4.32,-7.17,H],[4.32,-4.83,H],[5.63,-4.83,H],[4.85,-4.83,H],[4.85,-2.10,H],[4.85,-4.83,H],[7.05,-4.83,H],[7.05,-3.57,H],[7.05,-4.83,H],[4.85,-4.83,H],[4.85,-2.1,H],[0,-2.15,H],[-4.62,-2.15,H],[0,-2.15,H],[0,-6.16,H],[-6.82,-6.16,H],[0,-6.16,H],[4.32,-7.17,H],[6.08,-7.17,H],[6.08,ZA,H],[B,ZA,H],[A,ZA,0],[-6.18,ZA],[-6.18,-7.15],[0,-7.15],[6.82,-7.15],[6.82,-5.25],[6.82,-6.15],[3.99,-6.15],[3.99,-3.10],[3.99,-5.25],[7.34,-5.25],[7.34,-2.24],[7.42,-2.24],[7.34,-2.24],[7.34,-5.25],[3.99,-5.25],[0,-5.25],[0,-2.05]]
     return d
