@@ -194,3 +194,5 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 **V5, p.105–112 (31 décembre).** Sept pages textuelles et une planche (112/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-105112) ; Algade, Collinia et colisée, planche Heathcliff non archivée. **804 PDF locales distinctes (322 F1+330 F2+112 V5+40 F9),16 112 éléments ODT.** Suite V5 p.113–120 et F9 p.41–48.
 
 **F9, p.41–48 (31 décembre).** Huit pages textuelles,48/376 ; [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4148), Underworld exclusivement. **812 PDF locales distinctes (322 F1+330 F2+112 V5+48 F9),16 112 éléments ODT.** Suite F9 p.49–56, V5 p.113–120.
+
+**V5, p.113–120 (31 décembre).** Sept pages textuelles et une planche (120/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-113120), Algade et porte ouest Grandum, souvenir non localisé. **820 PDF locales distinctes (322 F1+330 F2+120 V5+48 F9),16 112 éléments ODT.** Suite V5 p.121–128, F9 p.49–56.

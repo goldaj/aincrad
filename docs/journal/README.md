@@ -2539,3 +2539,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Romans** — [F9 p.41–48](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-4148), 48/376 : approche d'une grotte de l'Underworld, source de la Ruhr, aucune donnée attribuée à Aincrad initial. **812 PDF locales,16 112 ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
 
 - **31 décembre 2026 · Jeux** — [IC2S1/2](../sources/integral-factor-plans.md#deux-prairies-et-le-repère-du-forgeron-au-2ᵉ) : sept captures examinées, anciennes feuilles des prairies à cavités et sèche, repère de forgeron près du transfert. Vue directe dans fiche 002, variante IF distincte. **2408 sources /2224 URL.** Aucun modèle 3D, tracé, cote, note, choix ou média modifié.
+
+- **31 décembre 2026 · Annexes** — [V5 p.113–120](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-113120),120/204 : étage et sièges d'Algade, rendez-vous porte ouest de Grandum non durée de trajet ; planche sans décor utile. **820 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
