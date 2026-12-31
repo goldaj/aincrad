@@ -909,6 +909,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-du-rucher-de-cire-e00042--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "81cb75fac7e7353737357ce0a6802cf807df3ec7bf86f0a5a1107d4112887078"
+    },
+    "E00044": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00044.glb": "0a30c2fcc236bcd2e065bb86d7cfbb21f2940a0dc38bf3e0a43234d780cae9ab"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-oiseaux-de-cuivre-e00044--contrôle-final-du-1-janvier-2027",
+      "plan_sha256": "af6fd0405708bc0952b6444f9334f382d3e49771a34ddfc88d30186682fd4acd"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

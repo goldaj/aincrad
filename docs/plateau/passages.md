@@ -1500,3 +1500,7 @@ Adresse originale 100041, intérieur non canonique, carte indépendante, accès 
 ### Logis du rucher de cire (E00042) — 31 décembre 2026
 
 Adresse originale 100042, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00042.md) et [recette finale](essais.md#logis-du-rucher-de-cire-e00042--contrôle-final-du-31-décembre-2026).
+
+### Atelier des oiseaux de cuivre (E00044) — 1 janvier 2027
+
+Adresse originale 100044, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00044.md) et [recette finale](essais.md#atelier-des-oiseaux-de-cuivre-e00044--contrôle-final-du-1-janvier-2027).

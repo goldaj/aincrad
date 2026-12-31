@@ -3656,3 +3656,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Le logis du rucher de cire conserve ses trois niveaux, deux chambres et les espaces de repas, de préparation, de stockage et de vente de la cire et du miel. Les 28 vues de jour et 28 du soir ont été relues : mobilier différencié, bancs, ruches, étagères et cuve restent lisibles. La correction V5 des rideaux est visible à la montée ; la géométrie exacte Blender 4.5.17 établit zéro intersection avec les appuis et 30,098 mm de marge. Les trois plans et les commandes E apparaissent correctement. Aucun jugement de finition AAA ; contrôle selon le périmètre historique du candidat déjà commencé avant le relèvement du standard.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `c4d13cc7e06f48529705078aa43bd68c0a85cce77154457a124616403313ecd9`, plan QA `b82606408a4f160f99b253463b0a1029ad25b74675a151f5db50a2210867696d`, revue indépendante `55c44188c03b0ce81a6b009a7aea5c2925c455d6d28eca40baf3c7a9e559cef5`. Reçu de régression prospectif `2d010ab5d5a9a6987b882401926f2691090680b694fe8727831a4216465f457a`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Atelier des oiseaux de cuivre E00044 — contrôle final du 1 janvier 2027
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `757d1058981a7848d051a4427e1e229685e6c5a9`. [Fiche](../atelier/001/e00044.md). GLB `0a30c2fcc236bcd2e065bb86d7cfbb21f2940a0dc38bf3e0a43234d780cae9ab`, plan canonique `af6fd0405708bc0952b6444f9334f382d3e49771a34ddfc88d30186682fd4acd`. Recette isolée : 483/483 contrôles, 46 nouvelles vues, 168.90 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 63/63, 0 vues | `e6826951de02804cbe118ee67e74cc016e2c0a00826ed8658f4c9bc4e919412f` |
+| marche | 122/122, 0 vues | `8bb77481f3a5311936cbb8b30fac678aa08f78335ea010c31759e774cfb3f9fd` |
+| jour | 149/149, 23 vues | `8ffe02e795a84b4f9426c67647143ac5fd6e6e32d7734aaff911dbbf2e336c1e` |
+| soir | 149/149, 23 vues | `fa08f2b029363a5e34d94c53e2f1a5f010e09168d3455e5259b8d1e4b34471a6` |
+| Régression E00042 | 256/256 | `bdb17947139a5d6f1f63dd8b38d3a437112fa57f51e95617bffd7ec27f44c27f` |
+
+Atelier des oiseaux de cuivre : automates, engrenages et maquettes. Les cinq rideaux ont été dégagés des appuis (+30,098 mm, 1 484 croisements stricts éliminés) ; la barre et les pans de la baie centrale F1C dégagent la solive (+10,541 mm, 576 croisements de l'assemblage vers zéro). Les attaches historiques restent en place, pas de prétention à l'absence globale de croisements. Les deux niveaux, les décors, le plan et les interfaces existants sont préservés. Avis artistique indépendant favorable à cette norme historique, régression E42 réussie.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `529b9a046d167ea771de44629197d9be6c2c4ef20c7e77adff1d7b6151ccd74b`, plan QA `ead2a2b8bad6ade3edee2b65c3141e0596203d06426cac6b948dbedf3ba677b6`, revue indépendante `8db3f568d29e11c7a4fda344109130a2e3fa163c640a31428955a2a0c0c48c69`. Reçu de régression prospectif `8b20a525a83142b6ff78567cda69ed7323ac4da4230af27e5961e6e3244184dd`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
