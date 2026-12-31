@@ -1494,10 +1494,18 @@
           "pin": "e4a3ed97d7ca918d7325081bafb9ca3f5e004968",
           "reason": "V2 cap cibl\u00e9 joint 58mm, 44/44 centre; plan et Appuis exacts, contre-revue CPU favorable, QA native requise",
           "utc_ns": 1798736855085546400
+        },
+        {
+          "nonce": "1fe6ff34e6614005beaba9fa90946a53",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "e9b543f3f82febd2baed534407feff29563e3108",
+          "reason": "V3 assistance directe, couture double lit corrigee, mesures et revue CPU independante favorables; recette native requise",
+          "utc_ns": 1798738518043624300
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "e4a3ed97d7ca918d7325081bafb9ca3f5e004968",
+      "pin": "e9b543f3f82febd2baed534407feff29563e3108",
       "status": "candidate"
     },
     "e00197": {
