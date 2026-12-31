@@ -535,10 +535,18 @@
           "refs_sha256": "f0a7ac23080f54335e809582a7a2762265c1943fc62f5f84e635adbe176bf201",
           "source_ref": "refs/heads/dot/interieurs001-residentiel-09",
           "utc_ns": 1798743698264417300
+        },
+        {
+          "nonce": "ed95a3b370ba477fbf30d0b6975c1b9e",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "ad96e1219b9ef449c147dbe5c22db8a6e4ca8255",
+          "reason": "E37 historical pre-cutoff V2: 52 perimeter rays closed, 35 lamp caps and 50 decor mount samples attached; 22/27 exact mesh payload, 191 intentional ROI crossings and zero unexplained, 29 feet/stations clean, route preserved; 8 matched blind CPU pairs favorable independent, native required.",
+          "utc_ns": 1798744572318335200
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
+      "pin": "ad96e1219b9ef449c147dbe5c22db8a6e4ca8255",
       "status": "candidate"
     },
     "e00040": {
