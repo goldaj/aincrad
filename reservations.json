@@ -2615,11 +2615,19 @@
           "pin": "0946449da3981c554b948a7ca5e5ec56dc9a1150",
           "reason": "V9 prevention cibl\u00e9e support lit/banc, assemblages repas/chevet et portions, 29/33 lots exacts et plan identique, CPU independant favorable, QA native requise",
           "utc_ns": 1798743655458872500
+        },
+        {
+          "nonce": "b11e3e8f8ae44b8fad4caa9f26d33268",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "cf05a5ad3453a7baad2e090da2258d1649618a80",
+          "reason": "V9 published, four exact asset blobs, native 993/993 80 captures 404.04m and independent favorable review",
+          "utc_ns": 1798745697777722200
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "0946449da3981c554b948a7ca5e5ec56dc9a1150",
-      "status": "candidate"
+      "pin": "cf05a5ad3453a7baad2e090da2258d1649618a80",
+      "status": "merged"
     },
     "l0001": {
       "history": [
