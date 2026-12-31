@@ -83,11 +83,11 @@
     }
   },
   "optional_only_seconds": {
-    "coplanar": 1.2725176999811083,
-    "view-feet": 0.2681661999085918
+    "coplanar": 1.1331631999928504,
+    "view-feet": 0.2490059999981895
   },
-  "optional_orchestrator_sha256": "01e0dab9e4a4dc12f9c0d892b467cedcf9a64c532fe6be6a9548a24daf7ff4fa",
-  "optional_receipt_sha256": "1ffee83cb6e6a19abaf04cb7587719e78eda79ec9b6cb3435964039e42c5fa5c",
+  "optional_orchestrator_sha256": "a0a067983b4ba5d38bfbed5af14c5f416561d83ac50a6f0b637e7dacb2f26e6a",
+  "optional_receipt_sha256": "10558ba4112b0f2c47fd25e6442bb9b30e56184c50acf9b8002d37da4740f95d",
   "optional_report_sha256": {
     "coplanar.json": "d5deec16cae2de269ffc755e8a9921331fed9df1a043d2b269907bcce74c71b0",
     "coplanar.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -154,6 +154,7 @@
       "warnings": {}
     }
   },
+  "previous_optional_receipt_sha256": "1ffee83cb6e6a19abaf04cb7587719e78eda79ec9b6cb3435964039e42c5fa5c",
   "publication_allowed": false,
   "same_report_sha256": {
     "analytic.json": "6d96ea20e4b28ac1bdd1454c15652f24f699ce6d888f530d6acea0b796005e91",
@@ -175,7 +176,7 @@
     "shapes.json": "8b858ecf49515b3e4d9eaab8fddb689876996bca7b9876c355ef738af73418cd"
   },
   "schema": "aincrad.prevol-recette-optional-evidence/1",
-  "scope": "One real candidate, Windows Python CPU only; no Blender/reexport, GPU/native QA, no acceptance. Times local; no new native gate. Unit and synthetic CLI 13/13 on pinned toolkit.",
+  "scope": "One real candidate, Windows Python CPU only; no Blender/reexport, GPU/native QA, no acceptance. Times local; no new native gate. Unit and synthetic CLI 14/14 on pinned toolkit, including dependency changed before/during optional diagnostic.",
   "toolkit_commit": "ea3430b1846ec977cd40ea4dd2a68f56dcd08ba6",
   "tools": {
     "camera_diagnostic.py": "e07f14b0e8223192f9e17c05f65953d59cb1a3af6e5dd19e78ef9a078747310c",
@@ -184,7 +185,7 @@
     "interior_audit.py": "fcadda5d11bdcaa3b1d654b7aaf9d849d1c18c5aca0ae1d76ab94a1ae8a72255",
     "mesh_intersections.py": "421c8aa27a1321990a167e187c3888eef8074ac811bb7e73e632c9a3a9e5a05b",
     "mesh_support_gap.py": "cf1192c276b81f398d0c9e2be121637a701a5320c15269da18060ff058d4c163",
-    "orchestrator": "01e0dab9e4a4dc12f9c0d892b467cedcf9a64c532fe6be6a9548a24daf7ff4fa",
+    "orchestrator": "a0a067983b4ba5d38bfbed5af14c5f416561d83ac50a6f0b637e7dacb2f26e6a",
     "posed_audit": "e2a7d150cd50f920d0d74927fca43fd47446fa28dbc35249d78ecea4ddabdd91",
     "scene_assets.py": "9e21957c74ae06e58831b0ff25cf933305aecc93120066c8550d2e846c8b025f",
     "view_feet_diagnostic.py": "aa8bebb1fa436b24b398b35afe5ef65981c525e9ffc04ed7dff56f24f17a2944"

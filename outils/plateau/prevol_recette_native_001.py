@@ -396,7 +396,7 @@ def optional_advisories(a,tool,p,glb,files,asset_sha,out,tools,states,runlog):
     names=getattr(a,"coplanar_mesh",None) or []
     jobs=[]
     if getattr(a,"foot_diagnostic",False):
-        jobs.append(("view-feet",("view_feet_diagnostic.py","mesh_support_gap.py")))
+        jobs.append(("view-feet",("view_feet_diagnostic.py","mesh_support_gap.py","capsule_route.py")))
     if names:jobs.append(("coplanar",("coplanar_axis_probe.py",)))
     for kind,dependencies in jobs:
         state={"flagged":None,"advisory_only":True,"status":"not_run"}

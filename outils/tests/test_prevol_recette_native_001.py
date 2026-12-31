@@ -154,6 +154,36 @@ class OptionalAdvisory(unittest.TestCase):
                 self.assertEqual(states[name]['status'],'unavailable');self.assertIsNone(states[name]['flagged'])
             self.assertEqual(states['existing'],{'flagged':False});self.assertEqual(commands,{})
 
+    def test_dependency_changes_before_and_during_optional(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as t:
+            out=Path(t);tool=out/'tool';tool.mkdir()
+            names=['view_feet_diagnostic.py','mesh_support_gap.py','capsule_route.py','scene_assets.py','mesh_intersections.py','interior_audit.py']
+            for name in names:(tool/name).write_text('pass\n')
+            tools={'capsule_route.py':pre.sha(tool/'capsule_route.py')}
+            args=SimpleNamespace(foot_diagnostic=True,coplanar_mesh=None)
+            p={'series':{},'vues':{'eye':[0,1.67,0,1,1,0,60,0]}}
+            glb=SimpleNamespace(document=self.make_doc())
+            (tool/'capsule_route.py').write_text('changed\n')
+            states={};commands={}
+            with patch.object(pre,'run_tool') as run:
+                pre.optional_advisories(args,tool,p,glb,{'glb':out/'unused.glb'},'abc',out,tools,states,commands)
+                run.assert_not_called()
+            self.assertEqual(states['view-feet']['status'],'unavailable')
+            self.assertIn('changed before',states['view-feet']['reason'])
+            self.assertIsNone(states['view-feet']['flagged'])
+            tools={'capsule_route.py':pre.sha(tool/'capsule_route.py')}
+            def mutate(*a,**kw):
+                (tool/'capsule_route.py').write_text('changed after\n');return {'returncode':0}
+            states={};commands={}
+            with patch.object(pre,'run_tool',side_effect=mutate):
+                pre.optional_advisories(args,tool,p,glb,{'glb':out/'unused.glb'},'abc',out,tools,states,commands)
+            self.assertEqual(states['view-feet']['status'],'unavailable')
+            self.assertIn('changed during',states['view-feet']['reason'])
+            self.assertIsNone(states['view-feet']['flagged'])
+            self.assertNotIn('warning_count',states['view-feet'])
+
     def test_actual_toolkit_cli_optional(self):
         # Optional integration fixture, explicit dependency snapshot only.
         import os,struct

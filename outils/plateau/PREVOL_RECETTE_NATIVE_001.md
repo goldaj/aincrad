@@ -124,7 +124,7 @@ coplanar axe PR38 et view-feet. Exemple (en plus de la commande de prévol) :
   du plan restent distincts et ne sont **pas** analysés entre eux par le
   probe coplanaire intra-lot. Le reçu contrôle précisément le SHA de l'asset
   et du contrat/sélection, le schéma, la couverture et les compteurs, enregistre
-  les versions et SHA des dépendances, les fichiers et les temps. Un diagnostic
+  les versions et SHA des dépendances, les fichiers et les temps. Les dépendances indirectes (dont capsule_route pour les pieds) sont vérifiées avant et après le processus ; une modification concurrente rend le diagnostic unavailable. Un diagnostic
   demandé mais non exécuté ou échoué est **unavailable** avec raison, distinct
   d'un résultat **completed** avec zéro avertissement. La console imprime
   aussi l'état des options demandées. Aucun de ces compteurs ne se convertit
@@ -148,6 +148,6 @@ SHA identiques, quatre empreintes d'entrée identiques, puis 31 vues pieds
 sans avertissement et six maillages coplanaires sélectionnés avec zéro paire
 same-facing. Cela ne signifie pas zéro paire de contact opposé, ni absence
 générale de z-fighting. Somme des processus externes baseline 87,21 s,
-surcoût options réel local .268 s + 1.273 s (ne pas extrapoler à 19 745
-maisons). Les 13 tests passent avec la dépendance explicite, dont appel CLI
+surcoût options réel local 0.249 s + 1.133 s (ne pas extrapoler à 19 745
+maisons). Les 14 tests passent avec la dépendance explicite, dont appel CLI
 synthétique positif et avertissements non transformés en gate.
