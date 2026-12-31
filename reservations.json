@@ -417,10 +417,18 @@
           "pin": "f5af4533944d6e477ed024ceb19ea8cf5021e321",
           "reason": "V2 correction cibl\u00e9e appuis jouets et couronnement, 36 props, 6 points roue/patin et 396 rayons ind\u00e9pendants; revue CPU favorable, native requise.",
           "utc_ns": 1798744416235482400
+        },
+        {
+          "nonce": "37404d291ed243beb383e14da70677b1",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "fa324f4f231c3fff4aa6acc00d0df4a6276fda82",
+          "reason": "V3b historique apres refus physique natif V2: raccord cheval et quatre toits, 27/29 lots et plan exacts, double preuve independante favorable 4/4 A/B labels aveugles, native obligatoire",
+          "utc_ns": 1798747506124540800
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "f5af4533944d6e477ed024ceb19ea8cf5021e321",
+      "pin": "fa324f4f231c3fff4aa6acc00d0df4a6276fda82",
       "status": "candidate"
     },
     "e00031": {
