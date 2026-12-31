@@ -2596,3 +2596,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans et annexes** — [F9 p.81–88](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8188) (88/376), Rulid Underworld, illustration non retenue ; [V5 p.153–160](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-153160) (160/204), contrôle talus et banc 022, D293 conservée. **Jalon 900 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+- **31 décembre 2026 · Animation** — [AJ04 13:13–13:59](../visuel/04.md#contre-lecture-de-la-prairie-basse--31-décembre-2026), 24 instants, 19 nouveaux, [AJ04 13:37 · vue basse de la prairie fleurie](https://github.com/goldaj/aincrad-visual-references/blob/9f424cb0bf766098fa7979ffe7ba632f3717b9f4/etages/047/anime/AJ04-0817000-floria-massifs-au-niveau-des-fleurs.jpg) liée dans fiche 047, une image privée supplémentaire vérifiée. **4 723 examens locaux (3 441 réguliers+1 282 ciblés),352 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
