@@ -1,0 +1,124 @@
+{
+  "art_qa": false,
+  "covered_supplement": 1,
+  "covered_wave": 4,
+  "generation_toolkit_pin": "817e076633d78a16231f258a8daaad2108c82e45",
+  "modules": {
+    "outils/plateau/batch_shared/maison-residentielle/foyers_batch_v3.py": {
+      "bytes": 4637,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "e28f782e5effd76f04149052591c7f39bb9e0df57f7cdf6118a50d6ccaea0d3b",
+      "stock_path": "stock/interieurs001/source-dependencies/e28f782e5effd76f04149052591c7f39bb9e0df57f7cdf6118a50d6ccaea0d3b/foyers_batch_v3.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_batch_v4.py": {
+      "bytes": 4005,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "128d83fb9c8601a1cd76d12b4a97cab1e71a1ff7923ecc6e0d02cca2b753c477",
+      "stock_path": "stock/interieurs001/source-dependencies/128d83fb9c8601a1cd76d12b4a97cab1e71a1ff7923ecc6e0d02cca2b753c477/foyers_batch_v4.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_batch_v4_retry.py": {
+      "bytes": 372,
+      "new_content": true,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "82cb6def6c8b9e541ff26a726b993133711995f6636af082d9d0fc64a0b05435",
+      "stock_path": "stock/interieurs001/source-dependencies/82cb6def6c8b9e541ff26a726b993133711995f6636af082d9d0fc64a0b05435/foyers_batch_v4_retry.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_batch_v5.py": {
+      "bytes": 5103,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "b45873c32580f3a1d3be2eacfa4d91f477b54cd3d1015fdf6f6786f745c5e03a",
+      "stock_path": "stock/interieurs001/source-dependencies/b45873c32580f3a1d3be2eacfa4d91f477b54cd3d1015fdf6f6786f745c5e03a/foyers_batch_v5.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_layout_v3.py": {
+      "bytes": 9072,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "5e98d1e8ac91edecc7f361b25b2adb94715d399ad246cee264cd1fccf891ebff",
+      "stock_path": "stock/interieurs001/source-dependencies/5e98d1e8ac91edecc7f361b25b2adb94715d399ad246cee264cd1fccf891ebff/foyers_layout_v3.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_layout_v5.py": {
+      "bytes": 9988,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "a0046e47236efe8eff644a9190e979aa3cd1f09ddc44cbcc138c340b4f49dbf3",
+      "stock_path": "stock/interieurs001/source-dependencies/a0046e47236efe8eff644a9190e979aa3cd1f09ddc44cbcc138c340b4f49dbf3/foyers_layout_v5.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles.py": {
+      "bytes": 16783,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "20adbd073b3fa24d0aaee63390fd4f0a5d42069e9c5b951a4ab4adfa1a4597e6",
+      "stock_path": "stock/interieurs001/source-dependencies/20adbd073b3fa24d0aaee63390fd4f0a5d42069e9c5b951a4ab4adfa1a4597e6/foyers_roles.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles_v2.py": {
+      "bytes": 16797,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "5bbbaf83198a8b558156116f5789cb8f9172f4cff47a878dba5a37dcec67b3cf",
+      "stock_path": "stock/interieurs001/source-dependencies/5bbbaf83198a8b558156116f5789cb8f9172f4cff47a878dba5a37dcec67b3cf/foyers_roles_v2.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles_v3.py": {
+      "bytes": 15613,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "4b31876cd2bd0d82030c9407943798c909dbe4be539cb12b117c9951766a9f0d",
+      "stock_path": "stock/interieurs001/source-dependencies/4b31876cd2bd0d82030c9407943798c909dbe4be539cb12b117c9951766a9f0d/foyers_roles_v3.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles_v4.py": {
+      "bytes": 14579,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "d7c562a577a5c402ca999a6a9efdf82bbf357f9114df193bcf997e00be0de231",
+      "stock_path": "stock/interieurs001/source-dependencies/d7c562a577a5c402ca999a6a9efdf82bbf357f9114df193bcf997e00be0de231/foyers_roles_v4.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles_v5.py": {
+      "bytes": 13700,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "2860d53c0c719b0a1e642383a0887953d415d38ad29552f6c7f3c70da810a475",
+      "stock_path": "stock/interieurs001/source-dependencies/2860d53c0c719b0a1e642383a0887953d415d38ad29552f6c7f3c70da810a475/foyers_roles_v5.py"
+    },
+    "outils/plateau/interieurs_001_batch_tronc.py": {
+      "bytes": 16800,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "7aa00fb1183f1fb244d5984f948d119c0794eab96c05f5f1004fce5d6c3115ea"
+      ],
+      "sha256": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded",
+      "stock_path": "stock/interieurs001/source-dependencies/f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded/interieurs_001_batch_tronc.py"
+    }
+  },
+  "native_qa": false,
+  "new_module_count": 1,
+  "preservation_only": true,
+  "previous_index_sha256": "c407c9ec86b67e95b50832a015bc88a245748092451c7241841f4d2ca7eb2463",
+  "previous_module_count": 62,
+  "publication_autorisee": false,
+  "schema": "aincrad.authored-stock-source-dependencies-supplement/1",
+  "unique_module_count_total": 63
+}
