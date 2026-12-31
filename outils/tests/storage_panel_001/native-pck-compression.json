@@ -1,0 +1,19 @@
+{
+  "bytes": 31286340,
+  "sha256": "3de5a2d0507363b7c7400538bb39dc223cb5ae9c51aa003a7f751d4816c0ff40",
+  "rows": 12,
+  "codecs": {
+    "zstd9": {
+      "bytes": 26649814,
+      "compress_s": 0.9144950239997343,
+      "decode_s": 0.14021588000014162,
+      "sha_verified": true
+    },
+    "xz6": {
+      "bytes": 24510028,
+      "compress_s": 12.011247918999288,
+      "decode_s": 1.052882330999637,
+      "sha_verified": true
+    }
+  }
+}

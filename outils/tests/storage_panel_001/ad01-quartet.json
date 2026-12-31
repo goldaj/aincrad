@@ -1,0 +1,64 @@
+{
+  "raw-xz": {
+    "index_sha256": "39470a596dc262c0ae5597f4ac2b0686764213bad813366f0634762625b90a05",
+    "package_sha256": "8f8115288f091aa03e6237aa42ba434a02a7bf7f7f0c848e5c9b4db06a4d5f9a",
+    "package_bytes": 1542736,
+    "count": 4,
+    "synthetic_entries": 0,
+    "header_bytes": 2500,
+    "pack_s": 8.45842970600006,
+    "e404_cold": {
+      "cle": "e00404",
+      "status": "installed",
+      "seconds": 0.060509549000016705,
+      "archive_bytes_read": 119160,
+      "air_bytes": 186629,
+      "sha256": "108be64cf5c6a5cc27b3d8862f9fcc3d2053f9d03806b00c7c393c0e2917d8f3"
+    },
+    "e404_warm": {
+      "cle": "e00404",
+      "status": "hit",
+      "seconds": 0.00013129399940225994,
+      "archive_bytes_read": 0,
+      "air_bytes": 186629,
+      "sha256": "108be64cf5c6a5cc27b3d8862f9fcc3d2053f9d03806b00c7c393c0e2917d8f3"
+    },
+    "per_house_frame_bytes": {
+      "e00003": 274292,
+      "e00004": 844328,
+      "e00016": 302456,
+      "e00404": 119160
+    }
+  },
+  "outer-xz": {
+    "index_sha256": "847a626940b073d82f209b77640b75cdfa4796927a060a4e2abb3f5528f4c376",
+    "package_sha256": "6a3f7afe3f5ff5ef5710999abd56aaf018bff04d78184cca6d138a3dcdfebc0f",
+    "package_bytes": 2756745,
+    "count": 4,
+    "synthetic_entries": 0,
+    "header_bytes": 2497,
+    "pack_s": 0.5169896259994857,
+    "e404_cold": {
+      "cle": "e00404",
+      "status": "installed",
+      "seconds": 0.008208139000089432,
+      "archive_bytes_read": 172088,
+      "air_bytes": 186629,
+      "sha256": "108be64cf5c6a5cc27b3d8862f9fcc3d2053f9d03806b00c7c393c0e2917d8f3"
+    },
+    "e404_warm": {
+      "cle": "e00404",
+      "status": "hit",
+      "seconds": 0.00013685400062968256,
+      "archive_bytes_read": 0,
+      "air_bytes": 186629,
+      "sha256": "108be64cf5c6a5cc27b3d8862f9fcc3d2053f9d03806b00c7c393c0e2917d8f3"
+    },
+    "per_house_frame_bytes": {
+      "e00003": 741704,
+      "e00004": 1256824,
+      "e00016": 583632,
+      "e00404": 172088
+    }
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "codec_versions": {
+    "zstandard": "0.25.0",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+  },
+  "rows": [
+    {
+      "key": "e00101",
+      "sha256": "f62e59f7c2387432e0ad724be4cac42130797c7384f047b2e89f276fb2906694",
+      "bytes": 11388700,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1520422,
+          "ratio": 0.13350268248351435,
+          "encode_s": 0.1465913839992936,
+          "decode_median_ms": 41.03042800034018,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 1293588,
+          "ratio": 0.11358522043780238,
+          "encode_s": 0.08532307899986336,
+          "decode_median_ms": 6.684613999823341,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 714140,
+          "ratio": 0.06270601561196625,
+          "encode_s": 1.2271949470004984,
+          "decode_median_ms": 37.436071000229276,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00142",
+      "sha256": "dfebb65f6daa4871c607bbb9b9361d1d69b2e04588329017f4508e89271d0b4b",
+      "bytes": 8351664,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1030239,
+          "ratio": 0.12335733334099648,
+          "encode_s": 0.08818170300037309,
+          "decode_median_ms": 12.886632999652647,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 738973,
+          "ratio": 0.08848212763348717,
+          "encode_s": 0.05197079200024746,
+          "decode_median_ms": 5.167262000213668,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 421376,
+          "ratio": 0.05045413704382743,
+          "encode_s": 0.735474191999856,
+          "decode_median_ms": 21.452981000038562,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00145",
+      "sha256": "062a0ce5faa8073822774bb960db646c8c8eb63a6ab16f2b8faa538a6c4b27a0",
+      "bytes": 6026924,
+      "codecs": {
+        "gzip6": {
+          "bytes": 757994,
+          "ratio": 0.12576797052692218,
+          "encode_s": 0.06583230199976242,
+          "decode_median_ms": 8.610804000454664,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 562652,
+          "ratio": 0.09335641199391265,
+          "encode_s": 0.04094842599988624,
+          "decode_median_ms": 2.8277779993004515,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 327172,
+          "ratio": 0.054285071456019685,
+          "encode_s": 0.4875092170004791,
+          "decode_median_ms": 21.741270000347868,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00147",
+      "sha256": "f67725aacf4afde7b1c4fc6152fd0be337e9fd058738ae4e4a96c04d95f31f96",
+      "bytes": 7164272,
+      "codecs": {
+        "gzip6": {
+          "bytes": 903357,
+          "ratio": 0.12609194625776352,
+          "encode_s": 0.07199319899973489,
+          "decode_median_ms": 11.61111900000833,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 634374,
+          "ratio": 0.08854688934200153,
+          "encode_s": 0.039765299999999115,
+          "decode_median_ms": 4.711124999630556,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 368032,
+          "ratio": 0.05137046722960826,
+          "encode_s": 0.6124941120006042,
+          "decode_median_ms": 19.56303599945386,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00151",
+      "sha256": "6ec719f8389ee250a52f7ae3ab98880ef94696036dfcb24071c75b6ed62526aa",
+      "bytes": 7039416,
+      "codecs": {
+        "gzip6": {
+          "bytes": 951078,
+          "ratio": 0.13510751460064302,
+          "encode_s": 0.07540349200007768,
+          "decode_median_ms": 10.02071800030535,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 528224,
+          "ratio": 0.07503804292856112,
+          "encode_s": 0.0440328969998518,
+          "decode_median_ms": 3.8707769999746233,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 330780,
+          "ratio": 0.04698969346320774,
+          "encode_s": 0.5935413739998694,
+          "decode_median_ms": 17.398673000570852,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00152",
+      "sha256": "a568f80e0cb2be55d0af2233e806d9f22d075567fdbf6cb078857b0f26bc5447",
+      "bytes": 5856632,
+      "codecs": {
+        "gzip6": {
+          "bytes": 714692,
+          "ratio": 0.12203122887010828,
+          "encode_s": 0.05482295599995268,
+          "decode_median_ms": 8.056410999415675,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 498215,
+          "ratio": 0.08506851719554857,
+          "encode_s": 0.035777739999502955,
+          "decode_median_ms": 2.744584999163635,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 297064,
+          "ratio": 0.050722667908791264,
+          "encode_s": 0.5196066819999032,
+          "decode_median_ms": 16.878618999726314,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00153",
+      "sha256": "1fcd97768b4bcbecf3013d86e2e2c428e0387a0b9b7f2a9a325ded45d21a8955",
+      "bytes": 8747640,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1171533,
+          "ratio": 0.1339256073638147,
+          "encode_s": 0.08794616399973165,
+          "decode_median_ms": 14.156507999359746,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 836336,
+          "ratio": 0.09560704372836559,
+          "encode_s": 0.06698282999968797,
+          "decode_median_ms": 6.053586999769323,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 486036,
+          "ratio": 0.05556195728219268,
+          "encode_s": 0.8654747689997748,
+          "decode_median_ms": 28.69391199965321,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00157",
+      "sha256": "13682f588fb55e18e3418d09276e09814c7f54f11ab951c056c02cb67b01c933",
+      "bytes": 10372572,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1228881,
+          "ratio": 0.11847408723699387,
+          "encode_s": 0.11589011299929552,
+          "decode_median_ms": 15.66514800015284,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 906566,
+          "ratio": 0.08740030920007111,
+          "encode_s": 0.08717709599932277,
+          "decode_median_ms": 8.894237000276917,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 498072,
+          "ratio": 0.04801817716955833,
+          "encode_s": 1.0258865240002706,
+          "decode_median_ms": 30.56786999968608,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00160",
+      "sha256": "ea88463a5a03196d8a0dfd736856dc590ae50f15f54183bc3b188a22102129c2",
+      "bytes": 6111984,
+      "codecs": {
+        "gzip6": {
+          "bytes": 814175,
+          "ratio": 0.1332096091874586,
+          "encode_s": 0.08457035700030247,
+          "decode_median_ms": 13.881603000299947,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 449300,
+          "ratio": 0.07351131809245574,
+          "encode_s": 0.04196038099962607,
+          "decode_median_ms": 2.928529000200797,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 276972,
+          "ratio": 0.045316218105282996,
+          "encode_s": 0.7778411319995939,
+          "decode_median_ms": 18.087847999595397,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00003",
+      "sha256": "b61c1fee9ad9d5af048fc5e2f08d8cf712e6bd4f917ff182cb701cada7cf72ef",
+      "bytes": 11434116,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1791017,
+          "ratio": 0.156637994576931,
+          "encode_s": 0.162878924999859,
+          "decode_median_ms": 20.050582999829203,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 1397562,
+          "ratio": 0.12222737638834519,
+          "encode_s": 0.09975629600012326,
+          "decode_median_ms": 6.8198769995433395,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 735164,
+          "ratio": 0.06429565696202487,
+          "encode_s": 1.7360663469999054,
+          "decode_median_ms": 41.9950269997571,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00004",
+      "sha256": "83e3c17285ae9fb1f19a8d87d5475de17b3df11437777dfe6f4cc81041500685",
+      "bytes": 10078724,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1505369,
+          "ratio": 0.1493610699132152,
+          "encode_s": 0.11230663199967239,
+          "decode_median_ms": 18.522103000577772,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 1135279,
+          "ratio": 0.11264114385908375,
+          "encode_s": 0.09980358199936745,
+          "decode_median_ms": 7.464533000529627,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 695140,
+          "ratio": 0.06897103244418638,
+          "encode_s": 1.013936193000518,
+          "decode_median_ms": 45.488837999982934,
+          "sha_verified": true
+        }
+      }
+    },
+    {
+      "key": "e00016",
+      "sha256": "405561979cd3b4a31cc115ed31b4e1aaf073e807c672bbba31cf4714a3dab830",
+      "bytes": 25074188,
+      "codecs": {
+        "gzip6": {
+          "bytes": 3191320,
+          "ratio": 0.12727510856981689,
+          "encode_s": 0.32460167200042633,
+          "decode_median_ms": 50.80302800070058,
+          "sha_verified": true
+        },
+        "zstd9": {
+          "bytes": 1513502,
+          "ratio": 0.06036095765095165,
+          "encode_s": 0.16397544800020114,
+          "decode_median_ms": 17.576556000676646,
+          "sha_verified": true
+        },
+        "xz6": {
+          "bytes": 805792,
+          "ratio": 0.032136314842977166,
+          "encode_s": 1.920056246999593,
+          "decode_median_ms": 48.7760989999515,
+          "sha_verified": true
+        }
+      }
+    }
+  ],
+  "peak_rss_mib": 211.1484375
+}
