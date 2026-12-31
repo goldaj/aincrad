@@ -1556,11 +1556,19 @@
           "owner": "atelier-artisan",
           "reason": "Atelier fictif de champignons decoratifs et de cueillette, culture imaginee non canonique, espace artisanal distinct",
           "utc_ns": 1798731283366263500
+        },
+        {
+          "nonce": "4cb42541093b4c5ca5619b645c806810",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "ac2f4655379511e46cfb2c7974f3c9f9aedab84b",
+          "reason": "Candidat cinq fichiers publie: formes de cueillette fictives, capuchons sculptures, prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798732586972784000
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "ac2f4655379511e46cfb2c7974f3c9f9aedab84b",
+      "status": "candidate"
     },
     "e00283": {
       "history": [
