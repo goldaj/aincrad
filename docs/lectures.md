@@ -211,3 +211,6 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **F9, p.81–88 (31 décembre).** Sept pages textuelles et une planche sans décor (88/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8188), place pavée de Rulid en Underworld exclusivement. **V5, p.153–160 (31 décembre).** Huit pages textuelles (160/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-153160), talus du lac et banc de la place du portail 022. **900 PDF locales distinctes (322 F1+330 F2+160 V5+88 F9),16 112 éléments ODT.** Suite F9 p.89–96 et V5 p.161–168.
+
+
+**F9, p.89–96 (31 décembre).** Sept pages textuelles et une page de titre (96/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8996), Rulid puis Dicey Café réel, aucun Aincrad. **V5, p.161–168 (31 décembre).** Huit pages textuelles (168/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-161168), 055 salle de réunion et 075 fonctionnement du transfert. **916 PDF locales distinctes (322 F1+330 F2+168 V5+96 F9),16 112 éléments ODT.** Suite F9 p.97–104 et V5 p.169–176.

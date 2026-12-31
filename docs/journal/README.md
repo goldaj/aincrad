@@ -2610,3 +2610,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Animation** — [AJ07 17:07–17:53](../visuel/07.md#contre-lecture-de-la-meule-et-de-la-circulation-basse--31-décembre-2026), 24 instants, 19 nouveaux, [AJ07 17:41 · meule et garde-corps](https://github.com/goldaj/aincrad-visual-references/blob/62952eba8d7ef7f585f09bcc76d1c2ab07ed2a54/etages/048/anime/AJ07-1061000-forge-roue-et-garde-corps.jpg) directement liée dans la fiche 048, vue complémentaire vérifiée. **4 742 examens locaux (3 441 réguliers+1 301 ciblés),353 images privées.** Aucun modèle, cote, tracé, note, choix ou audio modifié.
+
+
+- **31 décembre 2026 · Romans et annexes** — [F9 p.89–96](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8996) (96/376), transition de Rulid à Dicey Café réel ; [V5 p.161–168](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-161168) (168/204), 055 salle de réunion, 075 seuil et transfert non physique. **916 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.

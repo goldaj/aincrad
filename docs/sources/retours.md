@@ -366,3 +366,8 @@ Huit pages textuelles vues le 31 décembre (numérotation imprimée 72–79). P.
 ## Relecture séquentielle du PDF F9 — pages 81–88
 
 Sept pages textuelles et une planche examinées le 31 décembre (numérotation imprimée 80–87). P.81–86 et 88 : place de Rulid, bâtiment villageois d'où arrive le responsable, chaussée pavée où fond la glace exposée au soleil. La distance entre personnages et la voix réverbérée ne fixent ni dimensions de la place ni paramètres acoustiques. Planche p.87 : groupe de personnages, sans vue générale du décor, non retenue. **Underworld exclusivement**, aucun raccord à Aincrad. [Mondes](../mondes.md). **F9 88/376 ; 892 PDF locales avant V5 p.153–160.** Suite p.89–96.
+
+
+## Relecture séquentielle du PDF F9 — pages 89–96
+
+Sept pages textuelles et une page de titre vues le 31 décembre (pagination imprimée 88–95, titre du prologue II p.93 du fichier). P.89–92 : place pavée de Rulid et possibilité de rejoindre la forêt méridionale par les champs de blé ; aucun chemin réellement parcouru ni cote. À p.93 transition explicite vers le café Dicey d'Okachimachi, monde réel, juin 2026 ; p.94–96 fenêtre donnant sur la rue pluvieuse, comptoir et cuisine, récipient près de la porte. La ressemblance évoquée entre mondes ne justifie aucune attribution à un commerce d'Aincrad. **Aucun décor du château initial** dans ces pages. [Mondes](../mondes.md). **F9 96/376 ; 908 PDF locales avant V5 p.161–168.** Suite p.97–104.
