@@ -1,0 +1,357 @@
+"""E00827 Atelier des heures retenues -- architecture et accessoires originaux, mécanismes statiques."""
+import sys,json,os
+from pathlib import Path
+from math import pi,tau,sin,cos,sqrt
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+if os.getenv('AINCRAD_RECETTES'):sys.path.append(os.environ['AINCRAD_RECETTES'])
+import interieurs_001_blender as atelier
+from interieurs_001_blender import Interieur,profil,cercle
+from ensembles_blender import SCENES
+from charpente_logis import Baie as _Baie,mur,huis,sol,poutres,garde,escalier,suspension,place,croisee,point
+from maillage import BOIS,GRÈS,LAITON,FER,ÉTOFFE,ÉMAIL,ROC,VITRE,melange
+KEY='e00827';ID=100827;SCENE='E00827';NOM='Atelier des heures retenues'
+W,D=11.121066809,10.637241382;H,H2=3.977914305,3.108370223
+ANCHOR=(2787.083069000,1495.013662109);NORMAL=(.429250425,.903185514)
+X0,X1=-W/2+.24,W/2-.24;Z0,Z1=-.15,-D+.24
+A,B,ZA,E=-3.27,3.30,-8.60,.84
+VOILE='c9d4c9';BLEU='45696a';BLEU_D='294647';NOYER='594537';CUIR='93694d';PIN='9e7954';OR='b59760';CUIVRE='927249';FERNOIR='463f39';LIN='d7cdb5';IV='e2d9bf';ROUGE='954b43'
+PLANCHES=('a89781','b29c88','a58d79','b9a489','ab987d');DALLES=('7e8d83','89958b','829489','95a99a','8f9b8e')
+class Maison(Interieur):
+    def verifier(self):
+        assert self.plan['id']==ID
+        self.plan['id']=1099
+        try: super().verifier()
+        finally:self.plan['id']=ID
+
+def croisee_nue(m,w,h,typ,ton,ep):
+    croisee(m,w,h,'vue',ton,ep);m.bloc((0,0,-.049),(w,h,.019),'ecd5a2',VITRE)
+class Baie(_Baie):
+    def poser(self,d,origine,a,ep):
+        if self.type!='journu':return super().poser(d,origine,a,ep)
+        d.serie('Croisee'+self.modele,point(origine,a,self.u,self.y,0),a,croisee_nue,self.w,self.h,self.type,self.couleur,ep)
+
+def fenetre(n,cote,i,span,nb):
+    sx,sz,sy=W/16.64,D/10.24,H/3.98;u=-span*((i+.5)/nb-.5)
+    w=min(1.37*(sx if cote%2==0 else sz),span/nb*.426)
+    typ='clos' if (n or cote) and (i+cote*5+n*3)%11==3 else 'journu'
+    return Baie(u,w,(1.937 if n==0 else 1.548)*sy,(1.481 if n==0 else 1.376)*sy,typ,f"{'Avant' if cote%2==0 else 'Pignon'}{int(n>0)}{typ.capitalize()}",BLEU_D if n==0 else BLEU)
+
+def architecture(d):
+    x=W/2-.12;a=-.10;b=-D+.12
+    for n,y in enumerate((0,H)):
+        ht=H if n==0 else H2
+        for c in range(4):
+            span=W if c%2==0 else D;nb=(3,2,3,2)[c]
+            # Rue0 front at ground occupied by doors + shop windows; upper central plaque blocks window.
+            baies=[fenetre(n,c,i,span,nb) for i in range(nb) if not(c==0 and (n==0 or i==1))]
+            if c==0 and n==0:baies.append(huis(0,1.241763349,2.667601326,ferme=True,modele='Heures',couleur=BLEU_D))
+            ox,oz,largeur,angle=((0,a,W-.24,pi),(x,(a+b)/2,D-.43,pi/2),(0,b,W-.24,0),(-x,(a+b)/2,D-.43,-pi/2))[c]
+            mur(d,ox,oz,largeur,ht,y=y,a=angle,baies=baies,ton=VOILE if n==0 else IV,bois=BLEU_D if n==0 else NOYER,lambris=1.16 if n==0 else .83,ep=.19)
+    sol(d,X0,0,Z1,Z0,teintes=DALLES,mat=GRÈS,module=(.49,.47));sol(d,0,X1,Z1,Z0,teintes=PLANCHES)
+    for x0,x1,z0,z1 in ((X0,X1,ZA+E,Z0),(X0,A,ZA-E,ZA+E),(B,X1,ZA-E,ZA+E),(X0,X1,Z1,ZA-E)):sol(d,x0,x1,z0,z1,y=H,teintes=PLANCHES)
+    m=d.lot('BalustresHeuresRetenues','Charpente')
+    for z in (ZA-E,ZA+E):
+        with m.repere((A+B)/2,H,z):garde(m,B-A,haut=1.02,barre=NOYER,ornes=True)
+        d.bloc(((A+B)/2,H+.49,z),(B-A,.96,.095),plan=False)
+    with m.repere(A,H,ZA,pi/2):garde(m,2*E-.22,haut=1.02,barre=NOYER,ornes=True)
+    d.bloc((A,H+.49,ZA),(.10,.96,2*E),plan=False)
+    escalier(d,A,B,ZA,1.52,H,n=21,ouvert=False,retour=None,couleur=BLEU)
+    poutres(d,X0,X1,ZA+E+.15,Z0,H-.34,fermer=False,ton=NOYER,portee=1.67,aisseliers=True)
+    poutres(d,X0,X1,Z1,Z0,H+H2-.18,fermer=True,ton=NOYER,portee=1.62,aisseliers=False)
+    # Upper room division across front portion only, not across the stair opening. Wide archway.
+    mur(d,0,-2.36,4.0,H2-.20,y=H,a=pi/2,cloison=True,ep=.18,bois=NOYER,lambris=.78,baies=[huis(-.09,1.58,2.24,modele='HeuresRepos')])
+
+# --- Original decorative horology geometry ---
+def anneau(m,x,y,z,ri,ro,ep,ton,mat=LAITON,n=72):
+    """Hollow real circular ring, beveled face slopes and narrow backing."""
+    dims=((ri,z-ep/2),(ri,z+ep*.24),(ri+ep*.18,z+ep/2),(ro-ep*.16,z+ep/2),(ro,z+ep*.22),(ro,z-ep/2))
+    circles=[[(x+r*cos(tau*i/n),y+r*sin(tau*i/n),zz) for i in range(n)] for r,zz in dims]
+    for jj,(a,b) in enumerate(zip(circles,circles[1:]+circles[:1])):
+        for i in range(n):j=(i+1)%n;m.face([a[i],a[j],b[j],b[i]],melange(ton,.87+.08*(jj in (1,3))+.05*sin(i*.36)),mat)
+
+def roue(m,x,y,z,r,nt=24,ep=.039,phase=0,teinte=OR):
+    """Ring of deliberately stylized teeth with actual thickness, empty centre and five open spokes. Decorative, not operable."""
+    N=nt*6;shape=(.82,.82,1.,1.,.82,.82);inner=r*.59
+    outer=[];inside=[]
+    for i in range(N):
+        a=tau*i/N+phase;R=r*shape[i%6]
+        outer.append((x+R*cos(a),y+R*sin(a)));inside.append((x+inner*cos(a),y+inner*sin(a)))
+    def p(a,zz):return a[0],a[1],zz
+    for i in range(N):
+        j=(i+1)%N;f=z+ep/2;b=z-ep/2;ton=melange(teinte,.88+.09*sin(i*.35)+.035*cos(i*1.4))
+        m.face([p(outer[i],f),p(outer[j],f),p(inside[j],f),p(inside[i],f)],ton,LAITON)
+        m.face([p(inside[i],b),p(inside[j],b),p(outer[j],b),p(outer[i],b)],melange(ton,.77),LAITON)
+        m.face([p(outer[i],f),p(outer[i],b),p(outer[j],b),p(outer[j],f)],melange(ton,.87),LAITON)
+        m.face([p(inside[i],f),p(inside[j],f),p(inside[j],b),p(inside[i],b)],melange(ton,.68),LAITON)
+    for k in range(5):
+        a=phase+tau*k/5;v=(x+.12*r*cos(a),y+.12*r*sin(a),z);w=(x+.64*r*cos(a),y+.64*r*sin(a),z)
+        m.poutre(v,w,.071*r,teinte,LAITON)
+    m.fut((x,y,z-ep*.89),(x,y,z+ep*.89),r*.18,r*.16,CUIVRE,LAITON,32)
+    m.fut((x,y,z-ep*1.2),(x,y,z+ep*1.6),r*.067,r*.055,FERNOIR,FER,24)
+
+def cadran(m,x,y,z,r,v):
+    # enamel dial with a small curved surface and real applied markers, two distinct hands and central cap.
+    m.fut((x,y,z-.035),(x,y,z+.004),r*.88,r*.91,IV,ÉMAIL,72)
+    anneau(m,x,y,z+.005,r*.888,r*1.03,.052,OR,LAITON,72)
+    anneau(m,x,y,z+.032,r*.73,r*.746,.012,CUIVRE,LAITON,72)
+    for i in range(60):
+        a=tau*i/60;rr=r*(.672 if i%5==0 else .695);r2=r*.823;ww=(.022 if i%5==0 else .008)*r/.3
+        m.poutre((x+rr*cos(a),y+rr*sin(a),z+.035),(x+r2*cos(a),y+r2*sin(a),z+.035),ww,FERNOIR if i%5==0 else CUIVRE,LAITON)
+    # Non-functional hands frozen to an arbitrary display arrangement.
+    for aa,L,ww in ((.7+v*.45,r*.47,.029*r/.3),(2.28-v*.31,r*.72,.019*r/.3)):
+        p=(x+L*cos(aa),y+L*sin(aa),z+.044);q=(x-.08*r*cos(aa),y-.08*r*sin(aa),z+.044)
+        m.poutre(q,p,ww,BLEU_D,FER);m.boule(p,(ww*.68,ww*.68,ww*.42),BLEU_D,FER,14,7)
+    m.fut((x,y,z+.039),(x,y,z+.072),r*.064,r*.043,OR,LAITON,24)
+
+def horloge(d,x,z,y,a,v):
+    m=d.lot('HorlogesDomestiquesBoitiers','Mobilier');w=.97 if v==0 else .83;ht=2.28 if v==0 else 2.13
+    with place(d,m,x,z,y,w,.66,ht,a):
+        wood=NOYER if v==0 else BLEU_D;front=.28
+        m.taille_douce((0,.10,0),(w,.20,.64),wood,BOIS,coupe=.065)
+        m.taille_douce((0,.29,-.23),(w-.12,.17,.13),wood,BOIS,coupe=.03)
+        m.bloc((0,1.12,-.27),(w-.13,1.74,.092),wood,BOIS)
+        # Carved front pillars, bevel the plinth and the recessed side frames.
+        for s in (-1,1):
+            m.taille_douce((s*(w*.5-.073),1.14,0),(.117,1.86,.55),wood,BOIS,coupe=.027)
+            m.fut((s*(w*.5-.08),.34,front),(s*(w*.5-.08),1.89,front),.043,.037,NOYER,BOIS,24)
+            for yy in (.37,1.87):m.taille_douce((s*(w*.5-.08),yy,front),(.116,.095,.12),OR,LAITON,coupe=.018)
+        m.taille_douce((0,1.91,0),(w,.13,.65),wood,BOIS,coupe=.041)
+        # Crown profile differs by cabinet, both own relief and trim.
+        if v==0:
+            for j in range(22):
+                a0=pi*j/22;a1=pi*(j+1)/22;r=w*.5
+                p=[(r*cos(a0),1.94+r*.55*sin(a0)),(r*cos(a1),1.94+r*.55*sin(a1))]
+                m.face([(p[0][0],p[0][1],front),(p[1][0],p[1][1],front),(p[1][0],1.93,front),(p[0][0],1.93,front)],wood,BOIS)
+            with m.repere(0,1.95,front):m.taille_douce((0,.018,0),(w,.04,.055),OR,BOIS,coupe=.01)
+        else:
+            m.taille_douce((0,2.02,0),(w-.10,.12,.59),wood,BOIS,coupe=.052)
+        # Clockface upper separate from open lower movement bay.
+        m.taille_douce((0,1.66,.08),(w-.22,.49,.30),NOYER,BOIS,coupe=.033)
+        cadran(m,0,1.69,.251,w*.25,v)
+        # Open restoration case: actual exposed back support, weights and suspended bob, no opaque fake glass.
+        m.taille_douce((0,1.22,-.13),(w-.27,.24,.14),BLEU_D,BOIS,coupe=.019)
+        for s in (-1,1):
+            m.poutre((s*.12,1.28,-.025),(s*.12,.58,-.025),.018,OR,LAITON)
+            m.fut((s*.12,.49,-.025),(s*.12,.79,-.025),.044,.044,CUIVRE,LAITON,28)
+        m.poutre((0,1.28,.117),(0,.50,.117),.031,OR,LAITON)
+        m.fut((0,.57,.110),(0,.57,.15),.13,.14,OR,LAITON,48)
+        anneau(m,0,.57,.152,.113,.139,.016,CUIVRE,LAITON,48)
+        # Insets for missing glass door and brass hinge plates, visibly serviceable but static.
+        for yy in (.46,1.36):m.taille_douce((w*.5-.127,yy,front),(.071,.088,.028),CUIVRE,LAITON,coupe=.009)
+
+def horloge_table(m,v):
+    # Portable clock silhouette: arched housing and low brass feet, not scaled-down grandfather clock.
+    w=.62 if v==0 else .72;h=.55 if v==0 else .49
+    for s in (-1,1):m.taille_douce((s*w*.34,.043,0),(.14,.086,.34),CUIVRE,LAITON,coupe=.02)
+    m.taille_douce((0,.12,0),(w,.12,.38),NOYER,BOIS,coupe=.046)
+    # circular body with laminated wood frame, front/rear cap.
+    m.fut((0,h*.61,-.13),(0,h*.61,.123),h*.46,h*.47,BLEU_D if v==0 else NOYER,BOIS,48)
+    cadran(m,0,h*.61,.147,h*.36,v+2)
+    for s in (-1,1):m.poutre((s*w*.41,.18,0),(s*w*.21,h*.72,0),.052,PIN,BOIS)
+
+def etabli(d,x,z,y,a):
+    m=d.lot('EtabliDesMouvementsTenons','Mobilier')
+    with place(d,m,x,z,y,2.42,1.11,1.14,a):
+        for u in (-1.04,1.04):
+            for t in (-.43,.43):
+                m.taille_douce((u,.41,t),(.17,.82,.18),NOYER,BOIS,coupe=.034)
+                for yy in (.19,.69):m.taille_douce((u,yy,t),(.20,.045,.21),PIN,BOIS,coupe=.012)
+            m.poutre((u,.18,-.43),(u,.58,.43),.071,PIN,BOIS)
+        for t in (-.45,.45):m.taille_douce((0,.73,t),(2.20,.22,.115),NOYER,BOIS,coupe=.029)
+        for i in range(5):m.taille_douce((0,.91,(i-2)*.22),(2.42,.145,.213),melange(PIN,.83+.08*(i%3)),BOIS,k=0,coupe=.018)
+        for u in (-.66,0,.66):
+            m.taille_douce((u,.76,.514),(.56,.19,.075),BLEU_D,BOIS,coupe=.018)
+            m.taille_douce((u,.76,.557),(.44,.13,.016),PIN,BOIS,coupe=.01)
+            m.poutre((u-.078,.76,.581),(u+.078,.76,.581),.021,OR,LAITON)
+        # Felt-lined mechanic's trays and cloth, trough walls actually modelled.
+        m.taille_douce((.77,1.00,-.13),(.65,.044,.46),NOYER,BOIS,coupe=.023)
+        m.taille_douce((.77,1.024,-.13),(.60,.016,.41),ROUGE,ÉTOFFE,coupe=.006)
+        for u in (.49,1.05):m.taille_douce((u,1.043,-.13),(.043,.061,.46),PIN,BOIS,coupe=.012)
+        for t in (-.34,.08):m.taille_douce((.77,1.043,t),(.60,.061,.039),PIN,BOIS,coupe=.01)
+        # Gear on cloth facing up; varied winding keys and tools, miniature joints; stand fixed to work surface.
+        with m.repere(.73,1.055,-.12):
+            for i in range(3):
+                u=(i-1)*.151
+                m.fut((u,0,0),(u,.018,0),.055,.052,CUIVRE,LAITON,24)
+                for j in range(10):
+                    aa=tau*j/10;m.bloc((u+.056*cos(aa),.009,.056*sin(aa)),(.018,.017,.018),OR,LAITON)
+                m.fut((u,.018,0),(u,.034,0),.015,.014,FERNOIR,FER,14)
+        for i in range(3):
+            u=-.95+i*.20;t=.32-.04*sin(i*1.7)
+            m.fut((u,1.012,t-.055),(u,1.012,t+.015),.018,.021,NOYER,BOIS,16)
+            m.poutre((u,1.012,t+.008),(u,1.012,t+.15),.012,FERNOIR,FER)
+        m.taille_douce((-.30,1.02,-.20),(.58,.068,.37),BLEU_D,BOIS,coupe=.026)
+        for s in (-1,1):m.taille_douce((-.30+s*.225,1.19,-.27),(.055,.34,.075),NOYER,BOIS,coupe=.012)
+        m.poutre((-.525,1.31,-.27),(-.075,1.31,-.27),.052,CUIVRE,LAITON)
+        # Display movement mounted upright between frame bars. Static gears with gaps between silhouettes.
+        roue(m,-.30,1.20,-.218,.17,18,.024,0,OR)
+        roue(m,-.065,1.15,-.218,.064,10,.020,.11,CUIVRE)
+        m.fut((-.30,1.20,-.29),(-.30,1.20,-.17),.018,.014,FERNOIR,FER,18)
+    # Fixed focused light at worktable, without artificial ceiling fixture occupying player's lintel.
+    d.lumiere((x-.10*sin(a),y+2.10,z+.40*cos(a)), 'f3ca84',2.55,1.27,.14)
+
+def console(d,x,z,y,a,w=1.85,v=0):
+    m=d.lot('ConsoleHorlogesMoulures','Mobilier')
+    with place(d,m,x,z,y,w,.67,1.0,a):
+        for u in (-w*.42,w*.42):
+            for t in (-.24,.24):m.taille_douce((u,.40,t),(.15,.80,.15),NOYER,BOIS,coupe=.026)
+        m.taille_douce((0,.55,0),(w-.13,.31,.52),BLEU_D if v==0 else NOYER,BOIS,coupe=.036)
+        for u in (-w*.23,w*.23):
+            m.taille_douce((u,.55,.278),(w*.40,.22,.08),BLEU,BOIS,coupe=.014)
+            m.boule((u,.55,.327),(.028,.028,.019),OR,LAITON,20,10)
+        for t in (-.23,0,.23):m.taille_douce((0,.944,t),(w,.112,.216),melange(PIN,.91+.11*(t==0)),BOIS,k=0,coupe=.016)
+    if v!=2:
+        for i in (-1,1):
+            u=i*w*.24;xx=x+u*cos(a);zz=z+u*sin(a);variant=(i+1)//2
+            d.serie('HorlogePortative'+str(variant),(xx,y+1.001,zz),a+(.06*i),horloge_table,variant)
+
+# Small relief plaque motifs, not copied from the facade's external icon.
+def cartouche(d,x,z,y,a,v):
+    m=d.lot('CartouchesHorlogerPendules','Ornement')
+    with m.repere(x,y,z,a):
+        m.taille_douce((0,0,-.025),(.82,.72,.045),NOYER,BOIS,coupe=.023)
+        m.bloc((0,0,.002),(.73,.63,.012),BLEU_D,ÉTOFFE)
+        if v==0:
+            roue(m,-.11,.03,.021,.205,16,.017,0,CUIVRE)
+            roue(m,.18,-.10,.022,.094,10,.015,.11,OR)
+        elif v==1:
+            # Decorative quarter engravings and winding-key silhouette, not the same gear composition.
+            anneau(m,.01,.015,.023,.20,.225,.016,CUIVRE,LAITON,48)
+            for i in range(8):
+                a=tau*i/8;m.poutre((.01+.145*cos(a),.015+.145*sin(a),.034),(.01+.190*cos(a),.015+.190*sin(a),.034),.011,OR,LAITON)
+            m.poutre((-.01,-.14,.033),(.13,.135,.033),.022,OR,LAITON)
+            anneau(m,.13,.145,.036,.048,.066,.016,OR,LAITON,32)
+        else:
+            # Family motif: miniature stationary hands beside an asymmetrical brass leaf.
+            cadran(m,-.12,.01,.029,.22,v)
+            for i in range(5):
+                yy=-.17+i*.077;m.face([(.115,yy,.035),(.224,yy+.035,.035),(.160,yy+.074,.035),(.130,yy+.028,.035)],OR,LAITON)
+            m.poutre((.13,-.19,.037),(.18,.22,.037),.013,OR,LAITON)
+        for u in (-.31,.31):m.boule((u,.28,.011),(.021,.021,.012),OR,LAITON,12,8)
+
+def lit_horloger(d,x,z,y,a):
+    m=d.lot('LitHorlogerTournes','Mobilier');w,l=1.86,2.14
+    with place(d,m,x,z,y,w,l,1.10,a):
+        for u in (-w*.43,w*.43):
+            for t in (-l*.44,l*.44):
+                profil(m,u,0,t,[(0,.095),(.12,.08),(.20,.105),(.30,.067),(.42,.075),(.47,.098),(.74 if t>0 else 1.09,.075)],NOYER,BOIS,n=20)
+                m.boule((u,.77 if t>0 else 1.12,t),(.077,.071,.077),PIN,BOIS,24,12)
+        for t in (-l*.43,l*.43):m.taille_douce((0,.54,t),(w-.09,.21,.14),BLEU_D,BOIS,coupe=.033)
+        for u in (-w*.43,w*.43):m.taille_douce((u,.54,0),(.14,.20,l-.11),NOYER,BOIS,coupe=.028)
+        m.taille_douce((0,.69,0),(w-.12,.17,l-.11),LIN,ÉTOFFE,coupe=.052)
+        m.taille_douce((0,.82,-l*.43),(w-.20,.34,.12),NOYER,BOIS,coupe=.033)
+        for u in (-w*.26,0,w*.26):
+            m.taille_douce((u,.86,-l*.43+.073),(.34,.20,.035),BLEU,BOIS,coupe=.018)
+            m.face([(u-.04,.82,-l*.43+.094),(u,.93,-l*.43+.094),(u+.04,.82,-l*.43+.094),(u,.86,-l*.43+.094)],OR,BOIS)
+        # Carefully shaped blanket grid with a contrasting band near the folded edge. Do not copy bedroom asset layout.
+        N,M=21,22;z0=-.22;z1=l*.44;rx=w*.44
+        def p(i,j):
+            u=-rx+2*rx*i/N;z=z0+(z1-z0)*j/M
+            env=sin(pi*i/N)**.53*sin(pi*j/M)**.55
+            yy=.785+env*(.018*sin(z*16+u*5)+.011*sin(u*20-z*7))-.009*cos(u*6)*(j/M)**2
+            return u,yy,z
+        rows=[[p(i,j) for i in range(N+1)] for j in range(M+1)]
+        for j in range(M):
+            for i in range(N):
+                ps=[rows[j][i],rows[j+1][i],rows[j+1][i+1],rows[j][i+1]]
+                m.face(ps,melange(OR if j in (2,3,14,15) else BLEU,.88+.09*cos(i*.7+j*.3)),ÉTOFFE,uv=[(a[0]/1.3,a[2]/1.3) for a in ps])
+        border=rows[0]+[r[-1] for r in rows[1:]]+rows[-1][-2::-1]+[r[0] for r in rows[-2:0:-1]]
+        for i,a0 in enumerate(border):
+            b=border[(i+1)%len(border)];dist=sqrt((b[0]-a0[0])**2+(b[2]-a0[2])**2)
+            m.face([a0,b,(b[0],.753,b[2]),(a0[0],.753,a0[2])],BLEU_D,ÉTOFFE,uv=[(0,(a0[1]-.753)/1.3),(dist/1.3,(b[1]-.753)/1.3),(dist/1.3,0),(0,0)])
+        # Rectangular stuffed pillows with a seam and a rounded edge, not disks.
+        for u in (-w*.225,w*.225):
+            m.taille_douce((u,.825,-l*.27),(.62,.13,.43),LIN,ÉTOFFE,coupe=.061)
+            for s in (-1,1):m.poutre((u+s*.265,.856,-l*.27-.12),(u+s*.265,.856,-l*.27+.12),.009,melange(LIN,.7),ÉTOFFE)
+
+def commode_linge(d,x,z,y,a,w=1.58):
+    m=d.lot('CommodeHeuresLinge','Mobilier')
+    with place(d,m,x,z,y,w,.64,1.02,a):
+        for u in (-w*.40,w*.40):
+            for t in (-.22,.22):m.taille_douce((u,.08,t),(.15,.16,.15),NOYER,BOIS,coupe=.026)
+        m.taille_douce((0,.51,0),(w-.09,.68,.58),PIN,BOIS,coupe=.038)
+        for i in range(3):
+            yy=.30+.22*i;m.taille_douce((0,yy,.30),(w-.19,.18,.071),BLEU_D,BOIS,coupe=.012)
+            for u in (-w*.24,w*.24):m.poutre((u-.065,yy,.345),(u+.065,yy,.345),.018,OR,LAITON)
+        m.taille_douce((0,.918,0),(w,.14,.64),NOYER,BOIS,coupe=.035)
+        for i in range(3):m.taille_douce((-.30,1.018+.046*i,0),(.43-.025*i,.046,.33-.016*i),melange(LIN,.93+.05*i),ÉTOFFE,coupe=.018)
+        m.fut((.27,.99,0),(.27,1.16,0),.097,.12,CUIR,ÉMAIL,28)
+        m.courbe([(.37,1.13,0),(.41,1.08,0),(.39,1.02,0),(.35,1.02,0)],.017,OR,ÉMAIL,12)
+
+def table_repas(d,x,z,y,a):
+    m=d.lot('TableHorlogerMaison','Mobilier')
+    with place(d,m,x,z,y,1.65,1.02,.92,a):
+        for u in (-.66,.66):
+            for t in (-.40,.40):
+                profil(m,u,0,t,[(0,.08),(.07,.071),(.19,.084),(.32,.048),(.61,.053),(.68,.079),(.72,.087)],NOYER,BOIS,n=20)
+        for t in (-.40,.40):m.taille_douce((0,.69,t),(1.49,.12,.10),NOYER,BOIS,coupe=.015)
+        for t in (-.37,-.125,.125,.37):m.taille_douce((0,.782,t),(1.65,.105,.238),PIN,BOIS,k=0,coupe=.014)
+        # Two uneven plates with hollow rim and pitcher, faint signs of meal.
+        for u in (-.43,.44):
+            m.fut((u,.836,0),(u,.850,0),.135,.145,IV,ÉMAIL,40)
+            m.courbe([(u+.147*cos(tau*i/48),.861,.147*sin(tau*i/48)) for i in range(49)],.013,BLEU,ÉMAIL,10)
+            m.poutre((u+.19,.85,-.13),(u+.192,.85,.12),.017,NOYER,BOIS)
+        profil(m,0,.837,-.20,[(0,.064),(.025,.100),(.15,.115),(.23,.081),(.26,.088)],CUIR,ÉMAIL,n=32)
+        m.courbe([(.084,1.072,-.20),(.146,1.053,-.20),(.147,.958,-.20),(.101,.94,-.20)],.025,CUIR,ÉMAIL,12)
+
+def banc(d,x,z,y,a,w=1.6):
+    m=d.lot('BancHeuresFuseaux','Mobilier')
+    with place(d,m,x,z,y,w,.52,.65,a):
+        for u in (-w*.39,w*.39):m.taille_douce((u,.22,0),(.17,.44,.46),NOYER,BOIS,coupe=.032)
+        m.taille_douce((0,.49,0),(w,.13,.52),PIN,BOIS,coupe=.031)
+        m.taille_douce((0,.595,0),(w-.12,.08,.42),BLEU,ÉTOFFE,coupe=.032)
+        for i in (-2,-1,0,1,2):m.poutre((i*w*.15,.633,-.16),(i*w*.15,.633,.16),.006,OR,ÉTOFFE)
+
+def tapis(d,x,z,y,w,l):
+    m=d.lot('TapisHeuresTissage','Textiles')
+    with m.repere(x,y+.008,z):
+        m.bloc((0,.014,0),(w,.028,l),BLEU,ÉTOFFE)
+        for u in (-w*.45,w*.45):m.bloc((u,.031,0),(.06,.013,l-.04),OR,ÉTOFFE)
+        for t in (-l*.36,0,l*.36):
+            for u in (-w*.22,w*.22):
+                m.face([(u-.14,.039,t),(u,.039,t-.14),(u+.14,.039,t),(u,.039,t+.14)],OR,ÉTOFFE)
+                m.face([(u-.073,.04,t),(u,.04,t-.073),(u+.073,.04,t),(u,.04,t+.073)],ROUGE,ÉTOFFE)
+
+def construire(cle=KEY):
+    assert cle==KEY
+    d=Maison(ID,NOM,'Atelier des heures retenues, E00827',ANCHOR,NORMAL,ambiance='boutique',recul=2.21)
+    d.plan.update(court=NOM,superpose=True,largeur_entree=.60,largeur_sortie=.60,portee=3.0,accueil=2.06,orientation_accueil=1.08,
+                  axe=[[0,0],[0,-2.06],[0,-5.7]],eclairage={'fond':'d0ddd1','ambiant':'d5dcce','energie':.36,'brume':'c1d3c9','densite':.0019,'lueur':.34})
+    architecture(d)
+    # Focal western movement bench seen at arrival; eastern display cases and smaller examples.
+    etabli(d,-3.85,-4.10,0,-pi/2);console(d,-3.80,-1.03,0,pi,1.75,2)
+    horloge(d,4.70,-1.80,0,pi/2,0);horloge(d,4.70,-3.25,0,pi/2,1);console(d,4.69,-5.20,0,pi/2,2.05,0)
+    console(d,-4.70,-6.30,0,-pi/2,1.45,1)
+    cartouche(d,-3.2,-.30,2.25,pi,0);cartouche(d,3.2,-.30,2.25,pi,1)
+    # Stair flanks present simple occupational evidence instead of bare expanse; fixed within flank surface.
+    m=d.lot('PanneauxTemoinsVollee','Ornement')
+    for i in range(4):
+        x=A+.95+i*1.25;yy=.18+H*(x-A)/(B-A)*.29
+        with m.repere(x,yy,ZA+.833):
+            m.taille_douce((0,0,.012),(.64,.30,.034),BLEU_D,BOIS,coupe=.018)
+            for k in (-1,1):m.boule((k*.21,0,.036),(.026,.026,.008),CUIVRE,LAITON,14,7)
+    tapis(d,0,-2.14,0,2.05,2.62);tapis(d,.35,-5.3,0,1.56,1.52)
+    # Upper floor family; private bed behind partition, table and linen on opposite side.
+    lit_horloger(d,-3.86,-2.12,H,-pi/2);commode_linge(d,-3.80,-4.40,H,-pi/2,1.55)
+    table_repas(d,3.45,-2.15,H,0);banc(d,3.45,-.98,H,pi,1.65);banc(d,3.45,-3.33,H,0,1.65)
+    commode_linge(d,4.60,-5.14,H,pi/2,1.49);console(d,-4.52,-6.12,H,-pi/2,1.32,2)
+    cartouche(d,0,-.30,H+1.93,pi,0);cartouche(d,-5.22,-4.58,H+1.91,-pi/2,2);cartouche(d,5.22,-4.08,H+1.91,pi/2,1);tapis(d,0,-5.8,H,2.27,1.55)
+    for x,z,p,t,r,e in [(0,-2.45,H,'e8eedb',3.65,1.13),(-3.2,-3.60,H,'f5dfa4',3.8,1.37),(3.3,-3.50,H,'eddfbe',3.90,1.37),(-3.6,-6.4,H,'dde7df',3.60,1.04),(3.2,-6.4,H,'e9e3cb',3.6,1.09),(-3.3,-2.3,H+H2,'ece2bb',3.5,1.18),(3.3,-2.4,H+H2,'f5dfb1',3.5,1.27),(-2.8,-5.9,H+H2,'e6e5d6',3.50,1.12),(2.8,-5.9,H+H2,'e4ebdc',3.6,1.12)]:
+        suspension(d,x,z,p-.80,p-.25,taille=.34,rayon=r,niveau=e,teinte=t,mouvement=.28)
+    # Path: front axis; move between fixed furniture bays; return via both ends of stair.
+    stations=[('Arrivée',0,-2.06,0),('Établi',-2.60,-4.10,0),('Pendules',3.35,-2.3,0),('Petites heures',3.35,-5.20,0),('Réserve',-3.35,-6.30,0),('Pied volée',-4.40,ZA,0),('Palier',3.97,ZA,H),('Galerie haute',3.97,-6.34,H),('Repas',2.24,-2.15,H),('Chambre',-2.20,-2.12,H),('Commode',-2.70,-4.40,H),('Table linge',3.41,-5.14,H)]
+    for name,x,z,y in stations:d.repere(name,x,z,y)
+    vues=[('entree',(0,1.67,-2.06),(-3.85,1.27,-4.10),73),('etabli',(-2.60,1.67,-4.10),(-3.85,1.24,-4.10),73),('pendules',(3.35,1.67,-2.3),(4.7,1.36,-2.65),70),('portatives',(3.35,1.67,-5.20),(4.69,1.28,-5.20),74),('reserve',(-3.35,1.67,-6.18),(-4.70,1.3,-6.30),73),('montee',(-4.40,1.67,ZA),(0,2.12,ZA),72),('galerie',(3.97,H+1.67,-6.34),(0,H+1.15,-3.0),73),('chambre',(-2.20,H+1.67,-2.12),(-3.86,H+.95,-2.12),73),('repas',(2.24,H+1.67,-2.15),(3.45,H+1.0,-2.15),74),('commode',(-2.70,H+1.67,-4.40),(-3.80,H+.83,-4.40),72),('linge',(3.41,H+1.67,-5.14),(4.60,H+.90,-5.14),71),('sortie',(0,1.67,-4.4),(0,1.35,-.10),70),
+          ('detail-mouvement',(-2.6,1.67,-4.1),(-4.04,1.2,-3.8),46),('detail-etabli-tenons',(-2.6,1.67,-4.1),(-3.33,0.75,-4.1),46),('detail-roues-clefs',(-2.6,1.67,-4.1),(-3.98,1.055,-4.86),46),('detail-cadran',(3.35,1.67,-2.3),(4.44,1.69,-1.8),45),('detail-balancier',(3.48,1.67,-3.25),(4.55,0.66,-3.25),44),('detail-portative',(3.35,1.67,-5.2),(4.52,1.29,-5.69),46),('detail-lit',(-2.2,H+1.67,-2.12),(-3.85,H+.86,-2.1),50),('detail-repas',(2.24,H+1.67,-2.15),(3.43,H+.88,-2.15),47)]
+    for n,e,t,f in vues:d.vue(n,e,t,f)
+    d.plan['parcours']=[[0,-2.06],[-2.60,-4.10],[0,-4.10],[3.35,-2.3],[3.35,-5.20],[0,-5.20],[-3.35,-6.30],[-3.35,-7.45],[-4.40,-7.45],[-4.40,ZA],[A,ZA,0],[B,ZA,H],[3.97,ZA,H],[3.97,-6.34,H],[2.24,-6.34,H],[2.24,-2.15,H],[2.24,-4.85,H],[-2.70,-4.85,H],[-2.70,-4.40,H],[-2.20,-2.12,H],[-2.2,-4.85,H],[2.24,-4.85,H],[3.41,-5.14,H],[2.24,-6.34,H],[3.97,-6.34,H],[3.97,ZA,H],[B,ZA,H],[A,ZA,0],[-4.40,ZA],[-4.40,-7.45],[0,-7.00],[0,-2.06]]
+    return d
+
+def lancer():
+    if '--' not in sys.argv:raise SystemExit('Indiquer RACINE_SORTIE après --')
+    sortie=Path(sys.argv[sys.argv.index('--')+1]);atelier.RECETTES[KEY]=(SCENE,'interieur_e00827');SCENES[SCENE]='interieurs_001'
+    plan=atelier.fabriquer(KEY,sortie)
+    dossier=sortie/'jeu/monde/interieurs_001_additions';dossier.mkdir(parents=True,exist_ok=True)
+    (dossier/(KEY+'.json')).write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',encoding='utf8',newline='\n')
+if __name__=='__main__':lancer()
