@@ -511,11 +511,19 @@
           "pin": "ecbf27d0702b17d0b9e28a5e0893331a9126d11b",
           "reason": "V4 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 9/9 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
           "utc_ns": 1798744504532176400
+        },
+        {
+          "nonce": "34d8a4a3bbd344d59f7a84cad20af85f",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "7d3121440686a8814844200308b8b7f9d3d0edde",
+          "reason": "Validation native V4 double revue independante favorable 646/646, 54 captures, 209.90 m, regression E5219 270/270; owner inchange, main/dot et quatre blobs verifies",
+          "utc_ns": 1798747414288596200
         }
       ],
       "owner": "atelier-potions",
-      "pin": "ecbf27d0702b17d0b9e28a5e0893331a9126d11b",
-      "status": "candidate"
+      "pin": "7d3121440686a8814844200308b8b7f9d3d0edde",
+      "status": "merged"
     },
     "e00033": {
       "history": [
