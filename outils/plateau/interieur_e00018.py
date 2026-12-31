@@ -161,7 +161,7 @@ def vitrine(d,x,z,y,a,theme=0):
             typ=(j+k+theme)%3;variant=(j+k)%2
             f=(cristaux,plaque_strates,fossile)[typ];nom=("Cristaux","Strates","Fossile")[typ]+ton+str(variant)
             # Une identité stable par type, couleur et relief; même géométrie instanciée.
-            d.serie(nom,world(u,.755+k*.57,zz),a+.38*sin(j*1.2+k),f,ton,variant)
+            d.serie(nom,world(u,.755+k*.57+(.027 if typ==0 else 0),zz),a+.38*sin(j*1.2+k),f,ton,variant)
 def table_examen(d):
     m=d.lot("TableExamenOctogone","Mobilier")
     with place(d,m,6.37,-4.65,0,2.30,2.30,1.04,0):
@@ -224,7 +224,7 @@ def foyer(d):
         m.taille_douce((0,2.06,0),(3.13,.21,1.47),ARDOISE,GRÈS,coupe=.044,k=2)
         for j in range(4):
             m.taille_douce((0,2.24+j*.16,-.35),(2.71-.28*j,.158,.77),PIERRES[(j+1)%5],GRÈS,coupe=.022)
-        m.taille_douce((0,3.10,-.40),(1.72,.63,.74),"9c9587",GRÈS,coupe=.025)
+        m.taille_douce((0,2.93,-.40),(1.72,.40,.74),"9c9587",GRÈS,coupe=.025)
         for i in range(5):
             m.poutre((-.48+i*.22,.28,-.04),(-.40+i*.21,.48,.21),.071,NOYER,BOIS)
         flamme(m,(0,.42,.08),.56,base="b64c25",milieu="ffb345",coeur="fff2be")
