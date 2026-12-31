@@ -2690,3 +2690,19 @@ Douceurs du Long Chemin, atelier de confiserie/pâtisseries originales pour les 
 GLB SHA256 `4785d1705dd506883759a8c2fbfdd8bf02325a6d299617b7b39652bc8fef25e6`, plan `669bd16b92a148d42e28722513298f110752a2179b5c6e3257491fcd08dc5f58`, Blend `a9c26f312c8e8d76e1643a3e55f8ddb4a9683d1b56c6db093cfe5e0cba027d9c`, source `f2e1add01eda5e5e3e31a0e83652bc8efa382bb9c6002a0ea4a64d9b89352b50`, fiche `f43b54bbb04aff87aed3f6ec50f1a74fb9a91659d3031659067b80515fbe86a5`. Cinq fichiers canon Git vérifiés octet pour octet contre staging local. Preuve visuelle brute et contrats exacts conservés dans `Eclaire-Aincrad-douceurs-stage`. Native Godot C/E jour/soir puis revue indépendante de tout album indispensables.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `41c9d0125ace38be5e4813b070a8b03e080caf2b0ba923a3af4a6789b7469f18`, plan QA `b2db9012e28bff6913680884902feba9b770531f5a90686dcabec375c1f82b27`, revue indépendante `d1043c3d09323b578a7d2ac5ef2aaeb9ed5f8dfb722ec98760557137c29e7dc8`. Reçu de régression prospectif `b68e847e955d60eed903d6f1eb715d5d9681ba2bfe75c7996e0e83970a6d63c2`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## La logette aux brins de saule L0224 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `c0a3f71eeb9e2e731187b997b011d6d1d84f5b60`. [Fiche](../atelier/001/l0224.md). GLB `99e769378b448a3c3a6776ea2d770ddbef27cf34710f3732a725911b7b55514f`, plan canonique `f5ddf8b0cca08beb59c64034323fa5d9a05c6226ba5190aca03d54c624f42090`. Recette isolée : 685/685 contrôles, 60 nouvelles vues, 180.77 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 71/71, 0 vues | `a97afb11aa1964c0807bb2a8773a7cd119a4b60c56644c6efed05e228db67ff7` |
+| marche | 182/182, 0 vues | `490fd7a782ff6b64677f04c6badb9cb979c92193c90e2e8ad9b0ebbf36471758` |
+| jour | 216/216, 30 vues | `7a6487f5d0812645ba4be4ab424af4dc0d12bdbb1196e4b259e45bc71cea919a` |
+| soir | 216/216, 30 vues | `b6e3f383035b717f0946e019fe4f22c11c7a65897f1c6fcc1782963cf68edf02` |
+| Régression E01668 | 178/178 | `0ebb4774946aa1e2e978e2091a431fd28017b15be698db6af25da1efb091ed1d` |
+
+Atelier de vannerie et foyer sur deux niveaux : paniers, ouvrage inachevé, claie, brins, nattes, sièges tressés, table familiale et lit à tête tressée. V7 corrige les coins du siège et l'orientation du coffre. Géométrie véritable à brins distincts, 11 familles, 236 670 triangles, 33,8 Mo, 22/22 centres et pieds contrôlés, 12 poses statiques/31 dynamiques, zéro alerte profil, deux exceptions pied-bas et deux transitions hauteur non certifiées. 15 vues CPU jour + quatre soir relues, transformées concordantes à moins d'un micromètre, compression sans perte évaluée sans déploiement. Revue Godot jour/soir indépendante nécessaire ; finition renforcée, pas de certification AAA ni gameplay commercial.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `99ae429d1ca25392ddafb9ef4a41a02fa97a9c804adf96cb4f5ce983df12e719`, plan QA `38d8757e8b1945393d26a46c729ce86a0bd31647bfd0f19f0120464fdbfb42f5`, revue indépendante `97b7d84ebb745177bec74112f6ed8e754b99637d51ef9cce18f6118b156fd1e7`. Reçu de régression prospectif `07b713c605314d8027638246b422083aac6df350c7ea54d57d5998c33ef28dfb`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

@@ -1372,3 +1372,7 @@ Adresse originale 100177, intérieur non canonique, carte indépendante, accès 
 ### Douceurs du Long Chemin (E01668) — 31 décembre 2026
 
 Adresse originale 101668, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e01668.md) et [recette finale](essais.md#douceurs-du-long-chemin-e01668--contrôle-final-du-31-décembre-2026).
+
+### La logette aux brins de saule (L0224) — 31 décembre 2026
+
+Adresse originale 300224, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0224.md) et [recette finale](essais.md#la-logette-aux-brins-de-saule-l0224--contrôle-final-du-31-décembre-2026).

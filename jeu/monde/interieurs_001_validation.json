@@ -461,6 +461,20 @@
       },
       "preuve": "docs/plateau/essais.md#douceurs-du-long-chemin-e01668--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "81b9309dceb928cfcb45df293ffaa40e3f903ec748590182e45067ab9ccd0618"
+    },
+    "L0224": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/l0224.glb": "99e769378b448a3c3a6776ea2d770ddbef27cf34710f3732a725911b7b55514f"
+      },
+      "preuve": "docs/plateau/essais.md#la-logette-aux-brins-de-saule-l0224--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "f5ddf8b0cca08beb59c64034323fa5d9a05c6226ba5190aca03d54c624f42090"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
