@@ -424,6 +424,62 @@ def reserve(d,x,z,y,a,w=2.63,v=0):
         u=i*w*.26;zloc=.02;xx=x+u*cos(a)-zloc*sin(a);zz=z+u*sin(a)+zloc*cos(a);v0=0 if i<0 else 1
         d.serie("SacFarinePlis"+str(v0),(xx,y+.196,zz),a+i*.17,fut_sac,v0)
 
+def linge_plie(m,x,y,z,w,l,tone,v=0,scale=1.):
+    # A continuous textile ribbon follows multiple genuine rounded folds in section.
+    path=[(-.45,.006),(-.15,.007),(.26,.008),(.44,.015),(.49,.026),(.45,.040),(.25,.045),(-.15,.047),(-.43,.045),(-.49,.060),(-.44,.073),(-.15,.080),(.25,.080),(.43,.076)]
+    N=14
+    def vertex(k,j,back=False):
+        zz,yy=path[k];u=-1+2*j/N
+        bulge=.006*sin(u*4*pi+v+k*.29)*sin(pi*j/N)
+        return x+u*w*.5*(1-.055*cos(k*.55+v)),y+scale*yy+bulge-(.003 if back else 0),z+zz*l+.012*sin(u*pi+v)*(k/len(path))
+    outer=[[vertex(k,j) for j in range(N+1)]for k in range(len(path))]
+    inner=[[vertex(k,j,True) for j in range(N+1)]for k in range(len(path))]
+    for k in range(len(path)-1):
+        for j in range(N):
+            q=[outer[k][j],outer[k+1][j],outer[k+1][j+1],outer[k][j+1]]
+            r=[inner[k][j+1],inner[k+1][j+1],inner[k+1][j],inner[k][j]]
+            col=couleur_mix(tone,LIN,.32 if j in (2,N-3) else .045*sin(k*.65+j*.25)**2)
+            m.face(q,col,ÉTOFFE,uv=[(a[0]/1.3,a[2]/1.3)for a in q]);m.face(r,melange(col,.82),ÉTOFFE,uv=[(a[0]/1.3,a[2]/1.3)for a in r])
+    for k in range(len(path)-1):
+        for j in (0,N):
+            q=[outer[k][j],outer[k+1][j],inner[k+1][j],inner[k][j]]
+            m.face(q,melange(tone,.70),ÉTOFFE,uv=[(0,k/13),(.008,k/13),(.008,(k+1)/13),(0,(k+1)/13)])
+    m.courbe(outer[-1],.004,melange(tone,.73),ÉTOFFE,8)
+
+def linge_roule(m,x,y,z,r,l,tone,v=0):
+    # Real cloth cylinder with uneven surface and visible winding spiral at the front end.
+    N=36;M=8;rows=[]
+    for j in range(M+1):
+        zz=z-l*.5+l*j/M;row=[]
+        for k in range(N):
+            a=tau*k/N;rr=r*(1+.035*sin(a*5+j*.41+v)+.02*sin(a*9-j*.3))
+            row.append((x+rr*cos(a),y+rr*sin(a),zz+.009*sin(a*3+v)*(j/M)**2))
+        rows.append(row)
+    for j in range(M):
+        for k in range(N):
+            j2=(k+1)%N;q=[rows[j][k],rows[j][j2],rows[j+1][j2],rows[j+1][k]]
+            m.face(q,melange(tone,.94+.038*sin(k*.31+j*.29)),ÉTOFFE,uv=[(k/N,j/M*1.3),(j2/N,j/M*1.3),(j2/N,(j+1)/M*1.3),(k/N,(j+1)/M*1.3)])
+    m.face(rows[0][::-1],melange(tone,.86),ÉTOFFE);m.face(rows[-1],tone,ÉTOFFE)
+    spiral=[]
+    for k in range(76):
+        a=tau*2.7*k/75;rr=.007+(r-.012)*k/75
+        spiral.append((x+rr*cos(a),y+rr*sin(a),z+l*.5+.013))
+    m.courbe(spiral,.004,melange(tone,.68),ÉTOFFE,7)
+    m.courbe([rows[-1][k]for k in range(N)]+[rows[-1][0]],.006,melange(tone,.77),ÉTOFFE,9)
+
+def panier_linge(m,rx,rz,h):
+    # Smaller laundry hamper: enough visible woven ribs without the dense hero bakery basket.
+    n=18
+    m.taille_douce((0,.024,0),(rx*1.25,.046,rz*1.25),PIN,BOIS,coupe=.027)
+    for k in range(n):
+        a=tau*k/n
+        m.courbe([(.69*rx*cos(a),.04,.69*rz*sin(a)),(.84*rx*cos(a),h*.52,.84*rz*sin(a)),(rx*cos(a),h,rz*sin(a))],.012,melange("b38b51",.91+.045*(k%4)),BOIS,7)
+    for j in range(6):
+        yy=.043+(h-.043)*j/5;rr=.69+.31*j/5
+        m.courbe([((rx*rr+.006*sin(k*pi/2+j))*cos(tau*k/36),yy+.004*sin(k*pi/2+j),(rz*rr+.006*sin(k*pi/2+j))*sin(tau*k/36))for k in range(37)],.012,melange("b99862",.90+.04*(j%3)),BOIS,7)
+    for j in (0,1):
+        m.courbe([(rx*cos(tau*k/36),h+j*.011,rz*sin(tau*k/36))for k in range(37)],.013,"bca170",BOIS,7)
+
 def linge_range(d,x,z,y,a,w=2.56,v=0):
     m=d.lot("LingeFamilialCorbeille","Mobilier")
     with place(d,m,x,z,y,w,.93,1.42,a):
@@ -431,17 +487,85 @@ def linge_range(d,x,z,y,a,w=2.56,v=0):
             for t in (-.34,.34):m.taille_douce((u,.66,t),(.13,1.32,.13),NOYER,BOIS,coupe=.027)
         for yy in (.16,.65,1.22):
             m.taille_douce((0,yy,0),(w,.085,.84),PIN,BOIS,coupe=.023)
-        for i in range(3):
-            u=-.66+.39*i
-            for j in range(3):
-                with m.repere(u,.704+j*.073,-.03,.04*sin(i+j)):
-                    m.taille_douce((0,.036,0),(.35,.07,.45),(LIN,"b6bdaa","d6b69b")[(i+j)%3],ÉTOFFE,coupe=.032)
-                    m.courbe([(-.15,.058,.228),(-.07,.062,.229),(.09,.059,.228),(.15,.058,.228)],.004,melange(LIN,.78),ÉTOFFE,7)
-        with m.repere(.87,.211,-.03):panier_tresse(m,.28,.26,.24,2)
-        for i in range(3):
-            with m.repere(-.64+.5*i,1.264,-.04,.07*sin(i)):
-                m.taille_douce((0,.05,0),(.44,.1,.45),(LIN,"b5b69d","c5a68e")[i],ÉTOFFE,coupe=.044)
-        m.taille_douce((-.72,.275,0),(.62,.13,.55),TERRE,ÉTOFFE,coupe=.045)
+        # Folded sheets with visible loops, an actual rolled towel and woven basket at eye level.
+        linge_plie(m,-.55,.694,-.02,.52,.52,LIN,1);linge_plie(m,-.55,.78,-.025,.48,.48,"b6bdaa",2)
+        linge_plie(m,.09,.694,.01,.44,.49,"d6b69b",0)
+        with m.repere(.81,.695,-.04):panier_linge(m,.27,.25,.23)
+        linge_roule(m,-.64,1.357,-.03,.095,.46,LIN,0)
+        linge_roule(m,-.31,1.345,.01,.083,.42,"aeba99",1)
+        linge_plie(m,.40,1.263,-.05,.63,.52,"c5a68e",1)
+        linge_plie(m,.43,1.349,-.06,.56,.45,LIN,2,.75)
+        # Lower shelf: laundry hamper with cloth trailing over lip.
+        with m.repere(-.64,.204,-.03):panier_linge(m,.34,.28,.27)
+        linge_plie(m,-.64,.222,-.03,.39,.39,TERRE,0)
+        linge_roule(m,.39,.29,.02,.081,.43,"bfc5ae",2)
+        linge_roule(m,.64,.29,-.01,.087,.41,LIN,1)
+
+def reserve_habitee(d,x,z,y,a,w,v=0):
+    # Distinct domestic storage, crates and turned jars rather than the two flour sacks of the shop.
+    m=d.lot("GardeMangerFournilFamille","Mobilier")
+    with place(d,m,x,z,y,w,.93,.97,a):
+        m.taille_douce((0,.075,0),(w,.15,.86),NOYER,BOIS,coupe=.029)
+        for k in (-1,1):
+            u=k*w*.245
+            m.taille_douce((u,.125,0),(w*.44,.10,.71),PIN,BOIS,coupe=.018)
+            for t in (-.315,.315):
+                for i in range(3):m.taille_douce((u,.21+i*.09,t),(w*.44,.078,.064),melange(PIN,.9+.07*i),BOIS,coupe=.012)
+            for o in (-w*.199,w*.199):
+                for j0 in range(3):m.taille_douce((u+o,.21+j0*.09,0),(.071,.077,.63),NOYER,BOIS,coupe=.012)
+                for t in (-.32,.32):m.taille_douce((u+o,.31,t),(.090,.385,.088),NOYER,BOIS,coupe=.013)
+            if k<0:
+                for i in range(5):
+                    ang=i*2.39996;rr=.06+.1*sqrt(i/5)
+                    m.boule((u+rr*cos(ang),.46,.04+rr*sin(ang)),(.086,.073,.08),("aa7941","9c8258","aa9060")[i%3],FRUIT,24,12)
+            else:
+                for i,dx in enumerate((-.20,.15)):
+                    xx=u+dx;rad=.101+.021*i
+                    profil(m,xx,.176,0,[(0,rad*.66),(.06,rad*.89),(.19,rad),(.32,rad*.87),(.35,rad*.53),(.42,rad*.62)],TERRE if i else OLIVE,ÉMAIL,n=32)
+                    m.fut((xx,.597,0),(xx,.627,0),rad*.65,rad*.65,NOYER,BOIS,24)
+                    m.taille_douce((xx,.64,0),(.046,.029,.045),PIN,BOIS,coupe=.008)
+        if v==1:
+            linge_plie(m,0,.155,-.05,.39,.39,LIN,1)
+
+def chevet_personnel(d,x,z,y,a,v):
+    # Different household members are legible through their bedside objects.
+    m=d.lot("ChevetsFournilPersonnels","Mobilier")
+    w=.68 if v==0 else .60;depth=.62
+    with place(d,m,x,z,y,w,depth,1.14,a):
+        if v==1:
+            for u in (-.22,.22):
+                for t in (-.21,.21):m.taille_douce((u,.29,t),(.095,.58,.095),PIN,BOIS,coupe=.021)
+            for t in (-.22,.22):m.taille_douce((0,.323,t),(.48,.092,.10),NOYER,BOIS,coupe=.017)
+            m.taille_douce((0,.63,0),(w,.13,.60),NOYER,BOIS,coupe=.035)
+            # Original small carved horse on bench; clear rounded silhouette, four legs and mane.
+            for u in (-.095,.095):
+                for t in (-.045,.045):m.poutre((u,.697,t),(u*.94,.82,t),.021,PIN,BOIS)
+            m.boule((0,.851,0),(.145,.065,.060),PIN,BOIS,28,12)
+            m.poutre((.092,.86,0),(.145,.978,0),.062,PIN,BOIS)
+            m.boule((.185,.969,0),(.072,.041,.039),NOYER,BOIS,24,12)
+            for t in (-.025,.025):m.poutre((.15,1.000,t),(.14,1.044,t),.018,PIN,BOIS)
+            m.courbe([(-.115,.86,0),(-.175,.82,0),(-.19,.762,.014)],.018,NOYER,BOIS,10)
+            m.boule((.19,.981,.037),(.008,.008,.004),FERNOIR,BOIS,12,6)
+            linge_plie(m,-.17,.698,-.17,.22,.21,TERRE,1,.65)
+        else:
+            for u in (-w*.38,w*.38):
+                for t in (-.21,.21):m.taille_douce((u,.085,t),(.11,.17,.12),NOYER,BOIS,coupe=.019)
+            m.taille_douce((0,.42,0),(w-.06,.50,.53),PIN,BOIS,coupe=.028)
+            m.taille_douce((0,.71,0),(w,.13,.62),NOYER,BOIS,coupe=.028)
+            for yy in (.32,.54):
+                m.taille_douce((0,yy,.274),(w-.12,.17,.05),NUIT if v==0 else OLIVE,BOIS,coupe=.017)
+                m.poutre((-.048,yy,.31),(.048,yy,.31),.019,CUIVRE,LAITON)
+            if v==0:
+                m.taille_douce((-.135,.807,-.03),(.29,.060,.30),NOYER,BOIS,coupe=.018)
+                for i in range(4):m.taille_douce((-.135,.84+i*.008,-.03),(.27,.007,.28),LIN,ÉTOFFE,coupe=.003)
+                m.taille_douce((-.135,.875,-.03),(.29,.022,.30),TERRE,BOIS,coupe=.010)
+                m.courbe([(-.25,.887,-.17),(-.14,.886,-.17),(-.02,.887,-.17)],.005,CUIVRE,LAITON,8)
+                m.fut((.20,.777,.065),(.20,.99,.065),.035,.030,CUIVRE,LAITON,24)
+                m.fut((.20,.990,.065),(.20,1.08,.065),.027,.023,LIN,ÉTOFFE,24)
+                m.poutre((.20,1.080,.065),(.20,1.096,.065),.008,FERNOIR,FER)
+            else:
+                recipient(m,.01,.776,.00,[(0,.080),(.016,.14),(.053,.21),(.075,.21),(.08,.20),(.065,.19),(.033,.13),(.026,.06)],"c2a887",44)
+                linge_plie(m,-.15,.778,-.19,.24,.21,LIN,2,.65)
 
 def coffre(d,x,z,y,a,w=2.18,v=0):
     m=d.lot('BuffetsBoisPatineFournil','Mobilier')
@@ -483,24 +607,42 @@ def banc(d,x,z,y,a,w,v=0):
         for u in (-w*.4,w*.4):m.poutre((u,.55,-.26),(u,.93,-.30),.071,NOYER,BOIS)
         m.taille_douce((0,.89,-.29),(w-.13,.15,.09),NOYER,BOIS,coupe=.031)
 
+def recipient(m,x,y,z,prof,ton,n=40):
+    rows=[[(x+r*cos(tau*k/n),y+yy,z+r*sin(tau*k/n))for k in range(n)]for yy,r in prof]
+    for i,(a,b) in enumerate(zip(rows,rows[1:])):
+        for k in range(n):
+            j=(k+1)%n;m.face([a[k],b[k],b[j],a[j]],melange(ton,.90+.06*sin(i*.49)),ÉMAIL)
+    m.face(rows[0],melange(ton,.76),ÉMAIL);m.face(rows[-1][::-1],melange(ton,.85),ÉMAIL)
+
 def repas(d,x,z,y):
     m=d.lot('TableFamilleBoulangers','Mobilier')
     with place(d,m,x,z,y,2.65,1.20,.84,0):
         for u in (-1.05,1.05):
             m.taille_douce((u,.34,0),(.21,.68,1.05),NOYER,BOIS,coupe=.043);m.bloc((u,.21,.54),(.11,.07,.022),PIN,BOIS)
         for i in range(4):m.taille_douce((0,.77,(i-1.5)*.298),(2.65,.14,.292),melange(PIN,.96+.03*(i%3)),BOIS,k=0,coupe=.015)
+        # Four individual shallow plates and true hollow handled cups, different foods and reused linens.
         for u in (-.75,.75):
             for t in (-.35,.35):
-                m.fut((u,.844,t),(u,.88,t),.14,.15,LIN,ÉMAIL,18);m.fut((u+.22,.847,t),(u+.22,.99,t),.057,.06,TERRE,ÉMAIL,16)
+                c=LIN if u*t>0 else "d3b28d"
+                recipient(m,u,.842,t,[(0,.052),(.011,.099),(.028,.145),(.039,.153),(.044,.144),(.035,.129),(.016,.079),(.015,.041)],c,44)
+                x0=u+.21;zc=t-.018
+                recipient(m,x0,.845,zc,[(0,.041),(.012,.051),(.091,.057),(.146,.062),(.151,.054),(.143,.046),(.099,.045),(.032,.036),(.026,.012)],TERRE if u>0 else OLIVE,36)
+                m.courbe([(x0+.055,.978,zc),(x0+.108,.981,zc),(x0+.123,.919,zc),(x0+.058,.887,zc)],.013,TERRE if u>0 else OLIVE,ÉMAIL,12)
         with m.repere(0,.847,0):panier_tresse(m,.27,.22,.11,0)
-        # One meal underway, fruit and napkin on table; distinct from counter.
-        for i,(u,t) in enumerate(((-.75,-.35),(.75,.35))):
-            for k in range(3):
-                m.boule((u+.056*cos(k*2.1),.910,t+.048*sin(k*2.1)),(.043,.029,.039),("bf9955","9f7446","ba8b4b")[k],FRUIT,16,8)
-        m.taille_douce((-.50,.86,.10),(.25,.026,.26),LIN,ÉTOFFE,coupe=.018)
-        m.fut((.52,.849,-.06),(.52,1.085,-.06),.078,.049,"9c5945",ÉMAIL,32)
-        m.courbe([(.575,.99,-.06),(.641,1.02,-.06),(.66,.93,-.06),(.584,.90,-.06)],.015,"9c5945",ÉMAIL,10)
+        # Keep central bread hero unchanged; small dishes distinguish a meal under way.
         m.taille_douce((0,.914,0),(.34,.035,.28),LIN,ÉTOFFE,coupe=.015)
+        for k in range(3):
+            u=-.75+.052*cos(k*2.1);t=-.35+.046*sin(k*2.1)
+            m.boule((u,.885,t),(.040,.027,.039),("bf9955","885f3b","b99554")[k],FRUIT,18,8)
+        for k in range(2):
+            u=.75-.036+.053*k;t=.35+.021*sin(k)
+            m.taille_douce((u,.884,t),(.087,.043,.115),"ad743b",PATE,coupe=.022)
+            m.face([(u-.036,.907,t-.035),(u+.036,.907,t-.035),(u+.035,.907,t+.035),(u-.034,.907,t+.035)],"e5bd84",PATE)
+        recipient(m,-.75,.863,.35,[(0,.045),(.020,.086),(.061,.108),(.070,.101),(.062,.092),(.026,.064),(.022,.02)],"ab8865",32)
+        m.boule((-.75,.898,.35),(.060,.012,.057),"967951",PATE,22,10)
+        linge_plie(m,-.50,.842,.10,.25,.26,LIN,2,.4)
+        recipient(m,.52,.843,-.06,[(0,.061),(.035,.089),(.14,.099),(.22,.063),(.265,.065),(.270,.057),(.258,.048),(.21,.045),(.05,.035),(.028,.018)],"9c5945",40)
+        m.courbe([(.578,1.075,-.06),(.656,1.058,-.06),(.662,.958,-.06),(.583,.925,-.06)],.017,"9c5945",ÉMAIL,12)
     serie_pain(d,x,y+.936,z,0,0)
 
 def coussin(m,x,y,z,w,l,h,tone):
@@ -525,42 +667,44 @@ def coussin(m,x,y,z,w,l,h,tone):
     for k in range(n):j=(k+1)%n;bot=fv(pi,tau*(k+.5)/n);face([bot,rings[-1][k],rings[-1][j]],melange(tone,.86))
 
 def couverture(m,w,l,tone,v):
-    # Woven quilt with rounded draped edge over the actual mattress rim, real hanging folds.
-    N,M=32,35;half=(w-.07)*.5+.013;z0=-l*.11;z1=(l-.07)*.5+.012
+    N,M=38,40;half=(w-.07)*.5+.013
+    z0=(-l*.17,-l*.055,-l*.085)[v];z1=(l-.07)*.5+.014
     def pt(i,j):
-        u=-half+2*half*i/N;z=z0+(z1-z0)*j/M
-        e=sin(pi*i/N)**.65*sin(pi*j/M)**.58
-        wrinkle=(.016*sin(18*z+5*u+v)+.009*sin(13*u-7*z)+.005*cos(24*u+z))*e
-        # The blanket rests on the mattress (.705), never below it on the top.
-        return (u,.739+wrinkle+.007*cos(pi*i/N*2),z+.003*sin(4*pi*i/N)*(j/M)**3)
-    grid=[[pt(i,j) for i in range(N+1)] for j in range(M+1)]
+        u=-1+2*i/N;t=j/M
+        x=u*half*(1-.008*sin(pi*t)*cos(v+t*6))
+        z=z0+(z1-z0)*t+(.055*sin(u*1.8+v)+.025*cos(u*5+v))*(1-t)**3+.005*sin(u*8+v)*t
+        env=sin(pi*i/N)**.65
+        # A soft lump and genuine broad diagonal folds (no planar bedspread).
+        lump=.035*exp(-((u-.24+.20*v)/.55)**2-((t-.53)/.29)**2)
+        wave=.028*(.5+.5*sin(u*7.6+t*12+v))**2*env*sin(pi*t)**.65
+        wrinkle=.013*sin(u*17-t*16+v)*env*sin(pi*t)**.6
+        yy=max(.713,.728+lump+wave+wrinkle+.012*cos(u*4+t*6))
+        return x,yy,z
+    grid=[[pt(i,j) for i in range(N+1)]for j in range(M+1)]
     def tint(i,j):
-        base=melange(tone,.92+.055*sin(i*.85+j*.41)+.018*cos(i*2.4))
-        if v==0 and (i in (2,3,N-3,N-4) or j in (3,4,M-3,M-4)):return couleur_mix(base,LIN,.36)
-        if v==1 and ((i//4+j//5)%3==0):return couleur_mix(base,LIN,.18)
-        if v==2 and j>=M-7:return couleur_mix(base,"e4b895",.24+.12*(j%3==0))
+        base=melange(tone,.89+.07*sin(i*.45+j*.28)+.024*cos(i*1.7-j*.9))
+        if v==0 and (i in (2,3,N-3,N-4) or j in (2,3,M-3,M-4)):return couleur_mix(base,LIN,.38)
+        if v==1 and ((i//5+j//6)%2==0):return couleur_mix(base,"e1cf9d",.30)
+        if v==2 and j>=M-8:return couleur_mix(base,"e4b895",.28+.09*(j%3==0))
         return base
     for j in range(M):
         for i in range(N):
             ps=[grid[j][i],grid[j+1][i],grid[j+1][i+1],grid[j][i+1]]
-            m.face(ps,mat=ÉTOFFE,tons=[tint(i,j),tint(i,j+1),tint(i+1,j+1),tint(i+1,j)],uv=[(a[0]/1.3,a[2]/1.3) for a in ps])
-    # Free edges below mattress top: round-over with varied hanging folds, along exterior
-    # of mattress and before the frame side/foot outer limit. No solid flat bottom polygon.
-    def drop(edge,side,offset):
+            m.face(ps,mat=ÉTOFFE,tons=[tint(i,j),tint(i,j+1),tint(i+1,j+1),tint(i+1,j)],uv=[(a[0]/1.3,a[2]/1.3)for a in ps])
+    # Round cloth drape, multiple actual folds descend over the exterior lip.
+    for side,edge,sgn in (("foot",grid[-1],-1),("side",[r[-1]for r in grid],1),("side",[r[0]for r in grid],-1)):
         for k in range(len(edge)-1):
             a,b=edge[k:k+2]
             def ring(q,j,t):
-                x,y,z=q;wave=.008*sin(j*.64+v*1.6);depth=.082+.018*sin(j*.53+v)
-                if side=="foot":z+=.004*sin(pi*t)+.004*wave
-                else:x+=offset*.004*sin(pi*t)
+                x,y,z=q;wave=.011*sin(j*.64+v*1.6);depth=.112+.035*sin(j*.39+v)
+                if side=="foot":z+=(.008+wave*.4)*sin(pi*t)
+                else:x+=(1 if x>0 else -1)*(.008+wave*.4)*sin(pi*t)
                 return (x,y-depth*t,z),melange(tone,.94-.15*t+.025*sin(j*.64+v))
-            for n in range(5):
-                t=n/5;tt=(n+1)/5;r=[ring(a,k,t),ring(b,k+1,t),ring(b,k+1,tt),ring(a,k,tt)]
-                ps=[q[0] for q in r];m.face(ps if offset>0 else ps[::-1],mat=ÉTOFFE,tons=[q[1] for q in (r if offset>0 else r[::-1])],uv=[(0,t*.13),(1/32,t*.13),(1/32,tt*.13),(0,tt*.13)])
-    drop(grid[-1],"foot",-1);drop([r[-1] for r in grid],"side",1);drop([r[0] for r in grid],"side",-1)
-    # Head hem and stitched folded stripe, physically on top.
-    for i in range(N):
-        a,b=grid[1][i],grid[1][i+1];m.face([(a[0],a[1]+.002,a[2]),(b[0],b[1]+.002,b[2]),(b[0],b[1]+.007,b[2]+.025),(a[0],a[1]+.007,a[2]+.025)],melange(tone,1.08),ÉTOFFE)
+            for n in range(6):
+                t=n/6;tt=(n+1)/6;r=[ring(a,k,t),ring(b,k+1,t),ring(b,k+1,tt),ring(a,k,tt)]
+                ps=[q[0]for q in r];m.face(ps if sgn>0 else ps[::-1],mat=ÉTOFFE,tons=[q[1]for q in (r if sgn>0 else r[::-1])],uv=[(0,t*.13),(1/38,t*.13),(1/38,tt*.13),(0,tt*.13)])
+    # Fold-over head edge physically follows waves; seam and returned flap, not planar border.
+    m.courbe(grid[0],.014,couleur_mix(tone,LIN,.20),ÉTOFFE,10)
 
 def lit(d,x,z,y,a,v):
     w,l=(1.87,2.15) if v==0 else (1.24,2.02)
@@ -571,12 +715,15 @@ def lit(d,x,z,y,a,v):
         m.taille_douce((0,.48,0),(w,.17,l),PIN,BOIS,coupe=.04)
         m.taille_douce((0,.63,0),(w-.07,.15,l-.07),LIN,ÉTOFFE,coupe=.04)
         tone=(NUIT,OLIVE,TERRE)[v];couverture(m,w,l,tone,v)
+        for u in (-w*.38,w*.38):
+            m.taille_douce((u,.756,-l*.44),(.10,.50,.10),NOYER,BOIS,coupe=.022)
         for u in ((-w*.23,w*.23) if v==0 else (0,)):coussin(m,u,.778,-l*.28,w*(.36 if v==0 else .70),.41,.148,LIN)
         if v==0:
             m.taille_douce((0,.94,-l*.44),(w-.06,.36,.086),NOYER,BOIS,coupe=.05)
             for u in (-w*.28,0,w*.28):m.face([(u-.045,.92,-l*.44+.046),(u,1.03,-l*.44+.046),(u+.045,.92,-l*.44+.046),(u,.82,-l*.44+.046)],LIN,BOIS)
         elif v==1:
             for i in range(4):m.taille_douce(((i-1.5)*w*.21,.9,-l*.44),(.15,.31+.08*(i in(1,2)),.08),NOYER,BOIS,coupe=.025)
+            m.taille_douce((0,.755,-l*.44),(w-.09,.09,.095),NOYER,BOIS,coupe=.018)
         else:
             m.taille_douce((0,.88,-l*.44),(w-.06,.25,.082),NOYER,BOIS,coupe=.028);m.poutre((-w*.41,1.0,-l*.44),(w*.41,1.0,-l*.44),.07,PIN,BOIS)
 
@@ -625,13 +772,13 @@ def construire(cle=KEY):
     for i in (-1,1):panneau(d,i*W/6,2.18,-D+.33,0,1.06,.82,i+1)
     tapis(d,0,-2.48,0,2.65,3.13,0);tapis(d,4.35,-3.30,0,1.72,2.82,1)
     # Family and stock at intermediate level. Bed is separate from the baker's ledger table, and dry store is identifiable.
-    lit(d,-7.2,-1.80,H,pi,0);coffre(d,-5.30,-.95,H,pi,1.52,2);repas(d,7.2,-2.0,H);banc(d,7.2,-.92,H,pi,2.28,0)
-    banc(d,0,-.96,H,pi,2.35,2);reserve(d,-9.43,-5.20,H,-pi/2,2.58,1);coffre(d,9.42,-5.0,H,pi/2,2.23,1)
+    lit(d,-7.2,-1.80,H,pi,0);chevet_personnel(d,-8.73,-3.04,H,-pi/2,0);coffre(d,-5.30,-.95,H,pi,1.52,2);repas(d,7.2,-2.0,H);banc(d,7.2,-.92,H,pi,2.28,0)
+    banc(d,0,-.96,H,pi,2.35,2);reserve_habitee(d,-9.43,-5.20,H,-pi/2,2.58,0);coffre(d,9.42,-5.0,H,pi/2,2.23,1)
     panneau(d,-4.0,H+2.01,-.30,pi,.95,.82,2);panneau(d,4.0,H+2.01,-.30,pi,.95,.82,0);panneau(d,-10.28,H+2.01,-D/2,-pi/2,1.05,.82,1);panneau(d,10.28,H+2.01,-D/2,pi/2,1.05,.82,2)
     for i in (-1,1):panneau(d,i*W/6,H+1.91,-D+.33,0,1.06,.82,i+1)
     tapis(d,0,-2.1,H,2.57,2.50,2)
-    lit(d,-7.2,-1.80,U,pi,1);coffre(d,-5.30,-.95,U,pi,1.52,0);lit(d,7.2,-1.80,U,pi,2);coffre(d,5.30,-.95,U,pi,1.52,2);banc(d,0,-.96,U,pi,2.35,1)
-    reserve(d,-7.2,-8.92,U,0,2.56,0);coffre(d,0,-8.92,U,0,2.52,2);linge_range(d,7.2,-8.92,U,0,2.56,1);banc(d,-9.42,-7.38,U,-pi/2,2.22,1);banc(d,9.42,-7.38,U,pi/2,2.22,0)
+    lit(d,-7.2,-1.80,U,pi,1);chevet_personnel(d,-8.34,-3.04,U,-pi/2,1);coffre(d,-5.30,-.95,U,pi,1.52,0);lit(d,7.2,-1.80,U,pi,2);chevet_personnel(d,8.34,-3.04,U,pi/2,2);coffre(d,5.30,-.95,U,pi,1.52,2);banc(d,0,-.96,U,pi,2.35,1)
+    reserve_habitee(d,-7.2,-8.92,U,0,2.56,1);coffre(d,0,-8.92,U,0,2.52,2);linge_range(d,7.2,-8.92,U,0,2.56,1);banc(d,-9.42,-7.38,U,-pi/2,2.22,1);banc(d,9.42,-7.38,U,pi/2,2.22,0)
     panneau(d,-4.0,U+2.01,-.30,pi,.95,.82,1);panneau(d,4.0,U+2.01,-.30,pi,.95,.82,2);panneau(d,-10.28,U+2.01,-D/2,-pi/2,1.05,.82,0);panneau(d,10.28,U+2.01,-D/2,pi/2,1.05,.82,1)
     for i in (-1,1):panneau(d,i*W/6,U+1.91,-D+.33,0,1.06,.82,i+1)
     tapis(d,0,-2.10,U,2.60,2.52,1);tapis(d,0,-7.13,U,3.50,.97,0)
@@ -656,6 +803,9 @@ def construire(cle=KEY):
     d.vue("detail-farinier-coutures",(-8.1,1.67,-7.5),(-8.1,.60,-8.78),45)
     d.vue("detail-banc-tenons",(5.4,H+1.67,-0.92),(6.1,H+.48,-.92),46)
     d.vue("detail-literie-pli",(-5.62,H+1.67,-1.83),(-7.2,H+.78,-1.45),48)
+    d.vue("detail-chevet-parents",(-5.62,H+1.67,-1.83),(-8.73,H+.85,-3.04),47)
+    d.vue("detail-chevet-enfant",(-5.60,U+1.67,-1.83),(-8.34,U+.86,-3.04),46)
+    d.vue("detail-chevet-invite",(5.60,U+1.67,-1.83),(8.34,U+.86,-3.04),46)
     d.plan["parcours"]=[[0,-2.10],[4.55,-2.95],[4.55,-5.57],[8.18,-5.57],[8.18,-3.42],[8.18,-5.57],[4.55,-5.57],[0,-5.57],[-2.67,-5.57],[-2.67,-3.20],[-2.67,-5.57],[-6.57,-5.57],[-6.57,-4.42],[-6.57,-7.50],[-8.1,-7.50],[-6.1,-7.50],[-6.1,ZA],[A,ZA,0],[B,ZA,H],[6.2,ZA,H],[6.2,ZB,H],[6.2,-4.12,H],[5.40,-4.12,H],[5.40,-2.0,H],[0,-1.83,H],[-5.62,-1.83,H],[0,-1.83,H],[5.40,-2.0,H],[5.40,-4.12,H],[6.2,-4.12,H],[6.2,ZB,H],[B,ZB,H],[A,ZB,U],[-6.1,ZB,U],[-6.1,-4.0,U],[-5.60,-1.83,U],[0,-1.83,U],[5.60,-1.83,U],[0,-1.83,U],[-5.60,-1.83,U],[-6.1,-4.0,U],[-6.1,ZB,U],[-6.1,-7.77,U],[-7.2,-7.77,U],[-6.1,-7.77,U],[7.2,-7.77,U],[-6.1,-7.77,U],[-6.1,ZB,U],[A,ZB,U],[B,ZB,H],[6.2,ZB,H],[6.2,ZA,H],[B,ZA,H],[A,ZA,0],[-6.1,ZA],[-6.1,-7.10],[0,-7.10],[0,-2.10]]
     return d
 
