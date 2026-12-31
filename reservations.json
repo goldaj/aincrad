@@ -1270,10 +1270,18 @@
           "pin": "b5e09b2506574c1264884724eb1fe8f2663673b6",
           "reason": "V3.2 retouche artistique apres refus natif; prevol geometrique exact valide, nouvelle revue native requise",
           "utc_ns": 1798723075626204500
+        },
+        {
+          "nonce": "337290ab65f94b74bed86f2a4dbb1b60",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "6933aaa25cae968d725eebb0b49c7c05f4448a0e",
+          "reason": "V3.3 logis et linge apres refus artistique, 28 maillages inchanges dont heros, prevol exact, recette native requise",
+          "utc_ns": 1798724671682793900
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "b5e09b2506574c1264884724eb1fe8f2663673b6",
+      "pin": "6933aaa25cae968d725eebb0b49c7c05f4448a0e",
       "status": "candidate"
     },
     "e00224": {
