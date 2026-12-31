@@ -1862,10 +1862,18 @@
           "pin": "6596fbe4d3835c3a5cc0e63d09834690802bf63d",
           "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798722195939969600
+        },
+        {
+          "nonce": "4527a02a87d841eda397f028d1aefc44",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "64da647d0939107ed80ebfb522d240e4d4850c2e",
+          "reason": "Correction artistique V2 apres revue native; cinq fichiers et pins exacts, nouveau controle attendu.",
+          "utc_ns": 1798727828486972000
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "6596fbe4d3835c3a5cc0e63d09834690802bf63d",
+      "pin": "64da647d0939107ed80ebfb522d240e4d4850c2e",
       "status": "candidate"
     },
     "r0003": {
