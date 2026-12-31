@@ -1366,11 +1366,19 @@
           "owner": "architecture-interieurs",
           "reason": "Dry-run confirmed active non-published address",
           "utc_ns": 1798721658058760153
+        },
+        {
+          "nonce": "2ab2a6d102434bd39ad407cb46218e25",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "7dd66225387ef9af4f8e6580616bcb1411ee0d62",
+          "reason": "Candidate V4 published, preflight and artist CPU exact, native QA pending",
+          "utc_ns": 1798721933359474100
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "7dd66225387ef9af4f8e6580616bcb1411ee0d62",
+      "status": "candidate"
     },
     "e01624": {
       "history": [
