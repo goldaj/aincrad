@@ -1328,3 +1328,7 @@ Adresse originale 100728, intérieur non canonique, carte indépendante, accès 
 ### Dinanderie des reflets rouges (E00433) — 31 décembre 2026
 
 Adresse originale 100433, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00433.md) et [recette finale](essais.md#dinanderie-des-reflets-rouges-e00433--contrôle-final-du-31-décembre-2026).
+
+### Cartographie des chemins d'encre (E00026) — 31 décembre 2026
+
+Adresse originale 100026, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00026.md) et [recette finale](essais.md#cartographie-des-chemins-dencre-e00026--contrôle-final-du-31-décembre-2026).

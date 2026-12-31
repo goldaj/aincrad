@@ -307,6 +307,20 @@
       },
       "preuve": "docs/plateau/essais.md#dinanderie-des-reflets-rouges-e00433--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "9447cb366329b705089eb63280ae5465ecc59dd48e690bab2eaf6679bf9db941"
+    },
+    "E00026": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00026.glb": "3a8c2e357e3048795f6c99067873f06a90109e378873dd530dca2b1fe12446b6"
+      },
+      "preuve": "docs/plateau/essais.md#cartographie-des-chemins-dencre-e00026--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "d3da48061a527f0ec5cbdd9f00a49eba5c558c6408c067295d5bb1d6ab7328f7"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
