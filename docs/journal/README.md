@@ -2864,3 +2864,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · L0004** — [Recette finale](../plateau/essais.md#logette-des-sièges-retrouvés-l0004--contrôle-final-du-31-décembre-2026) : 475/475, 48 nouvelles vues, 99.28 m à pied et régression E00020 146/146. Revue indépendante favorable.
 
 - **Assistant · E05109** — [Recette finale](../plateau/essais.md#les-fleurs-du-seuil-e05109--contrôle-final-du-31-décembre-2026) : 705/705, 66 nouvelles vues, 226.52 m à pied et régression L0004 116/116. Revue indépendante favorable.
+
+- **Assistant · E05219** — [Recette finale](../plateau/essais.md#latelier-des-plateaux-et-des-casse-têtes-e05219--contrôle-final-du-31-décembre-2026) : 993/993, 80 nouvelles vues, 404.04 m à pied et régression E05109 184/184. Revue indépendante favorable.

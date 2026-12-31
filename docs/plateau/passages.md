@@ -1464,3 +1464,7 @@ Adresse originale 300004, intérieur non canonique, carte indépendante, accès 
 ### Les fleurs du seuil (E05109) — 31 décembre 2026
 
 Adresse originale 105109, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e05109.md) et [recette finale](essais.md#les-fleurs-du-seuil-e05109--contrôle-final-du-31-décembre-2026).
+
+### L’atelier des plateaux et des casse-têtes (E05219) — 31 décembre 2026
+
+Adresse originale 105219, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e05219.md) et [recette finale](essais.md#latelier-des-plateaux-et-des-casse-têtes-e05219--contrôle-final-du-31-décembre-2026).
