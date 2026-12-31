@@ -491,4 +491,4 @@ Les [cadrages et mesures de rendu d’Horunka](../docs/horunka/comparaison.md) r
 
 ### Intérieurs ordinaires : export indépendant
 
-Pour une maison ordinaire du 001, utiliser [le lanceur additif](plateau/EXPORT_INTERIEUR_ADDITIF.md), son contrat CLE/SCENE et le [registre d'adresses](../docs/atelier/interieurs-ordinaires-001.md). Préférer une source Blender et un fragment distincts, puis générer l'index depuis les fragments avec python -B outils/plateau/index_interieurs_additions.py --check après régénération. La recette seule ne justifie jamais la validation ; rejouer les contrôles du jeu et inspecter les vues avant fusion.
+Pour une maison ordinaire du 001, utiliser [le lanceur additif](plateau/EXPORT_INTERIEUR_ADDITIF.md), son contrat `CLE`/`SCENE` et le [registre d'adresses](../docs/atelier/interieurs-ordinaires-001.md). Préférer une source Blender et un fragment distincts, puis générer l'index depuis les fragments avec `python -B outils/plateau/index_interieurs_additions.py` et vérifier avec `--check`. La recette seule ne justifie jamais la validation ; rejouer les contrôles du jeu et inspecter les vues avant fusion.
