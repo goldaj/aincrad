@@ -34,7 +34,7 @@ def ecrire(path,data):
     # Aucun écrasement de preuve ou manifeste antérieur.
     with path.open("x",encoding="utf-8",newline="\n") as f:json.dump(data,f,ensure_ascii=False,indent=2);f.write("\n")
 def git(repo,*args,brut=False,env=None):
-    p=subprocess.check_output(["git","-C",str(repo),*args],env=env)
+    p=subprocess.check_output(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),*args],env=env)
     return p if brut else p.decode("utf-8").strip()
 def revision(repo,ref):return git(repo,"rev-parse","--verify",ref+"^{commit}")
 def branche(repo):return git(repo,"branch","--show-current")
@@ -77,7 +77,7 @@ def preflight_candidat(repo,base,objet):
         if not re.fullmatch(r"[0-9a-f]{40}",c) or revision(repo,c)!=c:raise ValueError("SHA de commit complet requis: "+str(c))
         parents=git(repo,"rev-list","--parents","-n","1",c).split()
         if len(parents)!=2:raise ValueError("Commit de fusion/racine non admis: "+c)
-        if i and subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",commits[i-1],c],capture_output=True).returncode:
+        if i and subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"merge-base","--is-ancestor",commits[i-1],c],capture_output=True).returncode:
             raise ValueError("Commits non ordonnés dans la même ascendance")
         for ligne in git(repo,"diff-tree","--no-commit-id","--name-status","--no-renames","-r",c).splitlines():
             etat,nom=ligne.split("\t",1)
@@ -95,7 +95,7 @@ def preflight_candidat(repo,base,objet):
         raise ValueError("SHA-256 Git attendu différent: "+cle)
     presents=[]
     for nom,a in artefacts.items():
-        p=subprocess.run(["git","-C",str(repo),"cat-file","-e",base+":"+nom],capture_output=True)
+        p=subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"cat-file","-e",base+":"+nom],capture_output=True)
         if p.returncode==0:
             actuel=blob(repo,base,nom)
             if actuel!=a:raise ValueError("Artefact déjà présent mais différent dans base: "+nom)
@@ -180,7 +180,7 @@ def rejeu(manif,staging,plan_qa_path,rapport_path,revue_path,cle,base,godot):
     commit=staging.get("commit","")
     if not re.fullmatch(r"[0-9a-f]{40}",commit) or revision(repo,commit)!=commit:
         raise ValueError("Commit de staging introuvable")
-    if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",manif["base"],commit],capture_output=True).returncode:
+    if subprocess.run(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",str(repo),"merge-base","--is-ancestor",manif["base"],commit],capture_output=True).returncode:
         raise ValueError("Staging hors base déclarée")
     autorises={INDEX}
     for c in manif["candidats"]:
