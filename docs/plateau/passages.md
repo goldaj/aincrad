@@ -1392,3 +1392,7 @@ Adresse originale 200003, intérieur non canonique, carte indépendante, accès 
 ### Logette des visages et miniatures (L0006) — 31 décembre 2026
 
 Adresse originale 300006, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0006.md) et [recette finale](essais.md#logette-des-visages-et-miniatures-l0006--contrôle-final-du-31-décembre-2026).
+
+### Maison des collectionneurs des sentiers (E00191) — 31 décembre 2026
+
+Adresse originale 100191, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00191.md) et [recette finale](essais.md#maison-des-collectionneurs-des-sentiers-e00191--contrôle-final-du-31-décembre-2026).

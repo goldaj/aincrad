@@ -531,6 +531,20 @@
       },
       "preuve": "docs/plateau/essais.md#logette-des-visages-et-miniatures-l0006--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "e63929da1437a86d28150996615af43b4d99ed4d724d60d84a2f60b49951eb43"
+    },
+    "E00191": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00191.glb": "1d130932b04ffadd2e453f5c907696b653fc1ba878a1054b617a7fade2a0f715"
+      },
+      "preuve": "docs/plateau/essais.md#maison-des-collectionneurs-des-sentiers-e00191--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "77ff98a5294751d8b7814bc32fd4261c72818b3148349c98a8c40946d82d2eec"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
