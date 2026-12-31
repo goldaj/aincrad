@@ -363,7 +363,7 @@ def construire(cle=KEY):
     tapis(d,0,-3.2,0,2.27,4.10,MAUVE)
     tapis(d,5.3,-3.0,0,3.51,3.62,TERRE)
     # Niveau intermédiaire : salon d'étude privé et coffre de manuscrits fictifs.
-    placer_etagere(d,-7.67,-1.0,H,pi,MAUVE,0)
+    placer_etagere(d,-7.36,-1.0,H,pi,MAUVE,0)
     pupitre(d,-5.74,-2.85,H,pi)
     poser_instrument(d,-6.95,-3.72,H,0,PIN,1)
     poser_instrument(d,-7.27,-7.63,H,0,TERRE,0)
@@ -378,7 +378,7 @@ def construire(cle=KEY):
     lit(d,-6.45,-1.94,H+H2,pi,True,MAUVE)
     commode(d,-8.15,-3.70,H+H2,-pi/2)
     lit(d,-6.88,-8.22,H+H2,0,False,TERRE)
-    placer_etagere(d,-7.86,-6.57,H+H2,-pi/2,MAUVE,1)
+    placer_etagere(d,-8.15,-7.08,H+H2,-pi/2,MAUVE,1)
     lit(d,5.93,-1.88,H+H2,pi,True,TERRE)
     commode(d,8.25,-3.85,H+H2,pi/2)
     pupitre(d,6.02,-8.72,H+H2,0)
