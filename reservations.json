@@ -77,11 +77,19 @@
           "pin": "fd8697c7ce1823f80f1209d697f00cca1dc38922",
           "reason": "Coordinator verified direct author confirmation and exact remote pin before bootstrap; not QA validation",
           "utc_ns": 1798721739747323500
+        },
+        {
+          "nonce": "7611cb991b5b4f4ba2176be5912fd5bf",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "d2f486147d67a6af6a5d24a741b707c846e57032",
+          "reason": "Art03 revue et natif 582/582, 50 vues, correctifs valid\u00e9s int\u00e9gration parent",
+          "utc_ns": 1798722816505631000
         }
       ],
       "owner": "atelier-potions",
-      "pin": "fd8697c7ce1823f80f1209d697f00cca1dc38922",
-      "status": "candidate"
+      "pin": "d2f486147d67a6af6a5d24a741b707c846e57032",
+      "status": "merged"
     },
     "e00027": {
       "history": [
