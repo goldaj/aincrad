@@ -99,6 +99,7 @@ func palier_theatre(p:Vector3) -> float:
 	if tribune.is_empty(): return -INF
 	var o:Array=tribune.origine
 	var q:=Vector2(p.x-o[0],p.z-o[2]).rotated(-float(o[3]))
+	if q.length_squared()>22.*22.: return -INF
 	var h:=float(o[1])
 	var e:Array=tribune.estrade
 	var a:Array=tribune.acces
@@ -107,16 +108,41 @@ func palier_theatre(p:Vector3) -> float:
 		var arriere:=inverse_lerp(float(a[1][0]),float(a[1][1]),q.y)
 		return h+float(e[3])*clampf(minf(avant,arriere),0.,1.)
 	if absf(q.x)<float(e[1]) and q.y>=float(e[2]) and q.y<=float(a[1][1]):
+		# L'atelier s'ouvre au revers du mur. Aucun plancher de scène sous l'établi.
+		var retour:Array=tribune.get("angle_ouest",[])
+		if retour.size()==2 and q.x<float(retour[0]) and q.y>float(retour[1]): return -INF
 		return h+float(e[3])
-	if q.y>0. or q.length_squared()<74.: return -INF
-	var angle:=atan2(q.x,-q.y)
+	# Les centres des couronnes glissent selon le rayon. Résoudre
+	# (x + k*r)^2 + z^2 = r^2 donne l'angle, puis la corde donne l'appui.
+	var decalage:Array=tribune.get("derive",[0.,0.])
+	var k:=float(decalage[0])
+	var x:=q.x-k*float(decalage[1])
+	var module:=(k*x+sqrt(x*x+(1.-k*k)*q.y*q.y))/(1.-k*k)
+	var angle:=atan2(x+k*module,-q.y)
+	if q.x>8.99 and q.y>-.263*q.x and q.y<.151*q.x:
+		# La loge conserve le niveau de la rue à l'aller comme au retour.
+		# Les polygonales sont rangées dans le sens positif des XZ.
+		for dalle:Array in tribune.get("terrasse",[]):
+			if float(dalle[1])>0. and p.y<h+float(dalle[1]): continue
+			var coins:Array=dalle[0]
+			var precedent:=Vector2(coins[-1][0],coins[-1][1])
+			var dessus:=true
+			for c:Array in coins:
+				var suivant:=Vector2(c[0],c[1])
+				if (suivant-precedent).cross(q-precedent)<-.0001:
+					dessus=false
+					break
+				precedent=suivant
+			if dessus: return h+float(dalle[2])
+	if q.y>0. or module<8.51: return -INF
 	for s:Array in tribune.secteurs:
 		var debut:=float(s[0])
 		var fin:=float(s[1])
 		if angle<debut or angle>=fin: continue
 		# La collision va d'une corde à la suivante. Mesurer un arc
 		# circulaire ici décalerait l'appui au milieu des grands secteurs.
-		var r:=q.length()*cos(angle-(debut+fin)*.5)/cos((fin-debut)*.5)
+		var milieu:=.5*(debut+fin)
+		var r:=(x*sin(milieu)-q.y*cos(milieu))/(cos(.5*(fin-debut))-k*sin(milieu))
 		var b:Array=tribune.rampe
 		var plafond:=float(b[3])
 		if s[5]:
@@ -184,7 +210,7 @@ func _appuis(i: int) -> void:
 		espace.transform=Transform3D(Basis(Vector3.UP,-v[k+6]),Vector3(v[k],v[k+1],v[k+2]))
 		corps.add_child(espace)
 	if escaliers.has(i):
-		# Les gradins sont solides. Les plans convexes des marches et du
+		# Les gradins sont solides. Les plans des marches et du
 		# perron du pont stabilisent le point de vue à la descente.
 		if int(escaliers[i][2])>0:
 			var tr:=_bloc(escaliers[i]).to_vector3_array()
@@ -194,14 +220,38 @@ func _appuis(i: int) -> void:
 			var marches_pierre:=CollisionShape3D.new()
 			marches_pierre.shape=forme
 			corps.add_child(marches_pierre)
-		for pente in escaliers[i][3]:
-			var points:=PackedVector3Array()
-			for pt in pente:
-				points.push_back(Vector3(pt[0],pt[1],pt[2]))
-			var rampe:=ConvexPolygonShape3D.new()
-			rampe.points=points
+		for j in escaliers[i][3].size():
+			var pente:Array=escaliers[i][3][j]
 			var girons:=CollisionShape3D.new()
-			girons.shape=rampe
+			var points:=PackedVector3Array()
+			if i==int(tribune.get("secteur",-1)) and j>=int(tribune.premiere_pente) and j<int(tribune.premiere_pente)+5:
+				# Soustraire l'origine du théâtre avant la conversion en Vector3.
+				# Environ trois kilomètres séparent ces rampes de l'origine du monde.
+				var locale:=PackedVector3Array()
+				var o:Array=tribune.origine
+				girons.position=Vector3(o[0],o[1],o[2])
+				for pt in pente:
+					locale.push_back(Vector3(pt[0]-o[0],pt[1]-o[1],pt[2]-o[2]))
+				# Deux triangles par plan de marche, même inclinaison sur toute
+				# la largeur du trapèze. Le bord supérieur forme un repos à plat.
+				for bord in range(0,10,2):
+					var suivant:=(bord+2)%10
+					for q in [bord,bord+1,suivant+1,bord,suivant+1,suivant]:
+						points.push_back(locale[q])
+				for cote in 2:
+					for bord in [2,4,6]:
+						for q in [0,bord,bord+2]:
+							points.push_back(locale[q+cote])
+				var surface:=ConcavePolygonShape3D.new()
+				surface.backface_collision=true
+				surface.set_faces(points)
+				girons.shape=surface
+			else:
+				for pt in pente:
+					points.push_back(Vector3(pt[0],pt[1],pt[2]))
+				var rampe:=ConvexPolygonShape3D.new()
+				rampe.points=points
+				girons.shape=rampe
 			corps.add_child(girons)
 	appuis.add_child(ancre)
 	contacts[i]=ancre

@@ -83,10 +83,9 @@ PANSES = (
 
 
 def profil_creux(m, h, forme, ton, *, mat=ÉMAIL, n=27):
-    """Les parois repartent vers le fond avec un rayon positif. Fermer les deux faces du pied."""
+    """Le profil refermé couvre déjà le pied et le fond intérieur, sans disque superposé."""
     pts = PANSES[forme]
     tour(m, (0, 0, 0), [(v * h, r * h) for v, r in pts], ton, mat, n, boucher=True, nuance=0.036)
-    m.couronne(0, 0.038 * h, 0, pts[0][1] * h, 0.076 * h, ton, mat, n)
 
 
 def radius(pts, v):
@@ -217,7 +216,6 @@ def coupe(m, r, ton, *, terre=False, n=25):
         (0.199, 0.017),
     ]
     tour(m, (0, 0, 0), [(v * r, x * r) for v, x in prof], ton, TERRE if terre else ÉMAIL, n, boucher=True)
-    m.couronne(0, 0.031 * r, 0, 0.434 * r, 0.062 * r, ton, TERRE if terre else ÉMAIL, n)
     if terre:
         return
     cercle(m, (0, 0.63 * r, 0), r, 0.019 * r, OR, LAITON, n, frontal=False)

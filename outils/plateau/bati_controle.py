@@ -25,9 +25,20 @@ def echantillon(points, pas=0.25):
 
 def trajets():
     pistes = json.loads((DONNEES / "itineraires.json").read_text(encoding="utf-8"))["troncons"]
+    chemins = json.loads((RACINE / "jeu/monde/chemins.json").read_text(encoding="utf-8"))["routes"]
     for k, p in pistes.items():
-        if p["type"] != "interieur":
-            yield k, 0.85, [v[1:3] for v in p["points"]]
+        if p["type"] == "interieur":
+            continue
+        ligne = [v[1:3] for v in p["points"]]
+        if k in ("tour", "col"):
+            # Les liaisons de la place sont ajustées à l’échelle de la rue.
+            # Mesurer le chemin effectif, conserver la marge de 85 cm.
+            locale = [(x - OFF[0], z - OFF[1]) for x, z in chemins[k]]
+            for i in (0,-1):
+                if hypot(locale[i][0]-ligne[i][0],locale[i][1]-ligne[i][1])>.01:
+                    raise ValueError(f"{k} · jonction des chemins et du plan")
+            ligne = locale
+        yield k, 0.85, ligne
     for nom, k in (("pno", "ouest"), ("pne", "est")):
         x, z = pistes[k]["points"][0][1:3]
         f = 31 / hypot(x, z - 3280)
@@ -76,7 +87,6 @@ def trajets():
     yield "galerie-est", 2.5, [(1810.28, 1996.12), (1769.943, 1944.098)]
     yield "portail", 2.5, [(31 * cos(j * tau / 72), 3280 + 31 * sin(j * tau / 72)) for j in range(73)]
     # Contrôler aussi les trottoirs et débouchés des ponts sur toute leur longueur.
-    chemins = json.loads((RACINE / "jeu/monde/chemins.json").read_text(encoding="utf-8"))["routes"]
     # La rue longe la pile de caisses et s’amincit au coin de E22597.
     yield "quai-tolbana", 1.16, [(x - OFF[0], z - OFF[1]) for x, z in chemins["quai-tolbana"]]
     for nom, trace in chemins.items():

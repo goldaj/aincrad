@@ -7,9 +7,24 @@ de la ligne des sièges, restent communes à l'export et aux appuis de marche.
 from math import ceil, cos, pi, sin, sqrt, tau
 from random import Random
 
-from bati_plan import ACCÈS, LIMITE, PASSAGE, RIVE, SCENE, LOGE, PORTE, LINTEAU, degres, hauteur_degre
+from bati_plan import (
+    ACCÈS,
+    COIN_SCENE,
+    LIMITE,
+    PASSAGE,
+    RIVE,
+    SCENE,
+    LOGE,
+    PORTE,
+    LINTEAU,
+    degres,
+    hauteur_degre,
+)
 from maillage import BLOC, BOIS, GRÈS, ÉMAIL, melange
 from profils import tour
+from fontaine_scene import fontaine, liseron
+from coulisses_plan import TOURELLES, DECALAGE, abscisse
+from bati_coulisses import aile_ouverte, portique, passage_de_loge, retour_gradins
 
 CREME = "f1e4be"
 OMBRE = "645c42"
@@ -171,7 +186,7 @@ def assise(m, ri, re, bas, h, a, b, ton, voie, indice):
     """Giron, biseau et contremarche séparés. Pas de face intérieure entre deux quartiers."""
 
     def pt(t, r, y):
-        return r * sin(t), y, -r * cos(t)
+        return abscisse(t, r), y, -r * cos(t)
 
     bord = 0.017 if voie else 0.035
     tranches = [
@@ -192,15 +207,19 @@ def assise(m, ri, re, bas, h, a, b, ton, voie, indice):
         for t, f in ((a, 1), (b, -1)):
             if not ((indice == 0 and f == 1) or (indice == 28 and f == -1) or indice % 6 == 2 + f):
                 continue
-            m.face([pt(t, ri, bas), pt(t, re, bas), pt(t, re, h), pt(t, ri, h)][::f], melange(ton, 0.802), GRÈS)
+            pied = -0.27 if indice == 28 and f == -1 else bas
+            m.face(
+                [pt(t, ri, pied), pt(t, re, pied), pt(t, re, h), pt(t, ri, h)][::f], melange(ton, 0.802), GRÈS
+            )
 
 
 def hemicycle(m):
     from bati_places import voussoir
 
+    retour_gradins(m)
     for ri, re, h, a, b, i, j, voie in degres():
         base = -0.72 if j == 0 else h - hauteur_degre(voie)
-        c = "beaf77" if voie else "dacc91"
+        c = "c9b779" if voie else "dacc91"
         assise(m, ri, re, base, h, a, b, melange(c, 0.972 + 0.032 * sin(1.46 * i - 5.73 * j)), voie, i)
     n = m.echelle(104, 52, 32)
     for i in range(n):
@@ -216,7 +235,7 @@ def hemicycle(m):
             m.bloc((0, 2.38, -21.481), (0.78, 6.09, 0.92), GREGE, BLOC)
             m.bloc((0, 5.496, -21.481), (0.894, 0.154, 1.014), PIERRE, GRÈS)
             with m.repere(z=-21.38):
-                hauteur = {1: 10.6768, 0: 10.5015, -1: 10.394, -2: 10.6061}.get(i, 10.48 + 0.071 * sin(i * 31.7))
+                hauteur = {1: 10.6768, 0: 10.5015, -1: 10.394, -2: 10.4586}.get(i, 10.48 + 0.071 * sin(i * 31.7))
                 ionique(m, 5.57, hauteur, 1.0, i + 11)
 
 
@@ -282,14 +301,16 @@ def orchestre(m):
 
 
 def estrade(m):
-    for s in (-1, 1):
+    u, v = COIN_SCENE
+    for a, b, fin in ((-LIMITE, u, v), (u, -PASSAGE, 4.69), (PASSAGE, LIMITE, 4.69)):
         m.bloc(
-            (s * (LIMITE + PASSAGE) / 2, (SCENE - 0.135) / 2, (4.69 + RIVE) / 2),
-            (LIMITE - PASSAGE, SCENE + 0.06, 4.69 - RIVE),
+            ((a + b) / 2, (SCENE - 0.135) / 2, (fin + RIVE) / 2),
+            (b - a, SCENE + 0.06, fin - RIVE),
             "bc936b",
             BLOC,
         )
-    m.bloc((0, 0.318, 2.677), (2 * PASSAGE, 0.784, 4.033), "bf9c72", BLOC)
+    a, b = ACCÈS[0][1], ACCÈS[1][1]
+    m.bloc((0, 0.318, (a + b) * 0.5), (2 * PASSAGE, 0.784, b - a), "bf9c72", BLOC)
     for a, b in ACCÈS:
         for i in range(5):
             y = (i + 1) * SCENE / 5
@@ -303,24 +324,32 @@ def estrade(m):
                 m.bloc((0, y - 0.029, a + (b - a) * i / 5), (2 * PASSAGE + 0.005, 0.066, 0.095), "ecd8ac", GRÈS)
     for i in range(-18, 19):
         # Joint d'about et flanc des planches visibles depuis le rang d'en face.
-        z = 0.665 if abs(i) < 2 else RIVE - 0.061
+        z = ACCÈS[0][1] if abs(i) < 2 else RIVE - 0.061
         x = i * 0.52
+        largeur = 0.505
+        if abs(i) == 2:
+            largeur = 1.292 - PASSAGE
+            x = (1 if i > 0 else -1) * (PASSAGE + largeur / 2)
+        elif abs(i) < 2:
+            largeur = 2 * PASSAGE / 3 - 0.015
+            x = i * 2 * PASSAGE / 3
+        fin = v if x < u else 4.679
         m.bloc(
-            (x, SCENE - 0.02, (4.679 + z) / 2),
-            (0.505, 0.083, 4.679 - z),
+            (x, SCENE - 0.02, (fin + z) / 2),
+            (largeur, 0.083, fin - z),
             melange("ddd1ae", 1.0 + 0.04 * sin(8.271 * i)),
             BOIS,
         )
         if m.pres and i % 3 != 1:
             for d in (-0.166, 0.164):
-                m.couronne(x + d, SCENE + 0.022, z + 0.14, 0.016, 0.005, OMBRE, GRÈS, 7)
+                m.couronne(x + d * largeur / 0.505, SCENE + 0.022, z + 0.14, 0.016, 0.005, OMBRE, GRÈS, 7)
     for i in range(-6, 7):
         if not i or i in (-4, 2):
             continue
-        x = 1.285 * i
+        x = 1.285 * i + (0.418 if i > 0 else 0.0)
         m.bloc((x, 0.249, RIVE - 0.211), (0.519, 0.952, 0.47), "c89a64", GRÈS)
         m.bloc((x, 0.702, RIVE - 0.206), (0.573, 0.094, 0.544), "e4be85", GRÈS)
-    for x in (-5.14, 2.57):
+    for x in (-5.14, 2.988):
         eboulis(m, x, 0.052, -0.837, 18)
         for j in range(3):
             m.bloc(
@@ -354,9 +383,9 @@ def eboulis(m, x, y, z, n):
             )
 
 
-def avancée(m, x, écart):
+def avancée(m, x, z, écart):
     """Avant-corps à pans coupés, galerie de cinq colonnes détachées et double corniche."""
-    with m.repere(x, 0, 3.876):
+    with m.repere(x, 0, z):
         # Huit sommets avec un pan, et non une pointe, du côté de l'assemblée.
         with m.repere(a=pi / 8):
             socle(m, 0, 0, [(0.727, 1.702), (1.034, 1.702), (1.095, 1.731), (1.139, 1.713)], "b9af8a")
@@ -419,7 +448,7 @@ def aile(m, gauche):
         with m.repere(LOGE, 0, (z + 5.277) / 2):
             m.voute(3.232, 1.796, PORTE, 0.82, h, d, PIERRE, BLOC)
     else:
-        m.bloc(((x0 + x1) / 2, (h - 0.51) / 2, (z + 5.277) / 2), (w, h + 0.51, d), "dfbda5", BLOC)
+        aile_ouverte(m)
         # Reprise de l'angle détruit, en marches de pierre à décrochements irréguliers.
         for j in range(13):
             b = 0.296 + 0.285 * j
@@ -437,7 +466,7 @@ def aile(m, gauche):
         n = 8 - j
         for k in range(n):
             a, b = w * k / 8, w * (k + 1) / 8
-            if (k > n - 3 and rng.random() < 0.297) or (not gauche and k > 3 - j):
+            if (k > n - 3 and rng.random() < 0.297) or (not gauche and k > 2 - j):
                 break
             c = x + s * (a + b) * 0.5
             with m.repere(c, y + 0.192, z + d * 0.5, rng.uniform(-0.036, 0.036)):
@@ -450,27 +479,42 @@ def aile(m, gauche):
                 if m.pres and k == n - 1:
                     m.bloc((0.29, 0.24, -d * 0.397), (0.386, 0.185, 0.445), PIERRE, GRÈS)
     if gauche:
+        passage_de_loge(m, LOGE, PORTE)
         with m.repere(LOGE, 0, -0.077):
             m.voute(3.232, 1.796, PORTE, 0.82, 3.346, 1.599, GREGE, BLOC)
-            if m.lisible:
-                m.arc(0, 1.796, -0.85, PORTE, 0.176, 0.17, GORGES, GRÈS, ovale=1.158)
+
     if gauche:
+        # Quelques percements au revers, derrière la retombée.
+        if m.lisible:
+            for j in range(2):
+                fente(m, 9.317 + 2.891 * j, 4.094, 0.71, 0.467, 0.791)
+            m.bloc((10.42, 3.717, 0.633), (6.731, 0.156, 0.237), GREGE, GRÈS)
+            for x in (8.416, 10.116, 11.413, 13.139):
+                m.bloc((x, 3.578, 0.621), (0.189, 0.167, 0.187), PIERRE, GRÈS)
         # Gradins de rive au-dessus de la baie, à l'extrémité de l'anneau.
         m.bloc((16.34, 1.258, 1.478), (4.476, 3.41, 3.583), GREGE, BLOC)
+        # Mur portant la niche et deux larmiers. Le dos du bassin
+        # reste en contact avec les montants jusqu'en haut de l'arc.
+        m.bloc((16.34, 2.973, 2.729), (4.458, 1.226, 1.083), "ceb491", BLOC)
+        m.bloc((16.34, 3.546, 2.782), (4.502, 0.126, 1.225), GREGE, GRÈS)
+        m.bloc((16.34, 3.633, 2.776), (4.586, 0.105, 1.328), CREME, GRÈS)
+        fontaine(m, 16.34, 3.268)
         from bati_plan import tribune_laterale
 
-        for ri, re, bas, haut, a, b in tribune_laterale():
-            assise(m, ri, re, bas, haut, a, b, "eee2b8" if bas > 0 else "e5d897", False, -2)
+        for coins, bas, haut in tribune_laterale():
 
-            def pt(t, r, h):
-                return (r * sin(t), h, -r * cos(t))
+            def dessus(h):
+                return [(x, h, z) for x, z in coins]
 
-            for t in (a, b):
-                if bas < 0 or abs(t - 1.493) < 0.001 or abs(t - 1.713) < 0.001:
-                    m.face([pt(t, ri, bas), pt(t, re, bas), pt(t, re, haut), pt(t, ri, haut)], "9e925f", BLOC)
-            m.face([pt(a, ri, bas), pt(a, re, bas), pt(b, re, bas), pt(b, ri, bas)], "bca886", GRÈS)
-            if abs(re - 18.621) < 0.005 or abs(re - 21.12) < 0.005:
-                m.face([pt(a, re, bas), pt(a, re, haut), pt(b, re, haut), pt(b, re, bas)], GREGE, BLOC)
+            m.face(dessus(haut)[::-1], "eee2b8" if bas > 0 else "e5d897", GRÈS)
+            if bas > 0:
+                m.face(dessus(bas), "bca886", GRÈS)
+            for (x, z), (u, v) in zip(coins, coins[1:] + coins[:1]):
+                # Les chants affleurent la pierre de dessous, y compris les
+                # deux raccords triangulaires au début et à la fin de chaque lit.
+                h = max(bas, haut - 0.035)
+                m.face([(x, bas, z), (x, h, z), (u, h, v), (u, bas, v)], "a39666", BLOC)
+                m.face([(x, h, z), (x, haut, z), (u, haut, v), (u, h, v)], "dacc9a", GRÈS)
         m.bloc((12.984, 1.146, -0.053), (1.344, 3.662, 1.642), GREGE, BLOC)
     else:
         with m.repere(-7.421, 0, 2.13, -0.39):
@@ -480,6 +524,9 @@ def aile(m, gauche):
                         (0, 2.016 + j * 1.127, -0.417), (0.631, 0.473 if j < 2 else 1.224, 0.269), NOIR, ÉMAIL
                     )
         eboulis(m, -8.156, SCENE + 0.028, 0.272, 27)
+        with m.repere(-8.448, SCENE, 0.062, pi):
+            liseron(m, 412, 1.341, -0.349, fleur="e0dbb1")
+            liseron(m, 435, 1.09, 0.487, fleur="f1ce7b")
         if m.lisible:
             for j in range(24):
                 t = (j % 7) * 0.227
@@ -495,9 +542,10 @@ def aile(m, gauche):
         for j in range(4):
             t = x + s * (1.185 + 1.452 * j)
             fente(m, t, 4.885, z - 0.019, 0.311, 0.521)
-    with m.repere(x=x, z=z + 1.398, a=pi * 0.5 * s):
-        for j in range(3):
-            m.bloc((0, 2.0 + j * 0.998, 0), (0.779, 0.523 if j < 2 else 0.932, 0.037), NOIR, ÉMAIL)
+    if not gauche:
+        with m.repere(x=x, z=z + 1.398, a=pi * 0.5 * s):
+            for j in range(3):
+                m.bloc((0, 2.0 + j * 0.998, 0), (0.779, 0.523 if j < 2 else 0.932, 0.037), NOIR, ÉMAIL)
     eboulis(m, x + 0.133 * -s, SCENE + 0.027, 0.891 + z, 12)
 
 
@@ -536,32 +584,65 @@ def seuil_calcaire(m):
 
 
 def scene(m):
-    orchestre(m)
+    with m.repere(DECALAGE, 0, 0):
+        orchestre(m)
     seuil_calcaire(m)
     estrade(m)
-    for x0, x1 in ((-9.16, -1.105), (1.291, 6.93)):
+    for x0, x1 in ((COIN_SCENE[0], -1.105), (1.291, 6.93)):
         m.bloc(((x0 + x1) / 2, 3.928, 4.52), (x1 - x0, 8.868, 1.49), PIERRE, BLOC)
     m.bloc((0.093, (8.36 + LINTEAU) / 2, 4.52), (2.396, 8.36 - LINTEAU, 1.49), PIERRE, BLOC)
-    # Couloir de distribution sombre derrière le mur de scène.
-    m.bloc((1.195, 1.585, 8.944), (9.018, 3.951, 0.741), "af886f", BLOC)
-    m.bloc((1.195, 3.39, 7.127), (9.035, 0.187, 3.832), "b39474", GRÈS)
-    for i in range(-2, 5):
-        m.bloc((i * 1.225, 3.152, 7.085), (0.152, 0.231, 3.673), "70523d", BOIS)
-        m.bloc((i * 1.225, 1.522, 8.537), (0.213, 3.034, 0.213), "967454", BLOC)
+    if m.lisible:
+        for i in range(3):
+            with m.repere(6.809, SCENE, 0.868 + i * 0.273, pi * 0.5):
+                liseron(m, 265 + i, 0.392 + 0.263 * i, 0.148 + i * 0.042, fleur="e1cd93")
+        with m.repere(6.835, 0, 1.711, -pi * 0.5):
+            for j in range(3):
+                fente(m, 0, 2.822 + j * 1.418, 0, 0.297, 0.329)
+        # Broder les pierres près des tours par quelques départs d'éboulis.
+        eboulis(m, 5.756, SCENE + 0.022, 3.021, 12)
+        eboulis(m, -5.88, SCENE + 0.018, 3.054, 9)
+    portique(m)
     for s in (-1, 1):
         # L'épaisseur des piédroits porte les tablettes et les feuillures en retrait.
         m.bloc((0.093 + s * 1.207, 2.056, 4.122), (0.213, 2.918, 0.839), "ac856d", GRÈS)
         m.bloc((0.093 + s * 1.197, 2.971, 3.739), (0.34, 0.155, 0.159), PIERRE, GRÈS)
     for y, h, d in ((3.533, 0.139, 1.894), (6.174, 0.111, 1.732), (6.431, 0.157, 1.802), (8.405, 0.189, 1.93)):
-        m.bloc((-1.16, y, 4.52), (16.396, h, d), CREME, GRÈS)
+        borne = COIN_SCENE[0] if y < 4.4 else -9.358
+        m.bloc(((borne + 7.038) / 2, y, 4.52), (7.038 - borne, h, d), CREME, GRÈS)
     for j in (-1, 0, 1):
         if j == 0:
             fente(m, 0, 4.67, 3.758, 0.446, 0.754)
         elif m.pres:
             m.bloc((j * 0.751, 4.987, 3.717), (0.156, 0.148, 0.151), "89685f", GRÈS)
             m.bloc((j * 0.751, 5.093, 3.678), (0.221, 0.051, 0.23), PIERRE, GRÈS)
+
+    # Dalles tournantes de plain-pied entre les bancs et l'arc. Aucun
+    # ressaut ne ferme le passage en venant de la loge.
+    def rive(t, s, h):
+        a = 0.89 * t
+        return (10.731 - 1.144 * t * t + s * cos(a), h, -0.736 - 2.096 * t - s * sin(a))
+
+    for j in range(5):
+        a, b = j / 5, (j + 1) / 5
+        m.face(
+            [rive(a, -0.68, 0.016), rive(a, 0.68, 0.016), rive(b, 0.68, 0.016), rive(b, -0.68, 0.016)],
+            "957f64",
+            GRÈS,
+        )
+        if m.lisible:
+            for i in range(-2, 3):
+                u, v = 0.263 * i - 0.128, 0.263 * i + 0.128
+                m.face(
+                    [
+                        rive(a + 0.003, u, 0.025),
+                        rive(a + 0.003, v, 0.025),
+                        rive(b - 0.003, v, 0.025),
+                        rive(b - 0.003, u, 0.025),
+                    ],
+                    melange("c8af85", 0.952 + 0.126 * sin(0.6 * i + j)),
+                    GRÈS,
+                )
     # Le seuil découvert se prolonge sous la travée couverte.
-    m.bloc((1.195, -0.074, 7.595), (9.033, 0.22, 1.954), "bca992", BLOC)
     m.bloc((LOGE, -0.073, 2.18), (1.424, 0.214, 6.177), "9e966c", BLOC)
     if m.lisible:
         for i in range(-4, 5):
@@ -582,10 +663,9 @@ def scene(m):
         if abs(i) > 1 and i not in (-3, 2):
             with m.repere(x=i * 1.341, y=0, z=5.29, a=pi):
                 fente(m, 0, 4.228, 0, 0.443, 1.34)
-                m.bloc((0, 1.02, -0.081), (0.921, 0.526, 0.412), GORGES, GRÈS)
     for cote in (False, True):
         aile(m, cote)
-    avancée(m, 3.038, 0.252)
-    avancée(m, -3.945, 0.0)
+    for x, z, ecart in TOURELLES:
+        avancée(m, x, z, ecart)
     for x, z in ((-6.46, 3.297), (4.84, 2.888), (-7.31, 0.43), (6.25, 1.32)):
         eboulis(m, x, 0.774, z, 8)

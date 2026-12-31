@@ -12,11 +12,13 @@ var joueur := Marche.new()
 var options := Preferences.BASE.duplicate()
 var bati: Bati
 var fautes := PackedStringArray()
+var controles:=0
 
 func _initialize() -> void:
 	_demarrer.call_deferred()
 
 func _verifier(condition: bool,etape: String) -> void:
+	controles+=1
 	if not condition:
 		fautes.append(etape)
 		print("ÉCHEC · ",etape)
@@ -53,6 +55,8 @@ func _demarrer() -> void:
 		return
 	if not captures.is_empty():
 		await _images(captures)
+	elif "--theatre" in OS.get_cmdline_user_args():
+		await _gradins()
 	else:
 		await _chargements()
 		_repliques()
@@ -500,7 +504,7 @@ func _avancer(direction: Vector3,limite: float) -> Dictionary:
 	var pas:=0
 	while distance<limite and pas<ceil(1.47*limite/(Marche.VITESSE*pas_physique))+17:
 		await physics_frame
-		# La décélération de marche vaut 21 m/s². Freiner avant le demi-tour
+		# Anticiper le freinage avec une marge avant le demi-tour
 		# évite que l'élan du dernier pas n'envoie le joueur dans le parapet.
 		var vitesse:=clampf(sqrt(42.*(limite-distance)),.36,Marche.VITESSE)
 		joueur.avancer(direction,vitesse,pas_physique)
@@ -515,20 +519,78 @@ func _avancer(direction: Vector3,limite: float) -> Dictionary:
 		"montee":ascension,"hors_sol":hors_sol,"distance":distance,"pas":pas,"sol":joueur.is_on_floor()}
 
 func _gradins() -> void:
-	var centre:=_sol(152,-3129)
-	for i in range(-2,3):
-		var a:=i*(.16+5*(PI-.8)/24.)-.08
-		var dir:=Vector3(sin(a),0.,-cos(a))
-		var p:=centre+dir*7.79
+	# La répartition des allées est dissymétrique. Reprendre les vrais arcs
+	# et l'angle de pose, pas une division régulière de l'hémicycle.
+	var o:Array=bati.tribune.origine
+	var centre:=Vector3(float(o[0]),float(o[1]),float(o[2]))
+	var i:=0
+	var longueur:=0.
+	var rampe:Array=bati.tribune.rampe
+	# L’axe de la capsule ne peut atteindre la mise à plat (20,87 m).
+	# Laisser le rayon de 31 cm et 10 cm de marge au parapet intérieur.
+	var haut:=21.1-Marche.RAYON-.11
+	var glisse:Array=bati.tribune.derive
+	for secteur:Array in bati.tribune.secteurs:
+		if not secteur[5]: continue
+		var a:float=.5*(float(secteur[0])+float(secteur[1]))
+		var axe:=Vector2(sin(a)-float(glisse[0]),-cos(a))
+		var depart:=(axe*7.79+Vector2.RIGHT*float(glisse[1])*float(glisse[0])).rotated(float(o[3]))
+		var vecteur:=axe.rotated(float(o[3])).normalized()
+		var dir:=Vector3(vecteur.x,0.,vecteur.y)
+		var p:=centre+Vector3(depart.x,0.,depart.y)
+		var jusqu_en_haut:=(haut-7.79)*axe.length()
+		var pas_max:=Marche.VITESSE*pas_physique*float(rampe[3])/((float(rampe[1])-float(rampe[0]))*axe.length())+.009
+		i+=1
 		await _poser(p)
-		var aller:=await _avancer(dir,12.884)
+		var aller:=await _avancer(dir,jusqu_en_haut)
 		var y:=joueur.position.y-centre.y
-		var retour:=await _avancer(-dir,12.884)
-		print("Escalier ",i+3," · ",JSON.stringify([aller,retour]))
-		_verifier(y>4.2 and y<4.4 and aller.montee<.035 and aller.sol,"montée "+str(i+3))
-		_verifier(retour.chute<.035 and joueur.position.distance_to(p)<.29 and retour.sol,"descente "+str(i+3))
+		var repere:=bati.palier_theatre(joueur.position)
+		_verifier(absf(repere-joueur.position.y)<.087,"palier et capsule "+str(i))
+		var retour:=await _avancer(-dir,jusqu_en_haut)
+		longueur+=aller.distance+retour.distance
+		print("Escalier ",i," · ",JSON.stringify([aller,retour]))
+		_verifier(y>4.2 and y<4.4 and aller.montee<pas_max and aller.sol,"montée "+str(i))
+		_verifier(retour.chute<pas_max and joueur.position.distance_to(p)<.29 and retour.sol,"descente "+str(i))
 		_verifier(not aller.hors_sol and not retour.hors_sol and not aller.chocs and not retour.chocs,
-			"continuité de marche "+str(i+3))
+			"continuité de marche "+str(i))
+	_verifier(i==5,"cinq allées")
+	# Traverser les deux portes de l'atelier dans une marche continue, y
+	# compris la zone que couvrait auparavant le fond de l'estrade.
+	var chemins:={
+		"Atelier":[[-11.928,7.99],[-11.928,2.77],[-17.361,2.77]],
+		"Pigments":[[-11.928,6.712],[-11.928,3.376],[-10.017,3.376],[-10.017,4.104]],
+		"Portique":[[-6.618,7.174],[8.65,7.174]],
+		"Loge":[[10.731,7.782],[10.731,-1.983]],
+		"Orchestre":[[10.731,1.416],[10.731,-1.633],[7.38,-1.633],[7.38,-4.126]],
+		"Fontaine":[[13.446,6.577],[16.34,6.577],[16.34,4.932],[20.914,4.932]],
+		"Scène":[[.077,7.43],[.077,1.874],[.077,-4.536]],
+	}
+	for cle:String in chemins:
+		var points:Array=chemins[cle]
+		for sens in 2:
+			if sens: points.reverse()
+			var depart:=Vector2(points[0][0],points[0][1]).rotated(float(o[3]))
+			await _poser(centre+Vector3(depart.x,0.,depart.y))
+			for j in range(1,points.size()):
+				var q:=Vector2(points[j][0],points[j][1]).rotated(float(o[3]))
+				var cible:=centre+Vector3(q.x,0.,q.y)
+				var direction:=Vector3(cible.x-joueur.position.x,0.,cible.z-joueur.position.z)
+				var resultat:=await _avancer(direction.normalized(),direction.length())
+				var cote:float=float(bati.tribune.estrade[3]) if cle=="Scène" and j==1 else 0.
+				var titre:=cle+" "+str(sens)+" · "+str(j)
+				longueur+=resultat.distance
+				print(titre," · ",JSON.stringify(resultat))
+				_verifier(resultat.sol and not resultat.hors_sol and not resultat.chocs,"liberté "+titre)
+				_verifier(joueur.position.distance_to(cible+Vector3.UP*cote)<.079,"hauteur et arrivée "+titre)
+	# Loin du piédroit, le même XZ possède deux sols. Arriver dans la rue
+	# et sur la terrasse, contrôler aussi le retour latéral des assises.
+	for point in [[10.731,-.11,0.],[10.731,-.11,3.361],[15.103,-.58,4.01142857]]:
+		var q:=Vector2(point[0],point[1]).rotated(float(o[3]))
+		var cible:=centre+Vector3(q.x,float(point[2]),q.y)
+		_verifier(absf(village.altitude(cible)-cible.y)<.012,"niveau de loge "+str(point))
+		await _poser(cible)
+		_verifier(joueur.position.distance_to(cible)<.033,"appui de loge "+str(point)+" · "+str(joueur.position-cible))
+	print("Théâtre · %.2f m, %d contrôles, %d écarts" % [longueur,controles,fautes.size()])
 
 func _perron() -> void:
 	var depart:=_sol(263.70753,-3091.43891)

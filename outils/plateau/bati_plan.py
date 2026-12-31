@@ -14,6 +14,11 @@ from math import atan2, acos, cos, sin, tau, pi, hypot, radians, tan
 from pathlib import Path
 from random import Random
 
+if __package__:
+    from .coulisses_plan import AXES, DEMI_ALLEE, RAYON_SOCLE, TOURELLES, abscisse, porteurs
+else:
+    from coulisses_plan import AXES, DEMI_ALLEE, RAYON_SOCLE, TOURELLES, abscisse, porteurs
+
 RACINE = Path(__file__).resolve().parents[2]
 DONNEES = RACINE / "docs/cartes/001-v2/donnees"
 RAYON = 5000.0
@@ -889,8 +894,10 @@ def mobilier(poses):
 SCENE = 0.747
 RIVE = -0.594
 PASSAGE = 1.03
-ACCÈS = ((RIVE - 0.73, 0.661), (6.724, 4.694))
+ACCÈS = ((RIVE - 0.413, 0.917), (6.724, 4.694))
 LIMITE = 9.63
+# Retour de la scène, encastré dans le mur sud de l’atelier.
+COIN_SCENE = (-8.228, 0.254)
 LINTEAU = 2.92
 LOGE = 10.731
 PORTE = 0.708
@@ -904,39 +911,73 @@ def hauteur_degre(voie):
     return HAUT_COLONNADE / (RANGS * (PAS_GRADIN if voie else 1))
 
 
+LISIERE = pi * .4224
+
+
 def tribune_laterale():
-    """Terrasse sur la voûte, puis dix assises accolées au piédroit."""
-    for j in range(13):
-        ri = 9.248 + j * 0.721
-        re = ri + 0.721
-        h = 3.385 + 0.161 * j
-        for k in range(5):
-            a = 1.493 + k * 0.044
-            yield ri, re, 2.71, h, a, a + 0.044
-    # Même cercle et même hauteur que chaque banc voisin. Le quatrième
-    # rang laisse encore la largeur du passage sous la tribune latérale.
+    """Terrasse et retour des bancs en éventail au-dessus de la loge.
+
+    L'entrée sous voûte a besoin de 2,71 m libres. Au lieu d'une joue verticale
+    contre les derniers bancs, décaler les assises d'un rang par travée jusqu'à
+    la clé. Les mêmes polygones servent à la sculpture, à la marche et au plan.
+    """
+    from math import acos
+
+    def dalle(a, b, ri, re, glisse=0.):
+        points = []
+        for t, r in ((a, ri), (a, re), (b, re-glisse), (b, ri-glisse)):
+            if glisse:
+                r = round(min(21.12, max(12.42, r)), 8)
+            pt = (abscisse(t, r), -r*cos(t))
+            if not points or pt != points[-1]:
+                points.append(pt)
+        if points[0] == points[-1]:
+            points.pop()
+        return points
+
+    def hauteur(rang):
+        return min(rang, RANGS)*hauteur_degre(False) + max(0, rang-RANGS)*.158
+
+    for k in range(5):
+        a = 1.493 + k * .044
+        yield dalle(a, a+.044, 8.084, 12.42), 2.71, 3.361
+    largeur = 12.18/RANGS
+    # Raccord à tangente continue, échantillonné aux changements de rang.
+    # Placer les subdivisions dans le sens du rayon conserve un bord complet
+    # sur chaque triangle d'extrémité, même au sommet du virage.
+    for k in range(18):
+        a = LISIERE+(1.493-LISIERE)*acos(1-k/9)/pi
+        b = LISIERE+(1.493-LISIERE)*acos(1-(k+1)/9)/pi
+        for j in range(4, RANGS+1):
+            ri = 8.94+largeur*(j-k%3/3)
+            yield dalle(a, b, ri, ri+largeur, largeur/3), -.18, hauteur(j+k//3+1)
     for j in range(4, RANGS):
-        ri = 8.94 + 12.18 * j / RANGS
-        re = 8.94 + 12.18 * (j + 1) / RANGS
-        yield ri, re, -0.18, HAUT_COLONNADE * (j + 1) / RANGS, pi * 0.429, 1.493
+        ri = 8.94+largeur*j
+        re = ri+largeur
+        haut = hauteur(j+7)
+        if ri>18.47:
+            yield dalle(1.493, pi*.5, ri, re), -.18, haut
+            continue
+        for k in range(5):
+            a = 1.493 + k * .044
+            yield dalle(a, a+.044, ri, re), 2.71, haut
 
 
 def degres():
     """Anneaux de pierre des gradins, en commun entre Blender et les collisions.
 
-    Les cinq escaliers font chacun 1,43 m au premier giron. Deux marches de
+    Les cinq escaliers font chacun 1,14 m au premier giron. Deux marches de
     15,43 cm rattrapent un rang de sièges. Le sommet reste une galerie libre.
     """
     a = -pi / 2
     # Les vomitoires, l’axe d’entrée et les décrochements entre les sièges
     # donnent les cinq axes. Les deux demi-couronnes sont asymétriques.
-    axes = [-80.412, -46.884, 8.147, 50.367, 69.41]
-    bornes = [t * pi / 180 - 0.08 for t in axes] + [pi * 0.429]
+    bornes = [t * pi / 180 - DEMI_ALLEE for t in AXES] + [LISIERE]
     galerie = 0
     for i in range(29):
         voie = i % 6 == 2
         if voie:
-            b = a + 0.16
+            b = a + 2 * DEMI_ALLEE
             galerie += 1
         else:
             restant = (galerie * 6 + 2 if galerie < 5 else 29) - i
@@ -1005,18 +1046,20 @@ def bourgs():
     yield p
     p = Pose("Scene", 152, -3129, -0.08, rayon=24, haut=14)
     # La route d'arrivée passe au travers du mur puis descend devant la scène.
-    for a, b in ((-9.16, -1.105), (1.291, 6.93)):
+    for a, b in ((COIN_SCENE[0], -1.105), (1.291, 6.93)):
         p.appui((a + b) / 2, 4.52, b - a, 1.49, 8.36)
     # Le linteau au-dessus de la baie et la scène surélevée sont portés
     # par les triangles de marches(), avec les girons de l'hémicycle.
-    for x in (-3.945, 3.038):
-        p.appui(x, 3.85, 3.264, 0, 7.61)
-    for a, b, z, h in ((-15.78, -8.077, 0.095, 5.5), (6.861, LOGE-PORTE, .725, 6.3), (LOGE+PORTE, 14.11, .725, 6.3)):
+    for x, z, _ in TOURELLES:
+        p.appui(x, z, 2 * RAYON_SOCLE, 0, 7.61)
+    porteurs(p)
+    for a, b, z, h in ((6.861, LOGE-PORTE, .725, 6.3), (LOGE+PORTE, 14.11, .725, 6.3)):
         p.appui((a + b) / 2, (5.27 + z) / 2, b - a, 5.27 - z, h)
     for s in (-1, 1):
         p.appui(LOGE + s * (1.616+PORTE)/2, -.077, 1.616-PORTE, 1.59, 3.426)
     p.appui(1.195, 8.944, 9.018, .741, 3.56)
-    p.appui(16.34, .94, 4.472, 4.652, 3.2)
+    p.appui(16.34, .94, 4.472, 4.652, 3.686)
+    p.appui(16.34, 3.824, 3.764, 1.113, .728)
     p.appui(-7.71, 2.01, .82, 3.891, 6.03, -.391)
     yield p
     ferme = Pose("Ferme", 429, -3117, rayon=18, haut=16).appui(0, 0, 24.6, 13.6, 7.5)

@@ -90,7 +90,7 @@ def route(pts, pas=5):
 THEATRE = [(197., -3073.), (192., -3081.), (184., -3091.), (167., -3095.25),
            (163.82, -3098.), (157., -3101.), (154., -3104.), (155., -3107.),
            (161., -3110.), (165.32, -3115.), (165.35, -3122.89),
-           (153., -3122.), (152., -3126.3), (152., -3131.)]
+           (152.503, -3122.03), (152.258, -3124.753), (152.121, -3126.3), (152, -3131)]
 
 
 def axes_jardins():
@@ -105,6 +105,26 @@ def axes_jardins():
         else:
             for a, distance, cle in ((cap, w, "allee-"), (cap+math.pi/2, h, "traversee-")):
                 yield cle+nom, [parcs.polar(x, z, a, s*(.5*distance+4.)) for s in (-1, 1)]
+
+
+def desserte_place(axes):
+    """Les extrémités et les tracés V2 restent les repères géographiques.
+    À l'échelle de la marche, longer les buis et laisser le débord de la
+    reliure sur la gauche. Refuser un raccord si le plan d'édition a changé.
+    """
+    col = [
+        (199.405, -3053.734), (198.881, -3058.665), (195.89, -3063.589), (196.129, -3068.522),
+        (197.307, -3073.484), (197.43, -3078.39), (198.26, -3081), (200, -3083),
+    ]
+    tour = [
+        (200, -3083), (200.432, -3087.979), (201.291, -3092.959), (201.294, -3097.939),
+        (201.322, -3102.918), (200.965, -3107.898), (200, -3112.877),
+    ]
+    for cle, ligne, depart, arrivee in (("col", col, -7, -1), ("tour", tour, 0, 6)):
+        trace = axes[cle]
+        if math.dist(trace[depart], ligne[0]) > .01 or math.dist(trace[arrivee], ligne[-1]) > .01:
+            raise ValueError(f"{cle} · reprendre le raccord de Tolbana sur le tracé courant")
+        trace[depart:arrivee] = ligne[:-1]
 
 
 def compiler():
@@ -126,6 +146,7 @@ def compiler():
     axes["parvis-r"] = [axes["pente"][-1], (-4072, 2726), (-4099,2745), (-4114,2755), (-4145,2775)]
     axes["boutique"] = [(825,-450), (841,-452), (849,-453)]
     axes["theatre"] = THEATRE
+    desserte_place(axes)
     # La desserte du quartier finit dans une impasse de 35 m que l'itinéraire
     # suivant retraverse. Garder les deux visites et aussi la liaison directe.
     carrefour = (998,4081)
@@ -214,9 +235,11 @@ def compiler():
     plan["greve-est"] = route([(x-2834.,z+218.) for x,z in plage],4.6)
     # Retour par la rive occidentale à Tolbana, entre E22597 et le quai.
     plan["quai-tolbana"] = route([
-        (214.2, -3083), (214.32, -3085.3), (214.71, -3087.36), (215.68, -3089.3), (216.56, -3091.41),
-        (217.05, -3094.24), (217.54, -3098.5), (218.06, -3102.81), (218.34, -3105.88), (217.76, -3108.36),
-        (215.43, -3110.25), (211.85, -3111.57), (207.81, -3112.36), (203.65, -3112.84), (200, -3112.9),
+        (214.2, -3083), (214.32, -3085.3), (211.682, -3087.716), (211.022, -3091.41),
+        (211.793, -3093.48), (213.504, -3094.991), (216.184, -3095.149), (217.633, -3095.971),
+        (217.911, -3098.5), (218.06, -3102.81), (218.34, -3105.88), (217.76, -3108.36),
+        (215.43, -3110.25), (211.85, -3112.77), (207.81, -3113.36), (203.65, -3113.44),
+        (200, -3112.9),
     ])
     plan["parvis-marche"] = portion("rue-00", (0,3038), (0,3650))
     plan["marche-oratoire"] = portion("rue-00", (0,3650), (-421,3178))

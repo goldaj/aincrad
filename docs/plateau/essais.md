@@ -2,6 +2,27 @@
 
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
+## Le petit théâtre des coulisses · 31 décembre 2026
+
+**Objectif.** Retrouver l’[assemblée sous les colonnes](bati.md#le-petit-théâtre-des-coulisses--31-décembre-2026), prolonger la marche derrière les deux avancées et atteindre l’orchestre par la loge. Les décors de coulisses sont inventés. Le plan du parterre provient des images AJ02 à 02 min 17 s et 03 min 20 s. Le point `theatre` répond au nom « Amphithéâtre » dans les données du jeu.
+
+**Cadrage.** Pour `tribune` en 960 × 540, 18 repères participent au calcul. L’erreur quadratique moyenne par coordonnée pondérée est de 5,64 px. La distance moyenne entre points dessinés et projetés est de 7,66 px, contre 9,86 px avec la caméra précédente sur cette même géométrie. Trois témoins indépendants restent à 6,65 px au pied de la baie, 15,44 px à l’angle du mur et 42,54 px à la première marche de l’allée de la loge. La différence devant la loge se voit encore. Le trottoir courbe garde de la place pour sortir du tunnel avant de monter. L’escalier au centre de l’estrade et la largeur du grand passage sont aussi des choix de circulation. Les limites de 6 et 44 px détectent une dérive du calcul. Elles ne suffisent pas à valider l’image. À comparer à la main avec les deux plans, référence à gauche et jeu à droite. Les 47 stations, 41 cadrages distincts et 7 chapitres du relevé existant sont conservés.
+
+**Marche.** L’essai inclut les cinq montées et descentes, les deux portes de l’atelier, le pupitre de couleurs, la galerie, la loge, le virage depuis la loge vers l’orchestre, la fontaine, la traversée de scène et trois arrivées à deux hauteurs sur la loge et sa rive. 109 contrôles sur 271,86 m sans choc ni perte de sol, en simulation à 90 Hz. Pour la géométrie décentrée, les volumes convexes ramenés au milieu du volume donnaient un saut vertical de 4,49 cm en montée. Le repère tangent ramenait un ressaut de 3,97 cm sur une autre allée. Convertir les points autour de l’origine du théâtre avant de former les deux triangles de chaque plan de contact donne au maximum 2,36 cm à la montée et 3,10 cm à la descente. Même moteur, vitesse et extrémités, plafond inchangé à pente égale. La dépose au-dessus de la voûte et celle sous son plafond ont le même XZ.
+
+**Raccords.** Le test en plan a signalé huit passages serrés sur quatre tracés hérités. Les détours des rues de Tolbana passent désormais à côté du pavillon de garde et des jardinières. Le début et la fin restent ceux de la V2. `voie-haute` hérite du tronçon de `tour`. Sur les 107 trajets du jeu, 242 912 échantillons donnent une marge minimale de 1,019 m entre axe et premier obstacle pris en compte. Les quatre trajets modifiés ont été joués dans les deux sens, soit 4 386,06 m cumulés sans choc ni perte de sol. La marge en plan n’est pas une largeur de porte ni une mesure de tout le terrain.
+
+**Fabrication.** La relecture des maillages a repéré 104 triangles en double aux attaches des tentures, puis 685 sous les céramiques de l’étal. Chaque attache a désormais un seul propriétaire. Le profil de révolution ferme déjà le fond des coupes. Le disque rapporté a été supprimé. Sur les 95 modèles de la banque de la ville, le [contrôle des banques](../../outils/audit/banques.py) confirme 93 modèles identiques. Seuls changent les vases de `Etal3_0` et les 21 cageots de `Etal0_0` dont la quincaillerie était restée dans le générateur. Les espaces du potier, du primeur et des épices qui utilisent la même poterie ont été réexportés. La reconstruction avec `bati_controle.py --rejouer` passe pour les 608 modèles du bâti extérieur, soit 7 433 719 triangles. Elle restitue à l’octet près les données de 25 443 poses, 21 620 appuis et 1 737 secteurs. Ce contrôle ne couvre pas les banques séparées des intérieurs.
+
+**Rejouer.** Après la [fabrication des banques](../../outils/README.md), exécuter depuis la racine avec Godot 4.8. Pour juger la lumière, reprendre dans le jeu le parterre, le dessous de la voûte, la rue du fond et le castelet en Équilibré de jour et de nuit. Les mesures de trajectoire ne mesurent ni le débit d’images ni le confort au casque.
+
+```powershell
+python -B outils/plateau/bati_controle.py --plan
+python -B outils/plateau/caler_regard.py outils/plateau/alignements.json --verifier --axes outils/plateau
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --fixed-fps 30 --script "$PWD/outils/plateau/bati_essai.gd" -- --theatre
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --fixed-fps 30 -- --controle --court --traversee=quai-tolbana,theatre,col,tour
+```
+
 ## Les deux rues du tilleul · 30 décembre 2026
 
 **Question.** Peut-on [traverser les trois maisons de Tolbana](passages.md#les-deux-rues-du-tilleul) par leurs portes de rue, retrouver les ouvertures extérieures à l’étage et circuler entre les meubles sans traverser un ornement ?

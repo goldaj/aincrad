@@ -127,35 +127,36 @@ def profil_tribune(p, h):
     La hauteur d'une marche dépend du rayon projeté sur la bissectrice
     de son quartier. Entre deux gradins, la collision suit une rampe.
     """
-    from bati_plan import SCENE, RIVE, PASSAGE, ACCÈS, LIMITE, tribune_laterale
+    from bati_plan import SCENE, RIVE, PASSAGE, ACCÈS, LIMITE, COIN_SCENE, tribune_laterale
 
+    from coulisses_plan import DERIVE
     quartiers = []
     for ri, re, y, a, b, _, j, voie in degres():
         if j:
             continue
         quartiers.append([a, b, ri, re - ri, y, voie])
-    for ri, re, bas, _, a, b in tribune_laterale():
-        if bas < 0:
-            quartier = [a, b, 8.94, re - ri, hauteur_degre(False), False, ri]
-            quartiers.append(quartier)
-            break
+    terrasse = list(tribune_laterale())
     return {
+        "derive": [DERIVE, 21.12],
+        "terrasse": terrasse,
         "origine": [p.x + OFF[0], float(h), p.z + OFF[1], p.angle],
         "secteurs": quartiers,
         "rampe": [PIED_RAMPE, HAUT_RAMPE, BORD_RAMPE, HAUT_COLONNADE],
         "estrade": [PASSAGE, LIMITE, RIVE, SCENE],
+        "angle_ouest": COIN_SCENE,
         "acces": ACCÈS,
     }
 
 
 def marches(p, h):
     """Triangles des sièges et cinq appuis continus dans le repère du jeu."""
+    from coulisses_plan import abscisse
     points = []
     for ri, re, y, a, b, i, j, voie in degres():
-        bas = -0.4 if not j else y - hauteur_degre(voie)
+        bas = -0.4 if not j or i==28 else y - hauteur_degre(voie)
         for hauteur in (bas, y):
             for r, t in ((ri, a), (re, a), (re, b), (ri, b)):
-                x, z = p.local(r * sin(t), -r * cos(t))
+                x, z = p.local(abscisse(t, r), -r * cos(t))
                 points.append([x + OFF[0], h + hauteur, z + OFF[1]])
     # Les côtés latéraux contiennent les différences de niveau aux limites des allées.
     # Les triangles des faces arrière ne sont utiles qu'en haut du dernier rang.
@@ -173,7 +174,7 @@ def marches(p, h):
                 (BORD_RAMPE, -0.6), (PIED_RAMPE, -0.6),
             ):
                 for t in (_a, _b):
-                    x, z = p.local(r * sin(t), -r * cos(t))
+                    x, z = p.local(abscisse(t, r), -r * cos(t))
                     rampe.append([x + OFF[0], h + y, z + OFF[1]])
             pentes.append(rampe)
             continue
@@ -197,18 +198,22 @@ def marches(p, h):
         for u, v, w, q in ((4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2)):
             faces.extend(sommets[t] for t in (u, v, w, u, w, q))
 
-    from bati_plan import SCENE, RIVE, PASSAGE, ACCÈS, LIMITE, LINTEAU, LOGE, PORTE, tribune_laterale
+    from bati_plan import SCENE, RIVE, PASSAGE, ACCÈS, LIMITE, COIN_SCENE, LINTEAU, LOGE, PORTE, tribune_laterale
 
     # Le retour est porté par la voûte. Conserver le vide traversable
     # au-dessous et la rive au-dessus du dernier couloir radial.
-    for ri, re, bas, haut, a, b in tribune_laterale():
+    for coins, bas, haut in tribune_laterale():
         pts = []
         for y in (bas, haut):
-            for r, t in ((ri, a), (re, a), (re, b), (ri, b)):
-                x, z = p.local(r * sin(t), -r * cos(t))
+            for u, v in coins:
+                x, z = p.local(u, v)
                 pts.append([x + OFF[0], h + y, z + OFF[1]])
-        for i, j, k, l in ((0, 1, 2, 3), (4, 7, 6, 5), (0, 3, 7, 4), (1, 5, 6, 2), (0, 4, 5, 1), (3, 2, 6, 7)):
-            faces.extend(pts[q] for q in (i, j, k, i, k, l))
+        n = len(coins)
+        for j in range(1, n-1):
+            faces.extend(pts[q] for q in (0, j, j+1, n, n+j+1, n+j))
+        for j in range(n):
+            k = (j+1) % n
+            faces.extend(pts[q] for q in (j, j+n, k+n, j, k+n, k))
 
     def nappe(a, b, y, z, v, t):
         def sommet(x, u, profondeur):
@@ -232,11 +237,14 @@ def marches(p, h):
     nappe(-PASSAGE, PASSAGE, SCENE, ACCÈS[0][1], SCENE, ACCÈS[1][1])
     for s in (-1, 1):
         a, b = sorted((s * PASSAGE, s * LIMITE))
-        nappe(a, b, SCENE, RIVE, SCENE, 4.69)
+        u, v = COIN_SCENE if s < 0 else (a, 4.69)
+        if s < 0:
+            nappe(a, u, SCENE, RIVE, SCENE, v)
+        nappe(u, b, SCENE, RIVE, SCENE, 4.69)
         nappe(a, b, -0.13, RIVE, SCENE, RIVE)
-        nappe(a, b, SCENE, 4.69, -0.13, 4.69)
+        nappe(u, b, SCENE, 4.69, -0.13, 4.69)
         # Fermer le nez latéral et les joues de l'escalier.
-        for x, z, t in ((s * LIMITE, RIVE, 4.69), (s * PASSAGE, RIVE, ACCÈS[0][1])):
+        for x, z, t in ((s * LIMITE, RIVE, v), (s * PASSAGE, RIVE, ACCÈS[0][1])):
             flanc = []
             for u, v in ((z, -0.13), (z, SCENE), (t, SCENE), (t, -0.13)):
                 c, d = p.local(x, u)
@@ -342,6 +350,8 @@ def produire(dossier, poses, grille_v2=False):
                 tr, pentes = escaliers.get(cle, (b"", []))
                 if p.nom == "Gradins":
                     tribune = profil_tribune(p, h)
+                    tribune["secteur"] = cle
+                    tribune["premiere_pente"] = len(pentes)
                     tri, volumes = marches(p, h)
                     escaliers[cle] = tr + tri, pentes + volumes
                     continue
