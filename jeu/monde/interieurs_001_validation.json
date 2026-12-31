@@ -503,6 +503,20 @@
       },
       "preuve": "docs/plateau/essais.md#cabinet-des-loupes-de-cuivre-l0005--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "bdcaa3b945137a19fc689dbdf04e663f5600d3d02231db394750d4f434d297da"
+    },
+    "R0003": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/r0003.glb": "cad9475c95858b48f46a6ba320f994e8597bb554dd59fb3c21a598db9d3fb9d1"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-marionnettes-de-récit-r0003--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "7b0330b397967b178786e698996dcdd537120701a1c14e6afc1caef2a9e531f1"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

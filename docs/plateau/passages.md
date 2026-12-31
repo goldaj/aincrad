@@ -1384,3 +1384,7 @@ Adresse originale 200004, intérieur non canonique, carte indépendante, accès 
 ### Cabinet des loupes de cuivre (L0005) — 31 décembre 2026
 
 Adresse originale 300005, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0005.md) et [recette finale](essais.md#cabinet-des-loupes-de-cuivre-l0005--contrôle-final-du-31-décembre-2026).
+
+### Atelier des marionnettes de récit (R0003) — 31 décembre 2026
+
+Adresse originale 200003, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r0003.md) et [recette finale](essais.md#atelier-des-marionnettes-de-récit-r0003--contrôle-final-du-31-décembre-2026).
