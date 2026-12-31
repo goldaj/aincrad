@@ -71,7 +71,9 @@ Résultat de la troisième itération Blender 4.5.17 LTS, CPU 1 fil :
 - Une première prévisualisation studio CPU a révélé des plateaux supérieurs
   d'étagères coplanaires et des raccords de montants de lit. Deuxième itération :
   retrait du dernier rayon superposé, séparation des traverses/poteaux.
-  La commode varie aussi désormais la proportion des cadres. Troisième itération : raccord du dossier latéral du lit en alcôve.
+  La commode varie aussi désormais la proportion des cadres. Troisième itération : raccord du dossier latéral du lit en alcôve. Le rendu studio CPU de cette version finale (1160 × 900) a été examiné : les faces noires superposées observées auparavant ne sont plus visibles. Les meubles constituent des bases volontairement sobres, qui demandent un décor spécifique à chaque maison.
+
+Un rejeu Blender indépendant a reproduit à l'octet près le GLB (SHA-256 a1b5c864584257f4200d7cd918ecc719ceaca27e43e8522d8ef6b62b46ed547c) et le JSON de contrôle (348c2d308f3b9c14c3b806f77b2103ca496dd3042b8deeb56dd6959c506b281d).
 
 Ce contrôle est un témoin géométrique, pas une validation du rendu Godot,
 de toutes les combinaisons extrêmes ni de l'accessibilité de milliers de
