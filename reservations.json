@@ -1840,11 +1840,19 @@
           "owner": "atelier-potions",
           "reason": "Concept final apres inventaire des titres: refection de sieges et rempaillage/tapisserie, distinct E23 ebenisterie E15 vannerie et opticien L0005; aucune fabrication optique initiee",
           "utc_ns": 1798726619528712500
+        },
+        {
+          "nonce": "7d97e9c3d6834f8a9355b59efa9e455a",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "92b2a93cec79d22a0ffa80389b6991ef336c06c1",
+          "reason": "V5 final exact, 5/5 blind preferred per target after rotation and support correction, GLB/plan/Blend verified, native QA pending",
+          "utc_ns": 1798728555853366600
         }
       ],
       "owner": "atelier-potions",
-      "pin": null,
-      "status": "reserved"
+      "pin": "92b2a93cec79d22a0ffa80389b6991ef336c06c1",
+      "status": "candidate"
     },
     "l0005": {
       "history": [
