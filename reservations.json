@@ -664,10 +664,18 @@
           "pin": "7c2471687a45c327306f7aca2435b030b8181a15",
           "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
           "utc_ns": 1798745240473812100
+        },
+        {
+          "nonce": "dc3056f3424042af832f5c63b479a9ca",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "2d8237b038a4f8af090d3f171ff7409bc06ca9c2",
+          "reason": "V3 minimal arrival yaw correction after native V2 entry no-rebound failure; native replay required",
+          "utc_ns": 1798750147247776300
         }
       ],
       "owner": "atelier-potions",
-      "pin": "7c2471687a45c327306f7aca2435b030b8181a15",
+      "pin": "2d8237b038a4f8af090d3f171ff7409bc06ca9c2",
       "status": "candidate"
     },
     "e00037": {
