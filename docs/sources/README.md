@@ -749,3 +749,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **IFADO14/20** — [Arènes du 14ᵉ et du 20ᵉ](integral-factor-plans.md#arènes-du-14ᵉ-et-du-20ᵉ-témoignages-de-2019), témoignages de 2019, schémas textuels sans géométrie. **2418 sources /2234 URL.**
+
+
+**IFADO13** — [Arène du 13ᵉ en 2019](integral-factor-plans.md#arène-du-13ᵉ-état-de-jeu-en-2019), schéma textuel, zone annulaire temporaire non architecture. **2419 sources /2235 URL.**

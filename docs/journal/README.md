@@ -2573,3 +2573,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Jeux** — [IFADO14/20](../sources/integral-factor-plans.md#arènes-du-14ᵉ-et-du-20ᵉ-témoignages-de-2019), deux témoignages de 2019 à schémas textuels : cristaux temporaires dans le 014, bifurcation 020. Liens directement dans les fiches, aucune nouvelle feuille IFM. **2418 sources /2234 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Jeux** — [IFADO13](../sources/integral-factor-plans.md#arène-du-13ᵉ-état-de-jeu-en-2019), témoignage 2019 : sortie latérale et zone annulaire de flammes temporaire distincte du bâti, lien fiche 013. **2419 sources /2235 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.

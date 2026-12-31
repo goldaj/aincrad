@@ -578,3 +578,8 @@ Deux guides historiques d'ADO (Doremiwonder), [014, 24 juin 2019](https://doremi
 - 020 : schéma également approximativement circulaire, sortie latérale et boss situé vers le centre au départ, pas de dispositif comparable de quatre cristaux. L'auteur mentionne une bifurcation immédiate lors des parcours de labyrinthe et distingue l'objet de récupération fongique de l'approche du boss. Aucun cap, angle, longueur ou correspondance avec une forêt ou ville du roman. Voir [020](../../etages/020.md).
 
 Ces deux témoignages documentent la version IF de 2019, non l'état actuel ni la géométrie du SAO initial. Aucun nouveau polygone IFM, image ou cote créé.
+
+
+## Arène du 13ᵉ, état de jeu en 2019
+
+[IFADO13](https://doremiwonder.hatenablog.com/entry/2019/04/04/050000), ADO, 4 avril 2019. Schéma textuel approximativement circulaire ; sortie indiquée latéralement près de la position initiale du boss, joueur en retrait. Le guide décrit une zone périphérique de flammes qui apparaît au cours du combat et limite alors le déplacement. Distinguer cette zone temporaire de l'architecture permanente (ni mur, ni véritable fossé de lave, ni climat du plateau). Mention d'un objet de récupération sur le trajet d'approche sans position. Aucun contour mesuré, image examinée ou feuille nouvelle. [013](../../etages/013.md).
