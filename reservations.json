@@ -2901,11 +2901,19 @@
           "pin": "fd09ddcd01ab368db0f5f7bc384764ae71957f54",
           "reason": "V9 metadata C2 locale du bois, GLB et Blend V8 exacts, plan seulement finitions_series. Moteur generique publie, QA native V9 requise.",
           "utc_ns": 1798750488942115500
+        },
+        {
+          "nonce": "bf7c2334379d4e7e8e3c849bc8bee257",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "5bc600ecd2d35f533004c560b6db1163fe80ce94",
+          "reason": "V9 native favorable 685/685, 66 images, 248.77m; QA6819ef9395e6068fdf6ca1f8fbd08f66ad633d3a; preuve b9cb46719f0e2047c3b00086d6b048e7a5206a1e0d8e0be5a4c727ba220f1cfe. Publication main et dot exactes, 4 artefacts controles.",
+          "utc_ns": 1798751538585388700
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "fd09ddcd01ab368db0f5f7bc384764ae71957f54",
-      "status": "candidate"
+      "pin": "5bc600ecd2d35f533004c560b6db1163fe80ce94",
+      "status": "merged"
     },
     "e05219": {
       "history": [
