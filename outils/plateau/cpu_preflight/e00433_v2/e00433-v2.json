@@ -1,0 +1,111 @@
+{
+  "tag": "e00433-v2",
+  "plan_id": 100433,
+  "plan_sha256": "28a91afbf03a7de034abb98c4854b7537b26e1d005a246643b4f4580c88e4bf7",
+  "glb_sha256": "efcc604f73d8153e4124b24f1a8ae3ceb0ebbb395985b6f396e5f9fd694e941d",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 34,
+  "visible_lots": 33,
+  "collider_lots_hidden": 1,
+  "visible_instances": 70,
+  "series_transform_verified": 70,
+  "max_native_transform_error_m": 1.3696104637475082e-06,
+  "visible_triangles_instanced": 293182,
+  "setup_s": 1.139486410000245,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.38,
+        0.0,
+        1.5120921493837503,
+        -6.374241105835069,
+        68.0,
+        0
+      ],
+      "image": "e00433-v2-arrivee_reconstruite.png",
+      "seconds": 17.745908640999914,
+      "sha256": "f84c9526dfa76fc600cbf9928eb96b0838deb94000c1169af786f324eeb932a2",
+      "bytes": 492875
+    },
+    {
+      "name": "lanternes",
+      "plan_pose": [
+        -4.64,
+        1.67,
+        -4.75,
+        -5.96,
+        1.55,
+        -4.75,
+        60,
+        0
+      ],
+      "image": "e00433-v2-lanternes.png",
+      "seconds": 16.979176375999486,
+      "sha256": "4a6f27d0f455d54b9839d5eff50ccb6cac6c1eb7ac4839b3269de7028245044c",
+      "bytes": 482008
+    },
+    {
+      "name": "lampe_detail",
+      "plan_pose": [
+        -3.3,
+        1.67,
+        -1.4,
+        -2.39,
+        1.36,
+        -2.84,
+        38,
+        0
+      ],
+      "image": "e00433-v2-lampe_detail.png",
+      "seconds": 16.060559491000276,
+      "sha256": "5a208d3616c69bdeca67188911d14ba6eb3c2353622b4e6d2d1a0d0741c57f11",
+      "bytes": 500751
+    },
+    {
+      "name": "linge_detail",
+      "plan_pose": [
+        -4.62,
+        9.061398603,
+        -7.34,
+        -4.62,
+        8.171398603,
+        -8.44,
+        42,
+        1
+      ],
+      "image": "e00433-v2-linge_detail.png",
+      "seconds": 14.54869340499954,
+      "sha256": "1c434b4506d94551b302cf20e6bc6ccbd69ae80a38292b3701306af105558b0e",
+      "bytes": 445953
+    },
+    {
+      "name": "logis",
+      "plan_pose": [
+        -3.27,
+        9.061398603,
+        -5.45,
+        -4.68,
+        8.191398603000001,
+        -5.45,
+        61,
+        1
+      ],
+      "image": "e00433-v2-logis.png",
+      "seconds": 14.990727845000038,
+      "sha256": "75ea2bace1f6ac0731f8de72be218e67aa155e7259233d4a84b3937143937e0f",
+      "bytes": 468688
+    }
+  ]
+}

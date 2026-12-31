@@ -1,0 +1,5 @@
+# Prévol CPU — option lumière proxy jour/soir
+
+Copie prototype du prévol géométrique; alternative architecture agent render_artist_proxy.py SHA256 cdb0a62d650e2bab798632472b5775bab8a1d6d3c3b5209ebc06d2e691132433. Ajout CLI --lighting jour_neutre (défaut historique) ou soir_proxy; monde strength .55/.12 et remplissage caméra75/17W, lampes du plan inchangées. Manifeste exact, identiques poses/FOV, 480×270 8spp, même seed, 2 vues E728 x2 modes. Le rapport enregistre explicitement mode/valeurs et wrapper vérifie. 4 tests de manifeste hérités verts + 4 rendus. Tiroirs-bas luma<32 de3.06% à7.22%, contrechamp8.93% à10.65%: sensibilité à remplissage/lumière, proxys seulement. Ces chiffres ne sont pas un score artistique ni prédiction shader Godot, jamais critères de validation ou rejet automatique.
+
+Repro: `python preflight_cpu_manifest.py --manifest <manifest> --source <pin root> --out <new out> --mode fast --lighting jour_neutre` puis `soir_proxy`, dossiers distincts; sur scène réelle, QA native décide matériaux/lumière. Ne modifie pas moteur commun.

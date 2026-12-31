@@ -1,0 +1,21 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "r0000-aaa",
+      "id": 200000,
+      "commit": "6596fbe4d3835c3a5cc0e63d09834690802bf63d",
+      "glb": "r0000-aaa/r0000.glb",
+      "plan": "r0000-aaa/r0000.json",
+      "glb_sha256": "e0bda66b3858a656448c5a0a4e1b7207e83b72aa25474c04477dc735772eee62",
+      "plan_sha256": "320d8d1c15d7c3b54becabbdf23123487345e259e9838b463d28305bd02ad094",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "charpente_detail": "charpente_detail",
+        "pont_detail": "pont_detail",
+        "maison_detail": "maison_detail",
+        "logis_general": "logis_general"
+      }
+    }
+  ]
+}

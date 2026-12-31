@@ -1,0 +1,27 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00167-aaa",
+      "id": 100167,
+      "commit": "a3e36ea24bccdd1fb5afb3c776c56fe3ee9419a5",
+      "glb": "e00167-aaa/e00167.glb",
+      "plan": "e00167-aaa/e00167.json",
+      "glb_sha256": "8baf66a7b2890d2070af73b4c370cd5813634a57a0a70cea6bb44f7115cb36d3",
+      "plan_sha256": "55a1241ce78d60f25601650a0568673efae23f2375aab15bbe893c78ec2c56b4",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "etabli": "etabli",
+        "collection-ouest": "collection-ouest",
+        "detail-coffret-ouvert": "detail-coffret-ouvert",
+        "detail-presse": "detail-presse",
+        "detail-placage": "detail-placage",
+        "detail-coffrets-intarsia": "detail-coffrets-intarsia",
+        "detail-rayon-bois": "detail-rayon-bois",
+        "detail-repas": "detail-repas",
+        "detail-lit": "detail-lit",
+        "detail-lettre": "detail-lettre"
+      }
+    }
+  ]
+}

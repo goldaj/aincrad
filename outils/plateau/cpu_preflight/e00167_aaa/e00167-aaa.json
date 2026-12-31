@@ -1,0 +1,213 @@
+{
+  "tag": "e00167-aaa",
+  "plan_id": 100167,
+  "plan_sha256": "55a1241ce78d60f25601650a0568673efae23f2375aab15bbe893c78ec2c56b4",
+  "glb_sha256": "8baf66a7b2890d2070af73b4c370cd5813634a57a0a70cea6bb44f7115cb36d3",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 3,
+  "seed": 42,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 62,
+  "series_transform_verified": 62,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 101558,
+  "setup_s": 0.6565466530000776,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.05,
+        -4.825360601183583,
+        1.5120921493837503,
+        -3.337765231615568,
+        68.0,
+        0
+      ],
+      "image": "e00167-aaa-arrivee_reconstruite.png",
+      "seconds": 18.560939934999624,
+      "sha256": "57200d1609a9cd0c2016ab9bca6d3165a6b029c14d1a59d62a766bdd35bffb69",
+      "bytes": 494239
+    },
+    {
+      "name": "etabli",
+      "plan_pose": [
+        -3.2,
+        1.67,
+        -3.15,
+        -4.87,
+        1.28,
+        -3.15,
+        74,
+        0
+      ],
+      "image": "e00167-aaa-etabli.png",
+      "seconds": 18.802619287000198,
+      "sha256": "1d87728a665d65b62fecf737299dd555792c73439c6d984bb9ea51f526111e29",
+      "bytes": 455478
+    },
+    {
+      "name": "collection-ouest",
+      "plan_pose": [
+        -7.3,
+        1.67,
+        -2.04,
+        -7.42,
+        1.2,
+        -1.0,
+        73,
+        0
+      ],
+      "image": "e00167-aaa-collection-ouest.png",
+      "seconds": 19.86228855599984,
+      "sha256": "af5e68056feccf2828ff2bc26a4c645282cd34e66a51a840d14465a50c2ef422",
+      "bytes": 468510
+    },
+    {
+      "name": "detail-coffret-ouvert",
+      "plan_pose": [
+        -3.2,
+        1.67,
+        -3.15,
+        -4.69,
+        1.19,
+        -4.14,
+        45,
+        0
+      ],
+      "image": "e00167-aaa-detail-coffret-ouvert.png",
+      "seconds": 18.28785833099937,
+      "sha256": "13f6b8e85937bb8af0c2f11928388ee899686baac2ad87a3ae847c2e1f51aa7b",
+      "bytes": 458549
+    },
+    {
+      "name": "detail-presse",
+      "plan_pose": [
+        -3.2,
+        1.67,
+        -3.15,
+        -5.1,
+        1.21,
+        -2.94,
+        46,
+        0
+      ],
+      "image": "e00167-aaa-detail-presse.png",
+      "seconds": 19.88982011799999,
+      "sha256": "48a309dffbcbf13b7400c252d217df8ac340a6ef9b5e763e47f10b486d1ce341",
+      "bytes": 443044
+    },
+    {
+      "name": "detail-placage",
+      "plan_pose": [
+        -3.2,
+        1.67,
+        -3.15,
+        -4.56,
+        1.065,
+        -2.67,
+        46,
+        0
+      ],
+      "image": "e00167-aaa-detail-placage.png",
+      "seconds": 18.878832727000372,
+      "sha256": "c4a0a19b84d706238ab19134561b836e1f1da31323d4af685f74da9f85e91283",
+      "bytes": 446560
+    },
+    {
+      "name": "detail-coffrets-intarsia",
+      "plan_pose": [
+        -7.3,
+        1.67,
+        -2.04,
+        -7.42,
+        1.05,
+        -1.0,
+        43,
+        0
+      ],
+      "image": "e00167-aaa-detail-coffrets-intarsia.png",
+      "seconds": 17.784572997000396,
+      "sha256": "dea637bcce3878a0c3e547e175b3f4004e88f4be2ad434c6844daa1b32282e51",
+      "bytes": 452726
+    },
+    {
+      "name": "detail-rayon-bois",
+      "plan_pose": [
+        -6.82,
+        1.67,
+        -4.0,
+        -8.19,
+        0.9,
+        -3.58,
+        45,
+        0
+      ],
+      "image": "e00167-aaa-detail-rayon-bois.png",
+      "seconds": 19.200839637999707,
+      "sha256": "7d48e4b21c9d4cbd72a02002e91578f78492d44b60d36e7eaf286685df721d66",
+      "bytes": 460873
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        3.99,
+        1.67,
+        -3.1,
+        5.75,
+        0.93,
+        -3.1,
+        47,
+        0
+      ],
+      "image": "e00167-aaa-detail-repas.png",
+      "seconds": 18.49650758900043,
+      "sha256": "e6461f2eadac5fbd274c86dc9b3b925d928c9f03898b16bfa54161d21c952042",
+      "bytes": 465767
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -4.62,
+        5.764300565,
+        -2.15,
+        -6.25,
+        4.9143005650000005,
+        -2.15,
+        48,
+        0
+      ],
+      "image": "e00167-aaa-detail-lit.png",
+      "seconds": 19.87762248299987,
+      "sha256": "794b60c017ed1f20dc47eec415e0dcf723e29fdc1d7a8bb246581992b1f4f1c2",
+      "bytes": 438576
+    },
+    {
+      "name": "detail-lettre",
+      "plan_pose": [
+        7.05,
+        5.764300565,
+        -3.57,
+        7.73,
+        5.024300565,
+        -3.07,
+        44,
+        0
+      ],
+      "image": "e00167-aaa-detail-lettre.png",
+      "seconds": 18.125211096000385,
+      "sha256": "3af3c0cc909f87a77a439ea025de9bdfef78d7e4afa6595fde49b4e5abd5a8dc",
+      "bytes": 434003
+    }
+  ]
+}

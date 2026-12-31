@@ -1,0 +1,173 @@
+{
+  "same_pose": true,
+  "reports": [
+    {
+      "lighting_proxy": {
+        "mode": "jour_neutre",
+        "world_strength": 0.55,
+        "camera_fill_w": 75,
+        "plan_lights_unchanged": true
+      },
+      "tag": "e00728-light",
+      "plan_id": 100728,
+      "plan_sha256": "aa49ce0e0ac6bbf53eeccd4ad4902c62565a46f36cfca19bcb9ff561a366f395",
+      "glb_sha256": "1e6f226d551b2e040a4ef827eb427ef29d7892f6f61174900605b1a0e8dedbbe",
+      "blender": "4.3.2",
+      "device": "Cycles CPU",
+      "resolution": [
+        480,
+        270
+      ],
+      "samples": 8,
+      "threads": 2,
+      "seed": 42,
+      "lots": 48,
+      "visible_lots": 47,
+      "collider_lots_hidden": 1,
+      "visible_instances": 172,
+      "series_transform_verified": 172,
+      "max_native_transform_error_m": 1.3486991523486091e-06,
+      "visible_triangles_instanced": 294106,
+      "setup_s": 0.8785712289991352,
+      "view_source": "frozen explicit",
+      "views": [
+        {
+          "name": "tiroirs-bas",
+          "plan_pose": [
+            8.35,
+            1.67,
+            -2.62,
+            8.35,
+            0.55,
+            -1.1,
+            56,
+            0
+          ],
+          "image": "e00728-light-tiroirs-bas.png",
+          "seconds": 5.610146476999944,
+          "sha256": "59d1c1c0f80789c3e3e981da5de54d335651f2328957454b42bf79fff71d7975",
+          "bytes": 312240
+        },
+        {
+          "name": "contrechamp",
+          "plan_pose": [
+            6.4,
+            1.67,
+            -3.65,
+            4.08,
+            1.38,
+            -4.87,
+            56,
+            0
+          ],
+          "image": "e00728-light-contrechamp.png",
+          "seconds": 4.584935578999648,
+          "sha256": "78f9249bd9e153a45aa67e094c8c06948d60b1bf690e9eb2adf52080cbde8dcc",
+          "bytes": 318513
+        }
+      ]
+    },
+    {
+      "lighting_proxy": {
+        "mode": "soir_proxy",
+        "world_strength": 0.12,
+        "camera_fill_w": 17,
+        "plan_lights_unchanged": true
+      },
+      "tag": "e00728-light",
+      "plan_id": 100728,
+      "plan_sha256": "aa49ce0e0ac6bbf53eeccd4ad4902c62565a46f36cfca19bcb9ff561a366f395",
+      "glb_sha256": "1e6f226d551b2e040a4ef827eb427ef29d7892f6f61174900605b1a0e8dedbbe",
+      "blender": "4.3.2",
+      "device": "Cycles CPU",
+      "resolution": [
+        480,
+        270
+      ],
+      "samples": 8,
+      "threads": 2,
+      "seed": 42,
+      "lots": 48,
+      "visible_lots": 47,
+      "collider_lots_hidden": 1,
+      "visible_instances": 172,
+      "series_transform_verified": 172,
+      "max_native_transform_error_m": 1.3486991523486091e-06,
+      "visible_triangles_instanced": 294106,
+      "setup_s": 0.5766318209998644,
+      "view_source": "frozen explicit",
+      "views": [
+        {
+          "name": "tiroirs-bas",
+          "plan_pose": [
+            8.35,
+            1.67,
+            -2.62,
+            8.35,
+            0.55,
+            -1.1,
+            56,
+            0
+          ],
+          "image": "e00728-light-tiroirs-bas.png",
+          "seconds": 5.27749809099987,
+          "sha256": "edac3f7eacb0b3e370a43318e0c2294f94efd3ff518316c9fa6f33dd279105c6",
+          "bytes": 322665
+        },
+        {
+          "name": "contrechamp",
+          "plan_pose": [
+            6.4,
+            1.67,
+            -3.65,
+            4.08,
+            1.38,
+            -4.87,
+            56,
+            0
+          ],
+          "image": "e00728-light-contrechamp.png",
+          "seconds": 4.605675662999602,
+          "sha256": "f526bae7c595067a93080f2902782bf3c05a2ffc331493c6ea30693df71b6db8",
+          "bytes": 323215
+        }
+      ]
+    }
+  ],
+  "diagnostic_pixel_values": [
+    {
+      "view": "tiroirs-bas",
+      "stats": [
+        {
+          "mode": "jour_neutre",
+          "pixel_mean_luma": 161.19556012191356,
+          "pixels_under_32": 0.03058641975308642,
+          "seconds": 5.610146476999944
+        },
+        {
+          "mode": "soir_proxy",
+          "pixel_mean_luma": 117.61515018055555,
+          "pixels_under_32": 0.0722145061728395,
+          "seconds": 5.27749809099987
+        }
+      ]
+    },
+    {
+      "view": "contrechamp",
+      "stats": [
+        {
+          "mode": "jour_neutre",
+          "pixel_mean_luma": 130.5801738641975,
+          "pixels_under_32": 0.08928240740740741,
+          "seconds": 4.584935578999648
+        },
+        {
+          "mode": "soir_proxy",
+          "pixel_mean_luma": 121.02801826388888,
+          "pixels_under_32": 0.10652777777777778,
+          "seconds": 4.605675662999602
+        }
+      ]
+    }
+  ]
+}

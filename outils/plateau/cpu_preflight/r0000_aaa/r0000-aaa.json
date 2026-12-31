@@ -1,0 +1,111 @@
+{
+  "tag": "r0000-aaa",
+  "plan_id": 200000,
+  "plan_sha256": "320d8d1c15d7c3b54becabbdf23123487345e259e9838b463d28305bd02ad094",
+  "glb_sha256": "e0bda66b3858a656448c5a0a4e1b7207e83b72aa25474c04477dc735772eee62",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 30,
+  "visible_lots": 29,
+  "collider_lots_hidden": 1,
+  "visible_instances": 57,
+  "series_transform_verified": 57,
+  "max_native_transform_error_m": 1.430511474609375e-06,
+  "visible_triangles_instanced": 185628,
+  "setup_s": 0.8072567170002003,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.43,
+        0.0,
+        1.5120921493837503,
+        -6.424241105835069,
+        68.0,
+        0
+      ],
+      "image": "r0000-aaa-arrivee_reconstruite.png",
+      "seconds": 15.917139725000197,
+      "sha256": "0f0cbf23225022731c057b15de698a715beda0b9b841f1330864a7f56cedc7f2",
+      "bytes": 494860
+    },
+    {
+      "name": "charpente_detail",
+      "plan_pose": [
+        -3.65,
+        1.67,
+        -1.62,
+        -2.81,
+        1.5,
+        -3.1,
+        40,
+        0
+      ],
+      "image": "r0000-aaa-charpente_detail.png",
+      "seconds": 16.340467682999588,
+      "sha256": "8ab3afb55c6af115266ed7ea31d47cba180fbf2442562557ca4eb4844d2fd37f",
+      "bytes": 490025
+    },
+    {
+      "name": "pont_detail",
+      "plan_pose": [
+        -3.65,
+        1.67,
+        -1.62,
+        -3.65,
+        1.61,
+        -2.84,
+        40,
+        0
+      ],
+      "image": "r0000-aaa-pont_detail.png",
+      "seconds": 16.7129174290003,
+      "sha256": "c2b8bc9bda312f9ec7dd99ee31b98788cc48f4ab49aea3c09d57f047bc7b72fb",
+      "bytes": 494025
+    },
+    {
+      "name": "maison_detail",
+      "plan_pose": [
+        -3.65,
+        1.67,
+        -1.62,
+        -4.78,
+        1.46,
+        -3.32,
+        40,
+        0
+      ],
+      "image": "r0000-aaa-maison_detail.png",
+      "seconds": 16.504850724999415,
+      "sha256": "c9fa35d9790ce40c2ee4f09bd8e7daeb4f94de890679e4b12e93f7c4bd359d42",
+      "bytes": 490312
+    },
+    {
+      "name": "logis_general",
+      "plan_pose": [
+        4.18,
+        6.124658807,
+        -3.59,
+        6.66,
+        5.394658807000001,
+        -3.73,
+        71,
+        1
+      ],
+      "image": "r0000-aaa-logis_general.png",
+      "seconds": 14.935860863000926,
+      "sha256": "c5a32240271c8c1f2d0664baa6b7ed945f4bcd5d8017b38ebe8b6d797b7a3ebf",
+      "bytes": 497527
+    }
+  ]
+}

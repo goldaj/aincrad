@@ -1,0 +1,21 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00433-v2",
+      "id": 100433,
+      "commit": "289c2de74a0c85d6e18736863db5b922a2c70e58",
+      "glb": "e00433-v2/e00433.glb",
+      "plan": "e00433-v2/e00433.json",
+      "glb_sha256": "efcc604f73d8153e4124b24f1a8ae3ceb0ebbb395985b6f396e5f9fd694e941d",
+      "plan_sha256": "28a91afbf03a7de034abb98c4854b7537b26e1d005a246643b4f4580c88e4bf7",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "lanternes": "lanternes",
+        "lampe_detail": "lampe_detail",
+        "linge_detail": "linge_detail",
+        "logis": "logis"
+      }
+    }
+  ]
+}
