@@ -620,9 +620,9 @@ def lit_niche(m):
     m.taille_douce((0,.59,0),(1.54,.16,2.14),NOYER,BOIS,k=2,coupe=.042)
     m.taille_douce((0,.765,0),(1.48,.21,2.05),LIN,ÉTOFFE,k=2,coupe=.066)
     # Couette avec support réel .87 top, aucune clipping visible prévue.
-    b=textile_drape(m,(0,.932,.24),1.70,1.50,INDIGO,ÉTOFFE,largeur_support=1.51,longueur_support=1.50,amplitude=.015,chute=.12,nx=24,nz=24,ep=.014,graine=5124)
+    b=textile_drape(m,(0,.9052,.24),1.70,1.50,INDIGO,ÉTOFFE,largeur_support=1.51,longueur_support=1.50,amplitude=.015,chute=.12,nx=24,nz=24,ep=.014,graine=5124)
     for bord in b[1:]:m.courbe(bord,.004,IVOIRE,ÉTOFFE,8,lisser=True)
-    with m.repere(0,.875,-.70):
+    with m.repere(0,.8705,-.70):
       c=contour_galbe(.99,.44,exposant=3.3,n=48);r=coquille_galbee(m,c,[(0,.84,.83),(.035,1,1),(.12,.91,.92),(.18,.56,.58)],IVOIRE,ÉTOFFE,uv_scale=(1.5,1.5),lisser=True);fermer_dos(m,r[0],IVOIRE,ÉTOFFE);fermer_dos(m,list(reversed(r[-1])),IVOIRE,ÉTOFFE)
     # Dossier à fuseaux galbés et cœur losange géométrique.
     for x in (-.715,.715):m.poutre((x,.50,-.97),(x,1.46,-1.02),.10,NOYER,BOIS)
