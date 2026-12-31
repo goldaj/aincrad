@@ -2030,10 +2030,18 @@
           "pin": "5c300d9a378cb097bd454f1e0007632d0d97a0b3",
           "reason": "Candidat cinq fichiers publie; prevol CPU renforce, QA native attendue.",
           "utc_ns": 1798724263212798100
+        },
+        {
+          "nonce": "48be8b6115b8431db9e86a1ae524e213",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "1f6daad50ca7c2aa6ddb84c5af143052d2d47e44",
+          "reason": "Assistance V2 revue technique et A/B CPU independante, cavites et jonction plafond, recette native a rejouer.",
+          "utc_ns": 1798732966649162100
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "5c300d9a378cb097bd454f1e0007632d0d97a0b3",
+      "pin": "1f6daad50ca7c2aa6ddb84c5af143052d2d47e44",
       "status": "candidate"
     },
     "l0006": {
