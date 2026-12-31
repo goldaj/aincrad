@@ -23,6 +23,9 @@ Plan (lecture seule, sauf fichier de proposition inédit à écrire hors dépôt
 ```
 python -B claim_known_candidate.py plan --repo REPO --inventory-csv CSV --inventory-summary SUMMARY --key CLE --expected-registry SHA_REGISTRE --expected-main SHA_MAIN --expected-candidate SHA_HISTORIQUE --source-ref refs/heads/BRANCHE_SOURCE --owner PRODUCTEUR --reason "motif explicite" --proposal PROPOSITION.json
 ```
+La sortie est refusée dans le dépôt, ses répertoires Git ou une autre
+copie de travail détectée, y compris via résolution des liens. Le JSON refuse
+les clés dupliquées et valeurs non finies (même les exposants débordants).
 Examiner le fichier brut, ses facts, le nom de producteur, le digest des refs
 et son SHA-256. **Ne pas appliquer sur un registre réel sans validation du
 coordinateur.** Appliquer distinctement, avec le même inventaire et les mêmes
@@ -31,7 +34,8 @@ arguments épinglés, sans `--reason`, et ajouter :
 --expected-proposal-sha256 SHA_FICHIER --expected-refs-sha256 SHA_HEADS --confirm-coordinator-apply
 ```
 La commande commence par `apply` plutôt que `plan`. Le moteur reconstruit
-l'intégralité de la proposition, vérifie les refs en plusieurs points, crée
+l'intégralité de la proposition avec égalité JSON canonique stricte (types
+préservés : 1, 1.0, true distincts), vérifie les refs en plusieurs points, crée
 un seul commit parent exact registre, et pousse en fast-forward uniquement.
 Le post-contrôle relit le tip, vérifie commit/descendance et événement/owner/pin.
 Pas de force, pas de suppressions, pas de retry aveugle après transport
