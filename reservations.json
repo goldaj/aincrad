@@ -2249,10 +2249,18 @@
           "pin": "81ca5236699edfdc16f975b749dc5eca0406da2e",
           "reason": "V5 composition florale, prevol 0 alertes, 25 pieds, 19 vues CPU; QA native en attente",
           "utc_ns": 1798725879385304500
+        },
+        {
+          "nonce": "a93c996e76524ece825b92430e7dbf4a",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "57477dbba866cbd70c8092d40f455d174f5b517c",
+          "reason": "V6 prevention cibl\u00e9e support couette et etole, 26/27 lots exacts et plan identique, CPU A/B independant favorable, QA native requise",
+          "utc_ns": 1798742955109386700
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "81ca5236699edfdc16f975b749dc5eca0406da2e",
+      "pin": "57477dbba866cbd70c8092d40f455d174f5b517c",
       "status": "candidate"
     },
     "e05124": {
