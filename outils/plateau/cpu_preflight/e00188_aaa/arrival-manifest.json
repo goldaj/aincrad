@@ -1,0 +1,17 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00188-aaa",
+      "id": 100188,
+      "commit": "1800c906ecaa08d95d3fc2efcc16dc1ec202b623",
+      "glb": "e00188-aaa/e00188.glb",
+      "plan": "e00188-aaa/e00188.json",
+      "glb_sha256": "c82478e8d9b66950657f543ce0a8b550a79b37afb0d015a231e9dc64810fbb8d",
+      "plan_sha256": "61b98373127655dd55ba823296f46b96e996b371d52ddb70a16561824ff97810",
+      "views": {
+        "arrival": "arrival"
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "ray_count": 300,
+  "same_first_mesh": 300,
+  "same_mesh_and_distance_under_tolerance": 298,
+  "tolerance_m": 0.001,
+  "max_in_tolerance_error_m": 0.00039744377136607945,
+  "differences": [
+    {
+      "view": "detail-tissu",
+      "native": {
+        "distance_m": 2.14708209037781,
+        "mesh": "RouleauTapisEtBagages_0__0",
+        "sample": [
+          0.0,
+          0.4
+        ]
+      },
+      "proxy": {
+        "sample": [
+          0.0,
+          0.4
+        ],
+        "distance_m": 2.1509499549865723,
+        "mesh": "RouleauTapisEtBagages_0__0"
+      },
+      "distance_error_m": 0.003867864608762428
+    },
+    {
+      "view": "galerie",
+      "native": {
+        "distance_m": 5.38754081726074,
+        "mesh": "Solives_0__0",
+        "sample": [
+          -0.8,
+          0.8
+        ]
+      },
+      "proxy": {
+        "sample": [
+          -0.8,
+          0.8
+        ],
+        "distance_m": 5.3941779136657715,
+        "mesh": "Solives_0__0"
+      },
+      "distance_error_m": 0.006637096405031073
+    }
+  ]
+}

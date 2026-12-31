@@ -1,0 +1,230 @@
+{
+  "tag": "e00188-macros",
+  "plan_id": 100188,
+  "plan_sha256": "61b98373127655dd55ba823296f46b96e996b371d52ddb70a16561824ff97810",
+  "glb_sha256": "c82478e8d9b66950657f543ce0a8b550a79b37afb0d015a231e9dc64810fbb8d",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 27,
+  "visible_lots": 26,
+  "collider_lots_hidden": 1,
+  "visible_instances": 44,
+  "series_transform_verified": 44,
+  "max_native_transform_error_m": 4.859364627575806e-07,
+  "visible_triangles_instanced": 187760,
+  "setup_s": 0.8506831239992607,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-caisses",
+      "plan_pose": [
+        -2.93,
+        1.67,
+        -3.38,
+        -4.3,
+        0.66,
+        -3.38,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-caisses.png",
+      "seconds": 14.404222306999145,
+      "sha256": "a42f95bb474615b09cc8d6f576315cceefab3efe87b2ae0c8ec051eb8aad2513",
+      "bytes": 450818
+    },
+    {
+      "name": "detail-tissu",
+      "plan_pose": [
+        -6.87,
+        1.67,
+        -3.12,
+        -7.42,
+        0.25,
+        -1.98,
+        47,
+        0
+      ],
+      "image": "e00188-macros-detail-tissu.png",
+      "seconds": 15.541100346999883,
+      "sha256": "07bee3dca2836827421fbb6af11713a5bc17eed6ae085cb752876534a48470f0",
+      "bytes": 443557
+    },
+    {
+      "name": "detail-sac",
+      "plan_pose": [
+        -6.87,
+        1.67,
+        -3.12,
+        -6.09,
+        0.52,
+        -2.14,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-sac.png",
+      "seconds": 14.731686641000124,
+      "sha256": "71f9295d9de14da5a2369b5cbe894695c66229f5e95454b34dbdae1cfd0c1255",
+      "bytes": 446706
+    },
+    {
+      "name": "detail-montage",
+      "plan_pose": [
+        -6.24,
+        1.67,
+        -5.78,
+        -7.44,
+        1.11,
+        -5.78,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-montage.png",
+      "seconds": 14.775471839000602,
+      "sha256": "729d12f1d3a66631d7fb49563e660f7b99dbf3043547669d8b40a7a4c121cece",
+      "bytes": 459139
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.65,
+        1.67,
+        -3.86,
+        4.0,
+        0.95,
+        -3.86,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-repas.png",
+      "seconds": 15.027071391999925,
+      "sha256": "e574a9f3bb3b0601b218e831abaee939c167f904c19ab3df27fa17c727315805",
+      "bytes": 435553
+    },
+    {
+      "name": "detail-souvenirs",
+      "plan_pose": [
+        5.92,
+        1.67,
+        -1.64,
+        7.29,
+        1.11,
+        -1.64,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-souvenirs.png",
+      "seconds": 14.76258813899949,
+      "sha256": "d0f8fce32aa5c17955a42628d02021957fcf180862f865524d97f2972f2be911",
+      "bytes": 444293
+    },
+    {
+      "name": "detail-linge",
+      "plan_pose": [
+        6.06,
+        1.67,
+        -5.87,
+        7.28,
+        0.88,
+        -5.87,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-linge.png",
+      "seconds": 15.247908540000935,
+      "sha256": "2304685bc5af3f6f5468f22c0d55ce78b981b093a29e415e8ccab3b7dd49aaa2",
+      "bytes": 418976
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -3.64,
+        6.020718212,
+        -2.05,
+        -5.55,
+        5.200718212,
+        -2.05,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-lit.png",
+      "seconds": 16.479001420000714,
+      "sha256": "73e2ea4fc343f8a1a2b957faae518858fd3a5d835a8cce39fe60684cbd44c8b6",
+      "bytes": 443340
+    },
+    {
+      "name": "detail-matelas",
+      "plan_pose": [
+        3.93,
+        6.020718212,
+        -2.07,
+        5.52,
+        4.700718212,
+        -2.07,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-matelas.png",
+      "seconds": 15.751759516000675,
+      "sha256": "69755e07f6fc34c415a6939e88adf5e2f67261eb0104fe40bbddce0d5e74978e",
+      "bytes": 421406
+    },
+    {
+      "name": "detail-montants",
+      "plan_pose": [
+        5.88,
+        6.020718212,
+        -4.72,
+        7.1,
+        5.290718212,
+        -4.72,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-montants.png",
+      "seconds": 15.15310488599971,
+      "sha256": "65f578e0fa626a08b590b4a09bedc6222ce2bb38ae4fcabdef48c58ee871d3fb",
+      "bytes": 455882
+    },
+    {
+      "name": "detail-coffre",
+      "plan_pose": [
+        -6.08,
+        1.67,
+        -8.07,
+        -7.22,
+        0.71,
+        -8.07,
+        46,
+        0
+      ],
+      "image": "e00188-macros-detail-coffre.png",
+      "seconds": 15.480054397999993,
+      "sha256": "fd05d2df0350fe97198fe92bf058bdc1def692638bb5f30dd04e57e8a9c83180",
+      "bytes": 435607
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.1,
+        6.020718212,
+        -7.42,
+        0,
+        5.520718212,
+        -4.1,
+        73,
+        0
+      ],
+      "image": "e00188-macros-galerie.png",
+      "seconds": 14.84148752299916,
+      "sha256": "4a00b2950cbc6f3ae0e2b1cba87ca83cce6f6d3b84de11efdf421b85f0d7c89d",
+      "bytes": 478885
+    }
+  ]
+}

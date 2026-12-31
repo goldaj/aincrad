@@ -1,0 +1,2601 @@
+{
+  "device": "headless physics only",
+  "engine": {
+    "build": "official",
+    "hash": "6b1d9928daae3867beddb1110a99468b4b09cf34",
+    "hex": 264192,
+    "major": 4,
+    "minor": 8,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.8-stable (official)",
+    "timestamp": 0
+  },
+  "glb_sha256": "c82478e8d9b66950657f543ce0a8b550a79b37afb0d015a231e9dc64810fbb8d",
+  "instances": 44,
+  "lots": 26,
+  "plan_sha256": "61b98373127655dd55ba823296f46b96e996b371d52ddb70a16561824ff97810",
+  "triangles": 187760,
+  "views": [
+    {
+      "name": "detail-caisses",
+      "plan_pose": [
+        -2.93,
+        1.67,
+        -3.38,
+        -4.3,
+        0.66,
+        -3.38,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.82346856594086,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.63084042072296,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.03484463691711,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.11632895469666,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.3438458442688,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.51620995998383,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.35937070846558,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.32020664215088,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.79521095752716,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.00233602523804,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.55504155158997,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.14265275001526,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.67232656478882,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.97946166992188,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.92020702362061,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.50303864479065,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.05664372444153,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.552405834198,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.36447596549988,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.56886959075928,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 6.18809413909912,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.5944197177887,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.51025581359863,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.92446565628052,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.3610668182373,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-tissu",
+      "plan_pose": [
+        -6.87,
+        1.67,
+        -3.12,
+        -7.42,
+        0.25,
+        -1.98,
+        47.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.47287011146545,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.85996091365814,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.76946365833282,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.88354170322418,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.09382581710815,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.56472766399384,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.02217364311218,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.61607182025909,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.05513286590576,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.09239554405212,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.63034129142761,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.28908967971802,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.67120909690857,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.34163570404053,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.93185722827911,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.14681816101074,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.80926489830017,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.15099239349365,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.36379909515381,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.8308048248291,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.18586802482605,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.26388835906982,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.43308854103088,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.25349140167236,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.72958242893219,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-sac",
+      "plan_pose": [
+        -6.87,
+        1.67,
+        -3.12,
+        -6.09,
+        0.52,
+        -2.14,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.19274425506592,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.9798948764801,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.90366327762604,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.95160567760468,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.14322710037231,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.45976138114929,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.20531988143921,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.43268942832947,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.20531964302063,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.38238167762756,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.41443538665771,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.57928848266602,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.47068297863007,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.57928895950317,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.8843240737915,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.26578330993652,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.20601558685303,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.07283711433411,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.20601534843445,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.24276161193848,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.33024978637695,
+          "mesh": "CaissesOuvertesDemenagement_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.30400705337524,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.92660474777222,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.33115577697754,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.07664036750793,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-montage",
+      "plan_pose": [
+        -6.24,
+        1.67,
+        -5.78,
+        -7.44,
+        1.11,
+        -5.78,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.27696061134338,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.76474070549011,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.41396737098694,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.51063323020935,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.89436864852905,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.20941972732544,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.0342104434967,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.45584607124329,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.55608832836151,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.76089680194855,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.60409736633301,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.328697681427,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.22935032844543,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.46707582473755,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.67227947711945,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.33367252349854,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.1957151889801,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.15954279899597,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.42255902290344,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.6326230764389,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.41278076171875,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.17857241630554,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.09469175338745,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.41572308540344,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.41278076171875,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.65,
+        1.67,
+        -3.86,
+        4.0,
+        0.95,
+        -3.86,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.26902103424072,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.14583730697632,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.10171973705292,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.14583730697632,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.26902103424072,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.17732548713684,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.31162786483765,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.244016289711,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.27934277057648,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.97869396209717,
+          "mesh": "AssisesPremierSoir_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.58149361610413,
+          "mesh": "AssisesPremierSoir_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.78352689743042,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.3761545419693,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.78352689743042,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.58149361610413,
+          "mesh": "AssisesPremierSoir_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.74142694473267,
+          "mesh": "AssisesPremierSoir_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 5.50954055786133,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.99893367290497,
+          "mesh": "TablePremiereSoiree_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 4.86732387542725,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 5.4219012260437,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 5.17044544219971,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.91284465789795,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.68518447875977,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.80324792861938,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.12422800064087,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-souvenirs",
+      "plan_pose": [
+        5.92,
+        1.67,
+        -1.64,
+        7.29,
+        1.11,
+        -1.64,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.93268632888794,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.51356387138367,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.45528781414032,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.51356387138367,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.72107648849487,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.56490588188171,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.40302932262421,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.34474718570709,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.40302932262421,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.56490588188171,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.95313191413879,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.73923790454865,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.87647140026093,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.58993053436279,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.57535767555237,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.86442732810974,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.69838094711304,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.46144556999207,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.56812596321106,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.82531976699829,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.92734694480896,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.64318919181824,
+          "mesh": "SerieCroiseePignon0Journu_0__1",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.40662789344788,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.50300002098083,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.77208590507507,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-linge",
+      "plan_pose": [
+        6.06,
+        1.67,
+        -5.87,
+        7.28,
+        0.88,
+        -5.87,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.71838963031769,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.55158579349518,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.49184572696686,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.55158579349518,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.71838963031769,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.83235394954681,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.49930608272552,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.57456958293915,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.60065615177155,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.83235430717468,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.06181883811951,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.25824928283691,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.95939075946808,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.629678606987,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.82240986824036,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.7026641368866,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.82074570655823,
+          "mesh": "BancLingeEtPaniers_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.39535713195801,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.49917340278625,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.7875189781189,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.68747568130493,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.42660307884216,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.33317232131958,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.42660307884216,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.68747568130493,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -3.64,
+        6.020718212,
+        -2.05,
+        -5.55,
+        5.200718212,
+        -2.05,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 1.61175000667572,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.45529770851135,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.38177382946014,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.43710649013519,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.61175000667572,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.74505019187927,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.53438556194305,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.66654276847839,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.69102430343628,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.93585097789764,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.98389530181885,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.25947713851929,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.18761324882507,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.20844864845276,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 4.16761589050293,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.47596526145935,
+          "mesh": "SerieCroiseeAvant1Journu_0__3",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 4.95946788787842,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 4.75345039367676,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.54232430458069,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.95102524757385,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 4.00886058807373,
+          "mesh": "SerieCroiseeAvant1Journu_0__3",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.88460826873779,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.63038015365601,
+          "mesh": "SerieCroiseePignon1Journu_0__2",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.02496910095215,
+          "mesh": "SerieCroiseePignon1Journu_0__2",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.40972995758057,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-matelas",
+      "plan_pose": [
+        3.93,
+        6.020718212,
+        -2.07,
+        5.52,
+        4.700718212,
+        -2.07,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.14902210235596,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.908482670784,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.83500111103058,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.908482670784,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.14902186393738,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.56207513809204,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.88724029064178,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.79789733886719,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.92567455768585,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.56207513809204,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.05397582054138,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.16930651664734,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.14243674278259,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.05829763412476,
+          "mesh": "CouchagesInstallation_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.05397582054138,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.87950539588928,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.47820234298706,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.33371782302856,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.47820234298706,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.544846534729,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 3.79436945915222,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.76424837112427,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.58081245422363,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.76424837112427,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.65321183204651,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-montants",
+      "plan_pose": [
+        5.88,
+        6.020718212,
+        -4.72,
+        7.1,
+        5.290718212,
+        -4.72,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.52404928207397,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.20737290382385,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.19129133224487,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.77589190006256,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.93968021869659,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.99053835868835,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.8817024230957,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.83119368553162,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.64780390262604,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.78246688842773,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.24002122879028,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.74757933616638,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.77376008033752,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.89736819267273,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.67521178722382,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.97211623191833,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.66467547416687,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.55398440361023,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.66467547416687,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 1.64240026473999,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.87738847732544,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.5828822851181,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.521937251091,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.45478475093842,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 1.58836853504181,
+          "mesh": "MontantsLitNonMonte_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "detail-coffre",
+      "plan_pose": [
+        -6.08,
+        1.67,
+        -8.07,
+        -7.22,
+        0.71,
+        -8.07,
+        46.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.24750185012817,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.66929697990417,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.6831978559494,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 1.66929686069489,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.24750137329102,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.22651386260986,
+          "mesh": "EtagereEnMontageEtPlanches_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.38026452064514,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.32292771339417,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 1.38026463985443,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 2.54676604270935,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 3.02843284606934,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.55678534507751,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.4903689622879,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 1.55678534507751,
+          "mesh": "CoffresTransportFermes_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 3.02843284606934,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 2.94350862503052,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.63902735710144,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.52940154075623,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.63902735710144,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.94350862503052,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 2.63190126419067,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.37642312049866,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.28492450714111,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.37642312049866,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 2.63190126419067,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        3.1,
+        6.020718212,
+        -7.42,
+        0.0,
+        5.520718212,
+        -4.1,
+        73.0,
+        0.0
+      ],
+      "rays": [
+        {
+          "distance_m": 2.79837369918823,
+          "mesh": "RouleauTapisEtBagages_0__0",
+          "sample": [
+            -0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.05285501480103,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 2.78103756904602,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.05285501480103,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 3.75195622444153,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.8
+          ]
+        },
+        {
+          "distance_m": 6.13020944595337,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 4.83314657211304,
+          "mesh": "Sols_0__0",
+          "sample": [
+            -0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 4.31500434875488,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.0,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 4.8331470489502,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.4,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 6.13020992279053,
+          "mesh": "Sols_0__0",
+          "sample": [
+            0.8,
+            -0.4
+          ]
+        },
+        {
+          "distance_m": 7.39506101608276,
+          "mesh": "SerieCroiseeAvant1Journu_0__1",
+          "sample": [
+            -0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 7.5201940536499,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 4.48714113235474,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 10.6500988006592,
+          "mesh": "CommodeDejaEnPlace_0__0",
+          "sample": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 11.3406410217285,
+          "mesh": "Boiseries_0__0",
+          "sample": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "distance_m": 7.22323989868164,
+          "mesh": "SerieCroiseeAvant1Journu_0__1",
+          "sample": [
+            -0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 7.60801410675049,
+          "mesh": "Pans_0__0",
+          "sample": [
+            -0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 4.53191328048706,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.0,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 10.4199829101562,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 11.5148143768311,
+          "mesh": "Pans_0__0",
+          "sample": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "distance_m": 5.39425945281982,
+          "mesh": "Solives_0__0",
+          "sample": [
+            -0.8,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.48421144485474,
+          "mesh": "Solives_0__0",
+          "sample": [
+            -0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 3.90942573547363,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 4.48421144485474,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.4,
+            0.8
+          ]
+        },
+        {
+          "distance_m": 5.51109218597412,
+          "mesh": "Solives_0__0",
+          "sample": [
+            0.8,
+            0.8
+          ]
+        }
+      ]
+    }
+  ]
+}
