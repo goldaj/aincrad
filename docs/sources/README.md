@@ -699,3 +699,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **FFISH61** — [F217](../cartes/lecteurs.md#f217--deux-haltes-de-pêche-dans-un-milieu-cavernicole), excursion de pêche alternative et aspect cavernicole ; le grand lac de Selmburg n'est pas assimilé à cette zone. **2379 sources / 2195 URL**,215 propositions,186 admissibles sur99 étages. Aucun média, cote ni géométrie adoptée.
 
 **31 décembre, IF 40 :** [IC40S1/4](integral-factor-plans.md#40ᵉ--extérieur-et-prison-annexe-chapitres-14), deux textes et 20/22 captures réellement examinées ; ruines et marches, prison annexe et ouverture dans grille. **2381 sources / 2197 URL** ; IFM40 5/2/2 inchangé, accès fonctionnels différenciés, porte physique exacte non démontrée.
+
+**S23JPSONY** — [SAO 23 · aperçu Sony](retours.md#contre-lecture-de-sao-23-dans-laperçu-sony--31-décembre-2026) : carte liminaire v2 et sept positions textuelles §1 examinées. Même édition BJN23, lecture partielle. Lieux de chute distincts du château et du chalet dans Unital Ring ; aucune localisation nouvelle dans le SAO d'origine. **2382 sources / 2198 URL**.
