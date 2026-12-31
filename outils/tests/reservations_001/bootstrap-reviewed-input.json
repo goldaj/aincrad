@@ -1,0 +1,1017 @@
+{
+  "format": "aincrad.reservation-bootstrap/1",
+  "source": "remote snapshot + candidate branch tip diff paths",
+  "snapshot_refs": 110,
+  "candidate_keys": {
+    "e00001": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-01",
+          "pin": "a11c7800f9cea1cb85663cc1ab850c7d2df08121",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00002": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-apothicaire-01",
+          "pin": "4f9112721beab1be229fa29f08912353879238e1",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00003": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-01",
+          "pin": "3bd4412a1cd922797bb1bcc29160eb7c69cf96c5",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00004": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-02",
+          "pin": "720fcac5e159ed540afd7f70aac80a951eaaad4d",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00007": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-02",
+          "pin": "2a78850cf5484d2ad1931a8dd9aa8779b6b91db2",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00008": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-02",
+          "pin": "1839de201116358f31a4ccc25971478da272d325",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00010": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-03",
+          "pin": "8cd7d3429fe237f04c3049f8996a7fd7f9e7dba4",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00011": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-03",
+          "pin": "5b224359d20f737af49a4a3caf42e1da8be9bb9a",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00012": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-blueprint-01",
+          "pin": "533f74b1202d9f0eca985205c2c9315edade6b65",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00013": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-03",
+          "pin": "59e28a4b690e803cf4a8fd2cfdb2ceabc43827d8",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00014": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-04",
+          "pin": "27302063d24eeffb06c40adcbffcaaac086b126b",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00015": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-04-e00015",
+          "pin": "fe2e71aa45c42fac85a9629a5f19480430c08bbd",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00016": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-blueprint-02",
+          "pin": "2a1bfda8dbbfb60641798969a595984d7e702dbc",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00018": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-05",
+          "pin": "f6d79b555bc4512d9f130dc39d7d6e02168a52c0",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00020": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-04",
+          "pin": "565bcbee2de708839fc4f6ea8e6666b81fde605b",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00021": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-06",
+          "pin": "7e108738b9cc00abe2efbea1652482cfd8fb8f10",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00023": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-05-e00023",
+          "pin": "26e3fbe86ee00c98429e99df26ba9231fa7c4009",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00024": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-05",
+          "pin": "12bb019812e1cce650c6b799b3407bc0fbe744c0",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00025": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-06-e00025",
+          "pin": "1bf12d8008da56980c91edc64e35d248369468f8",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00026": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-06",
+          "pin": "978c29fd92acececd0647db58223055b391cca0b",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00027": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-07",
+          "pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00028": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-07-e00028",
+          "pin": "6920e16ee9e047210a01f57b55ce982c2e28f514",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00029": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-08-e00029",
+          "pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00031": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-08",
+          "pin": "36d81c4e049a0bc20466b10cff65c2eb37f1b48a",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00032": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-09-e00032",
+          "pin": "1927ef0a9ea5d553909eb00fc6b9f204e30b494f",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00033": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-10-e00033",
+          "pin": "68a631650e118650940edd99e39ef3659b771338",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00035": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-11-e00035",
+          "pin": "b675cab03382591d6df4c4cdb02dd403ef390624",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00036": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-07",
+          "pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00037": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-09",
+          "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00040": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-12-e00040",
+          "pin": "5458f45e45a4de0aad1ae8c97e2ad8a2233da22e",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00041": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-08",
+          "pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00042": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-10",
+          "pin": "ac399a129be7faa7f88cf5b64d0cf81ee58e7cca",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00043": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-13-e00043",
+          "pin": "bd2f0744853f60b798bdc3b608486258d907b17e",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00044": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-09",
+          "pin": "d73a0ce67beab9dfd6947fdd6fc7ca4025d88bcf",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00045": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-10",
+          "pin": "cc069f61fd8bdde5b040585e35202dd15eb2891d",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00046": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-14-e00046",
+          "pin": "5cac96a0dc23a6e581550b19eb6a3f8294f941c2",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00047": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-11",
+          "pin": "df5da2f941e85b37108beb397624ace1185117f2",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00049": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-11",
+          "pin": "bab200201a34461511af8558ed7b951f0bc3ca40",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00050": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-16-e00050",
+          "pin": "855b269bdadf68f9504dd40e0736fb11142e8767",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00053": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-12",
+          "pin": "09cdd1dd6c4e1de748922c4297be130ffe321a57",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00057": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-13",
+          "pin": "4567a608134b4827941afd1419aa8fa73f290482",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00058": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-17-e00058",
+          "pin": "d90bb1e080e66dd6e23f8133f6a2723fea5bbed1",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00059": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-13",
+          "pin": "92c4b5353e9e0b339570ff4e532a66856d51d626",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00062": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-14",
+          "pin": "971949e566f266df0b182ba739447402813e1748",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00063": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-18-e00063",
+          "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00064": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-19-e00064",
+          "pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00065": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-14",
+          "pin": "ad81c9cf2f338a3b44f1a597366a92eed45c9e43",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00067": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-15",
+          "pin": "470471df0f810156d085f11b2a48f9bc50a638af",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00068": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-20-e00068",
+          "pin": "8bbe7fd4aae28fad7e662d4125ac7cbe2ca206ff",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00070": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-15",
+          "pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00072": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-16",
+          "pin": "c9728a81ba0cca945a914a807591f1a8d63d9a71",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00074": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-16",
+          "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00077": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-17",
+          "pin": "b49745b81f3652be65884a9f6226e699b9df5496",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00079": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-17",
+          "pin": "35621da853128f01bec79d3b5c7a1b6af631d952",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00081": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-21-e00081",
+          "pin": "f422b038401d43eceed1d88b1986bece6b41e2c7",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00082": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-18",
+          "pin": "9cd17734a319f88834c2e1ade600e00e0028d35d",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00084": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-18",
+          "pin": "31a224ff684d9d02cfc6655bd09324f75b386a77",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00087": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-19",
+          "pin": "c541cf4e42730c5763239cb16e2edf890df45f48",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00089": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-19",
+          "pin": "3fcf58e780dfd53f947445ad146882f03629b3a9",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00090": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-22-e00090",
+          "pin": "94a80eca8aa04638ef945cbfa9809d0cde0fbb2d",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00092": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-20",
+          "pin": "b156f2d4953c40cb5359a3efcf149568f98b222a",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00094": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-20",
+          "pin": "3028c9fc7f875cf68a5466294cf14f4f374d95d9",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00096": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-23-e00096",
+          "pin": "547c62d50b91fd09497107287ed32b9d67adc037",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00097": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-21",
+          "pin": "5af6d618c4a12c884df5d67345fffb24d06531e7",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00101": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-24-e00101",
+          "pin": "a873adab8f5ef5a92a1a1e651533df19bd001632",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00104": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-21",
+          "pin": "02787e7758b30af0e93d8cdafb50f6caf53161a6",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00107": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-famille-e00107",
+          "pin": "098a1e29a93180e3c94555bef5553eb05c1a0c14",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00108": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-25-e00108",
+          "pin": "db747b2c6b7fbf43bbc992bb4feb5c095a94f654",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00109": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-foyer-e00109",
+          "pin": "5eec932744e4526d41b060218688c6769412e70b",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00110": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-22",
+          "pin": "9b94afa911c5e4d6360923a223b4b54254718cd1",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00112": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-22",
+          "pin": "4469cbeeb72bb3538d5996dbe39c1b69fba36f30",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00113": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-23",
+          "pin": "8f225368b15a710f32d94797baba79e513b98eb9",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00117": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-23",
+          "pin": "278e6b8c592af8431163f0049bcc41e5223bbeb9",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00118": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-24",
+          "pin": "0dc72d9e1ed16370612fea922ec0e9b6a55b0439",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00120": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-guilde-e00120",
+          "pin": "d387a5af2d93f671dca5ef6a6a6eeab17c858c82",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00122": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-24",
+          "pin": "9dd524cdf25ea25e59b63658f1d1818cafcc5996",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00124": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-metiers-25",
+          "pin": "427e863666f4205961be12e8bd27dc9e26712313",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00127": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-25",
+          "pin": "56837f72366ace88f693774afe17cfbe58901e88",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00129": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-26-e00129",
+          "pin": "aa065c837a23073aba2aa6b082c98a36441158e7",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00132": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-26",
+          "pin": "d2d2363114aad5792068e40e762ae33f0431f995",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00133": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-tacticiens-e00133",
+          "pin": "3c236b80db1832bd9b39ababe7dfa8d96b8d0267",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00137": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-27",
+          "pin": "70b142143235d526de42a13d9b5f01ae30744a52",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "e00139": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-27-e00139",
+          "pin": "8658393c5d47a21c57b17a0b8299a0c68920fed6",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00186": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-entretien-e00186",
+          "pin": "cbefebc4e35c0dde8ffedf4d2893be7d0e672dd1",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00224": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-verrier-e00224",
+          "pin": "07a92422701e95bdb0665893a47eb9d664dd67a1",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00283": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-naturalistes-e00283",
+          "pin": "157f81d5d0edf6c5650ace9710acd120ae09621b",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00319": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-ombres-e00319",
+          "pin": "32ec09dfaf634ac9dc8068bc7e0723273af01daf",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "e00391": {
+      "classification": "published_candidate_status_unconfirmed",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-albums-e00391",
+          "pin": "62a2b9824fd2383d1d5e854c60fe1c7797ca2e98",
+          "evidence": "ref-name"
+        }
+      ]
+    },
+    "l0000": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-residentiel-12",
+          "pin": "27e8de5b55a8d7b63fd65a28b80461034a1817c4",
+          "evidence": "commit-changed-paths"
+        }
+      ]
+    },
+    "r1217": {
+      "classification": "already_in_main_exclude",
+      "owner": null,
+      "refs": [
+        {
+          "ref": "refs/heads/dot/interieurs001-artisan-15-r1217",
+          "pin": "b47bb2ff1601e2cd5cce475bd96a78a896ea0195",
+          "evidence": "ref-name"
+        }
+      ]
+    }
+  },
+  "duplicate_keys": {},
+  "note": "Source observations only; no lock, active state or QA claim. Reconcile main and active unpublished producers immediately before applying an approved bootstrap.",
+  "main_pin": "3e5660cdf9479af4575503c161e3894c9f3e4ab5",
+  "main_existing_keys": [
+    "e00001",
+    "e00002",
+    "e00003",
+    "e00004",
+    "e00007",
+    "e00008",
+    "e00010",
+    "e00011",
+    "e00013",
+    "e00015",
+    "e00018",
+    "e00023",
+    "e00024",
+    "l0000",
+    "r1217"
+  ]
+}
