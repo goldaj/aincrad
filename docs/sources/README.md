@@ -773,3 +773,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **SCHINTTW22** — [Entretien de production d'Aria/Scherzo](films-decors.md#aria--pluie-et-intention-de-mise-en-scène-entretien-de-2022), publié le 8 novembre 2022 : rôle dramatique de la pluie dans le premier film, sans nouvelle localisation ni donnée climatologique. **2434 sources /2250 URL.**
 
 **IFYUK2527 / IC25QMOERU / IC27QPLUS / IC27QESCAPE** — [25ᵉ et 27ᵉ, seuils et voies de quête](integral-factor-plans.md#25ᵉ-et-27ᵉ--seuils-de-quête-et-bifurcations-historiques) ; quatre guides de 2020–2023, deux voies historiques du 027, repères d'interface de PNJ, transfert distinct du déplacement. **2438 sources /2254 URL.** Aucune nouvelle feuille IFM.
+
+**CEDEC17PROG / CEDEC17GAMER / CEDEC17FAMI** — [Conférence CEDEC 2017](complements.md#kawahara-au-cedec-2017--le-jeu-des-cent-étages-comme-souhait), programme officiel et deux comptes rendus du même événement ; souhait de l'auteur d'une exploration en VR des cent étages avec personnage propre, sans annonce de production ni cote. **2441 sources /2257 URL.**

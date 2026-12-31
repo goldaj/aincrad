@@ -4,6 +4,9 @@
 
 **Construire d’abord un monde dans lequel on a envie de se promener.** Le rendre ensuite habitable, y développer une aventure solo et garder la possibilité de le partager. L’exploration libre restera disponible même si les étapes suivantes aboutissent.
 
+**Contexte d'auteur, distinct des décisions du projet.** Lors de la [conférence CEDEC du 30 août 2017](https://cedec.cesa.or.jp/2017/session/KN/s5966bc0d596d9.html), Kawahara a décrit comme souhait futur un RPG en réseau compatible VR dans lequel on joue un inconnu et parcourt les cent plateaux. Les [deux comptes rendus contemporains](https://www.gamer.ne.jp/news/201708310029/) ([Famitsu](https://www.famitsu.com/news/201708/30140772.html)) rapportent la même prise de parole. Ce rapprochement ne change ni l'ordre de réalisation ni le périmètre de l'exploration solo ; il ne signifie pas que ce projet serait approuvé ou licencié par l'auteur. [Source et limites](sources/complements.md#kawahara-au-cedec-2017--le-jeu-des-cent-étages-comme-souhait).
+
+
 **Périmètre actuel.** L’exploration solo du premier plateau comprend les [extérieurs](plateau/README.md), les [dix bâtiments d’Horunka](horunka/interieurs.md) et les [passages](plateau/passages.md) sur PC. La grotte et les ruines traversent le relief. Depuis la 0.6.0, les [vingt niveaux du labyrinthe](plateau/passages.md#de-la-tour-à-urbus) mènent à la falaise du 002, puis à la vallée et aux rues d’Urbus. Les [cinq phases](atelier/feuille-de-route-001.md#les-cinq-phases) décrivent la construction des extérieurs. Les dix étapes ci-dessous indiquent une direction pour le projet entier. Les personnages, combats et fonctions réseau restent futurs.
 
 [À anticiper maintenant](#à-anticiper-dès-maintenant) · [Dix étapes](#les-dix-étapes) · [Du premier au deuxième plateau](#du-premier-au-deuxième-plateau) · [Modes de visite](#les-modes-de-visite) · [Industrialisation](#industrialiser-sans-uniformiser) · [Décisions et essais](#décider-avec-gold-rd)
