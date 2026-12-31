@@ -1,0 +1,25 @@
+"""E10684 – Les boutons polis. Original ordinary interior, candidate awaiting native QA."""
+from pathlib import Path
+import sys,os,hashlib,importlib.util,json
+ICI=Path(__file__).resolve().parent
+sys.path.insert(0,str(ICI))
+for name in ('AINCRAD_RECETTES','AINCRAD_BATCH_TOOLS','AINCRAD_COMMERCE_MODULE'):
+    if os.getenv(name):sys.path.insert(0,os.environ[name])
+sys.path.insert(0,str(ICI/'batch_shared'/'atelier-potions'))
+for name,expected in [('interieurs_001_batch_tronc','f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded'),('commerce_v1','11abd51236d3a703610c16be0c38d2c5f69e05c51fc2edadcf576012b49d36b2'),('commerce_v2','36f9ce262430bd639a0ba59d33ef88b9bb7caf32eda0a95a39b8f5adf6c337ed'),('commerce_v3','0db0d20fb71aedc3c907dcfddc2394274d36b43d280cb28133e314d254f69d0a')]:
+    spec=importlib.util.find_spec(name)
+    if spec is None or spec.origin is None:raise ValueError('Missing pinned batch module '+name)
+    actual=hashlib.sha256(Path(spec.origin).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    if actual!=expected:raise ValueError('Batch module revision mismatch '+name)
+import commerce_v3 as C
+import interieurs_001_batch_tronc as T
+ROW={'origin': 'E10684', 'entrance_id': '110684', 'model': 'Cite9', 'sx': '1.200555529', 'sy': '1.084571481', 'sz': '1.034482736', 'shell_width': '19.977243999', 'shell_depth': '10.593103213', 'ground_storey_height': '4.053043624', 'upper_storey_height': '3.373017305', 'storeys': '3', 'door_width': '2.713255495', 'door_height': '2.973895000', 'door_local_x': '0.000000000', 'threshold_x': '1313.280055847', 'threshold_z': '3264.462788696', 'outward_x': '-0.268079213', 'outward_z': '0.963396873'}
+PROFILE={'titre': 'Les boutons polis', 'role': 'boutons_et_attaches', 'stock': 'buttons', 'display': 'tiroirs', 'apparatus': 'sorting', 'wood': '6a463c', 'warm': 'b58b72', 'accent': '927456', 'secondary': 'e0cb9c', 'wall': 'e7d8ba', 'dark': '5c3c2b', 'variant': 82}
+CLE='e10684'
+SCENE='ServiceE10684'
+def construire(cle=CLE):return C.construire(ROW,PROFILE,cle)
+def main():
+    sortie=Path(sys.argv[sys.argv.index('--')+1]);T.atelier.RECETTES[CLE]=(SCENE,'interieur_'+CLE);T.SCENES[SCENE]='interieurs_001'
+    plan=T.atelier.fabriquer(CLE,sortie)
+    f=sortie/'jeu/monde/interieurs_001_additions'/(CLE+'.json');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+if __name__=='__main__':main()
