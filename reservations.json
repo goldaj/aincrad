@@ -25086,11 +25086,19 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 7: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755805035006500
+        },
+        {
+          "nonce": "632af2ac9fbd4e6b88e421d3eeb8840d",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "ae57f7802ba813610c50be69402653e13af1db1e",
+          "reason": "authored candidate batch eca99eddfe8a2c9c6bcc952f29b247670192898c6426ffa7930cfff38cf29701",
+          "utc_ns": 1798758714967872500
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "ae57f7802ba813610c50be69402653e13af1db1e",
+      "status": "candidate"
     },
     "l0251": {
       "history": [
