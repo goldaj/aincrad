@@ -825,6 +825,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-du-gardien-des-heures-e00037--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "ed55ec085c1e70715879a79a865e51e4f43e767698e5879995bba7e93b9ff1d5"
+    },
+    "E00029": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00029.glb": "eb6556988ee1804b8253936feea02a58ed8012fcbf30857010b5915a2b4bb0de"
+      },
+      "preuve": "docs/plateau/essais.md#jouetterie-du-théâtre-de-poche-e00029--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "8a70057e4f2399028d82d5849d23f016f59bc0e2d911d510269777d1f8d4b0b1"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

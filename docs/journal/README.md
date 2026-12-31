@@ -2870,3 +2870,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00032** — [Recette finale](../plateau/essais.md#mosaïsterie-des-ondes-e00032--contrôle-final-du-31-décembre-2026) : 646/646, 54 nouvelles vues, 209.90 m à pied et régression E05219 270/270. Revue indépendante favorable.
 
 - **Assistant · E00037** — [Recette finale](../plateau/essais.md#logis-du-gardien-des-heures-e00037--contrôle-final-du-31-décembre-2026) : 713/713, 48 nouvelles vues, 218.67 m à pied et régression E00032 172/172. Revue indépendante favorable.
+
+- **Assistant · E00029** — [Recette finale](../plateau/essais.md#jouetterie-du-théâtre-de-poche-e00029--contrôle-final-du-31-décembre-2026) : 693/693, 48 nouvelles vues, 231.75 m à pied et régression E00037 198/198. Revue indépendante favorable.

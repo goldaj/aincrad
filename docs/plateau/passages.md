@@ -1476,3 +1476,7 @@ Adresse originale 100032, intérieur non canonique, carte indépendante, accès 
 ### Logis du gardien des heures (E00037) — 31 décembre 2026
 
 Adresse originale 100037, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00037.md) et [recette finale](essais.md#logis-du-gardien-des-heures-e00037--contrôle-final-du-31-décembre-2026).
+
+### Jouetterie du théâtre de poche (E00029) — 31 décembre 2026
+
+Adresse originale 100029, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00029.md) et [recette finale](essais.md#jouetterie-du-théâtre-de-poche-e00029--contrôle-final-du-31-décembre-2026).

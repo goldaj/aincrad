@@ -3422,3 +3422,49 @@ Recette native jour/soir, marche/appuis réels et contrôle artistique indépend
 Candidat publié sur branche propriétaire et registre exact `cca9fde3c3528d91649495f358cd639150863109` (CAS append-only, seule entrée E37 modifiée). Main non modifié par le producteur ; aucune validation native revendiquée.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `4e351114ca171764826a16e1f10a86b40981d1e0952d878d1e5f861891636e9a`, plan QA `bb5f446a5ed3aad8818355cc26cc95ef65160a2421498ebaaf17494211fa5323`, revue indépendante `97912ab5b510b17327dfff8896f751f4e8263ae440d9ee38075fcd392fb9d60f`. Reçu de régression prospectif `447896a5802e0e28404ea9e4f1b44b637c0653bfea15966b162042a66acfcd86`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Jouetterie du théâtre de poche E00029 — contrôle final du 31 décembre 2026
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `b6e8f1fa674250ee9468e1bf9fd32393bcbdc927`. [Fiche](../atelier/001/e00029.md). GLB `eb6556988ee1804b8253936feea02a58ed8012fcbf30857010b5915a2b4bb0de`, plan canonique `8a70057e4f2399028d82d5849d23f016f59bc0e2d911d510269777d1f8d4b0b1`. Recette isolée : 693/693 contrôles, 48 nouvelles vues, 231.75 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 61/61, 0 vues | `606d99a51f7ad7cea77ff9f396a447110febbce490323f035c9b2752680b1155` |
+| marche | 192/192, 0 vues | `c731dde64a24d7247980a68d982584feddb8145b07210edc5ff055fa6adb8c4a` |
+| jour | 220/220, 24 vues | `ec81dd29cc7de073a48c537e359f5ff05037555a621497db741de806f8a4c0b4` |
+| soir | 220/220, 24 vues | `b90cfb6c85a3ea839dcd1093738779d6a68c2055266dc943f9340f45bed4da57` |
+| Régression E00037 | 198/198 | `36f06650f4299557ffeca23333b7a2a6eb443bff501bd0a118537f23b860dad6` |
+
+# E00029 — Jouetterie du théâtre de poche — candidat historique V3b
+
+**V3b publie sur branche proprietaire dediee, pas fusionne main.** V2 technique 693/693 mais refus artistique indépendant sur deux raccords. Ancienne grille historique, pas de retrofit AAA. V3b a deux preuves indépendantes favorables (mesures et A/B label aveugle) ; natif complet jour/soir reste indispensable.
+
+## Chaîne minimale exacte
+
+Base ddc478c0d4fb409b392c7598abfa3a6f52fedf3b, cinq commits mono-parent successifs ne touchant que cinq chemins de cette adresse :
+1. f9e1df74318c272f92f3d518864e22b5a1683296 — création.
+2. ec94915c858af23f9fcb41dc5699a5ad542ab42e — fiche.
+3. 2fbbad968ce44f31b0203ae38140efad473e03d3 — capsule, historique revendiqué strictement.
+4. f5af4533944d6e477ed024ceb19ea8cf5021e321 — V2 appuis/joint et quatre lots, tree75a53052b34cd63eca400a44ef1c4f79d7238709.
+5. fa324f4f231c3fff4aa6acc00d0df4a6276fda82 — V3b publie, tree09363c4d120bf14539a3392759e9db474c38eac6, parent exact V2, diffcheck propre et quatre chemins uniquement hors plan. La branche propriétaire est dot/interieurs001-artisan-08-e00029 (V3b distant verifie), propriétaire atelier-artisan.
+
+## Identité et artefacts
+
+Lieu original non canonique ID100029 Cite0. Seuil (2645.443891449,1202.334098511), dehors(.294707526,-.955587502), sol2.324399948m, coque22.611911377×8.509792985m, rez3.959400682 + étage3.215914370m, porte3.071088925×2.835381737m, 2 niveaux. Castelet sculpté et marottes, cheval à bascule, figurines animales et poupées en bois polychrome, atelier peinture/séchage et logis haut. Aucun changement de façade, route ou lieu iconique. 16 vues/16 stations et 56 points parcours. Yaw d'arrivée d'origine0, jouets cubes visibles en premier plan, scène habitée dans ancien style facetté.
+
+- jeu/art/interieurs_001/e00029.glb SHA eb6556988ee1804b8253936feea02a58ed8012fcbf30857010b5915a2b4bb0de, 9753792 octets.
+- jeu/monde/interieurs_001_additions/e00029.json SHA 7411f9cad9b77761c81c2686ac2d527bc009214e631745c69f8ac4d8b48cbf07, plan canonique 8a70057e4f2399028d82d5849d23f016f59bc0e2d911d510269777d1f8d4b0b1, 22072 octets, plan octet-identique aux V1/V2, blob62618fc6418b8f8052ed28058512a9f8c2f31de4.
+- sources/plateau/E00029.blend SHA 46d0c06d5ef398d2755314c4cf8ad52f6f417f045a090beb7261c994a86642a9,1618012 octets.
+- outils/plateau/interieur_e00029.py SHA e7776c0b00e096a89d36deb36d6e4cce368d281d5c4d68c8bb6946d9dd4c5ad3,24460 octets.
+- docs/atelier/001/e00029.md SHA 3299afa54a0aa951dc25524d7a371a5200e4778ebd80955e66beb2e385710743, preuve comparative, limites et refus natif V2.
+- Stage D:\Codex\tmp\Eclaire-Aincrad-e00029-reprise\v3b, Blender 4.5.17 LTS 2f5ec98689b8, même dépendances base ddc478c0 et archive SHA313925dd87fc87cbce628f9d77cee71bf9782ef78ca2c38c546e2d7507cc0acc. Source ouverte 53 objets/29 meshes, 5 images relatives résolues, aucune bibliothèque externe, SHA df6f7014ffc93defc8217cd289cc7de30092483e4a3f849b201f52d351fab01e.
+
+## Correction du refus natif V2 et preuves V3b
+
+Natif V2 693/693 (61 géométrie +192 marche +220 jour +220 soir), 48 PNG et 231,75 m, rapport3cef19cae38297616216947940f01961129c29fbac1dc4a82c8b946ef1e270bf, refus indépendant537de3cb17dfec97d3efd35a090ad7821832cf06e551dde92119cf565de992e1. Régression E5219 270/270,404.04m. Motifs physiques : quatre montants du cheval hors corps; quatre toits sur cubes à 61,5mm du support. V3b : jonction montants-corps et patins intentionnelle, 16/16 capuchons hauts à l'intérieur du corps min 61,1325mm, 18/22 sous-composantes cheval préservées, nouveaux contacts corps32/32/28/32 et patins66/60/60/66. Toits Y−61,5mm, 48 triangles déplacés et XZ exact, 636 triangles de table préservés, jeu projeté zéro. Point de départ V2 GLB af61db8eaf46a178cf52127d5bc61e8a8bc87fbc439b5a609e27b39df0296cdb. V3 intermédiaire local rejeté, jamais publié. 27/29 lots glTF exacts, seuls SerieChevalBascule_0 et SerieTableJeux_0 changent avec matériaux inchangés. Toutes corrections V2 (36 appuis, roues/patins, joint plafond), Appuis, plan et parcours restent exacts. 15 poses/41 paires, 0 traversée structurelle détectée, finition 2 lots sans anomalie d'aire/normale/UV selon seuils. Données privées précisées dans fiche (parité3572ea…, mesures c0eccc…,330977…,ba788a…). Rejeu numérique indépendant favorable. Les rayons/projections sont bornés et ne démontrent ni stabilité physique ni rendu natif.
+
+A/B CPU 4 paires 480×300, 8spp, même poses et éclairage dont macro basse; revue indépendante aveugle des labels mais connaissant le sujet des corrections et preuves numériques. Observations verrouillées 1B,2B,3A,4A, après révélation toutes V3b, aucune nouvelle anomalie visible. Archive SHA6890cc01c05a714799c0d2cc536eeb63de28daf3deeae7fe98c293ba2f3ae3a4, clé verrouillée SHA613b912a5d198c9b507a3c148f2004c15f4b7d19073cdda488166d75e9e66464. Identité historique préservée; revoir intégralement E, trajet, deux cartes, sortie, jour/soir et régression native avant publication. Aucun verdict esthétique absolu ou automatisé.
+
+Recu publication : branche proprietaire distante fa324f4f231c3fff4aa6acc00d0df4a6276fda82, registre CAS 7ddb7a416ad3a0a5550d1ed13d782a0bf4e1bfd6 parent dff61414e8f4a73ea710b4257c8b9907c7edc86a, owner atelier-artisan, statut candidate, seul E29 change. main et dot/interieurs001 restent 7d3121440686a8814844200308b8b7f9d3d0edde. Aucune fusion.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `ecb511d3fe55f6ac6cde1b72ed50074f3e1096e1f4846aa97d55242dd028c6d6`, plan QA `b5956971314a0f2fb4f6e62cf0f36f83bde6621a66645fc5c5187c24aa7ec148`, revue indépendante `74988198c0b833f74e73785694f31ab95c347856405c483f1b33d13fe9ececd2`. Reçu de régression prospectif `315047a402627d0ec79c465e99317b1dc6c9db3fb3570221ba214b938eda5957`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
