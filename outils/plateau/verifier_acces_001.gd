@@ -3,6 +3,7 @@ extends SceneTree
 ## Les franchissements se font au sol avec la commande E et la carte du jeu.
 ## Aucune commande du bureau n'est lue ni émise par le banc.
 const PlansInterieurs:=preload("res://interface/carte_interieurs_001.gd")
+const CadrageFacade:=preload("cadrage_facade_001.gd")
 const Itineraires := {
 	"reliure":[[-0.029,-3.381],[-4.628,-3.388],[-4.696,-1.902],[-4.913,-3.767],[-5.192,-6.199],
 		[-4.932,-3.427],[-0.179,-3.392],[2.454,-2.962],[6.991,-3.141],[3.507,-3.092],
@@ -496,14 +497,30 @@ func etudier(cle:String,d:Dictionary) -> void:
 	controle(j.accessible(j.position),"espace devant le porche")
 	controle(not p.actif() and p.banques.is_empty(),"pièce absente dans la rue")
 	await capture("rue")
-	if images:
+	var pose:Dictionary={}
+	if id>=100001:
+		var largeur:=5.
+		for piece:Array in d.pieces:
+			if piece.size()>=4: largeur=maxf(largeur,float(piece[2]))
+		var exclus:Array[RID]=[j.get_rid()]
+		pose=CadrageFacade.calculer(j.get_world_3d().direct_space_state,j.camera.global_position,dehors,float(d.recul),exclus,largeur)
+		controle(pose.ok,"cadrage façade libre et dégagement de la rue")
+		print("Façade ",cle," : recul libre ",snappedf(pose.recul,.001)," m ; FOV ",snappedf(pose.fov,.1),"°")
+	if images and (pose.is_empty() or pose.ok):
+		var fov_initial:float=j.mobile.fov
 		j.basculer()
-		# En ruelle, le recul de place traverserait la façade opposée.
-		var ruelle:=cle in ["enseignes","infusions"]
-		j.mobile.global_position+=dehors*(3.681 if ruelle else 8.15)+Vector3.UP*(.0 if ruelle else .43)
-		j.mobile.rotation=Vector3(.256 if ruelle else .1,direction,0.)
+		if pose.is_empty():
+			# Conserver les cadrages documentaires historiques.
+			var ruelle:=cle in ["enseignes","infusions"]
+			j.mobile.global_position+=dehors*(3.681 if ruelle else 8.15)+Vector3.UP*(.0 if ruelle else .43)
+			j.mobile.rotation=Vector3(.256 if ruelle else .1,direction,0.)
+		else:
+			j.mobile.global_position=pose.position
+			j.mobile.look_at(pose.cible)
+			j.mobile.fov=pose.fov
 		await capture("facade")
 		j.basculer()
+		j.mobile.fov=fov_initial
 		await attendre()
 	face(direction+PI)
 	p.demander()
