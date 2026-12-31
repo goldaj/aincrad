@@ -2513,3 +2513,5 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 - **31 décembre 2026 · Relecture PDF V5** — [p. 73–80](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-7380), 80/204, six pages texte et deux planches. 074 chemin prairie et double battant, roche rousse/bleutée, eau et salle rectangulaire confirmées ; pas de nouvelle mesure. **740 PDF avant F9**, planche p.73 déjà archivée via F1.
 
 - **31 décembre 2026 · Romans ultérieurs F9** — [p. 9–16](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-916), 16/376, Rulid/Gigas Cedar/Centoria exclusivement Underworld. **748 PDF locales cumulées ;16 112 éléments ODT.** Aucun média, cote, tracé, note, choix ou modèle modifié.
+
+- **31 décembre 2026 · Animation** — [AJ01 07:07–07:53](../visuel/01.md#contre-lecture-de-la-prairie-après-0705--31-décembre-2026),24 instants dont20 nouveaux, prairie et tables boisées au couchant confirmées, aucun cadre plus utile. **4 591 examens locaux (3 441 réguliers +1 150 ciblés),348 images privées.** Aucun média, cote, tracé, note, choix ou modèle modifié. Audio non lu.
