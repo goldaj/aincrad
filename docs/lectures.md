@@ -214,3 +214,6 @@ La Bibliothèque nationale de la Diète du Japon (NDL) catalogue les éditions p
 
 
 **F9, p.89–96 (31 décembre).** Sept pages textuelles et une page de titre (96/376), [contrôle](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8996), Rulid puis Dicey Café réel, aucun Aincrad. **V5, p.161–168 (31 décembre).** Huit pages textuelles (168/204), [contrôle](sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-161168), 055 salle de réunion et 075 fonctionnement du transfert. **916 PDF locales distinctes (322 F1+330 F2+168 V5+96 F9),16 112 éléments ODT.** Suite F9 p.97–104 et V5 p.169–176.
+
+
+**F9, p.97–104 (31 décembre).** Huit pages textuelles (104/376) ; [contre-lecture](sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-97104), Dicey Café réel et souvenirs GGO/ALO, aucun décor du premier Aincrad. **924 PDF locales distinctes (322 F1+330 F2+168 V5+104 F9),16 112 éléments ODT.** Suite F9 p.105–112 et V5 p.169–176.

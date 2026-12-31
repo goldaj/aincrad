@@ -371,3 +371,8 @@ Sept pages textuelles et une planche examinées le 31 décembre (numérotation i
 ## Relecture séquentielle du PDF F9 — pages 89–96
 
 Sept pages textuelles et une page de titre vues le 31 décembre (pagination imprimée 88–95, titre du prologue II p.93 du fichier). P.89–92 : place pavée de Rulid et possibilité de rejoindre la forêt méridionale par les champs de blé ; aucun chemin réellement parcouru ni cote. À p.93 transition explicite vers le café Dicey d'Okachimachi, monde réel, juin 2026 ; p.94–96 fenêtre donnant sur la rue pluvieuse, comptoir et cuisine, récipient près de la porte. La ressemblance évoquée entre mondes ne justifie aucune attribution à un commerce d'Aincrad. **Aucun décor du château initial** dans ces pages. [Mondes](../mondes.md). **F9 96/376 ; 908 PDF locales avant V5 p.161–168.** Suite p.97–104.
+
+
+## Relecture séquentielle du PDF F9 — pages 97–104
+
+Huit pages textuelles vues le 31 décembre (pagination imprimée 96–103). Prologue II au Dicey Café réel : comptoir, cuisine et salle, pluie extérieure. Les rappels concernent principalement une compétition dans Gun Gale Online et sa retransmission depuis ALO ; aucun déplacement dans le premier Aincrad ni nouveau décor situé dans le château. Ne pas transférer cette scène de café ou la localisation d'une compétition vers un étage. [Mondes](../mondes.md). **F9 104/376 ; 924 PDF locales (322 F1+330 F2+168 V5+104 F9).** Suite p.105–112.

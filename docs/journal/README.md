@@ -2613,3 +2613,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans et annexes** — [F9 p.89–96](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-8996) (96/376), transition de Rulid à Dicey Café réel ; [V5 p.161–168](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-161168) (168/204), 055 salle de réunion, 075 seuil et transfert non physique. **916 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Romans** — [F9 p.97–104](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-97104), 104/376, Dicey Café réel et rappels GGO/ALO. **924 PDF locales,16 112 éléments ODT.** Aucun apport spatial à Aincrad, aucun modèle, cote, tracé, note, choix ou média modifié.
