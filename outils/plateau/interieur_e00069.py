@@ -716,7 +716,13 @@ def coffre(m):
 def rideau_repos(m):
     # Rideau intérieur de repos diurne, pas de modification de façade.
     m.courbe([(-.80,2.50,-.01),(-.42,2.50,-.01),(0,2.50,-.01),(.42,2.50,-.01),(.80,2.50,-.01)],.022,N,BOIS,10,lisser=True)
-    for x in (-.77,.77):m.fut((x,2.50,-.01),(x,2.50,.432),.017,.017,OR,LAITON,14)
+    for x in (-.77,.77):
+      # Auparavant .432 laissait 118 mm d'air avant le pan intérieur z=-.20.
+      # Tige complète au flasque, arrière 3 mm dans le mur (fixation volontaire).
+      m.fut((x,2.50,-.01),(x,2.50,.534),.017,.017,OR,LAITON,14)
+      m.fut((x,2.50,.527),(x,2.50,.553),.043,.043,OR,LAITON,28)
+      for yy in (2.50-.028,2.50+.028):
+        m.fut((x,yy,.523),(x,yy,.528),.006,.007,N,FER,12)
     for side in (-1,1):
       rows=[(.83,side*.39,.69,.038),(1.12,side*.39,.71,.043),(1.47,side*.38,.72,.020),(1.83,side*.38,.73,.021),(2.14,side*.37,.72,.008),(2.46,side*.37,.70,.001)]
       a,b=panneau_plisse(m,rows,NUIT,NUIT2,amplitude=.060,n=32,ep=.020,phase=side)
@@ -728,7 +734,7 @@ def ameu(d):
     for a in [
       ('Vestiaire69',vestiaire,-2.72,-2.75,0,HERO_ANGLE),('Ecritoire69',ecritoire,-5.45,-2.10,0,0),('BancDepart69',banc_depart,-4.30,-4.12,0,0),
       ('Desserte69',desserte,5.95,-1.85,0,0),('Repas69',repas,4.23,-4.05,0,0),('Chaise69',chaise,2.93,-4.05,0,-pi/2),('Chaise69',chaise,5.53,-4.05,0,pi/2),
-      ('Lit69',lit_repos,-4.55,-3.60,H,0),('Chevet69',chevet,-6.00,-4.51,H,0),('Armoire69',armoire,-6.39,-1.07,H,0),
+      ('Lit69',lit_repos,-4.55,-3.60,H,0),('Chevet69',chevet,-6.00,-4.51,H,0),('Armoire69',armoire,-6.39,-1.07,H,pi),
       ('TablePrivee69',table_privee,2.70,-2.22,H,0),('Banquette69',banquette,5.55,-3.00,H,0),('Coffre69',coffre,5.63,-5.08,H,0)]:
       poser_auto(d,*a)
     # Mounted curtain is an explicit decorative series, no collision box; stays within opaque/window recess.
@@ -753,17 +759,19 @@ def construire(cle=CLE):
              ('Assise repas','chaise',2.93,-2.87,0,(2.93,.60,-4.05)),
              ('Repos diurne', 'lit',-3.04,-3.60,H,(-4.55,H+.98,-3.60)),
              ('Chevet', 'chevet',-6.02,-3.51,H,(-6.0,H+.86,-4.51)),
-             ('Armoire privée',  'armoire',-5.06,-1.07,H,(-6.39,H+1.50,-1.07)),
+             ('Armoire privée',  'armoire',-6.39,-2.82,H,(-6.39,H+1.15,-1.51)),
              ('Rideau occultant','rideau',-3.10,-1.70,H,(-3.47,H+1.61,-.73)),
              ('Couture et souvenirs','table',2.70,-.90,H,(2.70,H+.93,-2.22)),
              ('Banquette familiale','banquette',4.23,-3.05,H,(5.55,H+.62,-3.0)),
              ('Linge','coffre',4.43,-5.08,H,(5.63,H+.90,-5.08))]
     chemin(d,entries,VOLS)
+    v=d.plan['vues']['armoire'];d.vue('armoire',tuple(v[:3]),(-6.39,H+1.15,-1.51),72,v[7])
     for key,base,target,fov in [
         ('detail_manteau','vestiaire',hero_point(-.52416666349,1.34666665395,.05645668755),54),('detail_lanterne','vestiaire',hero_point(.64,1.29,.03),39),('detail_bottes','vestiaire',hero_point(.27,.53,.02),44),
         ('detail_carnet','ecritoire',(-5.45,.93,-2.10),45),('detail_banc','banc',(-4.30,.60,-4.12),47),('detail_desserte','desserte',(5.95,1.18,-1.85),48),('detail_repas','repas',(4.23,.98,-4.05),46),('detail_chaise','chaise',(2.93,.60,-4.05),48),
-        ('detail_lit','lit',(-4.55,H+.98,-3.60),52),('detail_chevet','chevet',(-6.0,H+.86,-4.51),47),('detail_armoire','armoire',(-6.39,H+1.50,-1.07),55),('detail_rideau','rideau',(-3.47,H+1.61,-.73),55),('detail_souvenirs','table',(2.70,H+.93,-2.22),47),('detail_banquette','banquette',(5.55,H+.62,-3.0),48),('detail_coffre','coffre',(5.63,H+.90,-5.08),48)]:
+        ('detail_lit','lit',(-4.55,H+.98,-3.60),52),('detail_chevet','chevet',(-6.0,H+.86,-4.51),47),('detail_armoire','armoire',(-6.39,H+1.40,-1.50),48),('detail_rideau','rideau',(-3.47,H+1.61,-.73),55),('detail_souvenirs','table',(2.70,H+.93,-2.22),47),('detail_banquette','banquette',(5.55,H+.62,-3.0),48),('detail_coffre','coffre',(5.63,H+.90,-5.08),48)]:
         v=d.plan['vues'][base];d.vue(key,tuple(v[:3]),target,fov,v[7])
+    d.vue('detail_fixation_rideau',(-3.10,H+1.67,-1.70),(-3.889075654,H+2.50,-.39),44,1)
     return d
 
 if __name__=="__main__":main()
