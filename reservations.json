@@ -1310,11 +1310,31 @@
           "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058582759
+        },
+        {
+          "asset_sha256": "9487beaf1e636775c5bae0acf4cb57301237e6ad91dff708e828b6dde9d0260b",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "96b0f24ab39998252982d94f1ef445196c5db5ec36ac22f70057d482659684d7",
+          "inventory_source_commit": "0140250b07e02ae5b9829978399bb818d95f9463",
+          "inventory_summary_sha256": "36d31bda375a0853ae181317ecc6bcc51c2b0e6ceb2e5bed74e3d8f4a1d5ec3d",
+          "main_pin": "5bc600ecd2d35f533004c560b6db1163fe80ce94",
+          "nonce": "0ae1056fa812492691edad9f2d8340cc",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "architecture-interieurs",
+          "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
+          "plan_sha256": "cf37ba70a85d7f377290da2ad7a7fa469ce76cc2d53faa26da5e27d546fd656f",
+          "prior_candidate_pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "4611e7abba123318494fcca31079e93884215d4c",
+          "reason": "Reprise historique coordonnee E74: contacts des pupitres, montures, planches, matelas et lutrin; QA native non acquise.",
+          "refs_sha256": "c5f79c9cbc3c787562cfce0606288de5dc9bae9ef416471556752629a77c744a",
+          "source_ref": "refs/heads/dot/interieurs001-metiers-16",
+          "utc_ns": 1798751722894462700
         }
       ],
-      "owner": "unassigned",
+      "owner": "architecture-interieurs",
       "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00077": {
       "history": [
