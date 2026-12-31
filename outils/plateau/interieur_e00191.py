@@ -375,6 +375,50 @@ def lit_chercheurs(m):
         m.poutre((x+.26,.91,-1.07),(x-.26,1.25,-1.07),.065,BRUN,BOIS)
         m.disque(x,1.08,-.998,.030,OR,LAITON,14,.014)
 
+def carnet_prive(m,chevet=False):
+    # Deux usages privés, mêmes gabarits de base mais matières et traces différentes.
+    w,l=(.22,.29) if chevet else (.27,.29)
+    t=.052 if chevet else .048
+    cover=INDIGO if chevet else CUIR
+    m.taille_douce((0,.007,0),(w,.014,l),cover,BOIS,k=0,coupe=.008)
+    m.taille_douce((.008,.014+t/2,0),(w-.034,t,l-.025),CREME,BOIS,k=0,coupe=.009)
+    for i in range(5):
+        y=.019+i*t/5
+        m.bloc((w*.5-.007,y,0),(.002,.002,l-.039),melange(LIN,.86+.04*cos(i)),BOIS)
+        m.bloc((.008,y,l*.5-.011),(w-.048,.002,.003),melange(LIN,.88+.04*sin(i)),BOIS)
+    m.taille_douce((0,.014+t+.007,0),(w,.014,l),cover,BOIS,k=0,coupe=.009)
+    m.taille_douce((-w*.5+.011,.014+t/2,0),(.031,.014+t+.014,l),melange(cover,.78),BOIS,k=2,coupe=.010)
+    for z in (-l*.32,l*.32):
+        m.bloc((-w*.5+.019,.014+t+.014,z),(.032,.002,.007),OR,LAITON)
+    if chevet:
+        # Carnet de souvenirs : nervures d'une feuille gravée, marque de terrain.
+        y=.014+t+.015
+        m.courbe([(-.006,y,-.089),(.002,y,-.039),(.007,y,.008),(.014,y,.066)],.0024,OR,LAITON,7,lisser=True)
+        for i in range(3):
+            z=-.051+i*.035;x=.003+i*.004
+            for a in (-1,1):m.courbe([(x,y,z),(x+a*.028,y,z+.025),(x+a*.046,y,z+.052)],.0021,OR,LAITON,7,lisser=True)
+        m.bloc((.039,.021,l*.5+.010),(.019,.007,.039),"aa6754",ÉTOFFE)
+    else:
+        # Carnet domestique à courroie et agrafe de laiton sur chant droit.
+        m.bloc((w*.5-.042,.014+t+.017,0),(.084,.009,.040),"9d8160",BOIS)
+        m.bloc((w*.5-.001,.014+t/2+.011,0),(.007,t+.020,.040),"9d8160",BOIS)
+        for z in (-.014,.014):m.bloc((w*.5-.041,.014+t+.023,z),(.027,.004,.004),OR,LAITON)
+        m.bloc((w*.5-.054,.014+t+.023,0),(.004,.004,.030),OR,LAITON)
+        m.bloc((w*.5-.028,.014+t+.023,0),(.004,.004,.030),OR,LAITON)
+
+def repas_naturalistes(m,x,second=False):
+    # Surface convexe au fond du bol, sous lèvre : morceaux dans bouillon, non opaques sur le rebord.
+    c="b78e58" if not second else "6f8964"
+    ell(m,(x,.996,-.04),(.101,.032,.101),c,GRÈS,n=32,k=16)
+    for j in range(6):
+        a=j*tau/6+(.22 if second else 0);r=.047+.012*sin(j*2.7)
+        xx=x+r*cos(a);zz=-.04+r*sin(a)
+        top=.996+.032*sqrt(max(0,1-(r/.101)**2))
+        ell(m,(xx,top-.006,zz),(.016,.011,.014),('c8ab66','b47752','ded1a0')[j%3],GRÈS,n=18,k=10)
+    for j in range(3):
+        a=j*tau/3+1.4;r=.026;xx=x+r*cos(a);zz=-.04+r*sin(a)
+        top=.996+.032*sqrt(1-(r/.101)**2)
+        m.taille_douce((xx,top+.001,zz),(.023,.007,.009),"6a8056",GRÈS,k=0,coupe=.002)
 def table_repas(m):
     # Table à plateau irrégulier et deux chaises distinctes, usage du soir.
     for x in (-.61,.61):
@@ -392,7 +436,10 @@ def table_repas(m):
         tour(m,(x,.945,-.04),[(0,.08),(.014,.095),(.055,.14),(.115,.16),(.12,.148),(.104,.134),(.036,.073),(.023,.069)],"b9ad91",GRÈS,40,boucher=True,nuance=.025)
     tour(m,(.27,.945,.34),[(0,.064),(.02,.07),(.10,.104),(.21,.089),(.27,.055),(.32,.066),(.32,.05),(.26,.044),(.07,.063),(.02,.058)],"889f94",GRÈS,40,boucher=True,nuance=.025)
     m.courbe([(.35,1.19,.34),(.43,1.18,.34),(.44,1.08,.34),(.36,1.02,.34)],.024,"889f94",GRÈS,14,lisser=True)
-    m.taille_douce((-.30,.970,.30),(.27,.05,.29),CUIR,BOIS,k=1,coupe=.018)
+    pose_sur(m,-.30,.945,.30,0,carnet_prive,(False,),.945)
+    for x,second in ((-.30,False),(.30,True)):repas_naturalistes(m,x,second)
+    m.courbe([(0,.957,-.32),(.002,.956,-.25),(.004,.957,-.15)],.009,BOISF,BOIS,10,lisser=True)
+    ell(m,(.004,.956,-.119),(.029,.011,.045),BOISF,BOIS,n=20,k=12)
 
 def coffre_expedition(m):
     for x in (-.57,.57):
@@ -434,7 +481,7 @@ def chevet(m):
     m.fut((-.19,.79,-.08),(-.19,1.00,-.08),.028,.028,NOYER,BOIS,20)
     ell(m,(-.19,1.10,-.08),(.113,.12,.113),"f3d9b2",VITRE,n=32,k=18)
     m.fut((-.19,1.21,-.08),(-.19,1.25,-.08),.10,.049,OR,LAITON,24)
-    m.taille_douce((.19,.778,.08),(.22,.046,.29),CUIR,BOIS,k=1,coupe=.016)
+    pose_sur(m,.19,.755,.08,0,carnet_prive,(True,),.755)
 
 def tapis(m,x,y,z,w,l,colour=VERT):
     m.bloc((x,y+.018,z),(w,.036,l),colour,ÉTOFFE)
