@@ -2511,11 +2511,19 @@
           "pin": "57477dbba866cbd70c8092d40f455d174f5b517c",
           "reason": "V6 prevention cibl\u00e9e support couette et etole, 26/27 lots exacts et plan identique, CPU A/B independant favorable, QA native requise",
           "utc_ns": 1798742955109386700
+        },
+        {
+          "nonce": "037e81f2803944e28e3ddff378adf0a6",
+          "op": "merge",
+          "owner": "architecture-interieurs",
+          "pin": "6edeb874c9e90b41f44b37c0fcc58063bfe1119c",
+          "reason": "V6 705/705 controles natifs 66 images, marche 226.52m, avis artistique independant favorable, quatre blobs exacts dans main",
+          "utc_ns": 1798745017686986300
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "57477dbba866cbd70c8092d40f455d174f5b517c",
-      "status": "candidate"
+      "pin": "6edeb874c9e90b41f44b37c0fcc58063bfe1119c",
+      "status": "merged"
     },
     "e05124": {
       "history": [
