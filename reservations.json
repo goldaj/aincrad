@@ -1172,10 +1172,18 @@
           "pin": "a3e36ea24bccdd1fb5afb3c776c56fe3ee9419a5",
           "reason": "Coffrets a souvenirs preflight strict avant revue artiste",
           "utc_ns": 1798721942359519500
+        },
+        {
+          "nonce": "c72e762291384cd7b0005830de830ead",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "59db18443510b58073caad79758fce92c66d3255",
+          "reason": "V2 retouche finitions apres revue CPU, prevol exact valide, comparatif et test natif requis",
+          "utc_ns": 1798723284388208800
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "a3e36ea24bccdd1fb5afb3c776c56fe3ee9419a5",
+      "pin": "59db18443510b58073caad79758fce92c66d3255",
       "status": "candidate"
     },
     "e00177": {
