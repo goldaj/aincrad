@@ -1272,3 +1272,7 @@ Adresse originale, porte 100010, façade Cite9, atelier de luthier non canonique
 ### Forge du foyer rouge (E00011) — 31 décembre 2026
 
 Adresse originale 100011, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00011.md) et [recette finale](essais.md#forge-du-foyer-rouge-e00011--contrôle-final-du-31-décembre-2026).
+
+### Vannerie des saules (E00015) — 31 décembre 2026
+
+Adresse originale 100015, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00015.md) et [recette finale](essais.md#vannerie-des-saules-e00015--contrôle-final-du-31-décembre-2026).

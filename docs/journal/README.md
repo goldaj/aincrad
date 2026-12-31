@@ -2768,3 +2768,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00010** — Atelier de luthier retouché après refus artistique ; [rejeu final](../plateau/essais.md#atelier-des-éclisses-e00010--contrôle-final-du-31-décembre-2026) : 540/540, 46 nouvelles vues, 169,36 m, trois cartes ; régression E00008 186/186. Revue indépendante favorable.
 
 - **Assistant · E00011** — [Recette finale](../plateau/essais.md#forge-du-foyer-rouge-e00011--contrôle-final-du-31-décembre-2026) : 614/614, 46 nouvelles vues, 232.46 m à pied et régression E00010 142/142. Revue indépendante favorable.
+
+- **Assistant · E00015** — [Recette finale](../plateau/essais.md#vannerie-des-saules-e00015--contrôle-final-du-31-décembre-2026) : 743/743, 54 nouvelles vues, 242.65 m à pied et régression E00011 168/168. Revue indépendante favorable.

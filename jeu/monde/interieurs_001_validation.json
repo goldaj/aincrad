@@ -111,6 +111,20 @@
       },
       "preuve": "docs/plateau/essais.md#forge-du-foyer-rouge-e00011--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "6e52d386740c6e74bbc725c10e26c316e99ee44d22a6c065248cfd3bc9c29d2b"
+    },
+    "E00015": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00015.glb": "c3932ac8604707ad2aece4d35189cb0acdbcb6d4a78385c160aad3316ac1c860"
+      },
+      "preuve": "docs/plateau/essais.md#vannerie-des-saules-e00015--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "fe0342e9680318de3d53c5d53fc274ae2432bd5b7fe056135eb7259911df9400"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
