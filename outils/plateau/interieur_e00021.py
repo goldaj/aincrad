@@ -16,6 +16,8 @@ KEY="e00021";ID=100021;SCENE="E00021";NOM="Logis des filets bleus"
 W,D=21.835378111,9.745655174;H,H2=4.517413885,3.485278388
 ANCHOR=(3173.782192230,1203.533512573);NORMAL=(-.327877517,.944720241)
 X0,X1=-W/2+.24,W/2-.24;Z0,Z1=-.15,-D+.24
+# Cotes historiques de mobilier/cloisons conservées ; surfaces jusqu'au-delà du biseau.
+XF0,XF1=-W/2+.18,W/2-.18;ZF1=-D+.18
 IVOIRE="dfdaca";BLEU="527b8f";LAGON="4c898a";PIN="c3a576";NOYER="725d45";CUIVRE="b57e52";CORDE="bca679";LIN="e1d3b5";TERRE="b87554";FERNOIR="394344";PIERRE="9ca5a1"
 PLANCHES=("bc9b71","c4ab80","b79665","c9ac85","bfa47b")
 DALLES=("819d9b","9baa9c","b6baab","9da7a1","abc6ba")
@@ -53,20 +55,20 @@ def architecture(d):
             if cote==0 and n==0:baies.append(huis(0,2.965622268,3.072872457,ferme=True,modele="Filets",couleur=BLEU))
             ox,oz,largeur,angle=((0,a,W-.24,pi),(x,(a+b)/2,D-.43,pi/2),(0,b,W-.24,0),(-x,(a+b)/2,D-.43,-pi/2))[cote]
             mur(d,ox,oz,largeur,ht,y=y,a=angle,baies=baies,ton=IVOIRE if n else "d5dfd6",bois=LAGON if n==0 else BLEU,lambris=1.13 if n==0 else .78,ep=.19)
-    sol(d,X0,-3.0,Z1,Z0,teintes=DALLES,mat=GRÈS,module=(.56,.52))
-    sol(d,-3.0,3.1,Z1,Z0,teintes=PLANCHES)
-    sol(d,3.1,X1,Z1,Z0,teintes=("b49b77","c4ae8a","bb9e7a","c7b698"))
+    sol(d,XF0,-3.0,ZF1,Z0,teintes=DALLES,mat=GRÈS,module=(.56,.52))
+    sol(d,-3.0,3.1,ZF1,Z0,teintes=PLANCHES)
+    sol(d,3.1,XF1,ZF1,Z0,teintes=("b49b77","c4ae8a","bb9e7a","c7b698"))
     mid=(Z1+Z0)/2;dl=Z0-Z1
-    mur(d,-3.0,mid,dl,H-.35,a=pi/2,cloison=True,ep=.19,bois=LAGON,lambris=.97,
+    mur(d,-3.0,mid,dl,H-.301,a=pi/2,cloison=True,ep=.19,bois=LAGON,lambris=.97,
         baies=[huis(1.60,1.90,2.61,modele="Repas"),huis(-1.88,1.74,2.60,modele="Cuisine")])
     # À l'est, une demi-cloison laisse le volume de l'entrée ouvert (pas une pièce de vente).
-    mur(d,3.1,-2.58,4.76,H-.35,a=pi/2,cloison=True,ep=.18,bois=BLEU,lambris=.91,
+    mur(d,3.1,-2.58,4.76,H-.301,a=pi/2,cloison=True,ep=.18,bois=BLEU,lambris=.91,
         baies=[huis(-.45,1.85,2.58,modele="Atelier")])
     # La montée décorée laisse un axe arrière libre vers le palier.
     pied=-1.60;sommet=7.65;z=-7.55;e=.92
-    sol(d,X0,X1,z+e,Z0,y=H,teintes=PLANCHES)
-    sol(d,X0,pied,z-e,z+e,y=H,teintes=PLANCHES);sol(d,sommet,X1,z-e,z+e,y=H,teintes=PLANCHES)
-    sol(d,X0,X1,Z1,z-e,y=H,teintes=PLANCHES)
+    sol(d,XF0,XF1,z+e,Z0,y=H,teintes=PLANCHES)
+    sol(d,XF0,pied,z-e,z+e,y=H,teintes=PLANCHES);sol(d,sommet,XF1,z-e,z+e,y=H,teintes=PLANCHES)
+    sol(d,XF0,XF1,ZF1,z-e,y=H,teintes=PLANCHES)
     escalier(d,pied,sommet,z,1.65,H,n=24,ouvert=False,retour=None,couleur=LAGON)
     m=d.lot("GardeCorpsCordons","Charpente")
     for bord in (z-e,z+e):
@@ -85,11 +87,11 @@ def architecture(d):
                 y=ht*.43+(j-1)*min(.18,ht*.17)
                 pts=[(x-.32+k*.08,y+.065*sin(k*.95+j),z+.87) for k in range(9)]
                 m.courbe(pts,.014,PIN,BOIS,5)
-    poutres(d,X0,X1,z+e+.18,Z0,H-.34,fermer=False,ton=NOYER,portee=1.80,aisseliers=True)
-    poutres(d,X0,X1,Z1,Z0,H+H2-.18,fermer=True,ton=NOYER,portee=1.76,aisseliers=True)
-    mur(d,-3.0,mid,dl,H2-.20,y=H,a=pi/2,cloison=True,ep=.18,bois=BLEU,lambris=.78,
+    poutres(d,XF0,XF1,z+e+.18,Z0,H-.34,fermer=False,ton=NOYER,portee=1.80,aisseliers=True)
+    poutres(d,XF0,XF1,ZF1,Z0,H+H2-.18,fermer=True,ton=NOYER,portee=1.76,aisseliers=True)
+    mur(d,-3.0,mid,dl,H2-.175,y=H,a=pi/2,cloison=True,ep=.18,bois=BLEU,lambris=.78,
         baies=[huis(1.56,1.72,2.36,modele="Chambre"),huis(-1.90,1.65,2.36,modele="Linge")])
-    mur(d,3.2,-2.68,4.95,H2-.20,y=H,a=pi/2,cloison=True,ep=.18,bois=BLEU,lambris=.75,
+    mur(d,3.2,-2.68,4.95,H2-.175,y=H,a=pi/2,cloison=True,ep=.18,bois=BLEU,lambris=.75,
         baies=[huis(.13,1.72,2.36,modele="Lecture")])
 
 def cordon(m,r=.15,ton=CORDE):
@@ -108,6 +110,10 @@ def cadre_filet(d,x,y,z,a,w,h):
         # Maille en losange, bords arrimés, plis et cailloux factices.
         # Relief max 15 cm sur une paroi intérieure, ne traverse aucun cadre.
         m.poutre((-w*.5,h*.5+.03,.045),(w*.5,h*.5+.03,.045),.039,NOYER,BOIS)
+        # Deux consoles bois du rail, sans déplacement du filet ni de ses cordes.
+        fond=-.05 if y<H else -.07;arriere=fond-.008;avant=.048
+        for u in (-w*.38,w*.38):
+            m.taille_douce((u,h*.5+.03,(arriere+avant)*.5),(.068,.068,avant-arriere),NOYER,BOIS,k=0,coupe=.004)
         for k in (-1,1):
             m.poutre((k*w*.47,h*.50,.044),(k*w*.37,-h*.5,.13),.024,CORDE,ÉTOFFE)
         def p(i,j):
@@ -135,17 +141,17 @@ def rame(m,L,ton):
 def patere_rames(d,x,y,z,a):
     m=d.lot("RamesSuspenduesSupport","Décors")
     with m.repere(x,y,z,a):
-        m.taille_douce((0,.04,0),(1.54,.18,.09),NOYER,BOIS,coupe=.023)
+        m.taille_douce((0,.04,-.012),(1.54,.18,.114),NOYER,BOIS,coupe=.023)
         for i in range(3):
             u=(i-1)*.49
             m.courbe([(u,.03,.044),(u,-.02,.16),(u,.1,.20)],.025,CUIVRE,LAITON,7)
             with m.repere(u,-.91,.145):rame(m,1.25+.13*i,(LAGON,TERRE,BLEU)[i])
-def bande_flots(d,x,y,z,a,w,ton):
+def bande_flots(d,x,y,z,a,w,ton,dos=.0275):
     m=d.lot("FriseVaguesCarreaux","Décors")
     with m.repere(x,y,z,a):
         for j in range(7):
             u=((j+.5)/7-.5)*w
-            m.taille_douce((u,0,0),(w/7-.014,.26,.055),LIN,BOIS,coupe=.013)
+            m.taille_douce((u,0,(.0275-dos)*.5),(w/7-.014,.26,.0275+dos),LIN,BOIS,coupe=.013)
             pts=[(u+(k/10-.5)*w/7*.86,.062*sin(k*.8+j*.9),.041) for k in range(11)]
             m.courbe(pts,.013,ton,BOIS,6)
             m.boule((u,.086,.04),(.022,.022,.01),CUIVRE,BOIS,8,5)
@@ -349,9 +355,9 @@ def construire(cle=KEY):
     architecture(d)
     table_repas(d);cuisiniere(d);table_cuisine(d);atelier_filets(d)
     # Hall : frise, accessoires et motifs, aucun placage sur une fenêtre.
-    bande_flots(d,-2.87,2.08,-1.32,-pi/2,1.40,LAGON)
-    bande_flots(d,-2.87,2.10,-4.98,-pi/2,1.00,LAGON)
-    bande_flots(d,2.98,2.02,-1.14,pi/2,1.22,BLEU)
+    bande_flots(d,-2.87,2.08,-1.32,-pi/2,1.40,LAGON,dos=.04)
+    bande_flots(d,-2.87,2.10,-4.98,-pi/2,1.00,LAGON,dos=.04)
+    bande_flots(d,2.98,2.02,-1.14,pi/2,1.22,BLEU,dos=.035)
     tapis(d,0,-3.16,0,2.30,4.18,LAGON)
     tapis(d,6.2,-3.33,0,3.62,3.35,BLEU)
     # Haut : chambres à l'ouest, lecture à l'est sur le palier clair.
@@ -363,7 +369,7 @@ def construire(cle=KEY):
     table_lecture(d,6.48,-3.25,H)
     commode(d,9.60,-5.14,H,pi/2)
     cadre_filet(d,3.36,H+2.05,-1.17,-pi/2,1.35,1.05)
-    bande_flots(d,-3.13,H+2.15,-4.99,pi/2,1.05,BLEU)
+    bande_flots(d,-3.13,H+2.15,-4.99,pi/2,1.05,BLEU,dos=.045)
     tapis(d,0,-3.6,H,2.62,4.14,BLEU)
     tapis(d,6.6,-3.12,H,3.55,3.02,LAGON)
     # Éclairage zoné suffisamment lisible : lumière de travail diffuse et chaleur du foyer.
@@ -372,7 +378,15 @@ def construire(cle=KEY):
         (6.2,-3.34,0,H,"ddf1eb",5.8,1.86),(9.05,-6.0,0,H,"f3e5bf",4.50,1.72),
         (-7.36,-3.22,H,H+H2,"f5e4c4",5.12,1.76),(-7.82,-6.22,H,H+H2,"e7ede2",4.65,1.68),
         (0,-3.52,H,H+H2,"e5eee5",5.5,1.68),(6.48,-3.24,H,H+H2,"f3e6c6",5.52,1.76),(8.85,-5.57,H,H+H2,"d9edea",4.25,1.60)]:
-        suspension(d,x,z,plafond-1.02,plafond-.22,taille=.49,rayon=r,niveau=energie,teinte=ton,mouvement=.42)
+        cap=plafond-.22
+        if y==H:
+            if x==-7.36:
+                bas=plafond-.288;haut=plafond-.175
+                d.lot("Solives","Charpente").taille_douce((x,(bas+haut)*.5,z),(.32,haut-bas,.32),NOYER,BOIS,k=0,coupe=.004)
+                cap=bas+.004
+            else:
+                cap=plafond-.176
+        suspension(d,x,z,plafond-1.02,cap,taille=.49,rayon=r,niveau=energie,teinte=ton,mouvement=.42)
     stations=[("Entrée",0,-2.12,0),("Repas",-4.37,-2.44,0),("Cuisine",-3.95,-6.6,0),("Foyer",-7.40,-6.53,0),
       ("Atelier",4.05,-3.60,0),("Flotteurs",8.13,-6.2,0),("Départ volée",-2.30,-7.55,0),
       ("Palier",8.37,-7.55,H),("Lecture",4.75,-3.24,H),("Chambre",-5.25,-3.95,H),("Chambre arrière",-5.13,-6.53,H)]
