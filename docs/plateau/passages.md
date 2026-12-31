@@ -1428,3 +1428,7 @@ Adresse originale 100194, intérieur non canonique, carte indépendante, accès 
 ### Maison des histoires du soir (E00203) — 31 décembre 2026
 
 Adresse originale 100203, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00203.md) et [recette finale](essais.md#maison-des-histoires-du-soir-e00203--contrôle-final-du-31-décembre-2026).
+
+### Atelier des masques de fête (E00236) — 31 décembre 2026
+
+Adresse originale 100236, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00236.md) et [recette finale](essais.md#atelier-des-masques-de-fête-e00236--contrôle-final-du-31-décembre-2026).

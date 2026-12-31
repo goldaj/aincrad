@@ -657,6 +657,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-histoires-du-soir-e00203--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "ce50051f756b7ce1fb89a0ca9fdc14ed7ed8d5563626356bebfc72c1f94d414f"
+    },
+    "E00236": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00236.glb": "33972368f1223be0fdc16306478d631f9e4bf5b895381bada6e11d9710108a7c"
+      },
+      "preuve": "docs/plateau/essais.md#atelier-des-masques-de-fête-e00236--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "41b5bfda74f51a89b46cf7a41f0fee9d93a8098aab044e64d118169e2e8837f3"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
