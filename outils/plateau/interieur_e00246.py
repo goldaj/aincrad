@@ -258,27 +258,79 @@ def bed(m):
     for z in (-1.06,1.06):bois(m,(0,.36,z),(1.72,.23,.10),CHENE,False)
     bois(m,(0,.45,0),(1.74,.07,2.14),ERABLE,False)
     m.taille_douce((0,.575,0),(1.68,.22,2.10),LIN,ÉTOFFE,k=2,coupe=.078)
-    # Matelas haut .685. Couverture ≥ .706 sur empreinte; drapé seulement hors bords.
-    nx,nz=32,32
-    def q(i,j,under=False):
-        u=i/nx;v=j/nz;x=(u-.5)*1.90;z=.11+(v-.5)*1.78
-        ht=.720+.010*sin(6*pi*u)*sin(pi*v)+.012*sin(4*pi*v+.6)*sin(pi*u)
-        if abs(x)<=.84:ht=max(ht,.706)
-        else:ht=max(ht,.706)-.125*((abs(x)-.84)/.11)**1.4
-        return Vector((x,ht-(.012 if under else 0),z))
+    # Couette souple cousue : relief et bord irrégulier, l'épaisseur descend hors matelas.
+    # Le plateau du matelas est à .685; peau supérieure >= .698 dans son empreinte.
+    nx,nz=48,46
+    def q(u,v,under=False):
+        x=(u-.5)*1.90
+        z=-.646+1.624*v+.019*sin(2*pi*u+.17)*v+.010*sin(5*pi*u)*(1-v)
+        # Replis amples, affaissements et compression du textile, sans motif aléatoire par facette.
+        h=.719+.024*sin(3*pi*u+.4)*sin(pi*v)+.012*sin(6*pi*v+.6)*sin(pi*u)
+        h+=.015*exp(-((v-.13)/.13)**2)*cos(3*pi*u+.7)
+        t=max(0.,(abs(x)-.840)/.110)
+        drop=t*t*(.135+.021*sin(5*pi*v+u*.8)+.010*cos(11*pi*v))
+        y=max(.698,h)-drop
+        return Vector((x,y-(.012 if under else 0),z))
+    def qn(u,v,under=False):
+        e=.0001
+        a=q(min(1,u+e),v,under)-q(max(0,u-e),v,under)
+        b=q(u,min(1,v+e),under)-q(u,max(0,v-e),under)
+        n=b.cross(a).normalized()
+        return -n if under else n
     for i in range(nx):
         for j in range(nz):
-            ids=((i,j),(i,j+1),(i+1,j+1),(i+1,j));col=BLEU if 3<=i<nx-3 and 3<=j<nz-3 else SOLEIL
-            if 3<=i<nx-3 and 3<=j<nz-3 and (j//4+i//8)%4==0:col=VERT
+            ids=((i/nx,j/nz),(i/nx,(j+1)/nz),((i+1)/nx,(j+1)/nz),((i+1)/nx,j/nz))
+            # Même vocabulaire bleu/vert/or; pièces cousues, pas une surface imprimée.
+            col=BLEU if 4<=i<nx-4 and 4<=j<nz-4 else SOLEIL
+            if col==BLEU and (j//6+i//12)%4==0:col=VERT
             for under in (False,True):
-                f=[q(*u,under)for u in ids];m.face(f[::-1] if under else f,melange(col,.97+.03*sin(i*.5+j*.7)),ÉTOFFE)
-    contour=[(i,0)for i in range(nx+1)]+[(nx,j)for j in range(1,nz+1)]+[(i,nz)for i in range(nx-1,-1,-1)]+[(0,j)for j in range(nz-1,0,-1)]
+                ii=ids[::-1] if under else ids
+                m.face([q(*a,under)for a in ii],col,ÉTOFFE,normales=[qn(*a,under)for a in ii])
+    contour=[(i/nx,0)for i in range(nx+1)]+[(1,j/nz)for j in range(1,nz+1)]+[(i/nx,1)for i in range(nx-1,-1,-1)]+[(0,j/nz)for j in range(nz-1,0,-1)]
     for a,b in zip(contour,contour[1:]+contour[:1]):m.face([q(*a),q(*b),q(*b,True),q(*a,True)],TUILE,ÉTOFFE)
-    m.courbe([q(*a)+Vector((0,.003,0))for a in contour+[contour[0]]],.005,LIN,ÉTOFFE,7,lisser=True)
-    for x in (-.39,.39):
-        m.boule((x,.775,-.78),(.335,.094,.222),IVOIRE,ÉTOFFE,32,18)
-        # couture périphérique suit l'équateur, ne traverse pas montant.
-        cercle(m,(x,.775,-.78),(1,0,0),(0,0,1),.18,.004,LIN,ÉTOFFE,30)
+    m.courbe([q(*a)+Vector((0,.001,0))for a in contour+[contour[0]]],.005,LIN,ÉTOFFE,8,lisser=True)
+    # Coutures fines qui suivent le drapé, légèrement enfoncées dans l'épaisseur textile.
+    for u in (4/nx,16/nx,28/nx,40/nx,44/nx):
+        m.courbe([q(u,j/nz)+Vector((0,.0018,0))for j in range(4,nz-3)],.0024,VERT,ÉTOFFE,7,lisser=True)
+    for v in (4/nz,10/nz,22/nz,34/nz,42/nz):
+        m.courbe([q(i/nx,v)+Vector((0,.0018,0))for i in range(4,nx-3)],.0024,VERT,ÉTOFFE,7,lisser=True)
+    # Deux oreillers mous rectangulaires aux coins arrondis, formes et plis individualisés.
+    # Paramétrage radial fermé, normales continues calculées sur chacune des deux peaux.
+    def oreiller(cx,cz,rx,rz,a,h,phase):
+        n=64;nr=15; cy=.727
+        def p(r,t,top):
+            co,si=cos(t),sin(t)
+            px=rx*r*(1 if co>=0 else -1)*abs(co)**.61
+            pz=rz*r*(1 if si>=0 else -1)*abs(si)**.61
+            # Coutures arrondies, creux central peu profond et petits plis aux coins.
+            bulge=(max(0.,1-r*r))**.61
+            wrinkle=.010*r*r*(1-r)*sin(9*t+phase)+.006*r*(1-r)*cos(5*t-phase)
+            y=cy+(h*bulge*(1-.12*exp(-(r/.24)**2))+wrinkle if top else -.043*bulge)
+            return Vector((cx+cos(a)*px-sin(a)*pz,y,cz+sin(a)*px+cos(a)*pz))
+        def norm(r,t,top):
+            if r<1e-6:return Vector((0,1 if top else -1,0))
+            e=.0001
+            dr=p(min(1,r+e),t,top)-p(max(0,r-e),t,top)
+            dt=p(r,t+e,top)-p(r,t-e,top)
+            v=dt.cross(dr).normalized()
+            return v if top else -v
+        for top in (True,False):
+            for k in range(n):
+                t0=tau*k/n;t1=tau*(k+1)/n
+                for j in range(nr):
+                    r0=j/nr;r1=(j+1)/nr
+                    ids=[(r0,t0),(r0,t1),(r1,t1),(r1,t0)] if j else [(0,t0),(r1,t1),(r1,t0)]
+                    # Ordre radial donnant +Y; peau inférieure inversée.
+                    if not top:ids.reverse()
+                    m.face([p(r,t,top)for r,t in ids],IVOIRE,ÉTOFFE,normales=[norm(r,t,top)for r,t in ids])
+        seam=[p(1,2*pi*k/n,True)for k in range(n+1)]
+        m.courbe(seam,.005,LIN,ÉTOFFE,8,lisser=True)
+        for k in range(0,n,3):
+            t=tau*k/n
+            a0=p(.962,t,True);b0=p(.990,t,True)
+            m.courbe([a0+Vector((0,.001,0)),b0+Vector((0,.001,0))],.0016,LIN,ÉTOFFE,6,lisser=True)
+    oreiller(-.39,-.855,.340,.182,-.036,.123,.3)
+    oreiller(.39,-.850,.328,.179,.045,.112,1.8)
     for x in (-.86,.86):bois(m,(x,.91,-1.11),(.13,.96,.14),CHENE,False)
     m.courbe([(-.88+1.76*i/40,1.17+.17*sin(pi*i/40),-1.11)for i in range(41)],.063,ERABLE,BOIS,15,lisser=True)
     for i in range(4):
@@ -431,7 +483,16 @@ def construire():
         # Precision du collider: AABB des sommets réellement transformés, marge 16 mm.
         pts=[(x+cos(a)*q[0]+sin(a)*q[1],y+q[2],z+sin(a)*q[0]-cos(a)*q[1]) for q in d.lots["Serie"+n].sommets]
         lo=[min(q[i]for q in pts)-.016 for i in range(3)];hi=[max(q[i]for q in pts)+.016 for i in range(3)]
-        lo[1]=max(y,lo[1]);d.bloc(tuple((v+w)/2 for v,w in zip(lo,hi)),tuple(w-v for v,w in zip(lo,hi)));d.repere(station[0],station[1],station[2],y)
+        lo[1]=max(y,lo[1])
+        if n=="LitAiles":
+            # Boîte V7 native, conservée à l'identique ; nouveaux textiles intégralement dedans.
+            centre=(-3.360004738569259,H+1.418999997138977/2,-3.684999995231628)
+            taille=(1.9417030758857723,1.418999997138977,2.382000143051147)
+            assert all(centre[i]-taille[i]/2<=lo[i]+1e-8 and hi[i]<=centre[i]+taille[i]/2+1e-8 for i in range(3))
+            d.bloc(centre,taille)
+        else:
+            d.bloc(tuple((v+w)/2 for v,w in zip(lo,hi)),tuple(w-v for v,w in zip(lo,hi)))
+        d.repere(station[0],station[1],station[2],y)
     meuble("AilesExposees",(4.82,0,-2.72),pi/2,rack,(4.10,2.68,.92),("Ailes",3.42,-2.72))
     meuble("GabaritAssemblage",(-3.04,0,-2.91),0,assembly,(2.81,1.23,1.48),("Assemblage",-3.04,-1.45))
     meuble("TissusVent",(-5.71,0,-5.30),-pi/2,textile,(2.65,2.15,.82),("Toiles",-4.51,-5.30))
