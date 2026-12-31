@@ -15,9 +15,16 @@ func lire() -> Dictionary:
 	for cle in ["niveau","x","y","z","cap","tangage"]:
 		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
-	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour"]): return {}
+	if (d.niveau==0 and d.get("lieu") not in ["001.interieur","002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
 	if absf(d.y)>150.: return {}
+	if d.lieu=="001.interieur":
+		var cle:Variant=d.get("cle","")
+		if not cle is String or (typeof(d.get("id")) not in [TYPE_FLOAT,TYPE_INT]) or preload("res://plateau/adresses_interieurs_001.gd").identifiant(cle)!=int(d.id) or d.id!=int(d.id): return {}
+		if int(d.id)<100001 or maxf(absf(d.x),absf(d.z))>240.: return {}
+		var fichier:String="res://monde/interieurs_001_additions/"+String(cle)+".json"
+		if not d.get("plan_sha256") is String or not FileAccess.file_exists(fichier) or FileAccess.get_sha256(fichier)!=d.plan_sha256: return {}
+		return d
 	if d.lieu=="005.karluin":
 		if Vector2(d.x,d.z).length()>4840. or d.get("galerie",false)!=false: return {}
 	elif d.lieu=="004.rovia":
@@ -33,6 +40,9 @@ func lire() -> Dictionary:
 func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
+	if d.lieu=="001.interieur":
+		var plan:Variant=JSON.parse_string(FileAccess.get_file_as_string("res://monde/interieurs_001_additions/"+String(d.cle)+".json"))
+		return plan.get("nom","Intérieur 001") if plan is Dictionary else "Intérieur 001"
 	if d.lieu=="005.karluin":
 		if d.y<7. and d.z>320.: return "Sous les ruines"
 		if Vector2(d.x,d.z).length()<285.: return "Mananarena"
@@ -101,8 +111,11 @@ func titre() -> String:
 		return "Urbus"
 	return ("Tour %02d" if d.lieu=="001.tour" else d.lieu.left(3)+" · Tour %02d")%int(d.niveau)
 
+func interieur_optionnel(p:Node) -> bool:
+	return p.interieurs.paquets.actif and p.interieurs.complements.has(p.site) and p.interieurs.paquets.montes.get(p.site,false)
+
 func disponible(p:Node) -> bool:
-	return (p.niveau>0 or p.vallee!=null or p.foret!=null or p.canaux!=null or p.ruines!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
+	return (p.niveau>0 or p.vallee!=null or p.foret!=null or p.canaux!=null or p.ruines!=null or interieur_optionnel(p)) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
 
 func retenir(p:Node) -> Error:
 	if not disponible(p): return ERR_UNAVAILABLE
@@ -111,6 +124,11 @@ func retenir(p:Node) -> Error:
 		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
 		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
 	if p.ruines: d["lieu"]="005.karluin"
+	if interieur_optionnel(p):
+		d["lieu"]="001.interieur"
+		d["cle"]=p.site
+		d["id"]=p.entree
+		d["plan_sha256"]=FileAccess.get_sha256("res://monde/interieurs_001_additions/"+String(p.site)+".json")
 	if p.canaux and p.canaux.galerie.au_sol: d["conduit"]=true
 	if p.galerie.active():
 		d["galerie"]=true
@@ -130,6 +148,9 @@ func reprendre(p:Node) -> void:
 	var d:=lire()
 	if d.is_empty():
 		p.jeu.interface.hud.avis("Aucune halte enregistrée")
+		return
+	if d.lieu=="001.interieur":
+		await reprendre_interieur(p,d)
 		return
 	var n:=int(d.niveau)
 	if p.actif(): p.liberer()
@@ -171,3 +192,25 @@ func reprendre(p:Node) -> void:
 	p.joueur.placer(sol,d.cap,d.tangage,true)
 	p.suivre(p.joueur.camera.global_position,sol,true)
 	p.jeu.interface.hud.avis("Halte retrouvée    ·    "+titre(),3.4)
+
+# Recherche uniquement : ne déplacer le joueur qu'après validation du paquet
+# et restaurer l'appui dans le repère local, pas une position globale périmée.
+func reprendre_interieur(p:Node,d:Dictionary) -> void:
+	var id:=int(d.id)
+	if not p.interieurs.paquets.actif or p.interieurs.numeros.get(id,"")!=d.cle or not p.interieurs.preparer_entree(id):
+		p.jeu.interface.hud.avis("Halte intérieure indisponible : vérifie le paquet local",4.)
+		return
+	if p.actif():p.liberer()
+	p.interieurs.entrer(p,id)
+	if not p.actif() or p.entree!=id:return
+	var salle:Node3D=p.salle
+	var q:=salle.position+Vector3(d.x,d.y,d.z)
+	await p.get_tree().physics_frame
+	if not is_instance_valid(salle) or p.salle!=salle:return
+	var sol:Vector3=p.appui(q+Vector3.UP*.43)
+	if not sol.is_finite() or absf(q.y-sol.y)>.19 or not p.joueur.accessible(sol):
+		p.jeu.interface.hud.avis("Appui modifié : reprise au seuil",4.)
+		return
+	p.joueur.placer(sol,d.cap,d.tangage,true)
+	p.suivre(p.joueur.camera.global_position,sol,true)
+	p.jeu.interface.hud.avis("Halte retrouvée : "+titre(),3.4)
