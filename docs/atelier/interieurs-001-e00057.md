@@ -11,3 +11,10 @@ Refus si obstacle natif, route/capsule statique, flanc de rampe, gabarit et baie
 - Rejouer : blender --background --factory-startup --threads 1 --python-exit-code 1 --python outils/plateau/interieur_e00057.py -- RACINE_SORTIE. Dépendance agent-toolkit 817e076633d78a16231f258a8daaad2108c82e45 (scène). Contrôle inter-lots avec agent-toolkit b427d8a17114e4428ea801fa788791e201e5eaf6, source Blender contrôlée portable.
 - Vérification réelle E aller/retour, trois niveaux et deux volées, 16 vues jour/soir, collision et appui, contrôle artistique réel obligatoire avant main ; aucun PASS de jeu ni de rendu revendiqué.
 - SHA256 GLB 9d2c80956bef3f3996cea970e20fab1250fddb8a3ce68a145818de605de96c52 ; source 5da6b9903caf4b888d0838db4c15b96750103f6b8f07e4d3027d85b3ae501510 ; plan 37280e865304a556edf4d8f69c68442e20f0c740e50e8dc294f4a02f7cc736bf.
+
+
+## Prévol capsule réelle et marge de circulation
+
+Le couple d'aventuriers rentre au casier et à la table de planification, passe au repas et à sa suite, puis à l'espace d'entraînement et de rangement. Suite et vue correspondante reculées z -1,63 à -1,80. Les trajets autour du mobilier entrée et de la cloison droite du rez ont été décalés orthogonalement entre cloison et assise, à x 3,32, puis z -5,50 ; chemin de la suite haut reculé. Proxy exact : seules quatre transitions pieds des deux volées .2868/.2919, aucune autre alerte sous .34, aucune station sous .34.
+
+Validation recette : construction native Blender 4.5.17 un fil, sans réexport, plan produit strictement identique au fragment corrigé pour chaque champ. Source, plan et fiche modifiés seulement ; GLB et Blend inchangés. Proxy capsule radius .31 m, hauteur 1.79, axe y+.31..y+1.48, distance axe-triangle Appuis_0, grille .55, pas .05 m, supports sous y+.025 ignorés, changements de niveau non testés. Diagnostic géométrique local, pas verdict moteur. SHA plan avant 37280e865304a556edf4d8f69c68442e20f0c740e50e8dc294f4a02f7cc736bf, après e656775051894998863982f30cc7abc33b0b1fede62046019da5bf9256670b90.
