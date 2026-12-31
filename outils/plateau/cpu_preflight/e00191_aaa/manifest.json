@@ -1,0 +1,20 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00191-aaa",
+      "id": 100191,
+      "commit": "47fb2f8b76406c64cb125536b9aa5f8ed4be82e4",
+      "glb": "e00191-aaa/e00191.glb",
+      "plan": "e00191-aaa/e00191.json",
+      "glb_sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf",
+      "plan_sha256": "bf5e3b311d6cd1db8b3dc69bb8e4deff86c0064ab144b929cac4f2bda48fdba4",
+      "views": {
+        "cristaux_detail": "cristaux_detail",
+        "coquille_detail": "coquille_detail",
+        "empreinte_detail": "empreinte_detail",
+        "repas": "repas"
+      }
+    }
+  ]
+}

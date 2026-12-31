@@ -1,0 +1,281 @@
+{
+  "tag": "e00198-aaa",
+  "plan_id": 100198,
+  "plan_sha256": "f7a28b8a6f1acf6887b1ac164f283ac53f240dc3543a95e12c64c8eea99febf7",
+  "glb_sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 4.76837158203125e-07,
+  "visible_triangles_instanced": 107873,
+  "setup_s": 0.7701918300008401,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrival",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.08,
+        -4.552422431729043,
+        1.5120921493837503,
+        -4.133751257164052,
+        68.0,
+        0
+      ],
+      "image": "e00198-aaa-arrival.png",
+      "seconds": 29.037266846999046,
+      "sha256": "b7cbcce7e4eba95794ccaca9693ecbaf006a8e620b538630f708e426127f6c03",
+      "bytes": 486825
+    },
+    {
+      "name": "foyer",
+      "plan_pose": [
+        -3.95,
+        1.67,
+        -4.5,
+        -5.36,
+        1.18,
+        -4.5,
+        71,
+        0
+      ],
+      "image": "e00198-aaa-foyer.png",
+      "seconds": 32.53857574799986,
+      "sha256": "3c0f7e386ec0a555a5fc243e52e85bd316701aaf41af08fa6ff0ef56621e8022",
+      "bytes": 406149
+    },
+    {
+      "name": "detail-chaudron",
+      "plan_pose": [
+        -3.95,
+        1.67,
+        -4.5,
+        -5.02,
+        0.97,
+        -4.5,
+        47,
+        0
+      ],
+      "image": "e00198-aaa-detail-chaudron.png",
+      "seconds": 33.780807313998594,
+      "sha256": "dbc62af8fca7289d8f9d6ba0ddf3e97b62462b7bea2da707b5012ed5a55fda76",
+      "bytes": 428416
+    },
+    {
+      "name": "detail-tisons",
+      "plan_pose": [
+        -3.95,
+        1.67,
+        -4.5,
+        -5.06,
+        0.36,
+        -4.5,
+        46,
+        0
+      ],
+      "image": "e00198-aaa-detail-tisons.png",
+      "seconds": 31.34751419799977,
+      "sha256": "e34f76d9b9758ce4de9ee2c92bfd77be57c3db0d30d5d7edc0d29dd1ee8c9e3c",
+      "bytes": 406839
+    },
+    {
+      "name": "detail-cuisine",
+      "plan_pose": [
+        -3.7,
+        1.67,
+        -1.38,
+        -5.11,
+        1.04,
+        -1.38,
+        47,
+        0
+      ],
+      "image": "e00198-aaa-detail-cuisine.png",
+      "seconds": 30.11617163200026,
+      "sha256": "1c8de61b0e71b2725064359f776ac3db4e108b533e930b49924f71b873da2c41",
+      "bytes": 450044
+    },
+    {
+      "name": "detail-repas",
+      "plan_pose": [
+        2.1,
+        1.67,
+        -3.15,
+        3.43,
+        0.92,
+        -3.15,
+        46,
+        0
+      ],
+      "image": "e00198-aaa-detail-repas.png",
+      "seconds": 28.411934518000635,
+      "sha256": "8991bcd0d6ea2a05ae12aeed7a51e40551d3728e1b5e919359010de3e2085816",
+      "bytes": 460158
+    },
+    {
+      "name": "detail-vaisselle",
+      "plan_pose": [
+        4.25,
+        1.67,
+        -5.15,
+        5.35,
+        0.87,
+        -4.95,
+        48,
+        0
+      ],
+      "image": "e00198-aaa-detail-vaisselle.png",
+      "seconds": 30.524734278000324,
+      "sha256": "146feb71b860df32541a760cc17d900cac39056004a91b50373f5125df138a59",
+      "bytes": 426278
+    },
+    {
+      "name": "detail-patere",
+      "plan_pose": [
+        4.48,
+        1.67,
+        -1.65,
+        5.55,
+        1.25,
+        -1.02,
+        46,
+        0
+      ],
+      "image": "e00198-aaa-detail-patere.png",
+      "seconds": 29.24964791900129,
+      "sha256": "7431d3d0b6d135e26306cd7b6bb43d62bbe30f7655678f32b46e39cdc71afca7",
+      "bytes": 457331
+    },
+    {
+      "name": "detail-retour",
+      "plan_pose": [
+        2.1,
+        1.67,
+        -1.35,
+        3.42,
+        0.82,
+        -0.84,
+        48,
+        0
+      ],
+      "image": "e00198-aaa-detail-retour.png",
+      "seconds": 30.106690979000632,
+      "sha256": "90e7601b0f2377ac5f2a5607e5b7638233dbefeb1599adb37d8d0cd60760d7c3",
+      "bytes": 467347
+    },
+    {
+      "name": "chambre",
+      "plan_pose": [
+        -1.92,
+        6.0660779499999995,
+        -2.12,
+        -3.42,
+        5.29607795,
+        -2.12,
+        73,
+        0
+      ],
+      "image": "e00198-aaa-chambre.png",
+      "seconds": 30.735613285,
+      "sha256": "03575c0281f759d959796f7f90808900c9a14b082e050ea9ff17b53a163b4e81",
+      "bytes": 459559
+    },
+    {
+      "name": "detail-lit",
+      "plan_pose": [
+        -1.92,
+        6.0660779499999995,
+        -2.12,
+        -3.42,
+        5.21607795,
+        -2.12,
+        47,
+        0
+      ],
+      "image": "e00198-aaa-detail-lit.png",
+      "seconds": 25.79407965000064,
+      "sha256": "bf5a41c988e95e00c08858ea48eb27d36ceeb3713d084dfe51c8f658335ffbe4",
+      "bytes": 445187
+    },
+    {
+      "name": "detail-chevet",
+      "plan_pose": [
+        -4.08,
+        6.0660779499999995,
+        -3.84,
+        -5.02,
+        5.2760779499999995,
+        -3.17,
+        46,
+        0
+      ],
+      "image": "e00198-aaa-detail-chevet.png",
+      "seconds": 27.52129965899985,
+      "sha256": "d3999dc448be2448528cc1b540bfe51894a6f150cc24daae50a385d7343a2715",
+      "bytes": 467541
+    },
+    {
+      "name": "detail-lettres",
+      "plan_pose": [
+        3.6,
+        6.0660779499999995,
+        -2.55,
+        4.82,
+        5.25607795,
+        -2.55,
+        46,
+        0
+      ],
+      "image": "e00198-aaa-detail-lettres.png",
+      "seconds": 27.843867572999443,
+      "sha256": "0f4246e30f07a9ce81df285e4952e4bcc164f4198df5456960c0a227bb922a25",
+      "bytes": 455061
+    },
+    {
+      "name": "detail-linge",
+      "plan_pose": [
+        -4.05,
+        6.0660779499999995,
+        -5.0,
+        -5.32,
+        5.326077949999999,
+        -5.0,
+        46,
+        0
+      ],
+      "image": "e00198-aaa-detail-linge.png",
+      "seconds": 29.217866367998795,
+      "sha256": "c969a0e5909cc64a137b87800ae09f153795e74667b568ce2516ff46267901c7",
+      "bytes": 444860
+    },
+    {
+      "name": "galerie",
+      "plan_pose": [
+        4.4,
+        6.0660779499999995,
+        -5.23,
+        0,
+        5.546077949999999,
+        -3.0,
+        73,
+        0
+      ],
+      "image": "e00198-aaa-galerie.png",
+      "seconds": 29.511594642001,
+      "sha256": "abc4f541803a6ed9ecbc8386ddb2057dd54e73c734587e2e42e781837bcb9854",
+      "bytes": 485929
+    }
+  ]
+}

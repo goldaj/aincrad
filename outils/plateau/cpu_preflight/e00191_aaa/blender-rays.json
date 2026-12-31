@@ -1,0 +1,967 @@
+{
+  "tag": "e00191-aaa",
+  "plan_id": 100191,
+  "plan_sha256": "bf5e3b311d6cd1db8b3dc69bb8e4deff86c0064ab144b929cac4f2bda48fdba4",
+  "glb_sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 1,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 163262,
+  "setup_s": 0.9559070089999295,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "cristaux_detail",
+      "plan_pose": [
+        -1.38,
+        1.67,
+        -2.61,
+        -2.92,
+        1.34,
+        -1.81,
+        39,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.512321949005127,
+          "mesh": "SerieVitrineSentiers_0__0"
+        },
+        "mesh_hits": {
+          "Boiseries_0__0": 2,
+          "SerieVitrineSentiers_0__0": 8,
+          "Pans_0__0": 10,
+          "SerieCroiseeSentiers00Depoli_0__2": 1,
+          "SerieCroiseeSentiers01Depoli_0__0": 3,
+          "SerieCroiseeSentiers00Depoli_0__3": 1
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 2.9480371475219727,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.439853310585022,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.429381251335144,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.4485278129577637,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 1.3047837018966675,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 2.919997453689575,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 3.5081446170806885,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.5727537870407104,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 2.0118613243103027,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.6903986930847168,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 2.622149705886841,
+            "mesh": "SerieCroiseeSentiers00Depoli_0__2"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 3.501490354537964,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.512321949005127,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 4.150998115539551,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 4.033088684082031,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 2.841885566711426,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 3.4717516899108887,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 4.486037254333496,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 4.004691123962402,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 4.143731594085693,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 2.8698742389678955,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 3.474454164505005,
+            "mesh": "SerieCroiseeSentiers00Depoli_0__3"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 4.49850606918335,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 4.1094231605529785,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 4.153993129730225,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "coquille_detail",
+      "plan_pose": [
+        -1.38,
+        1.67,
+        -2.61,
+        -2.93,
+        1.2,
+        -3.41,
+        38,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.7142161130905151,
+          "mesh": "SerieVitrineSentiers_0__0"
+        },
+        "mesh_hits": {
+          "SerieVitrineSentiers_0__0": 9,
+          "Sols_0__0": 2,
+          "Boiseries_0__0": 3,
+          "SerieArmoireSentiers_0__0": 7,
+          "SerieCroiseeSentiers01Depoli_0__0": 2,
+          "Pans_0__0": 2
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 1.2066645622253418,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.2761131525039673,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.2419772148132324,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.3938547372817993,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 3.640705108642578,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.2718292474746704,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.4036694765090942,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.5655735731124878,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.4794927835464478,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 4.765648365020752,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 3.9725632667541504,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 4.162386894226074,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.7142161130905151,
+            "mesh": "SerieVitrineSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 4.104907989501953,
+            "mesh": "SerieArmoireSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 6.789817810058594,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 3.859313726425171,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 4.121529579162598,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 3.2308547496795654,
+            "mesh": "SerieArmoireSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 4.026805877685547,
+            "mesh": "SerieArmoireSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 4.654727935791016,
+            "mesh": "SerieArmoireSentiers_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 4.142141342163086,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 4.098601818084717,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 3.2051572799682617,
+            "mesh": "SerieArmoireSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 3.5972728729248047,
+            "mesh": "SerieArmoireSentiers_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 4.495337009429932,
+            "mesh": "SerieArmoireSentiers_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empreinte_detail",
+      "plan_pose": [
+        1.48,
+        1.67,
+        -2.87,
+        2.93,
+        1.16,
+        -2.19,
+        38,
+        0
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.5931144952774048,
+          "mesh": "SerieTableCarnet_0__0"
+        },
+        "mesh_hits": {
+          "SerieTableCarnet_0__0": 10,
+          "Sols_0__0": 1,
+          "Boiseries_0__0": 4,
+          "SerieCroiseeSentiers01Depoli_0__3": 3,
+          "Pans_0__0": 6,
+          "SerieCroiseeSentiers00Depoli_0__0": 1
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 1.2335591316223145,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 1.1487945318222046,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.1224002838134766,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 1.3137463331222534,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 3.384927988052368,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 1.3894251585006714,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.4576940536499023,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.416614055633545,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.4576940536499023,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 1.5745152235031128,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 3.967149019241333,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 4.062623023986816,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.5931144952774048,
+            "mesh": "SerieTableCarnet_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 4.1008124351501465,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 3.2073192596435547,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 3.6429195404052734,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__3"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 4.00853157043457,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 4.345297336578369,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 4.123347282409668,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 3.3132660388946533,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 4.0420942306518555,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__3"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 4.130251884460449,
+            "mesh": "SerieCroiseeSentiers01Depoli_0__3"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 4.284950256347656,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 4.379763603210449,
+            "mesh": "SerieCroiseeSentiers00Depoli_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 3.3192968368530273,
+            "mesh": "Pans_0__0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "repas",
+      "plan_pose": [
+        2.83,
+        5.854312019,
+        -1.57,
+        2.83,
+        5.174312019,
+        -3.18,
+        63,
+        1
+      ],
+      "ray_diagnostic": {
+        "center": {
+          "sample": [
+            0.0,
+            0.0
+          ],
+          "distance_m": 1.8713501691818237,
+          "mesh": "SerieTableRepas_0__0"
+        },
+        "mesh_hits": {
+          "Sols_0__0": 7,
+          "SerieTableRepas_0__0": 5,
+          "TapisRepos_0__0": 1,
+          "SerieArmoireSentiers_0__1": 5,
+          "Boiseries_0__0": 1,
+          "Degres_0__0": 3,
+          "Pans_0__0": 3
+        },
+        "hits_lt_0_2m": 0,
+        "hits_lt_0_5m": 0,
+        "rays": [
+          {
+            "sample": [
+              -0.8,
+              -0.8
+            ],
+            "distance_m": 2.8101248741149902,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.8
+            ],
+            "distance_m": 2.376417636871338,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.8
+            ],
+            "distance_m": 1.4608412981033325,
+            "mesh": "SerieTableRepas_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.8
+            ],
+            "distance_m": 2.376418113708496,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.8
+            ],
+            "distance_m": 2.8101255893707275,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              -0.4
+            ],
+            "distance_m": 3.6218016147613525,
+            "mesh": "TapisRepos_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              -0.4
+            ],
+            "distance_m": 1.4851348400115967,
+            "mesh": "SerieTableRepas_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              -0.4
+            ],
+            "distance_m": 1.3676806688308716,
+            "mesh": "SerieTableRepas_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              -0.4
+            ],
+            "distance_m": 1.4851348400115967,
+            "mesh": "SerieTableRepas_0__0"
+          },
+          {
+            "sample": [
+              0.8,
+              -0.4
+            ],
+            "distance_m": 3.663681745529175,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.0
+            ],
+            "distance_m": 5.693538665771484,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.0
+            ],
+            "distance_m": 4.682007789611816,
+            "mesh": "Sols_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.0
+            ],
+            "distance_m": 1.8713501691818237,
+            "mesh": "SerieTableRepas_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.0
+            ],
+            "distance_m": 3.7938592433929443,
+            "mesh": "SerieArmoireSentiers_0__1"
+          },
+          {
+            "sample": [
+              0.8,
+              0.0
+            ],
+            "distance_m": 3.750995397567749,
+            "mesh": "Boiseries_0__0"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.4
+            ],
+            "distance_m": 7.492524147033691,
+            "mesh": "Degres_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.4
+            ],
+            "distance_m": 6.2431321144104,
+            "mesh": "Degres_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.4
+            ],
+            "distance_m": 7.140832424163818,
+            "mesh": "Degres_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.4
+            ],
+            "distance_m": 3.691627025604248,
+            "mesh": "SerieArmoireSentiers_0__1"
+          },
+          {
+            "sample": [
+              0.8,
+              0.4
+            ],
+            "distance_m": 3.078533887863159,
+            "mesh": "SerieArmoireSentiers_0__1"
+          },
+          {
+            "sample": [
+              -0.8,
+              0.8
+            ],
+            "distance_m": 10.08099365234375,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              -0.4,
+              0.8
+            ],
+            "distance_m": 8.52511978149414,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.0,
+              0.8
+            ],
+            "distance_m": 7.939023494720459,
+            "mesh": "Pans_0__0"
+          },
+          {
+            "sample": [
+              0.4,
+              0.8
+            ],
+            "distance_m": 3.691208600997925,
+            "mesh": "SerieArmoireSentiers_0__1"
+          },
+          {
+            "sample": [
+              0.8,
+              0.8
+            ],
+            "distance_m": 2.9505958557128906,
+            "mesh": "SerieArmoireSentiers_0__1"
+          }
+        ]
+      }
+    }
+  ]
+}

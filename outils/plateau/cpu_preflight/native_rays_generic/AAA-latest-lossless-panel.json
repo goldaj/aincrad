@@ -1,0 +1,130 @@
+{
+  "scope": "5 purposive latest AAA candidates, not representative, source GLB transport only (not executable or PCK)",
+  "rows": [
+    {
+      "candidate": "E177-V2",
+      "sha256": "18a0cf0d6e643c71a48c7b566425576b618af4df7356230c88380e12f80e6a04",
+      "raw_bytes": 18311684,
+      "codecs": {
+        "gzip6": {
+          "bytes": 2950235,
+          "compress_s": 0.2864287680004054,
+          "decode_s": 0.15765453499989235,
+          "roundtrip_sha256": "18a0cf0d6e643c71a48c7b566425576b618af4df7356230c88380e12f80e6a04"
+        },
+        "xz6": {
+          "bytes": 1199172,
+          "compress_s": 2.2424961249998887,
+          "decode_s": 0.08036682399870188,
+          "roundtrip_sha256": "18a0cf0d6e643c71a48c7b566425576b618af4df7356230c88380e12f80e6a04"
+        },
+        "zstd6": {
+          "bytes": 2351078,
+          "compress_s": 0.14722888500000408,
+          "decode_s": 0.0829657539998152,
+          "roundtrip_sha256": "18a0cf0d6e643c71a48c7b566425576b618af4df7356230c88380e12f80e6a04"
+        }
+      }
+    },
+    {
+      "candidate": "E197-V3.3",
+      "sha256": "c6c27338e1126d25ad5841b4c7659409a1adddb0bfd73c2ab82e493fac52f6ce",
+      "raw_bytes": 25348968,
+      "codecs": {
+        "gzip6": {
+          "bytes": 4475741,
+          "compress_s": 0.35444868599915935,
+          "decode_s": 0.06102158600151597,
+          "roundtrip_sha256": "c6c27338e1126d25ad5841b4c7659409a1adddb0bfd73c2ab82e493fac52f6ce"
+        },
+        "xz6": {
+          "bytes": 2198260,
+          "compress_s": 3.1828484590005246,
+          "decode_s": 0.13962615499985986,
+          "roundtrip_sha256": "c6c27338e1126d25ad5841b4c7659409a1adddb0bfd73c2ab82e493fac52f6ce"
+        },
+        "zstd6": {
+          "bytes": 3974269,
+          "compress_s": 0.2675922950002132,
+          "decode_s": 0.11237307400006102,
+          "roundtrip_sha256": "c6c27338e1126d25ad5841b4c7659409a1adddb0bfd73c2ab82e493fac52f6ce"
+        }
+      }
+    },
+    {
+      "candidate": "E191",
+      "sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf",
+      "raw_bytes": 12675880,
+      "codecs": {
+        "gzip6": {
+          "bytes": 2447125,
+          "compress_s": 0.23864345400033926,
+          "decode_s": 0.02605686499919102,
+          "roundtrip_sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf"
+        },
+        "xz6": {
+          "bytes": 1229884,
+          "compress_s": 1.8126662819995545,
+          "decode_s": 0.07010203099889623,
+          "roundtrip_sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf"
+        },
+        "zstd6": {
+          "bytes": 2263662,
+          "compress_s": 0.11052764399937587,
+          "decode_s": 0.02638110699990648,
+          "roundtrip_sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf"
+        }
+      }
+    },
+    {
+      "candidate": "E198",
+      "sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5",
+      "raw_bytes": 10129604,
+      "codecs": {
+        "gzip6": {
+          "bytes": 1600768,
+          "compress_s": 0.12630388999969,
+          "decode_s": 0.018465688999640406,
+          "roundtrip_sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5"
+        },
+        "xz6": {
+          "bytes": 725072,
+          "compress_s": 1.2134488030005741,
+          "decode_s": 0.045941999000206124,
+          "roundtrip_sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5"
+        },
+        "zstd6": {
+          "bytes": 1233401,
+          "compress_s": 0.12385924599948339,
+          "decode_s": 0.01808013200025016,
+          "roundtrip_sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5"
+        }
+      }
+    },
+    {
+      "candidate": "L0224-V7",
+      "sha256": "99e769378b448a3c3a6776ea2d770ddbef27cf34710f3732a725911b7b55514f",
+      "raw_bytes": 33797684,
+      "codecs": {
+        "gzip6": {
+          "bytes": 4490985,
+          "compress_s": 0.6447442190001311,
+          "decode_s": 0.08748681600081909,
+          "roundtrip_sha256": "99e769378b448a3c3a6776ea2d770ddbef27cf34710f3732a725911b7b55514f"
+        },
+        "xz6": {
+          "bytes": 1910424,
+          "compress_s": 4.874777151999297,
+          "decode_s": 0.16644166900005075,
+          "roundtrip_sha256": "99e769378b448a3c3a6776ea2d770ddbef27cf34710f3732a725911b7b55514f"
+        },
+        "zstd6": {
+          "bytes": 4697370,
+          "compress_s": 0.37216000399894256,
+          "decode_s": 0.07997524500024156,
+          "roundtrip_sha256": "99e769378b448a3c3a6776ea2d770ddbef27cf34710f3732a725911b7b55514f"
+        }
+      }
+    }
+  ]
+}

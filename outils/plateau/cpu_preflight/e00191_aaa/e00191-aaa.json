@@ -1,0 +1,94 @@
+{
+  "tag": "e00191-aaa",
+  "plan_id": 100191,
+  "plan_sha256": "bf5e3b311d6cd1db8b3dc69bb8e4deff86c0064ab144b929cac4f2bda48fdba4",
+  "glb_sha256": "97ab34c87330a2b1a3ac6e419b0918fd9f8eea68c6aef79e3cf215c606e58aaf",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 2,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 163262,
+  "setup_s": 0.74771501000032,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "cristaux_detail",
+      "plan_pose": [
+        -1.38,
+        1.67,
+        -2.61,
+        -2.92,
+        1.34,
+        -1.81,
+        39,
+        0
+      ],
+      "image": "e00191-aaa-cristaux_detail.png",
+      "seconds": 33.91476228399915,
+      "sha256": "65a7ccc68b3e990c0621d26f1ec059d3b6b3bd6a9bcd112970289647bc97d93b",
+      "bytes": 458676
+    },
+    {
+      "name": "coquille_detail",
+      "plan_pose": [
+        -1.38,
+        1.67,
+        -2.61,
+        -2.93,
+        1.2,
+        -3.41,
+        38,
+        0
+      ],
+      "image": "e00191-aaa-coquille_detail.png",
+      "seconds": 33.174980778001554,
+      "sha256": "66d6520f076540c6f4c167cf0ecbd5c9ec119242c51fc363e21f17617812a1b4",
+      "bytes": 464882
+    },
+    {
+      "name": "empreinte_detail",
+      "plan_pose": [
+        1.48,
+        1.67,
+        -2.87,
+        2.93,
+        1.16,
+        -2.19,
+        38,
+        0
+      ],
+      "image": "e00191-aaa-empreinte_detail.png",
+      "seconds": 30.86102381100136,
+      "sha256": "845937c61aa3fe121873b5e1099cf1ee03d05a399ba938eb4eef7c6c5d618516",
+      "bytes": 443120
+    },
+    {
+      "name": "repas",
+      "plan_pose": [
+        2.83,
+        5.854312019,
+        -1.57,
+        2.83,
+        5.174312019,
+        -3.18,
+        63,
+        1
+      ],
+      "image": "e00191-aaa-repas.png",
+      "seconds": 31.412420258000566,
+      "sha256": "be3165185122b0a995840b5fd857b298ef60d0f2b2e5f10043e109975b7de81f",
+      "bytes": 482889
+    }
+  ]
+}

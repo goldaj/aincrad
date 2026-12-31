@@ -1,0 +1,17 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00198-v6",
+      "id": 100198,
+      "commit": "d01ea84adb1392be08501e899c5384852d3918ff",
+      "glb": "e00198-v6/e00198.glb",
+      "plan": "e00198-v6/e00198.json",
+      "glb_sha256": "fa0de382f386bb55376bd4887ed91b3cbc2ed6325ab8f1b3bdda98983db5a613",
+      "plan_sha256": "f7a28b8a6f1acf6887b1ac164f283ac53f240dc3543a95e12c64c8eea99febf7",
+      "views": {
+        "detail-lettres": "detail-lettres"
+      }
+    }
+  ]
+}

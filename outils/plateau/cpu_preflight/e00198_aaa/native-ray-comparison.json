@@ -1,0 +1,29 @@
+{
+  "ray_count": 375,
+  "same_first_mesh": 375,
+  "same_mesh_and_distance_under_tolerance": 374,
+  "tolerance_m": 0.001,
+  "max_in_tolerance_error_m": 0.0005884170532217681,
+  "differences": [
+    {
+      "view": "detail-tisons",
+      "native": {
+        "distance_m": 1.70316433906555,
+        "mesh": "FoyerCoupleChaudron_0__0",
+        "sample": [
+          0.0,
+          0.8
+        ]
+      },
+      "proxy": {
+        "sample": [
+          0.0,
+          0.8
+        ],
+        "distance_m": 1.8284815549850464,
+        "mesh": "FoyerCoupleChaudron_0__0"
+      },
+      "distance_error_m": 0.1253172159194964
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00198-aaa",
+      "id": 100198,
+      "commit": "4407f39e724619c28aade7eeed0f23289a78cf34",
+      "glb": "e00198-aaa/e00198.glb",
+      "plan": "e00198-aaa/e00198.json",
+      "glb_sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5",
+      "plan_sha256": "f7a28b8a6f1acf6887b1ac164f283ac53f240dc3543a95e12c64c8eea99febf7",
+      "views": {
+        "arrival": "arrival",
+        "foyer": "foyer",
+        "detail-chaudron": "detail-chaudron",
+        "detail-tisons": "detail-tisons",
+        "detail-cuisine": "detail-cuisine",
+        "detail-repas": "detail-repas",
+        "detail-vaisselle": "detail-vaisselle",
+        "detail-patere": "detail-patere",
+        "detail-retour": "detail-retour",
+        "chambre": "chambre",
+        "detail-lit": "detail-lit",
+        "detail-chevet": "detail-chevet",
+        "detail-lettres": "detail-lettres",
+        "detail-linge": "detail-linge",
+        "galerie": "galerie"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "tag": "e00198-v6",
+  "plan_id": 100198,
+  "plan_sha256": "f7a28b8a6f1acf6887b1ac164f283ac53f240dc3543a95e12c64c8eea99febf7",
+  "glb_sha256": "fa0de382f386bb55376bd4887ed91b3cbc2ed6325ab8f1b3bdda98983db5a613",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 28,
+  "visible_lots": 27,
+  "collider_lots_hidden": 1,
+  "visible_instances": 46,
+  "series_transform_verified": 46,
+  "max_native_transform_error_m": 4.76837158203125e-07,
+  "visible_triangles_instanced": 107873,
+  "setup_s": 0.6351405229997908,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "detail-lettres",
+      "plan_pose": [
+        3.6,
+        6.0660779499999995,
+        -2.55,
+        4.82,
+        5.25607795,
+        -2.55,
+        46,
+        0
+      ],
+      "image": "e00198-v6-detail-lettres.png",
+      "seconds": 14.147177597000336,
+      "sha256": "a76e0b4493a56bc282b36ee89762726ff89212be2fb9780dc8e29fc2cedb078e",
+      "bytes": 455066
+    }
+  ]
+}

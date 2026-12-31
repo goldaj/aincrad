@@ -1,0 +1,14 @@
+{
+  "glb_sha256": "b3b0fee79558f34738f3683060462cb74ed2f8f1e09fdd0c82b17da93d1d2bc5",
+  "recipe_sha256": "20a0225432ae8ba6ef487977fdb4682612e63ba7ab915f075a088d3dc39d72a2",
+  "lot": "EcritoireLettresDeuxVeillees_0",
+  "plane_y_m": 5.19608,
+  "legs_top_triangles": 24,
+  "tabletop_triangles": 6,
+  "positive_overlap_pairs": 40,
+  "total_overlap_area_m2": 0.07299202404783145,
+  "max_pair_overlap_m2": 0.006834958778732414,
+  "color_zero_black_count": 0,
+  "diagnosis": "coplanar distinct colors leg tops and desk top, visible black octagons",
+  "status": "candidate correction pending"
+}
