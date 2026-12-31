@@ -8,6 +8,8 @@ const Fenetres:=preload("res://plateau/fenetres_001.gd")
 const MATIERE := preload("res://plateau/interieurs_001.gdshader")
 const Adresses := preload("res://plateau/adresses_interieurs_001.gd")
 var adresses:=Adresses.new()
+const Paquets:=preload("res://plateau/paquets_interieurs_001.gd")
+var paquets:=Paquets.new()
 var complements:Dictionary={}
 var derniere_cle:=""
 var dernier_plan:Dictionary={}
@@ -128,6 +130,17 @@ func installer(index:Dictionary,ajouts:Dictionary={}) -> void:
 			numeros[numero]=cle
 			acces[numero]=lien
 			adresses.ajouter(numero,Vector2(lien.seuil[0],lien.seuil[1]),false)
+
+func configurer_paquets() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--paquets-interieurs="):
+			paquets.configurer(a.trim_prefix("--paquets-interieurs="),lieux)
+			return
+
+func preparer_entree(id:int) -> bool:
+	if not paquets.actif or not numeros.has(id) or not complements.has(numeros[id]): return true
+	var cle:String=numeros[id]
+	return paquets.preparer(cle,plan_du_lieu(cle))
 
 func plan_du_lieu(cle:String) -> Dictionary:
 	if not lieux.has(cle): return {}
@@ -422,6 +435,9 @@ func entrer(p:Node3D,id:int) -> void:
 		return
 	var cle:String=numeros[id]
 	var d:=plan_pour(id)
+	if not preparer_entree(id):
+		p.jeu.interface.hud.avis("Intérieur indisponible : "+paquets.erreur)
+		return
 	if d.is_empty() or not charger_lieu(p,cle,d):
 		p.dossier="res://art/passages/"
 		p.jeu.interface.hud.avis("Intérieur indisponible    ·    Vérifie les fichiers du jeu")

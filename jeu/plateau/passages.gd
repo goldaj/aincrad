@@ -163,6 +163,7 @@ func installer(app:Node3D) -> void:
 	dossier="res://art/passages/"
 	name="Passages"
 	interieurs.installer(monde._json("interieurs_001"),Interieurs001.Adresses.lire_index())
+	interieurs.configurer_paquets()
 
 func actif() -> bool:
 	return not site.is_empty()
@@ -287,6 +288,9 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
+		if interieurs.numeros.has(bascule) and not actif() and not interieurs.preparer_entree(bascule):
+			jeu.interface.hud.avis("Intérieur indisponible : "+interieurs.paquets.erreur)
+			bascule=-1
 		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,FORTERESSE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_004()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if bascule==Galerie.CACHE:

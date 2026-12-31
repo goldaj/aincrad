@@ -221,7 +221,13 @@ func _lancer() -> void:
 		if not controle(p.interieurs.lieux.has(cle),"absent du catalogue"): continue
 		var d:Dictionary=p.interieurs.plan_du_lieu(cle)
 		if not controle(not d.is_empty(),"plan complet "+cle): continue
+		if args.has("--paquets-interieurs"):
+			controle(not ResourceLoader.exists("res://art/interieurs_001/"+cle+".glb"),"banque optionnelle absente avant la marche")
+			print("PAQUET_ETAT avant ",OS.get_static_memory_usage())
 		await etudier(cle,d)
+		if args.has("--paquets-interieurs") and not args.has("--paquet-invalide"):
+			controle(p.interieurs.paquets.montes.get(cle,false) and p.banques.is_empty() and not p.actif(),"paquet réellement monté, salle et banques libérées")
+			print("PAQUET_ETAT après ",OS.get_static_memory_usage())
 		if not p.actif(): await autres_portes(d)
 		print("Seuil ",cle," · ",n," contrôles cumulés, ",echecs," écarts, ",snappedf(j.distance,.01)," m à pied")
 	jeu.commande_test=Vector3.ZERO
@@ -526,6 +532,15 @@ func etudier(cle:String,d:Dictionary) -> void:
 	p.demander()
 	controle(p.bascule<0,"dos à la porte")
 	face(direction)
+	if args.has("--paquet-invalide"):
+		var position:Vector3=j.position
+		controle(p.trouver()==id and not p._indication(id).is_empty(),"seuil visible malgré paquet absent ou invalide")
+		p.demander()
+		controle(p.bascule<0 and not p.actif() and p.fondu<=0.,"aucun fondu ni entrée si paquet invalide")
+		controle(j.position.distance_to(position)<.001 and p.banques.is_empty() and jeu.village.visible and jeu.village.is_processing(),"rue et joueur conservés")
+		controle(String(args["--paquet-invalide"]) in p.interieurs.paquets.erreur and not p.interieurs.paquets.montes.has(cle),"raison du refus vérifiée avant tout montage")
+		print("PAQUET_REFUS ",p.interieurs.paquets.erreur)
+		return
 	if not await franchir(id,true): return
 	controle(p.entree==id and p.site==cle and p.niveau==0,"identité de la pièce")
 	controle(not jeu.village.visible and not jeu.village.is_processing() and j.collision_mask==p.COUCHE,"isolation du secteur")
