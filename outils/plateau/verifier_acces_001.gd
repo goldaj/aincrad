@@ -371,7 +371,9 @@ func photos(cle:String,d:Dictionary) -> void:
 		controle(absf(j.mobile.fov-pose[6])<.001 and (-j.mobile.global_basis.z).dot(point.direction_to(visee))>.99999,"visée "+nom)
 		if images:
 			m.hide()
-			await capture(nom)
+			# Conserver aussi la preuve de parcours si une vue de recette partage son nom.
+			var nom_capture:String="vue-"+nom if nom in ["facade","arrivee","rue","fin_parcours","sortie_interieure","plan"] else nom
+			await capture(nom_capture)
 			m.show()
 	j.basculer()
 	await attendre(5)

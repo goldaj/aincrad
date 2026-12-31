@@ -130,7 +130,7 @@ class FileQA(unittest.TestCase):
     def test_sans_recu_aucune_validation(self):
         self.assertEqual(qa.bilan_phase(self.out,self.phase)["statut"],"incomplet")
 
-    def test_refus_plan_sans_parcours_ou_nom_reserve(self):
+    def test_refus_plan_sans_parcours_et_prefixe_nom_reserve(self):
         plan={"vues":{"vue":[]},"parcours":[],"id":100003}
         p=self.root/qa.PLANS/"e00003.json";p.parent.mkdir(parents=True);p.write_text(json.dumps(plan))
         idx=self.root/qa.INDEX;idx.write_text("indice")
@@ -138,6 +138,10 @@ class FileQA(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"marche"):
                 qa.verifier_preconditions(self.root,["e00003"])
             plan.update(parcours=[[0,-1]],vues={"fin_parcours":[]});p.write_text(json.dumps(plan))
+            noms=qa.verifier_preconditions(self.root,["e00003"])["e00003"]
+            self.assertIn("fin_parcours",noms)
+            self.assertIn("vue-fin_parcours",noms)
+            plan["vues"]["vue-fin_parcours"]=[];p.write_text(json.dumps(plan))
             with self.assertRaisesRegex(ValueError,"ambigus"):
                 qa.verifier_preconditions(self.root,["e00003"])
 

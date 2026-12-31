@@ -121,11 +121,14 @@ def verifier_preconditions(repo, keys):
         if not plan.get("parcours"):
             raise ValueError(f"{key}: aucune preuve de marche complète prévue")
         vues = plan["vues"]
-        if not isinstance(vues, dict) or set(vues) & CAPTURES or any(
+        if not isinstance(vues, dict) or any(
             not re.fullmatch(r"[A-Za-z0-9_-]+", vue) for vue in vues
         ):
-            raise ValueError(f"{key}: noms de vues ambigus ou non portables")
-        planifie[key] = sorted(CAPTURES | set(vues))
+            raise ValueError(f"{key}: noms de vues non portables")
+        etiquettes = ["vue-" + vue if vue in CAPTURES else vue for vue in vues]
+        if len(set(etiquettes)) != len(etiquettes):
+            raise ValueError(f"{key}: noms de vues ambigus après préfixage")
+        planifie[key] = sorted(CAPTURES | set(etiquettes))
     return planifie
 
 
