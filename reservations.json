@@ -1706,11 +1706,19 @@
           "pin": "39de0d872338da41046dd617e2d84e60d7d03177",
           "reason": "V6 assistance directe, joint 36/36, controle independant A/B favorable; recette native necessaire",
           "utc_ns": 1798737174060646800
+        },
+        {
+          "nonce": "6d70ff24cdb74dcfb9d8757a8ab2e5d7",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "febde1b7e62e6617f07bb187bed3fadde241e318",
+          "reason": "V6 exact main/dot 659/659 58 vues 174.09m et regression E237, 5 checks et SHA GLB/plan verifies",
+          "utc_ns": 1798737927640187100
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "39de0d872338da41046dd617e2d84e60d7d03177",
-      "status": "candidate"
+      "pin": "febde1b7e62e6617f07bb187bed3fadde241e318",
+      "status": "merged"
     },
     "e00246": {
       "history": [
