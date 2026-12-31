@@ -470,11 +470,31 @@
           "pin": "68a631650e118650940edd99e39ef3659b771338",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058502771
+        },
+        {
+          "asset_sha256": "89b82c912e52f19ae3d3748ba1cf858094876f24e59e194a92d165bf72f8f2a0",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "0f491275bfc5944e418fa828acfcf7294f239add3f019f2d73e1f9a2549cae25",
+          "inventory_source_commit": "658d55ed1095351085dd78ee082dc23646cb599d",
+          "inventory_summary_sha256": "ea2ca18beaf91f6f74cc8a338b4959fb0a9ff65ce0180746e28e69ee23e62776",
+          "main_pin": "eefbaf85aefdfae1bf51f6a3eddbd3b9882e9318",
+          "nonce": "3a1a146d0303496ca390a545bee63fbc",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-artisan",
+          "pin": "68a631650e118650940edd99e39ef3659b771338",
+          "plan_sha256": "82b77d66a277887afc96080fc7a0cf33b7f6c8f50e3f605fca378e0599ee9b77",
+          "prior_candidate_pin": "68a631650e118650940edd99e39ef3659b771338",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "cca9fde3c3528d91649495f358cd639150863109",
+          "reason": "Claim explicite coordinateur E33 historique, correction 63 appuis et jonction physique mesur\u00e9e, QA native \u00e0 venir.",
+          "refs_sha256": "30b0c51a0dde4f35f524cc86847e4f3e474e219124709fda947dbcf5d7d6e3ab",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-10-e00033",
+          "utc_ns": 1798744697876465600
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-artisan",
       "pin": "68a631650e118650940edd99e39ef3659b771338",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00035": {
       "history": [
