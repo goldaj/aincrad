@@ -2293,6 +2293,18 @@ Plateau soumis à des pluies ininterrompues dans le récit.
 **Usage proposé** — Tester une ambiance humide sur une variante libre.<br>
 **Limite** — Pas de mesure climatique; ne pas confondre avec la variante glacée d'IF. Aucun asset ni plan copié.
 
+### F221 · Terrasses humides et défilé aquatique
+
+**Libre** · へーちょ · *Aincrad Senki*, chapitre 6, passages spatiaux japonais lus le 31 décembre 2026.<br>
+[Chapitre](https://syosetu.org/novel/414895/7.html)
+
+Après l'arrivée explicite au 63ᵉ, terrain en gradins aux eaux peu profondes, sources et cours sinueux, berges rocheuses lumineuses ; le trajet se resserre entre les parois humides puis comporte une halte près d'un bassin de cascade.
+
+**Usage proposé** — Étudier cette succession de zones ouvertes et resserrées comme ambiance de dégel, sans modifier la création 2D existante.<br>
+**Limite** — Lignes 537–553,650–652,914–933,986–990. Fiction de lecteur avec assistance IA signalée par auteur. Aucun cap, mesure, raccord à la forêt de glace IF, climat permanent ou implantation canonique ; lien seul, droits non établis.
+
+**Contrôle** — [fiche 063](../../etages/063.md) · [IF63V](https://www.4gamer.net/games/396/G039655/20230118061/).
+
 [Retour aux étages](#accès-par-étage)
 
 ## Étage 064

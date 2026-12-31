@@ -725,3 +725,5 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 **IC1S1/IC1S5/IC1S6** — [guides de quête 2021–22](integral-factor-plans.md#les-anciennes-cartes-du-1ᵉʳ--trajets-et-entrée-dhorunka), 16 captures ciblées réellement vues, feuilles antérieures aux fusions ; accès fonctionnel Horunka depuis Tolbana, pas itinéraire vers le village. **2401 sources / 2217 URL**, aucune note ou feuille nouvelle.
 
 **IC1S3/IC1S4** — [Guides de quête 2021–22](integral-factor-plans.md#deux-itinéraires-dinitiation-et-un-étal-extérieur-au-1ᵉʳ), six captures examinées ; étal devant mur de pierre, ancienne prairie et voie boisée à garde-corps. **2403 sources / 2219 URL**, aucune feuille IFM1 nouvelle.
+
+**FHECH63WATER** — [Aincrad Senki chapitre 6](https://syosetu.org/novel/414895/7.html), passages spatiaux japonais lus ; [F221](../cartes/lecteurs.md#f221--terrasses-humides-et-défilé-aquatique), zones humides et défilé en variante uniquement. **2404 sources /2220 URL ;219 propositions dont190 admissibles.** Aucun choix adopté.
