@@ -4,7 +4,7 @@ Rejouer Blender -- <racine sortie>.
 """
 import json,sys,os
 from pathlib import Path
-from math import sin,cos,pi,tau
+from math import sin,cos,pi,tau,asin
 from types import SimpleNamespace
 ICI=Path(__file__).resolve().parent
 sys.path.insert(0,str(ICI))
@@ -31,7 +31,7 @@ def animal(m,style=0):
         for s in (-1,1):
             m.face([(s*.11,.36,.15),(s*.071,.49,.11),(s*.028,.37,.11)],"986342",BOIS)
             m.boule((s*.083,.326,.237),(.018,.016,.018),FONCE,BOIS,9,5)
-            m.fut((s*.068,.06,.10),(s*.070,.15,.11),.033,.036,"bc8050",BOIS,10)
+            m.fut((s*.068,.035,.10),(s*.070,.15,.11),.033,.036,"bc8050",BOIS,10) # patte ancrée au socle haut .032
         m.courbe([(0,.16,-.16),(.03,.24,-.26),(.14,.28,-.35),(.20,.32,-.33)],.065,"bc8050",BOIS,8)
         m.boule((.20,.32,-.33),(.061,.047,.07),CREME,BOIS,10,5)
     elif style%3==1:
@@ -128,7 +128,7 @@ def theatre(m):
 def rocking_horse(m):
     # Cheval à bascule sculpté, courbes réelles des patins et montants.
     for s in (-1,1):
-        pts=[(-1.04+2.08*k/30,.045+.24*((k-15)/15)**2,s*.40) for k in range(31)]
+        pts=[(-1.04+2.08*k/30,.1065+.24*((k-15)/15)**2,s*.40) for k in range(31)]
         m.courbe(pts,.075,NOIX,BOIS,10)
         for x in (-.60,.60):m.poutre((x,.14,s*.40),(x*.72,.60,s*.27),.083,PIN,BOIS)
     for x in (-.55,.55):m.poutre((x,.16,-.40),(x,.16,.40),.09,NOIX,BOIS)
@@ -146,6 +146,7 @@ def rocking_horse(m):
     m.poutre((.72,1.16,-.30),(.72,1.16,.30),.037,NOIX,BOIS)
 def charrette(m):
     # Jouet à quatre roues, attelage et marchandises en miniature.
+    debut=len(m.sommets)
     m.taille_douce((0,.26,0),(1.16,.17,.61),NOIX,BOIS,coupe=.034)
     for s in (-1,1):
         for x in (-.43,.43):
@@ -158,6 +159,14 @@ def charrette(m):
     m.poutre((1.17,.23,-.16),(1.17,.23,.16),.046,NOIX,BOIS)
     for j in range(3):
         x=-.35+j*.34;m.taille_douce((x,.44,0),(.29,.25,.40),TEINTES[j],BOIS,coupe=.018)
+    # Le tapis .0315m supporte les roues +Z, le plancher y=0 les roues -Z.
+    # Inclinaison rigide autour de X et translation verticale (4 contacts exacts).
+    angle=asin(.0315/.740);cc,ss=cos(angle),sin(angle)
+    delta=-.020*cc+.405*ss
+    for i in range(debut,len(m.sommets)):
+        x,y,z=m.sommets[i];m.sommets[i]=(x,y*cc+z*ss,z*cc-y*ss+delta)
+    for i,ns in list(m.normales.items()):
+        if i>=debut:m.normales[i]=[(x,y*cc+z*ss,z*cc-y*ss)for x,y,z in ns]
 def plateau_blocs(m):
     # Îlot de jeux en forme de plateau plat ; tours, cubes, pont et formes géométriques.
     for x in (-1.00,1.00):
@@ -185,8 +194,8 @@ def etagere_figures(m):
     for y in (.22,.96,1.70,2.60):m.taille_douce((0,y,0),(3.0,.10,.70),NOIX,BOIS,coupe=.027)
     for k in range(5):
         x=-1.15+k*.58
-        with m.repere(x,.29,.02,.15*(k-2)):animal(m,k%3)
-        with m.repere(x,1.02,.04,.07*(k-2)):animal(m,(k+1)%3)
+        with m.repere(x,.27,.02,.15*(k-2)):animal(m,k%3)
+        with m.repere(x,1.01,.04,.07*(k-2)):animal(m,(k+1)%3)
     for k in range(4):
         x=-1.08+k*.72
         m.taille_douce((x,1.82,.02),(.53,.19,.50),TEINTES[k],BOIS,coupe=.026)
@@ -200,7 +209,7 @@ def rayonnage_poupees(m):
     m.bloc((0,1.48,-.30),(2.54,2.40,.06),BLEU,BOIS)
     for y in (.22,1.43,2.68):
         m.taille_douce((0,y,0),(2.69,.105,.72),NOIX,BOIS,coupe=.023)
-    for y in (.29,1.50):
+    for y in (.275,1.485):
         for j in range(4):
             x=-.96+j*.64
             with m.repere(x,y,.10,.05*(j-2)):poupette(m,j,False)
@@ -219,8 +228,8 @@ def etabli_peinture(m):
         m.fut((x,1.143+.022*(j%2),z),(x,1.150+.022*(j%2),z),.095,.095,col,ÉMAIL,18)
         cercle(m,(x,1.158+.022*(j%2),z),(1,0,0),(0,0,1),.115,.012,CREME,GRÈS,20)
         m.fut((x,1.15,z),(x+.09,1.40,z+.04),.010,.012,NOIX,BOIS,8)
-    with m.repere(.75,.982,-.17,-.29):animal(m,0)
-    with m.repere(.26,.981,.29,.2):animal(m,1)
+    with m.repere(.75,.975,-.17,-.29):animal(m,0)
+    with m.repere(.26,.975,.29,.2):animal(m,1)
     m.taille_douce((-.65,.985,.30),(.65,.023,.33),CREME,ÉTOFFE,coupe=.018)
     for j in range(5):
         m.boule((-.92+j*.133,1.004,.30+.06*sin(j)),(.05,.013,.046),TEINTES[j],ÉMAIL,10,5)
@@ -233,8 +242,8 @@ def sechoir_jouets(m):
     for y in (.24,.92,1.69):m.taille_douce((0,y,0),(2.70,.10,.73),NOIX,BOIS,coupe=.022)
     for j in range(4):
         x=-1.02+j*.68
-        with m.repere(x,.30,.06,.12*j):animal(m,j%3)
-        with m.repere(x,.98,-.05,-.09*j):animal(m,(j+2)%3)
+        with m.repere(x,.29,.06,.12*j):animal(m,j%3)
+        with m.repere(x,.97,-.05,-.09*j):animal(m,(j+2)%3)
     for j in range(3):
         x=-.80+j*.8;m.taille_douce((x,1.79,0),(.56,.10,.55),TEINTES[j],BOIS,coupe=.017)
 def banc_jouet(m):
@@ -312,6 +321,10 @@ def construire():
         mur(d,0,F,2*B,ht,y=y,baies=baies(2,4,22.611911377,sx),ton=col,lambris=lambris,bois=PIN)
         for signe,j in ((-1,3),(1,1)):
             mur(d,signe*B,(F+R)/2,R-F,ht,y=y,a=signe*pi/2,baies=baies(j,2,8.509792985,sz),ton=col,lambris=lambris,bois=PIN)
+    # Couronne visuelle : ferme les 38mm entre couronnement ancien et toit, 5mm de recouvrement.
+    cap=d.lot("Pans");bot=H+U-.195;top=H+U-.147;mid=(bot+top)/2
+    for zz in (R,F):cap.bloc((0,mid,zz),(2*B,top-bot,.247),"e3d8c3",CHAUX)
+    for xx in (-B,B):cap.bloc((xx,mid,(F+R)/2),(.247,top-bot,R-F),"e3d8c3",CHAUX)
     sol(d,-B,B,F,R,mat=BOIS,teintes=("bda986","c6b28d","c4ae88","bea37f"),module=(1.74,.36),joindre=.008)
     adr=SimpleNamespace(emprise=(B,F,R),front=SimpleNamespace(rez=H),etage=U,nom=d.plan["nom"])
     galerie(d,adr,(-3.90,3.90,-6.27,1.60),teinte=PIN,lames=("c4aa82","b79c77","c7b18b","b4a07e"))
