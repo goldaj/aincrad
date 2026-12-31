@@ -1,0 +1,29 @@
+{
+  "official_asset": "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz",
+  "whole_archive_bytes": 1351038273,
+  "whole_archive_official_sha256": "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78",
+  "whole_archive_hash_verified": false,
+  "members": [
+    {
+      "member": "templates/linux_debug.x86_64",
+      "crc32": "9612a278",
+      "bytes": 76843784,
+      "sha256": "468475c29585905444a5d2e3bd46eddce28e047f0f1609f2f05a873d8e29616a",
+      "compressed_bytes": 29828147
+    },
+    {
+      "member": "templates/linux_release.x86_64",
+      "crc32": "ed7e099e",
+      "bytes": 75827976,
+      "sha256": "b82e14a8372e07ac58abf333459175bbe2c156e2c66258390dcc7adb4900a535",
+      "compressed_bytes": 30271306
+    },
+    {
+      "member": "templates/version.txt",
+      "crc32": "1a690813",
+      "bytes": 11,
+      "sha256": "e176cfdca00931c30c1f60a3958fd0003733c662b59e8d60e551c20c71373d4f",
+      "compressed_bytes": 11
+    }
+  ]
+}
