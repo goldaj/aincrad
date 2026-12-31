@@ -2786,3 +2786,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00025** — [Recette finale](../plateau/essais.md#lutherie-des-harmoniques-e00025--contrôle-final-du-31-décembre-2026) : 618/618, 48 nouvelles vues, 179.76 m à pied et régression E00013 180/180. Revue indépendante favorable.
 
 - **Assistant · E00081** — [Recette finale](../plateau/essais.md#chapellerie-des-trois-saisons-e00081--contrôle-final-du-31-décembre-2026) : 602/602, 46 nouvelles vues, 167.61 m à pied et régression E00025 168/168. Revue indépendante favorable.
+
+- **Assistant · E00120** — [Recette finale](../plateau/essais.md#maison-de-la-guilde-du-méridien-e00120--contrôle-final-du-31-décembre-2026) : 651/651, 44 nouvelles vues, 229.91 m à pied et régression E00081 164/164. Revue indépendante favorable.

@@ -1308,3 +1308,7 @@ Adresse originale 100025, intérieur non canonique, carte indépendante, accès 
 ### Chapellerie des trois saisons (E00081) — 31 décembre 2026
 
 Adresse originale 100081, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00081.md) et [recette finale](essais.md#chapellerie-des-trois-saisons-e00081--contrôle-final-du-31-décembre-2026).
+
+### Maison de la guilde du méridien (E00120) — 31 décembre 2026
+
+Adresse originale 100120, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00120.md) et [recette finale](essais.md#maison-de-la-guilde-du-méridien-e00120--contrôle-final-du-31-décembre-2026).
