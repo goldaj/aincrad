@@ -30,13 +30,18 @@ def eau_ronde(m,y,r):
     m.fut((0,y-.012,0),(0,y,0),r,r,AQUA,ÉMAIL,28)
     # Muted concentric ripples in stone-green ceramic color; fixed decorative water.
     for i,rr in enumerate((r*.28,r*.55,r*.78)):
-        m.couronne(0,y+.004,0,rr,.007,("9bbab6","8eb1ab","a1bdb5")[i],ÉMAIL,30)
+        # Couronne réellement annulaire : la primitive historique bouchait les disques.
+        # Relief mince engagé de 1 mm dans l'eau, sans surfaces coplanaires entre anneaux.
+        tour(m,(0,0,0),[(y-.001,rr),(y+.0075,rr),(y+.0075,rr-.009),(y-.001,rr-.009),(y-.001,rr)],
+             ("9bbab6","8eb1ab","a1bdb5")[i],ÉMAIL,30,boucher=False)
 
 def bain(m,mode):
     if mode==0:
         # Cylindrical stone soaking bowl with true inner wall and rounded lip.
         tour(m,(0,0,0),[(0,.64),(.08,.72),(.65,.89),(.80,.92),(.89,.88),(.91,.80),(.85,.72),(.19,.62)],PIERRE,GRÈS,32,boucher=False,nuance=.035)
-        m.couronne(0,.82,0,.865,.045,CRAIE,GRÈS,32)
+        # Lèvre annulaire ouverte, contour/hauteur historiques conservés.
+        tour(m,(0,0,0),[(.7975,.855),(.805,.865),(.835,.865),(.8425,.855),(.8425,.725),
+             (.835,.715),(.805,.715),(.7975,.725),(.7975,.855)],CRAIE,GRÈS,32,boucher=False)
         eau_ronde(m,.715,.755)
         for i in range(10):
             a=tau*i/10
@@ -46,9 +51,25 @@ def bain(m,mode):
         m.taille_douce((0,.12,0),(1.88,.24,1.56),PIERRE,GRÈS,coupe=.07)
         for x in (-.83,.83):m.taille_douce((x,.47,0),(.23,.72,1.55),PIERRE,GRÈS,coupe=.045)
         for z in (-.66,.66):m.taille_douce((0,.47,z),(1.67,.72,.24),PIERRE,GRÈS,coupe=.045)
-        for x in (-.85,.85):m.taille_douce((x,.87,0),(.31,.14,1.62),CRAIE,GRÈS,coupe=.045)
-        for z in (-.69,.69):m.taille_douce((0,.87,z),(1.73,.14,.29),CRAIE,GRÈS,coupe=.045)
-        m.taille_douce((0,.69,0),(1.42,.022,1.07),AQUA,ÉMAIL,coupe=.035)
+        # Rebord continu en couronne octogonale biseautée, aucun chevauchement aux coins.
+        def contour(x,z,cx,cz,y):
+            return [(x-cx,y,z),(-x+cx,y,z),(-x,y,z-cz),(-x,y,-z+cz),
+                    (-x+cx,y,-z),(x-cx,y,-z),(x,y,-z+cz),(x,y,z-cz)]
+        ext=[contour(.97,.80,.125,.025,.80),contour(1.005,.835,.14,.025,.835),
+             contour(1.005,.835,.14,.025,.905),contour(.97,.80,.125,.025,.94)]
+        intr=[contour(.725,.575,.025,.025,.80),contour(.695,.545,.025,.025,.835),
+              contour(.695,.545,.025,.025,.905),contour(.725,.575,.025,.025,.94)]
+        for k in range(3):
+            for i in range(8):
+                j=(i+1)%8
+                m.face([ext[k][i],ext[k+1][i],ext[k+1][j],ext[k][j]],CRAIE,GRÈS)
+                m.face([intr[k][j],intr[k+1][j],intr[k+1][i],intr[k][i]],CRAIE,GRÈS)
+        for i in range(8):
+            j=(i+1)%8
+            m.face([ext[3][i],intr[3][i],intr[3][j],ext[3][j]],CRAIE,GRÈS)
+            m.face([ext[0][j],intr[0][j],intr[0][i],ext[0][i]],CRAIE,GRÈS)
+        # Eau bord à bord, engagement d'environ 7 mm dans le mur intérieur.
+        m.taille_douce((0,.69,0),(1.444,.022,1.094),AQUA,ÉMAIL,coupe=.035)
         for i in range(3):m.courbe([(-.48,.706,-.25+i*.23),(-.12,.707,-.27+i*.23),(.22,.706,-.24+i*.23),(.45,.706,-.25+i*.23)],.007,"9fbdb6",ÉMAIL,6)
         for u in (-.55,0,.55):losange(m,u,.49,.79,.095,.135,NOIR,GRÈS,.022)
 
@@ -74,11 +95,13 @@ def lavabo(m,mode):
     tour(m,(0,.15,0),[(0,.24),(.48,.20),(.60,.34)],PIERRE,GRÈS,20,boucher=True,nuance=.025)
     tour(m,(0,.72,0),[(0,.28),(.10,.48),(.18,.50),(.20,.43),(.05,.27)],CRAIE,GRÈS,24,boucher=False,nuance=.02)
     eau_ronde(m,.805,.385)
-    with m.repere(.28,.92,-.13):verseuse(m,mode)
+    # Plateau de rinçage sur les deux lèvres opposées : assise de la verseuse.
+    m.taille_douce((0,.933,-.13),(.96,.030,.24),PIN,BOIS,coupe=.008)
+    with m.repere(.28,.947,-.13):verseuse(m,mode)
 
 def banc_lattes(m,mode):
     for x in (-.65,.65):
-        for z in (-.22,.22):m.poutre((x,.015,z),(x,.49,z),.12,BOIS_D,BOIS)
+        for z in (-.22,.22):m.poutre((x,-.001,z),(x,.49,z),.12,BOIS_D,BOIS)
     for j in range(5):m.taille_douce((0,.53,(j-2)*.10),(1.48,.105,.085),PIN,BOIS,coupe=.025)
     for x in (-.46,.46):m.taille_douce((x,.618,0),(.32,.08,.42),(CRAIE,LIN)[mode%2],ÉTOFFE,coupe=.026)
 
@@ -88,10 +111,10 @@ def casiers(m,mode):
     for x in (-.73,.73):m.taille_douce((x,1.04,0),(.12,2.08,.61),BOIS_D,BOIS,coupe=.025)
     for y in (.16,.65,1.65,2.03):m.taille_douce((0,y,0),(1.57,.09,.63),PIN,BOIS,coupe=.025)
     for i in range(3):
-        x=(i-1)*.43;m.courbe([(x,1.43,-.15),(x,1.43,.04),(x,1.49,.10)],.026,OCRE,BOIS,6)
+        x=(i-1)*.43;m.courbe([(x,1.43,-.235),(x,1.43,.04),(x,1.49,.10)],.026,OCRE,BOIS,6)
         for j in range(3):m.taille_douce((x,.225+j*.075,0),(.34-j*.015,.075,.43-j*.03),(LIN,CRAIE,AQUA)[(i+j)%3],ÉTOFFE,coupe=.027)
         if i!=1:
-            with m.repere(x,.698,.03):verseuse(m,i)
+            with m.repere(x,.694,.03):verseuse(m,i)
 
 def plaque(m,mode):
     # Mosaic pattern echoes waves instead of textual signage.
@@ -106,7 +129,7 @@ def plaque(m,mode):
 def repas(m,mode):
     for x in (-.21,.21):
         with m.repere(x,0,0):tour(m,(0,0,0),[(0,.095),(.03,.13),(.13,.15),(.14,.125),(.035,.06)],CRAIE,ÉMAIL,18,boucher=False,nuance=.025)
-    m.taille_douce((0,.03,.20),(.34,.055,.20),LIN,ÉTOFFE,coupe=.028)
+    m.taille_douce((0,.0275,.20),(.34,.055,.20),LIN,ÉTOFFE,coupe=.028)
     with m.repere(0,0,-.20):verseuse(m,2)
 
 def construit():
@@ -159,17 +182,21 @@ def construit():
     serie("BancBains1",banc_lattes,1,1.20,-8.80,0,1.50,.58,.70)
     serie("LavaboBains1",lavabo,1,-1.70,-8.72,0,1.10,.99,1.42)
     # Gardien, logis et repos. Smaller furniture silhouettes for compact shell.
-    meuble(Meuble("lit","montants",1.37,2.04,1.17,70001,LOGIS),-3.75,-1.45,H0,pi/2)
+    nom_lit,_=meuble(Meuble("lit","montants",1.37,2.04,1.17,70001,LOGIS),-3.75,-1.45,H0,pi/2)
+    # Lattes sous le matelas, appui vertical discret sur les rails historiques.
+    lot_lit=d.lots[nom_lit[:-2]]
+    for zlit in (-.78,-.47,-.16,.16,.47,.78):
+        lot_lit.taille_douce((0,.4485,zlit),(1.30,.020,.15),LOGIS.ossature,BOIS,coupe=.004)
     meuble(Meuble("rangement","coffre",1.20,.68,.66,70002,LOGIS),-1.72,-1.15,H0)
     serie("CasiersBains",casiers,0,-4.80,-3.35,H0,1.64,.66,2.08,-pi/2)
     meuble(Meuble("table","pied_central",1.47,1.07,.87,70003,LOGIS),1.25,-1.60,H0)
-    d.serie("RepasBains",(1.25,H0+.876,-1.60),0,repas,0)
+    d.serie("RepasBains",(1.25,H0+.869,-1.60),0,repas,0)
     meuble(Meuble("banc","coffre_siege",1.48,.58,.56,70004,LOGIS),1.25,-2.74,H0)
     meuble(Meuble("rangement","commode",1.51,.64,1.09,70005,LOGIS),4.45,-1.50,H0,pi/2)
     serie("LavaboBains2",lavabo,2,4.27,-8.70,H0,1.10,.99,1.42)
     serie("BancBains1",banc_lattes,1,1.20,-8.80,H0,1.50,.58,.70)
-    for y,x,z,a,k,hy in [(0,-.25,-5.30,0,0,1.30),(0,-5.17,-1.65,-pi/2,1,1.63),(0,5.17,-3.35,pi/2,2,1.64),(0,-2.95,-9.27,0,2,1.60),
-              (H0,-5.17,-1.60,-pi/2,1,1.59),(H0,-5.17,-6.25,-pi/2,2,1.60),(H0,5.17,-3.85,pi/2,1,1.62),(H0,-1.85,-9.27,0,0,1.62)]:
+    for y,x,z,a,k,hy in [(0,-.25,-9.35931,0,0,1.30),(0,-5.262845,-1.65,-pi/2,1,1.63),(0,5.262845,-3.35,pi/2,2,1.64),(0,-2.95,-9.35931,0,2,1.60),
+              (H0,-5.262845,-1.60,-pi/2,1,1.59),(H0,-5.262845,-6.25,-pi/2,2,1.60),(H0,5.262845,-3.85,pi/2,1,1.62),(H0,-1.85,-9.35931,0,0,1.62)]:
         d.serie("PlaqueBains"+str(k),(x,y+hy,z),a,plaque,k)
     t=d.lot("DecorBains","Ornements")
     for j in range(10):
@@ -180,7 +207,7 @@ def construit():
     for y,h,locs in [(0,H0,[(-2.60,-1.70),(2.67,-1.70),(0,-4.15),(4.36,-5.80),(-1.70,-8.72),(4.25,-8.70)]),
               (H0,H,[(-3.75,-1.45),(1.25,-1.60),(4.45,-1.50),(4.27,-8.7),(-1.8,-8.7)])]:
         for x,z in locs:
-            h0=y+h-.66;d.serie("LanterneBainsH" if y else "LanterneBainsB",(x,h0,z),0,lanterne,.38,.46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
+            h0=y+h-.66;d.serie("LanterneBainsH" if y else "LanterneBainsB",(x,h0,z),0,lanterne,.38,.471 if y else .46,teinte="f7e1bf");d.lumiere((x,h0-.239,z),"f7e1bf",5.2,2.4,.16)
     for y in (0,H0):
         for x in (-3.2,3.2):d.lumiere((x,y+2.10,-.62),"e5f0e2",4.0,.95)
     stations=[("Seuil",0,-1.71,0),("Bain rond",-2.6,-3.08,0),("Bain carré",2.67,-3.08,0),("Banc",0,-3.40,0),("Rinçage",4.36,-4.78,0),("Vestiaire",3.80,-7.30,0),("Deuxième rinçage",-1.70,-7.74,0),("Volée",-4.92,-6.40,0),
