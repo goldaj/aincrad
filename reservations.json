@@ -1205,10 +1205,18 @@
           "pin": "6a0ad0f29dddd143b9373d21fdd9ee8dc60358af",
           "reason": "V2.1 correction preventive textile potelets, 281 a zero croisements au dessus du matelas; prevol exact, recette native requise",
           "utc_ns": 1798723615614793200
+        },
+        {
+          "nonce": "b13447cb8d804292b8add809f7673978",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "5ce2254740e010dcfef55564f26fb2f0b5954169",
+          "reason": "V3 ciblage logis et repas suite refus art V2.1; 26 exact meshes, heroes/lits/route exact, preflight native pending",
+          "utc_ns": 1798728990921699300
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "6a0ad0f29dddd143b9373d21fdd9ee8dc60358af",
+      "pin": "5ce2254740e010dcfef55564f26fb2f0b5954169",
       "status": "candidate"
     },
     "e00177": {
