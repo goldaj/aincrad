@@ -1256,6 +1256,20 @@
       "pin": "cbefebc4e35c0dde8ffedf4d2893be7d0e672dd1",
       "status": "known_candidate"
     },
+    "e00188": {
+      "history": [
+        {
+          "nonce": "3094dafdc4ee41c7971c23b0f0732586",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Maison du premier soir: foyer en cours d installation, caisses de transport ouvertes, linge et vaisselle deballes, tapis roule, etagere en montage et table de premiere soiree; fiction domestique sans boutique.",
+          "utc_ns": 1798727414372799800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00189": {
       "history": [
         {
