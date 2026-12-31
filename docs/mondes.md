@@ -113,3 +113,6 @@ La carte de F9 p. 6 indique le voisinage de Rulid et la direction de Zakkaria. C
 **Objets générés et obscurité de la scène finale d'ALO.** T4 §1823–1830 et §1909 : mécanismes de création et de fixation d'objets, sans preuve de support architectural ; §1983–1994 transfert via le système. Les souvenirs de SAO autour de §1886–1896 ne localisent aucun nouveau lieu. [Lecture §1801–2000](sources/retours.md#relecture-séquentielle-du-témoin-t4--18012000).
 
 **SAO 21, comparaison explicite avec le premier SAO.** Au 27 septembre 2026, les étages 48 et 50 du Nouvel Aincrad sont encore au-delà du front 46, bien que techniquement déverrouillés. Les projets de réachat (48) et de réouverture (50) ne sont pas des visites ; le chalet avec porche, escalier et pelouse est explicitement celui d'ALO. Le niveau 80 du Central Cathedral appartient à Underworld. [Contrôle Sony](sources/retours.md#contre-lecture-de-sao-21-dans-laperçu-sony--31-décembre-2026).
+
+
+**Le douzième niveau hospitalier n'est pas le 012 d'Aincrad.** T4 §2013–2046 relève de la fin de la scène d'ALO ; §2047–2200 de la réalité terrestre. Le numéro d'étage à §2187 désigne un hôpital, et le rapprochement de §2197 deux scènes hospitalières. §2141 ne situe pas précisément l'équipement vendu dans SAO. [Lecture §2001–2200](sources/retours.md#relecture-séquentielle-du-témoin-t4--20012200).

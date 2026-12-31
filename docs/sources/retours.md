@@ -199,3 +199,14 @@ Les 200 éléments non vides suivants ont été effectivement relus le 30 décem
 - **048 et 050, distinction temporelle** : au 27 septembre 2026, disponibilité jusqu'au 50ᵉ mais front au 46ᵉ. Les projets sont d'obtenir à Lindas une boutique équipée d'une roue comme à l'époque de SAO puis de rouvrir le commerce de marchandises d'Agil à Algade. Le rappel appelle explicitement l'ancienne boutique à roue, sans certifier identité des bâtiments, adresse, dimension ou circulation hydraulique. Ces commerces ne sont pas décrits comme déjà ouverts dans ce passage. Le 45ᵉ n'est qu'un lieu d'activité mentionné. Les numéros 80 du Central Cathedral concernent un bâtiment d'Underworld, et non le château.
 
 [022](../../etages/022.md) · [048](../../etages/048.md) · [050](../../etages/050.md) · [Mondes](../mondes.md). La continuation commerciale n'est pas lue ; aucun changement de cote, score, dessin ou média. Les compteurs de témoins locaux restent inchangés.
+
+
+## Relecture séquentielle du témoin T4 — §2001–2200
+
+200 éléments non vides du témoin français transmis, effectivement parcourus dans l'ordre le 31 décembre 2026. La traduction éditée n'est pas attestée.
+
+- §2013–2046 : objet de transfert de données et retour à la cage au crépuscule dans ALfheim. La ligne lumineuse et la disparition de l'obscurité sont liées au changement d'état du système, pas à une ouverture construite du premier Aincrad.
+- §2047–2088 puis §2173–2200 : retour terrestre, trajet vers un hôpital, clôture, parking, hall, ascenseur et couloir du service hospitalier. Le numéro 12 (§2187) relève du bâtiment médical ; il ne désigne pas le 12ᵉ étage du château. Le §2197 rapproche deux expériences hospitalières du monde réel ; il ne décrit pas de liaison spatiale avec SAO.
+- §2139–2141 : souvenir explicite de la vente d'un équipement dans les étages intermédiaires de SAO ; aucun numéro, commerce nommé, voie ni emplacement n'est donné. §2146 évocation générique de donjon, sans site. Aucun nouveau repère topographique exploitable dans ce lot.
+
+[Distinction des mondes](../mondes.md) · [Registre](../lectures.md). **T4 2 200/2 650 ; 13 319 éléments ODT cumulés, 652 pages PDF locales.** Aucun média, cote, tracé, note ou modèle modifié. Suite §2201–2400.
