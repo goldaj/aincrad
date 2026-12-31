@@ -1,0 +1,93 @@
+{
+  "archives": {
+    "0f7315e8b8224ab8af0cedb40a121d368529c59bac283345c27b84875f100d4b": {
+      "bytes": 1191198,
+      "members": {
+        "docs/atelier/001/e09255.md": {
+          "bytes": 3509,
+          "sha256": "0fa11d133496896e4c1d75a6525a0794213da6a474fb75891329d60139959dc8"
+        },
+        "jeu/art/interieurs_001/e09255.glb": {
+          "bytes": 4297800,
+          "sha256": "92f43d9fdf7116efe77dded1142be93127d7d07f67467c97a8ed542892e12a99"
+        },
+        "jeu/monde/interieurs_001_additions/e09255.json": {
+          "bytes": 11153,
+          "sha256": "4b51ca46c0724bc553e6217edf0e9012791672e4cef7546b37912a2b757d6874"
+        },
+        "outils/plateau/batch_shared/atelier-artisan/artisan_v1.py": {
+          "bytes": 40547,
+          "sha256": "626d76ff942883c7c3947b3caf851be80f5ad4e74feff6a1d4d31c5afa5bf120"
+        },
+        "outils/plateau/interieur_e09255.py": {
+          "bytes": 1873,
+          "sha256": "51ac4875c91b4aedfb58e18451eebc95d882abf342c263b3df6fcbdacda9b921"
+        },
+        "outils/plateau/interieurs_001_batch_tronc_v2.py": {
+          "bytes": 3671,
+          "sha256": "783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90"
+        },
+        "proof/e09255-build.json": {
+          "bytes": 461,
+          "sha256": "967b27147c22b9c635c5c86ac1c7f881968eca6157bb09ee59fb443b057676de"
+        },
+        "proof/e09255.json": {
+          "bytes": 2736,
+          "sha256": "6f3e993dcbb1ad0a6c55108b73c95877c67f31add527a99bcd4b66c35efbc028"
+        },
+        "sources/plateau/E09255.blend": {
+          "bytes": 641277,
+          "sha256": "f3c37f47ccdd5d6f60553ca88bb29b3dd1475487630406244459288248a467e9"
+        },
+        "transfer-manifest.json": {
+          "bytes": 2080,
+          "sha256": "07aba969668fb79f5ea09568d60e1e88d8bcac990aabc1914475ff29ffbaf1de"
+        }
+      }
+    }
+  },
+  "owner": "atelier-artisan",
+  "records": {
+    "e09255": {
+      "docs/atelier/001/e09255.md": {
+        "archive_sha256": "0f7315e8b8224ab8af0cedb40a121d368529c59bac283345c27b84875f100d4b",
+        "bytes": 3509,
+        "member": "docs/atelier/001/e09255.md",
+        "sha256": "0fa11d133496896e4c1d75a6525a0794213da6a474fb75891329d60139959dc8"
+      },
+      "jeu/art/interieurs_001/e09255.glb": {
+        "archive_sha256": "0f7315e8b8224ab8af0cedb40a121d368529c59bac283345c27b84875f100d4b",
+        "bytes": 4297800,
+        "member": "jeu/art/interieurs_001/e09255.glb",
+        "sha256": "92f43d9fdf7116efe77dded1142be93127d7d07f67467c97a8ed542892e12a99"
+      },
+      "jeu/monde/interieurs_001_additions/e09255.json": {
+        "archive_sha256": "0f7315e8b8224ab8af0cedb40a121d368529c59bac283345c27b84875f100d4b",
+        "bytes": 11153,
+        "member": "jeu/monde/interieurs_001_additions/e09255.json",
+        "sha256": "4b51ca46c0724bc553e6217edf0e9012791672e4cef7546b37912a2b757d6874"
+      },
+      "outils/plateau/interieur_e09255.py": {
+        "archive_sha256": "0f7315e8b8224ab8af0cedb40a121d368529c59bac283345c27b84875f100d4b",
+        "bytes": 1873,
+        "member": "outils/plateau/interieur_e09255.py",
+        "sha256": "51ac4875c91b4aedfb58e18451eebc95d882abf342c263b3df6fcbdacda9b921"
+      },
+      "sources/plateau/E09255.blend": {
+        "archive_sha256": "0f7315e8b8224ab8af0cedb40a121d368529c59bac283345c27b84875f100d4b",
+        "bytes": 641277,
+        "member": "sources/plateau/E09255.blend",
+        "sha256": "f3c37f47ccdd5d6f60553ca88bb29b3dd1475487630406244459288248a467e9"
+      }
+    }
+  },
+  "reservation_pin": "f7b2ea1a92a6c2198cf26d06f3ef513e9ac107c3",
+  "reservation_sha256": "c5dc68b6e8ea7025954cdfb408a8e78d958978dc8ff685dbea7cac798c21ca2f",
+  "schema": "aincrad.authored-stock/2",
+  "shared_sources": {
+    "outils/plateau/batch_shared/atelier-artisan/artisan_v1.py": "626d76ff942883c7c3947b3caf851be80f5ad4e74feff6a1d4d31c5afa5bf120",
+    "outils/plateau/interieurs_001_batch_tronc.py": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded",
+    "outils/plateau/interieurs_001_batch_tronc_v2.py": "783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90"
+  },
+  "toolkit_pin": "817e076633d78a16231f258a8daaad2108c82e45"
+}

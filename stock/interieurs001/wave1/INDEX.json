@@ -1,0 +1,207 @@
+{
+  "art_qa": false,
+  "authored_archived": 118,
+  "historical_reservation_pin": "f7b2ea1a92a6c2198cf26d06f3ef513e9ac107c3",
+  "native_qa": false,
+  "owners": {
+    "architecture-interieurs": {
+      "chunks": [
+        {
+          "archive_count": 4,
+          "full_members": 167,
+          "label": "architecture",
+          "manifest_sha256": "1c78dd08f33e25fd2e2db822847a5db6641ea02508113f4e2707905990bbbf6e",
+          "receipt_sha256": "d1164e00ed8a6203897ba542f2c59a38c4b61b8329fcf13fd366ea2cfd1a627a",
+          "selected_artifacts": 150
+        }
+      ],
+      "hold": [],
+      "keys": [
+        "e00263",
+        "e00394",
+        "e00591",
+        "e00779",
+        "e00934",
+        "e01094",
+        "e01534",
+        "e01921",
+        "e02093",
+        "e02123",
+        "e02518",
+        "e02542",
+        "e02805",
+        "e02866",
+        "e03038",
+        "e03097",
+        "e03128",
+        "e03182",
+        "e03195",
+        "e03383",
+        "e03612",
+        "e03644",
+        "e03704",
+        "e03739",
+        "e03784",
+        "e03787",
+        "e04399",
+        "e04681",
+        "e04765",
+        "e04798"
+      ],
+      "reserved_count": 30
+    },
+    "atelier-artisan": {
+      "chunks": [
+        {
+          "archive_count": 3,
+          "full_members": 209,
+          "label": "artisan",
+          "manifest_sha256": "ac66d5c950124ad1b1461ca5f3a17767e30e6110e2add4aead8b82d86352a830",
+          "receipt_sha256": "39d07198e5d73cd70c814ee96c319509db370aea9d5a9a95d36f1f6828f98a24",
+          "selected_artifacts": 145
+        },
+        {
+          "archive_count": 1,
+          "full_members": 10,
+          "label": "artisan-repair",
+          "manifest_sha256": "d3cdf76977e2e264d8986da9a90e27df79663db22b167795010f25029054012e",
+          "receipt_sha256": "68477d897ec9b2b3e8cb8208c04dd62a0ef12f8ef72beed3416ed2f1f18c6ce0",
+          "selected_artifacts": 5
+        }
+      ],
+      "hold": [],
+      "keys": [
+        "e05131",
+        "e05268",
+        "e05589",
+        "e05630",
+        "e05646",
+        "e05688",
+        "e05820",
+        "e06005",
+        "e06096",
+        "e06097",
+        "e06126",
+        "e06253",
+        "e07053",
+        "e07546",
+        "e07633",
+        "e07754",
+        "e07957",
+        "e08233",
+        "e08289",
+        "e08300",
+        "e08429",
+        "e08454",
+        "e08562",
+        "e08620",
+        "e09255",
+        "e09311",
+        "e09378",
+        "e09421",
+        "e09528",
+        "e09916"
+      ],
+      "reserved_count": 30
+    },
+    "atelier-potions": {
+      "chunks": [
+        {
+          "archive_count": 3,
+          "full_members": 153,
+          "label": "commerce",
+          "manifest_sha256": "137aa7a39b7b4189c259f5eb34806930362463c5fdc2eb924a5b3238fff89002",
+          "receipt_sha256": "349d9f22f80c356f148e5b25c67916f0e65e54827c0c125d4edd140ede784cb1",
+          "selected_artifacts": 150
+        }
+      ],
+      "hold": [],
+      "keys": [
+        "e10077",
+        "e10157",
+        "e10360",
+        "e10504",
+        "e10711",
+        "e10805",
+        "e10831",
+        "e10879",
+        "e11401",
+        "e11476",
+        "e11619",
+        "e11653",
+        "e11767",
+        "e11855",
+        "e12203",
+        "e12364",
+        "e12368",
+        "e12501",
+        "e12710",
+        "e12862",
+        "e13061",
+        "e13107",
+        "e13606",
+        "e13928",
+        "e13929",
+        "e13992",
+        "e14150",
+        "e14475",
+        "e14629",
+        "e14861"
+      ],
+      "reserved_count": 30
+    },
+    "maison-residentielle": {
+      "chunks": [
+        {
+          "archive_count": 3,
+          "full_members": 143,
+          "label": "resident",
+          "manifest_sha256": "d7fefbbee1d274f8dd3f5eb80fd100f9cca2b08d8d0a8475105f68fdfe750ccc",
+          "receipt_sha256": "c67aa37b0dc62a4546b1f6fbb5cb08c7d1ba03de8370718a006403aef5612030",
+          "selected_artifacts": 140
+        }
+      ],
+      "hold": [
+        "e16281",
+        "e18863"
+      ],
+      "keys": [
+        "e15031",
+        "e15179",
+        "e15203",
+        "e15392",
+        "e15713",
+        "e15774",
+        "e15824",
+        "e15872",
+        "e15919",
+        "e15965",
+        "e16217",
+        "e16249",
+        "e16476",
+        "e16480",
+        "e16508",
+        "e16650",
+        "e16667",
+        "e17288",
+        "e17422",
+        "e17781",
+        "e17955",
+        "e18306",
+        "e18455",
+        "e18727",
+        "e18731",
+        "e18805",
+        "e22037",
+        "e22122"
+      ],
+      "reserved_count": 30
+    }
+  },
+  "publication_autorisee": false,
+  "reservation_sha256": "c5dc68b6e8ea7025954cdfb408a8e78d958978dc8ff685dbea7cac798c21ca2f",
+  "reserved": 120,
+  "schema": "aincrad.authored-stock-wave-index/1",
+  "source_artifacts": 354,
+  "wave": "wave1"
+}
