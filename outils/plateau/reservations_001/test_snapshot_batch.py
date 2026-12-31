@@ -1,5 +1,5 @@
 """Local synthetic fixtures, no real repo/registry/remote operations."""
-import hashlib,json,pathlib,subprocess,tempfile,time,threading,unittest,zlib
+import hashlib,json,pathlib,stat,subprocess,tempfile,time,threading,unittest,zlib
 from unittest.mock import patch
 from snapshot_exclusions import Git,REF,REG,FRAG,STATIC,snapshot
 from snapshot_batch import BatchTreeGit,ObjectReader
@@ -119,7 +119,12 @@ class Adversarial(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,"closed"):g.reader.get(self.f.base,"commit")
  def test_missing_nested_tree_aborts(self):
   p=self.f.repo;oid=run(p,"rev-parse",self.f.base+":"+FRAG+"/nested")
-  loose=p/".git/objects"/oid[:2]/oid[2:];self.assertTrue(loose.is_file());loose.unlink()
+  self.assertRegex(oid,r"^[0-9a-f]{40}$")
+  object_store=(p/".git/objects").resolve();loose=object_store/oid[:2]/oid[2:]
+  self.assertTrue(loose.is_file() and not loose.is_symlink() and loose.resolve().is_relative_to(object_store))
+  # Git may mark loose objects read-only on Windows. Only this disposable
+  # exact fixture blob is made writable before deliberately removing it.
+  loose.chmod(loose.stat().st_mode | stat.S_IWUSR);loose.unlink()
   with BatchTreeGit(p)as g:
    with self.assertRaises(ValueError):snapshot(g,self.f.inventory,self.f.summary)
  def test_immutable_cache_no_external_return(self):
