@@ -19,16 +19,22 @@ Conditions:
 - ancien pin exact du registre et nouveau tip strict descendant linéaire,
   sans merges ni changements transitoires non contrôlés;
 - déclaration exhaustive des chemins effectivement modifiés, seulement fiche
-  `docs/atelier/interieurs-001-<key>.md`, plan, GLB, recette
+  `docs/atelier/interieurs-001-<key>.md` ou `docs/atelier/001/<key>.md`
+  (convention E28 historique), plan, GLB, recette
   `outils/plateau/interieur_<key>.py`, Blend
   `sources/plateau/<KEY>.blend`; pas de changement de mode, lien, rename,
   ajout/suppression, autre adresse, helper commun; chaque modification doit
-  avoir différence de contenu nette;
+  avoir différence de contenu nette. Une seule fiche régulière doit exister
+  à chacun des trois pins ancien/nouveau/main, même convention aux trois;
+  ambiguïté, disparition ou déplacement refusés;
 - ancien/nouveau identifiant carte exact, plan ou asset effectivement changé;
 - **main doit déjà contenir le candidat révisé et validation officielle exacte**:
   mêmes plan et GLB, hash normalisé du plan, 5 contrôles vrais, tous assets
-  attestés, preuve sous docs non vide. Tous chemins modifiés doivent aussi
-  correspondre à main octet pour octet. Si la publication ajoute une section de validation, le défaut strict refuse.
+  attestés, preuve sous docs non vide. Les cinq fichiers du candidat (GLB, plan, fiche, recette, Blend) doivent
+  exister comme blobs 100644 et correspondre à main octet pour octet,
+  même s’ils n’ont pas changé dans la révision. Hash old/new/main tracés.
+  Tous assets attestés par QA doivent aussi exister au pin révisé et avoir
+  même hash, pas seulement sur main. Si la publication ajoute une section de validation, le défaut strict refuse.
   Le mode opt-in décrit ci-dessous permet uniquement cette section exacte.
 - raison non vide, coordinateur coopératif. Aucun contrôle d'accès séparé;
   gel de pushes si futur APPLY un jour examiné.
@@ -66,6 +72,6 @@ Inclure seulement tous les chemins modifiés exacts constatés. Aucun
   Trace hashes bruts et SHA canonique. Ne jamais utiliser pour une GLB,
   recette, source Blend ou changement sémantique.
 
-Tests: 30 fixtures simulées et 2 tests Git bare local, dont refus du schéma
+Tests: 40 fixtures simulées et 2 tests Git bare local (convention E28 réelle), dont refus du schéma
 par l'APPLY historique existant. Les tests ne portent sur aucun vrai candidat
 et ne constituent pas une validation E28.

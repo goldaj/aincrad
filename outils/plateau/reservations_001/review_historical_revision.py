@@ -9,10 +9,31 @@ from reconcile_known_candidate import canonical,safe_path,PIN,QA_PATH,QA_CHECKS
 P=pathlib.Path
 HASH=re.compile(r"[0-9a-f]{64}")
 
-def legal_paths(key):
+def fiche_candidates(key):
+    return {f"docs/atelier/interieurs-001-{key}.md",f"docs/atelier/001/{key}.md"}
+
+def core_paths(key):
     return {f"{FRAG}/{key}.json",f"jeu/art/interieurs_001/{key}.glb",
-            f"docs/atelier/interieurs-001-{key}.md",f"outils/plateau/interieur_{key}.py",
-            f"sources/plateau/{key.upper()}.blend"}
+            f"outils/plateau/interieur_{key}.py",f"sources/plateau/{key.upper()}.blend"}
+
+def legal_paths(key):
+    return core_paths(key)|fiche_candidates(key)
+
+def regular_blob(g,pin,path,required=True):
+    row=g.run("ls-tree",pin,"--",path).decode().rstrip("\n")
+    if not row and not required:return False
+    if not row.startswith("100644 blob ") or row.split("\t")[-1]!=path or "\n" in row:
+        raise ValueError("nonregular or missing file: "+path+" at "+pin)
+    return True
+
+def exact_fiche(g,key,pins):
+    selected=[]
+    for pin in pins:
+        found=[f for f in sorted(fiche_candidates(key)) if regular_blob(g,pin,f,required=False)]
+        if len(found)!=1:raise ValueError("ambiguous or missing fiche convention at "+pin)
+        selected.append(found[0])
+    if len(set(selected))!=1:raise ValueError("fiche convention changed across snapshots")
+    return selected[0]
 
 def change_set(g,old,new,allowed):
     # Refuse merges, deletion, rename, mode changes, and hidden transient paths.
@@ -28,8 +49,7 @@ def change_set(g,old,new,allowed):
         for status,path in zip(parts[::2],parts[1::2]):
             if status!="M" or path not in allowed:raise ValueError("unexpected revision path/status: "+repr((status,path)))
             for pin in (prev,c):
-                row=g.run("ls-tree",pin,"--",path).decode().rstrip("\n")
-                if not row.startswith("100644 blob ") or row.split("\t")[-1]!=path:raise ValueError("nonregular or changed file mode")
+                regular_blob(g,pin,path)
             touched.add(path)
         prev=c
     # Match explicit declaration exactly, including transient-only changes.
@@ -82,6 +102,11 @@ def propose(g,key,registry,main,old,new,ref,refs_sha,paths,reason,coordinator="c
     if requested-g.objects(requested):raise ValueError("missing exact commits")
     raw=g.file(registry,REG);d=strict_json(raw);v=d.get("entries",{}).get(key)
     if d.get("schema")!="aincrad.reservations/1" or not v or v.get("status")!="known_candidate" or v.get("owner")!="unassigned" or v.get("pin")!=old or not isinstance(v.get("history"),list) or not v["history"]:raise ValueError("not exact historical unassigned candidate")
+    fiche=exact_fiche(g,key,(old,new,main))
+    contract_paths=core_paths(key)|{fiche}
+    if set(paths)-contract_paths:raise ValueError("declared wrong fiche convention")
+    for pin in (old,new,main):
+        for path in sorted(contract_paths):regular_blob(g,pin,path)
     commits,changes=change_set(g,old,new,set(paths))
     plan_path=f"{FRAG}/{key}.json";asset=f"jeu/art/interieurs_001/{key}.glb"
     identity={ "e":100000,"r":200000,"l":300000 }[key[0]]+int(key[1:])
@@ -97,35 +122,33 @@ def propose(g,key,registry,main,old,new,ref,refs_sha,paths,reason,coordinator="c
     if not q or q.get("plan_sha256")!=plan_hash or any(q.get("checks",{}).get(k)is not True for k in QA_CHECKS):raise ValueError("QA record missing, failed, or stale")
     if q.get("assets_sha256",{}).get(asset)!=new_asset:raise ValueError("QA asset mismatch")
     for p,h in q["assets_sha256"].items():
-        if not safe_path(p,"jeu/art/interieurs_001/") or not HASH.fullmatch(h) or sha(g.file(main,p))!=h:raise ValueError("QA asset path/hash mismatch")
+        if not safe_path(p,"jeu/art/interieurs_001/") or not HASH.fullmatch(h) or sha(g.file(main,p))!=h or sha(g.file(new,p))!=h:raise ValueError("QA asset path/hash mismatch")
     proof=q.get("preuve","");proof_path=proof.split("#",1)[0]
     if not safe_path(proof_path,"docs/"):raise ValueError("unsafe proof path")
     proof_raw=g.file(main,proof_path)
     if not proof_raw:raise ValueError("proof absent")
-    # Fiche/source edits are part of revision evidence; main may contain broader
-    # changes but each declared exact candidate file must match new bytes.
-    fiche=f"docs/atelier/interieurs-001-{key}.md";append=None;plan_normalization=None
-    for ch in changes:
-        path=ch["path"]
-        if sha(g.file(main,path))!=ch["after_sha256"]:
+    # Verify all five files, even those unchanged within candidate history.
+    append=None;plan_normalization=None;verified_files=[]
+    for path in sorted(contract_paths):
+        before_bytes,new_bytes,main_bytes=[g.file(pin,path) for pin in (old,new,main)]
+        old_sha,new_sha,main_sha=map(sha,(before_bytes,new_bytes,main_bytes))
+        mode="exact"
+        if main_sha!=new_sha:
             if path==fiche and finalizer_append_sha256 is not None:
-                append=review_finalizer_append(g.file(new,fiche),g.file(main,fiche),fiche,proof,finalizer_append_sha256)
+                append=review_finalizer_append(new_bytes,main_bytes,fiche,proof,finalizer_append_sha256);mode="finalizer-append"
             elif path==plan_path and canonical_main_plan:
-                # The semantic comparison and exact QA-normalized hash were
-                # already checked above with strict duplicate-key parser.
-                plan_normalization={"candidate_raw_sha256":sha(g.file(new,plan_path)),"main_raw_sha256":sha(g.file(main,plan_path)),"canonical_sha256":plan_hash}
+                plan_normalization={"candidate_raw_sha256":new_sha,"main_raw_sha256":main_sha,"canonical_sha256":plan_hash};mode="canonical-plan"
             else:raise ValueError("main revision file differs: "+path)
+        verified_files.append({"path":path,"old_sha256":old_sha,"new_sha256":new_sha,"main_sha256":main_sha,"mode":mode})
     if finalizer_append_sha256 is not None and append is None:
-        # Even if candidate itself did not revise the fiche, require the
-        # exact explicit finalizer addition when this mode is selected.
-        append=review_finalizer_append(g.file(new,fiche),g.file(main,fiche),fiche,proof,finalizer_append_sha256)
+        raise ValueError("finalizer append option unnecessary for unchanged fiche")
     if canonical_main_plan and plan_normalization is None:
         raise ValueError("canonical-main-plan option unnecessary for unchanged raw plan")
     digest2,refs2=g.heads()
     if digest2!=digest or refs2!=refs:raise ValueError("refs drift during review")
     event={"op":"coordinator_review_historical_revision","owner":coordinator,"utc_ns":time.time_ns(),"nonce":uuid.uuid4().hex,"reason":reason,
            "prior_owner":"unassigned","prior_candidate_pin":old,"pin":new,"prior_registry_pin":registry,"main_pin":main,"candidate_ref":ref,"refs_sha256":digest,
-           "commits":commits,"changed_paths":changes,"plan_sha256":plan_hash,"asset_sha256":new_asset,"qa_registry_sha256":sha(qa_raw),"qa_proof":proof,"qa_proof_sha256":sha(proof_raw)}
+           "commits":commits,"changed_paths":changes,"fiche":fiche,"verified_files":verified_files,"plan_sha256":plan_hash,"asset_sha256":new_asset,"qa_registry_sha256":sha(qa_raw),"qa_proof":proof,"qa_proof_sha256":sha(proof_raw)}
     if append is not None:event["finalizer_fiche_append"]=append
     if plan_normalization is not None:event["main_plan_normalization"]=plan_normalization
     proposed=copy.deepcopy(d);proposed["entries"][key]={**v,"owner":"unassigned","status":"known_candidate","pin":new,"history":v["history"]+[event]}
