@@ -343,8 +343,8 @@ def tapis(d,x,z,y,w,l,ton):
 
 def construire(cle=KEY):
     assert cle==KEY
-    d=Maison(ID,NOM,"Maison de la cité, E00021",ANCHOR,NORMAL,ambiance="ferme",recul=2.18)
-    d.plan.update(court="Filets bleus",superpose=True,largeur_entree=1.23,largeur_sortie=1.19,portee=3.10,accueil=2.12,
+    d=Maison(ID,NOM,"Logis des filets bleus, E00021",ANCHOR,NORMAL,ambiance="ferme",recul=2.18)
+    d.plan.update(court="Filets bleus",superpose=True,largeur_entree=1.23,largeur_sortie=1.19,portee=3.10,accueil=2.12,orientation_accueil=-1.374952115374697,
         axe=[[0,0],[0,-2.12],[0,-5.3]],eclairage={"fond":"c0d0cc","ambiant":"e2ebe2","energie":.45,"brume":"c6d6d0","densite":.0024,"lueur":.35})
     architecture(d)
     table_repas(d);cuisiniere(d);table_cuisine(d);atelier_filets(d)
@@ -377,7 +377,7 @@ def construire(cle=KEY):
       ("Atelier",4.05,-3.60,0),("Flotteurs",8.13,-6.2,0),("Départ volée",-2.30,-7.55,0),
       ("Palier",8.37,-7.55,H),("Lecture",4.75,-3.24,H),("Chambre",-5.25,-3.95,H),("Chambre arrière",-5.13,-6.53,H)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
-    vues=[("entree",0,-2.12,0,0,1.35,-5.8,73),("repas",-4.37,-2.44,0,-6.4,1.14,-2.44,73),
+    vues=[("entree",0,-2.12,0,6.2,1.28,-3.35,73),("repas",-4.37,-2.44,0,-6.4,1.14,-2.44,73),
       ("preparation",-3.95,-6.6,0,-5.62,1.3,-6.45,70),("foyer",-7.40,-6.53,0,-8.92,1.65,-6.53,74),
       ("atelier",4.05,-3.60,0,6.20,1.25,-3.35,75),("flotteurs",8.13,-6.2,0,9.63,1.43,-6.23,71),
       ("montee",-2.30,-7.55,0,3.0,2.9,-7.55,73),("palier",8.37,-7.55,H,3.3,H+1.10,-4.65,74),
