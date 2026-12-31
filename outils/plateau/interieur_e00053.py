@@ -153,7 +153,7 @@ def repas(m,mode):
 
 def construit():
     d=Interieur(100053,"Comptoir des dépôts tranquilles","Porte du comptoir des dépôts",SEUIL,DEHORS,ambiance="boutique",recul=2.40)
-    d.plan.update(court="Dépôts",superpose=True,largeur_entree=.75,largeur_sortie=.75,portee=3.5,accueil=1.71,regard=-.02,
+    d.plan.update(court="Dépôts",superpose=True,largeur_entree=.75,largeur_sortie=.75,portee=3.5,accueil=1.71,regard=-0.12,orientation_accueil=-1.3,
         eclairage={"fond":"aeb5bd","ambiant":"e7ded2","energie":.33,"brume":"b2b7bd","densite":.0024,"lueur":.35},
         axe=[[0,0],[0,-1.71],[0,-2.8],[-5.65,-2.8],[-5.65,-7.35]],
         parcours=[[0,-2.8,0],[-5.65,-2.8,0],[-5.65,-7.35,0],[-4.8,-7.35,0],[2.65,-7.35,H0],[3.55,-7.35,H0],
@@ -248,10 +248,10 @@ def construit():
     for y in (0,H0):
         for x in (-4.0,4.0):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.83)
     stations=[("Seuil",0,-1.71,0),("Attente",-3.3,-1.85,0),("Guichet",3.9,-2.63,0),("Casiers",4.35,-8.1,0),("Tri",-1.4,-8.56,0),("Volée",-5.65,-7.35,0),("Palier",3.55,-7.35,H0),("Registre",5.45,-1.28,H0),("Alcôve",-4.58,-2.91,H0),("Repas",-.35,-2.65,H0),("Archive",4.0,-8.35,H0),("Réserve",-4.2,-8.92,H0),("Coffre",-.3,-2.15,H0),("Attente secondaire",-3.3,-3.20,0)]
-    targets=[(.3,1.3,-4.1),(-3.3,.82,-.90),(3.9,1.4,-3.7),(5.5,1.25,-8.1),(-1.4,1.18,-9.45),(-.8,2.2,-7.35),(.90,H0+1.1,-2.65),(3.7,H0+1.13,-1.28),(-4.58,H0+.9,-1.55),(.90,H0+.95,-2.65),(4.75,H0+1.35,-9.5),(-4.70,H0+1.35,-9.83),(-.3,H0+.85,-1.25),(-3.3,1.25,-4.2)]
+    targets=[(3.826516,1.191151,-2.772301),(-3.3,.82,-.90),(3.9,1.4,-3.7),(5.5,1.25,-8.1),(-1.4,1.18,-9.45),(-.8,2.2,-7.35),(.90,H0+1.1,-2.65),(3.7,H0+1.13,-1.28),(-4.58,H0+.9,-1.55),(.90,H0+.95,-2.65),(4.75,H0+1.35,-9.5),(-4.70,H0+1.35,-9.83),(-.3,H0+.85,-1.25),(-3.3,1.25,-4.2)]
     for k,(nom,x,z,y) in enumerate(stations):
         d.repere(nom,x,z,y)
-        d.vue(("arrivee","attente","guichet","casiers","tri","escalier","palier","registre","alcove","repas","archive","reserve","coffre","depot")[k],(x,y+1.67,z),targets[k],70 if k==0 else 64)
+        d.vue(("arrivee","attente","guichet","casiers","tri","escalier","palier","registre","alcove","repas","archive","reserve","coffre","depot")[k],(x,y+1.67,z),targets[k],72 if k==0 else 64)
     return d
 
 def verifier(d):
