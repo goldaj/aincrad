@@ -148,33 +148,109 @@ def beam_equilibre(d,x,z,y,a):
         for u in (-1.55,1.55):
             m.boule((u,.375,.159),(.024,.024,.016),FERNOIR,FER,20,10)
 
+def training_plank(m,x,h,z,w,l,ton,seed):
+    # End-grain reveal, bevel and shallow cross-tread flutes in the solid top.
+    # No overlay strip or duplicated face: the colored grid is the surface.
+    e=.012;bot=h-.13
+    rings=[]
+    for y,k in ((bot,e),(bot+e,0),(h-e,0),(h,e)):
+        a=w/2-k;b=l/2-k
+        rings.append([(x+a0*a,y,z+b0*b) for a0,b0 in ((-1,-1),(-1,1),(1,1),(1,-1))])
+    m.face(rings[0][::-1],melange(ton,.70),BOIS)
+    for i,(r,t) in enumerate(zip(rings,rings[1:])):
+        for j in range(4):
+            q=(j+1)%4
+            m.face([r[j],r[q],t[q],t[j]],melange(ton,(.76,.88,.96)[i]*(.95+.025*j)),BOIS)
+    ux=[-1+2*i/20 for i in range(21)]
+    vz=[-1,-.82,-.61,-.53,-.44,-.20,0,.20,.44,.53,.61,.82,1]
+    def pt(i,j):
+        u,v=ux[i],vz[j]
+        dip=.0045 if j in (3,9) else 0
+        # The flute fades into the end bevel, exactly touching at grid boundary.
+        return (x+u*(w/2-e),h-dip*min(1,(1-abs(u))*5),z+v*(l/2-e))
+    for j in range(len(vz)-1):
+        for i in range(len(ux)-1):
+            # Longitudinal grain: correlated slender lines, broad wear in center.
+            u=(ux[i]+ux[i+1])*.5;v=(vz[j]+vz[j+1])*.5
+            q=.93+.045*sin(v*15+seed*2+.38*sin(u*6))+.032*sin(v*32+seed+u*.44)+.023*sin(u*11+seed)+.035*(1-u*u)
+            if j in (2,3,8,9):q-=.045
+            uv=[((ux[ii]+1)*w*1.5,(vz[jj]+1)*l*.8)for ii,jj in ((i,j),(i,j+1),(i+1,j+1),(i+1,j))]
+            m.face([pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],melange(ton,q),BOIS,uv=uv)
 def steps(d,x,z,y,a):
-    # Individual low step blocks with different joinery and textile covers.
+    # Three low, hand-joined solid timber step stools. Same envelopes and use.
     m=d.lot("PlotsExercicePasSurs","Mobilier")
     with place(d,m,x,z,y,2.31,.84,.53,a):
+        palettes=(("8d7048","987b50","8a6b45"),("a08b65","a9946a","9a8058"),("7d6248","8d6b4d","806148"))
         for j,h in enumerate((.27,.39,.51)):
             u=(j-1)*.745
-            for s in (-1,1):
-                m.taille_douce((u+s*.265,.06,0),(.11,.12,.65),NOYER,BOIS,coupe=.026)
-                m.taille_douce((u+s*.23,h*.46,0),(.13,h*.65,.56),MIEL,BOIS,coupe=.034)
-            m.taille_douce((u,h-.065,0),(.65,.13,.77),("a7a38d","95a5ad","b7a982")[j],BOIS,coupe=.046)
-            for s in (-1,1):m.poutre((u-.27,h*.46,s*.292),(u+.27,h*.46,s*.292),.072,NOYER,BOIS)
-            for r in range(8):
-                t=-.25+r*.071
-                m.poutre((u-.24,h+.002,t),(u+.24,h+.002,t),.006,LIN,ÉTOFFE)
+            for sign in (-1,1):
+                m.taille_douce((u+sign*.265,.06,0),(.11,.12,.65),NOYER,BOIS,coupe=.019)
+                # Pegged uprights and a structural cross rail, not a plastic riser.
+                m.taille_douce((u+sign*.23,h*.46,0),(.13,h*.65,.56),("937c58","a39167","816849")[j],BOIS,coupe=.020)
+                for zz in (-.17,.13):
+                    m.fut((u+sign*.292,h*.49,zz),(u+sign*.302,h*.49,zz),.023,.020,NOYER,BOIS,12)
+            for sign in (-1,1):
+                m.poutre((u-.27,h*.46,sign*.292),(u+.27,h*.46,sign*.292),.072,NOYER,BOIS)
+            # Widthwise boards, true small gaps and routed tread instead of white tape.
+            widths=((.246,.258,.248),(.215,.311,.226),(.287,.210,.255))[j]
+            edge=-.376
+            for k,depth in enumerate(widths):
+                training_plank(m,u,h,edge+depth/2,.65,depth,palettes[j][k],j*3+k)
+                edge+=depth+.005
+
+def weight_head(m,x,y,z,r,ton,v,sign):
+    # Compact forged iron or carved faceted stone blocks, no polished cylinders.
+    # Maximum support radius is unchanged; faceting changes silhouette, not placement.
+    N=(8,12,8)[v]
+    # Base and top include exact extrema; retain shelf contact at y-r.
+    exponents=(.35,.88,.62)
+    shape=exponents[v]
+    mat=FER if v==0 else ROC
+    tones=("706962","a49a87","837566")
+    tone=tones[v]
+    offsets=(-.055,-.044,.004,.044,.055)
+    scales=((.68,.96,1.,.95,.68),(.62,.95,1.,.90,.73),(.73,.88,1.,.96,.79))[v]
+    rows=[]
+    for i,(xx,f) in enumerate(zip(offsets,scales)):
+        out=[]
+        for k in range(N):
+            t=tau*k/N
+            c,si=cos(t),sin(t)
+            # Angular hand-dressed corners and unequal but bounded shoulders.
+            fac=1-(.035,.09,.055)[v]*(sin(k*2.7+v*.8+i*.35)**2)
+            if k in (0,N//2):fac=1
+            yy=r*f*fac*(1 if c>=0 else -1)*abs(c)**shape
+            zz=r*f*fac*(1 if si>=0 else -1)*abs(si)**shape
+            out.append((x+xx,y+yy,z+zz))
+        rows.append(out)
+    m.face(rows[0][::-1],melange(tone,.78),mat)
+    m.face(rows[-1],melange(tone,.82),mat)
+    for j,(aa,bb) in enumerate(zip(rows,rows[1:])):
+        for k in range(N):
+            q=(k+1)%N
+            col=melange(tone,.84+.19*(.5+.5*sin(k*2.1+j*.9+v*1.2))+(0.07 if j in (1,2) else -.02))
+            m.face([aa[k],aa[q],bb[q],bb[k]],col,mat)
 
 def weight(m,x,y,z,r,ton,v):
-    # Rounded hand weights modeled as stylized fantasy exercise objects, not weapons.
+    # Decor: sculpted stone/forged iron hand weight with dark oiled wood and flax grip.
     for sign in (-1,1):
         cx=x+sign*.17
-        m.fut((cx-.055,y,z),(cx+.055,y,z),r,r*.94,ton,ROC,38)
-        m.fut((cx-sign*.055,y,z),(cx-sign*.083,y,z),r*.70,r*.55,NOYER,BOIS,30)
-        for p in (cx-.047,cx+.047):
-            m.courbe([(p,y+r*.83*cos(tau*j/36),z+r*.83*sin(tau*j/36))for j in range(37)],.008,melange(ton,.67),ROC,10)
-    m.fut((x-.10,y,z),(x+.10,y,z),.034,.034,NOYER,BOIS,30)
-    for i in range(9):
-        xx=x-.087+.022*i
-        m.courbe([(xx,y+.038*cos(tau*j/26),z+.038*sin(tau*j/26))for j in range(27)],.005,LIN,ÉTOFFE,8)
+        weight_head(m,cx,y,z,r,ton,v,sign)
+        # Shaft shoulder seated in the inner head; dark wrought ferrule at joint.
+        m.fut((x+sign*.075,y,z),(x+sign*.142,y,z),.039,.050,"6f5438",BOIS,24)
+        m.fut((x+sign*.104,y,z),(x+sign*.119,y,z),.049,.048,"504c44",FER,24)
+    m.fut((x-.095,y,z),(x+.095,y,z),.035,.035,"775638",BOIS,26)
+    # Three visibly different bindings: short central leathered flax, two
+    # shoulder lashings over exposed wood, and a coarse longer hemp wrap.
+    # Each fiber is continuous and lies into its wooden core.
+    spans=(((-.040,.040,3.0),),((-.081,-.037,2.0),(.037,.081,2.0)),((-.073,.073,5.5),))[v]
+    for k,(lo,hi,turns) in enumerate(spans):
+        n=round(turns*25);pts=[]
+        for i in range(n+1):
+            t=i/n;ang=tau*turns*t+.7*k
+            rad=.0365+.0009*sin(ang*1.5+v)
+            pts.append((x+lo+(hi-lo)*t,y+rad*cos(ang),z+rad*sin(ang)))
+        m.courbe(pts,.0048,("947a58","b39b74","897353")[v],ÉTOFFE,8)
 
 def sac_leste(m,x,y,z,w,l,h,tone):
     # Weighted sack shaped from a superellipse, seam, folded mouth and tether.
