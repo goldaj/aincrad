@@ -172,6 +172,65 @@ class BaieVerger(Baie):
     def poser(self,d,origine,a,ep):
         if self.type!="depoli":return super().poser(d,origine,a,ep)
         d.serie("Croisee"+self.modele,point(origine,a,self.u,self.y,0),a,vitrage,self.w,self.h,self.type,self.couleur,ep)
+def panier_cadeau(m,k=0):
+    for i in range(6):
+        r=.22+i*.021
+        cercle(m,(0,.07+i*.05,0),(1,0,0),(0,0,1),r,.022,CHENE if i%2 else BRUN,BOIS,18)
+    for i in range(14):
+        a=i*tau/14;m.poutre((.22*cos(a),.04,.22*sin(a)),(.33*cos(a+.07),.36,.33*sin(a+.07)),.013,BRUN,BOIS)
+    m.courbe([(-.27,.33,0),(-.28,.58,0),(0,.70,0),(.28,.58,0),(.27,.33,0)],.024,CHENE,BOIS,8)
+    for j in range(3):
+        with m.repere((j-1)*.15,.22,0,.09*j):savon(m,.13,.19,.075,k+j)
+    m.taille_douce((0,.375,.128),(.27,.046,.16),CREME,ÉTOFFE,coupe=.019)
+def rayon_cadeaux(m):
+    # Commandes enveloppées, paniers cadeaux et linge, distinct rayon des savons.
+    for x in (-1.24,1.24):
+        m.taille_douce((x,1.57,0),(.17,3.14,.76),CHENE,BOIS,coupe=.031)
+        m.taille_douce((x,.16,.02),(.27,.29,.80),BRUN,BOIS,coupe=.03)
+    m.bloc((0,1.58,-.34),(2.45,3.0,.07),OLIVE,BOIS)
+    for i in (-1,0,1):
+        x=i*.80
+        for row in range(2):
+            y=.32+row*.36;m.taille_douce((x,y,.36),(.74,.32,.053),CHENE,BOIS,coupe=.025);m.disque(x,y,.398,.036,LAIT,LAITON,10,.017)
+    for y in (.16,.94,1.76,2.52,3.08):m.taille_douce((0,y,0),(2.68,.105,.76),CHENE,BOIS,coupe=.03)
+    for k,y in enumerate((1.0,1.82)):
+        for i in range(3):
+            with m.repere((i-1)*.81,y,0,.08*(i-1)):panier_cadeau(m,i+k)
+    for i in range(3):
+        x=(i-1)*.81
+        m.taille_douce((x,2.68,0),(.61,.20,.49),CREME if i%2 else SAUMON,ÉTOFFE,coupe=.031)
+        for z in (-.11,.11):m.courbe([(x-.30,2.68,z),(x-.30,2.78,z),(x+.30,2.78,z),(x+.30,2.68,z)],.011,VERT,ÉTOFFE,7)
+        m.courbe([(x,2.78,-.24),(x,2.78,.24)],.013,VERT,ÉTOFFE,6)
+    for i in range(7):m.disque((i-3)*.33,3.05,.402,.032,LAIT,LAITON,12,.018)
+def console_verger(m):
+    # Console basse au pied de la couche, deux tiroirs et lampe sculptée.
+    for x in (-.35,.35):
+        for z in (-.14,.14):m.poutre((x,.025,z),(x,.57,z),.086,BRUN,BOIS)
+    m.taille_douce((0,.49,0),(.90,.23,.39),CHENE,BOIS,coupe=.029)
+    m.taille_douce((0,.65,0),(.96,.13,.42),BRUN,BOIS,coupe=.039)
+    for x in (-.21,.21):
+        m.taille_douce((x,.49,.205),(.39,.17,.025),OLIVE,BOIS,coupe=.018)
+        m.disque(x,.49,.282,.028,LAIT,LAITON,12,.018)
+    m.fut((-.19,.72,0),(-.19,.79,0),.12,.13,VERT,ÉMAIL,16)
+    m.poutre((-.19,.79,0),(-.19,1.07,0),.038,LAIT,LAITON)
+    m.fut((-.19,1.07,0),(-.19,1.31,0),.16,.11,CREME,ÉTOFFE,18)
+    cercle(m,(-.19,1.07,0),(1,0,0),(0,0,1),.16,.012,LAIT,ÉTOFFE,18)
+    m.taille_douce((.19,.75,.03),(.29,.06,.22),VERT,BOIS,coupe=.018)
+def tablette_repas(m):
+    for x in (-.40,.40):
+        for z in (-.15,.15):m.poutre((x,.025,z),(x,.71,z),.10,BRUN,BOIS)
+    m.taille_douce((0,.76,0),(1.05,.16,.42),CHENE,BOIS,coupe=.043)
+    m.taille_douce((0,.85,0),(.65,.022,.35),LIN,ÉTOFFE,coupe=.018)
+    for i,x in enumerate((-.30,.30)):
+        m.fut((x,.865,0),(x,.89,0),.12,.14,CREME,ÉMAIL,16)
+        m.fut((x,.89,0),(x,.99,0),.061,.069,OLIVE if i else TERRE,ÉMAIL,14)
+        m.courbe([(x+.06,.91,0),(x+.11,.93,0),(x+.10,.97,0),(x+.059,.98,0)],.012,CREME,ÉMAIL,7)
+    m.boule((0,.915,0),(.11,.06,.07),JAUNE,ÉMAIL,12,6)
+def tabouret_verger(m):
+    for x in (-.19,.19):
+        for z in (-.16,.16):m.poutre((x,.024,z),(x,.43,z),.075,BRUN,BOIS)
+    m.taille_douce((0,.46,0),(.49,.12,.43),OLIVE,ÉTOFFE,coupe=.050)
+    for j in range(3):m.bloc(((j-1)*.13,.524,0),(.029,.013,.32),LIN,ÉTOFFE)
 def construire():
     d=Interieur(ID,"Savonnerie des vergers","Porte de la savonnerie",SEUIL,DEHORS,ambiance="boutique",recul=1.36)
     d.plan.update(superpose=True,court="Savonnerie",largeur_entree=1.0,largeur_sortie=1.0,portee=2.58,accueil=1.22,eclairage={"fond":"bdc8aa","ambiant":"ddd6bd","energie":.28,"brume":"bcc5ac","densite":.002,"lueur":.32})
@@ -197,7 +256,7 @@ def construire():
         if abs(abs(a)-pi/2)<.01:w,l=l,w
         d.bloc((x,y+ht*.5,z),(w,ht,l));d.repere(station[0],station[1],station[2],y)
     meuble("RayonSavons",(-4.33,0,-2.62),-pi/2,rayon_savons,(2.70,3.16,.82),("Savons",-2.98,-2.62))
-    meuble("RayonSavons",(4.33,0,-2.62),pi/2,rayon_savons,(2.70,3.16,.82),("Paniers",2.98,-2.62))
+    meuble("RayonCadeaux",(4.33,0,-2.62),pi/2,rayon_cadeaux,(2.70,3.16,.82),("Paniers",2.98,-2.62))
     meuble("TableVitrine",(0,0,-2.64),0,table_vitrine,(2.31,1.27,1.11),("Etal",0,-1.44))
     meuble("BassinTable",(0,0,-4.13),0,bassin_table,(2.01,1.70,1.07),("Fleurs",1.62,-4.0))
     d.serie("PanneauVerger",(1.01,1.48,-4.89),0,panneau_verger)
@@ -208,12 +267,19 @@ def construire():
     meuble("BassinTable",(.35,H,-3.62),0,bassin_table,(2.01,1.70,1.07),("Atelier",.35,-2.45))
     d.serie("PanneauVergerSupport",(0,H,-7.02),0,panneau_verger_support)
     meuble("CoffreLinge",(-4.20,H,-1.31),-pi/2,coffre_linge,(1.33,.96,.68),("Linge prive",-3.10,-1.25))
+    meuble("ConsoleVerger",(3.62,H,-.87),pi,console_verger,(.99,1.33,.45),("Console",2.57,-.87))
+    meuble("TabletteRepas",(.22,H,-.87),0,tablette_repas,(1.08,1.02,.45),("Repas",.22,-1.80))
+    for x in (-.56,1.00):
+        d.serie("TabouretVerger",(x,H,-.87),0,tabouret_verger)
+        d.bloc((x,H+.27,-.87),(.52,.54,.46))
     m=d.lot("TapisHaut");tapis(m,-2.39,H,-2.87,3.11,2.34);tapis(m,2.15,H,-2.85,1.15,2.57)
     for y,ceil,poses in ((0,H-.27,((-3.75,-2.62,1.53),(0,-2.64,1.58),(3.75,-2.62,1.53),(0,-4.13,1.3))), (H,H+U-.25,((-2.39,-2.87,1.53),(-3.3,-4.60,1.22),(.35,-3.62,1.33),(3.62,-2.85,1.17)))):
         for x,z,e in poses:suspension(d,x,z,ceil-.65,ceil,taille=.43,teinte="f8e6bf",niveau=e,rayon=4.9)
-    for nom,pos,target,fov,level in (("entree",(0,1.67,-1.32),(-3.3,1.50,-2.62),68,0),("savons",(-2.98,1.67,-2.62),(-4.33,1.63,-2.62),62,0),("paniers",(2.98,1.67,-2.62),(4.33,1.63,-2.62),62,0),("etal",(0,1.67,-1.44),(0,1.02,-2.64),64,0),("bouquet",(1.62,1.67,-4.0),(0,1.13,-4.13),61,0),("estampes",(-2.39,H+1.67,-1.70),(-2.39,H+1.09,-2.87),63,1),("sechoir",(-2.94,H+1.67,-4.21),(-4.26,H+1.41,-3.85),61,1),("logis",(2.15,H+1.67,-2.85),(3.62,H+.82,-2.85),62,1),("atelier",(.35,H+1.67,-2.45),(.35,H+1.13,-3.62),62,1)):
+    for nom,pos,target,fov,level in (("entree",(0,1.67,-1.32),(-3.3,1.50,-2.62),68,0),("savons",(-2.98,1.67,-2.62),(-4.33,1.63,-2.62),62,0),("paniers",(2.98,1.67,-2.95),(4.33,1.85,-2.62),61,0),("etal",(0,1.67,-1.44),(0,1.02,-2.64),64,0),("bouquet",(1.62,1.67,-4.0),(0,1.13,-4.13),61,0),("estampes",(-2.39,H+1.67,-1.70),(-2.39,H+1.09,-2.87),63,1),("sechoir",(-2.94,H+1.67,-4.21),(-4.26,H+1.41,-3.85),61,1),("logis",(2.15,H+1.67,-2.85),(3.62,H+.82,-2.21),68,1),("atelier",(.35,H+1.67,-2.45),(.35,H+1.13,-3.62),62,1)):
         d.vue(nom,pos,target,fov,level)
     d.vue("linge",(-3.10,H+1.67,-1.25),(-4.20,H+.74,-1.31),62,1)
+    d.vue("console",(2.57,H+1.67,-.87),(3.62,H+.72,-.87),66,1)
+    d.vue("repas",(.22,H+1.67,-1.80),(.22,H+.85,-.87),66,1)
     d.plan["vues"]["montee"][0]=-4.886;d.plan["vues"]["descente"][0]=4.916
     d.plan["parcours"]=[[0,-1.44],[-2.98,-1.44],[-2.98,-2.62],[-2.98,-4.24],[-4.886,-4.24],[-4.886,-5.80],[-3.95,-5.80],[3.95,-5.80,H],[4.916,-5.80,H],[4.916,-4.38,H],[4.916,-1.36,H],[2.15,-1.36,H],[2.15,-2.85,H],[2.15,-1.36,H],[.35,-1.36,H],[.35,-2.45,H],[.35,-1.36,H],[-3.10,-1.25,H],[-2.39,-1.36,H],[-2.39,-1.70,H],[-2.39,-1.36,H],[2.15,-1.36,H],[2.15,-4.48,H],[0,-4.48,H],[-2.94,-4.21,H],[0,-4.48,H],[2.15,-4.48,H],[4.916,-4.38,H],[4.916,-5.80,H],[3.95,-5.80,H],[-3.95,-5.80],[-4.886,-5.80],[-4.886,-4.24],[-2.98,-4.24],[-1.60,-4.24],[-1.60,-1.44],[0,-1.44],[1.62,-1.44],[1.62,-4.0],[2.98,-4.24],[2.98,-2.62],[2.98,-1.44],[0,-1.22]]
     return d
