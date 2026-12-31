@@ -71,7 +71,9 @@ def apply(d,key,owner,op,pin=None,reason='',known_pins=(),foreign_branches=(),in
 
 def transaction(g,key,owner,op,pin=None,reason='',inventory=None,known_pins=(),tries=8):
  for _ in range(tries):
-  parent,d=g.read();hits=g.audit({key})[key]
+  parent,d=g.read()
+  if parent is None:raise Conflict('registry disappeared or not initialized: explicit coordinator bootstrap required')
+  hits=g.audit({key})[key]
   # For reservation/release all extant pins detected via ref names are conservative blocks.
   apply(d,key,owner,op,pin,reason,known_pins,hits,inventory)
   nonce=d['entries'][key]['history'][-1]['nonce'];c=g.make(parent,d);p=g.publish(c)

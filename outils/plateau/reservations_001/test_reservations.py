@@ -7,6 +7,8 @@ class Test(unittest.TestCase):
   self.repos=[]
   for i in range(2):
    r=self.root/f'repo{i}';git('init',r);git('-C',r,'remote','add','origin',self.remote);self.repos.append(Git(r))
+  # Explicit test-only bootstrap on isolated bare remote.
+  g=self.repos[0];c=g.make(None,{'schema':SCHEMA,'entries':{}});self.assertEqual(g.publish(c).returncode,0)
  def tearDown(self): self.t.cleanup()
  def race(self,keys):
   from threading import Barrier
@@ -55,4 +57,8 @@ class Test(unittest.TestCase):
  def test_generic_exclusion_release(self):
   g=self.repos[0];transaction(g,'e00133','owner0','reserve')
   with self.assertRaises(Conflict):transaction(g,'e00133','owner0','release',reason='tried',known_pins=['e00133'])
+ def test_registry_disappears_refuses_recreate(self):
+  g=self.repos[0];g.get('push','origin',':'+REF) # isolated synthetic remote only
+  with self.assertRaises(Conflict):transaction(g,'e00133','owner0','reserve')
+  self.assertIsNone(g.read()[0])
 if __name__=='__main__':unittest.main(verbosity=2)
