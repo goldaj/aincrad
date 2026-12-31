@@ -89,7 +89,7 @@ Ces deux scènes ne permettent de compter ni les hôtels ni les lits de la ville
 
 ### Contrôle de vocabulaire du premier roman (28 décembre 2026)
 
-T1 §258 présente des réverbères là où le passage japonais [EX31](dengeki.md#ex31) apporte les arbres d'alignement. Conserver le japonais pour le mobilier végétal ; la traduction française ne suffit pas à compter des luminaires ou à éliminer des arbres. T1 §307 puis §369 distinguent la notion de château (Aincrad tout entier) du palais au nord de la place (§361). Ces deux désignations ne justifient pas un second palais. Aucun nouveau tracé.
+T1 §258 présente des réverbères là où le passage japonais [EX31](dengeki.md#ex31) apporte les arbres d'alignement. Conserver le japonais pour le mobilier végétal ; la traduction française ne suffit pas à compter des luminaires ou à éliminer des arbres. T1 §307 puis §369 distinguent la notion de château (Aincrad tout entier) du palais au nord de la place (§361). [V5 p. 26](sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-2532) corrobore ce repère relatif dans le souvenir de la bêta, sans fournir de distance ni constituer un nouvel itinéraire. Ces deux désignations ne justifient pas un second palais. Aucun nouveau tracé.
 
 ### Deuxième moitié d'AJ01 : lecture des matières et des interfaces
 
