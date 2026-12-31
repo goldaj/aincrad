@@ -1820,10 +1820,18 @@
           "pin": "70ebca52adad9f08c0237618c1096a7e7aebf0a1",
           "reason": "Atelier Ailes de toile V7, preflight exact et revue CPU independante, orientation corrigee, QA native requise",
           "utc_ns": 1798738819239552900
+        },
+        {
+          "nonce": "a67675bd98b948f296494af807ed59c5",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "e5862a42a5a5a7edacf273cc40d7c379658096b5",
+          "reason": "V9 correctif cibl\u00e9 literie apr\u00e8s refus natif V7; A/B CPU ind\u00e9pendant favorable, 26/27 payloads exacts dont Appuis, plan inchang\u00e9, contr\u00f4le analytique et topographie favorables; QA native requise.",
+          "utc_ns": 1798740732672496100
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "70ebca52adad9f08c0237618c1096a7e7aebf0a1",
+      "pin": "e5862a42a5a5a7edacf273cc40d7c379658096b5",
       "status": "candidate"
     },
     "e00283": {
