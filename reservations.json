@@ -1346,10 +1346,18 @@
           "refs_sha256": "c5f79c9cbc3c787562cfce0606288de5dc9bae9ef416471556752629a77c744a",
           "source_ref": "refs/heads/dot/interieurs001-metiers-16",
           "utc_ns": 1798751722894462700
+        },
+        {
+          "nonce": "d8c63bebc4d4465cbaa8e8a8a7ead0ac",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "17227398d5a50de47a322dc23f7d66f524789adc",
+          "reason": "V2 appuis et lutrin cibl\u00e9s; controles numeriques et visuels ind\u00e9pendants favorables, qualification native en attente",
+          "utc_ns": 1798752542157165100
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "b9297330462e98d15e24d5ce74b5a1e5ecc68a93",
+      "pin": "17227398d5a50de47a322dc23f7d66f524789adc",
       "status": "candidate"
     },
     "e00077": {
