@@ -1678,11 +1678,19 @@
           "pin": "e9f671a3f8ee556771af079dea5f76b8be69b475",
           "reason": "V7c assistance directe, usages prives et repas enrichis, preuves supports 40 et CPU independantes 8/8 favorables, QA native requise",
           "utc_ns": 1798739216055209800
+        },
+        {
+          "nonce": "f9baa34dc5594c75955869320477861e",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "77ebb2dcffc444c1ed7638e1ccc7704811865f4f",
+          "reason": "Publication V7c v\u00e9rifi\u00e9e: main/dot exact, 661 contr\u00f4les natifs sur 661, 54 captures, 192.12 m; GLB et plan canonique valid\u00e9s.",
+          "utc_ns": 1798739943763495700
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "e9f671a3f8ee556771af079dea5f76b8be69b475",
-      "status": "candidate"
+      "pin": "77ebb2dcffc444c1ed7638e1ccc7704811865f4f",
+      "status": "merged"
     },
     "e00237": {
       "history": [
