@@ -1456,3 +1456,7 @@ Adresse originale 100021, intérieur non canonique, carte indépendante, accès 
 ### Maison de la rosace de fil (E00020) — 31 décembre 2026
 
 Adresse originale 100020, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00020.md) et [recette finale](essais.md#maison-de-la-rosace-de-fil-e00020--contrôle-final-du-31-décembre-2026).
+
+### Logette des sièges retrouvés (L0004) — 31 décembre 2026
+
+Adresse originale 300004, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/l0004.md) et [recette finale](essais.md#logette-des-sièges-retrouvés-l0004--contrôle-final-du-31-décembre-2026).

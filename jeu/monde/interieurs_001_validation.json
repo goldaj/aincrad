@@ -755,6 +755,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-de-la-rosace-de-fil-e00020--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "ec984e6bb644d3440a45b9c40fbcbf569792587ca72885c11b3d0cfc533b8406"
+    },
+    "L0004": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/l0004.glb": "a98a415d9b545dac81951e2bf70c280b8d4e71daa936868bc61c90b428c3a280"
+      },
+      "preuve": "docs/plateau/essais.md#logette-des-sièges-retrouvés-l0004--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "42224410ee1df10f18de449089a8c17bdcd5484e80401cd0660459f0638034d7"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
