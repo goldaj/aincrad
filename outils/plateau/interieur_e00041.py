@@ -43,22 +43,22 @@ def savon(m,mode):
 def moule(m,mode):
     # Cadres démontables sur étal de production, cavités individualisées.
     for x in (-.96,.96):
-        for z in (-.40,.40):m.poutre((x,.035,z),(x,.91,z),.14,BOIS_D,BOIS)
+        for z in (-.40,.40):m.poutre((x,0,z),(x,.91,z),.14,BOIS_D,BOIS)
         m.taille_douce((x,.40,0),(.18,.12,.95),NOIX,BOIS,coupe=.025)
     m.taille_douce((0,.925,0),(2.26,.15,1.20),NOIX,BOIS,coupe=.045)
     for x in (-.97,.97):
-        m.taille_douce((x,1.125,0),(.12,.22,.93),CUIVRE,BOIS,coupe=.020)
+        m.taille_douce((x,1.109,0),(.12,.22,.93),CUIVRE,BOIS,coupe=.020)
     for z in (-.42,.42):
-        m.taille_douce((0,1.125,z),(1.85,.22,.11),CUIVRE,BOIS,coupe=.020)
+        m.taille_douce((0,1.109,z),(1.85,.22,.11),CUIVRE,BOIS,coupe=.020)
     for x in (-.61,-.30,0,.30,.61):
-        m.taille_douce((x,1.102,0),(.045,.17,.76),BOIS_D,BOIS,coupe=.008)
+        m.taille_douce((x,1.084,0),(.045,.17,.76),BOIS_D,BOIS,coupe=.008)
     for z in (-.14,.14):
-        m.taille_douce((0,1.102,z),(1.84,.17,.045),BOIS_D,BOIS,coupe=.008)
+        m.taille_douce((0,1.084,z),(1.84,.17,.045),BOIS_D,BOIS,coupe=.008)
     for j in range(3):
         for i in range(6):
             if (i+j+mode)%5==0:continue
             x=(i-2.5)*.30;z=(j-1)*.28
-            m.taille_douce((x,1.080,z),(.235,.14,.205),TEINTES[(i+j+mode)%6],ÉMAIL,coupe=.029)
+            m.taille_douce((x,1.069,z),(.235,.14,.205),TEINTES[(i+j+mode)%6],ÉMAIL,coupe=.029)
     # Bac annexe de réserve à côté.
     m.taille_douce((0,.55,0),(2.05,.08,.92),BOIS_D,BOIS,coupe=.028)
     for x in (-.65,0,.65):m.taille_douce((x,.67,0),(.50,.16,.50),LIN,BOIS,coupe=.045)
@@ -66,21 +66,21 @@ def moule(m,mode):
 def decoupe(m,mode):
     # Cadre à fil sur berceau, géométrie décorative non fonctionnelle.
     for x in (-.90,.90):
-        for z in (-.40,.40):m.poutre((x,.04,z),(x,.95,z),.14,BOIS_D,BOIS)
+        for z in (-.40,.40):m.poutre((x,0,z),(x,.95,z),.14,BOIS_D,BOIS)
     m.taille_douce((0,.95,0),(2.20,.12,1.14),NOIX,BOIS,coupe=.045)
-    m.taille_douce((0,1.055,0),(1.60,.085,.65),CUIVRE,BOIS,coupe=.042)
+    m.taille_douce((0,1.0515,0),(1.60,.085,.65),CUIVRE,BOIS,coupe=.042)
     for z in (-.32,.32):
         m.taille_douce((0,1.14,z),(1.62,.12,.10),BOIS_D,BOIS,coupe=.025)
     for i in range(4):
         x=-.55+i*.24
-        m.taille_douce((x,1.19,0),(.22,.18,.48),TEINTES[(i+mode)%6],ÉMAIL,coupe=.024)
+        m.taille_douce((x,1.183,0),(.22,.18,.48),TEINTES[(i+mode)%6],ÉMAIL,coupe=.024)
     for x in (-.80,.80):
         m.poutre((x,1.07,-.04),(x,1.97,-.04),.11,CUIVRE,BOIS)
         m.poutre((x,1.07,-.35),(x,1.55,-.04),.10,BOIS_D,BOIS)
     m.poutre((-.80,1.97,-.04),(.80,1.97,-.04),.11,CUIVRE,BOIS)
     for i in range(6):
         x=-.70+i*.28
-        m.fut((x,1.15,.06),(x,1.92,-.04),.008,.008,"929094",FER,6)
+        m.fut((x,1.093,.06),(x,1.92,-.04),.008,.008,"929094",FER,6)
     m.fut((0,1.99,-.04),(0,2.13,-.04),.044,.044,NOIX,BOIS,10)
     m.boule((0,2.16,-.04),(.07,.04,.07),CUIVRE,BOIS,10,5)
 
@@ -191,32 +191,36 @@ def construit():
     for x,z,a,k in [(-4.3,-1.30,pi,0),(4.3,-1.30,pi,1),(-3.9,-11.65,0,2),(4.0,-11.65,0,1)]:
         serie("EtalSavons"+str(k),etal,k,x,z,0,2.52,.8,2.30,a)
     meuble(Meuble("table","pied_central",1.82,1.18,.92,41001,PALETTE),2.65,-4.18,0)
-    for i in range(2):d.serie("PaquetSavon"+str(i),(2.25+i*.82,.924,-4.18),.2*i,paquet,i)
+    for i in range(2):d.serie("PaquetSavon"+str(i),(2.25+i*.82,.919,-4.18),.2*i,paquet,i)
     meuble(Meuble("table","treteaux",2.35,.95,.94,41002,PALETTE),-3.2,-4.65,0)
     for i in range(3):
-        d.serie("Savon"+str(i),(-3.92+i*.72,.944,-4.65),i*.14,savon,i)
+        d.serie("Savon"+str(i),(-3.92+i*.72,.939,-4.65),i*.14,savon,i)
     meuble(Meuble("banc","coffre_siege",1.65,.58,.58,41003,PALETTE),-3.2,-5.75,0)
     serie("MouleSavonsA",moule,0,4.35,-7.2,0,2.36,1.26,1.26)
     serie("DecoupeSavonsA",decoupe,1,1.25,-11.15,0,2.30,1.23,2.23)
     meuble(Meuble("rangement","commode",1.8,.66,1.10,41004,PALETTE),5.87,-4.82,0,pi/2)
     # Etage logis et stocks, tables/paquets distincts; étals bas sous aisseliers.
-    meuble(Meuble("lit","baldaquin",1.66,2.10,2.28,41005,LOGIS),-4.75,-1.95,H0,pi/2)
+    def lit_appui(s,x,z,a=0.):
+        nom,_=meuble(s,x,z,H0,a)
+        # Sommier plein entre cadre et matelas, silhouettes historiques conservées.
+        d.lots[nom[:-2]].taille_douce((0,.501,0),(s.largeur-.10,.022,s.profondeur-.10),LOGIS.ossature,BOIS,coupe=.004)
+    lit_appui(Meuble("lit","baldaquin",1.66,2.10,2.28,41005,LOGIS),-4.75,-1.95,pi/2)
     meuble(Meuble("rangement","coffre",1.8,.73,.68,41006,LOGIS),-5.55,-4.95,H0,-pi/2)
     meuble(Meuble("table","etabli",2.25,1.0,.95,41007,PALETTE),3.7,-2.05,H0)
-    for i in range(2):d.serie("PaquetSavon"+str(i),(3.10+1.18*i,H0+.954,-2.05),.13*i,paquet,i)
+    for i in range(2):d.serie("PaquetSavon"+str(i),(3.10+1.18*i,H0+.949,-2.05),.13*i,paquet,i)
     meuble(Meuble("banc","dossier",1.74,.58,1.08,41008,LOGIS),3.7,-3.15,H0)
     meuble(Meuble("rangement","etagere",2.0,.65,1.96,41009,LOGIS),5.92,-5.35,H0,pi/2)
-    meuble(Meuble("lit","montants",1.40,2.03,1.35,41010,LOGIS),-.3,-1.52,H0)
+    lit_appui(Meuble("lit","montants",1.40,2.03,1.35,41010,LOGIS),-.3,-1.52)
     meuble(Meuble("rangement","commode",1.74,.66,1.12,41011,LOGIS),-5.87,-11.0,H0,-pi/2)
     serie("EtalSavons2",etal,2,1.85,-11.58,H0,2.52,.8,2.30)
     for x,z,k in [(-3.7,-11.5,0),(-2.35,-11.5,1),(-1.1,-11.5,0),(5.65,-11.55,1)]:
         serie("CaisseSavons"+str(k),caisse,k,x,z,H0,1.05,.74,.62)
-    for y,x,z,a,k in [(0,0,-12.20,0,0),(0,-6.50,-5.25,-pi/2,1),(H0,2.2,-.37,pi,2),(H0,-6.50,-3.45,-pi/2,3)]:
+    for y,x,z,a,k in [(0,0,-12.2283,0,0),(0,-6.52933,-5.25,-pi/2,1),(H0,2.2,-.349,pi,2),(H0,-6.52933,-3.45,-pi/2,3)]:
         d.serie("EmblemeSavon"+str(k),(x,y+(1.45 if k==3 else 1.65),z),a,enseigne,k)
     # Textile de métier et étagères d'échantillons, deux accessoires distincts.
-    for y,x,z,a,k in [(0,6.50,-3.15,pi/2,0),(0,6.50,-9.6,pi/2,1),(H0,-6.50,-7.2,-pi/2,0),(H0,6.50,-9.0,pi/2,1)]:
+    for y,x,z,a,k in [(0,6.53683,-3.15,pi/2,0),(0,6.53683,-9.6,pi/2,1),(H0,-6.53683,-7.2,-pi/2,0),(H0,6.53683,-9.0,pi/2,1)]:
         d.serie("TablierSavon"+str(k),(x,y+1.50,z),a,tablier,k)
-    for y,x,z,a,k in [(0,-6.50,-2.05,-pi/2,0),(0,-6.50,-10.0,-pi/2,1),(H0,-2.8,-12.20,0,2),(H0,6.50,-2.4,pi/2,1)]:
+    for y,x,z,a,k in [(0,-6.52933,-2.05,-pi/2,0),(0,-6.52933,-10.0,-pi/2,1),(H0,-2.8,-12.2283,0,2),(H0,6.52933,-2.4,pi/2,1)]:
         d.serie("EchantillonSavon"+str(k),(x,y+1.45,z),a,echantillons_savon,k)
     t=d.lot("CheminSavonnerie","Ornements")
     for j in range(12):
@@ -224,10 +228,10 @@ def construit():
             with t.repere(side*.78,.017,-1.25-j*.13,side*pi/4):
                 t.bloc((0,0,0),(.12,.017,.19),ROUILLE if j%3 else INDIGO,GRÈS)
     for y,h,locs in [(0,H0,[(-4.3,-1.5),(4.3,-1.5),(-3.2,-4.65),(2.65,-4.18),(4.35,-7.2),(-3.9,-11.35),(1.25,-11.1),(4.0,-11.35)]),
-          (H0,H,[(-4.4,-1.6),(-.3,-1.6),(3.7,-2.1),(-4.0,-5.3),(4.0,-5.7),(1.85,-11.4),(-3.8,-11.4)])]:
+          (H0,H,[(-4.4,-1.6),(-.3,-1.6),(3.7,-2.1),(-4.0,-5.3),(4.0,-5.7),(1.85,-11.2),(-3.8,-11.2)])]:
         for x,z in locs:
             haut=y+h-.66
-            d.serie("LanterneSavonH" if y else "LanterneSavonB",(x,haut,z),0,lanterne,.38,.46,teinte="f5dfbd")
+            d.serie("LanterneSavonH" if y else "LanterneSavonB",(x,haut,z),0,lanterne,.38,.474 if y else .46,teinte="f5dfbd")
             d.lumiere((x,haut-.239,z),"f5dfbd",5.2,2.45,.16)
     for y in (0,H0):
         for x in (-4.2,4.2):d.lumiere((x,y+2.10,-.62),"e9e3ce",4.0,.83)
@@ -264,6 +268,6 @@ def main():
     verifier_surfaces(sortie/"jeu/art/interieurs_001"/f"{CLE}.glb")
     fichier=sortie/"jeu/monde/interieurs_001_additions"/f"{CLE}.json"
     fichier.parent.mkdir(parents=True,exist_ok=True)
-    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8")
+    fichier.write_text(json.dumps(d.plan,ensure_ascii=False,allow_nan=False,sort_keys=True,separators=(",",":"))+"\n",encoding="utf-8",newline="\n")
     print(CLE,len(objets),"lots",sum(len(l.faces) for l in d.lots.values()),"faces",flush=True)
 if __name__=="__main__":main()
