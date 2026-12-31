@@ -856,11 +856,19 @@
           "pin": "6dbbd478213c0cecd6d75950a4a40a37bb454d3a",
           "reason": "Reprise E42 V5: retombe rideaux raccourcie 346 mm, source Blender4.5.17 no-op exact, plan et 41/42 lots identiques, 0 exact traversees, 3/3 CPU A/B etiquete favorable, validation native requise.",
           "utc_ns": 1798757057965001600
+        },
+        {
+          "nonce": "89dcfc6994414483bbcb4082cc33feb0",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "21dfe646401e60b4e822b8a3682b3c7e4a9a64d9",
+          "reason": "Publication native E42 V5, 911/911, 56 captures, regression E41 112/112; revue independante 55c44188c03b0ce81a6b009a7aea5c2925c455d6d28eca40baf3c7a9e559cef5, preuve publication 90e7e53459bb2441957d3a1302046269e3565dff95b185e7f10b22bfefe29b0d.",
+          "utc_ns": 1798757550931167100
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "6dbbd478213c0cecd6d75950a4a40a37bb454d3a",
-      "status": "candidate"
+      "pin": "21dfe646401e60b4e822b8a3682b3c7e4a9a64d9",
+      "status": "merged"
     },
     "e00043": {
       "history": [
