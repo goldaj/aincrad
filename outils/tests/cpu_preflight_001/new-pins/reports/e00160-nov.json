@@ -1,0 +1,94 @@
+{
+  "tag": "e00160-nov",
+  "plan_id": 100160,
+  "plan_sha256": "3c63a2d2a310972f9401dfaa7fb033ba12a137b59acb637794d96bc57e35c041",
+  "glb_sha256": "ea88463a5a03196d8a0dfd736856dc590ae50f15f54183bc3b188a22102129c2",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 36,
+  "visible_lots": 35,
+  "collider_lots_hidden": 1,
+  "visible_instances": 52,
+  "series_transform_verified": 52,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 75590,
+  "setup_s": 0.39803949700035446,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.71,
+        4.91287338036947,
+        0.8568521328708791,
+        -1.9597707837823368,
+        68.0,
+        0
+      ],
+      "image": "e00160-nov-arrivee_reconstruite.png",
+      "seconds": 2.2835488969994913,
+      "sha256": "f4a664119fd0512494f6438adf493f91a2a2c48e37bd9524f7baa8f325b9cd19",
+      "bytes": 324676
+    },
+    {
+      "name": "abri-bois",
+      "plan_pose": [
+        -3.48,
+        1.67,
+        -3.05,
+        -3.48,
+        0.96,
+        -1.45,
+        64,
+        0
+      ],
+      "image": "e00160-nov-abri-bois.png",
+      "seconds": 2.2059270870004184,
+      "sha256": "f0b226b060ff6a64bcabc0a0ab8f58890801dd1b979a2ba02346014046acd5b5",
+      "bytes": 322939
+    },
+    {
+      "name": "soins-hauts",
+      "plan_pose": [
+        3.55,
+        5.475843715,
+        -4.15,
+        4.68,
+        4.875843715,
+        -4.15,
+        64,
+        0
+      ],
+      "image": "e00160-nov-soins-hauts.png",
+      "seconds": 2.3177541880004355,
+      "sha256": "0da37421b98064e4a366e76149b468808dc791c2102ea635957beac846efa8a0",
+      "bytes": 312350
+    },
+    {
+      "name": "escalier",
+      "plan_pose": [
+        -5.46,
+        1.67,
+        -8.45,
+        -1.0,
+        2.1,
+        -8.45,
+        64,
+        0
+      ],
+      "image": "e00160-nov-escalier.png",
+      "seconds": 2.0965196019997165,
+      "sha256": "8f631a3417e213c46fdc9ebfea8fd56c5675ad725658fd5661796b782e48b0c8",
+      "bytes": 340996
+    }
+  ]
+}

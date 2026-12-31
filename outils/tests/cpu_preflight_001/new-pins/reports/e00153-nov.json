@@ -1,0 +1,94 @@
+{
+  "tag": "e00153-nov",
+  "plan_id": 100153,
+  "plan_sha256": "a2380875ed800ffd54945acf4d741ad1a328c6662a6495ed7fcd84c06d6ccd42",
+  "glb_sha256": "1fcd97768b4bcbecf3013d86e2e2c428e0387a0b9b7f2a9a325ded45d21a8955",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 50,
+  "series_transform_verified": 50,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 123622,
+  "setup_s": 0.5623992930004533,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.4,
+        0.0,
+        1.5120921493837503,
+        -6.39424110583507,
+        68.0,
+        0
+      ],
+      "image": "e00153-nov-arrivee_reconstruite.png",
+      "seconds": 2.4595201450001696,
+      "sha256": "03b66d4e331869e797dd272df73c838740d2a92faa93178bbc6c2a1358ef1cdc",
+      "bytes": 321524
+    },
+    {
+      "name": "cachets",
+      "plan_pose": [
+        -5.48,
+        1.67,
+        -3.22,
+        -6.48,
+        1.35,
+        -3.22,
+        65,
+        0
+      ],
+      "image": "e00153-nov-cachets.png",
+      "seconds": 2.1634118089996264,
+      "sha256": "ca3c84aaa0711e6fec06694eac8a60db9a7218a733dbc0d2940b68679f8ff3d6",
+      "bytes": 300779
+    },
+    {
+      "name": "atelier",
+      "plan_pose": [
+        -2.87,
+        5.440212815,
+        -2.22,
+        -2.87,
+        4.850212815,
+        -3.57,
+        65,
+        1
+      ],
+      "image": "e00153-nov-atelier.png",
+      "seconds": 2.058592108999619,
+      "sha256": "1ef2c43d051b5b7fb9a57f9dacf87b242f534e0109e5be660e1563080e108f59",
+      "bytes": 323637
+    },
+    {
+      "name": "montee",
+      "plan_pose": [
+        -4.686,
+        1.67,
+        -7.52,
+        3.75,
+        4.477212815,
+        -7.52,
+        62,
+        0
+      ],
+      "image": "e00153-nov-montee.png",
+      "seconds": 2.350866306000171,
+      "sha256": "6f53860d95c587f82ba522ff04873e785a1446fd88556f40a30bffd05c6c48ba",
+      "bytes": 328629
+    }
+  ]
+}

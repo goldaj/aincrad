@@ -1,0 +1,94 @@
+{
+  "tag": "e00142-nov",
+  "plan_id": 100142,
+  "plan_sha256": "9c91e192ace4628f50734e0fb1e22188288c7329ab8dcb1e654f0999119f4dd8",
+  "glb_sha256": "dfebb65f6daa4871c607bbb9b9361d1d69b2e04588329017f4508e89271d0b4b",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 24,
+  "visible_lots": 23,
+  "collider_lots_hidden": 1,
+  "visible_instances": 54,
+  "series_transform_verified": 54,
+  "max_native_transform_error_m": 6.822273190515161e-07,
+  "visible_triangles_instanced": 97673,
+  "setup_s": 0.5284121469994716,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.08,
+        -4.98173046496237,
+        1.5120921493837503,
+        -2.433278640280587,
+        68.0,
+        0
+      ],
+      "image": "e00142-nov-arrivee_reconstruite.png",
+      "seconds": 2.5367316550000396,
+      "sha256": "3f12b1cc72fc7f61d23fa25cfed7ac9d6781816d7580b823e40ebffdfd158755",
+      "bytes": 329736
+    },
+    {
+      "name": "costumes",
+      "plan_pose": [
+        -6.12,
+        1.67,
+        -2.04,
+        -6.12,
+        1.2,
+        -0.93,
+        73,
+        0
+      ],
+      "image": "e00142-nov-costumes.png",
+      "seconds": 2.08620615000018,
+      "sha256": "5dad83c51847ae22abd684c5067cdf9b9c54f1f7e8b3289187e3b437e3212827",
+      "bytes": 313557
+    },
+    {
+      "name": "cercles-hauts",
+      "plan_pose": [
+        -6.45,
+        8.401877851,
+        -5.72,
+        -6.45,
+        7.981877851,
+        -6.87,
+        73,
+        0
+      ],
+      "image": "e00142-nov-cercles-hauts.png",
+      "seconds": 2.223256147999564,
+      "sha256": "40e163036a5a8aad23e61abc170603a6292adb642a9db6dd3fa23a0cbe9255d2",
+      "bytes": 312908
+    },
+    {
+      "name": "montee2",
+      "plan_pose": [
+        5.73,
+        5.344167887999999,
+        -4.22,
+        0,
+        5.364167888,
+        -4.22,
+        75,
+        0
+      ],
+      "image": "e00142-nov-montee2.png",
+      "seconds": 2.30469611099943,
+      "sha256": "8a63d3d59313c41ba05fb9875f705b44acc9afcd7a575f2256bfd54478ee72a4",
+      "bytes": 344445
+    }
+  ]
+}

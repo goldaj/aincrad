@@ -1,0 +1,94 @@
+{
+  "tag": "e00152-nov",
+  "plan_id": 100152,
+  "plan_sha256": "805459d0ea3d3b36902ffeff5bf0754fbe9413feb71a408175c1e7a9b41cdcc0",
+  "glb_sha256": "a568f80e0cb2be55d0af2233e806d9f22d075567fdbf6cb078857b0f26bc5447",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 23,
+  "visible_lots": 22,
+  "collider_lots_hidden": 1,
+  "visible_instances": 41,
+  "series_transform_verified": 41,
+  "max_native_transform_error_m": 6.743495761743046e-07,
+  "visible_triangles_instanced": 70772,
+  "setup_s": 0.4166778589997193,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.1,
+        -4.973669050303625,
+        1.5120921493837503,
+        -2.552835954032496,
+        68.0,
+        0
+      ],
+      "image": "e00152-nov-arrivee_reconstruite.png",
+      "seconds": 2.167600974999914,
+      "sha256": "f2b0a08554e41a0bf7e9d9539fa1566555cb660d3c5076453f0664db695e5367",
+      "bytes": 317337
+    },
+    {
+      "name": "coupons",
+      "plan_pose": [
+        -7.12,
+        1.67,
+        -4.33,
+        -8.35,
+        1.22,
+        -4.33,
+        73,
+        0
+      ],
+      "image": "e00152-nov-coupons.png",
+      "seconds": 1.9228921300000366,
+      "sha256": "10dd12c4a4278304440655c669202790ec8fc7e05a723bfed86bd74e7fdb3313",
+      "bytes": 303983
+    },
+    {
+      "name": "coupons-hauts",
+      "plan_pose": [
+        7.1,
+        6.141284628,
+        -5.45,
+        8.35,
+        5.7112846280000005,
+        -5.45,
+        73,
+        0
+      ],
+      "image": "e00152-nov-coupons-hauts.png",
+      "seconds": 2.098375698000382,
+      "sha256": "37d2fab0e92742deb570cc85eb152ce1081e48043471941a79b5226f5809a5aa",
+      "bytes": 312672
+    },
+    {
+      "name": "montee",
+      "plan_pose": [
+        -5.48,
+        1.67,
+        -7.02,
+        0,
+        2.0,
+        -7.02,
+        73,
+        0
+      ],
+      "image": "e00152-nov-montee.png",
+      "seconds": 2.113423793000038,
+      "sha256": "12f0e157da535befb20fe00776b8704369f75e993ddf17b80441d205fc5b26a3",
+      "bytes": 319852
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "format": "aincrad.cpu-preview/1",
+  "entries": [
+    {
+      "tag": "e00145-nov",
+      "id": 100145,
+      "commit": "a58b60dc394e53b330f56255395e03c1d1c962cd",
+      "glb": "e00145-nov/e00145.glb",
+      "plan": "e00145-nov/e00145.json",
+      "glb_sha256": "062a0ce5faa8073822774bb960db646c8c8eb63a6ab16f2b8faa538a6c4b27a0",
+      "plan_sha256": "a0aaf4e03165e6c895aad1b4bd2bb8af916c5be430228ca2bccdeb5355b4b92f",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "sacs": "sacs",
+        "montage": "montage",
+        "montee": "montee"
+      }
+    },
+    {
+      "tag": "e00153-nov",
+      "id": 100153,
+      "commit": "6b7238921c538d39f6075a99078387f893904051",
+      "glb": "e00153-nov/e00153.glb",
+      "plan": "e00153-nov/e00153.json",
+      "glb_sha256": "1fcd97768b4bcbecf3013d86e2e2c428e0387a0b9b7f2a9a325ded45d21a8955",
+      "plan_sha256": "a2380875ed800ffd54945acf4d741ad1a328c6662a6495ed7fcd84c06d6ccd42",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "cachets": "cachets",
+        "atelier": "atelier",
+        "montee": "montee"
+      }
+    },
+    {
+      "tag": "e00151-nov",
+      "id": 100151,
+      "commit": "f900c2078bfbc57822f5a493850acff42adfee3f",
+      "glb": "e00151-nov/e00151.glb",
+      "plan": "e00151-nov/e00151.json",
+      "glb_sha256": "6ec719f8389ee250a52f7ae3ab98880ef94696036dfcb24071c75b6ed62526aa",
+      "plan_sha256": "c89b2658f31babbb36c457041767bebf87cf1b3452452f0281719d5422339d36",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "peignes": "peignes",
+        "finition-haute": "finition-haute",
+        "escalier": "escalier"
+      }
+    },
+    {
+      "tag": "e00160-nov",
+      "id": 100160,
+      "commit": "9464fc9d8eb735d6fffc8be578894404c7998387",
+      "glb": "e00160-nov/e00160.glb",
+      "plan": "e00160-nov/e00160.json",
+      "glb_sha256": "ea88463a5a03196d8a0dfd736856dc590ae50f15f54183bc3b188a22102129c2",
+      "plan_sha256": "3c63a2d2a310972f9401dfaa7fb033ba12a137b59acb637794d96bc57e35c041",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "abri-bois": "abri-bois",
+        "soins-hauts": "soins-hauts",
+        "escalier": "escalier"
+      }
+    },
+    {
+      "tag": "e00142-nov",
+      "id": 100142,
+      "commit": "3b93fb1eeefb65a886e17b479a76220a95ed6120",
+      "glb": "e00142-nov/e00142.glb",
+      "plan": "e00142-nov/e00142.json",
+      "glb_sha256": "dfebb65f6daa4871c607bbb9b9361d1d69b2e04588329017f4508e89271d0b4b",
+      "plan_sha256": "9c91e192ace4628f50734e0fb1e22188288c7329ab8dcb1e654f0999119f4dd8",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "costumes": "costumes",
+        "cercles-hauts": "cercles-hauts",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00147-nov",
+      "id": 100147,
+      "commit": "603eaef1f73b0b0d8bb566948eecbba40129e97c",
+      "glb": "e00147-nov/e00147.glb",
+      "plan": "e00147-nov/e00147.json",
+      "glb_sha256": "f67725aacf4afde7b1c4fc6152fd0be337e9fd058738ae4e4a96c04d95f31f96",
+      "plan_sha256": "6497b049217fa3a2e57a602e634aa468b4471a7d6ea527ba4d4d299ba3434bfe",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "reparation": "reparation",
+        "vaisselle-haute": "vaisselle-haute",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00152-nov",
+      "id": 100152,
+      "commit": "4556f501ea586db192a502597ae8b0f794067e75",
+      "glb": "e00152-nov/e00152.glb",
+      "plan": "e00152-nov/e00152.json",
+      "glb_sha256": "a568f80e0cb2be55d0af2233e806d9f22d075567fdbf6cb078857b0f26bc5447",
+      "plan_sha256": "805459d0ea3d3b36902ffeff5bf0754fbe9413feb71a408175c1e7a9b41cdcc0",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "coupons": "coupons",
+        "coupons-hauts": "coupons-hauts",
+        "montee": "montee"
+      }
+    },
+    {
+      "tag": "e00157-nov",
+      "id": 100157,
+      "commit": "4a4e184fcc6dd7751b7666147a47d1c3a3872818",
+      "glb": "e00157-nov/e00157.glb",
+      "plan": "e00157-nov/e00157.json",
+      "glb_sha256": "13682f588fb55e18e3418d09276e09814c7f54f11ab951c056c02cb67b01c933",
+      "plan_sha256": "2bd6755e70b9e166280e8dd5243c24ac36fe63e6846ab2287c724f0d89a15be3",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "boulier": "boulier",
+        "pupitre-haut": "pupitre-haut",
+        "montee2": "montee2"
+      }
+    },
+    {
+      "tag": "e00101-nov",
+      "id": 100101,
+      "commit": "11ac5ebc6aa476073c5a4f9118a7f96b9249c66b",
+      "glb": "e00101-nov/e00101.glb",
+      "plan": "e00101-nov/e00101.json",
+      "glb_sha256": "f62e59f7c2387432e0ad724be4cac42130797c7384f047b2e89f276fb2906694",
+      "plan_sha256": "90ceab744d18bc858ff2789ee1777c48bf6a8f1915e0accbb28eeff5931a6070",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "arrosoirs": "arrosoirs",
+        "atelier": "atelier",
+        "sechage": "sechage"
+      }
+    },
+    {
+      "tag": "e00101-before",
+      "id": 100101,
+      "commit": "a873adab8f5ef5a92a1a1e651533df19bd001632",
+      "glb": "e00101-recent/e00101.glb",
+      "plan": "e00101-recent/e00101.json",
+      "glb_sha256": "c0715198dd81a39ff474bcd98fe0c2bb576a0db2517cf8c313d98a97fb2f06e4",
+      "plan_sha256": "91eed4a8685be71abbbe218e9fee70fb9632796c48601b5515a9397b1bfd89cc",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "arrosoirs": "arrosoirs",
+        "atelier": "atelier",
+        "sechage": "sechage"
+      }
+    },
+    {
+      "tag": "e03468-nov",
+      "id": 103468,
+      "commit": "340f8b3aacb21788250c76c7bd8e23993a04f9d3",
+      "glb": "e03468-nov/e03468.glb",
+      "plan": "e03468-nov/e03468.json",
+      "glb_sha256": "02c21a491215f8def36f9245fb13b3e317a129c9f749df5d1c910eac57d5c7b7",
+      "plan_sha256": "159ac1d23ba8d5989d52a9c9b03f0a485f4a5c8645fcb518ad2d078415bcf6d4",
+      "views": {
+        "arrivee_reconstruite": "arrival",
+        "etal": "etal",
+        "balance": "balance",
+        "chambre": "chambre"
+      }
+    }
+  ]
+}

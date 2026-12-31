@@ -1,0 +1,94 @@
+{
+  "tag": "e00147-nov",
+  "plan_id": 100147,
+  "plan_sha256": "6497b049217fa3a2e57a602e634aa468b4471a7d6ea527ba4d4d299ba3434bfe",
+  "glb_sha256": "f67725aacf4afde7b1c4fc6152fd0be337e9fd058738ae4e4a96c04d95f31f96",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 31,
+  "visible_lots": 30,
+  "collider_lots_hidden": 1,
+  "visible_instances": 99,
+  "series_transform_verified": 99,
+  "max_native_transform_error_m": 1.068346751043823e-06,
+  "visible_triangles_instanced": 101350,
+  "setup_s": 0.4012978310001927,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -2.03,
+        -4.951582037262259,
+        1.5120921493837503,
+        -2.6813674473555067,
+        68.0,
+        0
+      ],
+      "image": "e00147-nov-arrivee_reconstruite.png",
+      "seconds": 2.26134571700004,
+      "sha256": "e8082251add5eff57dfd9906b847801574c0d3c62796aff143491e1e0044767a",
+      "bytes": 324364
+    },
+    {
+      "name": "reparation",
+      "plan_pose": [
+        -2.85,
+        1.67,
+        -2.65,
+        -4.42,
+        1.15,
+        -2.65,
+        73,
+        0
+      ],
+      "image": "e00147-nov-reparation.png",
+      "seconds": 2.136272483000539,
+      "sha256": "da14d08926a7107b6bde87325af99729ee0bc47283c851b0720245dec25d57c2",
+      "bytes": 317589
+    },
+    {
+      "name": "vaisselle-haute",
+      "plan_pose": [
+        -4.55,
+        8.857713957,
+        -2.05,
+        -4.55,
+        8.437713957,
+        -0.94,
+        73,
+        0
+      ],
+      "image": "e00147-nov-vaisselle-haute.png",
+      "seconds": 2.2486235400001533,
+      "sha256": "c7b4c33c539ac9284b049ce0ec43be06a80e13621eb9e4251edcb3a47787d554",
+      "bytes": 308532
+    },
+    {
+      "name": "montee2",
+      "plan_pose": [
+        4.12,
+        5.59295707,
+        -5.35,
+        0,
+        5.61295707,
+        -5.35,
+        75,
+        0
+      ],
+      "image": "e00147-nov-montee2.png",
+      "seconds": 2.366161068999645,
+      "sha256": "5f862a7b1ff2b56591b22c3c5b068a608f44e879c287e2f37850697e867f1258",
+      "bytes": 345660
+    }
+  ]
+}

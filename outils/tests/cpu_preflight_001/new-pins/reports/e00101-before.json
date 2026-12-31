@@ -1,0 +1,94 @@
+{
+  "tag": "e00101-before",
+  "plan_id": 100101,
+  "plan_sha256": "91eed4a8685be71abbbe218e9fee70fb9632796c48601b5515a9397b1bfd89cc",
+  "glb_sha256": "c0715198dd81a39ff474bcd98fe0c2bb576a0db2517cf8c313d98a97fb2f06e4",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "series_transform_verified": 48,
+  "max_native_transform_error_m": 9.5367431640625e-07,
+  "visible_triangles_instanced": 140468,
+  "setup_s": 0.4955534279997664,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.36,
+        0.0,
+        1.5120921493837503,
+        -6.35424110583507,
+        68.0,
+        0
+      ],
+      "image": "e00101-before-arrivee_reconstruite.png",
+      "seconds": 2.321081072999732,
+      "sha256": "f3cebede0a73d85517943a034e8389a0a716df51ca83bd94f7669434e7259ab1",
+      "bytes": 332241
+    },
+    {
+      "name": "arrosoirs",
+      "plan_pose": [
+        3.6,
+        1.67,
+        -6.36,
+        4.97,
+        1.23,
+        -6.36,
+        65,
+        0
+      ],
+      "image": "e00101-before-arrosoirs.png",
+      "seconds": 2.3602591469998515,
+      "sha256": "e150685c8ee7a5e1a7d0e4de2de92020b60128b693e8f80b7795afd2cf2ee35b",
+      "bytes": 292105
+    },
+    {
+      "name": "atelier",
+      "plan_pose": [
+        -2.2,
+        5.909179236,
+        -2.71,
+        -2.2,
+        5.259179236,
+        -4.0,
+        65,
+        1
+      ],
+      "image": "e00101-before-atelier.png",
+      "seconds": 2.3198985359995277,
+      "sha256": "8a2ba92b81feac1ce9cc4f0414945202283a07f15152da091e8d8aa6399f7479",
+      "bytes": 312893
+    },
+    {
+      "name": "sechage",
+      "plan_pose": [
+        -0.1,
+        5.909179236,
+        -2.13,
+        0.64,
+        5.719179236,
+        -1.0,
+        65,
+        1
+      ],
+      "image": "e00101-before-sechage.png",
+      "seconds": 2.221133827999438,
+      "sha256": "25e79a278cebf8c04b17f55faa7f24e589c7b13eb340cbe9469279058ceaa458",
+      "bytes": 336210
+    }
+  ]
+}

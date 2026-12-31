@@ -1,0 +1,94 @@
+{
+  "tag": "e00101-nov",
+  "plan_id": 100101,
+  "plan_sha256": "90ceab744d18bc858ff2789ee1777c48bf6a8f1915e0accbb28eeff5931a6070",
+  "glb_sha256": "f62e59f7c2387432e0ad724be4cac42130797c7384f047b2e89f276fb2906694",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 25,
+  "visible_lots": 24,
+  "collider_lots_hidden": 1,
+  "visible_instances": 48,
+  "series_transform_verified": 48,
+  "max_native_transform_error_m": 9.5367431640625e-07,
+  "visible_triangles_instanced": 139492,
+  "setup_s": 0.5511366840000846,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.36,
+        0.0,
+        1.5120921493837503,
+        -6.35424110583507,
+        68.0,
+        0
+      ],
+      "image": "e00101-nov-arrivee_reconstruite.png",
+      "seconds": 2.2870056819992897,
+      "sha256": "8063547f91180381846970c405bd5097f586276ddcf85bb985757edcdc50fd07",
+      "bytes": 332158
+    },
+    {
+      "name": "arrosoirs",
+      "plan_pose": [
+        3.6,
+        1.67,
+        -6.36,
+        4.97,
+        1.23,
+        -6.36,
+        65,
+        0
+      ],
+      "image": "e00101-nov-arrosoirs.png",
+      "seconds": 2.3675871129998995,
+      "sha256": "0336d93178ba1eb6b829f21e86b166225f5a5372231c29e76ca374af793dea74",
+      "bytes": 288690
+    },
+    {
+      "name": "atelier",
+      "plan_pose": [
+        -2.2,
+        5.909179236,
+        -2.71,
+        -2.2,
+        5.259179236,
+        -4.0,
+        65,
+        1
+      ],
+      "image": "e00101-nov-atelier.png",
+      "seconds": 2.315489831999912,
+      "sha256": "a259165c79c076aecfa747a092c3c6972b2a616ef70ef91f890051c7955b5808",
+      "bytes": 312967
+    },
+    {
+      "name": "sechage",
+      "plan_pose": [
+        -0.1,
+        5.909179236,
+        -2.13,
+        0.64,
+        5.719179236,
+        -1.0,
+        65,
+        1
+      ],
+      "image": "e00101-nov-sechage.png",
+      "seconds": 2.420235436000439,
+      "sha256": "81f25bdfffe0aeee0268535198f6b75ac85c37d957c7ce1bfed9c5e2a14d6bc1",
+      "bytes": 336212
+    }
+  ]
+}

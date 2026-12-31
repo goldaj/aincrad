@@ -1,0 +1,28 @@
+{
+  "entries": 11,
+  "views": 44,
+  "instances": 604,
+  "max_transform_error": 1.353957258653706e-06,
+  "E101_comparison": [
+    {
+      "view": "arrivee_reconstruite",
+      "same_pose": true,
+      "mae_255": 2.205439814814815
+    },
+    {
+      "view": "arrosoirs",
+      "same_pose": true,
+      "mae_255": 28.425038580246913
+    },
+    {
+      "view": "atelier",
+      "same_pose": true,
+      "mae_255": 12.849807098765432
+    },
+    {
+      "view": "sechage",
+      "same_pose": true,
+      "mae_255": 0.21916923868312757
+    }
+  ]
+}

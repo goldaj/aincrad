@@ -1,0 +1,94 @@
+{
+  "tag": "e03468-nov",
+  "plan_id": 103468,
+  "plan_sha256": "159ac1d23ba8d5989d52a9c9b03f0a485f4a5c8645fcb518ad2d078415bcf6d4",
+  "glb_sha256": "02c21a491215f8def36f9245fb13b3e317a129c9f749df5d1c910eac57d5c7b7",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    640,
+    360
+  ],
+  "samples": 32,
+  "threads": 4,
+  "seed": 42,
+  "lots": 26,
+  "visible_lots": 25,
+  "collider_lots_hidden": 1,
+  "visible_instances": 45,
+  "series_transform_verified": 45,
+  "max_native_transform_error_m": 1.0728836059570312e-06,
+  "visible_triangles_instanced": 81231,
+  "setup_s": 0.5048782989997562,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.7,
+        4.531377487294863,
+        0.9851515019966636,
+        -3.669406369632058,
+        68.0,
+        0
+      ],
+      "image": "e03468-nov-arrivee_reconstruite.png",
+      "seconds": 14.69223243900069,
+      "sha256": "1d0c5dcde48f9d6d4e066d7dce7e5878abe5dae528e813bdb25468b20881f5a8",
+      "bytes": 492598
+    },
+    {
+      "name": "etal",
+      "plan_pose": [
+        0.75,
+        1.67,
+        -2.83,
+        2.6,
+        1.22,
+        -2.83,
+        65,
+        0
+      ],
+      "image": "e03468-nov-etal.png",
+      "seconds": 14.088875567999821,
+      "sha256": "bb54868c3751a8f60d2e12d394fcd754fe542c0905378bff8521ac60a6344aac",
+      "bytes": 493339
+    },
+    {
+      "name": "balance",
+      "plan_pose": [
+        7.15,
+        1.67,
+        -2.64,
+        6.92352,
+        1.17192,
+        -3.66402,
+        65,
+        0
+      ],
+      "image": "e03468-nov-balance.png",
+      "seconds": 16.696933195999918,
+      "sha256": "d1078ba651a764d26d8b1e59b3bcae4f13e08e2776eddeb61e5f75bcaed69aac",
+      "bytes": 491082
+    },
+    {
+      "name": "chambre",
+      "plan_pose": [
+        -4.9,
+        5.637028539999999,
+        -2.75,
+        -6.2,
+        4.86702854,
+        -2.75,
+        65,
+        1
+      ],
+      "image": "e03468-nov-chambre.png",
+      "seconds": 15.394139893000101,
+      "sha256": "69d509312b2da9225e0e602fe0550cc4a16a600967aacc29ea59512828eaa0a2",
+      "bytes": 467813
+    }
+  ]
+}

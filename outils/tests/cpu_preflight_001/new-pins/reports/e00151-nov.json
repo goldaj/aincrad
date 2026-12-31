@@ -1,0 +1,94 @@
+{
+  "tag": "e00151-nov",
+  "plan_id": 100151,
+  "plan_sha256": "c89b2658f31babbb36c457041767bebf87cf1b3452452f0281719d5422339d36",
+  "glb_sha256": "6ec719f8389ee250a52f7ae3ab98880ef94696036dfcb24071c75b6ed62526aa",
+  "blender": "4.3.2",
+  "device": "Cycles CPU",
+  "resolution": [
+    480,
+    270
+  ],
+  "samples": 8,
+  "threads": 4,
+  "seed": 42,
+  "lots": 38,
+  "visible_lots": 37,
+  "collider_lots_hidden": 1,
+  "visible_instances": 57,
+  "series_transform_verified": 57,
+  "max_native_transform_error_m": 1.066240299940009e-06,
+  "visible_triangles_instanced": 91020,
+  "setup_s": 0.6050002500005576,
+  "view_source": "frozen explicit",
+  "views": [
+    {
+      "name": "arrivee_reconstruite",
+      "plan_pose": [
+        0.0,
+        1.752,
+        -1.71,
+        4.937478528021986,
+        1.004809337632004,
+        -1.961021710997112,
+        68.0,
+        0
+      ],
+      "image": "e00151-nov-arrivee_reconstruite.png",
+      "seconds": 2.6102386200000183,
+      "sha256": "14689bcd425026680d5978a5de33481cd5efca1931605f075d4896a2615d9c01",
+      "bytes": 329376
+    },
+    {
+      "name": "peignes",
+      "plan_pose": [
+        -4.85,
+        1.67,
+        -2.6,
+        -4.85,
+        1.24,
+        -1.46,
+        64,
+        0
+      ],
+      "image": "e00151-nov-peignes.png",
+      "seconds": 2.6971820049993767,
+      "sha256": "c4c09b2253cde13f2dfb4d8a01c9b97843f8a560f68bd56013574724ed34019d",
+      "bytes": 297161
+    },
+    {
+      "name": "finition-haute",
+      "plan_pose": [
+        4.4,
+        5.664470374,
+        -7.48,
+        4.4,
+        5.054470374,
+        -8.55,
+        64,
+        0
+      ],
+      "image": "e00151-nov-finition-haute.png",
+      "seconds": 2.5026224169996567,
+      "sha256": "1b7e9a99887bb62c7bfd1537dd74b638f1857f55aa10101348b2071aae90b183",
+      "bytes": 291750
+    },
+    {
+      "name": "escalier",
+      "plan_pose": [
+        -7.66,
+        1.67,
+        -7.0,
+        -1.0,
+        2.1,
+        -7.0,
+        64,
+        0
+      ],
+      "image": "e00151-nov-escalier.png",
+      "seconds": 2.2797273920004955,
+      "sha256": "aefb9742fe5b5e4350c3af82d1f9006f844ff4390640d32ca2da27c4a27b4250",
+      "bytes": 345856
+    }
+  ]
+}
