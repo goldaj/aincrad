@@ -459,11 +459,31 @@
           "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058513236
+        },
+        {
+          "asset_sha256": "0ae5ee956c0006d4735d64e5507cdd6628324871d45189ee93c00e58389cbabc",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "ab3de4e05fa2e78fa54e60785af8100b63f3d6c16c0e2943c337fdb129f4e8d8",
+          "inventory_source_commit": "692309b201ff08bb57e554155ae79d3e51a2ee10",
+          "inventory_summary_sha256": "ceab3a40ac271a37e8dfac33e7c6d0bd0c540d6cfe5060d86787c9f75e42991a",
+          "main_pin": "1849fd7c0b5259cb9ef62fb2a8e1ce1f9f9e0d5f",
+          "nonce": "2d1640997bbb4637970300ece990b8d7",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
+          "plan_sha256": "b8a221e48aa224b8699fc4611266e297271620de699eaf8ea23214197c80884d",
+          "prior_candidate_pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "51bb0b60903067505a5a0356069b74e11b2848b9",
+          "reason": "Reprise historique E37 pre-cutoff; measured slab-roof perimeter, three suspended lamp mounts and ten decorative mount gaps; preserve exact original appearance, arrival yaw and routes; independent CPU and native QA required.",
+          "refs_sha256": "f0a7ac23080f54335e809582a7a2762265c1943fc62f5f84e635adbe176bf201",
+          "source_ref": "refs/heads/dot/interieurs001-residentiel-09",
+          "utc_ns": 1798743698264417300
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "04d6b846ad2b2e19e562b7023a4a41b8425e9e4d",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00040": {
       "history": [
