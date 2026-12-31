@@ -672,11 +672,19 @@
           "pin": "2d8237b038a4f8af090d3f171ff7409bc06ca9c2",
           "reason": "V3 minimal arrival yaw correction after native V2 entry no-rebound failure; native replay required",
           "utc_ns": 1798750147247776300
+        },
+        {
+          "nonce": "7e77be03d4fc4d3d85fed46b31d0970f",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "7a1b8013824713d19e514e6fbb5c4a6732b8f237",
+          "reason": "E36 V3 candidate 2d8237b038a4f8af090d3f171ff7409bc06ca9c2 published main/dot after native QA 552/552 46 views 231.13m independent favorable; QA df817bc007644076ecf4ac258f94864cec24a101; publication proof B120DF20740CCBD7A492D9A068813E0878BF1AD285298967A5CCDA5B3C4BD75A",
+          "utc_ns": 1798751116914426500
         }
       ],
       "owner": "atelier-potions",
-      "pin": "2d8237b038a4f8af090d3f171ff7409bc06ca9c2",
-      "status": "candidate"
+      "pin": "7a1b8013824713d19e514e6fbb5c4a6732b8f237",
+      "status": "merged"
     },
     "e00037": {
       "history": [
