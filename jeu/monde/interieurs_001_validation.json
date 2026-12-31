@@ -489,6 +489,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-flotteurs-de-laube-r0004--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "513d58a2c7197997ed419f796cba7c88e1b968c4b9cc5dd6f6f1372937581f6d"
+    },
+    "L0005": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/l0005.glb": "b1f2ca4129e75370938c7f4a9d87f09bf5d3a2048e2166e5edf8cce539b01cdf"
+      },
+      "preuve": "docs/plateau/essais.md#cabinet-des-loupes-de-cuivre-l0005--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "bdcaa3b945137a19fc689dbdf04e663f5600d3d02231db394750d4f434d297da"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

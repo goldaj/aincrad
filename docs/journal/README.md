@@ -2822,3 +2822,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · L0224** — [Recette finale](../plateau/essais.md#la-logette-aux-brins-de-saule-l0224--contrôle-final-du-31-décembre-2026) : 685/685, 60 nouvelles vues, 180.77 m à pied et régression E01668 178/178. Revue indépendante favorable.
 
 - **Assistant · R0004** — [Recette finale](../plateau/essais.md#atelier-des-flotteurs-de-laube-r0004--contrôle-final-du-31-décembre-2026) : 585/585, 60 nouvelles vues, 155.19 m à pied et régression L0224 182/182. Revue indépendante favorable.
+
+- **Assistant · L0005** — [Recette finale](../plateau/essais.md#cabinet-des-loupes-de-cuivre-l0005--contrôle-final-du-31-décembre-2026) : 879/879, 70 nouvelles vues, 240.37 m à pied et régression R0004 140/140. Revue indépendante favorable.
