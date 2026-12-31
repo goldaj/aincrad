@@ -2564,3 +2564,6 @@ Séance de la promenade 3D. Heure du message indisponible. Les interventions son
 
 
 - **31 décembre 2026 · Romans et annexes** — [F9 p.57–64](../sources/retours.md#relecture-séquentielle-du-pdf-f9--pages-5764) (64/376), deux issues opposées dans la grotte Underworld et planche non archivée ; [V5 p.129–136](../sources/sao-1-2.md#relecture-séquentielle-du-pdf-v5--pages-129136) (136/204), distance Grandum-halte déjà connue et éclairage du logement 061. **852 PDF locales,16 112 éléments ODT.** Aucun modèle, cote, tracé, note, choix ou média modifié.
+
+
+- **31 décembre 2026 · Lecteurs/conception** — [Villa Lante](../../etages/004.md) : comparaison hors canon de quatre photographies institutionnelles, eau axiale, niche ombragée et miroir d'eau vu à travers la végétation. Liens directement dans fiche 004, aucun nouveau lieu ni choix artistique. **2416 sources /2232 URL.** Aucun modèle, cote, tracé, note, choix ou média modifié.

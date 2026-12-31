@@ -743,3 +743,6 @@ Les recherches réalisées depuis le 28 décembre enrichissent directement les d
 
 
 **FSUZ55** — [F223 au 055](../cartes/lecteurs.md#f223--sentier-entre-cristaux-et-puits-éclairé-par-le-haut), texte japonais de lecteur, hypothèse de décor et non cote canonique. **2415 sources /2231 URL.**
+
+
+**ANAVILLALANTE** — [Référence de conception](../../etages/004.md), notice du ministère italien et quatre photos réellement vues ; aucune filiation canonique. **2416 sources /2232 URL.**
