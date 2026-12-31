@@ -218,33 +218,168 @@ def coffre(d,x,z,y,a,ton):
     d.bloc((x,y+h*.5,z),(w*c+prof*s,h,w*s+prof*c))
     d.serie("CoffreFamille"+ton,(x,y,z),a,modele_coffre,ton)
 
-def modele_lit(m,grand,ton):
+def modele_lit(m,grand,ton,variante):
     w=1.78 if grand else 1.13;L=2.15 if grand else 1.94
-    for s in (-1,1):
-        for k in (-1,1):
-            h=1.25 if k<0 else .79
-            m.taille_douce((s*w*.49,h*.5,k*L*.47),(.14,h,.15),NOYER,BOIS,coupe=.034)
-            m.boule((s*w*.49,h+.04,k*L*.47),(.09,.10,.08),PIN,BOIS,13,7)
-        m.taille_douce((s*w*.49,.32,0),(.15,.22,L),PIN,BOIS,coupe=.02)
-    m.bloc((0,.465,0),(w-.1,.22,L-.15),LIN,ÉTOFFE)
-    for j in range(7):
-        xx=((j+.5)/7-.5)*w*.91
-        m.boule((xx,.60,L*.20),(w*.068,.082,L*.25),melange(ton,.90+.13*sin(j*1.3)),ÉTOFFE,14,7)
-    # Clear pillow head and blanket; slight natural contact only with mattress.
-    for s in (-1,1):
-        m.boule((s*w*.218,.61,-L*.27),(w*.205,.13,.255),CHAU,ÉTOFFE,17,9)
-    m.bloc((0,.83,-L*.47),(w+.03,.61,.12),NOYER,BOIS)
-    for j in range(7):
-        u=((j+.5)/7-.5)*w
-        h=.83+.27*(1-abs(u)/(w*.5))
-        m.poutre((u,.70,-L*.47+.067),(u,h,-L*.47+.067),.026,CUIVRE,LAITON)
-    m.bloc((0,.58,L*.48),(w+.03,.28,.12),ton,BOIS)
-def lit(d,x,z,y,a,grand,ton):
-    w=1.78 if grand else 1.13;L=2.15 if grand else 1.94
-    w,prof,h=w+.16,L+.16,1.29;c,s=abs(cos(a)),abs(sin(a))
-    d.bloc((x,y+h*.5,z),(w*c+prof*s,h,w*s+prof*c))
-    d.serie(("LitJouesSoleil" if grand else "LitVoyageurJoues")+ton,(x,y,z),a,modele_lit,grand,ton)
+    haut=2.19 if variante==1 else 2.13 if variante==5 else 1.28
+    # Géométrie propre à l'usage, pas de simple variante chromatique.
+    if variante==1:
+        # Lit parental à quatre colonnes et ciel textile festonné.
+        for u in (-w*.49,w*.49):
+            for z in (-L*.47,L*.47):
+                profil(m,u,.03,z,[(0,.068),(.24,.081),(.46,.052),(.95,.067),(1.54,.050),(1.92,.075),(2.07,.062)],NOYER,BOIS,14)
+            m.taille_douce((u,2.04,0),(.09,.12,L),PIN,BOIS,coupe=.022)
+        for z in (-L*.47,L*.47):m.taille_douce((0,2.04,z),(w+.06,.12,.10),PIN,BOIS,coupe=.024)
+        for j in range(6):
+            zz=((j+.5)/6-.5)*L*.96
+            m.taille_douce((0,2.12,zz),(w+.05,.06,L*.16),LIN,ÉTOFFE,coupe=.018)
+            for u in (-w*.50,w*.50):m.boule((u,1.98,zz),(.029,.11,L*.080),ton,ÉTOFFE,12,6)
+    elif variante==5:
+        # Deux couchages étagés dans la chambre des enfants.
+        for u in (-w*.49,w*.49):
+            for z in (-L*.47,L*.47):m.taille_douce((u,1.02,z),(.14,2.02,.15),NOYER,BOIS,coupe=.03)
+        for u in (-w*.49,w*.49):
+            m.taille_douce((u,1.35,0),(.12,.19,L),PIN,BOIS,coupe=.023)
+            m.taille_douce((u,1.81,0),(.08,.14,L),ton,BOIS,coupe=.02)
+        m.bloc((0,1.43,0),(w-.12,.17,L-.14),CHAU,ÉTOFFE)
+        m.taille_douce((0,1.57,.14),(w-.19,.065,L*.62),ton,ÉTOFFE,coupe=.021)
+        m.boule((0,1.58,-L*.27),(w*.38,.10,.245),LIN,ÉTOFFE,16,8)
+        for z in (-.58,-.16):
+            m.poutre((w*.44,.03,z),(w*.44,1.78,z),.052,PIN,BOIS)
+        for j in range(4):m.poutre((w*.44,.27+j*.32,-.58),(w*.44,.27+j*.32,-.16),.035,NOYER,BOIS)
+    elif variante in (2,3,7):
+        # Petits lits bas et jour, avec une extrémité pleine ou arrondie.
+        for u in (-w*.45,w*.45):
+            for z in (-L*.44,L*.44):
+                m.taille_douce((u,.26,z),(.14,.46,.15),NOYER,BOIS,coupe=.025)
+        if variante==2:
+            m.bloc((0,.70,-L*.46),(w+.07,.70,.13),PIN,BOIS)
+            m.courbe([(u,.98+.16*(1-(u/(w*.5))**2),-L*.46+.067)for u in (-w*.45,-w*.30,-w*.15,0,w*.15,w*.30,w*.45)],.029,ton,BOIS,6)
+        elif variante==3:
+            m.taille_douce((0,.57,-L*.44),(w,.45,.17),NOYER,BOIS,coupe=.052,k=2)
+            m.taille_douce((0,.49,L*.44),(w,.29,.12),NOYER,BOIS,coupe=.036)
+            for u in (-w*.40,w*.40):m.boule((u,.85,-L*.44),(.10,.10,.09),PIN,BOIS,12,6)
+        else:
+            for j in range(5):
+                u=(j-2)*w*.16
+                m.taille_douce((u,.70,-L*.45),(.16,.65,.11),NOYER,BOIS,coupe=.034,k=2)
+    else:
+        for u in (-w*.49,w*.49):
+            for z in (-L*.47,L*.47):
+                h=1.26 if z<0 else .79
+                m.taille_douce((u,h*.5,z),(.14,h,.15),NOYER,BOIS,coupe=.034)
+                m.boule((u,h+.04,z),(.09,.10,.08),PIN,BOIS,13,7)
+        if variante==4:
+            for j in range(7):
+                u=(j-3)*w*.127
+                m.poutre((u,.66,-L*.47),(u,1.19-.11*abs(j-3)/3,-L*.47),.043,PIN,BOIS)
+            m.taille_douce((0,.96,-L*.47),(w,.10,.12),ton,BOIS,coupe=.027)
+        else:
+            m.taille_douce((0,.87,-L*.46),(w+.03,.61,.12),NOYER,BOIS,coupe=.043,k=2)
+            for j in range(5):
+                u=(j-2)*w*.16
+                m.face([(u-.04,.88,-L*.46+.069),(u,1.11,-L*.46+.069),(u+.04,.88,-L*.46+.069),(u,.70,-L*.46+.069)],CUIVRE,BOIS)
+        m.taille_douce((0,.55,L*.47),(w+.03,.25,.12),ton,BOIS,coupe=.026)
+    for u in (-w*.49,w*.49):m.taille_douce((u,.32,0),(.14,.22,L),PIN,BOIS,coupe=.02)
+    m.bloc((0,.465,0),(w-.10,.22,L-.15),LIN,ÉTOFFE)
+    # Couvertures adaptées à chaque personne : plis, carreaux et bandes.
+    if variante in (2,5):
+        m.taille_douce((0,.625,L*.17),(w-.14,.10,L*.55),ton,ÉTOFFE,coupe=.033,k=2)
+        for i in range(4):m.bloc((0,.685,(i-1.5)*L*.12+.10),(w-.18,.014,.024),CHAU,ÉTOFFE)
+    elif variante in (3,7):
+        m.taille_douce((0,.615,L*.24),(w-.14,.08,L*.46),ton,ÉTOFFE,coupe=.040,k=2)
+        m.taille_douce((0,.69,L*.39),(w-.20,.08,.28),CHAU,ÉTOFFE,coupe=.024)
+    else:
+        for j in range(7):
+            xx=((j+.5)/7-.5)*w*.91
+            m.boule((xx,.60,L*.20),(w*.068,.082,L*.25),melange(ton,.90+.13*sin(j*1.3)),ÉTOFFE,14,7)
+    if grand:
+        for u in (-w*.218,w*.218):m.boule((u,.64,-L*.26),(w*.205,.11,.235),CHAU,ÉTOFFE,17,9)
+    else:m.boule((0,.64,-L*.26),(w*.39,.105,.225),CHAU,ÉTOFFE,17,9)
+    if variante==2:
+        # Un petit jouet en bois posé sur la couverture.
+        m.taille_douce((.13,.73,L*.31),(.26,.13,.12),PIN,BOIS,coupe=.023)
+        for u in (-.06,.06):m.boule((.13+u,.73,L*.31+.08),(.043,.043,.029),NOYER,BOIS,12,6)
 
+def lit(d,x,z,y,a,grand,ton,variante):
+    w=1.78 if grand else 1.13;L=2.15 if grand else 1.94
+    w,prof,h=w+.16,L+.16,2.20 if variante==1 else 2.13 if variante==5 else 1.35;c,s=abs(cos(a)),abs(sin(a))
+    d.bloc((x,y+h*.5,z),(w*c+prof*s,h,w*s+prof*c))
+    d.serie("LitFamille"+str(variante)+str(int(grand))+ton,(x,y,z),a,modele_lit,grand,ton,variante)
+
+def chevet(d,x,z,y,a,v):
+    m=d.lot("ChevetsFamillesTroisUsages","Mobilier")
+    with place(d,m,x,z,y,.84,.64,.96,a):
+        if v==0:
+            m.taille_douce((0,.31,0),(.78,.56,.58),NOYER,BOIS,coupe=.028)
+            m.taille_douce((0,.63,0),(.84,.14,.64),PIN,BOIS,coupe=.027)
+            m.taille_douce((0,.36,.30),(.64,.36,.045),OLIVE,BOIS,coupe=.022)
+            m.boule((0,.37,.339),(.044,.033,.019),CUIVRE,LAITON,10,5)
+            parchemin(m,-.16,.706,0,.32,.28,ouvert=False,teinte=BLEU)
+            cierge(m,.21,.705,0,.24,allume=True)
+        elif v==1:
+            for u in (-.31,.31):m.taille_douce((u,.30,0),(.12,.58,.57),NOYER,BOIS,coupe=.021)
+            m.taille_douce((0,.63,0),(.84,.14,.64),PIN,BOIS,coupe=.028)
+            m.bloc((0,.19,0),(.72,.10,.56),PIN,BOIS)
+            with m.repere(0,.706,0):linge(m,.54,.39,3)
+            m.boule((.23,.77,-.16),(.055,.055,.055),ROUILLE,ÉTOFFE,13,6)
+        else:
+            # Chevet de voyage : caisse d'usage et petit flacon avec carnet.
+            m.taille_douce((0,.30,0),(.81,.55,.61),PIN,BOIS,coupe=.035,k=2)
+            for u in (-.32,.32):
+                m.bloc((u,.30,.311),(.09,.52,.025),NOYER,BOIS)
+            m.taille_douce((0,.63,0),(.84,.13,.64),NOYER,BOIS,coupe=.024)
+            vase(m,.20,.697,0,.24,BLEU,anse=True)
+            parchemin(m,-.18,.697,0,.30,.25,ouvert=True,teinte=ROUILLE)
+
+def cadre_famille(d,x,y,z,a,w,h,v):
+    m=d.lot("PanneauxSouvenirsFamilles","Ornement")
+    with m.repere(x,y,z,a):
+        m.taille_douce((0,0,-.031),(w,h,.065),NOYER,BOIS,coupe=.025)
+        m.bloc((0,0,.009),(w-.085,h-.085,.018),LIN if v%2 else BLEU,ÉTOFFE)
+        if v%3==0:
+            for k in range(3):
+                u=(k-1)*w*.22
+                m.face([(u-w*.078,-h*.23,.024),(u-w*.078,h*.02,.024),(u,h*.24,.024),(u+w*.078,h*.02,.024),(u+w*.078,-h*.23,.024)],PIN,BOIS)
+        elif v%3==1:
+            for j in range(5):
+                u=(j-2)*w*.13
+                m.face([(u-w*.04,-h*.14,.024),(u,h*.28,.024),(u+w*.04,-h*.14,.024)],OLIVE,ÉTOFFE)
+        else:
+            for k in range(3):
+                u=(k-1)*w*.22
+                m.boule((u,0,.028),(w*.075,h*.15,.013),ROUILLE,BOIS,12,6)
+
+def flanc_famille(d):
+    m=d.lot("FriseFlancTroisFoyers","Ornement")
+    for x0,z0,y,ht,a,b in ((-1.60,-10.10,0,H,-1.60,7.20),(7.20,-7.65,H,H2,7.20,-1.60)):
+        for f in (.20,.37,.54,.71,.88):
+            x=a+(b-a)*f;yy=y+.22+ht*f*.31;z=z0+.868
+            m.taille_douce((x,yy,z),(.72,.37,.029),BLEU,BOIS,coupe=.019)
+            for k in (-1,0,1):
+                u=x+k*.18
+                m.face([(u-.045,yy-.075,z+.018),(u-.045,yy+.022,z+.018),(u,yy+.108,z+.018),(u+.045,yy+.022,z+.018),(u+.045,yy-.075,z+.018)],LIN if k else LIMON,BOIS)
+
+def jeu_anneaux(d,x,z,y):
+    # Jeu familial haut distinct : anneaux colorés et piste radiale, aucune règle interactive.
+    m=d.lot("TableJeuAnneauxRadiaux","Mobilier")
+    with place(d,m,x,z,y,1.40,1.40,.73,0):
+        profil(m,0,.02,0,[(0,.50),(.10,.36),(.19,.17),(.57,.16),(.66,.32)],NOYER,BOIS,18)
+        profil(m,0,.62,0,[(0,.64),(.06,.70),(.13,.67)],PIN,BOIS,24)
+        for r in (.19,.34,.50):
+            m.courbe([(r*cos(k*tau/32),.758,r*sin(k*tau/32))for k in range(33)],.015,BLEU,BOIS,6)
+        for i in range(9):
+            a=i*tau/9
+            m.poutre((.19*cos(a),.757,.19*sin(a)),(.51*cos(a),.757,.51*sin(a)),.012,NOYER,BOIS)
+        for i in range(3):
+            a=i*tau/3 + .3;xx=.37*cos(a);zz=.37*sin(a)
+            profil(m,xx,.758,zz,[(0,.04),(.13,.034),(.17,.028)],NOYER,BOIS,11)
+            for r,hh in ((.09,.79),(.065,.82)):
+                m.courbe([(xx+r*cos(k*tau/20),hh,zz+r*sin(k*tau/20))for k in range(21)],.024,(ROUILLE,LIN,OLIVE)[i],BOIS,6)
+    # Même assises et emprise que le jeu du rez; trajectoires inchangées.
+    for i,(dx,dz) in enumerate(((-1.14,0),(0,-1.13),(.98,.28))):
+        xx=x+dx;zz=z+dz
+        d.serie("TabouretIvoire" if i%2 else "TabouretOlive",(xx,y,zz),.28*i,tabouret,LIN if i%2 else OLIVE,.15 if i%2 else 0)
+        d.pilier(xx,zz,.29,.49,y=y,n=10)
 def patere(d,x,y,z,a,ton):
     m=d.lot("PatereTissusFamiliaux","Décors")
     with m.repere(x,y,z,a):
@@ -286,10 +421,11 @@ def console_linge(d,x,z,y,a):
             with m.repere(k*.46,.852,0):linge(m,.54,.39,3)
 def construire(cle=KEY):
     assert cle==KEY
-    d=Maison(ID,NOM,"Maison de la cité, E00014",ANCHOR,NORMAL,ambiance="ferme",recul=2.12)
-    d.plan.update(court="Trois cheminées",superpose=True,largeur_entree=1.13,largeur_sortie=1.08,portee=3.02,accueil=2.10,
+    d=Maison(ID,NOM,"Logis des trois cheminées, E00014",ANCHOR,NORMAL,ambiance="ferme",recul=2.12)
+    d.plan.update(court="Trois cheminées",superpose=True,orientation_accueil=-1.294,largeur_entree=1.13,largeur_sortie=1.08,portee=3.02,accueil=2.10,
         axe=[[0,0],[0,-2.1],[0,-5.1]],eclairage={"fond":"d8d5be","ambiant":"e1dec9","energie":.45,"brume":"c5c6b7","densite":.0024,"lueur":.35})
     architecture(d)
+    flanc_famille(d)
     fourneau(d);garde_manger(d)
     tissage_sol(d,0,-3.3,0,2.4,4.2,OLIVE)
     tissage_sol(d,5.35,-3.62,0,4.70,3.8,BLEU)
@@ -302,19 +438,27 @@ def construire(cle=KEY):
     patere(d,-3.18,1.97,-6.10,-pi/2,BLEU)
     # Chambre ouest avant, chambre arrière; famille est, espace de linge.
     for n,y in ((1,H),(2,H+H2)):
-        lit(d,-6.6,-2.02,y,pi,True,OLIVE if n==1 else BLEU)
+        lit(d,-6.6,-2.02,y,pi,True,OLIVE if n==1 else BLEU,1 if n==1 else 4)
         coffre(d,-8.55,-4.75,y,-pi/2,BLEU if n==1 else LIN)
-        lit(d,-7.60,-8.62,y,pi,False,BLEU if n==1 else ROUILLE)
-        lit(d,-5.95,-10.47,y,0,False,LIN if n==1 else OLIVE)
+        lit(d,-7.60,-8.62,y,pi,False,BLEU if n==1 else ROUILLE,5 if n==1 else 2)
+        lit(d,-5.95,-10.47,y,0,False,LIN if n==1 else OLIVE,2 if n==1 else 3)
         coffre(d,-8.77,-11.15,y,-pi/2,OLIVE)
-        lit(d,6.85,-1.94,y,pi,True,BLEU if n==1 else OLIVE)
+        lit(d,6.85,-1.94,y,pi,True,BLEU if n==1 else OLIVE,6 if n==1 else 7)
         coffre(d,9.18,-4.20,y,pi/2,LIN)
         patere(d,-3.51,y+1.98,-1.55,pi/2,ROUILLE if n==2 else OLIVE)
+        chevet(d,-8.10,-1.18,y,pi,0 if n==1 else 2)
+        chevet(d,-7.78,-10.31,y,0,1 if n==1 else 2)
+        chevet(d,8.52,-1.12,y,pi,2 if n==1 else 0)
+        cadre_famille(d,-6.15,y+2.42,-.30,pi,.76,.61,n)
+        cadre_famille(d,6.15,y+2.01,-.30,pi,.76,.72,n+2)
+        cadre_famille(d,-9.82,y+2.06,-5.35,-pi/2,.83,.76,n+1)
+        cadre_famille(d,9.82,y+2.06,-6.45,pi/2,.83,.76,n+3)
+        cadre_famille(d,-5.1,y+2.05,-D+.30,0,.73,.75,n)
         # Les linges peuvent se ranger sans marcher sur la volée.
         tissage_sol(d,0,-3.35,y,2.25,4.37,BLEU if n==1 else OLIVE)
         tissage_sol(d,-5.7,-4.50,y,2.8,1.63,OLIVE if n==1 else BLEU)
         if n==1:console_linge(d,5.40,-4.85,y,0)
-        if n==2:coin_jeux(d,7.8,-9.6,y)
+        if n==2:jeu_anneaux(d,7.8,-9.6,y)
     # Lumières de zone, plus claires que les précédents logis, galerie froide et chaleur cuisine.
     for x,z,y,plafond,ton,r,energie in [
         (-6.5,-3.2,0,H,"f4e2be",5.2,1.70),(-6.9,-8.2,0,H,"ffd6a2",5.2,1.79),
@@ -334,14 +478,14 @@ def construire(cle=KEY):
       ("Chambre haute",-4.93,-3.70,H+H2),("Dormeurs haut",-4.8,-9.4,H+H2),
       ("Repos Est",4.75,-3.58,H+H2),("Jeu haut",5.92,-9.6,H+H2)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
-    vues=[("entree",0,-2.1,0,0,1.35,-6.5,71),("cuisine",-4.65,-4,0,-5.93,1.1,-2.84,72),
+    vues=[("entree",0,-2.1,0,5.35,1.35,-3.62,73),("cuisine",-4.65,-4,0,-5.93,1.1,-2.84,72),
       ("fourneau",-6.5,-5.05,0,-8.6,1.4,-5.05,70),("reserve",-6.5,-8.78,0,-6.93,1.15,-10.65,73),
       ("convives",2.78,-3.65,0,5.35,.95,-3.65,75),("jeux",4.02,-7.35,0,5.80,.85,-7.35,69),
       ("palier",8.13,-10.1,H,4.2,H+1.3,-7.65,76),("chambre-ouest",-4.93,-3.7,H,-6.6,H+1.05,-2.02,73),
       ("dormeurs",-4.8,-9.4,H,-7.60,H+1.05,-8.62,72),("chambre-est",4.75,-3.58,H,6.85,H+1.1,-1.94,73),
       ("montee-haute",8.13,-7.65,H,1,H+2.25,-7.65,73),("galerie-haute",-2.4,-7.65,H+H2,0,H+H2+1.25,-3.2,72),
       ("chambre-haute",-4.93,-3.7,H+H2,-6.6,H+H2+1.05,-2.02,74),
-      ("jeu-haut",5.92,-9.6,H+H2,7.8,H+H2+.86,-9.6,73),("sortie",0,-3.4,0,0,1.3,-.1,70)]
+      ("dormeurs-haut",-4.8,-9.4,H+H2,-7.60,H+H2+1.05,-8.62,73),("repos-est",4.75,-3.58,H+H2,6.85,H+H2+1.10,-1.94,73),("jeu-haut",5.92,-9.6,H+H2,7.8,H+H2+.86,-9.6,73),("sortie",0,-3.4,0,0,1.3,-.1,70)]
     for nom,x,z,y,tx,ty,tz,f in vues:d.vue(nom,(x,y+1.67,z),(tx,ty,tz),f)
     d.plan["parcours"]=[[0,-2.1],[-1.95,-3.85],[-4.65,-3.85],[-4.65,-5.4],[-6.5,-5.05],[-4.65,-5.4],[-4.65,-8.8],[-6.5,-8.78],[-4.65,-8.8],[-1.95,-8.8],
        [0,-5.0],[2.78,-3.65],[2.78,-5.9],[4.02,-7.35],[2.78,-5.9],[0,-7.0],[-2.25,-7.0],[-2.25,-10.1],[-1.6,-10.1,0],[7.2,-10.1,H],
