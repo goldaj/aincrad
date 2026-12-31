@@ -245,8 +245,8 @@ def chevet_lecture(d,x,z,y,a):
         with m.repere(.50,.762,.11):vase(m,0,0,0,.19,MIEL,anse=False)
 def construire(cle=KEY):
     assert cle==KEY
-    d=Maison(ID,NOM,"Maison de la cité, E00037",ANCHOR,NORMAL,ambiance="ferme",recul=2.1)
-    d.plan.update(court="Heures de bois",superpose=True,largeur_entree=.95,largeur_sortie=.90,portee=2.85,accueil=2.05,
+    d=Maison(ID,NOM,"Logis du gardien des heures, E00037",ANCHOR,NORMAL,ambiance="ferme",recul=2.1)
+    d.plan.update(court="Heures de bois",superpose=True,largeur_entree=.95,largeur_sortie=.90,portee=2.85,accueil=2.05,orientation_accueil=-1.2478438499001046,
         axe=[[0,0],[0,-2.05],[0,-4.75]],eclairage={"fond":"d8cdb8","ambiant":"e7e2cc","energie":.45,"brume":"c9c4aa","densite":.0024,"lueur":.32})
     architecture(d)
     table_repas(d,-2.94,-2.51,0);poele(d)
@@ -279,7 +279,7 @@ def construire(cle=KEY):
     stations=[("Entrée",0,-2.05,0),("Repas",-1.38,-2.53,0),("Salon",3.40,-3.80,0),("Réserve",-3.63,-6.18,0),("Poêle",-3.36,-4.55,0),("Pied de volée",-4.17,ZA,0),
       ("Palier premier",4.17,ZA,H),("Galerie",4.16,-5.82,H),("Atelier",-1.62,-2.12,H),("Sabliers",3.56,-2.88,H),("Palier deuxième",-4.17,ZB,U),("Chambre",-2.22,-2.17,U),("Repos haut",3.32,-3.33,U),("Lecture haute",3.58,-7.76,U)]
     for nom,x,z,y in stations:d.repere(nom,x,z,y)
-    vues=[("entree",0,-2.05,0,1.25,1.45,-4.6,73),("repas",-1.38,-2.53,0,-2.94,1.05,-2.51,72),("salon",3.4,-3.80,0,4.52,1.12,-3.84,70),
+    vues=[("entree",0,-2.05,0,4.99,1.96,-3.72,73),("repas",-1.38,-2.53,0,-2.94,1.05,-2.51,72),("salon",3.4,-3.80,0,4.52,1.12,-3.84,70),
       ("reserve",-3.63,-6.18,0,-4.52,1.45,-6.18,71),("poele",-3.36,-4.55,0,-4.57,1.18,-4.55,72),("montee",-4.17,ZA,0,0,1.8,ZA,72),("palier",4.17,ZA,H,4.17,H+1.14,-4.2,72),
       ("atelier",-1.62,-2.12,H,-3.39,H+1.17,-2.14,73),("sabliers",3.56,-2.88,H,4.43,H+1.22,-2.88,72),("montee2",4.16,ZB,H,0,H+1.8,ZB,74),
       ("chambre",-2.22,-2.17,U,-3.64,U+1.03,-2.12,75),("repos",3.32,-3.33,U,4.49,U+1.1,-3.32,73),("palier2",-4.17,ZB,U,-2.30,U+1.1,-2.9,74),
