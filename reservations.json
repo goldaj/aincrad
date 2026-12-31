@@ -2439,10 +2439,18 @@
           "pin": "f627264accc5c50dcf9b313244ae0694bf7eb0a3",
           "reason": "V5 exact 31 views, 23 CPU frames, toolkit PR38 witnesses; native QA and independent review pending",
           "utc_ns": 1798729894716784100
+        },
+        {
+          "nonce": "4f347a90e75c49e592de139767b05212",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "0946449da3981c554b948a7ca5e5ec56dc9a1150",
+          "reason": "V9 prevention cibl\u00e9e support lit/banc, assemblages repas/chevet et portions, 29/33 lots exacts et plan identique, CPU independant favorable, QA native requise",
+          "utc_ns": 1798743655458872500
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": "f627264accc5c50dcf9b313244ae0694bf7eb0a3",
+      "pin": "0946449da3981c554b948a7ca5e5ec56dc9a1150",
       "status": "candidate"
     },
     "l0001": {
