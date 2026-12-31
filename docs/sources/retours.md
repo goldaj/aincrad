@@ -287,3 +287,7 @@ Deux cents éléments supplémentaires relus le 31 décembre 2026 (800/2 343). L
 ## Relecture séquentielle du témoin T5 — §801–1000
 
 Deux cents nouveaux éléments relus le 31 décembre 2026 (1 000/2 343). §801–822 poursuit la scène en GGO ; au §823 débute le chapitre 4 dans le monde réel. École, rue commerciale, habitation, salle d'arcade, bibliothèque municipale et salon de thé (§824–968) sont des décors terrestres et non des lieux du château. Les échanges ultérieurs portent sur GGO. Les §813 et 937 sont des noms de fichiers d'illustrations sans image embarquée dans cet ODT. Aucun nouveau repère spatial du SAO initial. **14 769 éléments ODT cumulés ; 668 pages PDF locales.** Aucun fichier original copié, aucune cote, carte, note ou média modifié. Suite §1001–1200.
+
+## Relecture séquentielle du témoin T5 — §1001–1200
+
+Deux cents éléments supplémentaires relus le 31 décembre 2026 (1 200/2 343). Le §1025–1032 décrit l'accès et les pièces de l'appartement terrestre de Shino ; §1068 une route de montagne du monde réel ; §1084–1086 un bureau de poste terrestre ; les souvenirs suivants et les évocations de GGO (§1189–1200) ne concernent pas la topographie d'Aincrad. Rien à transférer aux fiches ou plans du château. **14 969 éléments ODT cumulés ; 676 pages PDF locales.** Aucun fichier source copié ; pas de média, cote, tracé, note, choix ou modèle modifié. Suite §1201–1400.
