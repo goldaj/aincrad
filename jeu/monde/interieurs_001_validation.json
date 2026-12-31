@@ -181,6 +181,20 @@
       },
       "preuve": "docs/plateau/essais.md#savonnerie-des-vergers-r1217--contrôle-final-du-31-décembre-2026",
       "plan_sha256": "3c8dbdf5230d64c926ac9fb9143d6c2bf22c51ca7fb1365f831057aec37226c0"
+    },
+    "E00023": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00023.glb": "0d5aa9238aa1471a3a7ea5f662f34952a69f13a7f1f93642c9193ad565b6ff98"
+      },
+      "preuve": "docs/plateau/essais.md#ébénisterie-des-arches-e00023--contrôle-final-du-31-décembre-2026",
+      "plan_sha256": "c375c6c5be3c12c41166754c8d5d7fa1ebd5b2354a7a3b8a9272206cbcbee75a"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

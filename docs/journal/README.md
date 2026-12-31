@@ -2778,3 +2778,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00024** — [Recette finale](../plateau/essais.md#fromagerie-du-ciel-frais-e00024--contrôle-final-du-31-décembre-2026) : 582/582, 50 nouvelles vues, 212.02 m à pied et régression E00018 218/218. Revue indépendante favorable.
 
 - **Assistant · R1217** — [Recette finale](../plateau/essais.md#savonnerie-des-vergers-r1217--contrôle-final-du-31-décembre-2026) : 589/589, 44 nouvelles vues, 175.28 m à pied et régression E00024 152/152. Revue indépendante favorable.
+
+- **Assistant · E00023** — [Recette finale](../plateau/essais.md#ébénisterie-des-arches-e00023--contrôle-final-du-31-décembre-2026) : 636/636, 50 nouvelles vues, 192.68 m à pied et régression R1217 162/162. Revue indépendante favorable.

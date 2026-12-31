@@ -1292,3 +1292,7 @@ Adresse originale 100024, intérieur non canonique, carte indépendante, accès 
 ### Savonnerie des vergers (R1217) — 31 décembre 2026
 
 Adresse originale 201217, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/r1217.md) et [recette finale](essais.md#savonnerie-des-vergers-r1217--contrôle-final-du-31-décembre-2026).
+
+### Ébénisterie des arches (E00023) — 31 décembre 2026
+
+Adresse originale 100023, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00023.md) et [recette finale](essais.md#ébénisterie-des-arches-e00023--contrôle-final-du-31-décembre-2026).
