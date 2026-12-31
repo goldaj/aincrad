@@ -1534,11 +1534,19 @@
           "owner": "atelier-artisan",
           "reason": "Relais de messagers fictif avec colombier decoratif, pas de lieu canonique, occupation distincte",
           "utc_ns": 1798729668225533000
+        },
+        {
+          "nonce": "c789820a93c340f48ca5c1382bc1efe1",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "09f2065409092fba4a4602abd320688d8eeaa156",
+          "reason": "Candidat cinq fichiers publie: relais courrier, colombier statique, prevol CPU renforce, QA native attendue.",
+          "utc_ns": 1798731214979366500
         }
       ],
       "owner": "atelier-artisan",
-      "pin": null,
-      "status": "reserved"
+      "pin": "09f2065409092fba4a4602abd320688d8eeaa156",
+      "status": "candidate"
     },
     "e00283": {
       "history": [
