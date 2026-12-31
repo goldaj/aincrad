@@ -1,0 +1,9 @@
+{
+  "schema": "aincrad.audit-poses/1",
+  "static": ["Pans_0","Boiseries_0","Solives_0","Degres_0","GardeCheminsEncre_0"],
+  "exclude_series": [
+    {"prefix":"SerieCroisee","reason":"Fenêtres encastrées dans la coque"},
+    {"prefix":"SerieLanterne","reason":"Suspensions raccordées à la charpente"}
+  ],
+  "max_samples": 3
+}
