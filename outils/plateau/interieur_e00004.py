@@ -233,7 +233,7 @@ def table_coupe(m):
 
 def construire():
     d=Interieur(ID,"Atelier des couleurs de rivière","Porte de la teinturerie",SEUIL,DEHORS,ambiance="boutique",recul=1.45)
-    d.plan.update(court="Teinture et tissage",largeur_entree=1.09,largeur_sortie=1.09,portee=2.75,accueil=1.20,eclairage={"fond":"c9d5bf","ambiant":"e6ddc9","energie":.328,"brume":"b5c3b4","densite":.002,"lueur":.39})
+    d.plan.update(superpose=True,court="Teinture et tissage",largeur_entree=1.09,largeur_sortie=1.09,portee=2.75,accueil=1.20,eclairage={"fond":"c9d5bf","ambiant":"e6ddc9","energie":.328,"brume":"b5c3b4","densite":.002,"lueur":.39})
     for niveau,y,ht,col,lambris in ((0,0,H-.22,"dbd8bb",.92),(1,H,ETAGE-.19,"e8e4d3",.64)):
         sx=1.948622238/2.26;sz=10.072275851/10.24;fy=H/3.829
         def baies(j,n,w,e):
