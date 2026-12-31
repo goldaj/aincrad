@@ -349,12 +349,19 @@ def ameu(d):
 def parcours(d):
     # Recherche de trajectoires horizontales bornée sur les boîtes de plan,
     # rayon conservateur .28 m (le contrôle native demeure obligatoire).
-    radius=.28; step=.17
+    radius=.395; step=.13
     def libre(x,z,y):
+        # Les trajectoires horizontales évitent l'emprise des volées,
+        # y compris sous les marches: Godot peut s'engager sur leur rampe.
+        # Les seuls points franchissant ce masque sont les transitions
+        # explicites pied/haut de chaque escalier, jamais un trajet de pièce.
+        for px,py,pz,qx,qy,qz,w in d.plan["volees"]:
+            if abs(y-py)>.02 and abs(y-qy)>.02:continue
+            if min(px,qx)-.53 < x < max(px,qx)+.53 and min(pz,qz)-w/2-.53 < z < max(pz,qz)+w/2+.53:return False
         if not any(abs(yy-y)<.02 and abs(x-cx)<=w/2+.001 and abs(z-cz)<=dep/2+.001
                    for cx,cz,w,dep,yy in d.plan["pieces"]):return False
         for cx,cz,w,dep,lo,h in d.plan["murs"]:
-            if lo+h>=y+.025 and lo<y+1.76 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
+            if lo+h>=y+.025 and lo<y+1.79 and max(abs(x-cx)-w/2,0)**2+max(abs(z-cz)-dep/2,0)**2<radius**2:return False
         return True
     def segment(a,b,y):
         n=max(1,math.ceil(math.dist(a,b)/.08))
@@ -393,12 +400,12 @@ def parcours(d):
     # Stations/cadrages: d'abord vrais points libres; vue par station.
     entries=[
         ("Vestibule","entree",0,-1.70,0,(-.95,1.04,-2.62)),
-        ("Table commune","commune",-4.52,-3.08,0,(-6.58,1.0,-3.07)),
+        ("Table commune","commune",-4.48,-3.08,0,(-6.58,1.0,-3.07)),
         ("Réserve de route","reserve",-8.70,-8.0,0,(-8.70,1.1,-9.50)),
         ("Comptoir des expéditions","comptoir",.66,-2.62,0,(-.95,1.02,-2.62)),
         ("Table des itinéraires","briefing",4.35,-3.03,0,(6.42,1.05,-3.03)),
         ("Réparation des sacs","atelier",8.25,-6.80,0,(8.25,1.03,-8.14)),
-        ("Coffres de prêt","stock",4.75,-7.55,0,(7.30,1.2,-10.03)),
+        ("Coffres de prêt","stock",4.75,-6.85,0,(7.30,1.2,-10.03)),
         ("Escalier","montee",P-.72,STAIR_Z,0,(2.3,2.40,STAIR_Z)),
         ("Palier","palier",Q+.72,STAIR_Z,H,(2.2,H+.9,-6.04)),
         ("Couchettes","dortoir",-4.90,-2.65,H,(-6.40,H+.9,-2.65)),
@@ -414,7 +421,10 @@ def parcours(d):
     route=[[*downstairs[0],0]]
     def add(a,b,y):
         route.extend([[x,z,y] for x,z in chercher(a,b,y)])
-    for a,b in zip(downstairs,downstairs[1:]):add(a,b,0)
+    for a,b in zip(downstairs,downstairs[1:]):
+        if b==(4.75,-6.85):
+            add(a,(6.4,-6.65),0);add((6.4,-6.65),b,0)
+        else:add(a,b,0)
     route.extend([[P,STAIR_Z,0],[Q,STAIR_Z,H],[Q+.72,STAIR_Z,H]])
     for a,b in zip(upstairs,upstairs[1:]):add(a,b,H)
     add(upstairs[-1],upstairs[0],H)
