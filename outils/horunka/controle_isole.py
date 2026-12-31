@@ -12,7 +12,7 @@ import sys
 import time
 
 
-def commande_controle(programme, arguments, projet=None, verbeux=False):
+def commande_controle(programme, arguments, projet=None, verbeux=False, *, script=None, graphique=False):
     """Séparer les options du moteur et celles de la visite."""
     commande = [str(programme)]
     if verbeux:
@@ -21,7 +21,7 @@ def commande_controle(programme, arguments, projet=None, verbeux=False):
         commande += ["--path", str(projet.resolve())]
     stereo = "--stereo" in arguments
     mesure = "--cadence" in arguments or any(arg.startswith("--mesure=") for arg in arguments)
-    if stereo or mesure or {"--album", "--album-passages", "--court"}.intersection(arguments):
+    if graphique or stereo or mesure or {"--album", "--album-passages", "--court"}.intersection(arguments):
         mobile = stereo or "--leger" in arguments
         resolution = "1920x1080" if mesure else "1440x810"
         if stereo:
@@ -37,15 +37,18 @@ def commande_controle(programme, arguments, projet=None, verbeux=False):
         if not mesure:
             commande += ["--fixed-fps", "20", "--max-fps", "30", "--frame-delay", "28"]
     else:
-        commande += ["--headless", "--fixed-fps", "60"]
+        commande += ["--headless", "--fixed-fps", "30" if script else "60"]
     # Le projet désactive OpenXR au démarrage mais garde les variantes
     # de shaders nécessaires à ses deux yeux simulés. « off » les supprime.
     commande += ["--audio-driver", "Dummy", "--xr-mode", "default" if stereo else "off"]
-    commande += ["--", "--controle", *arguments]
+    if script:
+        commande += ["--script", str(Path(script).resolve()), "--", *arguments]
+    else:
+        commande += ["--", "--controle", *arguments]
     return commande
 
 
-def lancer(programme, dossier, arguments, delai, projet, verbeux):
+def lancer(programme, dossier, arguments, delai, projet, verbeux, *, script=None, graphique=False):
     import msvcrt
 
     import pywintypes
@@ -69,7 +72,10 @@ def lancer(programme, dossier, arguments, delai, projet, verbeux):
         rep = dossier / cle
         rep.mkdir(exist_ok=True)
         env[cle] = str(rep)
-    commande = commande_controle(programme, arguments, projet, verbeux)
+    if script or graphique:
+        commande = commande_controle(programme, arguments, projet, verbeux, script=script, graphique=graphique)
+    else:
+        commande = commande_controle(programme, arguments, projet, verbeux)
     # En cas d'échec de la création, ne pas relancer sur le bureau courant.
     bureau = win32service.CreateDesktop(debut.lpDesktop, 0, droits, None)
     try:
@@ -138,6 +144,8 @@ def main():
     parser.add_argument("programme", type=Path, help="Aincrad.exe ou exécutable Godot sans suffixe console")
     parser.add_argument("dossier", type=Path, help="Nouveau dossier de travail hors du dépôt")
     parser.add_argument("--projet", type=Path, help="Dossier jeu en mode projet")
+    parser.add_argument("--script", type=Path, help="Banc SceneTree direct, sans activer le contrôle intégré")
+    parser.add_argument("--graphique", action="store_true", help="Rendu explicite du banc SceneTree sur bureau isolé")
     parser.add_argument("--verbeux", action="store_true", help="Journal détaillé de Godot dans sortie.log")
     parser.add_argument("--delai", type=int, default=600, help="Durée maximale du contrôle en secondes")
     options = []
@@ -150,6 +158,12 @@ def main():
         parser.error("Le bureau isolé nécessite Windows et pywin32.")
     if not 0 < args.delai <= 4294967:
         parser.error("Délai hors de portée du minuteur Windows.")
+    if args.graphique and not args.script:
+        parser.error("--graphique exige --script")
+    if args.script and (not args.projet or not args.script.is_file()):
+        parser.error("--script exige un fichier existant et --projet")
+    if args.script and "--controle" in options:
+        parser.error("Ne pas mêler le contrôle intégré au banc SceneTree")
     args.dossier.mkdir(parents=True, exist_ok=False)
     return lancer(
         args.programme.resolve(strict=True),
@@ -158,6 +172,7 @@ def main():
         args.delai,
         args.projet,
         args.verbeux,
+        script=args.script, graphique=args.graphique,
     )
 
 

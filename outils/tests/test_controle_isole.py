@@ -43,6 +43,18 @@ class CommandeControle(unittest.TestCase):
                 self.assertIn("forward_plus", args)
                 self.assertTrue({"--fixed-fps", "--frame-delay", "--max-fps", "--headless"}.isdisjoint(args))
 
+    def test_script_direct_ne_lance_pas_le_controle_integre(self):
+        script = Path("outils/plateau/verifier_acces_001.gd")
+        for graphique in (False, True):
+            args = commande_controle("Godot.exe", ["--jouer", "--lieu=e00001"],
+                                    projet=Path("jeu"), script=script, graphique=graphique)
+            self.assertEqual(args[args.index("--") + 1:], ["--jouer", "--lieu=e00001"])
+            self.assertNotIn("--controle", args)
+            self.assertEqual(args[args.index("--script") + 1], str(script.resolve()))
+            self.assertEqual("--headless" in args, not graphique)
+            self.assertEqual("--windowed" in args, graphique)
+            self.assertEqual(args[args.index("--fixed-fps") + 1], "20" if graphique else "30")
+
     def test_deux_yeux_avec_shaders_xr(self):
         for profil, taille in [("quest", "1568x864"), ("cv1", "1600x864")]:
             with self.subTest(profil=profil):
