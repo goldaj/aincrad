@@ -471,6 +471,47 @@ Consigne commune reçue après la mise en chantier du 004. Les heures exactes de
 - **Utilisateur** — Après visite, juge les plateaux 002 et 003 très insuffisants à côté du 001 et demande de les laisser en l’état dans ce chantier. Pour le 004 et tous les suivants, donne Horunka comme minimum. Exige davantage pour les points d’intérêt, les beaux paysages, les lieux idylliques et les scènes des œuvres. Demande de remplir les blancs avec des découvertes propres à chaque thème, y compris des localités, des grottes et des donjons. Refuse la répétition des mêmes idées d’un étage à l’autre. Demande d’enregistrer ces règles pour les prochains agents et de contrôler le résultat avant la première remise.
 - **Assistant** — Porte cette décision dans les [consignes communes](../../AGENTS.md#qualité-des-plateaux-du-004-au-100), la [méthode de passage](../atelier/README.md#dune-zone-à-la-suivante), le [contrôle visuel](../plateau/revue.md#visiter-un-plateau-avant-sa-remise) et la compétence de rendu sur `atelier/finition-plateaux`. Le 004 est le premier chantier concerné. Les seules interventions aux étages précédents liées au 004 concernent les raccords et le fonctionnement commun du jeu.
 
+### De Karluin à la tour du nord-est · 30 décembre 2026
+
+Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les heures UTC sont celles de la séance, à la minute près. La chronologie interne du chantier voisin reste dans son journal.
+
+- **Utilisateur, vers 18 h 45** — Demande de construire le cinquième étage en parallèle sur une branche distincte, de contacter le responsable du 004 et de suivre sa méthode.
+- **Assistant** — Ouvre `decors/005-karluin` depuis `origin/main` à `d1b5a837`. Périmètre du 005, ses volumes, ses chemins, ses souterrains, ses deux accès à la tour, ses cartes et ses essais. Les références du dessin viennent du [registre du 005](../cartes/005-v1/donnees/README.md). La forme des lieux et les dispositions non établies relèvent de la création du projet.
+- **Coordination, 18 h 46** — Demande transmise à l’agent du 004. Sa réponse dans `08caed0b` réserve la 0.8.0, les départs 501 à 599 et la priorité sur les fichiers communs au 004. Le 005 prévoit ses propres sources, les départs à partir de 601 et une copie de contrôle du raccord. L’intégration du 004 précède celle du 005 sur `main`. Les adaptations de `passages.gd`, de la carte, des menus, de la halte, de l’ascension et de l’export seront éprouvées ensemble.
+
+- **Assistant, 19 h 15** — Construit les [secteurs du disque et les cinq ouvertures](../plateau/essais.md#appuis-du-pays-des-ruines) et le [pavillon](../plateau/passages.md#au-sortir-du-colimaçon). Le premier raccord du sous-sol a demandé une correction. Le relief et le fond sont reproductibles. Sur la copie d’essai, les deux regards du pavillon passent les 21 contrôles sans écran avec la carte et la halte. Le reste des volumes, la marche et la revue visuelle restent en chantier.
+
+- **Assistant, 19 h 39** — Corrige l’appui du pavillon et le contrôle de la mini-carte aux trois échelles. Ajoute le [bastion du sud-ouest et les premiers îlots](../plateau/passages.md#la-descente-sur-karluin). Le test local de la porte du 004 réussit dans les deux sens. Les premiers [essais à pied](../plateau/essais.md#appuis-du-pays-des-ruines) confirment les passages autour des maisons. L’avis visuel de l’atelier garde les rues en chantier.
+
+- **Assistant, 19 h 59** — [Arceaux et entrée des catacombes](../plateau/passages.md#sous-les-gardiennes). La chaussée reste continue au-dessus de la descente. Contrôle les deux sens et reprend le drapé, les ailes et les fixations à la lecture des vues de jour. Les 35 vérifications sur les deux départs aboutissent. Les galeries restent en chantier.
+
+- **Assistant, 20 h 37** — Réunit les trois niveaux, dix branches inventées et [le puits de remontée](../plateau/passages.md#les-galeries-de-karluin). Le recoupement des cotes C104 et C105 rattache la fente et le boyau au logis au-dessus de la chapelle. Ouvre un second chemin à travers [cette maison](../plateau/passages.md#la-maison-et-la-chapelle). Le réglage de la posture à la reprise complète la marche. Dans la copie locale de raccord seulement, les fichiers de déplacement et de passage sont préparés dans `ea988f10`, après `4004c528`. [Mesures et réserves](../plateau/essais.md#appuis-du-pays-des-ruines).
+
+- **Assistant, 21 h 09** — Élargit la trémie au centre de la carrière, rattache les chemins et les treize rues de Mananarena au [chevalement](../plateau/passages.md#les-deux-puits-de-mananarena). Corrige l’orientation des huit ponts d’après les passages à pied, puis le passage de la carte au sous-sol. Ajoute la mine inondée, la boucle des filons et le balcon du verrier, tous trois inventés. Le puits hors du bourg reste indépendant. Les maisons, le café et les gradins bordant les rues suivent dans un autre lot.
+
+- **Assistant, 21 h 21** — La visite depuis la rive et le balcon révèle une roche posée en travers de l’établi, absente des collisions. Ajoute quatre [contrôles sur les triangles visibles](../../outils/plateau/karluin_gabarits.py), dégage l’atelier et la visée entre les piliers et différencie les postes du verrier.
+
+- **Assistant, 21 h 42** — Place les [240 maisons de la cuvette](../plateau/passages.md#les-gradins-de-mananarena), l’escalier de pesage et le panorama de la bascule au sud. Après les premiers essais dans les deux sens, prolonge les paliers hauts des quarante-huit escaliers des rues. [Nouvelle marche de contrôle](../plateau/essais.md#les-maisons-de-mananarena-et-la-galerie-de-pesage) sans accroc. Le café, les abords et la suite du plateau restent en fabrication.
+
+
+- **Assistant, 21 h 55** — Ouvre les deux portes et la sortie latérale du [café](../plateau/passages.md#le-café-de-la-couronne). Retient le principe d’un établissement discret dans L010 et la position proposée par la V1. La galerie et le mobilier restent des inventions. Corrige le dégagement des tables et la marqueterie. Rejoue l’essai sur la copie où la branche du 004 est reprise jusqu’à `39bf83c6`.
+
+
+- **Assistant, 22 h 08** — Ajoute les [cinq halles, les vergers et les métiers](../plateau/passages.md#les-cours-de-la-mine). Relit le mobilier depuis l’intérieur et le côté rue, replace les caisses et la vaisselle. Les traversées acceptent la première répartition des cours. À l’arrivée par le sud, décide d’essayer un câble à minerai entre le bas et la galerie de pesage, invention du projet.
+
+
+- **Assistant, 22 h 25 UTC** — La branche du 005 prolonge la pesée vers une gare en bois. Trois nouveaux départs 657 à 659. Le transport des minerais et ses deux quais sont des inventions. Contrôle du mouvement, du gabarit et des retours au sol dans la copie de raccord. Les collisions des poteaux ont été recoupées sous le tablier. La vue d'en haut motive une passe sur les rues de Mananarena.
+
+
+- **Assistant, 22 h 37 UTC** — À Mananarena les deux lignes de rails affleurants, 25 berlines, 36 portiques, 23 postes de décharge, les bandes de talus et les traces au sol complètent les couronnes. Les nouveaux volumes du lot `voirie` sont des propositions du projet. Conserver les emprises de marche à chaque carrefour.
+
+
+- **Assistant, 23 h 45 UTC** — Ajoute la [ruelle, les deux étages et la terrasse du Blink & Brink](../plateau/passages.md#le-blink--brink), sur la branche du 005. L006 pour la succession des lieux et le contraste du ciel. Sur la V1, l’auberge domine une dépression à l’ouest de la ville. Le jeu y place un banc de nuages sous la terrasse, en conservant le vrai contour du disque. Écart au rebord littéral signalé dans la fiche. [Essais](../plateau/essais.md#les-deux-étages-du-blink--brink) après reprise du virage du foyer, du couvert, du palier et des lignes de vue. Les aménagements intérieurs et les piliers sont des interprétations de l’atelier.
+
+
+- **Assistant, 31 décembre 2026 à 0 h 00 UTC** — Reprend dans la copie d’essai le travail du 004 jusqu’à `963a1408`. Conserve à la fois la sélection par altitude et l’origine propre aux repères du 005. Sur la branche du plateau, ajoute les [huit coupes du 005](../plateau/essais.md#les-plans-intérieurs-du-005). Le cadrage de la chambre et les guéridons ont été revus sur les images du jeu. Le branchement commun demeure dans la copie de raccord, en attente de l’intégration du 004.
+
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
