@@ -12,6 +12,7 @@ from interieurs_001_blender import Interieur, profil, cercle, cadre, losange
 from ensembles_blender import SCENES
 from charpente_logis import Baie,mur,huis,sol,poutres,garde,escalier,suspension,place
 from mobilier_interieur import lame, cierge, parchemin, vase, bouquet
+from objets_logis import panier
 from maillage import BOIS,CHAUX,BLOC,GRÈS,FER,LAITON,ÉTOFFE,ÉMAIL,PLEIN,VITRE,melange,V
 
 KEY="e00008"
@@ -132,17 +133,39 @@ def carte(m,w=1.64,h=1.10,theme=0):
     for j in range(1,5):
         y=h*(j/5-.5)
         m.poutre((-w*.47,y,.072),(w*.47,y,.072),.008,"b1a181",ÉTOFFE)
-    for k in range(4):
-        pts=[]
-        for j in range(19):
-            a=tau*j/18
-            r=.14+.032*k+.012*sin(3*a+theme)+.012*cos(5*a+2*theme)
-            pts.append((.04*w+r*w*cos(a),-.02*h+r*h*sin(a),.081))
-        m.courbe(pts,.012,BLEU if k%2 else GRIS,ÉTOFFE,5,cap=True)
-    for j in range(6):
-        x=-w*.32+w*.56*j/5
-        y=-h*.27+h*.49*(.47+.4*sin(j*1.6+theme))
-        m.boule((x,y,.087),(.031,.029,.012),CERISE,ÉMAIL,10,5)
+    if theme%3==0:
+        # Courbes topographiques concentrées autour de deux reliefs fictifs.
+        for k in range(4):
+            pts=[]
+            for j in range(24):
+                a=tau*j/23;r=.12+.047*k+.012*sin(3*a+theme)+.012*cos(5*a+2*theme)
+                pts.append((.04*w+r*w*cos(a),-.02*h+r*h*sin(a),.081))
+            m.courbe(pts,.012,BLEU if k%2 else GRIS,ÉTOFFE,5,cap=True)
+        for j in range(7):
+            x=-w*.32+w*.64*j/6;y=-h*.27+h*.49*(.47+.4*sin(j*1.6+theme))
+            m.boule((x,y,.087),(.031,.029,.012),CERISE,ÉMAIL,10,5)
+    elif theme%3==1:
+        # Itinéraire de voyage inventé : route brisée, cols, étendues d'eau et repères.
+        points=[(-w*.39,-h*.23,.085),(-w*.21,h*.08,.085),(-w*.01,-h*.05,.085),
+                (w*.12,h*.18,.085),(w*.35,h*.26,.085)]
+        m.courbe(points,.017,CERISE,ÉTOFFE,6)
+        for i,p in enumerate(points):
+            m.boule(p,(.030,.029,.012),CUIVRE,ÉMAIL,12,6)
+            m.bloc((p[0],p[1]-.063,.085),(.11,.022,.01),NUIT,ÉTOFFE)
+        for k in range(2):
+            u=(-.19+k*.37)*w;v=(.24-k*.44)*h
+            pts=[(u+w*.09*cos(i*tau/18),v+h*.08*sin(i*tau/18),.083) for i in range(19)]
+            m.courbe(pts,.010,BLEU,ÉTOFFE,5,cap=False)
+    else:
+        # Ciel fictif : constellation géométrique originale, pas notation ni source protégée.
+        pp=[(-w*.36,-h*.18,.085),(-w*.23,h*.19,.085),(-w*.01,h*.08,.085),
+            (w*.11,h*.31,.085),(w*.28,-h*.14,.085),(w*.39,h*.16,.085)]
+        for a,b in zip(pp,pp[1:]):m.poutre(a,b,.010,NUIT,ÉTOFFE)
+        for j,p in enumerate(pp):
+            m.boule(p,(.023+.005*(j%3),.023+.005*(j%3),.014),CUIVRE,ÉMAIL,10,5)
+        for r in (.16,.25):
+            pts=[(.13*w+r*w*cos(i*tau/28),-.06*h+r*h*sin(i*tau/28),.081) for i in range(29)]
+            m.courbe(pts,.008,GRIS,ÉTOFFE,5,cap=False)
     for j in range(8):
         a=j*tau/8;r=h*.11
         x=-w*.30;y=h*.31
@@ -190,23 +213,27 @@ def armoire_cartes(d,x,z,y,a,typ="rouleaux"):
             m.bloc((u,1.49,0),(.047,1.73,prof-.11),BOIS_SOMBRE,BOIS)
         m.bloc((0,2.48,0),(w+.11,.12,prof+.07),CUIVRE,BOIS)
     def world(u,v,w): return (x+u*cos(a)-w*sin(a),y+v,z+u*sin(a)+w*cos(a))
-    for j in range(6):
-        u=(j-2.5)*.443-.17
-        for k in range(4):
-            h0=.71+k*.475
+    # Cinq cellules centrales réellement libres entre six séparateurs.
+    # Les cellules latérales étroites restent vides (pas d'objets à travers la menuiserie).
+    for j in range(5):
+        u=(j-2)*.443
+        for k,plancher in enumerate((.6875,1.1675,1.6375,2.1075)):
             if typ=="rouleaux":
                 for t in range(2):
-                    v=u+.10*t
+                    v=u+(-.08 if t==0 else .08)
                     key="RouleauAz" if (j+k+t)%3 else "RouleauOc"
-                    d.serie(key,world(v,h0+.054,.10),a,rouleau,.047 if key=="RouleauAz" else .040,
-                        .42 if key=="RouleauAz" else .37,LIN if key=="RouleauAz" else "c3ad89",
+                    rr=.042 if key=="RouleauAz" else .038
+                    d.serie(key,world(v,plancher+rr+.015,.06),a,rouleau,rr,
+                        .39 if key=="RouleauAz" else .35,LIN if key=="RouleauAz" else "c3ad89",
                         BLEU if key=="RouleauAz" else CERISE)
             else:
                 for t in range(3):
-                    v=u+t*.108
-                    key="AtlasMarine" if (j+k+t)%3 else "AtlasCerise"
-                    # Les livres sont côte à côte dans l'épaisseur, tranche visible.
-                    d.serie(key,world(v,h0,.02),a+pi*.5,atlas,.23,.35,.066,BLEU if key=="AtlasMarine" else CERISE)
+                    v=u+(t-1)*.112
+                    base="AtlasMarine" if (j+k+t)%3 else "AtlasCerise"
+                    key=base+("Court" if k==3 else "Haut")
+                    d.serie(key,world(v,plancher+.009,.025),a+pi*.5,atlas,.23,.22 if k==3 else .34,.061,
+                        BLEU if base=="AtlasMarine" else CERISE)
+
 
 def table_cartographe(d):
     m=d.lot("TablePlanInclinee","Mobilier")
@@ -290,7 +317,7 @@ def pupitre(d,x,z,y,a=0):
         m.poutre((-.5,.255,0),(.5,.255,0),.091,CHATAIGNE)
         m.bloc((0,1.08,-.06),(1.22,.13,.76),BLEU,BOIS)
         m.bloc((0,1.16,.27),(1.22,.08,.08),CUIVRE,BOIS)
-        parchemin(m,0,1.152,-.05,w=.53,h=.34,ouvert=True,teinte=NUIT,enluminure=True)
+        parchemin(m,0,1.152,-.05,w=.53,h=.34,ouvert=True,teinte=NUIT,enluminure=False)
 
 def banc_lecture(d,x,z,y,a=0):
     m=d.lot("BancLectureEnveloppant","Mobilier")
@@ -351,6 +378,10 @@ def repas(d):
             profil(m,s*.66,.865,0,[(0,.11),(.022,.18),(.045,.15)],IVOIRE,ÉMAIL,20)
             cierge(m,s*.90,.865,-.36,.23,.028)
         vase(m,0,.861,0,.33,BLEU,anse=True)
+        for u in (-.68,.68):
+            for zz in (-.43,.43):
+                profil(m,u,.867,zz,[(0,.13),(.029,.18),(.052,.15)],IVOIRE,ÉMAIL,18)
+                m.bloc((u+.20,.877,zz),(.038,.022,.18),BOIS_SOMBRE,BOIS)
     for z,a in ((-6.64,pi),(-8.88,0)):
         m=d.lot("BancSalleHaute","Mobilier")
         with place(d,m,-6.65,z,H,2.22,.56,.63,a):
@@ -361,6 +392,52 @@ def repas(d):
             for j in range(4):
                 m.boule(((j-1.5)*.53,.61,0),(.258,.061,.245),BLEU,ÉTOFFE,12,6)
 
+def console_cartes(d,x,z,y,a,ton=BLEU):
+    m=d.lot("ConsoleReleveEtInstruments","Mobilier")
+    with place(d,m,x,z,y,1.48,.65,.90,a):
+        for s in (-1,1):
+            m.taille_douce((s*.60,.40,0),(.14,.79,.60),BOIS_SOMBRE,BOIS,coupe=.041)
+        m.taille_douce((0,.82,0),(1.48,.16,.65),CHATAIGNE,BOIS,coupe=.026)
+        m.bloc((0,.24,0),(1.34,.10,.55),ton,BOIS)
+        for j in range(3):
+            with m.repere(-.48+j*.235,.906,-.06,.04*j):atlas(m,.21,.08,.28,ton if j%2 else CERISE)
+        # Règle, rapporteur et compas plié, en volume sur la table.
+        m.bloc((.25,.913,.15),(.47,.032,.073),CHATAIGNE,BOIS)
+        for j in range(8):
+            m.bloc((.06+j*.056,.933,.15),(.008,.009,.042 if j%2 else .062),CUIVRE,LAITON)
+        cercle(m,(.40,.926,-.15),(1,0,0),(0,0,1),.115,.012,CUIVRE,LAITON,18)
+        m.poutre((.39,.936,-.15),(.27,.936,-.30),.017,BOIS_SOMBRE,BOIS)
+        m.poutre((.39,.936,-.15),(.55,.936,-.25),.017,BOIS_SOMBRE,BOIS)
+        m.boule((.39,.949,-.15),(.032,.015,.032),CUIVRE,LAITON,10,5)
+        with m.repere(.0,.30,-.04):panier(m,.25,.24,anse=False,charge="pommes",teinte="bd995f")
+def banc_galerie(d,x,z,y,a,ton):
+    m=d.lot("BancGalerieChevilles","Mobilier")
+    with place(d,m,x,z,y,1.36,.62,.64,a):
+        for s in (-1,1):
+            m.taille_douce((s*.54,.24,0),(.18,.46,.53),BOIS_SOMBRE,BOIS,coupe=.023)
+        m.taille_douce((0,.51,0),(1.37,.15,.61),CHATAIGNE,BOIS,coupe=.027)
+        m.boule((0,.689,0),(.61,.11,.26),ton,ÉTOFFE,16,8)
+        m.bloc((0,.24,0),(1.2,.09,.13),CUIVRE,BOIS)
+def tapis_carte(d,x,z,y,w,l,ton):
+    m=d.lot("TapisMeridiens","Textiles")
+    with m.repere(x,y+.008,z):
+        m.bloc((0,.012,0),(w,.024,l),LIN,ÉTOFFE)
+        for s in (-1,1):
+            m.bloc((s*(w*.5-.06),.033,0),(.048,.014,l-.05),ton,ÉTOFFE)
+            m.bloc((0,.033,s*(l*.5-.06)),(w-.15,.014,.067),ton,ÉTOFFE)
+        for i in range(4):
+            for j in range(5):
+                u=(i-1.5)*w*.19;v=(j-2)*l*.18
+                pts=[(u+.11*cos(k*tau/10),.042,v+.09*sin(k*tau/10)) for k in range(11)]
+                m.courbe(pts,.010,ton,ÉTOFFE,5)
+        for i in range(3):
+            m.bloc(((i-1)*w*.22,.042,0),(.013,.009,l*.85),CUIVRE,ÉTOFFE)
+def decor_escalier(d):
+    # Reliefs plaqués devant les panneaux bois du flanc, hors volume de montée.
+    m=d.lot("FlancEscalierCarnets","Décors")
+    for x,y,w,h,t in ((1.6,.37,.70,.38,1),(3.1,.60,.94,.52,2),(4.65,.88,1.07,.67,0),(6.0,1.13,.91,.72,1)):
+        with m.repere(x,y,-7.78,0):carte(m,w,h,t)
+
 def construire(cle=KEY):
     assert cle==KEY
     d=Maison(ID,NOM,"Maison de la cité, E00008",ANCHOR,NORMAL,ambiance="boutique",recul=2.18)
@@ -368,6 +445,19 @@ def construire(cle=KEY):
         accueil=2.15,axe=[[0,0],[0,-2.15],[0,-4.6]],
         eclairage={"fond":"aeb5bf","ambiant":"ced9e4","energie":.39,"brume":"b8c2c8","densite":.0024,"lueur":.35})
     architecture(d)
+    decor_escalier(d)
+    carte_mur(d,-2.56,2.12,-4.88,-pi/2,1.63,.98,1)
+    carte_mur(d,2.10,H+H2+1.94,-.27,pi,1.20,.85,2)
+    carte_mur(d,5.25,H+H2+1.95,-10.65,0,1.42,.97,0)
+    carte_mur(d,-3.04,H+H2+1.93,-1.28,-pi/2,1.10,.79,1)
+    console_cartes(d,1.98,-1.01,H+H2,pi,CERISE)
+    console_cartes(d,8.80,-9.27,H+H2,0,BLEU)
+    console_cartes(d,8.75,-.91,0,pi,CERISE)
+    banc_galerie(d,-1.86,-1.03,H+H2,pi,NUIT)
+    console_cartes(d,-4.67,-1.16,H+H2,pi,CERISE)
+    tapis_carte(d,0,-3.30,H+H2,2.44,4.0,NUIT)
+    tapis_carte(d,-4.75,-3.65,H+H2,1.73,2.48,CERISE)
+    tapis_carte(d,0,-3.25,0,2.18,3.8,BLEU)
     m=d.lot("RoseDesVents","Décors")
     with m.repere(0,0,-4.64): rose(m,1.60)
     with m.repere(0,H,-3.75): rose(m,1.19,ton=CERISE)
@@ -377,7 +467,7 @@ def construire(cle=KEY):
     instruments(d)
     pupitre(d,5.75,-1.02,0,pi)
     banc_lecture(d,8.86,-2.80,0,pi/2)
-    carte_mur(d,-6.66,2.05,-5.71,0,2.20,1.28,1)
+    carte_mur(d,-7.16,2.05,-5.70,0,1.88,1.26,1)
     carte_mur(d,-9.82,2.36,-4.89,-pi/2,1.46,1.00,3)
     carte_mur(d,6.10,2.23,-.27,pi,1.33,1.30,7)
     # Fiche de route au mur droit, pas sur le battant.
