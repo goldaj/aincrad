@@ -20,6 +20,8 @@ def guard_repository(repo):
     Config is effective (including includes and environment overrides).
     """
     env=os.environ.copy();env["GIT_NO_REPLACE_OBJECTS"]="1";env["GIT_OPTIONAL_LOCKS"]="0"
+    if "GIT_REPLACE_REF_BASE" in env:
+        raise ValueError("custom replacement ref namespace unsupported")
     if env.get("GIT_OBJECT_DIRECTORY") or env.get("GIT_ALTERNATE_OBJECT_DIRECTORIES"):
         raise ValueError("external object stores unsupported")
     def run(*args,allow_missing=False):
@@ -28,6 +30,7 @@ def guard_repository(repo):
         if r.returncode:raise ValueError("repository guard failed: "+" ".join(args))
         return r.stdout
     if run("rev-parse","--show-object-format").strip()!=b"sha1":raise ValueError("SHA1 repositories only")
+    if run("for-each-ref","--format=%(refname)","refs/replace").strip():raise ValueError("replacement refs unsupported: original parity unproved")
     if run("config","--get-regexp",r"^(extensions\.partialclone|remote\..*\.(promisor|partialclonefilter))$",allow_missing=True) is not None:
         raise ValueError("partial/promisor repository unsupported")
     quote=run("config","--type=bool","--get","core.quotePath",allow_missing=True)

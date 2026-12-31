@@ -151,12 +151,12 @@ class Adversarial(unittest.TestCase):
    with BatchTreeGit(self.f.repo)as g:a=snapshot(g,self.f.inventory,self.f.summary);stats=g.stats()
   self.assertEqual(a,snapshot(Git(self.f.repo),self.f.inventory,self.f.summary))
   self.assertLessEqual(stats["batch_parsed_entries"],1)
- def test_replace_ref_ignored_for_exact_object(self):
+ def test_replace_ref_refused_for_original_parity(self):
   self.f.write(FRAG+"/e00005.json",b"replacement candidate")
   replacement=self.f.commit("replacement")
   run(self.f.repo,"replace",self.f.base,replacement)
-  with BatchTreeGit(self.f.repo)as g:keys=g.fragments(self.f.base)
-  self.assertNotIn("e00005",keys);self.assertEqual(keys,{"e00001"})
+  self.assertIn("e00005",Git(self.f.repo).fragments(self.f.base))
+  with self.assertRaisesRegex(ValueError,"replacement refs unsupported"):BatchTreeGit(self.f.repo)
 
  def test_batch_deadline(self):
   r=ObjectReader(self.f.repo,max_seconds=.02)
@@ -192,6 +192,9 @@ class RepositoryGuards(unittest.TestCase):
    r=subprocess.run(["git","init","--object-format=sha256",d],capture_output=True)
    if r.returncode:self.skipTest("Git does not support SHA256 fixture")
    with self.assertRaisesRegex(ValueError,"SHA1 repositories only"):BatchTreeGit(d)
+ def test_custom_replace_ref_base_refused(self):
+  with patch.dict("os.environ",{"GIT_REPLACE_REF_BASE":"refs/custom-replace/"}):
+   with self.assertRaisesRegex(ValueError,"custom replacement ref namespace"):BatchTreeGit(self.f.repo)
  def test_external_object_env_refused(self):
   with patch.dict("os.environ",{"GIT_ALTERNATE_OBJECT_DIRECTORIES":"/unknown/store"}):
    with self.assertRaisesRegex(ValueError,"external object stores"):BatchTreeGit(self.f.repo)

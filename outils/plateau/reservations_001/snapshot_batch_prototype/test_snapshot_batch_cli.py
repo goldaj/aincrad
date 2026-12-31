@@ -1,7 +1,8 @@
 import json,pathlib,tempfile,unittest
+from unittest.mock import patch
 from snapshot_exclusions import Git,snapshot,write_out
 from snapshot_batch import BatchTreeGit
-from snapshot_batch_cli import run
+from snapshot_batch_cli import run,rename_noreplace
 from test_snapshot_batch import Fixture
 class Test(unittest.TestCase):
  def setUp(self):self.f=Fixture();self.t=tempfile.TemporaryDirectory();self.p=pathlib.Path(self.t.name)
@@ -25,6 +26,14 @@ class Test(unittest.TestCase):
   with BatchTreeGit(self.f.repo) as g:
    with self.assertRaisesRegex(ValueError,'already exists'):run(g,self.f.inventory,self.f.summary,p)
   self.assertEqual((p/'sentinel').read_text(),'keep')
+ def test_raced_empty_destination_not_overwritten(self):
+  p=self.p/'batch'
+  def race(source,target):
+   target.mkdir();rename_noreplace(source,target)
+  with patch('snapshot_batch_cli.rename_noreplace',side_effect=race):
+   with BatchTreeGit(self.f.repo) as g:
+    with self.assertRaises(FileExistsError):run(g,self.f.inventory,self.f.summary,p)
+  self.assertTrue(p.is_dir());self.assertEqual(list(p.iterdir()),[]);self.assertEqual(list(self.p.iterdir()),[p])
  def test_initial_ref_drift_no_output(self):
   class Drift(BatchTreeGit):
    def __init__(self,repo):super().__init__(repo);self.calls=0

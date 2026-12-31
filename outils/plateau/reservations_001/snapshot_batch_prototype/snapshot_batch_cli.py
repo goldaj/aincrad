@@ -1,8 +1,25 @@
 """Explicit opt-in read-only batch exclusions; no implicit fallback or reservation."""
-import argparse,json,os,pathlib,tempfile,shutil,time
+import argparse,ctypes,errno,json,os,pathlib,sys,tempfile,shutil,time
 from snapshot_exclusions import load_inventory,snapshot,write_out
 from snapshot_batch import BatchTreeGit
 P=pathlib.Path
+
+def rename_noreplace(source,target):
+ # Windows os.rename fails if target exists. Linux renameat2 with
+ # RENAME_NOREPLACE prevents an empty directory racing the existence check.
+ # No unsafe generic POSIX fallback; unsupported platforms fail closed.
+ if os.name=='nt':os.rename(source,target);return
+ if sys.platform.startswith('linux'):
+  libc=ctypes.CDLL(None,use_errno=True)
+  renameat2=getattr(libc,'renameat2',None)
+  if renameat2 is None:raise ValueError('atomic no-replace rename unavailable')
+  renameat2.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint];renameat2.restype=ctypes.c_int
+  if renameat2(-100,os.fsencode(source),-100,os.fsencode(target),1)!=0:
+   error=ctypes.get_errno()
+   if error==errno.EEXIST:raise FileExistsError(error,'destination appeared during atomic publication',str(target))
+   raise OSError(error,os.strerror(error),str(target))
+  return
+ raise ValueError('atomic no-replace publication unsupported on this platform')
 
 def run(g,inventory,summary,out):
  out=out.resolve();parent=out.parent
@@ -17,7 +34,7 @@ def run(g,inventory,summary,out):
   digest,refs=g.heads()
   if digest!=r['refs_sha256'] or refs.get('refs/heads/main')!=r['main_pin'] or refs.get('refs/heads/dot/interieurs001-reservations')!=r['registry_pin']:raise ValueError('refs advanced during staging; no snapshot published')
   if out.exists():raise ValueError('destination appeared during staging')
-  os.rename(payload,out)
+  rename_noreplace(payload,out)
  finally:
   # Only this invocation's fresh staging sibling is removed.
   shutil.rmtree(staging)
