@@ -61,3 +61,18 @@ func _liaison() -> void:
 	if arrivee:
 		_ok(joueur.position.distance_to(LX.position(passages.plan,LX.SEUIL))<.122 and joueur.is_on_floor(),"pied")
 		_ok(passages.trouver()==id and passages._indication(id).is_empty(),"axe")
+
+func _vol_vertical(id:int,attendu:Vector3) -> void:
+	if id not in [808,818,823,830,836]:
+		await super._vol_vertical(id,attendu)
+		return
+	# Une visée sous toiture n'a pas le même premier impact depuis le ciel.
+	var position:Vector3=joueur.position
+	var haut:Vector3=passages.appui(position+Vector3.UP*18.)
+	print(ident," · appui supérieur ",haut," depuis ",position)
+	await _poser_vol(attendu,1.96,"vol_sous_abri")
+	_ok(haut.is_finite() and haut.y>attendu.y+2. and haut.y<attendu.y+18.1,"toiture")
+	if haut.is_finite():
+		await _poser_vol(haut,18.,"vol_toiture")
+	jeu._repere(id)
+	await _attendre(18)

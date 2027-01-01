@@ -779,8 +779,8 @@ func _plan_passage() -> void:
 	if pages:
 		var gauche:=maxi(0,premier-4) if premier>0 else sites_passages.size()-1
 		var droite:=mini(sites_passages.size()-1,premier+limite+3) if premier+limite<sites_passages.size() else 0
-		_bouton(panneau,"‹",Rect2(39,83,37,40),func():choisir_passage(sites_passages[gauche]),false,true)
-		_bouton(panneau,"›",Rect2(1003,83,37,40),func():choisir_passage(sites_passages[droite]),false,true)
+		_bouton(panneau,"‹",Rect2(39,83,37,40),func():choisir_passage(sites_passages[gauche]),false,true).name="PageGauche"
+		_bouton(panneau,"›",Rect2(1003,83,37,40),func():choisir_passage(sites_passages[droite]),false,true).name="PageDroite"
 	for j in range(premier,premier+limite):
 		var libelle_onglet:String=titres_passages[j]
 		if labyrinthe and j==2: libelle_onglet="002   ·   Labyrinthe"

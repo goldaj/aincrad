@@ -147,12 +147,7 @@ func _onglets(secteur,id:int,numero:int) -> void:
 	var retenu:=0
 	var vus:={}
 	var valides:=true
-	var fin:=0.
-	for j in ui.SITES.size():
-		var passage:Button=ui.panneau.get_node("Passage%d"%j)
-		var texte:float=ui.gras.get_string_size(passage.text,HORIZONTAL_ALIGNMENT_LEFT,-1,passage.get_theme_font_size("font_size")).x
-		valides=valides and passage.position.x>=fin and texte<=passage.size.x-12.
-		fin=passage.position.x+passage.size.x
+	valides=_verifier_sites(ui)
 	for k in onglets.size():
 		if onglets.size()>8 and k%8==0: ui.panneau.get_node("Region%d"%floori(k/8.)).pressed.emit()
 		var b:Button=ui.panneau.get_node_or_null("Onglet%d"%k)
