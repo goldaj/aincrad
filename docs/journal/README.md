@@ -552,6 +552,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 1ᵉʳ janvier 2027, 11 h 48 UTC** — La préparation des maisons de Shiyaya met en évidence un oubli dans le premier export d’essai, hors du jeu. Le [contrôle des sorties du 005](../plateau/essais.md) refuse désormais les modèles déclarés et absents de l’export avant l’écriture du registre. Cinq tests sans Blender. Les modèles des autres ateliers restent réutilisables.
 
+- **Assistant, 1ᵉʳ janvier 2027, 12 h 23 UTC** — La pente du pavillon sert d’essai au calcul d’assise sur semelle orientée et au contrôle des boîtes RP01 réutilisées du 004. Les huit cas légers et deux annexes d’essai ont été vérifiés. [Méthode et commandes](../plateau/essais.md#005--appuis-sur-la-pente-et-cellules-de-bord-de-voie) indépendantes de la recette du site.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

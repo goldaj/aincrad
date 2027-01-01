@@ -368,6 +368,17 @@ Le 1ᵉʳ janvier, les 79 contrôles des sept départs, dont les six nouvelles c
 
 Avant la dernière reprise des abords, les dix parcours aller-retour totalisaient 16 948,97 m sans choc, perte d’appui ou repositionnement. Après reprise des lices, les huit parcours locaux rejoués dans les deux sens totalisent 2 269,31 m avec un pas vertical maximal de 39,59 mm, sans choc, perte d’appui ou repositionnement (27 contrôles). La vue depuis la herse montre encore le terrain nu au-delà des lices. Ces essais sur PC ne valent ni avis du propriétaire ni test du casque.
 
+### 005 · Appuis sur la pente et cellules de bord de voie
+
+Le [calcul d’assise](../../outils/plateau/assise_sol.py) lit le relief triangulé au centre et sur un quadrillage de la semelle orientée de chaque modèle. Le pas est une borne supérieure. La plus forte cote admissible laisse le minimum de recouvrement sous le point bas. La plus faible cote évite de noyer le modèle au point haut. En cas d’incompatibilité, la place reste libre pour une autre forme. C’est un sondage aux points de la semelle. Il faut ensuite contrôler les volumes rapportés et marcher sur les deux bords.
+
+Le 005 réutilise la [ligne du 004](../../outils/plateau/rovia_lieux.py) et les [cellules comprimées RP01](../../outils/plateau/secteurs_plan.py) des berges. Le [contrôle d’annexe](../../outils/plateau/controle_annexe.py) réemploie le lecteur de blocs et de poses du 004 sans dépendre de ses noms de banque. Il vérifie la continuité des données du fichier, la présence des modèles, l’orientation finie, l’échelle positive et les limites des cases de 76 m. Sur les essais du 1ᵉʳ janvier, les cinq cas d’assise et les trois cas d’annexe passent, y compris les ruptures de niveau, les abscisses négatives et une fin de fichier non référencée. Les [plages de visibilité de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) ont servi à distinguer la portée du gros œuvre de celle des petits reliefs et des pousses. Les réglages de plein détail du joueur restent prioritaires.
+
+```powershell
+python -B outils/tests/test_assise_sol.py
+python -B outils/tests/test_controle_annexe.py
+```
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.
