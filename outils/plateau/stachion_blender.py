@@ -18,7 +18,8 @@ RECETTES = {"seuil": "SeuilStachion", "place": "PlaceStachion", "sylve": "SylveS
             "detour": "DetourStachion",
             "quais": "QuaisStachion",
             "abords": "AbordsStachion",
-            "aralo": "AraloStachion"}
+            "aralo": "AraloStachion",
+            "tour": "TourDesDunes"}
 
 
 def main():

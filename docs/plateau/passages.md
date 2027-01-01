@@ -1791,6 +1791,48 @@ python -B outils/plateau/stachion_aralo_controle.py .
 
 Source Blender vérifiée, 8 banques, 96 maillages et 232 462 triangles avant les 896 poses. Neuf cadrages Cycles puis six reprises ont conduit à compléter le marché et les départs de route. Les contrôles relisent les sept tracés, les contacts, les volumes et 1 632 appuis dans les trois traversées et au grenier. Les pierres des accotements ont été écartées des voies 2 et 11. La réserve mesurée au-delà des 3 m de demi-chaussée est de 26,4 cm au moins sur ces accotements. Rendu final du sol, marche sur les raccords et éclairage dans Godot restent à contrôler.
 
+### Tour du désert du 006
+
+Les [lectures L037 à L040](../cartes/006-v1/donnees/lectures.csv), le [parti de la carte](../cartes/006-v1/README.md#les-10-plans-de-la-tour), les [plans](../cartes/006-v1/donnees/interieurs.json), les [paramètres](../cartes/006-v1/tour.json), le [lecteur](../cartes/006-v1/tour.html#tour-10) et le [chemin de surface](../cartes/006-v1/donnees/traces.json) ont été relus. Le témoignage chinois de *Canon II* § 14 est documenté par L037 et L038. La salle gris-bleu du niveau 10, son plafond étoilé et les angles obscurs guident sa mise en scène. Les cotes C144 et C277 à C280 distinguent le niveau, la hauteur supposée de 100 m et les estimations de 50 m pour la diagonale et de 30 à 31 m pour le côté. D284 reste ouverte. L039 et L040 donnent le contexte désertique et la région du sud-est à partir de la traduction anglaise et de la légende indexée. Ni vérification japonaise directe ni planche d'animation identifiée pour ces cadrages.
+
+Le fût de 52,60 m de diamètre circonscrit monte de Y 13 à Y 113 au-dessus de (3360, 2720). La diagonale intérieure de 50 m fixe le pentagone du dixième. L'épaisseur réelle de la maçonnerie reste inconnue. Les neuf premiers plans, les ouvertures, le choix du niveau terminal, le colimaçon vers Lexio et les deux pentagrammes sont des propositions de l'atlas. Les impostes et la ferronnerie, les retombées de lumière et les signes des portes sont des choix d'atelier. Un point du plan mérite attention. Le récit du dessin annonce le milieu du pan nord-ouest. La voie et son seuil numérique passent à 6,676 m de ce milieu. La porte reprend le seuil métrique (3342,09287 / 13 / 2706,71029).
+
+La [triangulation contrainte de Shapely](https://shapely.readthedocs.io/en/latest/reference/shapely.constrained_delaunay_triangles.html) et le [guide des formes de collision de Godot](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) ont servi à conserver les trous de dalle et à séparer les parements des surfaces qui portent le pied. Le traitement des contours et les lots Blender du 004 sont réemployés. Pour la suite, les fonctions `convertir`, `enveloppe` et `arches` traitent les plans à cage circulaire. Les puits et l'usage de la salle terminale sont passés séparément. `gabarit` accepte des triangles déjà placés et les trajets cotés d'une autre tour. Les paliers suivent exactement les points de la carte. Pour les neuf premières volées, 54 marches sur deux tours gagnent 9,30 m. Les 94 dernières gagnent 16,30 m sur trois tours et demi. Le gnomon suspendu laisse passer l'allée sous les marches des niveaux 1, 4, 6 et 7. Au neuvième, le bord des premières marches descend en biais jusqu'à la dalle. Le plafond de chaque sas garde un volume de tête dans la scène chargée séparément. La cote du dernier palier est celle du sommet du fût.
+
+#### Contrat de passage
+
+L'objet `niveaux` de `jeu/monde/dunes.json` contient les clés de `"1"` à `"10"`. La position monde est la somme de `centre` et de (axe[i][0], cotes[i], axe[i][1]). Même origine pour `bas`, `haut`, `annexes`, `stations`, `lumieres` et `motifs`. Les regards X/Z sont normalisés vers le prochain point de marche. Les 916,776 m cumulés en plan donnent 938,128 m en trois dimensions. Le parvis 707 est accessible depuis (3340,35 / 13 / 2705,40). Le dernier palier est à (3360 / 113 / 2720). Chaque niveau charge sa propre coque `dunes01` à `dunes10` et la banque commune `dunes_parures`. Les noms commençant par `Appuis` désignent les contacts cachés et les `Relief` portent aussi la marche.
+
+Pour l'atelier, les coordonnées suivantes sont locales au niveau, avec Y à hauteur d'œil.
+
+| Niveau | Départ et cible en X / Y / Z | À contrôler |
+|---|---|---|
+| 1 | (0 / 1,67 / 4,32) vers (0,39 / 2,39 / 0) | La couronne de cuivre, puis le passage sous la volée à l'est |
+| 2 | (−7 / 1,67 / 4) vers (−7 / 3,46 / 8) | Les deux cubes, puis le retour vers la salle du midi |
+| 3 | (7 / 1,67 / 5,64) vers (4,5 / 1,60 / 5,83) | Le filet d'eau après le détour de la citerne. À l'ouest, depuis (−17 / 1,67 / 1,76), la fente montre l'allée opposée |
+| 4 | (−3,95 / 1,67 / 7) vers (0 / 3,71 / 7) | La première verrière, puis la seconde à (0 / 6,5 / −11) |
+| 5 | (0,31 / 1,67 / −17,97) vers (0 / 2,24 / −20,50) | La première niche et les quatre orientations suivantes |
+| 6 | (1 / 1,67 / 0) vers (1 / 3,45 / −5) | Les redents. Passer sous les poutres de la salle basse à (0 / 1,67 / 12) |
+| 7 | (−5 / 1,67 / 10) vers (−5 / 0 / 14) | Le second arc de dalles et le dernier trait interrompu |
+| 8 | (−2,57 / 1,67 / −1) vers (1,50 / 2 / −0,13) | Les hauteurs des trois baies autour du pilier. Sol émaillé, reflet dynamique à contrôler dans le moteur |
+| 9 | (0 / 1,67 / −3) vers (0 / 4,62 / 0) | Les cinq panneaux du détour. Essayer aussi le demi-tour à la dernière volée |
+| 10 | (0 / 1,67 / 14) vers (0 / 8,70 / 0) | La salle et le dernier colimaçon. Recul latéral à (−8,95 / 1,67 / 9,70) vers (1,6 / 10,61 / −3) |
+
+#### Reproduction
+
+Depuis la racine intégrée, avec Python 3.11, NumPy et Shapely 2.1, puis Blender 4.5 en mode sans écran. La variable `AGENT_TOOLKIT` désigne la copie du projet Agent Toolkit et `$blender` l'exécutable Blender. Le dossier de sortie peut rester un atelier séparé. Pour conserver le registre des autres quartiers, reprendre uniquement `chantiers.TourDesDunes` dans le registre commun. Déclarer aussi les couples `TourDesDunes` / `stachion` et `TourDunes` / `dunes` dans `ensembles_blender.SCENES` pour la réexportation des sources.
+
+```powershell
+$sortie = 'D:\Codex\tmp\essai-tour-des-dunes'
+$plan = Join-Path $sortie 'assemblage.json'
+python -B outils/plateau/dunes_plan.py $plan
+& $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/dunes_blender.py -- $sortie $plan
+& $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_tour.py -- $sortie
+python -B outils/plateau/dunes_controle.py --jeu "$sortie\jeu" --terrain jeu
+```
+
+Le contrôle court après intégration est `python -B outils/plateau/dunes_controle.py --terrain jeu`. La comparaison des 672 points, des 56 pièces et des 87 branches de la carte complète le contrôle des neuf jonctions. Les GLB ont porté 13 170 sondes des trajets et des branches, à intervalle de 12,3 cm au plus. Le contrôle considère un rayon de 31,5 cm, la tranche entre 25,7 cm et 1,81 m, l'appui du pied arrondi sur les rampes et une surélévation maximale locale de 13,4 cm au niveau 9. L'approche de 6 m est libre jusqu'au parvis et 238 points suivent le relief à Y 13. Les vues de travail ont été relues sous Cycles sur processeur. La marche physique, les changements de niveau, la lumière Godot, les vues en mouvement et la VR relèvent des essais d'intégration.
+
 ### Préparer et vérifier le trajet
 
 Pour le [maillage au chargement](../../jeu/plateau/secteurs_mailles.gd), le [guide ArrayMesh](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) précise le sens des faces et les attributs des sommets. Les [portées de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) ont guidé le découpage des détails. Le couvert, les appuis et les petits ornements ont un pivot commun. Le [semis de la lisière](../../outils/plateau/stachion_bois.py) prend la hauteur directement sur les triangles du jeu. La proximité des chemins réserve le passage du joueur et la vue à hauteur des yeux.
