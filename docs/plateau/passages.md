@@ -236,6 +236,35 @@ python -B -c "import sys,pathlib as p; sys.path.insert(0,'outils/plateau'); from
 
 **Contre-vérification.** Après la reprise dans Blender 4.5, les 91 maillages des quatre banques donnent 459 690 triangles. Le premier relevé isolait 7 triangles écrasés et 439 doublons orientés. Le second n’en relève aucun. Dans la bibliothèque de 68 motifs, `Coupole` et `Caissons` perdent chacun 128 copies. L’ensemble des triangles distincts par position et matière y est conservé. La description `passages.json` est identique octet pour octet. Contrôle du déplacement sous Godot 4.8 avec `--headless --path jeu --audio-driver Dummy --xr-mode off -- --controle --passages` après import. Les cinq départs donnent 91 contrôles sans écart, 2 694,38 m cumulés sans choc ni perte d’appui, pas vertical maximal de 3,96 cm. Ce relevé porte sur la géométrie des passages initiaux. La finition de chaque région se poursuit séparément.
 
+### De la voûte de tuf aux heures du vestibule
+
+Les [filons](../../outils/plateau/filons_001.py) se suivent depuis le porche. Les deux vasques font alterner les reflets verts et ambrés. Les [concrétions](../../outils/plateau/concretions.py) annoncent le passage des cristaux aux orgues de pierre. Se retourner au pied des marches pour retrouver le pont de tuf et ses plantes en contre-jour. Le raccord des deux naissances à la voûte a été repris. Le dernier jour reste très lumineux.
+
+À Medai, la verrière éclaire un cercle de gouttes. Suivre la rigole jusqu’à la roue, puis passer sous ses pales manquantes. La [roue, les chaînes et les soupapes](../../outils/plateau/medai_captage.py) gardent la trace de l’ancien captage imaginé ici. Les palmes se glissent entre les racines et les débris des deux jardins. Dans le [vestibule de la tour](../../outils/plateau/heures_001.py), l’ombre de l’armille tombe sur la rose du méridien. À l’est, suivre les deux filets qui tournent devant le pilier et rejoignent le pied de la volée. Les phases de la lune occupent les joues sous la rampe.
+
+Ces détails et leurs usages sont des inventions du projet dans les volumes déjà établis. Les deux traversées, les entrées, les dénivelés et le départ de l’escalier restent ceux des plans. Pour les profils en relief, contrôler [l’orientation des faces et des normales](https://docs.blender.org/manual/pt/4.5/modeling/meshes/structure.html) à la section réelle. Les [angles de contrôle](../../outils/plateau/angles_001/) sont exprimés dans le repère du passage. Les positions hautes servent à vérifier les dégagements en vol.
+
+Rejouer les [essais du 001](essais.md#galeries-et-repos-du-001--1er-janvier-2027) avec la version de Godot sans console, depuis la racine du dépôt. Affecter à `$godot` le chemin de cet exécutable et à `$qa` un répertoire neuf hors dépôt. Réserver le créneau de rendu partagé si plusieurs agents travaillent sur le poste.
+
+```powershell
+python -B outils/plateau/controle_passages_001.py --tout
+python -B outils/plateau/gabarits_001.py --jeu jeu --marches "$qa/marches"
+foreach ($nom in "grotte","medai","tour","repos") {
+    $acces = @{ grotte=17; medai=49; tour=42; repos=42 }[$nom]
+    $banc = @("--projet","$PWD/jeu","--delai","660","--script","$PWD/outils/plateau/viser_passage.gd")
+    $lieu = @("--entree=$acces")
+    if ($nom -ne "repos") {
+        $lieu += "--niveau=1"
+        python -B outils/horunka/controle_isole.py $godot "$qa/sol-$nom" @banc -- @lieu "--trajets=$qa/marches/$nom-trajets.json" --cadence=30
+        if ($LASTEXITCODE) { throw $nom }
+    }
+    python -B outils/horunka/controle_isole.py $godot "$qa/vue-$nom" @banc --graphique -- @lieu "--sortie=$qa/images-$nom" "--serie=$PWD/outils/plateau/angles_001/$nom.json" --profils=2
+    if ($LASTEXITCODE) { throw $nom }
+}
+```
+
+Le [viseur](../../outils/plateau/viser_passage.gd) lit les dix nombres de chaque vue dans l’ordre suivant. Les six premiers donnent la position et la cible en mètres. Viennent le champ en degrés, le décentrement, le roulis et la lanterne (0 ou 1). Les clefs numériques de `repos.json` changent le niveau sans redémarrage du jeu. La lecture des plans de surface reste indépendante. Par exemple, `python -B outils/plateau/releve_futaie.py lierre --rayon 12` donne les troncs proches qui se projettent dans la largeur de la vue. Ce relevé horizontal seul ne prouve aucune occultation.
+
 ## Tour du labyrinthe
 
 [Entrée méridionale de la tour, battants bruns et deux feux](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/tour.png)
@@ -329,7 +358,7 @@ L’ancienne rose de l’arrivée et les chevrons de cuivre restent visibles dep
 
 Les [paysages d’émail](../../outils/plateau/emaux_repos.py) occupent certains panneaux déjà adossés à un mur entier. Dans une même salle, le disque du ciel change de côté d’une baie à l’autre. On voit la voile entre les deux marées, des silhouettes de clochers dans le cloître, un crépuscule derrière les arches, ailleurs un feuillage d’ambre ou les découpes du givre. Ces reliefs sont des images dans la pierre. Ils ne donnent aucune position sur la carte. Aux Améthystes, une arcade laisse voir la suite du chemin. Les rayonnages de la bibliothèque sont restés à leur place. Le même principe de [couleurs de sommet](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) rend les ciels continus. Les cadres et plombs s’écartent légèrement du fond pour [éviter le scintillement des plans rapprochés](https://docs.godotengine.org/en/stable/tutorials/3d/3d_rendering_limitations.html).
 
-Les [motifs de sol](../../outils/plateau/paves_001.py) emploient des [filets, secteurs et facettes](../../outils/plateau/incrustations.py) que l’on peut aussi orienter contre une paroi. Le cadran du niveau 13 sert de second exemple. Les [suspensions](../../outils/plateau/lumiere_haltes.py) et les [meubles](../../outils/plateau/revers_haltes.py) se partagent [attaches, verres, drapés et cloches](../../outils/plateau/dais.py). La tige d’une lampe prend appui dans la charpente. Les couleurs viennent du lieu. Pour changer le dessin d’une salle sans changer les autres, partir de son numéro dans `PIERRES` et `MONTAGES`, puis de la fonction `console_du_repos`. Conserver le gabarit du meuble, la ligne de vue entre les portes et la hauteur libre sous les éléments suspendus.
+Les [motifs de sol](../../outils/plateau/paves_001.py) emploient des [filets, secteurs et facettes](../../outils/plateau/incrustations.py) que l’on peut aussi orienter contre une paroi. Le cadran du niveau 13 sert de second exemple. Les [suspensions](../../outils/plateau/lumiere_haltes.py) et les [meubles](../../outils/plateau/revers_haltes.py) se partagent [attaches, verres, drapés et cloches](../../outils/plateau/dais.py). La tige d’une lampe prend appui dans la charpente. Les couleurs viennent du lieu. Pour changer le dessin d’une salle sans changer les autres, partir de son numéro dans `PIERRES` et `MONTAGES`, puis de la fonction `console_du_repos`. Les [assises cousues](../../outils/plateau/banquettes.py) suivent les principes du [chanfrein de Blender](https://docs.blender.org/UATEST/manual/en/4.5/modeling/meshes/editing/edge/bevel.html). Les sections successives arrondissent le bord du coussin, puis un passepoil en souligne la couture. Conserver le gabarit du meuble, la ligne de vue entre les portes et la hauteur libre sous les éléments suspendus.
 
 Pour les [sommets colorés et les normales](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html), la leçon retenue est de définir les attributs avant l’indexation. Une arête en pointe a deux pentes de couleur et deux triangles explicites. Le [regroupement par modèle](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) reste utile pour les colonnes et les motifs répétés. Ici les objets uniques sont fondus dans la sculpture du niveau. D’après le [guide des lumières](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html), on garde la source locale centrale et la lueur des verres sans multiplier les lampes ponctuelles. Les réservations des montées, les axes de marche, l’accès depuis les deux sens et les positions de halte restent libres. Aucun détail ne demande de charger un autre plan.
 
