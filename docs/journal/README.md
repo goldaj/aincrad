@@ -464,6 +464,22 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur, 10 h 06** — Demande un plan commun incontournable sur chaque branche afin de coordonner les agents et de préparer la fusion.
 - **Assistant, 10 h 06 et suite** — Place le [plan commun](../../AGENTS.md#git--plan-commun-à-tous-les-agents) en tête des consignes. Distingue la publication de la règle des validations de chaque chantier. Les décors 001, les reliefs 002 et les cartes conservent leurs travaux en cours. La copie des cartes est rattachée à `cartes/003-100` sur son commit de départ.
 
+### Coordination des étages · 1er janvier 2027
+
+- **Utilisateur · 07 h 57 UTC** — Confie à un responsable la coordination d’Éclair et des agents des étages 001, 004 et 005. Demande de gérer en autonomie les ressources et les raccordements, et de poursuivre jusqu’à épuisement du quota ou achèvement des cent étages.
+- **Assistant** — Reprend les trois chantiers sur leurs copies respectives. `decors/001-interieurs` traite Horunka, les monuments et les passages du 001. Éclair garde la production, les réservations et la recette des intérieurs ordinaires par adresse. `decors/004-rovia` garde les canaux et le fanal. `decors/005-karluin` assure les deux accès de la tour et sa montée. Les rendus isolés se relaient sur le verrou commun déjà utilisé par la recette des maisons.
+- **Assistant** — Ouvre `integration/etages-0101` depuis `d76269d0` pour vérifier les lots et leurs trajets voisins avant fusion. Les modifications de la carte du jeu, de la halte, du passage entre deux étages et des contrôles sont rapprochées sur cette copie. L’édition Windows 0.8.0 du 31 décembre reste un essai d’intégration. Les cartes des cent étages, les constructions produites et les parcours jouables sont suivis séparément.
+- **Assistant** — Prépare le 006 sur `decors/006-stachion`. Les équipes de la place et du pavillon travaillent sur les sources de leurs propres décors. Le responsable assemble le terrain, les voies et les ressources communes, contrôle la marche, le vol et les retours. Le dessin du [006](../cartes/006-v1/README.md) fournit le repère du seuil à la verticale du 005. Le repère du 007 demande une rotation du plan.
+
+Les échanges accessibles de la coordination sont conservés localement et expurgés. Les travaux d’Éclair sont vérifiables par ses lots et le registre partagé. Son fil de discussion complet ne figure pas dans ce relevé.
+
+- **Utilisateur · 08 h 12 puis 08 h 15 UTC** — Précise que l’objectif prioritaire est de produire le plus de travail utile par token. La vitesse vient en second. Pendant son absence, aucun agent ne lui pose de question. Le responsable tranche en son nom.
+- **Assistant** — Transmet la consigne aux agents joignables. Mutualise les contrôles de raccord, fait remonter les seuls écarts et conserve les preuves détaillées hors du dépôt public. L’agent des intérieurs ordinaires reste actif d’après les réservations et les productions observées. Les instructions communes relaient les décisions au-delà des fils directement accessibles.
+- **Utilisateur · 08 h 50 UTC** — Autorise le responsable à afficher Codex et à contacter Éclaire en son nom. Conserver tous les dossiers du propriétaire.
+- **Assistant** — Consulte les fenêtres et les conversations accessibles. Le fil direct d’Éclaire reste introuvable à cet instant. Les réservations du 001 restent attribuées à leur titulaire.
+- **Utilisateur · 08 h 52 UTC** — Demande à tous les agents d’industrialiser les tâches réutilisables pour simplifier les étages suivants, améliorer la qualité et diminuer la consommation par réalisation.
+- **Assistant** — Transmet la priorité aux chantiers du 001, du 004, du 005 et du 006. Pour le 006, commence par les maillages communs avec Karluin, les tests de déplacement et les recettes des bâtiments et du paysage. Sépare les choix visuels de chaque lieu des méthodes qui se répètent.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
@@ -511,6 +527,12 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 31 décembre 2026 à 0 h 00 UTC** — Reprend dans la copie d’essai le travail du 004 jusqu’à `963a1408`. Conserve à la fois la sélection par altitude et l’origine propre aux repères du 005. Sur la branche du plateau, ajoute les [huit coupes du 005](../plateau/essais.md#les-plans-intérieurs-du-005). Le cadrage de la chambre et les guéridons ont été revus sur les images du jeu. Le branchement commun demeure dans la copie de raccord, en attente de l’intégration du 004.
 
+
+- **Assistant, 1ᵉʳ janvier 2027 à 08 h 06 UTC** — Reprendre `decors/005-karluin` après la sauvegarde `337f8cab`, l’intégration du raccord au 004 et la livraison de contrôle 0.8.0. Aligner la copie sur `d76269d0`. L’équipe du 005 prépare les rues de Karluin, les découvertes, le dédale et les deux accès de la tour, ainsi que l’essai du retour au 004. Les modifications communes concerneront les passages, les cartes, la halte et les contrôles. L’intégrateur inter-étages garde le 006, la réunion sur `main` et la livraison Windows. [Réserver le seuil du 006](../plateau/passages.md#du-cristal-au-seuil-du-006) sans l’ouvrir prématurément. Les travaux entre l’interruption et cette reprise sont décrits dans le journal d’intégration du 31 décembre. Je n’ai pas les échanges complets des autres équipes.
+
+- **Assistant, 1ᵉʳ janvier 2027 à 08 h 08 UTC** — La première hypothèse, vingt niveaux avec raccourci au sixième, importait le découpage du 004 sans plans à l’appui. Après lecture de la coupe et de la distinction entre gain de trajet et hauteur dans la fiche de source, retenir un seul fût continu. Après la vérification des lampions, prioriser cette traversée. Actions proposées 309, 310 et 311. Le retour prévu du 006 est `entrer_cristal(311)`.
+
+- **Assistant, 1ᵉʳ janvier 2027, 08 h 58 UTC** — La coordination relaie à 08 h 52 UTC la priorité du propriétaire donnée à la réutilisation entre étages. Sur `decors/005-karluin`, le contrôle du cristal et des murs passe par [un même calcul de gabarit](../plateau/essais.md#gabarit-sur-une-voie-en-pente). `outils/plateau/gabarit_trajet.py` et son test sont autonomes vis-à-vis des coordonnées du 005. Le lecteur de triangles du 002, les poses de l’atelier et les contrôles du 005 restent en service. Les agents suivants peuvent importer la nouvelle méthode sans modifier le moteur.
 
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 

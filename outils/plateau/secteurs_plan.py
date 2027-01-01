@@ -15,6 +15,11 @@ import zlib
 import numpy as np
 from scipy.spatial import cKDTree, Delaunay
 
+if __package__:
+    from .raccords_plan import edition, verifier_liaison
+else:
+    from raccords_plan import edition, verifier_liaison
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -76,7 +81,7 @@ class Courbe:
 
 class Atlas:
     def __init__(self, numero):
-        self.racine = ROOT/f"docs/cartes/{numero:03d}-v1"
+        self.racine = ROOT/"docs"/"cartes"/edition(numero)
         self.data = self.racine/"donnees"
         self.edition = lire(self.racine/"atelier.json")
         self.traces = lire(self.data/"traces.json")
@@ -95,10 +100,15 @@ class Atlas:
 
     def raccord(self, cote, voisin):
         point = self.edition["raccords"][cote]
-        autre = "sortie" if cote=="entree" else "entree"
-        d = lire(self.racine.parent/f"{voisin:03d}-v1/atelier.json")
+        d = lire(self.racine.parent/edition(voisin)/"atelier.json")
+        if cote == "entree":
+            verifier_liaison(d, self.edition)
+        else:
+            verifier_liaison(self.edition, d)
+        # L'appelant pose ses volumes dans son repère, et non dans celui
+        # du voisin. La rotation n'intervient que dans la vérification.
         q = repere(self.lieux[point["id"]])
-        if list(q)!=point["aplomb_m"] or list(q)!=d["raccords"][autre]["aplomb_m"]:
+        if list(q) != point["aplomb_m"]:
             raise ValueError(f"Aplomb en défaut · {point['id']}")
         return q
 
