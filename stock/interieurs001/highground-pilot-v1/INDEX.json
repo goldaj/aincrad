@@ -1,0 +1,50 @@
+{
+  "addresses": [
+    "e00727",
+    "e01525",
+    "e02313",
+    "e02417",
+    "e03340",
+    "e03489",
+    "e03681",
+    "e04032",
+    "e04425",
+    "e04656"
+  ],
+  "art_qa": false,
+  "bounded_independent_actual_physical": {
+    "highground-first3-targeted-actual.json": "ec772daf54fb96d2eb4e63c690c6baf155173736c26b9a9df91b8b0ff09af74d",
+    "highground-next7-targeted-actual.json": "69211b411dd7fab845c7e98732bf8897cc95d9cf7f38079a8c97da82037a2ff9"
+  },
+  "compact_files": 30,
+  "dependencies_sha256": "2181be5b3d85440af9ce59d79bf3cd4d00ca754f2aaf8802ff05e1ad39fad5bf",
+  "inherited_facade_flags_retained": true,
+  "manifests": {
+    "ten": {
+      "historical_registry_raw_sha256": "a8313358af04887df3b3aa0736810a2e1380b0d1b920f4c93f416803d87cce9e",
+      "historical_reservation_pin": "7a0fe03890ec94c9e3dc2e8aa83a86c82bebcbd9",
+      "keys": [
+        "e00727",
+        "e01525",
+        "e02313",
+        "e02417",
+        "e03340",
+        "e03489",
+        "e03681",
+        "e04032",
+        "e04425",
+        "e04656"
+      ],
+      "manifest_sha256": "1c7642e67a32af0b191ac8a422d5cbe0ea8f75df1657bcc357fe0a69c0652274",
+      "receipt_sha256": "355306a5e6d1c3377791639e07576f8401e1553955509aead984fbe59688e00d"
+    }
+  },
+  "native_qa": false,
+  "owner": "architecture-interieurs",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 50,
+  "schema": "aincrad.highground-pilot-stock-index/1",
+  "scope": "Separate high-ground two-storey architecture10 trial; not mass wave; no broad selector release",
+  "source_main_pin": "d76269d05450451d15890b246640a04854e9367a",
+  "source_only": true
+}
