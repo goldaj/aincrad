@@ -37,8 +37,8 @@ class T(unittest.TestCase):
   a['archives'][h]['members']['metadata.txt']={'bytes':5,'sha256':sha(b'other')}
   y=verify(a,self.r,{h:self.p});self.assertEqual(len(y['members']),6);self.assertEqual(y['selected_artifacts'],5)
  def test_el_domains(self):
-  self.assertEqual(expected_id('e00001'),100001);self.assertEqual(expected_id('l0000'),300000);self.assertEqual(expected_id('l1687'),301687)
-  for key in ('e00000','e03937','l1688','l9999','l00000','L0000','r0000','../l0000'):
+  self.assertEqual(expected_id('e00001'),100001);self.assertEqual(expected_id('l0000'),300000);self.assertEqual(expected_id('l1687'),301687);self.assertEqual(expected_id('r0000'),200000);self.assertEqual(expected_id('r1809'),201809)
+  for key in ('e00000','e03937','l1688','l9999','l00000','L0000','r1810','r9999','r00000','R0000','../r0000','../l0000'):
    with self.assertRaises(ValueError):expected_id(key)
  def logette(self,key='l0000',plan_id=300000):
   files={n.replace('e00001',key).replace('E00001',key.upper()):b for n,b in self.files.items()};files[f'jeu/monde/interieurs_001_additions/{key}.json']=json.dumps({'format':'aincrad.interieur/1','id':plan_id}).encode()
@@ -55,6 +55,15 @@ class T(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'plan ID/format'):verify(a,r,{h:self.p})
  def test_logette_cross_key(self):
   a,r,h=self.logette();files=a['records']['l0000'];n=next(k for k in files if k.endswith('.glb'));files[n.replace('l0000','e00001')]=files.pop(n)
+  with self.assertRaisesRegex(ValueError,'outside exact address'):verify(a,r,{h:self.p})
+ def test_rue_exact(self):
+  for key,i in [('r0000',200000),('r1809',201809)]:
+   a,r,h=self.logette(key,i);y=verify(a,r,{h:self.p});self.assertEqual(y['keys'],[key]);self.assertEqual(y['selected_artifacts'],5)
+ def test_rue_wrong_plan_and_cross_key(self):
+  for i in (100000,300000,200001,200000.0,True):
+   a,r,h=self.logette('r0000',i)
+   with self.assertRaisesRegex(ValueError,'plan ID/format'):verify(a,r,{h:self.p})
+  a,r,h=self.logette('r0000',200000);files=a['records']['r0000'];n=next(k for k in files if k.endswith('.glb'));files[n.replace('r0000','l0000')]=files.pop(n)
   with self.assertRaisesRegex(ValueError,'outside exact address'):verify(a,r,{h:self.p})
  def test_json(self):
   for b in (b'{"x":1e309}',b'{"x":1,"x":2}',b'{"x":NaN}'):

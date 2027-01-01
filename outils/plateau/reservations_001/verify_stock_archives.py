@@ -2,7 +2,7 @@
 import argparse,hashlib,json,math,os,re,stat,struct,zipfile
 from pathlib import Path,PurePosixPath
 S='aincrad.authored-stock/2';R='aincrad.authored-stock-archive-check/2'
-HEX64=re.compile('[0-9a-f]{64}');HEX40=re.compile('[0-9a-f]{40}');KEY=re.compile('(?:e[0-9]{5}|l[0-9]{4})')
+HEX64=re.compile('[0-9a-f]{64}');HEX40=re.compile('[0-9a-f]{40}');KEY=re.compile('(?:e[0-9]{5}|[rl][0-9]{4})')
 OWNER=re.compile('[a-z0-9][a-z0-9_-]{1,63}');ICONIC={'e03937','e04059','e04267','e04633','e04679','e04478','e04761','e04864'}
 MAX_JSON=16*1024*1024;MAX_ARCHIVE=512*1024*1024;MAX_MEMBER=512*1024*1024;MAX_UNPACK=2*1024**3;BLOCK=1024**2
 def need(c,m):
@@ -25,9 +25,9 @@ def safe(n):
  p=PurePosixPath(n)
  return bool(p.parts)and not p.is_absolute()and p.as_posix()==n and '..'not in p.parts and all(x not in ('','.','..')and not x.endswith((' ','.'))for x in p.parts) and len(n)<=512
 def expected_id(key):
- need(type(key)is str and KEY.fullmatch(key)and key not in ICONIC,'outside ordinary E/L stock scope')
- n=int(key[1:]);need((key[0]=='e'and n>0)or(key[0]=='l'and 0<=n<=1687),'outside exact E/L key domain')
- return (100000 if key[0]=='e'else 300000)+n
+ need(type(key)is str and KEY.fullmatch(key)and key not in ICONIC,'outside ordinary E/R/L stock scope')
+ n=int(key[1:]);need((key[0]=='e'and n>0)or(key[0]=='l'and 0<=n<=1687)or(key[0]=='r'and 0<=n<=1809),'outside exact E/R/L key domain')
+ return {'e':100000,'r':200000,'l':300000}[key[0]]+n
 def required(key,files):
  roots={
   'jeu/art/interieurs_001/'+key+'.glb':'glb','jeu/monde/interieurs_001_additions/'+key+'.json':'plan','outils/plateau/interieur_'+key+'.py':'recipe','docs/atelier/001/'+key+'.md':'fiche'}
