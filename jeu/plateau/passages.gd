@@ -24,6 +24,7 @@ const TOUR_SOMBRE=305
 const BARQUE=306
 const TOUR_GRANIT=307
 const FORTERESSE=308
+const Cristal=preload("res://plateau/cristal_005.gd")
 const SEUIL_002:=Vector3(2245.,0.,8120.)
 const AXE_002:=Vector3(.6,0.,.8)
 const CENTRE_002:=Vector3(2320.,0.,8220.)
@@ -34,11 +35,19 @@ var registre:Dictionary={}
 var verre:ShaderMaterial
 var entree_vallee_ms:Dictionary={}
 
+func tour_005() -> bool:
+	return niveau>0 and entree==Karluin.PARVIS
+
+func entrer_cristal(acces:int) -> void:
+	Cristal.installer(self,acces)
+
 func _haut() -> Vector3:
+	if tour_005(): return Cristal.palier(plan,Cristal.SORTIE)
 	var a:Array=plan.axe[-1]
 	return Vector3(a[0],12.6 if niveau==20 else 4.6,a[1])
 
 func _bas() -> Vector3:
+	if tour_005(): return Cristal.palier(plan,Cristal.BAS)
 	var a:Array=plan.axe[0]
 	return Vector3(a[0],0.,a[1])
 
@@ -52,7 +61,7 @@ func tour_004() -> bool:
 	return niveau>0 and entree==Rovia.PARVIS
 
 func plateau() -> int:
-	if ruines: return 5
+	if ruines or tour_005(): return 5
 	if canaux or tour_004(): return 4
 	if foret or tour_003(): return 3
 	if vallee or tour_002(): return 2
@@ -63,6 +72,7 @@ func _porche(delta:Vector3,exterieur:bool) -> bool:
 	return absf(delta.y)<.49 and d>=(1. if exterieur else -.01) and d<=7. and absf(delta.dot(Vector3(.8,0.,-.6)))<2.35
 
 func _palier(p:Vector3) -> int:
+	if tour_005(): return Cristal.proche(plan,p-salle.position)
 	if vallee:
 		var action:=galerie.proche(p-salle.position)
 		if action>=0 or galerie.active(): return action
@@ -80,6 +90,7 @@ func _palier(p:Vector3) -> int:
 	return -1
 
 func changer_niveau(sens:int) -> void:
+	if tour_005(): return
 	var autre:=tour_002()
 	var sombre:=tour_003()
 	var granit:=tour_004()
@@ -170,7 +181,7 @@ func actif() -> bool:
 func titre() -> String:
 	if interieurs.numeros.has(entree): return plan.nom
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
-	if ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_004(): return plan.nom
+	if ruines or canaux or foret or vallee or tour_005() or niveau>1 or tour_002() or tour_003() or tour_004(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -188,6 +199,8 @@ func trouver() -> int:
 	if joueur.libre or joueur.mode_vr: return -1
 	if ruines:
 		var action:=ruines.proche(joueur.position)
+		if action==Karluin.PARVIS: return Cristal.BAS
+		if action==Karluin.HAUT: return Cristal.RONDE
 		return DESCENTE if action==Karluin.SEUIL else -1
 	if canaux:
 		var action:=canaux.proche(joueur.position)
@@ -200,7 +213,7 @@ func trouver() -> int:
 	var p:Vector3=joueur.position
 	if vallee or niveau>0:
 		var interieur:=_palier(p)
-		if interieur>=0 or niveau>1 or vallee or tour_002() or tour_003() or tour_004(): return interieur
+		if interieur>=0 or tour_005() or niveau>1 or vallee or tour_002() or tour_003() or tour_004(): return interieur
 	var seuil_001:=interieurs.proche(self,p)
 	if seuil_001>=0: return seuil_001
 	var xz:=Vector2(p.x,p.z)
@@ -232,6 +245,7 @@ func _indication(id:int) -> String:
 		var texte:=interieurs.indication(self,id)
 		return bouton+"    "+texte if not texte.is_empty() else ""
 	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
+	if id in [Cristal.BAS,Cristal.RONDE,Cristal.SORTIE]: return Cristal.indication(self,id,bouton)
 	if id==PARVIS: return bouton+"    Entrer dans la tour du 002    ·    Niveau 1"
 	if id==FORTERESSE:
 		return bouton+"    Franchir la porte de la forteresse    ·    Plateau 005"
@@ -287,7 +301,8 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
-		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,FORTERESSE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_004()) and niveau==1))):
+		if bascule==Cristal.SORTIE: bascule=-1
+		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,FORTERESSE,Cristal.BAS,Cristal.RONDE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_004()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if bascule==Galerie.CACHE:
 			galerie.ouvrir()
@@ -313,6 +328,9 @@ func transition(dt:float) -> bool:
 				liberer(true)
 				fondu=etat
 				entrer(Rovia.PARVIS if id==TOUR_GRANIT else (Zumfut.PARVIS if id==TOUR_SOMBRE else Urbus.PARVIS))
+			elif id in [Cristal.BAS,Cristal.RONDE]:
+				if tour_005(): vers_karluin(Karluin.HAUT if id==Cristal.RONDE else Karluin.PARVIS,true)
+				else: entrer_cristal(id)
 			elif id==FORTERESSE:
 				vers_karluin(Karluin.SEUIL)
 			elif id==BARQUE:
@@ -340,6 +358,7 @@ func transition(dt:float) -> bool:
 
 func lieu(p:Vector3) -> String:
 	if ruines: return ruines.lieu(p)
+	if tour_005(): return Cristal.nom(p.y-salle.position.y)
 	if not actif(): return ""
 	if canaux: return canaux.lieu(p)
 	if interieurs.numeros.has(entree): return interieurs.lieu(plan,p-salle.position)
@@ -502,6 +521,8 @@ func _coque(banque:Dictionary) -> void:
 		m.mesh=mesh
 		if vallee and nom=="Tour002_Lointaine": vallee.tour=m
 		m.material_override=jour if nom.begins_with("Issues") else surface
+		if tour_005() and nom.begins_with("Obsidienne"):
+			m.material_override=Cristal.matiere()
 		if tour_004() and nom.begins_with("Deversoir"):
 			var eau:=ShaderMaterial.new()
 			eau.shader=preload("res://plateau/deversoir.gdshader")
@@ -603,7 +624,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 		else: mur_cache.position.y=move_toward(mur_cache.position.y,ouverture*3.159,12.6*get_physics_process_delta_time())
 	if force or q.distance_squared_to(proche)>4.:
 		proche=q
-		var rayon:=57. if site=="Tour" else 72.
+		var rayon:=30. if tour_005() else (57. if site=="Tour" else 72.)
 		for i in plan.lumieres.size():
 			var t:Array=plan.lumieres[i]
 			var a:=Vector3(t[0],t[1],t[2])
@@ -1067,7 +1088,7 @@ func appui(q:Vector3) -> Vector3:
 	# Certains rayons sur la diagonale exacte de deux triangles manquent
 	# les deux faces. Interpoler seulement entre deux contacts voisins
 	# du même corps ou du même terrain, de hauteur et pente compatibles.
-	if (vallee or foret or canaux or ruines) and choc.is_empty():
+	if (vallee or foret or canaux or ruines or tour_005()) and choc.is_empty():
 		var rive:Dictionary={}
 		for dx in [-.002,.002]:
 			rayon.from=q+Vector3.RIGHT*dx

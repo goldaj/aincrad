@@ -213,6 +213,42 @@ Une voie est une suite de points de pied **X, Y vertical, Z** en mètres. Depuis
 
 La hauteur par défaut est 2,079 m. Pour les contacts, le passage laisse 36,9 cm de part et d’autre de l’axe à partir de 4,2 cm du sol. Le décor visible laisse 54,2 cm par côté au-dessus de 24,5 cm pour tolérer les nez de marche. Les arguments `contact`, `visible` et `hauteur` modifient ces dimensions. Le cisaillement suit la pente entre deux paliers. Les virages restent à contrôler en marchant, tout comme les surfaces de soutien, l’ouverture des portes et la hauteur des rampes.
 
+### 005 · Les deux entrées du dédale et la chambre de cristal
+
+Base du 1ᵉʳ janvier 2027 sur `decors/005-karluin`. Les sources de travail sont les recettes Blender `cristal fut rempart dedale`, la V1 du 005 et le [dossier de l’étage](../../etages/005.md). Depuis la racine, en reprenant les exécutables et dépendances de [l’atelier](../../outils/README.md), les commandes PowerShell sont les suivantes.
+
+```powershell
+python -B outils/plateau/karluin_plan.py --verifier
+python -B outils/plateau/karluin_carte.py --verifier
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . cristal fut
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . rempart dedale
+python -B outils/tests/test_gabarit_trajet.py
+python -B outils/plateau/karluin_cristal_plan.py
+python -B outils/plateau/controle_cristal_005.py
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --import
+python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu --delai 1200 -- --karluin --cristal --carte
+```
+
+Donner un dossier vide distinct à chaque essai. Après modification du tracé, relancer les deux premières commandes sans `--verifier` avant la fabrication. La ligne des pieds sert au plan, à la mesure des longueurs et au contrôle par triangles. La marche dans le moteur reste libre de prendre ou de perdre appui.
+
+| Contrôle | Constat |
+|---|---|
+| Terrain | 788 secteurs. 40 457 joints, 53 482 sondes et 11 236,91 m du tracé central vérifiés. La régénération retrouve le terrain, les 40 981 sommets de bord, les données du plan et la carte à l’octet près. Les derniers mètres de chaque accès s’arrêtent devant les battants. |
+| Gabarit | 343 tronçons dans le fût et 168 au-dehors. Les deux premiers défauts concernaient l’entrée latérale sur un nez de marche et l’approche du colimaçon. Après correction, 406 286 triangles dans la tour et 6 699 263 dans les décors du dédale et du rempart, sans contact avec les volumes testés. |
+| `--karluin --cristal --epreuves` | 83 contrôles réussis, avec reprise à chaque volée testée. |
+| `--karluin --cristal --carte` | 49 contrôles réussis. Les deux allers et les deux retours passent sans choc, perte d’appui ni reprise. L’écart vertical maximal au palier est 6,7 cm. Les directions au retour sont contrôlées à la fois sur le cap et l’inclinaison. Le premier essai comparait le cap seul à la projection d’un regard incliné. |
+| `--karluin --porte` | 13 contrôles réussis, avec le retour par le 004. |
+| `--karluin --vues=616,617,618,619,620,621 --carte --revers` | 59 contrôles réussis après correction de la cote du chemin devant les coupoles. |
+| `--karluin --trajets --voies=prises,terrasse_du_ciel,dedale` | 12 contrôles réussis. La voie basse depuis le dernier tournant avant les coupoles mesure 1 317 m à l’aller. |
+
+Les recettes s’inscrivent dans le registre commun des ensembles par `ateliers_005.SCENES_005`. Un appel à la fabrication n’a plus à modifier ce registre à la volée. Pour un parcours en hauteur, transmettre à `gabarit_trajet.Degagement` des polylignes nommées en (est, hauteur du pied, sud). Le même contrôle lit les volumes placés à la main et ceux répétés par le registre. Il complète la marche en détectant aussi les triangles décoratifs qui entrent dans le passage.
+
+Les [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) ont guidé la séparation des marches visibles et des contacts continus. Les [ombrages spatiaux](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) servent à ramener le regard dans le repère du cristal. Les [plages de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) et les [lots de modèles](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) permettent de séparer les sept portions de rempart et de répartir les 1 175 travées dans les cellules existantes. Les treize murs courbes et leurs refends sont découpés en 186 parois, soit environ 13,94 km. Les moulures sont chargées à proximité. Les grandes masses gardent la portée demandée au jeu.
+
+La revue à hauteur d’œil a conduit à avancer les deux huisseries devant le soubassement, décaler le regard du belvédère, éclairer le pont et mieux cadrer le fût. Les quatre vues extérieures corrigées passent 19 contrôles. Les dix vues du pont au dernier palier en passent 38. La marche au sommet reste visible de chaque côté de la spirale. Le traitement des terrains nus, de l’horizon au belvédère et des abords reste à poursuivre.
+
+Le contrôle du dernier palier entre directement par le 311. Il ne valide pas le franchissement réel depuis le 006. Les essais PC en atelier ne valident ni le casque physique, ni les performances Ultra ou Max, ni l’appréciation du joueur.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.
