@@ -27,6 +27,14 @@ Avant toute modification, lire ces instructions et [le journal de conversation](
 
 Les [deux accès du Palais du 001](docs/plateau/passages.md#palais-de-fer-noir) sont distincts des passages vers les plateaux suivants. Le report du souterrain a été levé par le propriétaire le 30 décembre. Préserver les cinq seuils initiaux, les premières pistes d’Urbus et le travail des autres plateaux.
 
+## Coordination des étages pendant l’absence du propriétaire
+
+[Décision du 1er janvier 2027](docs/journal/README.md#coordination-des-étages--1er-janvier-2027). Poursuivre sans poser de question au propriétaire. Chaque agent décide sur son périmètre. Pour un arbitrage entre chantiers, le responsable de l’intégration des étages a délégation pour trancher. Lui transmettre le point en cause par le fil disponible ou le journal de branche et avancer sur les travaux indépendants.
+
+Priorité au travail utile par token, puis à la vitesse. Réutiliser les lectures et les contrôles encore valables. Regrouper les essais des changements compatibles, résumer les résultats et ne détailler que les anomalies et les décisions. Préserver la qualité et les vérifications de chaque lot. Sérialiser les rendus isolés avec le même verrou GPU que la [recette des intérieurs](outils/plateau/RUNNER_INITIAL_001.md). Éclair garde la réservation, la fabrication et la validation individuelle des intérieurs ordinaires du 001.
+
+Les branches `decors/001-interieurs`, `decors/004-rovia` et `decors/005-karluin` conservent leurs périmètres respectifs. Le 005 est responsable de la tour et de ses deux portes. `decors/006-stachion` prend le relais au pavillon à la sortie du colimaçon, avec les départs du 006 à partir de 701. Le responsable du raccord réunit les lots prêts et vérifie leurs trajets voisins dans `integration/etages-0101`.
+
 ## Jeu, atelier et conservation locale
 
 [Décision du 30 décembre](docs/journal/README.md#finition-du-001-et-conservation-locale--30-décembre-2026). Présenter au joueur **Aincrad** en exploration libre. La carte et la mini-carte, le déplacement à pied, le vol et les accès restent disponibles. Les parcours guidés et les cadrages de vérification relèvent uniquement de l’atelier. Aucun mode « visite » ou « promenade », bouton, raccourci, message d’aide ou commande de ce type dans l’interface PC ou VR. Les versions antérieures et le journal gardent leur vocabulaire d’époque.

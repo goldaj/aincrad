@@ -464,6 +464,18 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur, 10 h 06** — Demande un plan commun incontournable sur chaque branche afin de coordonner les agents et de préparer la fusion.
 - **Assistant, 10 h 06 et suite** — Place le [plan commun](../../AGENTS.md#git--plan-commun-à-tous-les-agents) en tête des consignes. Distingue la publication de la règle des validations de chaque chantier. Les décors 001, les reliefs 002 et les cartes conservent leurs travaux en cours. La copie des cartes est rattachée à `cartes/003-100` sur son commit de départ.
 
+### Coordination des étages · 1er janvier 2027
+
+- **Utilisateur · 07 h 57 UTC** — Confie à un responsable la coordination d’Éclair et des agents des étages 001, 004 et 005. Demande de gérer en autonomie les ressources et les raccordements, et de poursuivre jusqu’à épuisement du quota ou achèvement des cent étages.
+- **Assistant** — Reprend les trois chantiers sur leurs copies respectives. `decors/001-interieurs` traite Horunka, les monuments et les passages du 001. Éclair garde la production, les réservations et la recette des intérieurs ordinaires par adresse. `decors/004-rovia` garde les canaux et le fanal. `decors/005-karluin` assure les deux accès de la tour et sa montée. Les rendus isolés se relaient sur le verrou commun déjà utilisé par la recette des maisons.
+- **Assistant** — Ouvre `integration/etages-0101` depuis `d76269d0` pour vérifier les lots et leurs trajets voisins avant fusion. Les modifications de la carte du jeu, de la halte, du passage entre deux étages et des contrôles sont rapprochées sur cette copie. L’édition Windows 0.8.0 du 31 décembre reste un essai d’intégration. Les cartes des cent étages, les constructions produites et les parcours jouables sont suivis séparément.
+- **Assistant** — Prépare le 006 sur `decors/006-stachion`. Les équipes de la place et du pavillon travaillent sur les sources de leurs propres décors. Le responsable assemble le terrain, les voies et les ressources communes, contrôle la marche, le vol et les retours. Le dessin du [006](../cartes/006-v1/README.md) fournit le repère du seuil à la verticale du 005. Le repère du 007 demande une rotation du plan.
+
+Les échanges accessibles de la coordination sont conservés localement et expurgés. Les travaux d’Éclair sont vérifiables par ses lots et le registre partagé. Son fil de discussion complet ne figure pas dans ce relevé.
+
+- **Utilisateur · 08 h 12 puis 08 h 15 UTC** — Précise que l’objectif prioritaire est de produire le plus de travail utile par token. La vitesse vient en second. Pendant son absence, aucun agent ne lui pose de question. Le responsable tranche en son nom.
+- **Assistant** — Transmet la consigne aux agents joignables. Mutualise les contrôles de raccord, fait remonter les seuls écarts et conserve les preuves détaillées hors du dépôt public. L’agent des intérieurs ordinaires reste actif d’après les réservations et les productions observées. Les instructions communes relaient les décisions au-delà des fils directement accessibles.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
