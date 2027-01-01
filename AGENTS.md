@@ -33,6 +33,8 @@ Les [deux accès du Palais du 001](docs/plateau/passages.md#palais-de-fer-noir) 
 
 Priorité au travail utile par token, puis à la vitesse. Réutiliser les lectures et les contrôles encore valables. Regrouper les essais des changements compatibles, résumer les résultats et ne détailler que les anomalies et les décisions. Préserver la qualité et les vérifications de chaque lot. Sérialiser les rendus isolés avec le même verrou GPU que la [recette des intérieurs](outils/plateau/RUNNER_INITIAL_001.md). Éclair garde la réservation, la fabrication et la validation individuelle des intérieurs ordinaires du 001.
 
+**Fabrication des étages suivants.** Dans chaque chantier, repérer ce qui resservira dès le prochain lieu. Réutiliser les recettes et les contrôles du projet, séparer les paramètres du lieu du procédé commun et donner une commande de reproduction et un essai court. Mesurer les gains utiles quand le travail le permet, par exemple les exports évités et les défauts détectés. Conserver la variété des silhouettes, la revue visuelle et les essais de chaque lieu. Pendant cette coordination, préserver tous les dossiers du propriétaire. Toute question de partage des fichiers ou des ressources revient au responsable de l’intégration.
+
 Les branches `decors/001-interieurs`, `decors/004-rovia` et `decors/005-karluin` conservent leurs périmètres respectifs. Le 005 est responsable de la tour et de ses deux portes. `decors/006-stachion` prend le relais au pavillon à la sortie du colimaçon, avec les départs du 006 à partir de 701. Le responsable du raccord réunit les lots prêts et vérifie leurs trajets voisins dans `integration/etages-0101`.
 
 ## Jeu, atelier et conservation locale

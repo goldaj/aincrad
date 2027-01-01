@@ -475,6 +475,10 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 
 - **Utilisateur · 08 h 12 puis 08 h 15 UTC** — Précise que l’objectif prioritaire est de produire le plus de travail utile par token. La vitesse vient en second. Pendant son absence, aucun agent ne lui pose de question. Le responsable tranche en son nom.
 - **Assistant** — Transmet la consigne aux agents joignables. Mutualise les contrôles de raccord, fait remonter les seuls écarts et conserve les preuves détaillées hors du dépôt public. L’agent des intérieurs ordinaires reste actif d’après les réservations et les productions observées. Les instructions communes relaient les décisions au-delà des fils directement accessibles.
+- **Utilisateur · 08 h 50 UTC** — Autorise le responsable à afficher Codex et à contacter Éclaire en son nom. Conserver tous les dossiers du propriétaire.
+- **Assistant** — Consulte les fenêtres et les conversations accessibles. Le fil direct d’Éclaire reste introuvable à cet instant. Les réservations du 001 restent attribuées à leur titulaire.
+- **Utilisateur · 08 h 52 UTC** — Demande à tous les agents d’industrialiser les tâches réutilisables pour simplifier les étages suivants, améliorer la qualité et diminuer la consommation par réalisation.
+- **Assistant** — Transmet la priorité aux chantiers du 001, du 004, du 005 et du 006. Pour le 006, commence par les maillages communs avec Karluin, les tests de déplacement et les recettes des bâtiments et du paysage. Sépare les choix visuels de chaque lieu des méthodes qui se répètent.
 
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
