@@ -139,6 +139,15 @@ func _parcours_banc(site:String,propriete:String) -> void:
 		chemins.clear()
 		for k in d.annexes.size(): chemins["rue_%02d"%k]=d.annexes[k]
 	for arg in controle.args:
+		if arg.begins_with("--rues="):
+			var plage:String=arg.get_slice("=",1)
+			var debut_rue:=plage.get_slice("-",0).to_int()
+			var fin_rue:=plage.get_slice("-",1).to_int()
+			chemins.clear()
+			if debut_rue<0 or fin_rue>=d.annexes.size() or fin_rue<debut_rue:
+				_ok(false,"plage_rues")
+				return
+			for i in range(debut_rue,fin_rue+1): chemins["rue_%02d"%i]=d.annexes[i]
 		if arg.begins_with("--voies="):
 			chemins.clear()
 			for code in arg.get_slice("=",1).split(","):
@@ -153,7 +162,10 @@ func _parcours_banc(site:String,propriete:String) -> void:
 		if debut>=0: jeu._repere(debut)
 		else:
 			var depart:Array=trajet[0]
-			var q:=Vector3(depart[0],_altitude_sonde(nom),depart[1])
+			var rue:bool=nom.begins_with("rue_")
+			var origine:String="rue_"+str(nom.substr(4).to_int()) if rue else nom
+			var y:float=d.get("sondes",{}).get(origine,_altitude_sonde(nom))
+			var q:=Vector3(depart[0],y,depart[1])
 			joueur.placer(q,0.,.0,true)
 			passages.get(propriete).suivre(q,q,true)
 			await _attendre(3)

@@ -15,6 +15,30 @@ class Relief:
         base=source/"jeu"/"monde"
         self.plan=json.loads((base/(nom+".json")).read_text(encoding="utf-8"))
         self.nom=base/(nom+".bin")
+        self._repere()
+
+    @classmethod
+    def depuis_disque(cls, fichier, plan):
+        """Lire le fichier de secteurs avant la publication du plan associé."""
+        r = cls.__new__(cls)
+        r.nom, r.plan = fichier, plan
+        r._repere()
+        return r
+
+    def sondes_trajets(self, marge=1.15):
+        """Commencer la marche au-dessus de la chaussée, sous les surplombs."""
+        if marge <= 0:
+            raise ValueError("Sonde sous le sol")
+        d = {}
+        for cle, prefixe in (("voies", ""), ("annexes", "rue_")):
+            for i, voie in enumerate(self.plan.get(cle, ())):
+                if not voie:
+                    continue
+                x, z = voie[0]
+                d[prefixe+str(i)] = round(self.hauteur(x, z)+marge, 3)
+        return d
+
+    def _repere(self):
         self.cote=self.plan["cote"]
         self.pas=self.plan["taille"]
         self.decalage=self.cote*self.pas*.5

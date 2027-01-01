@@ -15,6 +15,7 @@ from scipy.spatial import cKDTree
 from secteurs_plan import Atlas, Tuile, decouper, lisse, meler, verifier_joint
 from rovia_normales import lisser
 from nappes_plan import emprise
+from relief_jeu import Relief
 
 RACINE = Path(__file__).resolve().parents[2]
 RAYON, PAS, N = 4800, 320, 32
@@ -169,6 +170,7 @@ def fabriquer(cible):
     tmp.unlink()
     with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
     d=carte(p,secteurs,nappes)
+    d["sondes"]=Relief.depuis_disque(cible/"stachion.bin",d).sondes_trajets()
     (cible/"stachion.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
     print(len(secteurs),"secteurs",sum(x[3] for x in secteurs.values()),"sommets",
           sum(x[4]//3 for x in secteurs.values()),"triangles",len(d["poses"]), "départs")
@@ -186,9 +188,10 @@ def main():
         if args.departs:
             ancien = json.loads((args.sortie/"stachion.json").read_bytes())
             nouveau = carte(Pays(), ancien["secteurs"], ancien["nappes"])
+            nouveau["sondes"]=Relief.depuis_disque(args.sortie/"stachion.bin",nouveau).sondes_trajets()
             # Refuser une mise à jour partielle si le plan ou le tracé a changé.
             for cle, valeur in nouveau.items():
-                if cle not in {"poses", "stations"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
+                if cle not in {"poses", "stations", "sondes"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
                     raise ValueError(f"{cle} modifié, refaire le relief")
             (cible/"stachion.json").write_text(json.dumps(nouveau, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
         else:
