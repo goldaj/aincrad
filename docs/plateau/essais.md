@@ -1,5 +1,23 @@
 # Vérifications de la promenade
 
+## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
+
+Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.
+
+Godot 4.8 a achevé l’import sans diagnostic. Les 79 descripteurs changés uniquement par leurs fins de ligne ont retrouvé leur état de départ après comparaison. Sur cette combinaison, le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) a donné les résultats suivants.
+
+| Arguments de l’atelier | Contrôles | Écarts |
+|---|---:|---:|
+| `--rovia --porte` | 10 | 0 |
+| `--karluin --porte` | 13 | 0 |
+| `--rovia --optique --carte --vol --vues=580,581,515,534` | 55 | 0 |
+| Même série avec `--court --album`, en rendu isolé | 73 | 0 |
+
+La contre-vérification des vues 534 et 581 distingue la montée du fanal, le chemin au jardin et les arches depuis la barque. La grande pente de l’arrière-plan garde une trame répétitive. Le profil de travail sur écran ne mesure ni les performances du casque ni celles du profil Max. La réception par le propriétaire reste distincte.
+
+Les quatre essais de `test_gabarit_trajet.py`, les quatre de `test_raccords_plan.py` et le passage de `karluin_gabarits.py` sur les modèles du 005 réussissent. Les tests de pente portent sur le code ajouté après la première série du moteur. Le contenu chargé en jeu est inchangé depuis cette série. Ces contrôles ne constituent pas une livraison Windows.
+
+
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
 ## Le petit théâtre des coulisses · 31 décembre 2026
