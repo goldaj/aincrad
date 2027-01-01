@@ -292,3 +292,25 @@ func _branches() -> void:
 	print(ident," branches ",n," écarts ",manques," plafond min ",bas)
 	controle.mesures[ident+"_sondes"]={"nombre":n,"ecarts":manques,"plafond":bas}
 	_ok(manques==0 and bas>2.05,"annexes")
+
+# Les sept boutons suivent le site actif. Les autres sont accessibles par
+# les chevrons, même quand les cent emplacements seront occupés.
+func _verifier_sites(ui:Control) -> bool:
+	var n:int=ui.sites_passages.size()
+	var k:int=ui.sites_passages.find(ui.souterrain)
+	if k<0 or ui.titres_passages.size()!=n: return false
+	var count:=mini(n,7) if n>8 else n
+	var debut:=clampi(k-3,0,n-count)
+	var fin:=0.
+	if n>8:
+		var gauche:Button=ui.panneau.get_node_or_null("PageGauche")
+		var droite:Button=ui.panneau.get_node_or_null("PageDroite")
+		if gauche==null or droite==null or not gauche.visible or not droite.visible: return false
+		fin=gauche.position.x+gauche.size.x
+	for j in range(debut,debut+count):
+		var b:Button=ui.panneau.get_node_or_null("Passage%d"%j)
+		if b==null or not b.is_visible_in_tree() or b.position.x<fin: return false
+		var texte:float=ui.gras.get_string_size(b.text,HORIZONTAL_ALIGNMENT_LEFT,-1,b.get_theme_font_size("font_size")).x
+		if texte>b.size.x-12.: return false
+		fin=b.position.x+b.size.x
+	return n<=8 or fin<=ui.panneau.get_node("PageDroite").position.x

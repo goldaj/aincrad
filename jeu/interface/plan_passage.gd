@@ -1,4 +1,5 @@
 extends Control
+const Atlas=preload("res://plateau/atlas.gd")
 ## Carte et mini-carte partagent les mêmes axes que les galeries.
 const ENCRE=Color("0a222d")
 const OR=Color("f8ce81")
@@ -44,8 +45,9 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	if d.get("format","")=="aincrad.rovia/1":
 		paysage.append(load("res://art/rovia/carte.png"))
 		preload("res://interface/carte_rovia.gd").indexer(d)
-	if d.get("format","")=="aincrad.stachion/1":
-		paysage.append(load("res://art/stachion/carte.webp"))
+	var nom_site:=Atlas.depuis_plan(d)
+	if not nom_site.is_empty():
+		paysage.append(load("res://art/"+nom_site.to_lower()+"/carte.webp"))
 	if d.get("format","")=="aincrad.karluin/1":
 		paysage.append(load("res://art/karluin/carte.png"))
 		preload("res://interface/carte_karluin.gd").indexer(d)
@@ -298,8 +300,9 @@ func _draw() -> void:
 	if plan.get("format","")=="aincrad.karluin/1":
 		preload("res://interface/carte_karluin.gd").dessiner(self)
 		return
-	if plan.get("format","")=="aincrad.stachion/1":
-		preload("res://interface/carte_stachion.gd").dessiner(self)
+	var nom_site:=Atlas.depuis_plan(plan)
+	if not nom_site.is_empty():
+		Atlas.SITES[nom_site].CARTE.dessiner(self)
 		return
 	if plan.get("format","")=="aincrad.rovia/1":
 		preload("res://interface/carte_rovia.gd").dessiner(self)

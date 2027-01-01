@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ensembles_blender import preparer, livrer, ROOT, anneau, radial
-from maillage import Lot, V, X, Y, Z, rotation, melange, BOIS, CHAUX, BLOC, LAMPE, GRÈS, LAITON, FER
+from maillage import Lot, V, X, Y, Z, rotation, melange, BOIS, CHAUX, BLOC, LAMPE, GRÈS, LAITON, FER, ÉMAIL
 from ascension_plan import niveaux
 from passages_plan import coord
 from ouvrages_tour import famille, seuil, rampe, verriere
@@ -26,13 +26,18 @@ def cap(u):
     return atan2(-u.x, u.z)
 
 
-def chiffre(o, p, u, num, teinte):
-    """Cartouches en chiffres romains coulés dans la gorge du linteau."""
+def numero_romain(num):
     romain = ""
     for valeur, lettre in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
         while num >= valeur:
             romain += lettre
             num -= valeur
+    return romain
+
+
+def chiffre(o, p, u, num, teinte):
+    """Cartouches en chiffres romains coulés dans la gorge du linteau."""
+    romain = numero_romain(num)
     for j, c in enumerate(romain):
         a = p + u * 0.44 * (j - (len(romain) - 1) * 0.5)
         for s in (0,) if c == "I" else (-1, 1):
@@ -274,6 +279,17 @@ class Niveau:
                     LAMPE if k == 0 else LAITON,
                 )
 
+    def inscription(self, origine, u, n, numero, teinte):
+        chiffre(self.decor, origine, u, numero, teinte)
+
+    def montants(self, f, g, montee):
+        o = self.decor
+        pas = 8 if montee else 2
+        for i in range(1 + pas):
+            x = f.lerp(g, i / pas)
+            o.fut(x - Y * 0.122, x + Y * 0.976, 0.084, 0.061, "465472", FER, 8)
+            o.fut(x + Y * 0.676, x + Y * 0.744, 0.112, 0.12, self.metal, LAITON, 8)
+
     def porte(self, q, n, numero, haut):
         # Le cartouche est lisible depuis la salle, pendant la montée et au retour.
         o = self.decor
@@ -289,7 +305,7 @@ class Niveau:
         o.bloc(t + Y * 3.566, (4.44, 1.04, 0.74), "34495b", GRÈS, axes)
         for h in (3.136, 3.947):
             o.bloc(t + Y * h + n * 0.376, (4.62, 0.132, 0.194), self.metal, LAITON, axes)
-        chiffre(o, t + Y * 3.513 + n * 0.41, u, numero, self.col if haut else "ffcb87")
+        self.inscription(t + Y * 3.513 + n * 0.41, u, n, numero, self.col if haut else "ffcb87")
         seuil(self, t, u, n, haut)
         self.eclairer(q + Y * 2.74, self.col if haut else "ffbf6c", 7.58, 2.22)
         anneau(o, q + Y * 0.047, X, Z, 0.973, 0.036, self.col if haut else "efab59", LAMPE, 30)
@@ -340,10 +356,7 @@ class Niveau:
                 o.poutre(f + Y * 0.133, g + Y * 0.133, 0.386, "747a98", GRÈS, 0.216)
                 o.poutre(f + Y * 0.963, g + Y * 0.963, 0.118, self.metal, LAITON)
                 self.contact.face([f - Y * 0.416, f + Y * 1.07, g + Y * 1.07, g - Y * 0.416])
-                for i in range(1 + (8 if q == a else 2)):
-                    x = f.lerp(g, i / (8 if q == a else 2))
-                    o.fut(x - Y * 0.122, x + Y * 0.976, 0.084, 0.061, "465472", FER, 8)
-                    o.fut(x + Y * 0.676, x + Y * 0.744, 0.112, 0.12, self.metal, LAITON, 8)
+                self.montants(f, g, q == a)
         self.contact.face(
             [
                 arriere - aile - Y * 0.41,
@@ -458,6 +471,49 @@ class Niveau:
         return self
 
 
+class TourDuPremier(Niveau):
+    """Les autres générateurs qui héritent de Niveau gardent leurs propres fontes."""
+
+    def inscription(self, origine, u, n, numero, teinte):
+        # Un fond en émail et deux rangs de pointes convergent vers le cartouche.
+        o = self.decor
+        texte = numero_romain(numero)
+        rayon = 0.22 * len(texte) + 0.067
+        p = origine + n * 0.024
+        o.taille_douce(
+            p - n * 0.038, (2 * rayon + 0.083, 0.653, 0.074), "21364a", ÉMAIL, (u, Y, n), k=2, coupe=0.058
+        )
+        for s in (-1, 1):
+            t = p + u * s * (rayon + 0.041)
+            v = u * s
+            o.poutre(p + v * rayon - Y * 0.321, p + v * rayon + Y * 0.321, 0.018, self.metal, LAITON)
+            for k in (-1, 1):
+                o.poutre(t + Y * 0.217 * k, t + v * 0.269, 0.036, self.metal, LAITON)
+            o.boule(t + v * 0.088, (0.046, 0.064, 0.046), self.col, LAMPE, n=8)
+            o.poutre(t + v * 0.217, p + v * 1.779, 0.023, self.metal, LAITON)
+        for j, c in enumerate(texte):
+            a = p + u * 0.44 * (j - (len(texte) - 1) * 0.5)
+            for s in (0,) if c == "I" else (-1, 1):
+                t = a + u * (s * 0.154) + Y * 0.269
+                b = a - (u * (s * 0.154) if c == "X" else u * 0) - Y * 0.269
+                o.poutre(t, b, 0.078, self.metal, LAITON)
+                o.poutre(t + n * 0.038, b + n * 0.038, 0.043, teinte, LAMPE)
+                # Les deux branches d'un V se partagent le même empattement.
+                for pied in (t,) if c == "V" and s > 0 else (t, b):
+                    o.poutre(pied - u * 0.061, pied + u * 0.061, 0.05, self.metal, LAITON)
+
+    def montants(self, f, g, montee):
+        # Les trois piliers de la rampe ajourée tiennent les deux extrémités
+        # et le centre. La main courante du palier se reprend sur le dernier.
+        o = self.decor
+        for i in (1, 2, 3, 5, 6, 7) if montee else (1, 2):
+            x = f.lerp(g, i / (8 if montee else 2))
+            o.fut(x - Y * 0.122, x + Y * 0.976, 0.081, 0.057, "465472", FER, 8)
+            for y, r, t in ((0.253, 0.119, 0.081), (0.678, 0.083, 0.109), (0.801, 0.109, 0.071)):
+                o.fut(x + Y * y, x + Y * (y + 0.071), r, t, self.metal, LAITON, 8)
+            o.fut(x + Y * 0.741, x + Y * 0.809, 0.085, 0.085, self.col if i % 2 else self.ton, ÉMAIL, 8)
+
+
 def main():
     from haltes import modeles
 
@@ -466,7 +522,7 @@ def main():
     lots = {"parures": [o.finir(mat) for o in pieces]}
     d = {"format": "aincrad.ascension/1", "niveaux": {}}
     for p in niveaux():
-        g = Niveau(p).fabriquer()
+        g = TourDuPremier(p).fabriquer()
         d["niveaux"][str(p.n)] = g.d
         lots[p.id] = [o.finir(mat) for o in g.objets if o.faces]
         print(p.id, p.titre, sum(map(len, g.d["motifs"].values())), "poses", flush=True)

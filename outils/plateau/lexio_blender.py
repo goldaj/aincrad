@@ -13,7 +13,8 @@ from ensembles_blender import SCENES
 RECETTES = {
     "ville":"VilleLexio", "seuil":"SeuilLexio", "seuil_verdia":"VerdiaLexio",
     "harin":"HarinLexio", "volupta":"VoluptaLexio", "casino":"CasinoLexio",
-    "ponts":"PontsLexio", "tripla":"TriplaLexio", "tour":"TourLexio"
+    "ponts":"PontsLexio", "tripla":"TriplaLexio", "tour":"TourLexio",
+    "pramio":"PramioLexio", "salines":"SalinesLexio", "vents":"VentsLexio"
 }
 
 

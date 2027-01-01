@@ -12,6 +12,19 @@ NOIR = "40363c"
 VERT = "457775"
 
 
+def pan_cisele(o, bord, arete, vers, teinte, mat):
+    """Relier le bord à l'arête une seule fois, sans fermer la demi-feuille.
+
+    Un n-gone concave laisse le choix de la diagonale au triangulateur.
+    Les deux versants peuvent alors décrire le même triangle central.
+    La direction de la face visible fixe le sens de tous les pans.
+    """
+    for a, b in zip(bord, bord[1:]):
+        if (b-a).cross(arete-a).dot(vers) < 0:
+            a, b = b, a
+        o.face([a,b,arete],teinte,mat)
+
+
 def lentille(o, t, axe, r, teinte):
     o.fut(t - axe * 0.018, t + axe * 0.011, r * 1.23, r * 1.12, OR, LAITON, 10)
     o.fut(t + axe * 0.012, t + axe * 0.029, r, r * 0.75, teinte, ÉMAIL, 9)
@@ -235,11 +248,11 @@ def rose(o, tour):
             t = u * 0.372 + w * e * s + Y * 0.02
             c = (OR if long else "c5dddc") if s > 0 else ("ac703e" if long else "4e959d")
             if tour:
-                o.face([centre, t, haut, milieu], c, LAITON if long else ÉMAIL)
+                pan_cisele(o, [centre, t, haut], milieu, Y, c, LAITON if long else ÉMAIL)
                 o.poutre(t, haut, 0.009, "f8d58e", LAITON)
             else:
                 p = u * (h * 0.77) + w * e * 1.14 * s + Y * 0.024
-                o.face([centre, t, p, haut, milieu], c, ÉMAIL)
+                pan_cisele(o, [centre, t, p, haut], milieu, Y, c, ÉMAIL)
                 o.poutre(t, p, 0.013, BRONZE, LAITON)
                 o.poutre(p, haut, 0.013, OR, LAITON)
         if not long:

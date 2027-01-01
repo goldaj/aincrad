@@ -3,6 +3,69 @@
 // de la promenade pour la grotte, les autres paliers ou les zones de surface.
 #include "res://plateau/iris.gdshaderinc"
 
+// Repère du pivot décrit dans vantaux_tour.py. Les nœuds de pierre et les
+// feuilles de porte partagent un maillage. Seules les feuilles sont repérées.
+bool vantail_nef(float cle,float mat) {
+	// Sur les parois à la chaux, UV2.y mesure la hauteur du mur (jusqu'à
+	// 16,30 m). Un sommet de ce mur ne doit jamais pivoter avec l'ouvrant.
+	return cle>=10.5 && cle<14.5 && (mat==8. || mat==9. || mat==20. || mat==25.);
+}
+
+void gonds_nef(inout vec3 local,inout vec3 normale,float cle, float regard_z) {
+	bool haut=cle>12.5;
+	float s=mod(round(cle),2.)<.5?1.:-1.;
+	vec2 axe=haut?vec2(1.114*s,-57.046):vec2(2.71*s,43.);
+	float distance_porte=regard_z-axe.y;
+	float ferme=haut?smoothstep(5.372,6.146,distance_porte):smoothstep(4.284,10.704,distance_porte);
+	float angle=-s*ferme*(haut?1.57079633:1.18859265);
+	float c=cos(angle),v=sin(angle);
+	mat2 rotation=mat2(vec2(c,v),vec2(-v,c));
+	local.xz=axe+rotation*(local.xz-axe);
+	normale.xz=rotation*normale.xz;
+}
+
+// Lueur des deux corbeilles de feu sur le trajet effectivement visible.
+// Le segment s'arrête sur la pierre, même en se retournant devant le foyer.
+vec3 braises_nef(vec3 p,vec3 e,float temps) {
+	vec3 d=p-e;
+	float longueur=max(.001,length(d));
+	d/=longueur;
+	vec3 lueur=vec3(.0);
+	for(int j=0;j<2;j++) {
+		float k=float(j);
+		float souffle=.91+.047*sin(4.23*temps+3.*k)+.026*sin(9.43*temps+k);
+		vec3 feu=vec3((2.*k-1.)*2.235,3.129+.029*sin(temps*5.4+k),48.061);
+		vec3 centre=feu-e;
+		float t=dot(centre,d);
+		vec3 rayon=centre-d*clamp(t,.0,longueur);
+		float r=length(rayon*vec3(1.09,.891,1.));
+		float cinabre=exp(-2.51*r*r)*(.921+.079*sin(3.8*temps+k));
+		float travers=smoothstep(.03,1.41,t)*smoothstep(-.62,.21,longueur-t);
+		float foyer=smoothstep(2.26,2.658,p.y)*travers;
+		lueur+=vec3(.666,.241,.046)*souffle*travers*exp(-2.349*r);
+		lueur+=vec3(1.954,1.141,.089)*souffle*foyer*cinabre*exp(-.896*r*r);
+	}
+	return lueur;
+}
+
+vec3 bronze_nef(vec3 p,vec3 n,vec3 ton,float mat,float grain,float veine,float cle) {
+	float use=.634+.432*veine+.307*grain;
+	float changeant=.736+.599*abs(n.y)+.253*abs(n.x);
+	if(cle>12.5){
+		vec3 nuit=(.05*vec3(.47,.443,.88)+ton*vec3(.144,.156,.198))*use;
+		float fer=mat==9.?1.:.0;
+		nuit*=vec3(.824,.81,.617);
+		nuit*=.642+.357*smoothstep(1.79,4.,p.y);
+		nuit+=vec3(.027,.031,.042)*fer*changeant;
+		return nuit;
+	}
+	float bande=.527+.433*smoothstep(.061,4.2,p.y);
+	float feu=exp(-.409*distance(vec2(abs(p.x)-2.235,p.y-3.23),vec2(.0)));
+	vec3 metal=vec3(.9,.64,.423)*(mat==9.?.244:.09);
+	vec3 fond=vec3(.017,.014,.017)+ton*metal;
+	return fond*use*bande*changeant*.71+vec3(.093,.054,.03)*feu*(.42+.451*abs(n.z));
+}
+
 float filet_nef(float x,float l){
 	float seuil=max(.0006,fwidth(x));
 	return (1.-smoothstep(l*.37,l+.578*seuil,abs(fract(x+.5)-.5)))*(1.-smoothstep(.42,.91,seuil));
@@ -61,8 +124,9 @@ vec3 nef_matiere(vec3 p,vec3 n,vec3 oeil,float mat,vec3 pigment){
 	float zcol=mod(38.2-p.z+4.97,9.94)-4.97;
 	float ligne_col=p.z< -36.35 && p.z> -46.29?8.101:6.71;
 	vec2 pied=vec2(abs(p.x)-ligne_col,zcol);
+	if(p.x<0. && p.z< -46.29)pied=vec2(-p.x-6.206,p.z+52.043);
 	float ray=length(pied);
-	float point=max(abs(pied.x),abs(zcol));
+	float point=max(abs(pied.x),abs(pied.y));
 	float etage=p.z< -42.?1.8:0.;
 	float h=p.y-etage;
 	float axe=1.-smoothstep(2.4,8.9,abs(p.x));
@@ -148,7 +212,44 @@ vec3 nef_matiere(vec3 p,vec3 n,vec3 oeil,float mat,vec3 pigment){
 			ton=mix(ton,etain,haut_jour*nappe*.718);
 			ton+=vec3(.013,.015,.02)*haut_jour*eclair*smoothstep(-31.,-6.27,p.z);
 		}
-		ton+=palette_nef(p.xz*.78,relief)*(.107+.064*axe)*f*hiver;
+		// De fines inclusions de malachite bordent le ruban d’améthyste.
+		// Le fond et les filets reçoivent le même jour que les fûts de verre.
+		if(hiver*f>.0001 && p.z> -37. && x<9.97) {
+			float place=hiver*f*(1.-smoothstep(8.7,10.,x));
+			vec3 reflechi=palette_nef(p.xz*.78,relief);
+			if(p.y>.003 && x<demi+.025) {
+				float gerce=smoothstep(.62,.811,.51*veine+.25*tache+.24*grain);
+				float coeur=smoothstep(.162,.843,.473*bris+.327*tache+.2*grain);
+				float lueur=exp(-1.873*abs(p.z-.6-p.x*.125));
+				vec3 email=mix(vec3(.017,.054,.023),vec3(.046,.142,.037),coeur);
+				email*=.698+.527*relief+.17*grain-.594*gerce-.166*piqures;
+				email=mix(email,vec3(.219,.037,.164)*(.533+tache*.886),lueur*.917);
+				email+=reflechi*(.011+.043*veine+.017*patine+.052*exp(-.189*length(vec2(p.x-1.6,p.z-1.18))));
+				if(p.y>.0091) {
+					email=fil?vec3(.756,.68,.568):vec3(.133,.058,.191);
+					email*=.697+.553*relief+.085*veine-.152*piqures;
+					email+=reflechi*.018;
+				}
+				ton=mix(ton,email*(1.-.49*dalle),place);
+			}else{
+				float jointure=1.-smoothstep(.006,.045,abs(p.z-.596-.127*p.x));
+				vec3 craie=vec3(.681,.656,.693)*(.81+.209*patine+.172*relief);
+				craie+=reflechi*(.094+.209*veine);
+				craie*=1.-.865*max(max(dalle,jointure),max(trou,joint))-.117*piqures;
+				float debut_grille=p.x>0. ? -4.88 : -14.82;
+				float balustre=length(vec2(x-4.565,mod(p.z-debut_grille+.8,1.6)-.8));
+				if(abs(p.z-debut_grille-5.6)>6.2)balustre=1.;
+				float ombre=1.-smoothstep(.091,.682,balustre);
+				craie*=.686+.181*grain-.437*ombre-.231*smoothstep(.542,.78,veine);
+				// Les verres des bords se poursuivent en dalle derrière le chancel.
+				float retour=smoothstep(5.12,5.15,x);
+				vec3 vitres=mix(vec3(.774,.221,.523),vec3(.862,1.287,.477),smoothstep(-2.,1.43,p.z));
+				vitres=mix(vitres,vec3(.258,1.237,.475),smoothstep(3.8,5.96,p.z));
+				vitres*=.724+.39*grain;
+				vitres*=.24+.734*smoothstep(.036,.104,abs(sin(p.z*1.436+x*2.519+cos(1.661*x))));
+				ton=mix(ton,mix(craie,vitres,retour*.88),place*.92);
+			}
+		}
 	}else if(point<1.38 && p.y<11.38 && h>-.002 && p.z<40.){
 		// Les reflets minces courent sur le basalte. À chaque taille plate
 		// de l'octogone correspond une plage distincte d'éclairement.
@@ -173,6 +274,11 @@ vec3 nef_matiere(vec3 p,vec3 n,vec3 oeil,float mat,vec3 pigment){
 		ton*=(.542+.498*relief+.239*grain)*(.962+.122*patine);
 		ton*=1.-.58*piqures;
 		ton+=vec3(.093,.1,.152)*eclat;
+		if(p.x<0. && p.z< -46.29 && abs(pied.x)<.532 && p.y<6.26 && abs(p.z+52.043)<.337){
+			float poli=pow(max(0.,dot(n,normalize(vec3(.353,.012,.936)))),17.);
+			ton+=vec3(.092,.114,.177)*poli*(.558+.582*veine);
+			ton+=vec3(.247,.284,.316)*smoothstep(.713,.866,.47*patine+.53*grain);
+		}
 		ton*=.614+.41*smoothstep(.33,1.126,h);
 		ton*=.522+.489*proche;
 		ton+=vec3(.091,.123,.179)*pow(max(0.,n.y),2.412)*step(9.051,h);
@@ -269,7 +375,7 @@ vec3 nef_matiere(vec3 p,vec3 n,vec3 oeil,float mat,vec3 pigment){
 		}
 		if(abs(n.y)>.74 && p.y<2.01){
 			float trait=max(filet_nef(p.z/2.037,.005),filet_nef(p.x/2.052,.005));
-			ton=vec3(.049,.053,.08)*(.839+.218*foyer)*(.841+.261*relief);
+			ton=vec3(.041,.045,.071)*(.888+.231*foyer)*(.841+.261*relief);
 			ton*=.48+.485*smoothstep(-56.932,-54.739,p.z);
 			if(p.y>1.834)ton*=1.232;
 			ton+=vec3(.008,.01,.013)*smoothstep(.241,.81,patine);
@@ -295,6 +401,10 @@ vec3 nef_matiere(vec3 p,vec3 n,vec3 oeil,float mat,vec3 pigment){
 			ton*=1.-.389*fissure;
 		}
 		if(h<.13 && abs(n.z)>.738 && p.z> -54.391 && !vitrine)ton*=.622;
+		if(p.z> -53.722 && p.z< -53.262 && p.y>1.805 && p.y<1.891 && abs(n.y)>.71) {
+			float bordure=smoothstep(-53.697,-53.375,p.z);
+			ton+=vec3(.039,.042,.063)*(.3+.81*bordure)*(.36+.92*veine);
+		}
 		if(h<.177 && abs(p.z+56.47)<.059)ton+=vec3(.034,.035,.057)*(.77+.618*grain);
 		ton*=liss;
 	}else{
@@ -323,6 +433,38 @@ vec3 nef_matiere(vec3 p,vec3 n,vec3 oeil,float mat,vec3 pigment){
 			ton+=f*vec3(.148,.089,.136)*haut;
 		}
 		ton*=liss;
+	}
+	if(abs(abs(p.x)-4.565)<.147 && p.y>.003 && p.y<1.82 && abs(p.z-(p.x>0. ? .72:-9.22))<5.737) {
+		float reflet=pow(max(0.,dot(n,normalize(vec3(-.84*sign(p.x),.41,.626)+r))),21.);
+		ton=vec3(.038,.024,.069)*(.66+1.516*luminance);
+		ton+=vec3(.236,.176,.339)*reflet*(.61+patine*.39);
+		ton+=vec3(.14,.08,.172)*max(0.,n.y)*f;
+	}
+	// Le dernier retour de la chapelle est encaissé sous la chaire.
+	// La teinte gravée distingue le chanfrein du nez et le fond de la tresse.
+	if(p.x<-.632 && p.x> -9.98 && p.y<1.799 && p.z< -43.49 && p.z> -54.4) {
+		float grenaille=.69+.39*patine+.221*grain-.255*piqures-.163*fissure;
+		if(p.y<.021 && n.y>.53) {
+			float sillon=max(filet_nef(p.x/2.052,.007),filet_nef(p.z/2.037,.007));
+			ton=vec3(.039,.036,.064)*(1.-sillon*.62)*(.68+.34*relief);
+		}else{
+			float pierre=smoothstep(.011,.397,luminance);
+			float front=1.-.282*abs(n.x);
+			ton=vec3(.069,.086,.137)*(.397+pierre*.659)*front;
+			if(n.y>.41) ton*=.52+.22*sin(3.13*relief);
+			if(p.x> -5.69 && p.z< -51. && p.z> -54.3 && p.x< -2.461 && p.y<1.761 && n.y>.24) {
+				float chaux=grain*.24+veine*.419+relief*.341;
+				ton+=vec3(.067,.093,.149)*pow(max(0.,dot(n,normalize(vec3(.172,.793,.583)))),7.)*chaux;
+			}
+			if(fil)ton=vec3(.011,.009,.021)*(.751+7.*luminance);
+			if(vitrine)ton=vec3(.038,.107,.174);
+			if(luminance>.296 && n.y>.23){
+				ton+=vec3(.26,.294,.441)*smoothstep(.26,.64,luminance)*(.618+.51*veine);
+			}
+			ton*=.69+.438*smoothstep(-.041,.404,p.y);
+			ton+=vec3(.057,.082,.141)*pow(max(0.,dot(n,normalize(vec3(.129,.76,.63)))),17.)*front;
+		}
+		ton*=grenaille;
 	}
 	// Le corps et le joint de chaque console prennent la couleur de la traverse.
 	if(f>0. && p.y>7.72 && abs(p.x)>6.631 && p.z< -4.8 && p.z> -32.64){
@@ -385,6 +527,6 @@ vec3 brume_du_seuil(vec3 p,vec3 e){
 	float gaze=texture(bruit,a.xy*vec2(.136,.194)+vec2(0.,-.015)*TIME).r;
 	float haut=smoothstep(3.977,6.764,a.y+.53*gaze);
 	float ras=1.-smoothstep(1.534,2.742,a.y-.348*gaze);
-	vec3 nuit=vec3(.0137,.0161,.0189);
-	return nuit+vec3(.023,.026,.037)*haut+vec3(.056,.05,.086)*ras*(.457+.231*gaze);
+	vec3 nuit=vec3(.0098,.0112,.0131);
+	return nuit+vec3(.023,.026,.037)*haut+vec3(.051,.046,.078)*ras*(.381+.57*gaze);
 }

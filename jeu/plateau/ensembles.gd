@@ -27,6 +27,9 @@ func _erreur(nom: String) -> void:
 func _preparer(nom: String) -> void:
 	if banques.has(nom) or attentes.has(nom): return
 	var chemin:=dossier+nom+".glb"
+	# Les essences partagées gardent un seul fichier, même dans un autre paysage.
+	if nom in ["lisiere","roseliere"] and dossier=="res://art/lexio/":
+		chemin="res://art/stachion/"+nom+".glb"
 	if ResourceLoader.load_threaded_request(chemin,"PackedScene")!=OK:
 		_erreur(nom)
 		return

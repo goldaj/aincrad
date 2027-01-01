@@ -11,9 +11,11 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ensembles_blender import ROOT, preparer, livrer
 from maisons import maison, CHEVRON, NOYER, CHENE, BOIS_BLOND, LIN, OR
-from maillage import Lot, X, Y, Z, V, BLOC, BOIS, CHAUX, GRAVURE, GRÈS, LAITON, ÉTOFFE, melange
+from maillage import Lot, X, Y, Z, V, BLOC, BOIS, CHAUX, GRAVURE, GRÈS, LAITON, melange
 from mobilier_logis import amenager, MIEL
 from maisons_village import completer
+from ornements_logis import parement, tentures, signer
+from soleil_logis import fabriquer as eclairer_logis
 
 SEUIL = 0.45
 LIEUX = {
@@ -58,6 +60,7 @@ class Logis:
         self.vitres = self.lot("Verre")
         self.ombres = self.lot("Contacts")
         self.meubles = self.lot("Meubles")
+        self.ornements = self.lot("Ornements")
         gauche = self.lot("Gauche")
         self.battants = {-self.f: gauche, self.f: self.lot("Droite") if self.double else gauche}
 
@@ -88,19 +91,7 @@ class Logis:
         m.bloc(p - n * 0.101 + Y * 0.121, (2 * r, 0.038, 0.066), BOIS_BLOND, GRAVURE, axes)
         m.bloc(p - n * 0.156 + Y * 0.092, (0.114, 0.035, 0.038), OR, LAITON, axes)
         # Tringle et plis froncés côté pièce. Le bord laisse la vue sur le village.
-        if not flanc and f == self.f:
-            q = p - n * 0.348
-            self.salles.fut(q + 0.84 * Y - u * 0.91, q + 0.84 * Y + u * 0.91, 0.023, 0.023, NOYER, BOIS)
-            for s in (-1, 1):
-                self.salles.boule(q + 0.84 * Y + u * s * 0.92, (0.054,) * 3, OR, LAITON)
-                for i in range(7):
-                    haut = q + u * s * (0.374 + 0.062 * i) + n * 0.042 * (i % 2) + 0.832 * Y
-                    bas = q + u * s * (0.523 + 0.044 * i) + n * 0.033 * (i % 2) - 0.781 * Y
-                    pli = haut.lerp(bas, 0.68) + u * s * (0.114 - 0.008 * i)
-                    teinte = melange(self.ton, 1.58 if i % 2 else 1.16)
-                    self.salles.poutre(haut, pli, 0.061, teinte, ÉTOFFE, 0.076)
-                    self.salles.poutre(pli, bas, 0.053, teinte, ÉTOFFE, 0.064)
-                    self.salles.boule(pli, (0.057, 0.039, 0.059), OR, LAITON)
+        tentures(self, p, n, u, r, flanc, f)
 
     def arcade(self, m, p, f, r, haut, montee):
         """Évider l'imposte suivant les mêmes quatorze segments que sa menuiserie."""
@@ -218,6 +209,7 @@ class Logis:
                         BOIS if self.id == "etable" else CHAUX,
                         axes,
                     )
+                    parement(self, u, n, distance, a, b, y, h)
         # Solin, lisses et plinthe intérieure arrêtés aux jambages.
         for h, ep, saillie, ton, mat in self.bandeaux:
             ouverture = self.porte / 2 if not flanc and f == self.f and h < 2.81 else 0.0
@@ -432,6 +424,7 @@ class Logis:
         if self.id in ("maison-est", "objets-h", "auberge-h"):
             amenager(self)
         completer(self)
+        signer(self)
 
     def exporter(self, mats):
         objets = [maison(self.plan, mats, [], self)]
@@ -440,6 +433,7 @@ class Logis:
         for lot in (
             self.salles,
             self.meubles,
+            self.ornements,
             self.vitres,
             self.ombres,
             *dict.fromkeys(self.battants.values()),
@@ -473,6 +467,10 @@ def produire():
         lots[ident.replace("-", "_")], fiches[ident] = Logis(plan).exporter(mats)
     assert set(fiches) == set(LIEUX)
     livrer("LogisHorunka", "logis", lots, lots["maison_est"][0].location.copy(), 18.0, masques=())
+    for plan in plans:
+        ident = plan["id"]
+        if ident in fiches:
+            eclairer_logis(sortie / "jeu", ident, plan, fiches[ident]["murs"])
     fichier = sortie / "jeu/monde/logis.json"
     fichier.parent.mkdir(parents=True, exist_ok=True)
     fichier.write_text(json.dumps(fiches, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

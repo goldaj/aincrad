@@ -67,12 +67,7 @@ func _onglets_005(id:int) -> void:
 	var onglets:Dictionary=preload("res://interface/carte_karluin.gd").GROUPES
 	var retenu:=0
 	var valides:=true
-	var fin:=0.
-	for j in ui.SITES.size():
-		var passage:Button=ui.panneau.get_node("Passage%d"%j)
-		var texte:float=ui.gras.get_string_size(passage.text,HORIZONTAL_ALIGNMENT_LEFT,-1,passage.get_theme_font_size("font_size")).x
-		valides=valides and passage.position.x>=fin and texte<=passage.size.x-12.
-		fin=passage.position.x+passage.size.x
+	valides=_verifier_sites(ui)
 	for k in onglets.size():
 		if onglets.size()>8 and k%8==0: ui.panneau.get_node("Region%d"%floori(k/8.)).pressed.emit()
 		var b:Button=ui.panneau.get_node_or_null("Onglet%d"%k)
@@ -208,7 +203,7 @@ func _reperes(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-601 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			var logis:=preload("res://interface/plan_logis.gd")
-			var dedans:=id in [604,655,656,662,663,664,665]
+			var dedans:=id in [604,655,656,662,663,664,665,666,667]
 			if dedans:
 				_ok(absf(logis.etage(ui.carte.plan,Vector2(actuel.x,actuel.z),actuel.y).get("hauteur",-INF)-actuel.y)<.108,"coupe")
 				if album: await controle._photo("coupe_%d"%id)

@@ -37,6 +37,19 @@ Priorité au travail utile par token, puis à la vitesse. Réutiliser les lectur
 
 Les branches `decors/001-interieurs`, `decors/004-rovia` et `decors/005-karluin` conservent leurs périmètres respectifs. Le 005 est responsable de la tour et de ses deux portes. `decors/006-stachion` prend le relais au pavillon à la sortie du colimaçon, avec les départs du 006 à partir de 701. Le responsable du raccord réunit les lots prêts et vérifie leurs trajets voisins dans `integration/etages-0101`.
 
+### Créneaux du registre des intérieurs
+
+Sur un même poste, chaque publication d’Aincrad prend un créneau avant toute écriture distante. Le client [creneau_publication.py](outils/plateau/creneau_publication.py) attend au besoin, lance la commande en conservant ses arguments et son code de retour puis libère la place. Exemple pour une branche de travail.
+
+~~~powershell
+$outil = 'D:/Codex/tmp/aincrad-coordination-0101/creneau_publication.py'
+python -B $outil avec Etage004 -- git push -u origin HEAD
+~~~
+
+La copie fournie dans `outils/plateau` partage le même fichier SQLite. Pour une vague du registre, prendre le créneau **avant** l’instantané des références et le garder jusqu’à la relecture du résultat. Aux étapes séparées, enregistrer la réponse de `reserver --duree 300 --attente 600 W87`, confirmer `verifier <ticket>` avant la publication et terminer par `liberer <ticket>`. Garder le ticket hors du dépôt. La commande `etat` affiche le chantier et l’échéance UTC. Un créneau expire après cinq minutes au plus. Une interruption ne le rend donc jamais permanent. En cas d’expiration ou de code 75, relire le résultat distant avant toute nouvelle action. Reprendre le contrôle du registre sur un instantané neuf s’il reste à publier. Éviter de réserver deux fois pour la même commande.
+
+L’outil coordonne les copies qui utilisent la même base locale. Les autres postes et les écritures extérieures restent détectés par les contrôles d’origine, qui restent intacts. Les commits locaux et les essais continuent pendant l’attente. [Essais de concurrence et d’expiration](outils/tests/test_creneau_publication.py).
+
 ## Jeu, atelier et conservation locale
 
 [Décision du 30 décembre](docs/journal/README.md#finition-du-001-et-conservation-locale--30-décembre-2026). Présenter au joueur **Aincrad** en exploration libre. La carte et la mini-carte, le déplacement à pied, le vol et les accès restent disponibles. Les parcours guidés et les cadrages de vérification relèvent uniquement de l’atelier. Aucun mode « visite » ou « promenade », bouton, raccourci, message d’aide ou commande de ce type dans l’interface PC ou VR. Les versions antérieures et le journal gardent leur vocabulaire d’époque.

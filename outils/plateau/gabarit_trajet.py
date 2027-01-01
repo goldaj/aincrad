@@ -84,6 +84,7 @@ class Degagement:
         self.contact,self.visible=contact,visible
         self.hauteur=hauteur
         self.n=0
+        self.sommet=(-np.inf,"")
         self.erreurs={}
         marge=max(contact[0],visible[0])+.016
         def limite(a,b):
@@ -102,6 +103,15 @@ class Degagement:
             self.n+=len(bloc)
             centre=(h+b)*.5 @ rot+p
             rayon=(h-b)*.5 @ np.abs(rot)
+            # Une instance peut dépasser la dalle même très loin du trajet.
+            # L'orientation des modèles du registre est autour de Y. Pour
+            # les autres axes, ramener la cote aux vrais sommets si besoin.
+            if centre[1]+rayon[1]>self.sommet[0]:
+                if rot[0,1]==rot[2,1]==0.:
+                    y=centre[1]+rayon[1]
+                else:
+                    y=(bloc @ rot[:,1]).max()+p[1]
+                if y>self.sommet[0]: self.sommet=(float(y),nom)
             possibles=np.flatnonzero(((centre+rayon>=self.bas)&(centre-rayon<=self.haut)).all(axis=1))
             if not possibles.size: continue
             t=bloc@rot+p
@@ -137,6 +147,14 @@ class Degagement:
                 if poses and poses.keys()-noms:
                     raise ValueError(f"{cle} · modèles absents {sorted(poses.keys()-noms)}")
             if self.n<=debut: raise ValueError(cle+" sans triangles")
+
+    def sous_dalle(self,hauteur):
+        """Contrôle facultatif de la cote supérieure des géométries lues."""
+        y,nom=self.sommet
+        if not self.n or not np.isfinite(hauteur) or not np.isfinite(y): raise ValueError("Mesure de dalle absente")
+        if not y<=hauteur:
+            raise ValueError(f"{nom} · sommet à {y:.3f} m, limite à {hauteur:.3f} m")
+        return y
 
     def verifier(self,libelle):
         print(libelle,self.n,"triangles examinés sur",len(self.axes),"tronçons")

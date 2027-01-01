@@ -39,7 +39,11 @@ def battants(g, o, z, large, hauteur, base):
     origine = v(0, base, z)
     q = origine + Y * hauteur
     rayon = large * 0.5
-    # Portes posées ouvertes. Les battants laissent l'axe entièrement libre.
+    # Les battants sont livrés ouverts. Ils pivoteront vers la salle
+    # à l'approche du marcheur et seront au repos avant le premier appui.
+    from vantaux_tour import archivolte, vantail
+
+    archivolte(o, origine, rayon)
     for s in (-1, 1):
         a = -1.953 * s
         u, _, n = rotation(a)
@@ -47,45 +51,50 @@ def battants(g, o, z, large, hauteur, base):
         pied = origine + X * rayon * s
         angle = rotation(a)
         centre = pied + u * rayon * 0.5 + Y * hauteur * 0.5
-        o.bloc(centre, (rayon, hauteur, 0.243), "61617a", GRÈS, angle)
-        for k in (-1, 1):
-            t = centre + n * k * 0.143
-            for b in (-1, 1):
-                o.bloc(t + u * b * (rayon * 0.5 - 0.122), (0.186, hauteur, 0.094), "ab987e", LAITON, angle)
-                o.bloc(t + Y * b * (hauteur * 0.5 - 0.143), (rayon, 0.197, 0.09), "8d8078", LAITON, angle)
-            for i in range(5):
-                m = t + Y * (i - 2) * hauteur * 0.176
-                for sx in (-1, 1):
-                    for sy in (-1, 1):
-                        o.poutre(
-                            m + u * sx * rayon * 0.298 + n * k * 0.088,
-                            m + Y * sy * hauteur * 0.088 + n * k * 0.088,
-                            0.067,
-                            "cfad79",
-                            LAITON,
-                        )
-                o.boule(m + n * k * 0.078, (0.107, 0.197, 0.109), "7ea9ce", ÉMAIL, n=8, etages=4)
+        vantail(o, pied, u, -n, s, rayon - 0.014, hauteur - 0.033)
         t = pied + X * s * 0.315
         o.fut(t, t + Y * hauteur, 0.274, 0.247, ACIER, GRÈS, 12)
         for k in range(5):
             r = t + Y * hauteur * k / 4
             o.fut(r, r + Y * 0.119, 0.365, 0.36, OR, LAITON, 12)
         g.contact.bloc(centre, (rayon, hauteur, 0.28), "ffffff", PLEIN, angle)
-        t = origine + X * s * 2.174 + Z * 1.418
-        o.fut(t, t + Y * 1.285, 0.463, 0.218, NUIT, FER, 10)
-        o.fut(t + Y * 1.104, t + Y * 1.617, 0.187, 0.589, OR, CUIVRE, 12)
-        anneau(o, t + Y * 1.533, X, Z, 0.547, 0.085, OR, LAITON, 16)
+        # Les foyers hauts, en avant des claveaux, éclairent le vantail
+        # sans faire disparaître les paumelles. Le passage garde 3,30 m.
+        t = origine + X * s * 2.235 + Z * 5.061
+        o.fut(t, t + Y * 0.172, 0.493, 0.463, NUIT, GRÈS, n=10)
+        o.fut(t + Y * 0.161, t + Y * 1.979, 0.384, 0.208, NUIT, FER, 10)
+        for h in (0.298, 0.438, 1.421, 1.549, 1.788):
+            o.fut(t + Y * h, t + Y * (h + 0.079), 0.382 - 0.067 * h, 0.366 - 0.064 * h, BRONZE, LAITON, n=10)
+        o.fut(t + Y * 1.827, t + Y * 2.747, 0.319, 0.404, "483831", FER, 14)
+        for i in range(8):
+            u, suivant = radial(i * pi / 4), radial((i + 1) * pi / 4)
+            for d in (u, suivant):
+                o.poutre(t + Y * 2.046 + (u + suivant) * 0.172, t + Y * 2.688 + d * 0.4, 0.042, BRONZE, LAITON)
+        anneau(o, t + Y * 2.721, X, Z, 0.426, 0.039, OR, LAITON, 18)
+        # Selle de fer adossée au mur. Le foyer garde un revers plein vu de la nef.
+        pied = t - X * s * 0.026
+        o.taille_douce(pied + Y * 1.681, (0.773, 2.038, 0.676), "45302f", FER, k=2, coupe=0.071)
+        for h in (0.701, 1.743, 2.482):
+            o.bloc(pied + Y * h, (0.791, 0.051, 0.723), BRONZE, LAITON)
+        for d in (-1, 1):
+            o.poutre(pied + Z * 0.358 + X * 0.276 * d + Y * 2.39, pied + Z * 0.358 + Y * 1.96, 0.053, OR, LAITON)
+            for h in (0.911, 1.573, 2.356):
+                o.boule(pied + Z * 0.349 + X * 0.286 * d + Y * h, (0.054, 0.054, 0.04), BRONZE, LAITON, n=8)
+        o.fut(pied + Z * 0.337 + Y * 2.228, pied + Z * 0.38 + Y * 2.228, 0.115, 0.057, OR, LAITON, n=4)
         for i in range(11):
-            m = t + Y * 1.57 + radial(i * 2.39) * 0.258
+            m = t + Y * 2.692 + radial(i * 2.39) * 0.154
+            premier = len(o.sommets)
             o.courbe(
-                [m, m + Y * 0.522, m + Y * g.r.uniform(0.73, 1.34) + Z * 0.13],
-                [0.141, 0.163, 0.012],
-                "ff8127" if i % 2 else "ffd66b",
+                [m, m + Y * 0.409, m + Y * g.r.uniform(0.611, 0.912) + Z * 0.08 + X * (0.079 * sin(1.71 * i))],
+                [0.168, 0.147, 0.017],
+                "ff8625" if i % 2 else "ffeb7a",
                 FEU,
                 n=7,
             )
-        g.contact.fut(t - Y * 0.09, t + Y * 1.96, 0.417, 0.499, "ffffff", n=8)
-        g.eclairer(t + Y * 2.458, "ff9b40", 9.68, 6.24, 2.1)
+            for j in range(premier, len(o.sommets)):
+                o.uv2[j] = (FEU, 1.0 - max(0.0, min(1.0, o.sommets[j][2] - m.y)))
+        g.contact.fut(t - Y * 0.09, t + Y * 2.711, 0.529, 0.502, "ffffff", n=10)
+        g.eclairer(t + Y * 3.14 - X * s * 0.162, "ffab54", 9.68, 2.187, 2.1)
     o.bloc(q + Y * 0.183, (large + 1.66, 0.541, 1.03), ACIER, GRÈS)
     o.bloc(q + Y * 0.517, (large + 1.88, 0.166, 1.23), OR, LAITON)
     g.decor.bloc(q + Y * 3.1, (19.94, 5.86, 0.391), NUIT, BLOC)
@@ -122,36 +131,13 @@ def portail(o, p):
         for k in range(2):
             q = p + Z * (3.174 + 5.86 * k) + biais * 2.866
             o.bloc(q + Y * 3.59, (0.143, 6.99, 5.177), "383f62", ARDOISE)
-            for j in range(3):
-                u = q + Z * ((j - 1) * 1.58) - biais * 0.098
-                for d in (-1, 1):
-                    a = u + Z * d * 0.689 + Y * 4.594
-                    o.poutre(a, u + Y * 5.775, 0.092, ARGENT, GRÈS)
-                    o.poutre(a, u + Z * d * 0.689 + Y * 0.42, 0.09, ARGENT, GRÈS)
-                for h in (0.472, 1.128):
-                    o.bloc(u + Y * h, (0.116, 0.099, 1.382), OR, LAITON)
-                anneau(o, u + Y * 3.248, Z, Y, 0.456, 0.034, OR, LAITON, 24, rayon_v=1.04)
-                a = u + Y * 3.248
-                o.fut(a, a - biais * 0.062, 0.172, 0.143, "87ccec", ÉMAIL, 8)
-        q = p + X * s * 0.387 + Z * 0.687 + Y * 6.811
-        for d in (-1, 1):
-            o.poutre(q - X * 0.174 * d - Y * 0.217, q + X * 0.174 * d + Y * 0.217, 0.058, "fae6af", LAMPE)
-        # Feu latéral, pétales en cuivre et coupes serties.
-        q = p + biais * 2.174 + Z * 1.418
-        for i in range(10):
-            u = radial(tau * i / 10)
-            o.courbe(
-                [q + Y * 0.93 + u * 0.181, q + Y * 1.492 + u * 0.575, q + Y * 1.882 + u * 0.673],
-                [0.078, 0.065, 0.016],
-                OR,
-                LAITON,
-                n=5,
-            )
-        for h, r in ((0.114, 0.473), (0.88, 0.342), (1.318, 0.432)):
-            anneau(o, q + Y * h, X, Z, r, 0.042, "be844b", CUIVRE, 16)
-
-
-
+            for j in range(5):
+                u = q + Z * ((j - 2) * 1.021) - biais * 0.074
+                for l in range(7):
+                    c = "594a3e" if (l + 3 * j) % 7 else "4a3e37"
+                    o.taille_douce(u + Y * (0.498 + l * 0.99), (0.081, 0.984, 1.016), c, GRÈS, k=0, coupe=0.019)
+            for h in (0.18, 0.287, 4.873, 4.987):
+                o.bloc(q - biais * 0.098 + Y * h, (0.116, 0.074, 5.144), "815c49", ARDOISE)
 
 
 def ciselure(o, t):
@@ -258,10 +244,12 @@ def fut_helicoidal(o, axe):
 def estrade(g, o):
     from nef import eventails
 
+    from chapelle_tour import galerie
+
     eventails(g, o)
+    galerie(g, o)
     # Le couloir de service est sur le même palier que le trône.
     for q, taille in [
-        (v(0, 0.897, -49.5), (19.985, 1.806, 15.0)),
         (v(0, 0.897, -60.75), (5.797, 1.806, 7.5)),
         (v(0, 0.897, -70), (10.995, 1.806, 11.0)),
     ]:
@@ -487,7 +475,8 @@ def spirale(g, o):
         o.bloc(q, taille, "c0bea8", BLOC)
         g.contact.bloc(q, taille, "ffffff")
     # Vue de sortie dans l'axe du passage nord. Le plan du 002 rétablit le sud.
-    # Parapet autour du palier avec retour jusqu'à la main courante.
+    # Les six segments du parapet s'appuient sur les mêmes potelets aux angles.
+    potelets = set()
     for a, b in [
         (v(-1.72, 0, -1.34), v(-1.72, 0, 1.536)),
         (v(-1.72, 0, 1.536), v(-0.736, 0, 1.536)),
@@ -502,6 +491,9 @@ def spirale(g, o):
         for h in (0.338, 1.087):
             o.poutre(a + Y * h, b + Y * h, 0.129, OR, LAITON)
         for p in (a, b, (a + b) * 0.5):
+            if tuple(p) in potelets:
+                continue
+            potelets.add(tuple(p))
             o.fut(p, p + Y * 1.148, 0.082, 0.069, ACIER, FER, 8)
             o.boule(p + Y * 1.184, (0.078, 0.101, 0.079), "92cee4", LAMPE, 7, 3)
     g.chevron(t + Z * 1.703 + X * 0.413, -Z)

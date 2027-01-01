@@ -8,6 +8,7 @@ from math import cos, sin, tau, pi
 
 from maillage import V, X, Y, Z, GRÈS, BLOC, ÉMAIL, LAITON, ARDOISE, CHAUX, melange
 from profils import tour
+from ensembles_blender import anneau
 
 NUIT = "343446"
 MARBRE = "8d88a9"
@@ -65,6 +66,164 @@ def tresse(o, z, contour, k, s, hauteur, interieur):
             )
 
 
+# Le cœur de la travée lumineuse tranche sur le cuir des quinze retours.
+# Trois rubans par travée, chacun d'un seul tenant. Les deux premières
+# coordonnées donnent la ligne médiane du geste, la dernière sa demi-largeur.
+# On garde les rebroussements de la feuille et les croisements de la tige
+# lisibles aussi bien de l'autre côté du chancel qu'en marchant dessus.
+ACANTHE = (
+    (0.586, -1.339, 0.013),
+    (0.759, -1.458, 0.182),
+    (1.176, -1.591, 0.285),
+    (1.601, -1.472, 0.306),
+    (1.883, -0.927, 0.221),
+    (1.748, -0.298, 0.152),
+    (1.431, 0.198, 0.168),
+    (0.954, 0.588, 0.165),
+    (0.346, 0.763, 0.163),
+    (-0.043, 0.631, 0.181),
+    (-0.324, 0.176, 0.171),
+)
+LACET = (
+    (1.221, -0.112, 0.148),
+    (0.945, -0.517, 0.157),
+    (0.487, -0.963, 0.159),
+    (0.028, -1.253, 0.181),
+    (-0.276, -1.274, 0.168),
+    (-0.467, -1.073, 0.157),
+    (-0.568, -0.583, 0.126),
+    (-0.531, -0.064, 0.135),
+    (-0.216, 0.429, 0.154),
+    (0.188, 0.811, 0.194),
+    (0.704, 1.097, 0.215),
+    (1.041, 1.137, 0.216),
+    (1.361, 0.933, 0.157),
+    (1.513, 0.568, 0.018),
+)
+CROSSE = (
+    (-0.556, -0.273, 0.148),
+    (-0.861, -1.071, 0.146),
+    (-1.396, -1.564, 0.188),
+    (-1.812, -1.739, 0.274),
+    (-2.116, -1.578, 0.302),
+    (-2.271, -1.196, 0.231),
+    (-2.241, -0.828, 0.179),
+    (-2.077, -0.573, 0.012),
+)
+TIGE = (
+    (-0.939, -1.161, 0.127),
+    (-1.274, -0.902, 0.154),
+    (-1.676, -0.485, 0.172),
+    (-1.963, 0.027, 0.145),
+    (-2.178, 0.517, 0.019),
+)
+
+
+PALMETTE = (
+    (0.008, 2.337, 0.019),
+    (-0.028, 1.984, 0.137),
+    (-0.233, 1.346, 0.168),
+    (-0.623, 0.916, 0.177),
+    (-1.077, 0.671, 0.195),
+    (-1.52, 0.565, 0.189),
+    (-1.967, 0.842, 0.193),
+    (-2.237, 1.546, 0.238),
+    (-2.172, 2.009, 0.281),
+    (-1.867, 2.214, 0.219),
+    (-1.562, 2.13, 0.027),
+)
+RINCEAU = (
+    (-1.734, 1.418, 0.136),
+    (-1.482, 1.847, 0.153),
+    (-1.037, 2.201, 0.156),
+    (-0.311, 2.259, 0.138),
+    (0.334, 2.076, 0.136),
+    (0.996, 1.613, 0.126),
+    (1.398, 1.01, 0.091),
+    (1.622, 0.54, 0.014),
+)
+VOLUTE = (
+    (-2.101, 0.533, 0.014),
+    (-1.934, 0.147, 0.181),
+    (-1.746, 0.036, 0.249),
+    (-1.47, 0.167, 0.193),
+    (-1.104, 0.383, 0.137),
+    (-0.697, 0.743, 0.166),
+    (-0.443, 1.316, 0.147),
+    (-0.398, 1.723, 0.01),
+)
+
+
+def ecriture(o, z, profil, couche, s):
+    """Ruban ouvert. Les largeurs suivent la courbe au lieu de changer par segment."""
+    points = [v(x, l, u) for x, u, l in profil]
+    # Les extrémités extrapolées servent uniquement à déterminer les tangentes.
+    ligne = list(courbe([2 * points[0] - points[1], *points, 2 * points[-1] - points[-2]], 6))
+    axe = ligne[6 : 6 * len(points) + 1]
+    bandes = []
+    for i, p in enumerate(axe):
+        tangente = axe[min(len(axe) - 1, i + 1)] - axe[max(0, i - 1)]
+        bord = Y.cross(tangente).normalized()
+        l = max(0.01, p.y)
+        profil = []
+        for d in (-l, -max(0.004, l - 0.034), max(0.004, l - 0.034), l):
+            q = p + bord * d
+            x = q.x * s
+            profil.append(v(x, 0.014 + 0.0031 * couche, z + s * q.z + 0.127 * x))
+        bandes.append(profil)
+    for a, b in zip(bandes, bandes[1:]):
+        for j in range(3):
+            o.face(
+                [a[j], b[j], b[j + 1], a[j + 1]], "975091" if j == 1 else "efdfc3", ÉMAIL if j == 1 else LAITON
+            )
+    for extremite, voisine in ((bandes[0], bandes[1]), (bandes[-1], bandes[-2])):
+        a, b = extremite[1:3]
+        pas = (voisine[1] - a).normalized() * 0.029
+        o.face([a + Y * 0.0004, b + Y * 0.0004, b + pas + Y * 0.0004, a + pas + Y * 0.0004], "efdfc3", LAITON)
+
+
+def chancel(g, o):
+    """Deux grilles décalées, une derrière chaque retour de la frise lumineuse."""
+    for s in (-1, 1):
+        a = v(s * 4.565, 0, -4.88 if s > 0 else -14.82)
+        b = a + Z * 11.2
+        debut = len(o.sommets)
+        g.contact.bloc((a + b) * 0.5 + Y * 0.86, (0.176, 1.718, 11.233), "ffffff")
+        for i in range(8):
+            q = a + Z * 1.6 * i
+            o.fut(q, q + Y * 0.027, 0.138, 0.136, ACIER, ARDOISE, 12)
+            o.fut(q + Y * 0.024, q + Y * 0.073, 0.103, 0.098, ARGENT, GRÈS, 12)
+            o.fut(q + Y * 0.07, q + Y * 0.517, 0.093, 0.092, NUIT, ARDOISE, 12)
+            o.fut(q + Y * 0.512, q + Y * 1.09, 0.089, 0.058, MARBRE, GRÈS, 12)
+            for h in (0.526, 0.56, 1.046):
+                o.fut(q + Y * h, q + Y * (h + 0.025), 0.091, 0.089, ARGENT, GRÈS, 12)
+            if i in (0, 7):
+                o.boule(q + Y * 1.249, (0.098, 0.159, 0.098), "77578e", ÉMAIL, 12, 8)
+        o.poutre(a + Y * 1.11, b + Y * 1.11, 0.121, NUIT, ARDOISE, 0.158)
+        o.poutre(a + Y * 1.184, b + Y * 1.184, 0.026, ARGENT, GRÈS, 0.136)
+        for i in range(7):
+            q = a + Z * (0.8 + 1.6 * i)
+            for sens in (-1, 1):
+                o.courbe(
+                    [
+                        q + Y * 0.764 + Z * 0.78 * sens,
+                        q + Y * 0.759 + Z * 0.627 * sens,
+                        q + Y * 0.822 + Z * 0.433 * sens,
+                        q + Y * 1.07 + Z * 0.298 * sens,
+                    ],
+                    0.021,
+                    MARBRE,
+                    GRÈS,
+                    n=6,
+                )
+            anneau(o, q + Y * 0.885, Y, Z, 0.164, 0.021, ARGENT, GRÈS, 16)
+            o.boule(q + Y * 0.885, (0.051, 0.105, 0.069), "613778", ÉMAIL, n=8)
+        # Z dans la source Blender est l'axe vertical de la scène.
+        for j in range(debut, len(o.sommets)):
+            x, z, y = o.sommets[j]
+            o.sommets[j] = (x, z, y + max(0.0, min(0.546, (y - 0.486) * 1.69)))
+
+
 def entrelacs(o):
     """Les boucles de cuir acajou passent alternativement sous les filets clairs."""
 
@@ -116,6 +275,22 @@ def entrelacs(o):
     ]
     for j in range(17):
         z = 40.58 - 4.704 * j
+        if j in (8, 9):
+            sens = 1 if j == 8 else -1
+            # La grande crosse coupe la tige deux fois. Les lits différents
+            # permettent le croisement des fils dorés sans raccord bout à bout.
+            ecriture(o, z, ACANTHE + CROSSE, 1, sens)
+            ecriture(o, z, LACET, 0, sens)
+            ecriture(o, z, TIGE, 2, sens)
+            ecriture(o, z, PALMETTE, 5, sens)
+            ecriture(o, z, RINCEAU, 6, sens)
+            ecriture(o, z, VOLUTE, 7, sens)
+            for x, u in ((-0.623, 0.291), (1.233, 0.728), (-0.793, -1.284), (-0.182, 0.914)):
+                p = v(x * sens, 0.04, z + sens * (u + 0.127 * x))
+                a, b, c, d = p + X * 0.104, p + Z * 0.137, p - X * 0.104, p - Z * 0.137
+                o.face([a, b, c, d], "efdfc3", LAITON)
+                o.face([p.lerp(q, 0.664) + Y * 0.0019 for q in (a, b, c, d)], "975091", ÉMAIL)
+            continue
         for s in (-1, 1):
             tresse(
                 o,
@@ -284,8 +459,44 @@ def colonnade(g, o, ailes):
         for s in (-1, 1):
             t = v(entraxe * s, assise, z)
             h = 11.94 - assise
-            g.contact.bloc(t + Y * h * 0.5, (1.45, h, 1.45), "ffffff")
-            pilier(o, t, h, i)
+            if i == 9 and s == -1:
+                # Fût étroit en rive de la chapelle. L'imposte porte le déport
+                # de la traverse commune au-dessus de la dernière travée.
+                t = v(-6.206, assise, -52.043)
+                o.taille_douce(t + Y * 0.042, (0.666, 0.084, 0.666), MARBRE, GRÈS, k=2, coupe=0.019)
+                tour(
+                    o,
+                    t,
+                    [
+                        (0.063, 0.293),
+                        (0.12, 0.268),
+                        (0.169, 0.221),
+                        (0.652, 0.216),
+                        (0.673, 0.235),
+                        (1.182, 0.228),
+                        (1.201, 0.179),
+                        (2.354, 0.177),
+                        (6.561, 0.218),
+                        (7.011, 0.353),
+                        (7.168, 0.367),
+                        (7.44, 0.515),
+                        (8.128, 0.532),
+                        (8.314, 0.698),
+                        (h, 0.737),
+                    ],
+                    "686780",
+                    GRÈS,
+                    14,
+                    boucher=True,
+                    nuance=0.036,
+                )
+                g.contact.fut(t, t + Y * h, 0.245, 0.216, "ffffff", n=14)
+                o.taille_douce(
+                    t + Y * (h - 0.632) + Z * 0.367, (2.274, 1.006, 2.378), ACIER, GRÈS, k=2, coupe=0.113
+                )
+            else:
+                g.contact.bloc(t + Y * h * 0.5, (1.45, h, 1.45), "ffffff")
+                pilier(o, t, h, i)
             if i % 2 == 0:
                 g.eclairer(t - X * s * 1.236 + Y * 4.17, "8994c1" if (i + s) % 3 else "bcb4e2", 10.9, 1.373)
         traverse(o, z, entraxe)
@@ -309,6 +520,7 @@ def colonnade(g, o, ailes):
                     [q0 - u, q0 + u, q1 + u, q1 - u], "86829f", CHAUX, uv=[(0, 0), (1, 0), (1, 1), (0, 1)]
                 )
     entrelacs(o)
+    chancel(g, o)
     for j in range(1, 11, 2):
         g.eclairer(v(0, 2.452, 39.12 - j * 6.92), "adb1cc", 9.56, 0.578)
 
@@ -350,7 +562,7 @@ def eventails(g, o):
                 GRÈS,
             )
             for r in (r0, r1):
-                o.face([pt(i, r, -0.042), pt(i + 1, r, -0.042), pt(i + 1, r, y), pt(i, r, y)], "454863", GRÈS)
+                o.face([pt(i, r, -0.006), pt(i + 1, r, -0.006), pt(i + 1, r, y), pt(i, r, y)], "454863", GRÈS)
                 if i:
                     g.contact.face([pt(i, r, 0), pt(i + 1, r, 0), pt(i + 1, r, b), pt(i, r, a)])
                 else:
@@ -428,9 +640,9 @@ def porte_haute(g, o):
             o.bloc(q + Y * 2.418, (0.058, 4.828, 0.086), "837b96", GRÈS)
         o.bloc(p + u * 1.59 + Y * 2.415 + Z * 0.548, (0.383, 4.826, 0.092), "3e3951", ARDOISE)
         for j in range(7):
-            a = p + u * 1.589 + Y * (0.046 + j * 0.714) + Z * 0.604
-            losange(o, a, 0.132, 0.726, 0.023, "a094a8")
-            losange(o, a + Y * 0.367 + Z * 0.005, 0.146, 0.707, 0.015, "81758a")
+            a = p + u * 1.589 + Y * (0.021 + j * 0.714) + Z * 0.604
+            losange(o, a, 0.182, 0.726, 0.056, "a094a8")
+            losange(o, a + Y * 0.371 + Z * 0.014, 0.159, 0.381, 0.021, "81758a")
             o.face(
                 [
                     a + Z * 0.012 + Y * (0.344 + y) + u * x
@@ -460,25 +672,28 @@ def porte_haute(g, o):
         tour(o, t, [(1.978, 0.261), (2.21, 0.242), (3.097, 0.231), (3.144, 0.294)], ACIER, GRÈS, 16)
         pierre(o, t, 3.126, 6.677, 0.315, "72738b", 8)
         g.contact.fut(t, t + Y * 6.677, 0.385, 0.329, "ffffff", n=12)
-        # Les volets se replient dans le couloir et laissent les deux mètres libres.
-        o.bloc(p + u * 1.087 + Y * 2.261 - Z * 0.592, (0.172, 4.518, 1.092), NUIT, BLOC)
+        # La feuillure est dégagée avant que les appuis ne soient accessibles.
+        from vantaux_tour import vantail
+
+        vantail(o, p + u * 1.114 - Z * 0.046, -Z, -u, s, 1.092, 4.893, haut=True)
         g.contact.bloc(p + u * 1.087 + Y * 2.261 - Z * 0.592, (0.172, 4.518, 1.092), "ffffff")
         g.eclairer(t + Y * 2.596 + Z * 1.254, "a5b4df", 6.4, 1.074)
     o.bloc(p + Y * 5.156 + Z * 0.26, (5.827, 0.452, 0.665), NUIT, BLOC)
     # Sur la rive du palier, les filets bleu-vert reviennent sur le nez de pierre.
-    for j in range(-9, 10):
-        t = p + X * (j * 0.511) + Z * 2.946
+    # La retombée gauche est comprise dans les panneaux de la chapelle.
+    for j in range(-6, 18):
+        t = p + X * (j * 0.511) + Z * 3.502
         o.taille_douce(
-            t + Y * 0.039,
-            (0.504, 0.097, 0.356),
+            t + Y * 0.017,
+            (0.504, 0.103, 0.356),
             melange("78758e", 0.941 + 0.11 * cos(0.91 * j)),
             GRÈS,
             k=2,
             coupe=0.016,
         )
-        if -3 <= j <= 1:
+        if -5 <= j <= 1:
             for d in (-1, 1):
                 u = t + X * 0.145 * d
-                o.bloc(u + Y * 0.0885, (0.019, 0.003, 0.338), "529397", ÉMAIL)
-                o.bloc(u + Y * 0.041 + Z * 0.179, (0.019, 0.077, 0.006), "5d8d9f", ÉMAIL)
+                o.bloc(u + Y * 0.0691, (0.019, 0.003, 0.338), "529397", ÉMAIL)
+                o.bloc(u + Y * 0.035 + Z * 0.179, (0.019, 0.067, 0.006), "5d8d9f", ÉMAIL)
     g.eclairer(p - Z * 3.858 + Y * 2.718, "93a5b8", 6.12, 0.962)

@@ -24,25 +24,29 @@ POSES = {
     "basse": (565.,None,3766.,565.,3885.,-.026),
     "casino": (800.,12.,3554.,800.,3600.,.156),
     "cour": (800.,12.,3500.,818.,3497.,.032),
-    "ecurie": (800.,12.,3482.,810.,3477.,.037),
+    "ecurie": (800.,None,3482.,810.,3477.,.037),
     "plage": (325.,None,3950.,375.,4050.,-.061),
     "mer": (565.,None,3885.,770.,4280.,-.033),
-    "pramio": (-2270.,15.,2700.,-2270.,2640.,.095),
-    "lac": (-2480.,None,2892.,-2520.,3320.,-.089),
+    "pramio": (-2270.,15.,2700.,-2281.14,2726.25,.214),
+    "lac": (-2370.18,1.61,3072.12,-2365.287,3078.577,.215),
     "bois": (51.05,3.55,925.3,36.,855.,.057),
     "harin": (-145.,3.55,68.,-145.,5.,.172),
     "piliers": (-145.,3.55,157.,-145.,131.,.096),
+    "source": (520.,2.35,-4040.,542.8,-4026.4,.069),
+    "pentes": (2950.,20.,-2110.,2967.61,-2091.78,.102),
+    "col": (-880.,14.54,-3840.,-870.52,-3860.29,.061),
+    "belvedere": (-3370.,19.05,2010.,-3375.7,2011.86,.057),
     "tour": (-4387.96,11.,109.39,-4389.43,109.69,.062),
 }
 TABLIERS = {"12":10.39, "13":3.55, "14":3.55, "15":3.55}
 VUES = {"nord":"torrent","torrent":"tripla","sud":"verdia","aval":"pramio",
         "median":"harin","plaine":"os","os":"aiguilles","aiguilles":"tour",
-        "salines":"mer","source":"torrent","pentes":"nord","col":"source","belvedere":"pramio"}
+        "salines":"mer"}
 
 
 def appliquer(d, relief):
     pts = {a[4]:a[1:3] for a in d["stations"]}
-    if list(pts)[30]!="tour" or set(pts)!=POSES.keys()|VUES.keys():
+    if list(pts)[30]!="tour" or set(pts)!=POSES.keys()|VUES.keys() or POSES.keys()&VUES.keys():
         raise ValueError("Édition ou ordre des stations du 007 différent")
     ponts = {p.cle:p for p in (Travee(d,i) for i in range(len(d["ponts"])))}
     poses = []

@@ -140,6 +140,24 @@ def ecrire_points(dest, donnees):
     print(f"{len(document['reperes'])} repères de la V2 · {dest}")
 
 
+def serie(donnees, passage=None, niveau=None, *, soir=0, horizon=750, circuit=()):
+    """Les deux viseurs utilisent le même ordre de pose, dans le repère du lieu."""
+    poses = {}
+    for vue in json.loads(donnees):
+        if (vue.get("passage"), vue.get("niveau")) != (passage, niveau):
+            continue
+        if (vue["soir"], vue.get("horizon", 750)) != (soir, horizon) or (circuit and vue["id"] not in circuit):
+            continue
+        pose = [*vue["axe"], vue["champ"], vue.get("decentrement", 0), vue.get("roulis", 0)]
+        if passage is not None:
+            pose.append(int(vue["lanterne"]))
+        poses[vue["id"]] = pose
+    manquants = set(circuit).difference(poses)
+    if manquants or not poses:
+        raise ValueError(f"Vérifier le lieu, l'heure et la portée de la série. Absents {sorted(manquants)}")
+    return poses
+
+
 def preparer(dest, donnees):
     """Le projet d'origine ne reçoit ni autoload, ni réglage, ni commande supplémentaire."""
     dest = dest.resolve()
@@ -175,12 +193,49 @@ def main():
         help="Dossier neuf en dehors du dépôt. Sans ce paramètre, contrôler seulement les axes.",
     )
     p.add_argument("--points", type=Path, help="Fiche JSON de raccord aux repères V2, dans un nouveau fichier")
+    p.add_argument("--stations", type=Path, help="Fichier neuf pour controle_regards.gd, sans copie du jeu")
+    p.add_argument("--serie", type=Path, help="Fichier neuf de poses pour le viseur, sans copie du projet")
+    p.add_argument(
+        "--passage",
+        nargs=2,
+        type=int,
+        metavar=("ENTREE", "NIVEAU"),
+        help="Limiter la série au passage et au niveau intérieur indiqués",
+    )
+    p.add_argument("--soir", type=float, default=0, help="Heure du viseur de 0 à 1, jour par défaut")
+    p.add_argument("--visibilite", type=int, default=750, help="Horizon du viseur, en mètres")
+    p.add_argument("--circuit", help="Limiter la série aux identifiants séparés par des virgules")
     args = p.parse_args()
+    if not args.serie and (args.passage or args.circuit or args.soir or args.visibilite != 750):
+        p.error("Préciser le fichier de sortie avec --serie")
     donnees = compiler()
     if args.points:
         ecrire_points(args.points, donnees)
     else:
         points_carte(donnees)
+    if args.stations:
+        stations = args.stations.resolve()
+        if stations == RACINE or RACINE in stations.parents:
+            raise ValueError("Écrire les stations en dehors du dépôt")
+        with stations.open("x", encoding="utf-8", newline="\n") as sortie:
+            sortie.write(donnees)
+    if args.serie:
+        dest = args.serie.resolve()
+        if dest == RACINE or RACINE in dest.parents:
+            raise ValueError("Écrire la série en dehors du dépôt")
+        poses = serie(
+            donnees,
+            *(args.passage or ()),
+            soir=args.soir,
+            horizon=args.visibilite,
+            circuit=args.circuit.split(",") if args.circuit else (),
+        )
+        if not args.passage:
+            print(f"Pour viser.gd utiliser --soir={args.soir} --visibilite={args.visibilite}")
+        with dest.open("x", encoding="utf-8", newline="\n") as sortie:
+            json.dump(poses, sortie, ensure_ascii=False, indent=2, allow_nan=False)
+            sortie.write("\n")
+        print(f"{len(poses)} poses · {dest}")
     if args.destination:
         preparer(args.destination, donnees)
 
