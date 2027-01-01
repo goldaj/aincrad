@@ -15,8 +15,9 @@ func lire() -> Dictionary:
 	for cle in ["niveau","x","y","z","cap","tangage"]:
 		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
-	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin","006.stachion"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour"]): return {}
+	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin","006.stachion"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour","006.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
+	if d.lieu=="006.tour" and d.niveau>10: return {}
 	if absf(d.y)>150.: return {}
 	if d.lieu=="006.stachion":
 		if Vector2(d.x,d.z).length()>4800. or d.get("galerie",false)!=false: return {}
@@ -143,6 +144,7 @@ func reprendre(p:Node) -> void:
 	elif d.lieu=="004.rovia": p.vers_rovia(p.Rovia.SEUIL)
 	elif d.lieu=="003.zumfut": p.vers_zumfut(p.Zumfut.SEUIL)
 	elif n==0: p.vers_urbus(p.Urbus.FALAISE)
+	elif d.lieu=="006.tour": p.entrer(p.Stachion.PARVIS,n)
 	elif d.lieu=="004.tour": p.entrer(p.Rovia.PARVIS,n)
 	elif d.lieu=="003.tour": p.entrer(p.Zumfut.PARVIS,n)
 	else: p.entrer(p.Urbus.PARVIS if d.lieu=="002.tour" else 42,n)

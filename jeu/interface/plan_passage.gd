@@ -416,7 +416,7 @@ func _draw() -> void:
 		for j in 28:
 			var u:=Vector2.from_angle(j*TAU/28.)
 			draw_line(pivot+u*(r-marge),pivot+u*(r+marge),Color("765535"),.7,true)
-		if int(plan.numero)==20:
+		if plan.get("cle","")=="granit20":
 			for i in 7:
 				for x in [-10.72,10.72]:
 					draw_circle(localiser(Vector2(x,1.644+i*6.616)),maxf(1.7,1.13/pas),Color("4e8eb9"))

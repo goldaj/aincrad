@@ -764,7 +764,8 @@ func _plan_passage() -> void:
 	var indice:=SITES.find(souterrain)
 	var labyrinthe:bool=passages and passages.tour_002()
 	var sombre:bool=passages and passages.tour_003()
-	var granit:bool=passages and passages.tour_004()
+	var propre:bool=passages and passages.tour_propre()
+	var niveaux:int=passages.nombre_niveaux() if propre else 20
 	_label(panneau,"Passages et plateaux",36,13,312,61,27,BLANC,titre)
 	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
 	_bouton(panneau,"Plateau 001",Rect2(708,28,144,42),func():region_plan(0),false,true)
@@ -772,7 +773,7 @@ func _plan_passage() -> void:
 		var libelle_onglet:String=TITRES[j]
 		if labyrinthe and j==2: libelle_onglet="002   ·   Labyrinthe"
 		if sombre and j==2: libelle_onglet="003   ·   Tour sombre"
-		if granit and j==2: libelle_onglet="004   ·   Tour du sud"
+		if propre and j==2: libelle_onglet="%03d   ·   %s"%[passages.plateau(),Seuils.TOURS[passages.entree].titre]
 		var largeur:=1006./SITES.size()
 		var px:=13
 		while px>11 and gras.get_string_size(libelle_onglet,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>largeur-18.: px-=1
@@ -809,7 +810,7 @@ func _plan_passage() -> void:
 	detail+=["64 marches","4 volées","Palier à 4,6 m",""][indice]
 	if souterrain=="Urbus":
 		detail="Crête d’Urbus    ·    Sept ponts à +40 m" if carte.en_haut else "Urbus    ·    Savane et vallon"
-	if souterrain=="Tour": detail="Niveau %02d / 20    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),d.longueur,d.pieces.size()]
+	if souterrain=="Tour": detail="Niveau %02d / %02d    ·    %.0f m    ·    %d salles"%[int(d.get("numero",1)),niveaux,d.longueur,d.pieces.size()]
 	secteurs_002.clear()
 	lieux_002.clear()
 	if souterrain=="Urbus":
@@ -832,7 +833,7 @@ func _plan_passage() -> void:
 	for i in d.stations.size():
 		var t:Array=d.stations[i]
 		var nom:String=t[0]
-		if souterrain=="Tour" and i==2 and d.get("numero",1)<20: nom="Montée vers le niveau %d"%(d.get("numero",1)+1)
+		if souterrain=="Tour" and i==2 and d.get("numero",1)<niveaux: nom="Montée vers le niveau %d"%(d.get("numero",1)+1)
 		var zone:=Rect2(644,ys+i*pas_etape,395,pas_etape-3)
 		var libelle:="  %d     %s"%[i+1,nom]
 		var b:=_bouton(panneau,libelle,zone,
@@ -846,8 +847,8 @@ func _plan_passage() -> void:
 		b.focus_entered.connect(func():_voir_etape(i,t))
 	legende=_label(panneau,"",645,ys+lignes*pas_etape,391,61 if groupes else 79,14 if groupes else 15,CLAIR)
 	legende.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	if souterrain=="Tour" and d.get("numero",1)<20:
-		var indication:="Suis les chevrons au sol. E permet de changer de niveau à chaque palier. Le seuil en bas du niveau 1 ramène au parvis." if labyrinthe or sombre or granit else "Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002."
+	if souterrain=="Tour" and d.get("numero",1)<niveaux:
+		var indication:="Suis les chevrons au sol. E permet de changer de niveau à chaque palier. Le seuil en bas du niveau 1 ramène au parvis." if labyrinthe or sombre or propre else "Suis les chevrons au sol. En haut de chaque escalier, E ouvre le niveau suivant. Le colimaçon du niveau 20 mène au plateau 002."
 		_label(panneau,indication,645,386,384,109,16,OR)
 	_label(panneau,"Voyager vers un accès extérieur",645,481 if groupes else 524,391,34,16,OR,gras)
 	var acces:Array=Seuils.Urbus.POINTS.keys() if souterrain=="Urbus" else d.reperes
@@ -861,7 +862,7 @@ func _plan_passage() -> void:
 			pages_002.append(onglet_acces)
 	for j in acces.size():
 		var id:=int(acces[j])
-		var titre_acces:String="Parvis de la tour du sud" if id==Seuils.Rovia.PARVIS else "Parvis de la tour sombre" if id==Seuils.Zumfut.PARVIS else (Seuils.Urbus.POINTS[id] if Seuils.Urbus.POINTS.has(id) else Seuils.SEUILS[id][3])
+		var titre_acces:String="Parvis de la "+Seuils.TOURS[id].titre.to_lower() if Seuils.TOURS.has(id) else "Parvis de la tour sombre" if id==Seuils.Zumfut.PARVIS else (Seuils.Urbus.POINTS[id] if Seuils.Urbus.POINTS.has(id) else Seuils.SEUILS[id][3])
 		var double_colonne:=acces.size()>2
 		var cadre:=Rect2(644+(j%2)*202,562+floori(j*.5)*47,193,41) if double_colonne else Rect2(644,562+j*47,395,41)
 		if groupes: cadre=Rect2(644+(j%2)*202,513+floori((j%ACCES_PAR_PAGE)*.5)*25,193,23)
@@ -881,7 +882,7 @@ func _plan_passage() -> void:
 			if distance<proche:
 				proche=distance
 				depart=i
-	if dedans and granit and d.has("spirale"):
+	if dedans and propre and d.has("spirale"):
 		var hauteur:float=position_carte.y-d.centre[1]
 		if hauteur>d.cotes[-1]-.283: depart=d.stations.size()-1
 		elif carte.ici.distance_to(Vector2(d.spirale.centre[0],d.spirale.centre[1]))<5.73:

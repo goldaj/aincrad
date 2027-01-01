@@ -633,15 +633,19 @@ func _essai_labyrinthe() -> void:
 		await _attendre(15)
 	await _niveaux(debut,false)
 
-func _niveaux(debut:int,sombre:bool,granit:=false) -> void:
-	var prefixe:="granit" if granit else ("sombre" if sombre else "lab")
-	var parvis:int=passages.Rovia.PARVIS if granit else (passages.Zumfut.PARVIS if sombre else passages.Urbus.PARVIS)
+func _niveaux(debut:int,sombre:bool,granit:=false,secteur:Script=null) -> void:
+	var parvis:int=passages.entree
+	var propre:bool=passages.tour_propre()
+	var tour:Dictionary=passages.TOURS.get(parvis,{})
+	var prefixe:String=tour.serie if propre else ("sombre" if sombre else "lab")
+	var dernier:int=passages.nombre_niveaux()
+	var rang:int=passages.plateau()
 	for sens in [1,-1]:
-		var liste:=range(debut,21) if sens==1 else range(20,debut-1,-1)
+		var liste:=range(debut,dernier+1) if sens==1 else range(dernier,debut-1,-1)
 		for n:int in liste:
 			ident="%s_%02d_%s"%[prefixe,n,"aller" if sens>0 else "retour"]
 			var cle:="%s%02d"%[prefixe,n]
-			var attendues:=[cle,"granit_parures"] if granit else [cle,"motifs","parures"]
+			var attendues:=[cle,prefixe+"_parures"] if propre else [cle,"motifs","parures"]
 			var valide:bool=passages.entree==parvis and passages.niveau==n and passages.banques.has_all(attendues) and passages.banques.size()==attendues.size() and _memoire_001()
 			_ok(valide,"niveau")
 			if not valide:
@@ -649,7 +653,7 @@ func _niveaux(debut:int,sombre:bool,granit:=false) -> void:
 				return
 			var ancien:Node3D=passages.salle
 			var d:Dictionary=passages.plan
-			if n in [1,9,20] or (granit and n in [10,18]):
+			if n in [1,9,dernier] or (granit and n in [10,18]):
 				controle._touche(KEY_TAB)
 				await controle._images(3)
 				_ok(jeu.interface.mini.galerie.plan.nom==d.nom,"mini")
@@ -686,7 +690,7 @@ func _niveaux(debut:int,sombre:bool,granit:=false) -> void:
 					_ok(jeu.interface.carte.accent==attendu and passages.lieu(joueur.position)==d.stations[attendu][0],"orientation_%d"%j)
 					controle._touche(KEY_M)
 					Engine.max_fps=0
-				elif not sombre and not granit and n==20 and j in [6,78,150,222,294]:
+				elif not sombre and not propre and n==20 and j in [6,78,150,222,294]:
 					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
 					controle._touche(KEY_M)
 					var attendu:=3+int((j-6)/72.)
@@ -697,7 +701,7 @@ func _niveaux(debut:int,sombre:bool,granit:=false) -> void:
 			controle.mesures[ident]=m
 			print(ident," ",m)
 			var distance_ok:bool=m.distance>=d.longueur*.98
-			if granit:
+			if propre:
 				# Marche.distance cumule les déplacements XZ. La longueur de
 				# l'itinéraire en 3D inclut aussi le dénivelé du colimaçon.
 				var au_sol:=0.
@@ -708,11 +712,12 @@ func _niveaux(debut:int,sombre:bool,granit:=false) -> void:
 				m["trace_xz"]=au_sol
 				distance_ok=absf(m.distance-au_sol)<au_sol*.003
 			_ok(distance_ok and m.chocs==0 and rattrapages==0 and max_pas<.112 and perdus<10 and ecart<.126,"marche")
-			if sens>0 and n==20 and granit:
-				_ok(passages.trouver()<0 and absf(joueur.position.y-100.)<.1,"porte_fermee")
+			if sens>0 and n==dernier and propre:
+				var sommet:float=d.centre[1]+d.cotes[-1]
+				_ok(passages.trouver()==tour.fin and absf(joueur.position.y-sommet)<.1,"sommet")
 				if "--continu" not in controle.args:
 					await _verifier_halte()
-					_ok(passages.tour_004() and passages.halte.lire().get("lieu","")=="004.tour","halte_haute")
+					_ok(passages.plateau()==rang and passages.halte.lire().get("lieu","")=="%03d.tour"%rang,"halte_haute")
 				continue
 			if sens>0 and n==20 and sombre:
 				_ok(passages.trouver()==passages.BARQUE and absf(joueur.position.y-100.)<.1,"haut")
@@ -739,6 +744,12 @@ func _niveaux(debut:int,sombre:bool,granit:=false) -> void:
 			if sens<0 and n==1: controle._pad(JOY_BUTTON_B)
 			else: controle._touche(KEY_E)
 			await _attendre_seuil()
+			if secteur and n==1 and sens<0:
+				_ok(passages.plateau()==rang and passages.niveau==0 and not is_instance_valid(ancien) and not passages.banques.has(cle) and not passages.banques.has(prefixe+"_parures") and _memoire_001(),"retour")
+				if passages.niveau!=0 or not passages.plan.has("poses"): return
+				var cible:Vector3=secteur.position(passages.plan,parvis)
+				_ok(joueur.position.distance_to(cible)<.13 and joueur.is_on_floor() and passages._indication(passages.trouver()).is_empty(),"sortie")
+				return
 			if granit and n==1 and sens<0:
 				_ok(passages.canaux!=null and not is_instance_valid(ancien) and not passages.banques.has("granit01") and not passages.banques.has("granit_parures") and _memoire_001(),"retour")
 				if not passages.canaux: return

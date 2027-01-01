@@ -26,6 +26,14 @@ const TOUR_SOMBRE=305
 const BARQUE=306
 const TOUR_GRANIT=307
 const FORTERESSE=308
+const TOUR_DUNES=312
+# Les tours à parures propres partagent le lecteur, les paliers, la carte et la halte.
+# Le nombre de niveaux ne modifie jamais le rang du plateau.
+const TOURS={
+	Rovia.PARVIS:{"plateau":4,"serie":"granit","nombre":20,"titre":"Tour du sud","fin":FORTERESSE},
+	Stachion.PARVIS:{"plateau":6,"serie":"dunes","nombre":10,"titre":"Tour du désert","fin":-1}
+}
+const PORTES={TOUR_GRANIT:Rovia.PARVIS,TOUR_DUNES:Stachion.PARVIS,TOUR_SOMBRE:Zumfut.PARVIS,PARVIS:Urbus.PARVIS}
 const SEUIL_002:=Vector3(2245.,0.,8120.)
 const AXE_002:=Vector3(.6,0.,.8)
 const CENTRE_002:=Vector3(2320.,0.,8220.)
@@ -38,7 +46,7 @@ var entree_vallee_ms:Dictionary={}
 
 func _haut() -> Vector3:
 	var a:Array=plan.axe[-1]
-	return Vector3(a[0],12.6 if niveau==20 else 4.6,a[1])
+	return Vector3(a[0],plan.cotes[-1],a[1])
 
 func _bas() -> Vector3:
 	var a:Array=plan.axe[0]
@@ -53,10 +61,17 @@ func tour_003() -> bool:
 func tour_004() -> bool:
 	return niveau>0 and entree==Rovia.PARVIS
 
+func tour_propre() -> bool:
+	return niveau>0 and TOURS.has(entree)
+
+func nombre_niveaux() -> int:
+	return TOURS[entree].nombre if tour_propre() else 20
+
 func plateau() -> int:
+	if tour_propre(): return TOURS[entree].plateau
 	if talpha: return 6
 	if ruines: return 5
-	if canaux or tour_004(): return 4
+	if canaux: return 4
 	if foret or tour_003(): return 3
 	if vallee or tour_002(): return 2
 	return 1
@@ -74,10 +89,10 @@ func _palier(p:Vector3) -> int:
 		return DESCENTE if absf(q.y)<.51 and absf(q.x)<2.05 and absf(q.z)<1.46 else -1
 	var ici:=p-salle.position
 	if tour_002() and niveau==1 and _porche(ici+CENTRE_002-SEUIL_002,false): return DESCENTE
-	if (niveau>1 or tour_003() or tour_004()) and ici.distance_to(_bas())<1.85: return DESCENTE
+	if (niveau>1 or tour_003() or tour_propre()) and ici.distance_to(_bas())<1.85: return DESCENTE
 	var d:=ici-_haut()
 	if absf(d.y)<.182 and d.length()<1.77:
-		if tour_004() and niveau==20: return FORTERESSE
+		if tour_propre() and niveau==nombre_niveaux(): return TOURS[entree].fin
 		if tour_003() and niveau==20: return BARQUE
 		return RACINES if tour_002() and niveau==20 else MONTEE
 	return -1
@@ -85,12 +100,13 @@ func _palier(p:Vector3) -> int:
 func changer_niveau(sens:int) -> void:
 	var autre:=tour_002()
 	var sombre:=tour_003()
-	var granit:=tour_004()
+	var porte:=entree if tour_propre() else -1
 	var n:=niveau+sens if not vallee else 20
-	if granit and n==0:
-		vers_rovia(Rovia.PARVIS,true)
+	if porte>=0 and n==0:
+		_vers_parvis(porte,true)
 		return
-	if granit and n>20:
+	if porte==Stachion.PARVIS and n>nombre_niveaux(): return
+	if porte==Rovia.PARVIS and n>nombre_niveaux():
 		vers_karluin(Karluin.SEUIL)
 		return
 	if sombre and n==0:
@@ -106,11 +122,15 @@ func changer_niveau(sens:int) -> void:
 	if n==21:
 		vers_urbus(Urbus.FALAISE)
 		return
-	if n<1 or n>20: return
+	if n<1 or n>nombre_niveaux(): return
 	var voile:=fondu
 	if actif(): liberer(true)
 	fondu=voile
-	entrer(Rovia.PARVIS if granit else (Zumfut.PARVIS if sombre else (Urbus.PARVIS if autre else 42)),n,sens<0)
+	entrer(porte if porte>=0 else (Zumfut.PARVIS if sombre else (Urbus.PARVIS if autre else 42)),n,sens<0)
+
+func _vers_parvis(id:int,retour:=false) -> void:
+	if id==Stachion.PARVIS: vers_stachion(id,retour)
+	elif id==Rovia.PARVIS: vers_rovia(id,retour)
 
 func _quitter_palier(n:int,retour:bool) -> void:
 	var q:=_haut() if retour else _bas()
@@ -123,12 +143,16 @@ func _quitter_palier(n:int,retour:bool) -> void:
 		if premier.dot(horizon)<-1.: voisin=issue
 		else: voisin=[voisin[0]+horizon.x*2.6,voisin[1]+horizon.y*2.6]
 	var dir:=Vector3(voisin[0]-q.x,0.,voisin[1]-q.z)
+	if plan.has("regard_bas") and plan.has("regard_haut"):
+		var regard:Array=plan.regard_haut if retour else plan.regard_bas
+		dir=Vector3(regard[0],0.,regard[1])
 	joueur.placer(salle.position+q+Vector3.UP*.063,atan2(-dir.x,-dir.z),-.247 if retour else -.087,true)
 	jeu.interface.hud.lieu(plan.nom)
 	var aide:="Suis les chevrons    ·    M   Plan de la tour"
 	if retour:
-		if n==20: aide="Descends le colimaçon    ·    M   Plan" if tour_004() else "Prends le colimaçon à droite    ·    M   Plan"
+		if n==nombre_niveaux(): aide="Descends le colimaçon    ·    M   Plan" if tour_004() else "Prends le colimaçon à droite    ·    M   Plan"
 		elif n>1: aide="Vers le niveau %d    ·    Tab   Mini-carte"%(n-1)
+		elif entree==Stachion.PARVIS: aide="Retour au désert    ·    M   Plan"
 		else: aide="Retour au quai du canyon    ·    M   Plan" if tour_004() else "Retour à la porte sud    ·    M   Plan"
 	jeu.interface.hud.avis(aide,3.7)
 const SEUILS := {
@@ -173,7 +197,7 @@ func actif() -> bool:
 func titre() -> String:
 	if interieurs.numeros.has(entree): return plan.nom
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
-	if talpha or ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_004(): return plan.nom
+	if talpha or ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_propre(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -188,8 +212,9 @@ func position_seuil(id:int, interieur:bool) -> Vector3:
 	return salle.position+Vector3(uv[0],plan.cotes[i],uv[1])
 
 func trouver() -> int:
-	if talpha: return -1
 	if joueur.libre or joueur.mode_vr: return -1
+	if talpha:
+		return TOUR_DUNES if talpha.proche(joueur.position)==Stachion.PARVIS else -1
 	if ruines:
 		var action:=ruines.proche(joueur.position)
 		return DESCENTE if action==Karluin.SEUIL else -1
@@ -204,7 +229,7 @@ func trouver() -> int:
 	var p:Vector3=joueur.position
 	if vallee or niveau>0:
 		var interieur:=_palier(p)
-		if interieur>=0 or niveau>1 or vallee or tour_002() or tour_003() or tour_004(): return interieur
+		if interieur>=0 or niveau>1 or vallee or tour_002() or tour_003() or tour_propre(): return interieur
 	var seuil_001:=interieurs.proche(self,p)
 	if seuil_001>=0: return seuil_001
 	var xz:=Vector2(p.x,p.z)
@@ -241,6 +266,8 @@ func _indication(id:int) -> String:
 		return bouton+"    Franchir la porte de la forteresse    ·    Plateau 005"
 	if id==BARQUE:
 		return bouton+"    Franchir la porte à la barque    ·    Plateau 004" if joueur.camera.global_basis.z.z>.05 else ""
+	if id==TOUR_DUNES:
+		return bouton+"    Entrer dans la tour du désert    ·    Niveau 1" if joueur.camera.global_basis.z.dot(Stachion.AXE_TOUR)<-.05 else ""
 	if id==TOUR_GRANIT:
 		return bouton+"    Entrer dans la tour du sud    ·    Niveau 1" if joueur.camera.global_basis.z.z<-.05 else ""
 	if id==TOUR_SOMBRE:
@@ -252,12 +279,14 @@ func _indication(id:int) -> String:
 		var haut:=_haut()
 		var avant:Array=plan.axe[-2]
 		if Vector3(haut.x-avant[0],0.,haut.z-avant[1]).dot(-joueur.camera.global_basis.z)<-.14: return ""
-		return bouton+("    Sortir sur le plateau 002    ·    Falaise d’Urbus" if niveau==20 else "    Monter au niveau %d sur 20"%(niveau+1))
+		return bouton+("    Sortir sur le plateau 002    ·    Falaise d’Urbus" if niveau==nombre_niveaux() else "    Monter au niveau %d sur %d"%[niveau+1,nombre_niveaux()])
 	if id==DESCENTE:
 		if ruines:
 			return bouton+"    Revenir dans la tour du sud    ·    Niveau 20" if joueur.camera.global_basis.z.dot(Karluin.NORD_EST)>.04 else ""
 		if canaux:
 			return bouton+"    Redescendre dans la tour sombre    ·    Niveau 20" if joueur.camera.global_basis.z.z>.05 else ""
+		if entree==Stachion.PARVIS and niveau==1:
+			return bouton+"    Sortir sur le parvis du 006" if joueur.camera.global_basis.z.dot(Stachion.AXE_TOUR)>.05 else ""
 		if tour_004() and niveau==1:
 			return bouton+"    Sortir sur le parvis du 004" if joueur.camera.global_basis.z.z>.05 else ""
 		if foret:
@@ -276,7 +305,7 @@ func _indication(id:int) -> String:
 		if Vector2(bas.x-apres[0],bas.z-apres[1]).dot(Vector2(loin[0]-apres[0],loin[1]-apres[1]))>0.:
 			apres=loin
 		if Vector3(bas.x-apres[0],0.,bas.z-apres[1]).dot(-joueur.camera.global_basis.z)<-.14: return ""
-		return bouton+"    Descendre au niveau %d sur 20"%(niveau-1)
+		return bouton+"    Descendre au niveau %d sur %d"%[niveau-1,nombre_niveaux()]
 	if actif():
 		var delta:Vector3=position_seuil(id,true)-joueur.position
 		if delta.length_squared()>.61 and delta.dot(-joueur.camera.global_basis.z)<.05: return ""
@@ -291,7 +320,7 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
-		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,FORTERESSE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_004()) and niveau==1))):
+		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if bascule==Galerie.CACHE:
 			galerie.ouvrir()
@@ -312,11 +341,11 @@ func transition(dt:float) -> bool:
 			bascule=-1
 			if vallee and id>=Galerie.MAISON and id<=Galerie.CRETE:
 				galerie.changer(self,id)
-			elif id in [PARVIS,TOUR_SOMBRE,TOUR_GRANIT]:
+			elif PORTES.has(id):
 				var etat:=fondu
 				liberer(true)
 				fondu=etat
-				entrer(Rovia.PARVIS if id==TOUR_GRANIT else (Zumfut.PARVIS if id==TOUR_SOMBRE else Urbus.PARVIS))
+				entrer(PORTES[id])
 			elif id==FORTERESSE:
 				vers_karluin(Karluin.SEUIL)
 			elif id==BARQUE:
@@ -384,7 +413,7 @@ func lieu(p:Vector3) -> String:
 		if d<mini:
 			mini=d
 			nom=t[0]
-	if niveau>0 and niveau<20 and p.y-salle.position.y>4.4: return "Palier du niveau %d"%(niveau+1)
+	if niveau>0 and niveau<nombre_niveaux() and p.y-salle.position.y>_haut().y-.2: return "Palier du niveau %d"%(niveau+1)
 	if niveau>1 and not nom.is_empty(): return "%02d   ·   "%niveau+nom
 	return nom
 
@@ -415,11 +444,11 @@ func _ambiance() -> Environment:
 	e.fog_density=.017 if site=="Grotte" else .0123
 	e.fog_light_color=Color("719096") if site=="Medai" else Color("58748e")
 	e.fog_light_energy=.327
-	if niveau>1 or tour_002() or tour_003() or tour_004():
+	if niveau>1 or tour_002() or tour_003() or tour_propre():
 		e.ambient_light_color=Color("abb9d1").lerp(Color(plan.lueur),.17)
 		e.ambient_light_energy=.239
 		e.fog_light_color=Color("505882").lerp(Color(plan.pierre),.322)
-		e.fog_density=.008 if niveau==20 else .011
+		e.fog_density=.008 if niveau==nombre_niveaux() else .011
 		e.fog_light_energy=.236
 	e.fog_sky_affect=0.
 	e.glow_enabled=true
@@ -568,7 +597,7 @@ func _motifs() -> void:
 		for poses:Array in lots.values():
 			var mm:=MultiMesh.new()
 			mm.transform_format=MultiMesh.TRANSFORM_3D
-			if tour_004(): mm.mesh=banques.granit_parures[nom]
+			if tour_propre(): mm.mesh=banques[TOURS[entree].serie+"_parures"][nom]
 			else: mm.mesh=banques.motifs[nom] if banques.motifs.has(nom) else banques.parures[nom]
 			mm.instance_count=poses.size()
 			for i in poses.size(): mm.set_instance_transform(i,poses[i])
@@ -942,26 +971,27 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		interieurs.entrer(self,id)
 		return
 	var sombre:=id==Zumfut.PARVIS
-	var granit:=id==Rovia.PARVIS
-	var autre:=id==Urbus.PARVIS or sombre or granit
+	var specifique:=TOURS.has(id)
+	var autre:=id==Urbus.PARVIS or sombre or specifique
+	var parures:String=TOURS[id].serie+"_parures" if specifique else "parures"
 	var a:Array=SEUILS[42 if autre else id]
 	var nom:String=a[0]
 	var cle:=nom.to_lower()
 	var d:Dictionary
 	dossier="res://art/passages/"
-	if not granit: _charger("motifs",true)
+	if not specifique: _charger("motifs",true)
 	if autre:
-		var nom_plan:="granit" if granit else ("sombre" if sombre else "labyrinthe")
+		var nom_plan:String=TOURS[id].serie if specifique else ("sombre" if sombre else "labyrinthe")
 		var format_plan:="aincrad."+nom_plan+"/1"
 		if registre.get("format","")!=format_plan: registre=monde._json(nom_plan)
 		if registre.get("format","")==format_plan:
 			d=registre.niveaux.get(str(n),{})
-		cle=("granit%02d" if granit else ("sombre%02d" if sombre else "lab%02d"))%n
-		if not granit:
+		cle=(nom_plan if specifique or sombre else "lab")+"%02d"%n
+		if not specifique:
 			dossier="res://art/ascension/"
 			_charger("parures",true)
 		dossier="res://art/"+nom_plan+"/"
-		if granit: _charger("granit_parures",true)
+		if specifique: _charger(parures,true)
 	elif n>1:
 		if registre.get("format","")!="aincrad.ascension/1": registre=monde._json("ascension")
 		if registre.get("format","")=="aincrad.ascension/1":
@@ -973,10 +1003,10 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 		var index:Dictionary=monde._json("passages")
 		if index.get("format","")=="aincrad.passages/1": d=index.lieux[nom]
 	_charger(cle,true)
-	var equipe:=banques.has("granit_parures") if granit else banques.has("motifs") and (not (n>1 or autre) or banques.has("parures"))
+	var equipe:=banques.has(parures) if specifique else banques.has("motifs") and (not (n>1 or autre) or banques.has("parures"))
 	if not banques.has(cle) or not equipe or d.is_empty():
 		liberer()
-		if granit: vers_rovia(Rovia.PARVIS)
+		if specifique: _vers_parvis(id)
 		elif sombre: vers_zumfut(Zumfut.PARVIS)
 		elif autre: vers_urbus(Urbus.PARVIS)
 		else: joueur.repartir(42 if n>1 else id)
@@ -1075,7 +1105,7 @@ func liberer(en_chaine:=false) -> void:
 	plan={}
 	if en_chaine and site=="Tour":
 		for k:String in banques.keys():
-			if k not in ["motifs","parures","granit_parures"]: banques.erase(k)
+			if k not in ["motifs","parures"] and not k.ends_with("_parures"): banques.erase(k)
 	else: banques.clear()
 	site=""
 	entree=-1

@@ -56,7 +56,8 @@ func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte
 	await _attendre(17)
 	_ok(passages.get(propriete)!=null and _memoire_001(),"arrivee")
 	if passages.get(propriete):
-		if "--trajets" in c.args: await _parcours_banc(site,propriete)
+		if "--tour" in c.args: await _tour_plateau(secteur)
+		elif "--trajets" in c.args: await _parcours_banc(site,propriete)
 		else: await _destinations_banc(ids,site,propriete,rang,secteur,cle_halte)
 	var ancien:Node3D=passages.salle
 	controle._touche(KEY_R)
@@ -65,6 +66,18 @@ func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte
 	if "--couchant" in c.args: jeu._modifier("soir",lumiere)
 	if "--lointain" in c.args: jeu._modifier("horizon",horizon)
 	joueur.fait.disconnect(_fait)
+
+func _tour_plateau(secteur:Script) -> void:
+	var id:int=secteur.PARVIS
+	var action:int=passages.PORTES.find_key(id)
+	ident=passages.TOURS[id].serie
+	jeu._repere(id)
+	await _attendre(17)
+	_ok(passages.trouver()==action and not passages._indication(action).is_empty(),"parvis")
+	controle._touche(KEY_E)
+	await _attendre_seuil()
+	_ok(passages.tour_propre() and passages.entree==id and passages.niveau==1 and _memoire_001(),"entree")
+	if passages.tour_propre() and passages.entree==id: await _niveaux(1,false,false,secteur)
 
 func _destinations_banc(ids:Array,site:String,propriete:String,rang:int,secteur:Script,cle_halte:String) -> void:
 	var precedent:Node3D=passages.salle

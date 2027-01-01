@@ -4,6 +4,8 @@ extends "res://plateau/secteurs_mailles.gd"
 const SEUIL=701
 const PARVIS=707
 const RAYON=4800.
+const PIED_TOUR=Vector3(3342.09287,13.,2706.71029)
+const AXE_TOUR=Vector3(.7939257,0.,.6080147)
 const PORTE=Vector3(3150.,7.04,-3500.)
 const SORTIE=Vector3(-.89442719,0.,.44721360)
 const CARTE=preload("res://interface/carte_stachion.gd")
@@ -30,6 +32,9 @@ static func direction(d:Dictionary,id:int) -> float:
 	return atan2(t[0]-t[3],t[2]-t[4])
 
 func proche(p:Vector3) -> int:
+	var pied:=PIED_TOUR-p
+	if absf(pied.y)<.46 and absf(pied.dot(AXE_TOUR.cross(Vector3.UP)))<1.6 and pied.dot(AXE_TOUR)>-.31 and pied.dot(AXE_TOUR)<2.55:
+		return PARVIS
 	var q:=p-PORTE
 	var d:=q.dot(SORTIE)
 	if absf(q.y)<.46 and absf(q.dot(SORTIE.cross(Vector3.UP)))<1.7 and d>.41 and d<2.1:
