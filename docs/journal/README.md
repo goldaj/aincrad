@@ -916,6 +916,10 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant.** Le [contrôle de convergence des rives](../../outils/plateau/controle_rives.py) accepte un relevé distinct du code. Il réutilise la caméra et les intersections avec le modèle exporté. Il reste dans l’atelier du 001 et ne change ni l’interface ni le point de départ du jeu.
 
+**Assistant · 1er janvier 2027, suite du 001.** Le Palais et les douves sont sur la branche en `753ed0456`. La [reprise des dix bâtiments d’Horunka](../horunka/interieurs.md#finitions-des-dix-maisons--1er-janvier-2027) traite la lumière, les matériaux et les ouvrages d’artisans. Les essais distinguent la lecture en jeu de la vérification des volumes et du parcours. Le calcul du soleil, sa lecture différée et les points de vue utilisent les mêmes profils que la fabrication. L’atelier du 001 reste séparé des maisons ordinaires confiées à Éclair.
+
+**Coordination technique.** Pour la suite du lot 8, `ascension_blender.py` donne les montants et les inscriptions de la tour du 001 à une classe spécialisée. Le rendu des classes héritées reste à l’identique. Les portes et les feux de la nef se limiteront à la grande salle du niveau 20 du 001 dans `passages.gdshader`. Le script de vérification des passages et les fiches des cadrages restent dans l’atelier. L’intégration générale reste à la charge de la coordination.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

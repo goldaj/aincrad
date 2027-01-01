@@ -1,6 +1,7 @@
 extends RefCounted
 ## Remplacement local des dix coques du hameau. Les maillages ouverts gardent
 ## le pivot du GLB d'origine, les ferrures tournent autour des gonds de la rue.
+const Lumiere := preload("res://rendu/lumiere_logis.gd")
 const Foyer := preload("res://rendu/foyer.gd")
 const COUCHE_PIECES := 1 << 8
 const AVANCE := 51.
@@ -11,6 +12,8 @@ var monde: Node3D
 var fiches := {}
 var actifs := {}
 var charge:=false
+var preparation: Lumiere
+var rendu := DisplayServer.get_name() != "headless"
 var vitrage := ShaderMaterial.new()
 var contacts := ShaderMaterial.new()
 
@@ -66,6 +69,10 @@ func _ajouter(id:String, d:Dictionary, physique:bool) -> void:
 	piece.name="Visite_"+id
 	piece.transform=d.pose
 	var a:={"noeud":piece,"physique":physique,"battants":[],"ouverture":0.,"ouvrir":false}
+	if rendu:
+		var jour: Lumiere = d.lumiere
+		a.surface = jour.matiere(monde.enduit)
+		d.erase("lumiere")
 	var parois:=StaticBody3D.new()
 	var planchers:=StaticBody3D.new()
 	parois.collision_layer=2
@@ -81,7 +88,7 @@ func _ajouter(id:String, d:Dictionary, physique:bool) -> void:
 	for o:MeshInstance3D in piece.find_children("*","MeshInstance3D",true,false):
 		var nom:=str(o.name).get_slice("_",0)
 		o.lod_bias=2.2
-		o.material_override=monde.enduit
+		o.material_override=a.surface if rendu and nom in ["Pieces","Meubles","Ornements"] else monde.enduit
 		if nom=="Verre":
 			o.material_override=vitrage
 			o.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -130,7 +137,11 @@ func _retirer(id:String) -> void:
 func terminer_lectures() -> void:
 	# Chaque requête asynchrone doit être consommée, même si la visite
 	# se termine avant la prochaine mise à jour des maisons.
+	if preparation != null:
+		preparation.attendre()
+		preparation=null
 	for d:Dictionary in fiches.values():
+		d.erase("lumiere")
 		if d.attente:
 			ResourceLoader.load_threaded_get(d.chemin)
 			d.attente=false
@@ -143,6 +154,9 @@ func suspendre() -> void:
 
 func suivre(oeil:Vector3, pied:Vector3) -> void:
 	# La caméra libre peut s'approcher sans transférer les appuis du marcheur.
+	if preparation != null and preparation.pret():
+		preparation.attendre()
+		preparation=null
 	if actifs.is_empty() and not charge and minf(oeil.length_squared(),pied.length_squared())>160.*160.:
 		return
 	var present:bool=monde.hameau.jardins_actifs()
@@ -164,9 +178,19 @@ func suivre(oeil:Vector3, pied:Vector3) -> void:
 				d.modele=load(d.chemin)
 			else:
 				d.attente=ResourceLoader.load_threaded_request(d.chemin)==OK
+		if distance>SORTIE+10.:
+			d.erase("lumiere")
+		if rendu and distance<=SORTIE+5. and not actifs.has(id) and not d.has("lumiere"):
+			if distance<ENTREE:
+				d.lumiere=Lumiere.new(id,false)
+			elif preparation == null:
+				preparation=Lumiere.new(id,true)
+				d.lumiere=preparation
+		if rendu and actifs.has(id) and actifs[id].surface != monde.enduit:
+			Lumiere.regler(actifs[id].surface,monde.enduit)
 		if distance<ENTREE and not actifs.has(id) and d.get("modele"):
 			_ajouter(id,d,physique)
-		charge=charge or d.attente or d.has("modele")
+		charge=charge or d.attente or d.has("modele") or d.has("lumiere")
 
 func portes(pied:Vector3, dt:float) -> void:
 	for id:String in actifs:

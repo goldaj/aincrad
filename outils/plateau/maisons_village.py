@@ -24,8 +24,10 @@ from maillage import (
     PATE,
     TOILE,
     CHAUME,
+    rotation,
     melange,
 )
+from ornements_logis import tapis as tisser
 from maisons import CHENE, NOYER, LIN, OR
 from mobilier_logis import Poste, NOIR, MIEL, CLAIR, VERT, INDIGO, ROUGE, VERNIS
 
@@ -93,9 +95,7 @@ class Artisan(Poste):
                 (0.18, 0.28),
             ],
         ][modele]
-        self.tour(
-            (x, h, z), [(a * t, b * t) for a, b in points], ton, TERRE if ton == "c77f58" else ÉMAIL, 24
-        )
+        self.tour((x, h, z), [(a * t, b * t) for a, b in points], ton, TERRE if ton == "c77f58" else ÉMAIL, 24)
         if ton == "c77f58":
             return
         for index in (2, 4, 5 if modele == 2 else 6):
@@ -218,29 +218,7 @@ class Artisan(Poste):
             self.m.fut(p - 0.085 * Y, p - 0.051 * Y, 0.059, 0.054, ROUGE if ble else CLAIR, GRAVURE)
 
     def chemin(self, w, d, ton):
-        # Tapis à franges. Le motif suit le sens de la navette.
-        self.bois((0, 0.011, 0), (w, 0.018, d), ton, ÉTOFFE)
-        for s in (-1, 1):
-            for t, c in [(0.048, CLAIR), (0.109, NOIR), (0.151, MIEL)]:
-                self.bois((0, 0.021, s * (d / 2 - t)), (w - 0.032, 0.003, 0.021), c, ÉTOFFE)
-                self.bois((s * (w / 2 - t), 0.021, 0), (0.021, 0.003, d - 0.032), c, ÉTOFFE)
-            for i in range(int(w / 0.052)):
-                x = (i - (int(w / 0.052) - 1) / 2) * 0.052
-                self.bois(
-                    (x, 0.01, s * (d / 2 + 0.033)), (0.036, 0.011, 0.089), LIN if i % 2 else CLAIR, ÉTOFFE
-                )
-            for i in range(int(d / 0.448)):
-                z = (i - (int(d / 0.448) - 1) / 2) * 0.448
-                x = s * (w / 2 - 0.269)
-                for t in (-1, 1):
-                    self.m.poutre(
-                        self.p(x - 0.054 * s, 0.022, z),
-                        self.p(x + 0.063 * s, 0.022, z + t * 0.127),
-                        0.004,
-                        CLAIR,
-                        ÉTOFFE,
-                        0.038,
-                    )
+        tisser(self, w, d, ton, passage=True)
 
     def tarte(self, x, h, z, r):
         p = self.p(x, h, z)
@@ -661,9 +639,7 @@ class Artisan(Poste):
             )
         self.m.poutre(self.p(0, 0.617, 0.695), self.p(0, 0.428, 1.148), 0.038, NOYER, BOIS, 0.147)
         self.appui((0, 0.209, 1.135), (0.623, 0.418, 0.65))
-        self.tour(
-            (0, 0, 1.141), [(0, 0.242), (0.368, 0.327), (0.368, 0.285), (0.158, 0.236)], CHENE, BOIS, 16
-        )
+        self.tour((0, 0, 1.141), [(0, 0.242), (0.368, 0.327), (0.368, 0.285), (0.158, 0.236)], CHENE, BOIS, 16)
         p = self.p(0, 0.163, 1.141)
         self.m.fut(p, p + 0.013 * Y, 0.234, 0.241, "d39433", ÉMAIL, 24)
         for h in (0.06, 0.278):
@@ -776,9 +752,7 @@ class Artisan(Poste):
             x = (i - 1) * w * 0.319
             self.bois((x, 1.639, 0.017), (0.469, 0.665, 0.039), NOYER, GRAVURE, 2, 0.014)
             self.bois((x, 1.639, 0.046), (0.421, 0.611, 0.032), "efd4a4", ÉTOFFE)
-            self.m.fut(
-                self.p(x, 1.43, 0.067), self.p(x + 0.044, 1.802, 0.067), 0.006, 0.004, "5a5d42", GRAVURE
-            )
+            self.m.fut(self.p(x, 1.43, 0.067), self.p(x + 0.044, 1.802, 0.067), 0.006, 0.004, "5a5d42", GRAVURE)
             for j in range(7):
                 s = 1 if j % 2 == 0 else -1
                 q = self.p(x + 0.006 * j, 1.461 + j * 0.048, 0.072)
@@ -1067,7 +1041,42 @@ def armurerie(l):
     Artisan(l, 4.214, 3.327, angle=pi).ratelier((INDIGO, NOIR, "4e9e9a", NOIR))
     Artisan(l, -0.373, -0.179).chemin(2.728, 7.127, "304b67")
     Artisan(l, -4.181, -1.481).tapis(3.65, 2.139, "934d31")
-    Artisan(l, -0.391, -2.564).suspension(2.348, 3.757)
+    # Les deux appliques latérales laissent l'axe du soleil dégagé depuis le seuil.
+    for x in (-4.414, 3.695):
+        Artisan(l, x, -2.524).suspension(2.558, 3.757)
+
+
+def botte_ouverte(m, p, a, rng):
+    """Les extrémités coupées et mèches de rive rompent l'arête des ballots."""
+    from random import Random
+
+    bottes(m, p, a, rng)
+    foin = Random(round(4513 * p.x + 82 * p.y - 337 * p.z))
+    u, _, v = rotation(a)
+    for s in (-1, 1):
+        for i in range(72):
+            q = p + u * s * 0.484 + v * foin.uniform(-0.241, 0.241) + Y * foin.uniform(0.048, 0.537)
+            direction = (
+                u * s * foin.uniform(0.06, 0.129)
+                + v * foin.uniform(-0.069, 0.069)
+                + Y * foin.uniform(-0.046, 0.073)
+            )
+            k = q + direction * 0.742
+            brin = v * foin.uniform(0.003, 0.011) + Y * foin.uniform(-0.011, 0.011)
+            ton = foin.choice(FANES)
+            m.face([q - brin, q + brin, k + brin, k - brin], ton, CHAUME)
+            m.face([k - brin, k + brin, q + direction - Y * foin.uniform(0.004, 0.038)], ton, CHAUME)
+        for i in range(52):
+            q = p + v * s * 0.203 + u * foin.uniform(-0.482, 0.452) + Y * 0.546
+            k = q + u * foin.uniform(-0.118, 0.125) + Y * foin.uniform(0.023, 0.056) + v * s * 0.073
+            brin = u * foin.uniform(0.004, 0.009)
+            ton = foin.choice(FANES)
+            m.face([q - brin, q + brin, k + brin, k - brin], ton, CHAUME)
+            m.face(
+                [k - brin, k + brin, k + v * s * foin.uniform(0.014, 0.079) - Y * foin.uniform(0.019, 0.129)],
+                ton,
+                CHAUME,
+            )
 
 
 def etable(l):
@@ -1089,10 +1098,10 @@ def etable(l):
         for i in range(4 - j):
             x = -8.337 + 1.089 * i + j * 0.51
             z = 2.877 + 0.047 * l.rng.random()
-            bottes(m.m, m.p(x, j * 0.568, z), 0.053 * l.rng.uniform(-1, 1), l.rng)
+            botte_ouverte(m.m, m.p(x, j * 0.568, z), 0.053 * l.rng.uniform(-1, 1), l.rng)
     m.appui((-6.703, 0.834, 2.921), (4.272, 1.669, 0.642))
     for x, z in [(-7.627, 2.151), (-5.614, 2.167), (6.596, -2.877), (7.671, -2.943), (8.768, -2.864)]:
-        bottes(m.m, m.p(x, 0, z), 0.065 * l.rng.uniform(-1, 1), l.rng)
+        botte_ouverte(m.m, m.p(x, 0, z), 0.065 * l.rng.uniform(-1, 1), l.rng)
         m.appui((x, 0.282, z), (1.044, 0.564, 0.573))
     for x, z in ((-3.312, 3.396), (5.122, 3.415)):
         roue(m.m, m.p(x, 0.831, z), m.v, m.u, 0.811, 0.136, l.rng)
@@ -1121,7 +1130,7 @@ def etable(l):
             0.014,
         )
     for x in (-7.764, 0, 4.093):
-        Artisan(l, x, -1.274).suspension(2.508, 3.151)
+        Artisan(l, x, -0.643 if x > 0 else -1.274).suspension(2.508, 3.151)
 
 
 def potier(l):

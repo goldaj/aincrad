@@ -24,6 +24,8 @@ from maillage import (
     rotation,
     melange,
 )
+from marqueteries_logis import paysage
+from ornements_logis import GAMMES, tapis as tisser, lustre
 from maisons import CHENE, NOYER, LIN, OR
 
 NOIR = "39282d"
@@ -79,37 +81,7 @@ class Poste:
             self.m.fut(self.p(x, y, z), self.p(x, y + 0.048, z), r * 1.39, r * 1.22, MIEL, GRAVURE, 8)
 
     def tapis(self, w, d, teinte):
-        # Liserés, frise de losanges et rosace centrale au-dessus des lames.
-        self.bois((0, 0.009, 0), (w, 0.016, d), teinte, ÉTOFFE)
-        for s in (-1, 1):
-            for marge, ep, c in ((0.046, 0.02, CLAIR), (0.122, 0.065, NOYER), (0.225, 0.02, CLAIR)):
-                self.bois((0, 0.017, s * (d / 2 - marge)), (w - 2 * marge, 0.004, ep), c, ÉTOFFE)
-                self.bois((s * (w / 2 - marge), 0.017, 0), (ep, 0.004, d - 2 * marge + ep), c, ÉTOFFE)
-            for i in range(round(w / 0.079)):
-                self.bois(
-                    (-w / 2 + 0.034 + i * 0.079, 0.008, s * (d / 2 + 0.021)),
-                    (0.026, 0.012, 0.072),
-                    CLAIR,
-                    ÉTOFFE,
-                )
-            for i in range(1, int(w / 0.293)):
-                q = self.p(-w / 2 + i * w / int(w / 0.293), 0.022, s * (d / 2 - 0.122))
-                self.m.bloc(q, (0.086, 0.004, 0.086), CLAIR, ÉTOFFE, rotation(pi / 4 + self.angle))
-        r = min(w, d) * 0.327
-        for i in range(8):
-            a = i * tau / 8 + self.angle
-            milieu = self.p(0, 0.021 + i * 0.0003, 0)
-            u, _, v = rotation(a)
-            for couleur, f, y in ((CLAIR, 1.0, 0.0), (teinte, 0.74, 0.004)):
-                p = milieu + y * Y + u * r * 0.53
-                points = (
-                    p - u * r * 0.43 * f,
-                    p + v * r * 0.156 * f,
-                    p + u * r * 0.43 * f,
-                    p - v * r * 0.156 * f,
-                )
-                self.m.face(points, couleur, ÉTOFFE)
-        self.m.fut(self.p(0, 0.018, 0), self.p(0, 0.028, 0), 0.118, 0.118, CLAIR, ÉTOFFE, 8)
+        tisser(self, w, d, teinte)
 
     def siege(self, x, z, largeur, ton, dossier=True):
         self.appui((x, 0.267, z), (largeur, 0.534, 0.456))
@@ -247,19 +219,7 @@ class Poste:
         self.m.boule(p + Y * (hauteur + 0.038), (0.023, 0.047, 0.023), "ffd777", LAMPE, 8, 4)
 
     def suspension(self, hauteur, plafond):
-        p = self.p(0, hauteur, 0)
-        self.m.fut(p, self.p(0, plafond, 0), 0.013, 0.018, NOIR, FER, 6)
-        for h in (-0.153, 0.143):
-            self.m.fut(p + Y * h, p + Y * (h + 0.03), 0.167, 0.154, NOYER, FER, 8)
-        self.m.fut(p + Y * 0.173, p + Y * 0.272, 0.152, 0.031, OR, CUIVRE, 8)
-        self.m.fut(p - Y * 0.146, p + Y * 0.144, 0.113, 0.128, "ffe0a2", LAMPE, 8)
-        for s in (-1, 1):
-            for t in (-1, 1):
-                q = p + 0.095 * (self.u * s + self.v * t)
-                self.m.fut(q - 0.146 * Y, q + 0.15 * Y, 0.012, 0.012, OR, LAITON, 6)
-        # Placer la source dans le verre. Un point juste sous le culot
-        # brûlait le laiton et les objets situés à hauteur d'œil.
-        self.l.lumiere(p, "ffdaaa", 4.93, 0.934)
+        lustre(self, hauteur, plafond)
 
     def livre(self, x, h, z, ton, ouvert=False, taille=1.0, guide=False, herbier=False):
         p = self.p(x, h, z)
@@ -281,10 +241,7 @@ class Poste:
                 for j in range(11):
                     long = self.r.uniform(0.126, 0.217) * taille
                     self.m.bloc(
-                        q
-                        + Y * 0.072
-                        + self.v * taille * (0.024 * j - 0.096)
-                        - u * (0.123 * taille - long / 2),
+                        q + Y * 0.072 + self.v * taille * (0.024 * j - 0.096) - u * (0.123 * taille - long / 2),
                         (long, 0.004, 0.007),
                         NOYER,
                         axes=axes,
@@ -370,9 +327,7 @@ class Poste:
             for i in range(8):
                 a = i * tau / 8
                 u, v = self.u * cos(a) + Y * sin(a), Y * cos(a) - self.u * sin(a)
-                self.m.face(
-                    [q - v * 0.036, q + u * (0.177 if i % 2 == 0 else 0.121), q + v * 0.036], OR, LAITON
-                )
+                self.m.face([q - v * 0.036, q + u * (0.177 if i % 2 == 0 else 0.121), q + v * 0.036], OR, LAITON)
 
     def bibliotheque(self, w, style):
         self.appui((0, 1.036, 0), (w, 2.073, 0.506))
@@ -397,9 +352,7 @@ class Poste:
                             0,
                             0.03,
                         )
-                        self.bois(
-                            (x + 0.063, h + 0.038 + k * 0.076, 0.206), (0.059, 0.073, 0.008), LIN, ÉTOFFE
-                        )
+                        self.bois((x + 0.063, h + 0.038 + k * 0.076, 0.206), (0.059, 0.073, 0.008), LIN, ÉTOFFE)
             elif style == "livres" or (style == "reserve" and j == 3):
                 x = -w / 2 + 0.145
                 while x < w / 2 - 0.17:
@@ -414,9 +367,7 @@ class Poste:
                     if self.r.random() < 0.095:
                         continue
                     u = (w - 0.207) * ((i + 0.5) / n - 0.5)
-                    couleur = (
-                        VERNIS[(j + i // 3) % len(VERNIS)] if style == "fioles" else self.r.choice(VERNIS)
-                    )
+                    couleur = VERNIS[(j + i // 3) % len(VERNIS)] if style == "fioles" else self.r.choice(VERNIS)
                     # Donner du rythme aux travées. Faïence empilée, timbales ou
                     # bouteilles de deux tailles avec une étiquette en parchemin.
                     if style == "vaisselle" and (j + i) % 3 != 0:
@@ -514,9 +465,7 @@ class Poste:
                 u = self.u * (0.039 if i else -0.039)
                 v = p + u * (1.0 + 0.31 * sin(j * 1.7)) - Y * (0.207 + 0.027 * cos(j * 1.7))
                 w = q + u * (1.0 + 0.31 * sin((j + 1) * 1.7)) - Y * (0.207 + 0.027 * cos((j + 1) * 1.7))
-                self.m.face(
-                    [p, q, w, v] if i else [q, p, v, w], ton if j not in (2, 4, 16) else CLAIR, ÉTOFFE
-                )
+                self.m.face([p, q, w, v] if i else [q, p, v, w], ton if j not in (2, 4, 16) else CLAIR, ÉTOFFE)
                 self.m.poutre(v, w, 0.015, MIEL, ÉTOFFE)
         self.bois((0, 0.749, 0.371), (largeur, 0.097, 0.192), "ffe8c9", ÉTOFFE, 0, 0.043)
         self.bois((0, 0.788, 0.341), (largeur - 0.069, 0.026, 0.032), ton, ÉTOFFE, 0, 0.011)
@@ -555,15 +504,109 @@ class Poste:
         self.bois((0, 0.51, 0.353), (0.178, 0.229, 0.052), OR, LAITON, 2)
         self.m.boule(self.p(0, 0.533, 0.382), (0.029,) * 3, NOIR, FER)
 
+    def pare_feu(self, largeur):
+        """Le support des fers tient sur la saillie de la sole, derrière son nez."""
+        _, ton, filet, metal, fleur = GAMMES[self.l.id]
+        # Le linteau porte une clef en faïence. Le nombre de pointes suit
+        # la découpe des luminaires, jusque dans la pièce haute.
+        for etage in (False, True):
+            y = self.l.etage - self.h + 1.578 if etage else 1.443
+            r = 0.172 if etage else 0.114
+            p = self.p(0, y, 0.469 if etage else 0.483)
+            self.m.fut(p - self.v * 0.043, p + self.v * 0.083, r * 1.178, r * 1.046, NOYER, GRAVURE, n=8)
+            self.m.fut(p + self.v * 0.079, p + self.v * 0.094, r, r * 0.926, ton, ÉMAIL, n=4 * fleur)
+            q = p + self.v * 0.099
+            for i in range(fleur):
+                a = tau * i / fleur
+                u = Y * cos(a) + self.u * sin(a)
+                v = self.u * cos(a) - Y * sin(a)
+                self.m.face(
+                    [
+                        q + u * r * 0.127,
+                        q + u * r * 0.49 + v * r * 0.167,
+                        q + u * r * 0.874,
+                        q + u * r * 0.49 - v * r * 0.167,
+                    ],
+                    filet,
+                    ÉMAIL,
+                )
+            self.m.fut(q - self.v * 0.01, q + self.v * 0.012, r * 0.166, r * 0.124, metal, LAITON, n=9)
+            if etage:
+                for s in (-1, 1):
+                    for j in (0, 1):
+                        a = p + Y * (0.075 - j * 0.15) + self.u * s * 0.082
+                        b = p + self.u * s * 0.357
+                        self.m.poutre(a, b, 0.023, metal, CUIVRE)
+                    self.m.boule(b, (0.029,) * 3, filet, LAITON)
+        for t in (-1, 1):
+            self.bois((0, 1.628 + t * 0.043, 0.596), (largeur + 0.136, 0.009, 0.008), filet, LAITON)
+            x = t * (largeur / 2 - 0.173)
+            self.bois((x, 1.269, 0.487), (0.403, 0.07, 0.094), NOYER, GRAVURE, 0, 0.011)
+            self.bois((x, 1.271, 0.536), (0.365, 0.012, 0.01), metal, CUIVRE)
+        # Pelle, tisonnier à bec et pince. Les trois anneaux prennent
+        # réellement appui sur des chevilles fixées au montant.
+        x = largeur / 2 - 0.172
+        for j in range(3):
+            y = 1.137 - 0.108 * (j % 2)
+            a = self.p(x + 0.099 * (j - 1), y, 0.563)
+            self.m.fut(a - self.v * 0.097, a + self.v * 0.027, 0.008, 0.016, metal, LAITON, n=7)
+            cercle = [
+                a - Y * 0.025 + 0.036 * (Y * cos(tau * i / 12) + self.u * sin(tau * i / 12)) for i in range(13)
+            ]
+            self.m.courbe(cercle, 0.008, NOIR, FER, n=6, cap=False)
+            d = a - Y * 0.063
+            self.m.fut(d, d - Y * 0.117, 0.019, 0.016, MIEL, BOIS, n=9)
+            self.m.fut(d - Y * 0.109, d - Y * 0.132, 0.021, 0.019, metal, LAITON, n=8)
+            b = d - Y * (0.525 + 0.048 * (j == 2))
+            self.m.fut(d - Y * 0.122, b if j != 2 else d - Y * 0.164, 0.01, 0.008, "57484a", FER, n=7)
+            if j == 0:
+                self.m.face(
+                    [
+                        b - self.u * 0.032,
+                        b + self.u * 0.032,
+                        b + self.u * 0.044 - Y * 0.133 + self.v * 0.046,
+                        b - self.u * 0.044 - Y * 0.133 + self.v * 0.046,
+                    ],
+                    "74615c",
+                    FER,
+                )
+                for s in (-1, 1):
+                    self.m.poutre(
+                        b + self.u * 0.034 * s,
+                        b + self.u * 0.044 * s - Y * 0.136 + self.v * 0.046,
+                        0.012,
+                        NOIR,
+                        FER,
+                    )
+            elif j == 1:
+                self.m.courbe(
+                    [b, b - Y * 0.072, b - Y * 0.097 + self.v * 0.056], (0.009, 0.01, 0.004), NOIR, FER
+                )
+            else:
+                for s in (-1, 1):
+                    self.m.courbe(
+                        [d - Y * 0.151, b + self.u * s * 0.031, b - Y * 0.084 + self.u * s * 0.013],
+                        0.009,
+                        "514042",
+                        FER,
+                        n=6,
+                    )
+
     def foyer(self):
         h = self.l.etage - self.h
         largeur = 2.203 if self.l.id == "auberge-h" else 1.674
+        grès = {
+            "restaurant": ("c99270", "c47755", "e5b282"),
+            "logement": ("bdb19a", "ded0a7", "c6ab8e"),
+            "auberge-h": ("bc957a", "cda586", "dcbda0"),
+            "maison-est": ("b79186", "a4726e", "c39d99"),
+        }[self.l.id]
         self.appui((0, h / 2, 0), (largeur + 0.14, h, 1.116))
         self.appui((0, 0.187, 0.654), (largeur + 0.208, 0.374, 0.268))
         self.bois((0, 0.131, 0.072), (largeur + 0.186, 0.258, 1.239), "c69575", BLOC, 0, 0.049)
         self.bois((0, 0.767, -0.307), (largeur, 1.292, 0.369), NOIR, BLOC)
         for s in (-1, 1):
-            self.bois((s * (largeur / 2 - 0.175), 0.775, 0.0), (0.328, 1.154, 0.976), "96674e", BLOC)
+            self.bois((s * (largeur / 2 - 0.175), 0.775, 0.0), (0.343, 1.107, 0.984), "ab907d", GRÈS)
             self.m.fut(
                 self.p(s * 0.418, 0.241, 0.491), self.p(s * 0.418, 0.551, 0.491), 0.029, 0.024, NOIR, FER, 8
             )
@@ -576,11 +619,11 @@ class Poste:
             for i in range(5):
                 self.bois(
                     (t * (largeur / 2 - 0.173), 0.359 + i * 0.221, 0),
-                    (0.353, 0.213, 0.993),
-                    self.r.choice(["c5987a", "cda586", "dcbda0"]),
+                    (0.353, 0.216, 0.997),
+                    self.r.choice(grès),
                     GRÈS,
                     2,
-                    0.029,
+                    0.014,
                 )
             for x in (0.25, 0.66):
                 self.bois(
@@ -620,6 +663,7 @@ class Poste:
             self.bougie(0.582 + i * 0.261, 1.767, 0.374, 0.248 - i * 0.081)
         self.l.lumiere(self.p(0, 0.431, 1.152), "ff953d", 3.016, 0.78)
         self.conduit()
+        self.pare_feu(largeur)
 
     def conduit(self):
         haut = self.l.e - self.l.etage
@@ -690,9 +734,7 @@ class Poste:
             y = 1.24 + idx // 4 * 0.434
             self.bois((x, y + 0.069, 0.065), (0.144, 0.069, 0.019), CLAIR, BOIS)
             for i in range(idx % 4 + 1):
-                self.bois(
-                    (x - idx % 4 * 0.013 + i * 0.026, y + 0.069, 0.079), (0.01, 0.042, 0.011), NOYER, BOIS
-                )
+                self.bois((x - idx % 4 * 0.013 + i * 0.026, y + 0.069, 0.079), (0.01, 0.042, 0.011), NOYER, BOIS)
             p = self.p(x, y, 0.112)
             self.m.fut(p - self.v * 0.079, p + self.v * 0.029, 0.015, 0.027, MIEL, LAITON, 8)
             if idx in [1, 6]:
@@ -754,53 +796,7 @@ class Poste:
         )
 
     def fresque(self, largeur, base, saison=0):
-        # Tissage original. Les trois plans de collines sont composés en bandes
-        # continues, légèrement décalées en profondeur par rapport au fond.
-        h = largeur * 0.536
-        self.bois((0, base, 0), (largeur + 0.163, h + 0.157, 0.081), NOYER, GRAVURE, 2)
-        self.bois((0, base, 0.048), (largeur + 0.036, h + 0.036, 0.025), OR, LAITON)
-        ciel, lointain, coteau, bosquet = [
-            ("e9af71", "9f6670", "426977", "255761"),
-            ("c6d6c3", "73839e", "3e7796", "284a6c"),
-            ("4b5692", "665681", "475074", "343263"),
-            ("dca06c", "be5645", "b47c3d", "715344"),
-            ("a2cdcb", "78a19e", "5a987a", "456948"),
-        ][saison]
-        self.bois((0, base, 0.069), (largeur, h, 0.021), ciel, ÉTOFFE)
-        signe = -1 if saison % 2 else 1
-        q = self.p(-largeur * 0.208 * signe, base + (0.147 + 0.026 * saison) * h, 0.082)
-        self.m.fut(q, q + self.v * 0.005, 0.181 * h, 0.181 * h, "ffdf99", ÉTOFFE, 20)
-        for k, ton in enumerate((lointain, coteau, bosquet)):
-
-            def sommet(i):
-                t = i / 16
-                y = (
-                    0.194
-                    - k * 0.173
-                    + 0.129 * cos(9.436 * t + k * 2.174 + saison * 0.954)
-                    + 0.061 * sin(i * 1.516 + saison)
-                )
-                return self.p((t - 0.5) * largeur, base + y * h, 0.091 + k * 0.005)
-
-            for i in range(16):
-                p, q = sommet(i), sommet(i + 1)
-                self.m.face(
-                    [
-                        p,
-                        q,
-                        self.p(((i + 1) / 16 - 0.5) * largeur, base - h * 0.5, 0.091 + k * 0.005),
-                        self.p((i / 16 - 0.5) * largeur, base - h * 0.5, 0.091 + k * 0.005),
-                    ],
-                    ton,
-                    ÉTOFFE,
-                )
-        for i in range(6):
-            q = self.p(signe * largeur * (0.122 + i * 0.056), base - h * 0.499, 0.117)
-            d = h * (0.358 + 0.202 * cos(i * 1.292))
-            for j in range(3):
-                x = self.u * d * (0.213 - 0.033 * j)
-                p = q + Y * d * (0.064 + 0.206 * j)
-                self.m.face([p - x, p + x, p + Y * d * 0.518], "213844", ÉTOFFE)
+        paysage(self, largeur, base, saison)
 
     def metier(self):
         self.appui((0, 0.933, 0), (2.468, 1.866, 1.348))
@@ -808,9 +804,7 @@ class Poste:
             for z, h in ((-0.51, 1.936), (0.451, 1.033)):
                 self.bois((s * 1.126, h / 2, z), (0.153, h, 0.139), CHENE, BOIS, 1)
             self.bois((s * 1.126, 0.071, 0), (0.238, 0.142, 1.454), NOYER, BOIS, 2)
-            self.m.poutre(
-                self.p(s * 1.126, 0.798, 0.481), self.p(s * 1.126, 1.628, -0.503), 0.096, MIEL, BOIS
-            )
+            self.m.poutre(self.p(s * 1.126, 0.798, 0.481), self.p(s * 1.126, 1.628, -0.503), 0.096, MIEL, BOIS)
         self.bois((0, 1.854, -0.501), (2.424, 0.096, 0.135), NOYER, BOIS, 0)
         for y, z in ((1.737, -0.455), (0.867, 0.51), (1.31, 0.042)):
             self.m.fut(self.p(-1.288, y, z), self.p(1.288, y, z), 0.072, 0.072, MIEL, GRAVURE, 12)
@@ -921,9 +915,7 @@ def boutique(l):
     comptoir = Poste(l, 3.451, 1.191)
     comptoir.table(2.884, 0.826, 1.066, True)
     for i in range(6):
-        comptoir.pot(
-            0.514 + 0.288 * (i % 3), 1.066, -0.173 + i // 3 * 0.296, 0.317 - i // 3 * 0.087, VERNIS[i]
-        )
+        comptoir.pot(0.514 + 0.288 * (i % 3), 1.066, -0.173 + i // 3 * 0.296, 0.317 - i // 3 * 0.087, VERNIS[i])
     comptoir.livre(-0.334, 1.068, -0.052, ROUGE)
     comptoir.pot(-0.859, 1.066, 0.129, 0.267, ROUGE, "pichet")
     comptoir.bougie(-1.184, 1.066, -0.162)
