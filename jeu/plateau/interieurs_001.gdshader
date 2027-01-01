@@ -39,34 +39,6 @@ float ombre_table(vec3 q, vec3 r, float flou) {
 	return smoothstep(-flou,flou,fin-entree);
 }
 
-vec3 chambre(vec3 q, vec3 r, float mat, float bruit_fin) {
-	vec3 b=vec3(volume.y,0.,0.);
-	float distance_bloc=ecart_boite((q-b).xz,bloc.zx*.5);
-	float rive=min(min(q.x,volume.x-q.x),volume.x*.5-abs(q.z));
-	float entree=1.-smoothstep(-2.2,-.18,regard_local.x-baie.x);
-	vec3 ivoire=vec3(.968,.976,.739);
-	if(mat<.5) {
-		float halo=smoothstep(.02,2.38,rive)*.443+.479;
-		ivoire*=halo*(1.-.72*exp(-abs(distance_bloc)*8.74));
-		float flou=.14+.36*smoothstep(.023,.51,distance_bloc);
-		float noir=ombre_table(q,normalize(r+vec3(bruit_fin-.5,0.,0.)*.019),flou);
-		ivoire*=1.-noir*.639*exp(-5.3*max(.0,distance_bloc));
-		// Ombre de la porte sur la dalle opaline.
-		float t=q.x/max(.0001,-r.x);
-		float u=abs(q.z+t*r.z);
-		float cadre=1.-smoothstep(volume.z*.509,volume.z*.71,u);
-		float vitrage=1.-smoothstep(.0,volume.w*1.03,r.y*t);
-		float ref=step(.0,-r.x)*cadre*vitrage;
-		ivoire=mix(ivoire,vec3(.137,.155,.143),ref*.784);
-		ivoire+=.078*(bruit_fin-.5);
-	} else {
-		ivoire*=.768+.116*smoothstep(.02,3.8,q.y)+.062*smoothstep(0.,2.8,min(q.x,volume.x-q.x));
-		float joue=smoothstep(volume.x*.4,volume.x*.4999,abs(q.z));
-		ivoire=mix(ivoire,vec3(1.028,1.005,.897),.071+.72*joue);
-	}
-	return mix(ivoire,vec3(3.21,3.144,2.965),entree);
-}
-
 vec3 marbre(vec3 point,vec3 n,vec3 r) {
 	// Granulation de serpentinite, fissures ramifiées et deux reflets de jour.
 	vec2 p=point.xz+point.y*vec2(.416,.917);
@@ -84,7 +56,7 @@ vec3 marbre(vec3 point,vec3 n,vec3 r) {
 	fond*=.68+.46*nuage+.372*grain;
 	float ligne=abs(abs(point.z+.173*(point.x-volume.y)+.392*r.z)-.688);
 	float jour=exp(-ligne*17.)+.116*exp(-ligne*4.8);
-	float cote=clamp(.596-(point.x-volume.y)*.86,0.,1.);
+	float cote=clamp(.596+(point.x-volume.y)*.86*clamp(r.x*4.,-1.,1.),0.,1.);
 	fond+=vec3(.119,.176,.151)*(jour+.452)*cote*(.711+grain*.39)*max(n.y,0.);
 	fond*=.38+.62*max(n.y,0.);
 	return fond;
@@ -197,6 +169,11 @@ vec3 galerie(vec3 p,vec3 r,float fibre) {
 	return miroir;
 }
 
+// Même déport latéral que BORNES dans interieur_douves.py.
+vec2 pied_borne(vec3 q) {
+	return vec2(-.452,q.z<.0?-1.134:1.713);
+}
+
 vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,float flammec) {
 	// Diffusion du halo sur le schiste. Le centre du foyer suit la lanterne.
 	float l=length((regard_local-p)*vec3(1.,.72,1.));
@@ -225,7 +202,7 @@ vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,floa
 		float bord=pow(max(0.,1.-abs(face-.493)),4.);
 		e+=violet*vec3(.782,.839,1.)*diffusion*mat*(liseron*(.446+1.429*bord)+.086*face+.029)*frottement;
 	} else if(roche) {
-		vec2 axe=vec2(-.452,sign(q.z)*1.208);
+		vec2 axe=pied_borne(q);
 		vec2 flanc=q.xz-axe;
 		float face=dot(normalize(flanc+vec2(.0001)),vec2(.416,-.91*sign(q.z)));
 		float bande=cos((q.y+.569*flanc.y)*61.5+grain*4.8+4.*mouche);
@@ -272,7 +249,7 @@ vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,floa
 		float joint=clamp(bord*.743+mat*2.7,.015,1.421);
 		vec3 pierre=vec3(.032,.036,.067)*joint*(.48+.678*mouche)*(.38+.55*cote)*(.35+foyer);
 		pierre=mix(pierre,vec3(.162,.159,.164)*joint*exp(q.x*.684),dos);
-		float ombre=length(q.xz-vec2(-.45,sign(q.z)*1.208));
+		float ombre=length(q.xz-pied_borne(q));
 		pierre*=.22+.78*smoothstep(.2,.7,ombre);
 		float tache=(1.-smoothstep(.34,.95,abs(q.z)))*exp(-abs(q.x+.252)*3.9);
 		pierre+=vec3(.634,.591,.456)*tache*halo*(.779+.33*joint);
@@ -283,6 +260,7 @@ vec3 souterrain(vec3 p,vec3 n,vec3 q,vec3 matiere, float grain,float mouche,floa
 	return e;
 }
 
+#include "res://plateau/galerie_douves.gdshaderinc"
 #include "res://plateau/logis_001.gdshaderinc"
 
 uniform sampler2D masque_contact : repeat_disable,filter_linear;
@@ -383,7 +361,7 @@ void fragment() {
 		vec3 q=p-baie;
 		float soleil=1.-smoothstep(-2.2,-.18,regard_local.x-baie.x);
 		if(couche==45.||couche==3.||(couche==.0&&q.x>=-.001&&abs(q.z)<volume.x*.502)) {
-			e=couche==45.?marbre(q,n,reflet):chambre(q,reflet,couche,grain);
+			e=couche==45.?marbre(q,n,reflet):opaline(q,reflet,couche,grain);
 			if(couche==45.) e=mix(e,vec3(3.125,3.09,2.975),soleil);
 			c=vec3(0.);
 			met=.0;
@@ -443,81 +421,15 @@ void fragment() {
 				if(couche==42.) e*=.21;
 				if(crypte) {
 					e+=souterrain(p,n,q,c,grain,veine,masse);
-					if(p.y< -3.2 && p.z< -22. && p.z> -43.16 && couche==20.) {
-						float lustre=1.-smoothstep(.276,4.994,abs(p.x-32.));
-						float usure=.3+.65*smoothstep(.22,.794,veine);
-						e*=.423+.362*lustre;
-						e+=vec3(.042,.046,.069)*lustre*usure*(.34+.576*max(.0,n.y));
-					}
 					c*=couche==29.?.35:.653;
 					if(q.x> -2. && abs(q.z)<3. && q.y<3.) c*=.243;
 				}
 			} else if(q.x> -3.1 && q.y<2.8) {
-				e=vec3(.28,.013,.033)*COLOR.r; c=vec3(.0);
+				e=vec3(.34,.021,.043)*COLOR.r; c=vec3(.0);
 			}
 		}
 	}
-	if(lieu==1 && p.z< -40. && p.x<45.) {
-		float cote=abs(p.x-32.);
-		float distance_vue=length(regard_local-p);
-		float remonte=1.-smoothstep(26.,44.,distance_vue);
-		vec3 chant=vec3(.0099,.0103,.0186);
-		float pied=clamp(smoothstep(-13.,-11.,p.y)+.08,0.,1.);
-		float ruban=smoothstep(.26,.89,abs(n.x))*(1.-smoothstep(5.,9.,cote));
-		if (p.z> -43.16 && couche==28.) e*=.156;
-		if(couche==28.&&p.z< -43.16) e+=vec3(.018,.014,.014)*remonte*(.19+veine)*smoothstep(-13.,-11.,p.y);
-		if(couche==25.) e+=vec3(.019,.024,.044)*pied*ruban*grain*remonte;
-		if(couche==25.&&p.z> -43.16) e*=.653;
-		if(p.z< -43.16 && couche==25.) e*=.43+.72*smoothstep(.15,.923,abs(n.x));
-		e=mix(chant,e,.049+.951*remonte);
-		if(couche==20. && abs(p.y+12.92)<.159 && p.z< -43.16) {
-			float trottoir=smoothstep(5.81,6.,cote)*(1.-smoothstep(6.187,7.3,cote));
-			e+=vec3(.02,.021,.027)*trottoir*remonte;
-			e*=.777+.22*smoothstep(4.,6.,cote);
-		}
-		c*=remonte;
-	}
-	if(lieu==1 && couche==24.) {
-		float pres=smoothstep(.932,6.,length(regard_local-p));
-		e*=.285+.869*pres;
-	}
-	if(lieu==1 && p.z< -95. && p.x>41. && p.x<baie.x) {
-		float recule=length(regard_local-p);
-		float lanterne=.51+.49*veille;
-		if(couche==25.) e+=vec3(.017,.017,.024)*lanterne*abs(n.z)*(.53+veine);
-		if(couche==20. && p.y> -9.1) e*=.25+.25*lanterne;
-		if(couche==20. && p.y< -17.31) {
-			float miroitement=(.53+grain)*exp(-abs(p.z-baie.z)*.665);
-			e+=vec3(.115,.118,.128)*miroitement*smoothstep(3.,21.,baie.x-p.x)*lanterne;
-		}
-		float lointain=smoothstep(12.,34.,recule);
-		e+=vec3(.009,.009,.017)*lointain;
-	}
-	if(lieu==1 && p.z< -43.16 && p.z>= -68. && p.y> -6.) {
-		vec3 initial=e;
-		float coeur=exp(-abs(p.z+56.16)*.512)*smoothstep(-6.,-4.1,p.y)*(.022+.978*(1.-smoothstep(4.,12.8,length(regard_local.xz-p.xz))));
-		float bord=smoothstep(1.7,5.63,abs(p.x-32.));
-		float brume=exp(-abs(p.y+4.35)*1.12)*coeur;
-		float densite=.066+.648*pow(veine,2.);
-		e+=vec3(.081,.051,.316)*brume*(.23+bord)*densite;
-		e+=vec3(.023,.018,.075)*coeur*bord*(.311+masse);
-		if(couche==4.){
-			float inclinaison=abs(abs(p.z+56.06)-abs(p.x-32.));
-			float ogive=exp(-inclinaison*1.438);
-			e+=vec3(.021,.019,.084)*ogive*coeur*(.27+.73*veine);
-			e*=.713+.287*smoothstep(-2.01,-.76,abs(p.x-32.)-1.972);
-			e*=.476+.524*smoothstep(-59.,-54.,p.z);
-			if(p.y< -4.1) e*=mix(1.,.51,smoothstep(4.06,5.63,abs(p.x-32.)));
-			float cintre=abs(p.z+56.06)-abs(p.x-32.);
-			e+=vec3(.013,.008,.057)*smoothstep(.0,.176,cintre)*coeur*(.14+.84*veine);
-			e=mix(initial,e,smoothstep(-67.,-60.2,p.z)*(1.-smoothstep(-52.,-46.1,p.z)));
-
-		}
-	}
-	if(lieu==1 && couche==28. && p.z> -43.16 && p.z< -23. && p.y> -13.1){
-		float tombant=max(0.,p.y+3.4-(p.z+23.)*.47222);
-		e+=vec3(.031,.035,.047)*(.411+.667*veine)*exp(-tombant*1.889);
-	}
+	if(lieu==1) galerie_douves(p,n,UV,grain,veine,masse,c,e);
 	if(lieu>=2) logis(couche,p,uv,UV,a,v,veine,grain,masse,c,n,e,met,rug);
 	if(couches_contact>0){
 		float assise=facteur_contact(p);

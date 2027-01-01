@@ -908,6 +908,14 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant · 31 décembre 2026.** La reconstruction du bâti du 001 a révélé des attaches de tenture et des fonds de céramiques superposés. Les sources et les banques concernées ont été corrigées. Les 608 modèles extérieurs passent la relecture. Le circuit PC commun passe les 202 contrôles. Le dépistage étendu aux 26 intérieurs signale séparément des faces sans aire ou en double. La reprise d’Horunka inclura ce contrôle de fabrication.
 
+**Coordination · 1er janvier 2027.** La reprise du 001 se fait sur `decors/001-interieurs` en copie distincte. L’intégration générale et la distribution restent au chantier commun. Éclair garde la réservation, la fabrication et les essais des maisons ordinaires. Ce lot poursuit les lieux particuliers, Horunka et les liaisons du 001 en priorité basse. Les rendus passent par le bureau isolé, son coupé et créneau graphique commun. L’instruction du propriétaire de continuer en autonomie a été relayée. Les messages intermédiaires de la période d’interruption ne sont pas tous disponibles.
+
+**Assistant · 1er janvier 2027.** Après la reprise des correctifs de fabrication dans `fc75dc20`, la copie a rejoint `d76269d0` depuis `28aca271`. Relecture des 26 intérieurs du registre propre au 001 hors maisons ordinaires et des nouveaux plans du fonds fourni. Le générateur des escaliers et voûtes, les modèles du hall et du souterrain et les cadrages des douves relèvent du 001. Dans la matière commune des intérieurs, le traitement des galeries reste conditionné à l’ambiance des douves. Les [contrôles du palais](../plateau/essais.md#relecture-du-palais-et-des-douves--1er-janvier-2027) distinguent l’état des maillages de l’avis sur les images.
+
+**Propriétaire, consigne relayée le 1er janvier à 08 h 52 UTC.** Pour diminuer l’effort par lieu, reprendre les outils existants et séparer les paramètres des lieux de la méthode lorsque le besoin est réel. Relier chaque amélioration à un essai court et à sa commande dans les fiches habituelles. Conserver le niveau de finition du 001. Signaler les adaptations communes à l’intégration avant des modifications concurrentes.
+
+**Assistant.** Le [contrôle de convergence des rives](../../outils/plateau/controle_rives.py) accepte un relevé distinct du code. Il réutilise la caméra et les intersections avec le modèle exporté. Il reste dans l’atelier du 001 et ne change ni l’interface ni le point de départ du jeu.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
