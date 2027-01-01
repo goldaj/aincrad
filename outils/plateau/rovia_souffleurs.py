@@ -322,10 +322,18 @@ def verre_plomb(o,p,u,v,rayon,nb,k,carton=False):
     def a(j,rel=.0):
         b=j*tau/nb
         return p+(u*cos(b)+v*sin(b))*r*rel
+    joints=set()
     def pan(q,couleur):
         if not carton:
             o.souffle.face(q,couleur,ÉMAIL)
-        o.courbe([*q,q[0]],r*(.006 if carton else .011),t,FER if not carton else BOIS,5)
+            o.courbe([*q,q[0]],r*.011,t,FER,5)
+            return
+        # Sur le patron, deux pétales contigus partagent le même trait.
+        for x,z in zip(q,q[1:]+q[:1]):
+            cle=frozenset((tuple(x),tuple(z)))
+            if cle not in joints:
+                joints.add(cle)
+                o.fut(x,z,r*.006,r*.006,t,BOIS,5)
     anneau(o,p,u,v,r,r*(.006 if carton else .043),t,FER,nb*4)
     if not carton:anneau(o,p,u,v,r*1.034,r*.026,VEINE,LAITON,nb*4)
     for i in range(nb):

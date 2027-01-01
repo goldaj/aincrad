@@ -99,7 +99,7 @@ def colonne(o,c,q,u,v,e=1.,h=12.78):
             rosace(o,q+Y*1.38+n*.848*e,-i,Y,.26,LAIT,nb=8)
 
 
-def palier(o,c,p,u,v,w,l):
+def palier(o,c,p,u,v,w,l,*,rive_aval=True):
     axes=equerre(u)
     c.bloc(p-Y*1.985,(w,3.97,l),SABLE,PLEIN,axes)
     o.bloc(p-Y*2.241,(w,4.413,l),BLEU,BLOC,axes)
@@ -113,8 +113,10 @@ def palier(o,c,p,u,v,w,l):
     for s in (-1,1):
         for a,b,x,z in [(u,v,w,l),(v,u,l,w)]:
             q=p+a*(x*.5)*s
-            for y,e,k in [(-.12,.143,LAIT),(-.27,.093,OR),(-.43,.249,VERT),(-.617,.091,BLEU)]:
-                o.poutre(q-b*z*.5+Y*y,q+b*z*.5+Y*y,e,k,GRÈS,.087)
+            # La traverse aval habille déjà les deux raccords sur toute sa largeur.
+            if rive_aval or a is u or s<0:
+                for y,e,k in [(-.12,.143,LAIT),(-.27,.093,OR),(-.43,.249,VERT),(-.617,.091,BLEU)]:
+                    o.poutre(q-b*z*.5+Y*y,q+b*z*.5+Y*y,e,k,GRÈS,.087)
             for k,ton in [(.179,BLEU),(.238,OR),(.304,VERT)]:
                 t=q-a*(k*s)+Y*.004
                 o.poutre(t-b*(z*.5-k),t+b*(z*.5-k),.021,ton,ÉMAIL,.054)
@@ -159,7 +161,7 @@ def marees(sortie):
     rose(o,pt(0,3.384,20.733),u,v)
     for s in (-1,1):
         balustrade(o,c,marches[1:],s*2.613,pierre=VERT,main=AMBRE)
-        palier(o,c,pt(9.341*s,3.376,31.12),u,v,5.618,13.84)
+        palier(o,c,pt(9.341*s,3.376,31.12),u,v,5.618,13.84,rive_aval=False)
         t=pt(2.789*s,1.18,6.531)
         o.fut(t-Y*1.04,t+Y*1.119,.243,.212,VERT,GRÈS,9)
         c.fut(t-Y*.39,t+Y*1.09,.224,.19,FONCE,PLEIN,9)

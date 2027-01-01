@@ -40,7 +40,7 @@ def pieu(o,p,haut=1.137,r=.131,ton=ACAJOU,prof=1.091,lien=True,dore=False):
 
 
 def passerelle(o,c,a,b,largeur,r,arche=.0,liens=True,pas=2.76,bordure=True,piquets=True,ton=None,
-               tasseau=.251,profond=1.416):
+               tasseau=.251,profond=1.416,*,depart_partage=False):
     """Passerelle courbe entre deux cotes. La surface d'appui interpole la
     ligne haute des planches, y compris au sommet et sur les accostages.
     """
@@ -81,8 +81,12 @@ def passerelle(o,c,a,b,largeur,r,arche=.0,liens=True,pas=2.76,bordure=True,pique
             for i in range(nb+1):
                 q=cote(i/nb,s)
                 h=1.138+r.uniform(-.041,.046)
-                pieu(o,q,h,.131,prof=profond)
-                c.fut(q-Y*.352,q+Y*h,.15,.142,FONCE,PLEIN,9)
+                # Au raccord, un seul pieu et un seul fond. Les deux hauteurs
+                # de contact et le tirage des piquets suivants restent intacts.
+                nouveau = i>0 or not depart_partage
+                if nouveau:
+                    pieu(o,q,h,.131,prof=profond)
+                c.fut(q-Y*.352,q+Y*h,.15,.142,FONCE,PLEIN,9,fermer_debut=nouveau)
                 if i<nb and liens:
                     q1=cote((i+1)/nb,s)
                     cable(o,q+Y*(h-.228),q1+Y*.918,.224,.036,CORDAGE,13)

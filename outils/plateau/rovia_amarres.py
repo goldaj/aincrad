@@ -130,7 +130,7 @@ def port(g,t,i,k):
     m.y=q.y
     passerelle(o,c,a,q,w,r,liens=False,piquets=False,bordure=False)
     passerelle(o,c,q,m,w,r,liens=False,pas=3.846,bordure=False,profond=4.738)
-    passerelle(o,c,m,z,w,r,liens=False,bordure=False,profond=3.322)
+    passerelle(o,c,m,z,w,r,liens=False,bordure=False,profond=3.322,depart_partage=True)
     for s in (1.,-1.):
         balise(g,o,c,q+u*s*(w*.5-.289),u*s,v,couleur,3.726)
         for j in range(3):

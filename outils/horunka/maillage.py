@@ -292,7 +292,7 @@ class Lot:
         a, b = V(a), V(b)
         self.bloc((a + b) * 0.5, ((b - a).length, ep, largeur or ep), ton, mat, axial(b - a))
 
-    def fut(self, a, b, r0, r1, ton, mat=PLEIN, n=10, cap=True, nuance=0, angle=0):
+    def fut(self, a, b, r0, r1, ton, mat=PLEIN, n=10, cap=True, nuance=0, angle=0, *, fermer_debut=True):
         """Tronc de cône entre deux points, avec bandes de couleur facultatives."""
         a, b = V(a), V(b)
         d = b - a
@@ -323,7 +323,8 @@ class Lot:
                     normales=[norm[i], norm[suivant], norm[suivant], norm[i]] if lisse else None,
                 )
         if cap:
-            self.face(list(reversed(bas)), ton, mat)
+            if fermer_debut:
+                self.face(list(reversed(bas)), ton, mat)
             if r1 > 1e-5:
                 self.face(haut, ton, mat)
 
