@@ -124241,6 +124241,48 @@
       "owner": "atelier-potions",
       "pin": "1f20b8185793f0aacbe9ea820f899615241c2103",
       "status": "merged"
+    },
+    "r0075": {
+      "history": [
+        {
+          "nonce": "f99ff4d2f74a49898687cfbf4a7eb8cc",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Pilote diagnostic exact trois logements R Cite, preuve de placement LOD0 et seuil original, consentement maison-residentielle, aucun changement de gate general.",
+          "utc_ns": 1798786979286560600
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0224": {
+      "history": [
+        {
+          "nonce": "0ddbb718e1e9425eae7c7a9e01ffa904",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Pilote diagnostic exact trois logements R Cite, preuve de placement LOD0 et seuil original, consentement maison-residentielle, aucun changement de gate general.",
+          "utc_ns": 1798786979286560600
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0780": {
+      "history": [
+        {
+          "nonce": "23ba707d87634cf8943d8bb80f3880ed",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Pilote diagnostic exact trois logements R Cite, preuve de placement LOD0 et seuil original, consentement maison-residentielle, aucun changement de gate general.",
+          "utc_ns": 1798786979286560600
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
     }
   },
   "schema": "aincrad.reservations/1"
