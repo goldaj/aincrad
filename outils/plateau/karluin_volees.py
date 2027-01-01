@@ -61,7 +61,9 @@ def borne(g,o,d,p,u,k,hauteur=1.327,teinte=NEIGE):
     disque(o,t+Y*.416,Y,.087,.051,BRONZE,LAITON,7)
     for s in (-1,1):
         a=t+u*.124*s
-        d.courbe([a,a+Y*.181+u*.076*s,t+Y*.439,t+Y*.516],.026,BRONZE,LAITON,5)
+        tige=[a,a+Y*.181+u*.076*s,t+Y*.439]
+        if s==1: tige.append(t+Y*.516)  # Les deux branches partagent la pointe.
+        d.courbe(tige,.026,BRONZE,LAITON,5)
     g.eclairer(t+Y*.232,teinte,5.47,1.411,.047)
 
 
@@ -79,8 +81,12 @@ def balustre(o,d,c,a,b,col=BRONZE,h=1.016,n=0):
     d.poutre(a+Y*(h-.128),b+Y*(h-.128),.047,FER_NOIR,FER,.039)
     for j in range(n+1):
         t=a.lerp(b,j/n)
-        o.poutre(t-Y*.091,t+Y*h,.094,FER_NOIR,FER)
-        d.fut(t+Y*.781,t+Y*.931,.071,.091,col,LAITON,7)
+        # Les volées sont posées avant les paliers. Au même pied, garder
+        # leur poteau de 1,097 m qui reçoit aussi la lisse basse à 1,016 m.
+        if premier_montant(o,t,"balustre"):
+            o.poutre(t-Y*.091,t+Y*h,.094,FER_NOIR,FER)
+        if premier_montant(d,t,"bague"):
+            d.fut(t+Y*.781,t+Y*.931,.071,.091,col,LAITON,7)
         if j==n: break
         q=a.lerp(b,(j+.5)/n)
         w=(b-a)*(.474/n)
