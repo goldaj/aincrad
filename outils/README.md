@@ -339,7 +339,9 @@ L’ordre des travaux est séquentiel. Les écritures partagent le registre des 
 
 Sur le 004, les coupes d’un même appel partagent le chargement du plateau.
 Indiquer le numéro de voie, l’intervalle en mètres puis, si nécessaire, le
-début, la fin exclue et l’angle du regard en degrés. Le premier départ est
+début, la fin exclue, le décalage horizontal puis l’inclinaison du regard
+en degrés. Pour lever la tête vers les cerfs-volants à 29° sur la piste,
+ajouter `--coupes=17,9,518,563,0,29`. Le premier départ est
 à mi-intervalle par défaut. `--inverse` retourne le regard. Pour contrôler
 ce que le cadrage d’une destination laisse derrière et sur les côtés,
 utiliser `--revers` avec `--album`. Ranger ces essais hors du dépôt.
@@ -355,6 +357,15 @@ La caméra se pose sur le contact réellement chargé. Les images servent
 et les endroits vides. Les reprises se font dans le relief ou dans les
 sources des volumes. Les tests de parcours restent nécessaires pour
 franchir les raccords dans les deux sens.
+
+Un détour peut passer sous un toit ou revenir au même point du plan à un autre niveau. Le [profil de marche](../jeu/rendu/profil_de_marche.gd) interpole l’altitude en fonction de la distance **horizontale** sur les segments de la carte. Chaque étage choisit le rayon de visée, la hauteur à sonder et les conditions du décor. Le profil accepte les tracés de surface sans cotes et exige, pour les détours du 004, une hauteur par point. S’il en manque, employer `--trajets --angle`. À l’aller et au retour, une visée plus longue vers l’avant que vers l’arrière suit les virages.
+
+Le [test court](plateau/test_profil_de_marche.gd) fonctionne sans charger le monde. Pour associer les vues des repères aux coupes dans la même ouverture de jeu, ajouter `--reperes` et les numéros voulus. Cette commande regarde le hêtre depuis l’approche et depuis le tronc. Voir [le cas du talus et des racines](../docs/plateau/passages.md#la-colonnade-des-ours) pour les exécutables et les sources éditables.
+
+```powershell
+& $godot --headless --audio-driver Dummy --path jeu --script ../outils/plateau/test_profil_de_marche.gd
+python -B outils/horunka/controle_isole.py $editeur "$essai\hetre" --projet jeu --delai 7200 -- --rovia --album --echantillons --reperes --vues=514,583,584 --coupes=74,7,5,39,0
+```
 
 Sur les lieux à plusieurs niveaux, `cotes_marche` donne les altitudes à retrouver sur les points du chemin en mètres, dans les deux sens. La sonde de départ évite de placer la capsule sur le toit. Le contrôle `--angle=chemin,point,cap,inclinaison,sens` se déclenche pendant la marche, à l’appui du joueur. Les indices du chemin et du point commencent à zéro. Le cap part du nord vers l’est, en degrés. Une inclinaison positive relève les yeux. Le sens facultatif vaut 0 à l’aller, 1 au retour. Répéter l’argument pour plusieurs prises. Toute prise demandée mais manquée invalide l’essai. À la fenêtre orientale du séjour, `--balcon` répète la prise de l’autre côté de la vitre en vol, aux mêmes hauteur et direction.
 

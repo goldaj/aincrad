@@ -14,7 +14,7 @@ import numpy as np
 import shapely as sh
 from couture_002 import triangles
 from contours_plan import Contours
-from niveaux_plan import coupes
+from niveaux_plan import coupes, section
 
 RACINE=Path(__file__).resolve().parents[2]
 ART=RACINE/"jeu/art/rovia"
@@ -78,6 +78,11 @@ def projection(nom,cle,lots):
             for polygone in reduire(list(polygones(morceaux)),.039,.012):
                 dessins.append([RUE,polygone])
         return dessins
+    if nom=="Berceau004":
+        # Distinguer les piles et le passage navigable. La projection
+        # verticale du toit donnerait ici un barrage d'une rive à l'autre.
+        obstacles=section(tri,1.121)
+        return [[PIERRE,anneau] for anneau in reduire(list(polygones(obstacles)),.418)]
     if nom=="Conduit004":
         # Ni la voûte ni l'eau ne sont des jetées. Conserver les socles qui
         # coupent le plan du canal. Les pointes portent souvent peu de faces.

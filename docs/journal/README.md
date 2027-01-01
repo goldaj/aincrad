@@ -479,6 +479,7 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 - **Assistant** — Consulte les fenêtres et les conversations accessibles. Le fil direct d’Éclaire reste introuvable à cet instant. Les réservations du 001 restent attribuées à leur titulaire.
 - **Utilisateur · 08 h 52 UTC** — Demande à tous les agents d’industrialiser les tâches réutilisables pour simplifier les étages suivants, améliorer la qualité et diminuer la consommation par réalisation.
 - **Assistant** — Transmet la priorité aux chantiers du 001, du 004, du 005 et du 006. Pour le 006, commence par les maillages communs avec Karluin, les tests de déplacement et les recettes des bâtiments et du paysage. Sépare les choix visuels de chaque lieu des méthodes qui se répètent.
+- **Assistant · 1er janvier 2027** — Réunit les trois nouveaux lots sur `integration/etages-0101`. Les [524 contrôles croisés](../plateau/essais.md#intégration-du-palais-de-la-forêt-et-du-cristal--1er-janvier-2027) couvrent le Palais et les douves, les deux derniers plateaux et le cristal. Le sixième reste isolé sur `decors/006-stachion` pendant la reprise de ses abords et la préparation des liaisons souterraines.
 
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
@@ -939,6 +940,14 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant · 31 décembre 2026.** La reconstruction du bâti du 001 a révélé des attaches de tenture et des fonds de céramiques superposés. Les sources et les banques concernées ont été corrigées. Les 608 modèles extérieurs passent la relecture. Le circuit PC commun passe les 202 contrôles. Le dépistage étendu aux 26 intérieurs signale séparément des faces sans aire ou en double. La reprise d’Horunka inclura ce contrôle de fabrication.
 
+**Coordination · 1er janvier 2027.** La reprise du 001 se fait sur `decors/001-interieurs` en copie distincte. L’intégration générale et la distribution restent au chantier commun. Éclair garde la réservation, la fabrication et les essais des maisons ordinaires. Ce lot poursuit les lieux particuliers, Horunka et les liaisons du 001 en priorité basse. Les rendus passent par le bureau isolé, son coupé et créneau graphique commun. L’instruction du propriétaire de continuer en autonomie a été relayée. Les messages intermédiaires de la période d’interruption ne sont pas tous disponibles.
+
+**Assistant · 1er janvier 2027.** Après la reprise des correctifs de fabrication dans `fc75dc20`, la copie a rejoint `d76269d0` depuis `28aca271`. Relecture des 26 intérieurs du registre propre au 001 hors maisons ordinaires et des nouveaux plans du fonds fourni. Le générateur des escaliers et voûtes, les modèles du hall et du souterrain et les cadrages des douves relèvent du 001. Dans la matière commune des intérieurs, le traitement des galeries reste conditionné à l’ambiance des douves. Les [contrôles du palais](../plateau/essais.md#relecture-du-palais-et-des-douves--1er-janvier-2027) distinguent l’état des maillages de l’avis sur les images.
+
+**Propriétaire, consigne relayée le 1er janvier à 08 h 52 UTC.** Pour diminuer l’effort par lieu, reprendre les outils existants et séparer les paramètres des lieux de la méthode lorsque le besoin est réel. Relier chaque amélioration à un essai court et à sa commande dans les fiches habituelles. Conserver le niveau de finition du 001. Signaler les adaptations communes à l’intégration avant des modifications concurrentes.
+
+**Assistant.** Le [contrôle de convergence des rives](../../outils/plateau/controle_rives.py) accepte un relevé distinct du code. Il réutilise la caméra et les intersections avec le modèle exporté. Il reste dans l’atelier du 001 et ne change ni l’interface ni le point de départ du jeu.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
@@ -1144,6 +1153,12 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Utilisateur** — Après la coupure, reprendre main dans la branche du 004 et y poursuivre le chantier. Laisser à Éclair les intérieurs du premier plateau.
 - **Assistant** — La sauvegarde du 004 en `90300f4a` est déjà dans l’intégration des cinq plateaux `28aca271`. Avance rapide de `decors/004-rovia` jusqu’à `d76269d0`. L’exécutable de contrôle du 31 décembre reste séparé. Reprendre au débouché du port des Vents, puis compléter les paysages et la vérification des cadrages. Les modules, ressources, tests du 004 et leurs notes restent sur cette branche. Aucune intervention sur les adresses, le registre ni les copies de travail du 001.
+
+### 004 · Reprise du jardin, coupes et prochains ateliers · 1er janvier 2027
+
+- **Utilisateur, consigne relayée à 08 h 52 UTC.** Réemployer les outils qui ont fait leurs preuves, isoler les réglages de lieu et rendre les contrôles faciles à reproduire. La qualité et l’économie de travail priment sur la vitesse.
+- **Assistant, `decors/004-rovia`.** Après `a45a25cc`, je reprends le jardin et les voies du fanal, le bord de la forêt puis le dernier village. Je réserve le raccord dans `visite_rovia.gd` et les numéros suivants de la [carte du 004](../../jeu/interface/carte_rovia.gd). Le nouveau [profil de marche](../../jeu/rendu/profil_de_marche.gd) et son [essai sans rendu](../../outils/plateau/test_profil_de_marche.gd) sont réutilisables indépendamment. Les calculs de contact, les voies et les seuils locaux restent propres à l’étage. Les essais du 001 et du 005 gardent leurs propres branchements. L’intégration commune reste séparée.
+- **Couverture.** La consigne sur la méthode vient de la coordination. L’heure de sa transmission n’est pas attribuée à un message direct du joueur.
 
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 

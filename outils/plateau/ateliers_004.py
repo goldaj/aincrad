@@ -43,6 +43,10 @@ SCENES_004 = {
     "fort": "Fort004",
     "marees": "Marees004",
     "voute": "Conduit004",
+    "berceau": "Berceau004",
+    "sylves": "Sylves004",
+    "eoliennes": "Eoliennes004",
+    "souches": "Souches004",
 }
 
 
