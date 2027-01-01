@@ -25,7 +25,7 @@ def corde(m,a,b,ecart=3.):
         for h in (.463,.972):
             pts=[p.lerp(q,j/8)+Y*(h-.171*sin(pi*j/8)) for j in range(9)]
             o.courbe(pts,[.037]*9,PAILLE,ÉTOFFE,6,lisser=True)
-            for x in (p,q):
+            for x in (p,q) if i==n-1 else (p,):
                 disque(m.d,x+Y*h,Y,.132,.058,PAILLE,ÉTOFFE,9)
 
 
@@ -189,11 +189,12 @@ def barque(g):
                 a,b,c,e=virure(i,y),virure(i+1,y),virure(i+1,y+.267),virure(i,y+.267)
                 o.face([a,b,c,e],t,BOIS)
                 o.poutre(c,e,.071,CHENE,BOIS)
-        for t in (1.,-1.):
-            a=q+Z*4.241*t+Y*1.087
-            o.poutre(a,a-Y*1.017,.157,CHENE,BOIS)
-            b=P(-2347.731,2.214,3054.86+t*5.593)
-            o.courbe([a,(a+b)*.5-Y*.244,b],(.033,)*3,PAILLE,ÉTOFFE,6)
+    # Une amarre par extrémité, commune aux deux flancs du canot.
+    for t in (1.,-1.):
+        a=q+Z*4.241*t+Y*1.087
+        o.poutre(a,a-Y*1.017,.157,CHENE,BOIS)
+        b=P(-2347.731,2.214,3054.86+t*5.593)
+        o.courbe([a,(a+b)*.5-Y*.244,b],(.033,)*3,PAILLE,ÉTOFFE,6)
     for j in (-1,0,1):
         t=q+Z*j*1.759
         o.bloc(t+Y*.36,(1.853-.247*abs(j),.13,.584),MIEL,BOIS)
