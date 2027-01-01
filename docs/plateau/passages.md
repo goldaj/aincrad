@@ -1057,6 +1057,40 @@ python -B outils/horunka/controle_isole.py $editeur "$essai\vol" --projet jeu --
 python -B outils/horunka/controle_isole.py $editeur "$essai\couvertures" --projet jeu --delai 7200 -- --rovia --album --vues=545,559,572,512,538,527 --carte --vol --couchant --revers
 ```
 
+### Le chantier et la cour des calfats
+
+La [fiche du 004](../../etages/004.md) rapproche la vieille maison et la fosse de 4,6 m décrites dans le roman traduit (L011) de [Barcarolle 2, chapitre 007](https://booklive.jp/product/index/title_id/572067/vol_no/002) (aperçu japonais consulté, L044). Aux pages 14 et 15, le montant de bois, le rebord et les deux bancs clairs situent la barque. La comparaison se fait depuis 512 et 538. Aux pages 19 et 20, les embarcations se croisent entre des façades rapprochées. Le tracé par le petit chenal de la voie 20 et la forme des bâtiments restent des choix du projet. Aucune vue de l’animé fournie ne situe le chantier.
+
+Sur les 45 m en avant de la porte, les logis resserrent maintenant le champ au-dessus de l’eau. Les échappées entre leurs coursives montrent les rames, les lanternes et le fond de la cale. Le pont des calfats (589), la charpente ouverte à l’est et la placette pavée au sud sont des inventions. La disposition des [ateliers de San Trovaso à Venise](https://www.veneziaunica.it/en/things-to-do-in-venice/itineraries/dorsoduro-the-art-district) a suggéré la différence de hauteur entre l’abri des barques et les logis à balcon en bois. Les trois façades sont fermées. On peut entrer par les deux pignons du hangar, suivre la coque, ressortir par l’autre bout et revenir sur l’eau ou à pied.
+
+Dans le hangar, le [tutoriel de WoodenBoat sur la mise sur chantier](https://access.woodenboat.com/videos/setting-up-the-construction-jig/) a servi pour la pose à l’endroit, l’assise de la quille, l’espacement des couples et le contrôle de l’alignement. Le résumé technique est accessible, la vidéo intégrale n’a pas été utilisée. La barque en cours de bordage mesure 9,80 m sur 2,40 m, sur 17 couples. Les planches s’arrêtent à des hauteurs différentes pour laisser voir les courbes et le maillet depuis le passage. Ces dimensions illustrent le travail des calfats, indépendamment de la coque ivoire au sous-sol.
+
+Le profil dans `charpente_navale.py` donne les mêmes points aux couples et aux virures. Le choix du site, le profil du pont et les passages se règlent dans `rovia_calfat_plan.py`. Le même outil de vérification sert au dernier village et à ces nouvelles venelles. Il relit les hauteurs de marche du jeu et teste les deux sens de circulation à pied au-dessus d’un chenal resté navigable.
+
+Lors du premier chargement, la liste des repères comportait un point de plus que les onglets. Le contrôle de continuité des indices existants laissait passer ce dernier oubli. `onglets_plan.gd` compare le total à celui des poses et des stations, et signale aussi les doublons, les groupes vides et les indices hors tableau. Il se lance automatiquement avant Blender pour `lieux` avec `--godot`. Il marche aussi avec le nom d’une autre carte qui utilise les mêmes conventions. Dix cas d’essai, dont l’absence du dernier jalon, précèdent la lecture des 89 départs de Rovia et des 65 de Karluin sans charger le monde.
+
+Le premier retour en barque perdait l’appui sur sept pas de simulation. Le pied du premier madrier était à 1,137 m devant la nappe à 1 m. Les 22 madriers et leur appui suivent désormais la même pente, de 0,967 m à 1,48 m. La vérification de ces cinq trajets demande un appui continu dans chaque sens, y compris au retour de la cale.
+
+Les deux modèles de demi-coques à l’intérieur reprennent les sections de la barque en contrebas du pont. Sous les fanions, voir le pied de cuivre et de fer sur le quai. Les deux chevrons sont tissés le long des mailles déviées, sans crénelage diagonal. Les loggias et les auvents sur les quatre façades latérales suivent l’orientation et les proportions effectives des petits palais voisins. Le report de ces dimensions sur les ouvertures est vérifié lors de la fabrication. L’abri de travail comporte aussi deux grandes baies sous le même linteau côté pont.
+
+Le contrôle avant export parcourt 48 tronçons dans le quartier, dont le passage de la barque et les douze intervalles du nouveau pont. Le même contrôle relit ensuite 1 868 535 triangles avec les contacts de la vieille maison et de sa cale. Depuis 589, les logis et le chant du pont encadrent la perspective vers le canal. Le retour montre la porte de mise à l’eau avec ses deux fanaux.
+
+Lors de la contre-revue du 1er janvier, je retrouvais bien la coque, ses deux planches claires et le montant à droite de la fosse, mais la pointe gauche touchait presque le bord à 538. Le nouvel axe conserve les deux pointes et leurs amarres dans le champ. Depuis le pont, la première version laissait deux murs presque nus autour de la placette. Les nouvelles loges, les stores des ferrures, l’établi du vernisseur et la coupe abaissée de la pile de bois se voient dans les deux sens. J’ai repris les premiers plans des fanions et relu le passage derrière le hangar. La poterie qui empiétait sur la marge de vue a été reculée.
+
+Bilan en atelier sur PC, 124 contrôles en marche et sur les plans, 76 à l’image avec vol et retour au sol, 137 dans les prises de vue en mouvement, sans écart. Rendu Équilibré. Les façades ordinaires de la place restent fermées. Le retour du propriétaire et l’essai sur casque physique restent distincts de cette relecture.
+
+```powershell
+python -B outils/plateau/test_charpente_navale.py
+& $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/rovia_gabarits.py -- calfat
+python -B outils/plateau/produire_004.py lieux chantier calfat --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/plateau/test_rovia_toits.py
+python -B outils/plateau/rovia_gabarits.py calfat
+& $godot --headless --audio-driver Dummy --xr-mode off --path jeu --script ../outils/plateau/onglets_plan.gd -- --essai
+& $godot --headless --audio-driver Dummy --xr-mode off --path jeu --script ../outils/plateau/onglets_plan.gd -- rovia
+python -B outils/horunka/controle_isole.py $editeur "$essai\calfats" --projet jeu --delai 7200 -- --rovia --album --carte --vol --couchant --revers --vues=589,512,538,537,544
+python -B outils/horunka/controle_isole.py $editeur "$essai\venelles" --projet jeu --delai 7200 -- --rovia --album --vues=589 --trajets --voies=19,20,78,79,80 --angle=19,76,180,4 --angle=20,1,-1,8,1 --angle=78,10,71,7 --angle=78,25,33,6 --angle=79,5,-120,-5 --angle=79,8,103,7,1 --angle=80,8,-100,4
+```
+
 ## Le pays des ruines
 
 **Chantier du 005.** Au sud, deux colonnes brisées laissent voir le quartier bas de Karluin au nord-est. La [carte du 005](../cartes/005-v1/donnees/README.md) fixe le pavillon à (−180, 4 510) et la tour à (3 150, −3 500). Son rayon de 4 840 m vient du choix de conception. Les 10 km du récit restent dans [les observations et les variantes](../../etages/005.md). Le repère du jeu conserve l’est sur X, le sud sur Z et porte l’altitude locale sur Y. La traversée du plafond sépare les deux zéros de hauteur.

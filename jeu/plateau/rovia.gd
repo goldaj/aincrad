@@ -91,7 +91,8 @@ func abrite(q:Vector3) -> bool:
 	if galerie.dedans: return true
 	if absf(q.x+1080.)<4.1 and absf(q.z+4140.)<3.51 and q.y<7.6: return true
 	if absf(q.x+2900.)<14.5 and absf(q.z-3003.6)<14.47 and q.y<35.99: return true
-	if absf(q.x-963.)<13. and absf(q.z+2683.)<8.9 and q.y<7.: return true
+	if absf(q.x-963.)<13. and absf(q.z+2691.036)<16.85 and q.y<7.11: return true
+	if absf(q.x-975.54)<7.576 and absf(q.z+2731.63)<5.36 and q.y<7.83: return true
 	return false
 
 func lieu(q:Vector3) -> String:
@@ -122,6 +123,11 @@ func sol(q:Vector3) -> String:
 	if absf(q.x+2900.)<5.6 and q.z>2803. and q.z<3019.: return "pierre"
 	if absf(q.x+2900.)<20. and absf(q.z-3003.6)<15.: return "pierre"
 	if q.y>1.16 and absf(q.x-2610.)<118. and absf(q.z-2690.)<159.: return "pierre"
+	if absf(q.x-963.)<8.421 and absf(q.z+2720.4)<1.487 and q.y>2.986: return "bois"
+	if absf(q.x-963.)<12.66 and absf(q.z+2691.036)<16.85 and q.y<1.78:
+		# Seul le fond du sas remonte en planches entre les deux quais.
+		if absf(q.x-963.)<2.304 and q.z<=-2685.: return "bois"
+		return "pierre"
 	if q.y<1.78 or q.distance_to(PORTE)<4.2: return "bois"
 	if absf(q.x-1040.)<340. and absf(q.z+2920.)<351.: return "pierre"
 	return "pierre" if q.distance_to(PIED_TOUR)<108. else "terre"

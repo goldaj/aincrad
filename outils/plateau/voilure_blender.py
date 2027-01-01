@@ -19,12 +19,17 @@ def toile_tendue(o,a,b,c,d,ton,lisere,creux,vent=.176,les=6,hauteur=10,ralingue=
         raise ValueError("Attaches de toile confondues")
     grille=[]
     for j in range(hauteur+1):
-        y=j/hauteur
-        gauche=a.lerp(d,y)
-        droite=b.lerp(c,y)
+        ligne=j/hauteur
         rang=[]
         for i in range(cols+1):
             x=i/cols
+            y=ligne
+            if motif==3:
+                # Dévier la trame elle-même pour former un V continu,
+                # en conservant les quatre coutures et les deux ourlets.
+                y+=(.25-abs(.5-x))*.561*min(1.,ligne/.284,(1.-ligne)/.284)
+            gauche=a.lerp(d,y)
+            droite=b.lerp(c,y)
             libre=0. if i in (0,cols) or j in (0,hauteur) else sin(pi*x)*sin(pi*y)
             plis=.113*sin(5.*pi*x+y)+.061*sin((x*les*2.+.27*y)*pi)
             p=gauche.lerp(droite,x)+creux*((1.+plis)*libre)
@@ -41,6 +46,8 @@ def toile_tendue(o,a,b,c,d,ton,lisere,creux,vent=.176,les=6,hauteur=10,ralingue=
                 galon|=int(diagonale+j) in (hauteur//2,hauteur//2+2)
             elif motif==2:
                 galon|=i//3 in (1,les-2)
+            elif motif==3:
+                galon|=j in (hauteur//3,hauteur*7//12)
             couleur=lisere if galon else melange(ton,1.+.059*sin(4.79*(i//3))-.018*(i%3==0))
             o.face(ligne,couleur,ÉTOFFE,uv=uv,vent=poids)
     if ralingue:

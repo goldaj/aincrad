@@ -16,6 +16,22 @@ def arrivee(ident):
 
 
 class ToitsDuQuatrieme(unittest.TestCase):
+    def test_pignons(self):
+        from rovia_calfat_plan import pignons
+        d=json.loads((JEU/"monde"/"rovia.json").read_text(encoding="utf-8"))
+        r=json.loads((JEU/"monde"/"quartiers_rovia.json").read_text(encoding="utf-8"))
+        indices=[185,187,198,199]
+        poses=list(pignons(d,r,indices))
+        self.assertEqual([i for i,*_ in poses],indices)
+        for i,k,c,a,(w,h,l) in poses:
+            with self.subTest(palais=i):
+                self.assertIn(k,(3,7,9))
+                self.assertAlmostEqual(d["batiments"][i][3],w*11,delta=.001)
+                self.assertAlmostEqual(d["batiments"][i][4],l*12,delta=.001)
+        d["batiments"][185][4]+=.2
+        with self.assertRaises(ValueError):
+            list(pignons(d,r,indices))
+
     def test_tablier(self):
         fichier=ART/"arche_des_pluies.glb"
         x,y,z=arrivee(547)
@@ -35,6 +51,24 @@ class ToitsDuQuatrieme(unittest.TestCase):
             (-4.,-20.721),(5.,-12.155),(11.098,-.22),(-11.105,-.188),
             (1.36,5.675),(-1.32,-5.610)])
         confronter(fichier,"EtablisEtPoulies","AppuisFosse",q)
+
+    def test_mise_a_eau(self):
+        fichier=ART/"atelier_naval.glb"
+        # Le haut rejoint les dalles, le bas passe sous la nappe à un mètre.
+        points=[(961.81,2.4,-2688.69+3.69*(j+.5)/22.) for j in range(22)]
+        confronter(fichier,"EtablisEtPoulies","AppuisFosse",points)
+        self.assertLess(dessus(fichier,"AppuisFosse",Aplomb(*points[0])),1.)
+        self.assertAlmostEqual(dessus(fichier,"AppuisFosse",Aplomb(*points[-1])),1.48,delta=.015)
+
+    def test_calfats(self):
+        from rovia_calfat_plan import HANGAR, LOGIS
+        maisons=[]
+        for x,z,_,w,*_ in LOGIS:
+            maisons.extend((x+.716,24.,z+s*.262*w) for s in (-1,1))
+        confronter(ART/"chenal_des_rames.glb","Rames","AppuisRames",maisons)
+        x,_,z=HANGAR
+        confronter(ART/"sous_les_fermes.glb","Quille","AppuisQuille",
+                   [(x+1.673,20.,z+s*3.411) for s in (-1,1)])
 
     def test_aulnes(self):
         x,_,z=arrivee(545)

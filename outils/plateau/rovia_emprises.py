@@ -22,7 +22,7 @@ MONDE=RACINE/"jeu/monde"
 # Les deux classes distinguent la silhouette d'un logis du tablier voisin.
 # L'altitude ici est une convention de lecture, pas une cote de l'œuvre.
 MURS={"Yofel":23., "Usco":4.3, "Pavillon":6., "Transfert004":5.6,
-      "Chantier004":5.7, "Rues004":7., "Parvis004":14., "Oratoire004":24.,
+      "Chantier004":5.7, "Calfat004":6.49, "Rues004":7., "Parvis004":14., "Oratoire004":24.,
       "Marees004":10., "Fort004":27., "Vannes004":31., "Village004":30., "Viviers004":4.2,"Voiles004":23.56}
 BASE,TOIT,PIERRE,EAU,CRISTAL,RUE=range(6)
 

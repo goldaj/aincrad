@@ -76,7 +76,7 @@ DETOURS=[
     ("gondoles","Arc des gondoles","Les proues encadrent la grande arche. Derrière elle, le campanile marque l’approche du bassin.",
      (1040.46,1.,-3029.081,1039.518,-2987.,.185)),
     ("palan","Sous le palan","Une barque d’ivoire attend au fond de la cale. Les marches de l’atelier remontent vers les quais.",
-     (967.394,1.48,-2691.67,963.316,-2692.817,-.378)),
+     (967.394,1.48,-2691.67,963.316,-2692.281,-.391)),
     ("entree_nord","La ville sur l’eau","Depuis la rivière, le canal passe entre les débarcadères et rejoint la place de transfert.",
      (1040.,1.,-3243.,1040.73,-3185.,.124)),
     ("joncs","L’anse des roseaux","Contre le jour, les amarres et les toits de chaume découpent les chutes du croissant.",
@@ -749,6 +749,15 @@ def completer(d):
     halte(d,"corderie","La corderie",
           "Au-dessus des rails, trois torons se rejoignent dans le guide en bois. En remontant la piste, les toits du village prennent la forme de coques renversées.",
           (x,19.86,z),(a,.068,b))
+    from rovia_calfat_plan import venelles, pont
+    for nom,points in venelles():
+        d["detours"][nom]=[[x,z] for x,y,z in points]
+        d["sondes"][nom]=points[0][1]+.871
+        cotes(d,nom,{i:y for i,(_,y,_) in enumerate(points)})
+    x,y,z=pont(963.874)
+    halte(d,"calfats","Le pont des calfats",
+          "De part et d’autre du passage des barques, les logis de bois encadrent une coque en chantier. Sur l’autre rive, les rames sèchent à l’abri des balcons.",
+          (x,y,z-.426),(961.74,.067,-2749.23))
     for k in (0,4):
         vus=set()
         for station in d["stations"]:
