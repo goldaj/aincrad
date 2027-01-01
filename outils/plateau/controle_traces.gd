@@ -1,6 +1,8 @@
 extends SceneTree
 ## Contrôler le tracé réellement dessiné, indépendamment du parcours physique.
 const Carte=preload("res://interface/carte_etage.gd")
+const Atlas=preload("res://plateau/atlas.gd")
+var segments:=0
 var erreurs:=0
 var points:=0
 
@@ -41,6 +43,36 @@ func _emprises(plan:Dictionary,nom:String) -> int:
 	_verifier(temoin==plan.batiments and n>0,"Mutation des emprises "+nom)
 	return n
 
+# Reconstituer les voies d'origine, y compris les joints entre portions.
+func _rues(plan:Dictionary,galeries:bool) -> void:
+	var index:=Carte.Cadastre.new()
+	index.indexer(plan,galeries,Carte.chemin)
+	_verifier(index.parcelles.size()==plan.batiments.size(),"Index des constructions")
+	var n:=0
+	var a:int=plan.annexes.size()
+	for i in a+plan.voies.size():
+		var ligne:Array=plan.annexes[i] if i<a else Carte.chemin(plan,i-a)
+		var sous:bool=(galeries and i>=61 and i<=71) if i<a else (plan.modes[i-a]=="souterrain")
+		var j:=0
+		while j<ligne.size()-1:
+			if n>=index.voies.size():
+				_verifier(false,"Tronçon manquant")
+				return
+			var t:=index.voies[n]
+			var k:=t.points.size()
+			if k<2 or j+k>ligne.size():
+				_verifier(false,"Limites de la voie %d"%i)
+				return
+			_verifier(t.bas==sous,"Couche de la voie %d"%i)
+			for l in k:
+				var p:Array=ligne[j+l]
+				var q:=Vector2(p[0],p[1])
+				_verifier(q==t.points[l] and t.cadre.has_point(q),"Discontinuité %d / %d"%[i,j+l])
+			j+=k-1
+			segments+=k-1
+			n+=1
+	_verifier(n==index.voies.size(),"Tronçon en trop")
+
 func _initialize() -> void:
 	var ouest:Array=JSON.parse_string(FileAccess.get_file_as_string("res://monde/chemins.json")).routes.ouest
 	_tracer({"voies":[ouest]},0,ouest)
@@ -54,10 +86,12 @@ func _initialize() -> void:
 	retour.reverse()
 	_tracer({"voies":[ouest],"lacets":{"0":retour}},0,retour)
 	_verifier(retour[0].size()==3 and retour[0][1]>retour[-1][1]+20.,"Dénivelé de Galey")
-	var comptes:=_emprises(plan,"stachion")
-	for nom in ["lexio","friben"]:
-		var autre:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://monde/"+nom+".json"))
-		comptes+=_emprises(autre,nom)
-	print(comptes," emprises aux trois échelles des cartes du 006 au 008.")
+	var comptes:=0
+	for site:String in Atlas.SITES:
+		var nom:=site.to_lower()
+		var p:Dictionary=plan if nom=="stachion" else JSON.parse_string(FileAccess.get_file_as_string("res://monde/"+nom+".json"))
+		comptes+=_emprises(p,nom)
+		_rues(p,nom=="stachion")
+	print(Atlas.SITES.size()," plateaux · ",comptes," emprises aux trois échelles et ",segments," segments.")
 	print("Carte du 001 et de Galey · ",points," points, ",erreurs," écarts.")
 	quit(1 if erreurs else 0)
