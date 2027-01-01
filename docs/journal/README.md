@@ -3056,3 +3056,4 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 ### Reprise du cadran et des jardins du 004 · 1er janvier 2027
 
 - **Assistant** — La coordination reprend seule sur `coordination/reprise-004`, depuis `56ee49cb3`, deux études laissées hors de la livraison `19543f76c`. D’abord le cadran de Rovia, puis les jardins d’Usco. Les registres, les coupes, le menu et les contrôles du 004 évoluent ensemble. Les anciennes copies et le travail d’Éclaire restent indépendants.
+- **Assistant** — Sur cette même branche, raccord du [cadran des passes](../plateau/essais.md#le-cadran-des-passes-au-004--1er-janvier-2027) comme invention de Rovia. Les 735 contrôles sur écran passent après reprise des jardinières, de la rampe et de la sonde de mini-carte. Le diagnostic d’export relit les GLB modifiés et localise les faces superposées. Les vérifications de cartes du 004 au 008 partagent la gestion des fins de ligne de Git.

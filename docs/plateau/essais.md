@@ -4166,3 +4166,33 @@ Aucun écart sur les 253 contrôles, aucun choc, appui perdu ou rattrapage sur l
 **Revue de direction sur écran.** En profil 2 à 1 440 × 810, 78 captures relues dont 77 angles conservés. Les deux faces du pont de tuf rejoignent la roche. La sortie reste très claire, mais les marches et la galerie de retour se détachent sous le pont. À Medai, les deux regards plongeants retrouvent le canal entre les arcades et la roue. Une pierre cachait les palmes sur une première vue rapprochée. En reculant vers le centre du palier, on distingue feuilles, racines et fragments de la vasque. À l’est du vestibule, la double ligne tourne devant la pile et mène à la première marche. La descente garde la sortie en vue. Aux [dix-huit repos](passages.md#les-ouvrages-des-dix-huit-repos), les deux sens distinguent les thèmes par leur plafond, leur pavement et leur meuble. Six vues de près permettent en plus de revoir les passepoils, les coussins et les accoudoirs. Les points de vue de travail ne remplacent ni un parcours au casque ni l’avis du joueur.
 
 Le relevé des troncs proches a été confronté à sept stations de surface. Dans un rayon de 22 m, il renvoie quinze candidats à `lierre` et deux à `bassin_rive`. Les cinq autres jeux de coordonnées ne donnent aucun candidat. Le plus proche à `lierre` est un hêtre à 2,967 m. Les alignements des maisons ordinaires restent hors de ce lot.
+
+## Le cadran des passes au 004 · 1er janvier 2027
+
+Sur `coordination/reprise-004`, la [tour et les rives du bassin](passages.md#le-cadran-des-passes) s’ajoutent à `56ee49cb3`. Les 89 départs, 196 groupes d’emprises et sept fiches de coupes antérieurs sont conservés. Les quatre GLB et la source Blender correspondent à l’état du jeu `84ccdc9c7`. Les 90 repères se répartissent sur 16 onglets.
+
+**Géométrie.** Le test des surfaces a localisé 16 triangles superposés dans un potelet de la balustrade. Après raccord, les sept maillages totalisent 248 417 triangles conformes. Trois essais de l’escalier et neuf des toits et plans passent. Les 57 tronçons, loge comprise, donnent 1 000 333 triangles examinés par le contrôle de gabarit. Les 17 coupes du puits portent les extrémités des 16 volées du trajet joué. La vérification des cartes accepte la fin de ligne CRLF de la copie Windows pour le dernier saut de ligne du JSON compact. Tout autre octet différent reste signalé.
+
+**Écran, Godot 4.8, bureau isolé.** La première sonde d’atelier lisait un plan sans l’avoir ouvert. Elle vérifie maintenant la mini-carte visible après son recentrage. L’essai qui s’est arrêté à la compilation de cette sonde a été écarté et entièrement rejoué après typage. Les 105 lectures des paliers pendant la marche passent. Les jardinières masquaient le canal sur la première vue du balcon. Le nouveau cadrage au même point montre la place et les toits. En tournant la tête, les arcades, les fleurs et l’armille restent visibles. Les cadrans qui se répétaient aux angles ont laissé place à une alternance de paysages et de roses des vents. La comparaison de la silhouette avec l’étude peinte conserve une réserve sur la densité des façades éloignées, particulièrement visible depuis le toit.
+
+| Série rejouée | Contrôles sans écart |
+|---|---:|
+| Trajet 81 avec carte, montée et retour, 345,02 m | 225 |
+| Départs 590, 537, 544, 507, 512, 538, 545, 559, 572, vol et retour | 131 |
+| Voies des calfats 78 à 80 dans les deux sens | 112 |
+| Passage par la porte du 003 | 10 |
+| 24 angles de marche sur la voie 81 | 167 |
+| Place et canaux depuis 590, 537, 544 et 507, plans et revers | 90 |
+
+Au total 735 contrôles. Sur les quatre voies parcourues dans les deux sens, 906,99 m cumulés sans choc, reprise ou perte d’appui. Les reprises photographiques de la même voie sont exclues de la distance. Pas vertical maximal de 2,82 cm en arrondissant au-dessus. Aucune mesure de confort au casque.
+
+Pour reproduire, fabriquer avec `python -B outils/plateau/produire_004.py lieux cadran --blender $blender --godot $godot`. Exécuter `test_jour_carre.py`, `test_rovia_toits.py` et `rovia_gabarits.py cadran` dans `outils/plateau`. Au [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan), passer `--rovia --carte --trajets --voies=81 --vues=590`, puis `--rovia --album --carte --vol --revers --vues=590,537,544,507`. Pour retrouver les 24 angles, ajouter à `--rovia --trajets --album --voies=81` les arguments suivants, dans le même ordre.
+
+```text
+--angle=81,0,-88,15,0 --angle=81,2,-90,3,0 --angle=81,4,-86,13,0 --angle=81,7,0,9,0
+--angle=81,17,-88,2,0 --angle=81,27,-95,7,0 --angle=81,38,172,10,0 --angle=81,40,-92,13,0
+--angle=81,51,-42,6,0 --angle=81,55,22,-24,0 --angle=81,55,-4,-57,0 --angle=81,50,0,-19,1
+--angle=81,47,-98,-15,1 --angle=81,29,92,-8,1 --angle=81,8,175,-17,1 --angle=81,5,92,-20,1
+--angle=81,3,179,6,0 --angle=81,9,-90,3,0 --angle=81,19,0,9,0 --angle=81,31,0,8,0
+--angle=81,43,0,9,0 --angle=81,52,45,-8,0 --angle=81,53,128,-28,1 --angle=81,26,-32,15,1
+```

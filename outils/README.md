@@ -321,6 +321,14 @@ La première commande affiche les versions locales concernées et la taille réc
 - Conserver les sources modifiables qui permettent de refaire le résultat, les outils réutilisés, les licences, la documentation des mesures et les originaux uniques. Garder intactes les captures personnelles et la copie active de chaque autre agent.
 - Pour lire à nouveau une référence utilisée, appeler `image_privee(fonds, identifiant, revision)` dans [references.py](audit/references.py). La fonction lit le catalogue et l’image au même commit, puis contrôle la taille et l’empreinte SHA-256 avant de transmettre les octets. Avec `fonds=None`, indiquer les 40 caractères du commit et utiliser une session GitHub CLI autorisée. Avec une copie Git privée, le fichier peut rester hors de l’arborescence extraite. Pour un lecteur externe, `python -B outils/audit/references.py --lire AJ12-0840000 --revision b758d43a89165a704f05bdb4920448dd1d818f7a` produit le même flux binaire à consommer directement. Garder les références et les comparaisons privées.
 
+## Contrôler les triangles des exports
+
+Avant l’import, lancer `python -B outils/plateau/surfaces.py --depuis origin/main` depuis une copie de travail du chantier. Le [contrôle](plateau/surfaces.py) prend les GLB ajoutés ou modifiés sous `jeu/art`, même ceux qui ne sont pas encore inscrits dans Git. Dans une copie partielle ou pour une reprise locale, on peut désigner les seules banques à relire, par exemple `python -B outils/plateau/surfaces.py jeu/art/rovia/tour_des_heures.glb`. Une liste de plusieurs fichiers donne un diagnostic par banque en défaut.
+
+Les GLB de l’atelier emploient un matériau par maillage et des tampons non entrelacés. L’essai signale le premier triangle écrasé ou le centre d’une face répétée dans le repère du maillage avant transformation. Le numéro de triangle commence à zéro. Deux faces opposées peuvent se toucher. Une couture d’UV ne justifie pas deux fois la même face orientée. Les limites de ce test, dont les surfaces distinctes qui ne se recouvrent qu’en partie, justifient de garder le contrôle du gabarit et les vues en jeu. Pour éprouver le contrôle lui-même, lancer `python -B outils/tests/test_surfaces.py`.
+
+La [comparaison des cartes](plateau/contours_plan.py) est commune à Rovia et aux plans à secteurs. La seule différence de sérialisation admise pour ces JSON compacts est le retour chariot que Git peut insérer devant le saut de ligne final.
+
 ## Construire les paysages du 004
 
 [Le registre du 004](plateau/ateliers_004.py) relie chaque recette à une scène éditable. [L’atelier](plateau/produire_004.py) reconnaît les dépendances Python des recettes. Après une modification de pilotis, inspecter la liste proposée puis lancer les travaux dans la copie du chantier. Utiliser Python 3.11 avec NumPy, SciPy, Pillow et Shapely 2.1 ou ultérieur, Blender 4.5 LTS et Godot 4.8. Les temporaires suivent TMP et TEMP sur le volume du projet.
