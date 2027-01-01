@@ -515,6 +515,21 @@ Pour préparer les prochains secteurs de la [feuille de route 002](../docs/ateli
 
 Pour retoucher les [abords d’Urbus](../docs/plateau/passages.md#chargement-et-fabrication-de-la-liaison), employer le [générateur de la scène](plateau/urbus_blender.py). Puis `python -B outils/plateau/urbus_carte.py` produit le fond du plan à partir des reliefs et poses de la scène. Avec `--verifier`, il confronte aussi les tracés, axes des ponts et repères du jeu aux données de l’édition 002 V1.
 
+### Vérifier les portes du 006 au 008
+
+Dans la copie de contrôle importée, ajouter à `--controle` les arguments d’une ligne à la fois. Exécuter la marche sans écran. Réserver les options d’album au bureau isolé. Le jeu du propriétaire ne propose aucun de ces parcours.
+
+| Arguments de l’essai | Attendu |
+|---|---|
+| `--lexio --liaison` puis `--friben --liaison` | Franchir chaque porte, puis restituer le palier d’origine. |
+| `--friben --carte --vol` | Parcourir les pages avec les deux chevrons, lire les titres et les 30 destinations, changer d’échelle et vérifier les atterrissages. |
+| `--friben --trajets --voies=0,8` puis `1,2,3,4`, `5,6,7` et `9,10` | Rejouer les onze voies dans les deux sens. La dernière traverse le nouveau camp. |
+| `--friben --tour` | Monter et redescendre les vingt niveaux des Nacres. |
+| `--court --friben --album --carte --vues=901,913,921,927,928,929,930` | Capturer le plan global, les plans locaux, les mini-cartes et les regards du jeu. |
+| `--court --friben --album --revers --couchant --vues=913,917` | Examiner les houppiers et les attaches sur trois côtés supplémentaires au couchant. |
+
+Pour le plateau suivant, réutiliser [le banc des plateaux](../jeu/rendu/visite_plateaux.gd) et spécialiser la porte, les détours et les atterrissages superposés comme dans [le contrôle de Friben](../jeu/rendu/visite_friben.gd). Conserver le test de l’accès par les boutons. Un appel direct au menu ne vérifie pas qu’un onglet masqué puisse être atteint. Mesurer les appuis supérieurs sur les triangles physiques. Un sol atteint par la verticale peut manquer de place pour la capsule.
+
 ## Assembler une vue éclatée
 
 ```powershell

@@ -1,5 +1,27 @@
 # Vérifications de la promenade
 
+## Friben et le lac annulaire · 1er janvier 2027
+
+Sur la cible `2752879aa`, la branche `decors/008-friben` apporte dix ensembles de volumes, le disque et les [passages du 008](passages.md#le-lac-annulaire-et-les-quartiers-de-friben--008). Le dernier changement du banc est `c979591c7`. Les 22 essais retenus sur PC comptent **1 184 contrôles sans écart**. Le total inclut les reprises ciblées et les essais des voisins. Il exclut les premiers essais en échec et les séries de mise au point.
+
+| Vérification dans Godot 4.8 | Contrôles | Résultat observé |
+|---|---:|---|
+| Onze voies de Friben | 51 | 22 tronçons à pied et 94 962,47 m en cumulant les deux sens. Aucun choc, aucune perte d’appui et aucun repositionnement. Le rejeu de la voie 10 après pose du camp est exclu de la distance. |
+| Tour des Nacres | 154 | Vingt niveaux et quarante traversées sur 5 607,08 m, sans incident de marche. Retour au parvis. |
+| Liaisons du 006 au 007 et du 007 au 008 | 26 | Un aller-retour par le dernier palier de chaque tour. |
+| Cartes, halte et vol | 364 | Trente destinations du 008, trois du 007 et trois du 006. Les deux chevrons sont actionnés et les onglets visibles sont contrôlés avant le choix de la destination. |
+| Captures de jour et du soir du 004 au 008 | 369 | Vues principales et latérales, reprise de huit regards, carte et mini-carte sur sept stations du 008. |
+| Accès aux tours des 006 et 007 | 16 | Voies 6 et 3, 5 062,72 m en quatre tronçons, sans incident de marche. |
+| Démarrage du 001 | 204 | Cité, Horunka, marche, course et plans sur écran. |
+
+**Vol.** Sur cinq sites couverts, un même X/Z correspond à deux surfaces. La descente sous l’abri est vérifiée séparément de la pose sur la terrasse, le sommet de la porte, la branche, le tablier ou la galerie. La verticale de la taverne passe à 29 cm du socle du portail. Le rayon atteint la terrasse à 57 m, mais le jeu doit refuser la capsule de 31 cm et conserver le vol. Une translation de 80 cm vers l’ouest permet de se poser. La géométrie du joueur et les tolérances restent inchangées.
+
+**Rendu.** Les premières vues de la prairie et de Suruva montraient des feuilles détachées au-dessus des arbres. La matière des feuilles fixes relisait le relief du 001. La correction `3fbee3b1a` laisse les placements locaux aux matériaux des 004 à 008 et conserve le vent des feuilles animées. Le contrôle visuel porte notamment sur les cyprès de la porte royale, le beffroi et la place de Suruva sous deux lumières, la source du désert, les abords du casino, le relais des pilotes, la place moussue et les bains de Shiyaya. La relecture des vues du premier essai a aussi fait orienter la caméra vers la porte de la fourche et les jardins des serres.
+
+**Limites.** La lecture à l’échelle de la rue souffre de l’agrandissement du fond dessiné. Les anciens seuils de l’ouest restent volontairement très bas. Les abords de la place des Trois Chênes restent clairsemés. Les contrôles par secteurs et les images témoins ne valent ni examen artistique de chaque détour, ni avis du propriétaire, ni mesure sur casque ou en qualité Max. Le passage au 009 reste fermé.
+
+Hors décompte, les huit suites Python ont passé 38 tests. Les vérifications supplémentaires de l’entête des intérieurs, des volées et des projections du 001 et de Galey passent respectivement 6 187, 10 et 1 169 contrôles. Les [commandes du banc](../../outils/README.md#essais-windows-en-arrière-plan) décrivent la reprise. Les journaux, réglages d’essai et captures restent hors du dépôt.
+
 ## Assemblage du 001, du 004 et du 005 avec le 007 · 1er janvier 2027
 
 Sur la cible `3a0d59802`, la copie d’intégration reçoit les douves `778d9ae56`, la butte et les calfats `19543f76c`, les bains et la citerne `d90005fb9`. Les ajouts concurrents de cette fiche ont été conservés. Le nouvel import Godot 4.8 termine sans diagnostic. Les 271 descripteurs réécrits ne diffèrent que par les fins de ligne.
