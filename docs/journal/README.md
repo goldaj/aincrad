@@ -479,6 +479,7 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 - **Assistant** — Consulte les fenêtres et les conversations accessibles. Le fil direct d’Éclaire reste introuvable à cet instant. Les réservations du 001 restent attribuées à leur titulaire.
 - **Utilisateur · 08 h 52 UTC** — Demande à tous les agents d’industrialiser les tâches réutilisables pour simplifier les étages suivants, améliorer la qualité et diminuer la consommation par réalisation.
 - **Assistant** — Transmet la priorité aux chantiers du 001, du 004, du 005 et du 006. Pour le 006, commence par les maillages communs avec Karluin, les tests de déplacement et les recettes des bâtiments et du paysage. Sépare les choix visuels de chaque lieu des méthodes qui se répètent.
+- **Assistant · 1er janvier 2027** — Réunit les trois nouveaux lots sur `integration/etages-0101`. Les [524 contrôles croisés](../plateau/essais.md#intégration-du-palais-de-la-forêt-et-du-cristal--1er-janvier-2027) couvrent le Palais et les douves, les deux derniers plateaux et le cristal. Le sixième reste isolé sur `decors/006-stachion` pendant la reprise de ses abords et la préparation des liaisons souterraines.
 
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 

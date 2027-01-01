@@ -1,5 +1,20 @@
 # Vérifications de la promenade
 
+## Intégration du Palais, de la forêt et du cristal · 1er janvier 2027
+
+Sur la cible `5e2e52b1b`, le lot du Palais `753ed0456`, les sylves du 004 `8b42008d3` et le cristal du 005 `0c65f40b2` ont été repris successivement. La réunion `54d048e45` a été importée sans diagnostic dans Godot 4.8. Sur Windows, les dix exécutions ont totalisé **524 contrôles sans écart**. Le total inclut les contrôles communs aux séries avec et sans rendu.
+
+| Vérification sur la copie réunie | Contrôles |
+|---|---:|
+| `controle_interieurs_001.gd` puis `verifier_acces_001.gd` avec `--lieu=palais,douves` | 76 + 111 |
+| `--rovia --porte`, carte aux départs 533, 573, 574 et 579, puis trajets 73 et 74 | 10 + 57 + 77 |
+| `--karluin --porte`, carte et revers aux départs 616 à 621, puis `--karluin --cristal --carte` | 13 + 59 + 49 |
+| Bureau isolé, Rovia en vol et contrechamps 583 et 579, puis traversées et plans du cristal | 24 + 48 |
+
+Les rives de l’escalier des douves ont été mesurées à 0,37 pixel d’écart maximal dans la projection contrôlée. Les deux accès du fût permettent les quatre traversées. La carte montre trois altitudes distinctes à l’entrée, au chemin de ronde et au palier terminal. L’ouverture vers le pavillon du 006 dépend encore de son lot. Les angles examinés à l’écran confirment les garde-corps et plantations de la forêt et le cadrage du port. Les vérifications ne valent ni avis du propriétaire ni test en casque.
+
+Les calculs de dégagement du cristal et de son dédale, les cinq cas d’assise végétale, les quatre cas de gabarit et les quatre cas des raccords de plans passent sur les mêmes sources. Les 30 différences locales d’import à la sortie de Godot portaient sur les fins de ligne.
+
 ## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
 
 Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.
