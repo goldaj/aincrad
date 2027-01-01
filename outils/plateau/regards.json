@@ -87,6 +87,22 @@
         {"id": "fermee", "repere": "salle-tour", "source": "AJ02-1318000", "titre": "La clef aux deux anneaux", "mode": "marche", "soir": 0, "champ": 57.56, "decentrement": 0.827, "roulis": 7.613, "passage": 42, "niveau": 20, "lanterne": false},
         {"id": "issue_jour", "repere": "salle-tour", "source": "AJ02-1320000", "titre": "La porte derrière le trône", "mode": "marche", "soir": 0, "champ": 60.9, "decentrement": 0.762, "roulis": 8.05, "passage": 42, "niveau": 20, "lanterne": false}
       ]
+    },
+    {
+      "titre": "Sous le palais de Fer Noir",
+      "interieur": "douves",
+      "repere": "palais",
+      "vues": [
+        {"id": "douves_escalier", "prise": "escalier", "source": "AJ12-0460000", "titre": "La grande volée bleue", "sol": -12.92},
+        {"id": "douves_colonnade", "prise": "colonnade", "source": "AJ12-0465000", "titre": "Le ressaut des arcades"},
+        {"id": "douves_plongee", "prise": "plongee", "source": "AJ12-0569000", "titre": "Les bandes de rive", "sol": -12.92},
+        {"id": "douves_brique", "prise": "brique", "source": "AJ12-0613000", "titre": "Le lit des briques"},
+        {"id": "douves_carrefour", "prise": "carrefour", "source": "AJ12-0810000", "titre": "La percée blanche", "sol": -17.34},
+        {"id": "douves_bornes", "prise": "bornes", "source": "AJ12-0825000", "titre": "Les deux pierres de la porte", "sol": -17.34},
+        {"id": "douves_chambre", "prise": "chambre", "source": "AJ12-0840000", "titre": "La chambre sans fenêtre", "sol": -17.34},
+        {"id": "douves_console", "prise": "console", "source": "AJ12-1000000", "titre": "Le retour vers les dalles bleues", "sol": -17.34},
+        {"id": "douves_veines", "prise": "veines", "source": "AJ12-1095000", "titre": "Les veines sous le verre", "sol": -17.34}
+      ]
     }
   ]
 }

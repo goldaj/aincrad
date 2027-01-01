@@ -12,12 +12,14 @@ uniform vec3 bassin=vec3(0.);
 uniform int qualite=2;
 uniform float soir=0.;
 uniform vec3 soleil;
+uniform bool couches_eau=false;
 varying vec3 monde;
 varying float couche;
 
 void vertex() {
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
-	couche=round(UV2.x);
+	// UV2.y réserve 1 aux plans d'eau couverts en altitude et 2 aux chutes.
+	couche=couches_eau?round(UV2.y):.0;
 }
 
 float fond(vec2 uv,mat4 retour){
@@ -56,7 +58,7 @@ vec4 image_reflechie(vec3 p,vec3 axe,mat4 projection,mat4 inverse_vue,int n){
 }
 
 void fragment(){
-	bool sous_roche=monde.y<.5;
+	bool sous_roche=monde.y<.5||couche>.5;
 	vec2 p=monde.xz;
 	float k=texture(bruit,p*.288+TIME*vec2(.023,-.017)).r;
 	float l=texture(bruit,p*vec2(.49,.879)-TIME*vec2(.037,-.06)).r;
@@ -79,7 +81,7 @@ void fragment(){
 	vec3 v=mat3(INV_VIEW_MATRIX)*rayon;
 	vec3 repli=sous_roche?mix(vec3(.022,.048,.095),vec3(.066,.182,.194),.27+k*.63):nuage;
 	vec3 image=repli;
-	if(qualite>=2 && -VERTEX.z<81.) {
+	if(qualite>=2 && couche<1.5 && -VERTEX.z<81.) {
 		vec4 scene=image_reflechie(VERTEX+n*.043,rayon,PROJECTION_MATRIX,INV_PROJECTION_MATRIX,qualite==2?13:19);
 		image=mix(repli,scene.rgb,scene.a*(1.-smoothstep(44.,81.,-VERTEX.z)));
 	}
@@ -109,4 +111,14 @@ void fragment(){
 	}
 	ALBEDO=couleur;
 	ALPHA=.986;
+	if(couche>1.5){
+		// Les filets passent après les surfaces opaques. L'ordonnée
+		// des mailles est proportionnelle au temps de chute.
+		vec2 uv_chute=vec2(UV.x*2.,UV.y*1.14-TIME*1.81);
+		float fil=texture(bruit,uv_chute).r;
+		float glisse=smoothstep(.43,.88,fil+.119*sin(39.*uv_chute.y+7.*UV.x));
+		float ecume=smoothstep(.91,1.,UV.y);
+		ALBEDO=mix(vec3(.026,.274,.296),vec3(.69,.981,.957),glisse*.73+ecume*.23);
+		ALPHA=clamp(.377+.61*glisse+.163*ecume,.0,.98);
+	}
 }

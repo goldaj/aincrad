@@ -147,6 +147,16 @@ void fragment() {
 	float couronne=1.-smoothstep(15.6,22.94,distance_ile+rides.x*1.173+flot.y*1.347);
 	eau=mix(eau,vec3(.012,.311,.319),rive*lagon*.54);
 	eau=mix(eau,vec3(.082,.674,.538),couronne*.76);
+	// Dans l'anse claire, la couleur du lit de sable se perd au pied
+	// des falaises. La réfraction reste calée sur les reliefs sous l'eau.
+	float butte=1.-smoothstep(36.,61.,distance_ile);
+	float flottant=distance_ile+flot.x*3.1+flot.y*1.638+rides.y*.741;
+	float ceinture=1.-smoothstep(15.83,26.76,flottant);
+	float rive_claire=butte*(1.-profondeur);
+	vec3 gorge=mix(vec3(.006,.089,.147),vec3(.012,.195,.279),
+		.431+.284*flot.x+.171*rides.x+.438*ceinture);
+	vec3 tour=vec3(.041,.734,.659)*(.967+.214*rides.y+.28*flot.x);
+	eau=mix(eau,mix(gorge,tour,ceinture),rive_claire*smoothstep(.19,1.18,trajet));
 	float volute=sin(hauteur*7.+rides.x+flot.y*3.1-t*.54);
 	vec2 remous=flot*.413+rides*.312;
 	float arriere=1.-smoothstep(.17,1.84,hauteur+volute*.14);
@@ -159,6 +169,8 @@ void fragment() {
 	vec3 couleur=mix(eau,image,transmission);
 	couleur+=vec3(.157,.466,.364)*ligne*(.138*lagon+.554*arriere)*jour*(1.-smoothstep(27.,81.,d));
 	couleur*=mix(vec3(.673,.797,.882),vec3(1.),smoothstep(.054,.426,image.g));
+	float bord_ile=rive_claire*ceinture*(1.-smoothstep(1.76,3.98,hauteur));
+	couleur+=vec3(.471,.578,.511)*jour*bord_ile*ligne*(.167+.639*clamp(oeil.y,.0,1.));
 	vec3 ciel=mix(vec3(.267,.633,.933),vec3(.89,.965,1.),smoothstep(.05,.76,flot.x+.33));
 	ciel=mix(ciel,mix(vec3(.159,.131,.234),vec3(1.,.534,.293),max(0.,dot(soleil,axe))),soir);
 	vec4 reflet=image_eau(VERTEX+mat3(VIEW_MATRIX)*vec3(.0,.034,.0),mat3(VIEW_MATRIX)*axe,
@@ -168,7 +180,8 @@ void fragment() {
 	reflet_loin=mix(reflet_loin,vec3(.006,.057,.091),profondeur);
 	vec3 retour=mix(reflet_loin,reflet.rgb,reflet.a);
 	retour*=mix(vec3(1.),vec3(.593,.754,1.118),caldeira);
-	couleur=mix(couleur,retour,clamp(.136+.754*fresnel+.172*reflet.a,.09,.976));
+	float part_reflet=clamp(.136+.754*fresnel+.172*reflet.a,.09,.976);
+	couleur=mix(couleur,retour,part_reflet*(1.-.52*bord_ile));
 	float eclat=max(.0,dot(axe,soleil))*(1.-profondeur);
 	couleur+=mix(vec3(1.,.953,.79),vec3(1.,.561,.252),soir)*
 		(2.84*pow(eclat,853.)+.33*pow(eclat,78.));
@@ -180,6 +193,11 @@ void fragment() {
 	float biais=dot(axe,normalize(soleil+vec3(.041,.47,.108)));
 	float points=smoothstep(.513,.642,flot.y+rides.x+ligne*.224);
 	couleur+=vec3(.762,.953,1.)*points*(.2+.67*max(.0,biais))*(1.-smoothstep(19.,64.,d))*jour;
+	// L'éclat des remous reste clair au bord des cascades. Entre les
+	// vasques et la plage, la fosse est plus sombre que le haut-fond.
+	float recul=rive_claire*smoothstep(.047,.356,regard)*smoothstep(.24,1.149,trajet);
+	couleur=mix(couleur,couleur*mix(vec3(.153,.336,.502),vec3(.417,1.072,.946),ceinture),
+		recul*(1.-.72*ecume));
 	float distance_brumes=1.-exp(-d*.000864);
 	float horizon=smoothstep(.39,.98,d/distance_vue);
 	vec3 loin=mix(vec3(.421,.716,.837),vec3(.961,.489,.291),soir);

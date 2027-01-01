@@ -87,23 +87,7 @@ static func presenter(m:Control) -> void:
 	m._label(m.panneau,d.nom,645,136,400,48,27 if d.nom.length()<=28 else 22,m.BLANC,m.titre)
 	m._label(m.panneau,d.rue,646,183,400,29,16,m.CLAIR)
 	var actif:String=m.passages.lieu(m.position_carte) if dedans else ""
-	var double:bool=d.stations.size()>10
-	var lignes:=ceili(d.stations.size()*.5) if double else int(d.stations.size())
-	var intervalle:=minf(38.,354./maxi(1,lignes))
-	for i in d.stations.size():
-		var a:Array=d.stations[i]
-		var x:=645. if i<lignes else 851.
-		var y:float=221.+(i%lignes)*intervalle
-		var b:Button=m._onglet_plan("%02d    %s"%[i+1,a[0]],Rect2(x,y,199 if double else 397,intervalle-4.),
-				func():selection(carte,i),false,13 if double else 16)
-		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-		b.tooltip_text=a[0]
-		b.mouse_entered.connect(func():selection(carte,i))
-		b.focus_entered.connect(func():selection(carte,i))
-		if a[0]==actif:
-			b.add_theme_color_override("font_color",m.MENTHE)
-			selection(carte,i)
+	legende(m,carte,d,actif)
 	var id:=int(d.id)
 	var bouton:Button=m._bouton(m.panneau,"Retrouver la rue" if dedans else "Rejoindre le seuil",
 			Rect2(645,598,397,53),func():m.point.emit(id),false,true)
@@ -131,6 +115,61 @@ static func ajuster_onglet(tab:Button,rect:Rect2,nom_complet:String) -> void:
 	# Reapply after changing the minimum size, not before.
 	tab.position=rect.position
 	tab.size=rect.size
+
+
+# Une seule légende pour les pièces, paliers et escaliers. Les numéros restent
+# ceux du plan, y compris quand on feuillette les noms au-delà du vingtième.
+const PAR_PAGE=18
+
+static func legende(m:Control,carte:Control,d:Dictionary,actif:String) -> void:
+	var total:int=d.stations.size()
+	var pages:=ceili(total/float(PAR_PAGE)) if total>20 else 1
+	var double:=total>10
+	var lignes:=9 if pages>1 else (ceili(total*.5) if double else total)
+	var pas:=34. if pages>1 else minf(38.,354./maxi(1,lignes))
+	var liste:Array[Button]=[]
+	var depart:=0
+	var hauteurs:Array[float]=[]
+	if d.get("superpose",false): hauteurs=niveaux_plan(d)
+	var etage:=niveau_proche(hauteurs,carte.altitude)
+	for i in total:
+		var a:Array=d.stations[i]
+		var j:=i%PAR_PAGE if pages>1 else i
+		var x:=645. if j<lignes else 848.
+		var rect:=Rect2(x,221.+(j%lignes)*pas,194 if double else 397,pas-4.)
+		var b:Button=m._onglet_plan("%02d   %s"%[i+1,a[0]],rect,
+				func():selection(carte,i),false,13 if double else 16)
+		b.name="LieuInterieur%d"%i
+		b.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		ajuster_onglet(b,rect,a[0])
+		b.mouse_entered.connect(func():selection(carte,i))
+		b.focus_entered.connect(func():selection(carte,i))
+		if a[0]==actif and sur_plan(a,3,hauteurs,etage):
+			b.add_theme_color_override("font_color",m.MENTHE)
+			depart=floori(i/float(PAR_PAGE))
+			carte.accent=i
+			carte.queue_redraw()
+		liste.append(b)
+	if pages<=1: return
+	var gauche:Button=m._onglet_plan("‹",Rect2(645,535,51,43),func():pass,false,23)
+	var droite:Button=m._onglet_plan("›",Rect2(991,535,51,43),func():pass,false,23)
+	gauche.tooltip_text="Repères précédents"
+	droite.tooltip_text="Repères suivants"
+	var pagination:Label=m._label(m.panneau,"",702,535,283,43,16,m.CLAIR)
+	pagination.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var afficher:=func(numero:int):
+		var premier:=posmod(numero,pages)*PAR_PAGE
+		var fin:=mini(total,premier+PAR_PAGE)
+		for i in total: liste[i].visible=i>=premier and i<fin
+		pagination.text="Repères %d – %d sur %d"%[premier+1,fin,total]
+		pagination.set_meta("page",posmod(numero,pages))
+	gauche.pressed.connect(func():afficher.call(int(pagination.get_meta("page"))-1))
+	droite.pressed.connect(func():afficher.call(int(pagination.get_meta("page"))+1))
+	afficher.call(depart)
+
+
+static func sur_plan(a:Array,colonne:int,hauteurs:Array[float],etage:int) -> bool:
+	return etage<0 or a.size()<=colonne or niveau_proche(hauteurs,a[colonne])==etage
 
 
 static func selection(carte:Control,i:int) -> void:
@@ -179,9 +218,14 @@ static func rectangle(c:Control,a:Array) -> Rect2:
 static func dessiner(c:Control) -> void:
 	var d:Dictionary=c.plan
 	c.draw_rect(Rect2(Vector2.ZERO,c.size),FOND)
+	var hauteurs:Array[float]=[]
+	if d.get("superpose",false): hauteurs=niveaux_plan(d)
+	var etage:=niveau_proche(hauteurs,c.altitude)
 	for fond in [true,false]:
 		for a:Array in d.pieces:
-			if not fond and not niveau(a,c.altitude): continue
+			if not fond:
+				if etage<0 and not niveau(a,c.altitude): continue
+				if not sur_plan(a,4,hauteurs,etage): continue
 			var rect:=rectangle(c,a)
 			if fond: c.draw_rect(rect.grow(1.),TRAIT)
 			c.draw_rect(rect,Color("284854") if fond else SOL)
@@ -216,13 +260,10 @@ static func dessiner(c:Control) -> void:
 		c.draw_line(point-axe.orthogonal()*6.,point+axe.orthogonal()*6.,PORTE,5.,true)
 		c.draw_line(point,point+axe*7.,PORTE,2.,true)
 	if not c.mini:
-		if d.get("superpose",false):
-			var niveaux:=niveaux_plan(d)
-			var proche:=niveau_proche(niveaux,c.altitude)
-			if proche>=0:
-				var niveau_nom:="Niveau %d • %+.2f m"%[proche,niveaux[proche]]
-				c.draw_rect(Rect2(10,8,183,25),Color(FOND,.95))
-				c.draw_string(c.police,Vector2(17,26),niveau_nom,HORIZONTAL_ALIGNMENT_LEFT,169.,13,PORTE)
+		if etage>=0:
+			var niveau_nom:="Niveau %d • %+.2f m"%[etage,hauteurs[etage]]
+			c.draw_rect(Rect2(10,8,183,25),Color(FOND,.95))
+			c.draw_string(c.police,Vector2(17,26),niveau_nom,HORIZONTAL_ALIGNMENT_LEFT,169.,13,PORTE)
 		var nord:Vector2=Vector2(d.dehors[0],-d.dehors[1]).normalized()
 		var compas:=Vector2(c.size.x-30.,40.)
 		c.draw_line(compas,compas+nord*14.,SABLE,2.,true)
@@ -231,7 +272,7 @@ static func dessiner(c:Control) -> void:
 			var a:Array=d.stations[i]
 			var q:Vector2=c.localiser(Vector2(a[1],a[2]))
 			var choisi:bool=i==c.accent
-			if not choisi and a.size()>3 and absf(a[3]-c.altitude)>2.775 and d.get("superpose",false): continue
+			if not sur_plan(a,3,hauteurs,etage): continue
 			var ton:=PORTE if choisi else SABLE
 			if choisi: c.draw_circle(q,17.,Color(PORTE,.246),true,-1.,true)
 			c.draw_circle(q,11.8,c.ENCRE,true,-1.,true)

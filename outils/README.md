@@ -89,11 +89,24 @@ La séance est une liste JSON. Chaque entrée donne `titre`, `quart` parmi NO, N
 
 ### Retrouver ces angles dans le jeu
 
-[Le parcours du premier plateau](plateau/regards.json) ordonne les vues en sept chapitres. Chaque station nomme sa pose de [surface](plateau/cotes.json) ou du passage, ses images de référence, un repère V2 et la façon de l’approcher. Un même angle peut servir à deux références, comme aux gradins. Le lecteur accepte `--visite outils/plateau/regards.json`. Ajouter alors à chaque paire du fichier de séance le champ `"station": "corniche_55"` avec l’identifiant correspondant. Pour une vue de contrôle prise depuis un autre endroit, comme `"station": "iris_55"`, ajouter aussi `"complement_de": "lame_55"` avec l’identifiant de la vue principale de la même source. Le bouton **Autres angles** rend ces paires supplémentaires visibles.
+[Le parcours du premier plateau](plateau/regards.json) ordonne les vues en huit chapitres. Chaque station nomme sa pose de [surface](plateau/cotes.json) ou du passage, ou s’appuie sur la pose déjà enregistrée dans sa pièce. Elle précise ses images de référence, un repère V2 et la façon de l’approcher. Un même angle peut servir à deux références, comme aux gradins. Le lecteur accepte `--visite outils/plateau/regards.json`. Ajouter alors à chaque paire du fichier de séance le champ `"station": "corniche_55"` avec l’identifiant correspondant. Pour une vue de contrôle prise depuis un autre endroit, comme `"station": "iris_55"`, ajouter aussi `"complement_de": "lame_55"` avec l’identifiant de la vue principale de la même source. Le bouton **Autres angles** rend ces paires supplémentaires visibles.
 
 [Préparer les cadrages](plateau/preparer_regards.py) sans argument vérifie les poses et leur rattachement. Avec un répertoire neuf hors du dépôt, l’outil copie le projet sans ses caches, ajoute le [script de visite](plateau/visiter.gd) et compile les axes. L’option `--points` écrit séparément une fiche de raccord à la carte. Pour les survols, le repère au sol reste l’accès à pied. Lire la [revue du 001](../docs/plateau/revue.md#visite-des-lieux-emblématiques-du-001) pour les limites de ces rapprochements.
 
 Pour un contrôle court, `--stations` produit le fichier qu’utilise `controle_regards.gd` sans recopier le projet. `--serie` fournit les axes aux viseurs de l’atelier, par heure, par horizon ou par passage avec `--passage 42 20`. L’exemple de la [grande salle du 001](../docs/plateau/passages.md#portes-entrelacs-et-chapelle-basse--1er-janvier-2027) montre aussi comment essayer une [banque isolée](plateau/epreuve_banques.py), vérifier sa reconstruction et contrôler les points d’appui. Ces commandes restent hors de l’interface du jeu.
+
+Pour les [salles intérieures](../docs/plateau/essais.md#neuf-cadrages-sous-le-palais--1er-janvier-2027), la pose vient du plan de la salle. Exemple des neuf vues du souterrain, avec un dossier neuf sur D et la variable `$godot` réglée sur le moteur de l’atelier. Sur le poste partagé, conserver la réservation commune avant le lancement de Godot.
+
+```powershell
+$releve = Join-Path "D:/Codex/tmp" ("angles-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $releve | Out-Null
+python -B outils/plateau/preparer_regards.py --passage 1002 0 --serie "$releve/douves.json" --points "$releve/points.json" --stations "$releve/stations.json"
+$controle = (Resolve-Path outils/plateau/controle_regards.gd).Path
+$circuit = ((Get-Content "$releve/douves.json" -Raw | ConvertFrom-Json).PSObject.Properties.Name) -join ","
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --fixed-fps 30 --script $controle -- --jouer --regards --regard=douves_escalier "--stations=$releve/stations.json" "--circuit=$circuit"
+```
+
+Le fichier `douves.json` s’emploie également dans [le contrôle des pièces](plateau/controle_interieurs_001.gd) avec `--lieu=douves` et `--serie=…`. Les coordonnées sont locales à la salle et le dernier nombre indique si le cadrage est en hauteur.
 
 Exemple PowerShell avec Godot 4.8, dans une session de test aux préférences isolées. Affecter à `$godot` l’exécutable console, à `$seance` un répertoire de travail privé hors dépôt et à `$fonds` la racine du fonds existant. Partir de la racine du projet. Les dossiers de la copie et de l’export et le fichier de raccord doivent être libres.
 

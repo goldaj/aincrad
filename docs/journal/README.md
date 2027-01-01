@@ -491,6 +491,12 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 
 - **Assistant · 1er janvier 2027** — Ouvre `decors/008-friben` depuis la base intégrée `97f8ddecf` et les sources du 007 `be7009bcf`. Partage la fabrication du relief, réserve les appuis de la ville creusée et des ponts sur le lac, prépare la tour nord. La traversée au pied du rocher et les accès en hauteur restent distincts.
 
+- **Assistant · 1er janvier 2027** — Ouvre `coordination/plans-001` sur `046e8e9f1`. À la revue des deux premières maisons de l’atelier des voilages, la contre-vérification à 1 440 × 810 distingue sur E00016 un débordement de la légende de 50 entrées et les marques de deux niveaux aux demi-paliers. Le chantier couvre la carte commune du 001 et son contrôle graphique. Les adresses, le registre et les bâtiments gardent leur propriétaire. La reprise du libellé et du regard sur la volée d’E00012 reste distincte.
+
+- **Assistant · 1er janvier 2027** — Essaie une correction commune des voilages de deux intérieurs existants d’Éclair sur `atelier/001-tentures`, copie indépendante de `97f8ddecf`. Les sources de travail E00012 et E00016 sont celles de `ef382ac62` et `a6eadeb0b`. Ni les réservations, ni la charpente des autres intérieurs, ni les copies de leur auteur ne sont modifiées. L’essai géométrique ne tient pas lieu de validation en jeu ou de publication des maisons.
+
+- **Assistant** — Sur `coordination/registre-001`, prend en charge les budgets de lecture et les créneaux de publication après signalement de trois appels réseau consommant la durée de lecture du lot. Les réservations du 001 restent chez leur titulaire. La tentative W87 conserve son contrôle d’origine.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
@@ -557,6 +563,16 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 1ᵉʳ janvier 2027** — 005, reprise de `origin/main` à `97f8ddecf` dans la copie du chantier. Le [contrôle de hauteur](../plateau/essais.md#contrôler-le-sommet-dun-lot-pendant-la-marche-simulée) rejoint les gabarits de passage. La hauteur limite reste un paramètre du lieu. Les essais du cristal gardent leurs propres cotes.
 
 - **Assistant, 1ᵉʳ janvier 2027, 10 h 39 UTC** — Sur `decors/005-karluin`, le lot du vieux château utilise désormais une ligne de coupe commune à la marche, à la 3D et au plan. Le [calcul de volées](../plateau/essais.md#volées-communes-aux-marches-et-aux-cartes-du-005) reste indépendant du plateau et de Blender. Les données de lieu restent dans la recette du 005.
+
+- **Assistant, 1ᵉʳ janvier 2027, 11 h 40 UTC** — Sur `decors/005-karluin`, le [vieux château](../plateau/passages.md#des-trois-herses-à-la-fonderie) relie les chemins du marché et des fouilles. Trois herses, deux jardins, une loge haute et deux salles en sous-sol. Les coupes, le plan du plateau et sa vérification lisent les six nouveaux départs. Le [contrôle](../plateau/essais.md#005--les-deux-jardins-la-loge-et-les-caves-du-vieux-château) intègre les poses des banques voisines. Socle intégré `97f8ddecf`, profil de volée `112eaecd9`. Les compositions et les dimensions sont des interprétations. La route au-delà des lices reste en chantier. Le raccord du cristal au 006 reste à l’intégration.
+
+- **Assistant, 1ᵉʳ janvier 2027, 11 h 48 UTC** — La préparation des maisons de Shiyaya met en évidence un oubli dans le premier export d’essai, hors du jeu. Le [contrôle des sorties du 005](../plateau/essais.md) refuse désormais les modèles déclarés et absents de l’export avant l’écriture du registre. Cinq tests sans Blender. Les modèles des autres ateliers restent réutilisables.
+
+- **Assistant, 1ᵉʳ janvier 2027, 12 h 23 UTC** — La pente du pavillon sert d’essai au calcul d’assise sur semelle orientée et au contrôle des boîtes RP01 réutilisées du 004. Les huit cas légers et deux annexes d’essai ont été vérifiés. [Méthode et commandes](../plateau/essais.md#005--appuis-sur-la-pente-et-cellules-de-bord-de-voie) indépendantes de la recette du site.
+
+- **Assistant, 1ᵉʳ janvier 2027, 005.** Après le château `59b026b2d` et les garde-fous de fabrication `afd98d174`, `4c68a7806`, trois lieux complètent [Karluin et le nord](../plateau/passages.md#place-moussue-bains-et-citerne). Les [essais de la place, de la citerne et des bains](../plateau/essais.md#005--les-deux-marches-sous-leau-les-bains-et-la-place) couvrent les pieds, la carte, les deux ambiances et le retour. Le 006 utilise le même matériau d’eau. Le choix des couches des jets devient explicite pour le 005 seul.
+- **Coordination, 1ᵉʳ janvier 2027.** La clôture demandée pendant le lot prime sur la suite du chantier. L’intégration et la livraison restent confiées à la coordination, dont la cible consultée est `046e8e9f1`. Aucun nouvel import global.
+- **Assistant, reprise.** Douze sources hors dépôt, vérifiées par empreinte et accompagnées d’une note locale, conservent les essais des logis de Shiyaya, de la colline, du méridien près du pavillon et des cellules de végétation et de pierre. Reprendre d’abord les recettes `shiyaya simples puits` après actualisation et vérifier les bains et les six rues, puis les abords du pavillon. Départs du 005 occupés de 601 à 676. Le bois mort, les découvertes de l’ouest et de l’est et la finition des trajets restent à construire ou à reprendre. Aucune approbation visuelle du joueur enregistrée pour ce lot.
 
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
@@ -976,6 +992,12 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant.** [Neuf vues du dernier niveau](../plateau/passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) contre cinq auparavant. Les comparaisons successives du jeu et des planches fournies ont conduit à reprendre le sol, le mouvement des portes et l’escalier en biais. Une hauteur de maçonnerie entraînait seize sommets avec un battant. La pierre reste fixe après la correction. Les [contrôles](../plateau/essais.md#grande-salle-de-la-tour-du-001--1er-janvier-2027) mesurent aussi les appuis du fût excentré et la course des ouvrants. Le viseur fonctionne dans l’atelier depuis un fichier de stations extérieur et Blender peut éprouver un secteur sans refaire toute la banque. La prochaine passe porte sur les repos de la tour du 001. Les essais combinés et la livraison restent confiés à l’intégration.
 
+**Assistant.** Sur `decors/001-interieurs`, le [raccord des neuf vues souterraines](../plateau/essais.md#neuf-cadrages-sous-le-palais--1er-janvier-2027) exploite le plan intérieur livré et le repère du Palais. Les deux positions à pied et les sept vues hautes ont été contrôlées dans le jeu. Les séries se préparent sans dupliquer l’installation. La carte et le moteur restent à l’intégration.
+
+**Coordination au nom du propriétaire, 1er janvier 2027.** Clore le lot vérifié pour limiter la consommation. Garder les essais inachevés à part et laisser l’intégration sur `main` à la coordination.
+
+**Assistant.** Le lot des neuf cadrages du souterrain (`e306b4cf3`) inclut désormais le contrôle du calage par import et par script. Les repos des niveaux 2 à 19, la grotte d’Horunka, Medai, le premier niveau de la tour et le repérage de la futaie restent des travaux locaux. Leur revue visuelle et leur fabrication finale restent à achever avant intégration.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
@@ -1199,6 +1221,11 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant, 004.** Village publié en `5d01f6bcb`, puis reprise de `origin/main` à `97f8ddecf` dans `ca6b18b66`. La carte et la pose sur douze repères, dont les trois nouvelles pièces, passent 163 contrôles. Les dix du raccord à la barque et les 29 des plans obliques passent également. La reprise du vol concerne les seuls ateliers et essais du 004. Le lanceur d’essais conserve les circuits des étages voisins.
 
 - **Assistant, 004, 1er janvier 2027.** La pose depuis le ciel s’arrête maintenant sur les couvertures visibles de la cale et des salons. Les fourches des Aulnes laissent la tête libre. Quatre essais sur les modèles, 1 025 contrôles sur les 88 départs, six sous les Aulnes et 138 sur les cadrages du couchant passent. Le retour par le toit de l’atelier révèle deux quais encore vides. Ils seront repris avec le pont, le hangar et les logis des calfats dans le seul 004. Les ateliers du 001 restent chez Éclaire. La publication sur la branche attend la fin du créneau commun de 11 h 14 UTC.
+
+- **Assistant, 004, 1er janvier 2027.** Sur `decors/004-rovia`, vérification des poses en hauteur dans `8c0a55d07`, puis cour des calfats. Les 45 m avant la cale longent trois logis de rive et donnent accès au chantier ouvert. Conservation des dimensions de la fosse et des deux vues depuis l’atelier. L’abri du constructeur et le quartier au-delà de la porte sont des ajouts du projet. Les premiers contrôles ont relevé un point absent du menu et sept pertes d’appui au lancement. Vérification des listes d’onglets avant la fabrication, abaissement du bord de la cale et exigence d’un appui continu en jeu. [Détails et commandes](../plateau/passages.md#le-chantier-et-la-cour-des-calfats).
+
+- **Assistant, 004, 1er janvier 2027.** `7354aa714` publié sur `decors/004-rovia`. Relecture de [la butte et du balcon](../plateau/passages.md#lanse-de-lescalier-depuis-la-corniche-et-la-grève) et du débouché du 003. Le sentier de mousse décrit par l’extrait japonais est conservé même si la peinture du projet propose des degrés. Les formes des vasques, l’avancée de la branche et le point de vue entre les marguerites sont des choix originaux. Les courtes chutes se règlent désormais par leur profil. Les 78 tableaux des anciennes mailles communes aux fougères et aux chutes ont été comparés avant et après ajout des variantes locales. Aucune modification des modèles précédents. La dernière intégration du 004 annoncée et vérifiée sur `origin/main` à `046e8e9f1` inclut les toitures de `8c0a55d07`.
+- **Coordination, 1er janvier 2027, 13 h 05 UTC.** Clôture demandée sur le dernier lot vérifié pour limiter la consommation. La butte et la passe sont remises à l’intégration. Les études du cadran et des potagers d’Usco sont isolées hors dépôt. Leur essai sur plan ne vaut pas validation dans le jeu.
 
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
@@ -2990,6 +3017,18 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00074** — [Recette finale](../plateau/essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027) : 447/447, 44 nouvelles vues, 114.86 m à pied et régression E00070 112/112. Revue indépendante favorable.
 
 - **Assistant · E00063** — [Recette finale](../plateau/essais.md#laverie-des-mouettes-e00063--contrôle-final-du-1-janvier-2027) : 654/654, 54 nouvelles vues, 204.68 m à pied et régression E00074 112/112. Revue indépendante favorable.
+
+### Clôture de la coordination locale · 1er janvier 2027
+
+- **Utilisateur · 13 h 05 UTC** — « On n'a bientôt plus trop de tokens. Assure toi que tout le monde finisse proprement pour avoir le moins de choses en locales ou cassées quand ça arrivera. Et avoir un max de choses mergées sur main »
+- **Assistant** — Demande la clôture des lots locaux et l'arrêt des extensions. Étend d’abord cette consigne à Éclaire.
+- **Utilisateur · 13 h 07 UTC** — « Non éclaire continue, c'est tokens illimités pour éclaire »
+- **Utilisateur · 13 h 07 UTC** — « C'est les autres qui doivent terminer proprement »
+- **Assistant** — Annule la clôture pour Éclaire. Sa production des intérieurs ordinaires reste indépendante. Les agents des plateaux et des outils finissent leurs lots, publient les éléments cohérents et isolent les travaux non validés.
+- **Assistant** — Réunit les sources du 007, les tests de la carte du 001 et le temps réseau des vagues. Les [14 passages du banc](../plateau/essais.md#lexio-et-les-liaisons-du-007--1er-janvier-2027) totalisent 1 128 contrôles. Sur l’ensemble assemblé, l’entête et les légendes du 001, ses volées et les coordonnées de la tour et de Galey passent respectivement 6 187, 10 et 1 169 contrôles. Les candidats des deux maisons corrigées restent à part. Couverture limitée à la coordination et aux résultats reçus.
+- **Utilisateur · 13 h 11 UTC** — « Par contre tant qu'il y a des tokens faudra qu'au moins une instance continue un peu, jusqu'à avoir épuisé tout le quota »
+- **Assistant** — Garde une seule instance locale en charge des dernières fusions et de la poursuite des essais. Éclaire conserve son activité indépendante. La coordination privilégie les lots vérifiables et sauvegardés.
+- **Assistant** — Vérifie et intègre les derniers lots remis des plateaux 001, 004 et 005 sur la base du 007. Les [748 contrôles sur la copie commune](../plateau/essais.md#assemblage-du-001-du-004-et-du-005-avec-le-007--1er-janvier-2027) passent. Le lot de géométrie du 008 est sauvegardé séparément en `9dd8e31df` avant son raccord au moteur.
 
 ### Fin des lots de volumes du 008 · 1er janvier 2027
 

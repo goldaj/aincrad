@@ -35,6 +35,9 @@ void fragment() {
 		couleur=mix(vec3(.176,.448,.671),vec3(.873,1.064,1.181),intensite);
 		alpha=(.153+.673*intensite+.207*eclair)*(.65+.35*smoothstep(3.,11.,length(VERTEX)))*(1.-smoothstep(.424,1.12,abs(angle)+.406*(.5-c)+.294*(.5-b)+.34*(.5-filet)));
 	} else {
+		// Les remous adhèrent au dessus du plan d'eau. Sous les vasques
+		// en surplomb, seule la brumisation passe devant la chute aval.
+		if(CAMERA_POSITION_WORLD.y<monde.y-.072) discard;
 		vec2 p=UV*2.-1.;
 		float d=length(p);
 		float a=texture(bruit,p*.656-t*.068).r;

@@ -50,6 +50,8 @@ La copie fournie dans `outils/plateau` partage le même fichier SQLite. Pour une
 
 L’outil coordonne les copies qui utilisent la même base locale. Les autres postes et les écritures extérieures restent détectés par les contrôles d’origine, qui restent intacts. Les commits locaux et les essais continuent pendant l’attente. [Essais de concurrence et d’expiration](outils/tests/test_creneau_publication.py).
 
+La [lecture chronométrée des vagues](outils/plateau/reservations_001/RESERVE_WAVE.md#distinguer-le-temps-des-objets-et-celui-des-échanges-git) sépare sur demande le temps réseau du budget cumulé du lecteur. L’option reste explicite. Tous les contrôles des références restent obligatoires.
+
 ## Jeu, atelier et conservation locale
 
 [Décision du 30 décembre](docs/journal/README.md#finition-du-001-et-conservation-locale--30-décembre-2026). Présenter au joueur **Aincrad** en exploration libre. La carte et la mini-carte, le déplacement à pied, le vol et les accès restent disponibles. Les parcours guidés et les cadrages de vérification relèvent uniquement de l’atelier. Aucun mode « visite » ou « promenade », bouton, raccourci, message d’aide ou commande de ce type dans l’interface PC ou VR. Les versions antérieures et le journal gardent leur vocabulaire d’époque.

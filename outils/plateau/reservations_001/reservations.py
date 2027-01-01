@@ -8,8 +8,8 @@ KEY=re.compile('(?:e[0-9]{5}|[rl][0-9]{4})'); SHA=re.compile('[0-9a-f]{40}'); OW
 class Conflict(ValueError): pass
 class Git:
  def __init__(self,repo,remote='origin'): self.repo=P(repo);self.remote=remote
- def run(self,*a,data=None,check=True,env=None):
-  p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false','-C',str(self.repo),*a],input=data,capture_output=True,env=env)
+ def run(self,*a,data=None,check=True,env=None,timeout=None):
+  p=subprocess.run(['git','-c','gc.auto=0','-c','maintenance.auto=false','-C',str(self.repo),*a],input=data,capture_output=True,env=env,timeout=timeout)
   if check and p.returncode:raise RuntimeError('git: '+p.stderr.decode(errors='replace').strip())
   return p
  def get(self,*a,**kw): return self.run(*a,**kw).stdout.decode().strip()

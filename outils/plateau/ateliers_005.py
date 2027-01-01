@@ -38,6 +38,14 @@ SCENES_005 = {
     "dedale": "GrandeEnceinte005",
     "marche": "HalleDesToiles005",
     "guet": "GuetDesOranges005",
+    "fonte": "FonderieDuChateau005",
+    "courtine": "LesTroisHerses005",
+    "donjon": "LogeDuCouchant005",
+    "preau": "JardinDesNeufSons005",
+    "barbacane": "LicesDesTroisHerses005",
+    "parvis": "PlaceMoussue005",
+    "citerne": "CiterneDesArcs005",
+    "bains": "BainsDeShiyaya005",
 }
 
 

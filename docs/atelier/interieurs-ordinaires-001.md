@@ -145,3 +145,17 @@ La première maison de stock matérialisée (E10077) a arrêté la phase géomé
 Le décodeur conserve le chemin existant pour les chaînes HTML valides. Pour les anciens tableaux numériques RGB ou RGBA bornés et finis, il applique l’inverse gamma 2,2, quantifie sur 8 bits et conserve l’alpha linéaire ; toute forme invalide laisse la valeur par défaut. Ce n’est pas une conversion sRGB normalisée par morceaux ni une autorisation de nouveaux formats arbitraires. Ni le shader, ni le modèle, ni les plans archivés ne changent.
 
 Contre-revue du patch ; hôte Godot isolé : 1 383 contrôles du décodeur dont 64 plans historiques et 21 paramètres identiques, puis 120/120 couleurs attendues exactement reconnues. Test du script chargeant le runtime complet : 35/35, stderr vide ; E10077 exact importé avec correctif local : 210/210 contrôles géométrie/marche et régression native E41 112/112. Preuves SHA-256 `179ed95134bb4070e119dc754d818dcf17a4ba0e504280dbc10fbea6349e5c16`, `2536dea052b80cd8a215c679e003f180ed9d9e0e29396b03bf842f813fcfcb7e`, `6c4ffb0b83a6a4f3e6c6a89d73f617395c97c6692d8a81764f70482aa8dcad8c`. La recette graphique complète E10077 sur la base intégrée reste requise : aucune validation de maison par échantillonnage.
+
+### Reprise des rosettes et des fils d’indigo · 1er janvier 2027
+
+Sur la branche `atelier/001-tentures`, la classe `BaieCourte` s’emploie à la demande dans les recettes de fenêtres sur des murs étroits. La menuiserie de la Cité, les battants clos et les autres maisons gardent leur réglage initial. Deux consoles portent une tringle moins longue que la baie. Les cinq attaches de chaque pan rejoignent le sommet de ses plis. Les fenêtres trop proches des marches, poutres, cloisons ou meubles reçoivent des losanges de bronze dans le plan du vitrage. Chaque recette nomme les travées qui le nécessitent.
+
+L’[exemple de construction et de recoupement des volumes de Blender](https://docs.blender.org/api/current/mathutils.bvhtree.html?highlight=bvh) sert à confronter les triangles des GLB après remise en place de leurs exemplaires. `controle_tentures.py` compare l’étoffe à son appui, puis l’étoffe et la tringle aux autres décors. Sur les témoins d’origine, les 33 voilages de E00012 et les 40 de E00016 traversaient leur appui. Après une première coupe, 9 et 12 emplacements restaient encombrés. Avec les vitrages ajustés, les 24 et 28 voilages conservés passent ces contrôles. Les montants ancrés dans les murs et les surfaces de collision ne font pas partie des tentures. Le test ne tranche ni le style ni la marche.
+
+```powershell
+$sortie = Join-Path $env:TEMP 'controle-lin'
+foreach ($adresse in 'e00012','e00016') {
+  & $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/fabriquer_tentures.py -- $sortie $adresse
+}
+& $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/controle_tentures.py -- $sortie e00012 e00016
+```

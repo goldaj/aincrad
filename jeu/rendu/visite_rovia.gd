@@ -157,6 +157,12 @@ func _poses(ids:Array) -> void:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","chateau")
 		if id in [533,577,578,579]:
 			_ok(canaux.abrite(actuel)==(id in [533,579]) and canaux.sol(actuel)=="bois","platelage")
+		if id in [512,538]:
+			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","quai_couvert")
+		if id==589:
+			_ok(not canaux.abrite(actuel) and canaux.sol(actuel)=="bois","pont_calfats")
+			var etau:=Vector3(973.,3.,-2734.36)
+			_ok(canaux.abrite(etau) and canaux.sol(etau)=="pierre" and not canaux.abrite(etau+Vector3.UP*9.),"hangar")
 		if id in [585,586,587]:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="bois","plancher_village")
 		if id in [561,563,564,565]:
@@ -420,6 +426,7 @@ func _voies() -> void:
 			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
 			controle.mesures[ident]=m
 			print(ident," ",m)
+			if i in [19,20,78,79,80]: _ok(perdus==0,"appui_continu")
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
 	joueur.fait.disconnect(_obstacle)

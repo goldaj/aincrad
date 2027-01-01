@@ -16,6 +16,9 @@ from couture_002 import triangles
 from karluin_gabarits import RACINE,transformations
 from niveaux_plan import batiment,passages,section,tranches
 from karluin_degres import COINS,PALIER,tours
+import karluin_vieux_plan as vieux
+import karluin_citerne_plan as citerne
+import karluin_bains_plan as bains
 
 ART=RACINE/"jeu/art/karluin"
 MONDE=RACINE/"jeu/monde"
@@ -80,6 +83,36 @@ def coupes():
     x,z=zip(*COINS)
     niveaux.append(batiment(lire,["guet"],[min(x)-PALIER,min(z)-PALIER,
                              max(x)+PALIER,max(z)+PALIER],etages,marches))
+    # La chambre de fonte a des piles qui montent plus haut que les clefs.
+    # Leur section ne forme aucun mur au niveau de la galerie voisine.
+    descentes=[v.coupe() for v in vieux.DESCENTE+vieux.ROTONDE]
+    fonte=batiment(lire,["creuset","clefs"],[1235.,3502.,1279.,3559.],
+              [(vieux.CLOCHE,"Château   ·   Fonderie")],descentes)
+    clefs=batiment(lire,["clefs","fondeurs"],[1251.,3485.,1291.,3526.],
+              [(vieux.CLEFS,"Château   ·   Galerie des clefs")],descentes)
+    for etage in (fonte,clefs):
+        etage["coupes"][0]["limites"]=etage["cadre"]
+    niveaux.append(dict(cadre=[1235.,3485.,1291.,3559.],coupes=fonte["coupes"]+clefs["coupes"]))
+    galerie=[(v.fin[1],"Château   ·   "+("Loge du couchant" if v.fin[1]==vieux.LOGE else "Palier "+str(i+1)))
+             for i,v in enumerate(vieux.GRANDE)]
+    niveaux.append(batiment(lire,["grand_degre"],[1209.,3452.,1247.,3535.],
+              galerie,[v.coupe() for v in vieux.GRANDE]))
+    # La seconde marche sous l'eau garde le dessin du quai et de la
+    # margelle. L'îlot central reste lisible sur les deux vues au sol.
+    marches=[v.coupe() for v in citerne.VOLEES]
+    bassin=batiment(lire,["regards","piscine"],[-1662.,-3881.,-1598.,-3827.],
+                    [(citerne.QUAI,"Citerne   ·   Coursive")],marches)
+    eau=dict(bassin["coupes"][0],hauteur=citerne.FOND,titre="Citerne   ·   Bassin")
+    eau["escaliers"]=[citerne.IMMERSION[0].coupe()]
+    bassin["coupes"].insert(0,eau)
+    coude=batiment(lire,["regards","pluvium"],[-1642.,-3881.,-1613.,-3851.],
+                   [(citerne.PALIER,"Citerne   ·   Descente")],marches)
+    coude["coupes"][0]["limites"]=coude["cadre"]
+    bassin["coupes"]+=coude["coupes"]
+    niveaux.append(bassin)
+    niveaux.append(batiment(lire,["bains","aromates","palmes"],[-773.61,-2700.55,-759.36,-2688.094],
+              [(bains.BASSIN,"Shiyaya   ·   Cuve"),(bains.SALLE,"Shiyaya   ·   Salle des bains")],
+              [v.coupe() for v in bains.VOLEES]))
     print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
     return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n").encode()
 

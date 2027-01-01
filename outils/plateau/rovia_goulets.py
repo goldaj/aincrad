@@ -196,20 +196,41 @@ def seuil_racines(g,o,r):
         for j in range(12):
             q=p+v*(j*.561-3.54)+u*(.686+.683*sin(j*1.67))
             h=r.uniform(.371,1.411)
-            banquette(g,q+Y*h,u,r.uniform(1.34,2.93),h+1.764,2.421,r,j%2==1)
+            banquette(g,q+Y*h,u,r.uniform(1.34,2.93),h+1.764,2.421,r,j%2==1,humide=True)
             if j%3==0:
                 g.pose("jardins","Nenuphar%d"%r.randrange(3),q+u*1.196,a+j,.796,98)
         for j,h in enumerate([3.68,6.41,12.67,16.84]):
             b=p+Y*h+v*sin(j*4.)*2.08-u*.453
-            banquette(g,b,u,5.396,h*.724+2.487,5.314,r,j%2==1)
+            banquette(g,b,u,5.396,h*.724+2.487,5.314,r,j%2==1,humide=True)
             pousse(g,o,b,u,r,1.016+.316*j)
+            # La face inférieure de ces consoles se voit depuis la barque.
+            appui=Random(8823+k*101+j)
+            eclat(o,b-u*.699-Y*1.447,v,u,5.79,1.433,3.717,appui,"96af96")
+            if j>1:
+                for m in (-1,0,1):
+                    depart=b+v*m*1.693+u*(.677+.311*m*m)
+                    tresse(o,depart,u,appui,appui.uniform(1.696,3.22),
+                           appui.uniform(1.258,1.68),m<0)
             for m in (-1,1):
                 q=b+v*.994*m+u*.623
                 ramee(g,q,a-pi*.5,r,k=6 if j>1 else (3 if k else 4),largeur=.772,chute=1.673)
         for i in range(14):
             haut=p+u*.613+v*r.uniform(-2.41,1.99)+Y*r.uniform(4.713,6.76)
             tresse(o,haut,u,r,r.uniform(2.136,4.417),r.uniform(.73,1.642),i%4==0)
-        if not k:
+        if k:
+            # L'angle vu sous les feuilles depuis la barque cachait le pied
+            # des lianes. La roche évasée remonte jusqu'au petit pin.
+            rives=Random(73991)
+            q=p+v*2.868+u*.744+Y*11.686
+            eclat(o,q-Y*4.289-u*.771,v,u,3.291,4.417,3.761,rives,"9da493")
+            eclat(o,q-Y*1.217+u*.051,v,u,3.118,1.488,2.964,rives,"818f66")
+            for j in range(3):
+                t=q+u*(1.498-.213*j)+v*(j-1)*.749
+                g.pose("fougeres","VireHumide%d"%(j+1),t,a-pi*.5,(.869,.827,.994),175)
+                g.pose("frondes","CanopTapis%d"%j,t-u*.653+Y*.213,j,1.022,237)
+                tresse(o,t+u*.136,u,rives,1.38+1.184*j,1.382,j!=1)
+            ramee(g,q+u*1.442+Y*.121,a-pi*.5,rives,k=2,largeur=.951,chute=1.565)
+        else:
             rideau(g,p+u*1.12+v*.746,a,6.38,1.128,1.437,r)
             rideau(g,p+u*1.013-v*.19,a,6.41,.647,1.18,r)
 

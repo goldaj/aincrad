@@ -189,8 +189,12 @@ def pose(camera, haut=False, portee=6.0, *, arrondir=True):
 
 def axes(dossier):
     """Les positions et la focale proviennent des deux registres du jeu."""
-    registres = json.loads((dossier / "regards.json").read_text("utf-8"))
-    cotes = json.loads((dossier / "cotes.json").read_text("utf-8"))
+    if __package__:
+        from .preparer_regards import lire_axes
+    else:
+        from preparer_regards import lire_axes
+
+    cotes, registres = lire_axes(dossier)
     vus = {}
     for g in registres["groupes"]:
         for v in g["vues"]:

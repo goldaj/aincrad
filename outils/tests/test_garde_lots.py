@@ -19,6 +19,14 @@ class GardeDesLots(unittest.TestCase):
     def _verifier(self, scene, *lots):
         verifier_sorties(self.art, self.registre, scene, lots)
 
+    def test_modele_declare_non_exporte(self):
+        for lots in ([], ["corps"], ["corps", "Treilles"]):
+            with self.subTest(lots=lots), self.assertRaisesRegex(ValueError, "treilles"):
+                verifier_sorties(self.art, self.registre, "Bourg", lots, modeles={"treilles"})
+        verifier_sorties(self.art, self.registre, "Bourg", ["treilles"], modeles={"treilles"})
+        # Une scène qui ne fait que placer les modèles d'une autre est licite.
+        verifier_sorties(self.art, self.registre, "Vergers", [])
+
     def test_maquette_de_la_mine(self):
         with self.assertRaisesRegex(ValueError, "halles"):
             self._verifier("Marché", "Halles")

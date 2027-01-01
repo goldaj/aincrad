@@ -1,4 +1,4 @@
-"""Accès du dernier village. Vérification rapide sur les volumes exportés.
+"""Accès du dernier village et des calfats. Contrôle sur les volumes exportés.
 
 Les appuis et les modèles réemployés ont des origines distinctes. Les lire
 dans les mêmes axes que le jeu, sans lancer Blender ni charger le monde.
@@ -16,16 +16,19 @@ JEU=Path(__file__).resolve().parents[2]/"jeu"
 SECTEURS=("Voiles004","Toilerie004","Ouvrages004","Cordiers004")
 
 
+def verifier_traces(plan,chemins):
+    for nom,pts in chemins.items():
+        n=len(plan["voies"])+list(plan["detours"]).index(nom)
+        if (plan["detours"][nom]!=[[x,z] for x,y,z in pts] or
+            plan["cotes_marche"][str(n)]!={str(i):y for i,(_,y,_) in enumerate(pts)}):
+            raise ValueError(f"{nom} · régénérer les repères de marche")
+
+
 def entrees(plan,*,verifier_plan=True):
     acces={}
     for i,nom,points,hauteurs in sud.entrees(plan):
-        if verifier_plan:
-            n=len(plan["voies"])+list(plan["detours"]).index(nom)
-            cotes=plan["cotes_marche"][str(n)]
-            if (points!=plan["detours"][nom] or
-                cotes!={str(k):h for k,h in enumerate(hauteurs)}):
-                raise ValueError(f"{nom} · régénérer les repères de marche")
         acces[nom]=[(x,y,z) for (x,z),y in zip(points,hauteurs,strict=True)]
+    if verifier_plan: verifier_traces(plan,acces)
     # Le dernier tronçon de la voie 13 arrive par l'autre côté du puits.
     # La sonde du jeu vérifie aussi la section basse du ponton (eau, puis bois).
     pave=plan["voies"][13][-3:]
@@ -36,27 +39,37 @@ def entrees(plan,*,verifier_plan=True):
     return acces
 
 
-def verifier():
+def venelles(plan,*,verifier_plan=True):
+    from rovia_calfat_plan import venelles as passages
+    chemins=dict(passages())
+    if verifier_plan: verifier_traces(plan,chemins)
+    # Les barques doivent encore passer sous le pont.
+    chemins["chenal"]=[(963.,1.,-2759.),(963.,1.,-2707.)]
+    return chemins
+
+
+def verifier(zone="village"):
     plan=json.loads((JEU/"monde/rovia.json").read_text(encoding="utf-8"))
     doc=json.loads((JEU/"monde/quartiers_rovia.json").read_text(encoding="utf-8"))
-    registre={"chantiers":{k:doc["chantiers"][k] for k in SECTEURS}}
+    secteurs=SECTEURS if zone=="village" else ("Calfat004","Chantier004")
+    registre={"chantiers":{k:doc["chantiers"][k] for k in secteurs}}
     art=JEU/"art/rovia"
-    chemins=entrees(plan)
+    chemins=(entrees if zone=="village" else venelles)(plan)
     espace=Degagement(chemins)
     for chantier in registre["chantiers"].values():
         espace.lire(art,chantier["lots"])
     cles=sorted({cle for secteur in registre["chantiers"].values() for cle in secteur["instances"]})
     espace.lire(art,cles,registre)
-    espace.verifier("Dernier village")
+    espace.verifier("Dernier village" if zone=="village" else "Quartier des calfats")
 
 
 def avant_export(lots):
     from importlib import import_module
     from gabarit_blender import examiner
     plan=json.loads((JEU/"monde/rovia.json").read_text(encoding="utf-8"))
-    chemins=entrees(plan,verifier_plan=False)
     for nom in lots:
-        if nom not in ("voiles","toilerie","ouvrages","cordiers"):raise ValueError(nom)
+        if nom not in ("voiles","toilerie","ouvrages","cordiers","calfat"):raise ValueError(nom)
+        chemins=(venelles if nom=="calfat" else entrees)(plan,verifier_plan=False)
         def controler(g):
             espace=Degagement(chemins)
             examiner(espace,g,JEU/"art/rovia")
@@ -67,5 +80,9 @@ def avant_export(lots):
 if __name__=="__main__":
     if "--" in sys.argv:
         avant_export(sys.argv[sys.argv.index("--")+1:] or ["toilerie"])
-    else:
+    elif sys.argv[1:]==["calfat"]:
+        verifier("calfat")
+    elif len(sys.argv)==1:
         verifier()
+    else:
+        raise SystemExit("rovia_gabarits.py [calfat]")

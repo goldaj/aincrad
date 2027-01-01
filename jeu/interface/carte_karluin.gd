@@ -5,7 +5,8 @@ const Plan=preload("res://interface/carte_etage.gd")
 const Logis=preload("res://interface/plan_logis.gd")
 const GROUPES={
 	"Pavillon":[0,27,28,29],
-	"Karluin":[1,2,65,66,4,5,7],
+	"Karluin":[1,2,65,66,4,5],
+	"Château":[7,67,68,69,70,71,72],
 	"Auberge":[59,60,61,62,64,3,63],
 	"Logis":[42,43,44,6],
 	"Galeries":[30,31,32,33,34],
@@ -13,7 +14,8 @@ const GROUPES={
 	"Bourg":[8,9,10,11,54,55],
 	"Mine":[45,46,47,48,49,50,51],
 	"Câble":[52,53,57,58,56],
-	"Prés":[12,13,25],
+	"Prés":[12,13,75],
+	"Citerne":[25,73,74],
 	"Occident":[21,26,22],
 	"Orient":[24,23,14],
 	"Tour":[16,17,15,18,19,20]
