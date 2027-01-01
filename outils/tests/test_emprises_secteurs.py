@@ -97,6 +97,7 @@ class Emprises(unittest.TestCase):
                 self.assertEqual(len(plan), len({f[1] for f in plan}))
                 for bas, cle, (x, z, u, v), formes in plan:
                     self.assertIn(cle, lots)
+                    self.assertFalse(cle.startswith("goskai_roche"))
                     self.assertIn(bas, (0, 1))
                     self.assertTrue(formes and x < u and z < v)
                     for style, pts, tri, fins in formes:

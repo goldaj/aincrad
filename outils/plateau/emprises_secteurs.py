@@ -131,6 +131,10 @@ def produire(racine, site, cache=None):
         if nom in OMIS:
             continue
         for cle in sorted(chantier["lots"]):
+            # La voûte de Goskai est au-dessus des rues. Ses quartiers
+            # triangulés en éventail ne sont pas des murs sur le plan au sol.
+            if site == "stachion" and cle.startswith("goskai_roche"):
+                continue
             if not cle.isidentifier():
                 raise ValueError(f"Nom de lot invalide dans {nom}")
             lots = list(appuis(racine/"jeu/art"/site/(cle+".glb")))
