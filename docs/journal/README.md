@@ -516,6 +516,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 1ᵉʳ janvier 2027 à 08 h 08 UTC** — La première hypothèse, vingt niveaux avec raccourci au sixième, importait le découpage du 004 sans plans à l’appui. Après lecture de la coupe et de la distinction entre gain de trajet et hauteur dans la fiche de source, retenir un seul fût continu. Après la vérification des lampions, prioriser cette traversée. Actions proposées 309, 310 et 311. Le retour prévu du 006 est `entrer_cristal(311)`.
 
+- **Assistant, 1ᵉʳ janvier 2027, 08 h 58 UTC** — La coordination relaie à 08 h 52 UTC la priorité du propriétaire donnée à la réutilisation entre étages. Sur `decors/005-karluin`, le contrôle du cristal et des murs passe par [un même calcul de gabarit](../plateau/essais.md#gabarit-sur-une-voie-en-pente). `outils/plateau/gabarit_trajet.py` et son test sont autonomes vis-à-vis des coordonnées du 005. Le lecteur de triangles du 002, les poses de l’atelier et les contrôles du 005 restent en service. Les agents suivants peuvent importer la nouvelle méthode sans modifier le moteur.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
