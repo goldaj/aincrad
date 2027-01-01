@@ -1032,11 +1032,19 @@
           "pin": "79448a5cc393a0651832b3525b4bc983bf28ac3f",
           "reason": "Revision V3c ciblee E46 cercles et outils de tonnelier, delegation technique owner et autorisation coordinateur; plan intact; QA native a refaire.",
           "utc_ns": 1798761697433676300
+        },
+        {
+          "nonce": "23364aa4d03a42cfb5349d63926f8c42",
+          "op": "merge",
+          "owner": "atelier-potions",
+          "pin": "857b126fe105dfe8b61e8b3870bc9517a77ca575",
+          "reason": "Publication native E46 V3c, 620/620, 46 captures, regression E44 122/122; revue independante 94f6b95303fdb1efc7313f9d070357b766a87cdda345a1e287cb2a4d9bd40834, preuve publication c7955142b727e0653ca3f3c8bfdd8f172ddc94916652a6cb2cee1ab15018001b.",
+          "utc_ns": 1798762334526191800
         }
       ],
       "owner": "atelier-potions",
-      "pin": "79448a5cc393a0651832b3525b4bc983bf28ac3f",
-      "status": "candidate"
+      "pin": "857b126fe105dfe8b61e8b3870bc9517a77ca575",
+      "status": "merged"
     },
     "e00047": {
       "history": [
