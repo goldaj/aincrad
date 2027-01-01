@@ -54,10 +54,28 @@ def matching_keys(root,name,keys):
  if m:result.add(m.group(1))
  return result&keys
 
+class WaveWriter(WriteGit):
+ def __init__(self,audit):
+  super().__init__(audit.repo,audit.remote)
+  self.reader=audit.reader
+ def run(self,*args,**kw):
+  if args and args[0] in ("push","ls-remote","fetch"):
+   with self.reader.network_wait():
+    return super().run(*args,timeout=30,**kw)
+  return super().run(*args,**kw)
+
 class WaveAudit(BatchTreeGit):
- def __init__(self,repo,remote="origin"):
+ def __init__(self,repo,remote="origin",*,separate_network=False):
   require(not any(k in os.environ for k in ("GIT_DIR","GIT_COMMON_DIR","GIT_WORK_TREE","GIT_INDEX_FILE","GIT_NAMESPACE")),"inherited repository environment refused")
   super().__init__(repo,remote)
+  self.separate_network=separate_network
+ def run(self,*args,data=None):
+  if self.separate_network and args==("ls-remote","--heads",self.remote):
+   with self.reader.network_wait():
+    return super().run(*args,data=data)
+  return super().run(*args,data=data)
+ def writer(self):
+  return WaveWriter(self) if self.separate_network else WriteGit(self.repo,self.remote)
  def artifact_conflicts(self,refs,keys):
   # Snapshot already checks fragment trees + branch names; this also blocks
   # orphan candidate artefacts on generic branch names even without a fragment.
@@ -146,18 +164,19 @@ def read_bounded(path,limit):
 
 def main():
  a=argparse.ArgumentParser(description=__doc__);a.add_argument('--repo',type=P,required=True);a.add_argument('--remote',default='origin');a.add_argument('--mode',choices=('dry','apply'),default='dry')
+ a.add_argument('--separate-network',action='store_true',help='Exclude bounded network calls from the cumulative 30 s object scan')
  for n in ('main','registry','expected-refs-sha256','expected-spec-sha256'):a.add_argument('--'+n,required=True)
  for n in ('inventory-csv','inventory-summary','spec','out'):a.add_argument('--'+n,type=P,required=True)
  a.add_argument('--proposal',type=P);a.add_argument('--expected-proposal-sha256');a.add_argument('--confirm-coordinator-apply',action='store_true');x=a.parse_args()
  try:
-  with WaveAudit(x.repo,x.remote)as g:
+  with WaveAudit(x.repo,x.remote,separate_network=x.separate_network)as g:
    out=external_output(g,x.out);require(out.parent.is_dir()and not out.exists(),'fresh exclusive external output required')
    raw_spec=read_bounded(x.spec,256*1024);require(sha(raw_spec)==x.expected_spec_sha256,'spec SHA mismatch');spec=parse(raw_spec);spec_check(spec);inv=effective_inventory(x.inventory_csv,x.inventory_summary)
    if x.mode=='dry':
     require(x.proposal is None and x.expected_proposal_sha256 is None and not x.confirm_coordinator_apply,'unexpected apply fields for dry')
     result=plan_wave(g,inv,spec,x.expected_spec_sha256,x.main,x.registry,x.expected_refs_sha256)
    else:
-    require(x.proposal is not None and x.expected_proposal_sha256 is not None,'reviewed proposal required');result=apply_wave(g,WriteGit(x.repo,x.remote),inv,spec,x.expected_spec_sha256,read_bounded(x.proposal,64*1024*1024),x.expected_proposal_sha256,x.main,x.registry,x.expected_refs_sha256,x.confirm_coordinator_apply)
+    require(x.proposal is not None and x.expected_proposal_sha256 is not None,'reviewed proposal required');result=apply_wave(g,g.writer(),inv,spec,x.expected_spec_sha256,read_bounded(x.proposal,64*1024*1024),x.expected_proposal_sha256,x.main,x.registry,x.expected_refs_sha256,x.confirm_coordinator_apply)
    try:
     with out.open('x',encoding='utf8',newline='\n')as f:json.dump(result,f,indent=2,ensure_ascii=False,allow_nan=False);f.write('\n')
    except OSError as e:

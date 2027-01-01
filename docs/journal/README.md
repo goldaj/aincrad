@@ -481,6 +481,8 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 - **Assistant** — Transmet la priorité aux chantiers du 001, du 004, du 005 et du 006. Pour le 006, commence par les maillages communs avec Karluin, les tests de déplacement et les recettes des bâtiments et du paysage. Sépare les choix visuels de chaque lieu des méthodes qui se répètent.
 - **Assistant · 1er janvier 2027** — Réunit les trois nouveaux lots sur `integration/etages-0101`. Les [524 contrôles croisés](../plateau/essais.md#intégration-du-palais-de-la-forêt-et-du-cristal--1er-janvier-2027) couvrent le Palais et les douves, les deux derniers plateaux et le cristal. Le sixième reste isolé sur `decors/006-stachion` pendant la reprise de ses abords et la préparation des liaisons souterraines.
 
+- **Assistant** — Sur `coordination/registre-001`, prend en charge les budgets de lecture et les créneaux de publication après signalement de trois appels réseau consommant la durée de lecture du lot. Les réservations du 001 restent chez leur titulaire. La tentative W87 conserve son contrôle d’origine.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
