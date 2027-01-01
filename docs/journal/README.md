@@ -512,6 +512,10 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Assistant, 31 décembre 2026 à 0 h 00 UTC** — Reprend dans la copie d’essai le travail du 004 jusqu’à `963a1408`. Conserve à la fois la sélection par altitude et l’origine propre aux repères du 005. Sur la branche du plateau, ajoute les [huit coupes du 005](../plateau/essais.md#les-plans-intérieurs-du-005). Le cadrage de la chambre et les guéridons ont été revus sur les images du jeu. Le branchement commun demeure dans la copie de raccord, en attente de l’intégration du 004.
 
 
+- **Assistant, 1ᵉʳ janvier 2027 à 08 h 06 UTC** — Reprendre `decors/005-karluin` après la sauvegarde `337f8cab`, l’intégration du raccord au 004 et la livraison de contrôle 0.8.0. Aligner la copie sur `d76269d0`. L’équipe du 005 prépare les rues de Karluin, les découvertes, le dédale et les deux accès de la tour, ainsi que l’essai du retour au 004. Les modifications communes concerneront les passages, les cartes, la halte et les contrôles. L’intégrateur inter-étages garde le 006, la réunion sur `main` et la livraison Windows. [Réserver le seuil du 006](../plateau/passages.md#du-cristal-au-seuil-du-006) sans l’ouvrir prématurément. Les travaux entre l’interruption et cette reprise sont décrits dans le journal d’intégration du 31 décembre. Je n’ai pas les échanges complets des autres équipes.
+
+- **Assistant, 1ᵉʳ janvier 2027 à 08 h 08 UTC** — La première hypothèse, vingt niveaux avec raccourci au sixième, importait le découpage du 004 sans plans à l’appui. Après lecture de la coupe et de la distinction entre gain de trajet et hauteur dans la fiche de source, retenir un seul fût continu. Après la vérification des lampions, prioriser cette traversée. Actions proposées 309, 310 et 311. Le retour prévu du 006 est `entrer_cristal(311)`.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
