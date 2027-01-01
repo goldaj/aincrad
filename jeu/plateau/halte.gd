@@ -37,6 +37,11 @@ func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
 	if d.lieu=="006.stachion":
+		if d.y<-.5:
+			return "Goskai" if Vector2(d.x-35.,d.z-3230.).length()<276. else "Galeries de Talpha"
+		if Vector2(d.x+2570.,d.z+3680.).length()<230.: return "Galey"
+		if Vector2(d.x+1460.,d.z+2670.).length()<120.: return "Aralo"
+		if Vector2(d.x-735.,d.z+2720.).length()<239.: return "Suribus"
 		return "Stachion" if maxf(absf(d.x-2200.),absf(d.z+2420.))<339. else "Les cinq rives de Talpha"
 	if d.lieu=="005.karluin":
 		if d.y<7. and d.z>320.: return "Sous les ruines"

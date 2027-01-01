@@ -1,5 +1,21 @@
 # Vérifications de la promenade
 
+## Du pavillon à la lande · 006 en atelier
+
+Un même trajet sur le plan ne donne pas toujours une position de départ praticable. Sur le 006 on trouve, à la même adresse en plan, le lit de la rivière, le pont et les étages. Au pavillon, la carte place l'axe du passage au centre du vantail. Le départ de marche reprend donc la pose réellement accessible et les départs sur tablier tiennent compte de la cote du modèle. La grande voie 0 passe sur 4 818,67 m à l’aller, sans choc et sans perte d’appui. La voie 2 a donné 3 586,44 m puis 3 586,39 m. Les passages sous les balcons, le toit à +16,48 m et le retour depuis le ciel ont été contrôlés séparément. La première série a décelé trois départs sous le quai, une confusion entre salon et terrasse et un départ sur le vantail. Les reprises passent sur les deux premières villes et leurs raccords.
+
+Les 28 rues du damier parcourues après la pose des 333 aménagements passent les 87 contrôles aller-retour du banc. Les 18 contrôles de marche des étals, de la teinturerie, des fours, du kiosque et du grenier et les 18 contrôles de voirie d'Aralo passent également. Les 70 contrôles en rendu isolé aux départs 702, 704, 710 et 712 passent. La relecture des vues 710 et 704 confirme le retour de la lumière sur le quai occidental et le dégagement devant l'auberge. La surface encore dégagée de la place de Suribus appelle une composition propre. Les chiffres précèdent la reprise du relief au droit des galeries. Ils ne valident pas encore les nouvelles découpes.
+
+### Réemployer les contrôles de marche en trois dimensions
+
+Un [carnet de travail](../../outils/plateau/carnet_trajets.py) reprend les points XYZ des vérifications géométriques. Le [banc des plateaux](../../jeu/rendu/visite_plateaux.gd) le lit sur demande en contrôle. Chaque chemin repart au-dessus du bon sol et revient sur ses pas. Une différence de cote de 19 cm ou plus, une collision ou un rattrapage font échouer le contrôle. Depuis la racine, créer le carnet à côté des mesures locales avec Python.
+
+~~~powershell
+python -B outils/plateau/carnet_trajets.py $carnet --galey --galeries 1 3 5 16 17
+~~~
+
+Ajouter `--stachion --trajets --carnet=...` aux arguments de l'essai avec le chemin du carnet. La sélection `--voies=galey_pont,galey_porte` isole deux parcours. Le document ne sert qu'à l'atelier. Pour une nouvelle série, réutiliser les fonctions `ajouter` et `consigner` avec les mêmes trajectoires que pour les contacts et les appuis du modèle.
+
 ## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
 
 Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.

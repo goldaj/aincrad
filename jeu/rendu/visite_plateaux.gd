@@ -187,9 +187,29 @@ func _poser_vol(attendu:Vector3,hauteur:float,libelle:String) -> void:
 	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15,libelle)
 	if joueur.libre: controle._touche(KEY_F)
 
+func _ouvrir_carnet(chemin:String) -> Dictionary:
+	var f:=FileAccess.open(chemin,FileAccess.READ)
+	if not f or f.get_length()>4194304: return {}
+	var carnet:Variant=JSON.parse_string(f.get_as_text())
+	if not carnet is Dictionary or carnet.get("format")!="aincrad.trajets/1" or carnet.get("plateau")!=passages.plateau(): return {}
+	var lignes:Variant=carnet.get("trajets")
+	if not lignes is Dictionary: return {}
+	for cle in lignes:
+		if not cle.is_valid_identifier() or not lignes[cle] is Array or lignes[cle].size()<2: return {}
+		for p in lignes[cle]:
+			if not p is Array or p.size()!=3: return {}
+			for cote in p:
+				if not cote is float or not is_finite(cote): return {}
+	return lignes
+
 func _parcours_banc(site:String,propriete:String) -> void:
 	var d:Dictionary=passages.plan
 	var disponibles:=_trajets()
+	for arg in controle.args:
+		if arg.begins_with("--carnet="):
+			disponibles=_ouvrir_carnet(arg.trim_prefix("--carnet="))
+			_ok(not disponibles.is_empty(),"carnet")
+			if disponibles.is_empty(): return
 	var chemins:=disponibles.duplicate()
 	if "--rues" in controle.args:
 		chemins.clear()
@@ -214,7 +234,8 @@ func _parcours_banc(site:String,propriete:String) -> void:
 	for nom:String in chemins:
 		var trajet:Array=chemins[nom].duplicate(true)
 		ident=site.to_lower()+"_voie_"+nom
-		var debut:int=_repere_initial(nom)
+		var cote:bool=trajet[0].size()==3
+		var debut:int=-1 if cote else _repere_initial(nom)
 		if debut>=0:
 			# Le trait de carte peut partir du centre d’un vantail fermé.
 			# Partir de la véritable position de voyage dans les deux sens.
@@ -225,12 +246,12 @@ func _parcours_banc(site:String,propriete:String) -> void:
 			var rue:bool=nom.begins_with("rue_")
 			var origine:String="rue_"+str(nom.substr(4).to_int()) if rue else nom
 			var y:float=d.get("sondes",{}).get(origine,_altitude_sonde(nom))
-			var q:=Vector3(depart[0],y,depart[1])
+			var q:=Vector3(depart[0],depart[1]+1.15 if cote else y,depart[-1])
 			joueur.placer(q,0.,.0,true)
 			passages.get(propriete).suivre(q,q,true)
 			await _attendre(3)
 			var sol:Vector3=passages.appui(q)
-			_ok(sol.is_finite(),"depart")
+			_ok(sol.is_finite() and (not cote or absf(sol.y-depart[1])<.19),"depart")
 			if not sol.is_finite(): continue
 			joueur.placer(sol,0.,.0,true)
 		await _attendre(12)
@@ -243,15 +264,17 @@ func _parcours_banc(site:String,propriete:String) -> void:
 			max_pas=0.
 			var fait:=true
 			var indice:=0
+			var ecart:=.0
 			for j in range(1,trajet.size()):
 				indice=j if sens==0 else trajet.size()-j-1
 				var t:Array=trajet[indice]
-				if not await _suivre(Vector3(t[0],0.,t[1])):
+				if not await _suivre(Vector3(t[0],t[1] if cote else .0,t[-1])):
 					fait=false
 					break
+				if cote: ecart=maxf(ecart,absf(joueur.position.y-t[1]))
 				if album and j%24==3: await controle._photo(ident+"_%03d"%j)
-			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
+			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice,"ecart_cote":ecart}
 			controle.mesures[ident]=m
 			print(ident," ",m)
-			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
+			_ok(fait and m.chocs==0 and ecart<.19 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break

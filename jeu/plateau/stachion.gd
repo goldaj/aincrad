@@ -9,6 +9,7 @@ const AXE_TOUR=Vector3(.7939257,0.,.6080147)
 const PORTE=Vector3(3150.,7.04,-3500.)
 const SORTIE=Vector3(-.89442719,0.,.44721360)
 const CARTE=preload("res://interface/carte_stachion.gd")
+var passages_bas:=preload("res://plateau/galeries_stachion.gd").new()
 var quartiers:=preload("res://plateau/vestiges.gd").new()
 var parent:Node
 var joueur:CharacterBody3D
@@ -41,7 +42,11 @@ func proche(p:Vector3) -> int:
 		return SEUIL
 	return -1
 
+func sous_goskai(q:Vector3) -> bool:
+	return q.y<-.5 and Vector2(q.x-35.,q.z-3230.).length()<276.
+
 func abrite(q:Vector3) -> bool:
+	if sous_goskai(q) or passages_bas.voie(q)>=0: return true
 	if dans_auberge(q): return true
 	if absf(q.x-805.)<13.7 and absf(q.z+2880.)<9.3 and q.y<18.6: return true
 	if absf(q.x-707.)<12.5 and absf(q.z+2760.)<3. and q.y>7.5: return true
@@ -52,6 +57,17 @@ static func dans_auberge(q:Vector3) -> bool:
 	return absf(q.x-2420.)<11.95 and absf(q.z+2438.)<8.08 and q.y>=14.9 and q.y<22.6
 
 func lieu(q:Vector3) -> String:
+	if sous_goskai(q): return "Goskai"
+	var galerie:=passages_bas.voie(q)
+	if galerie>=0: return plan.titres[galerie]
+	var galey:=Vector2(q.x+2570.,q.z+3680.)
+	if absf(galey.x)<7. and absf(galey.y-180.)<=35.: return "Pont de Galey"
+	if galey.length()<143.:
+		if q.y<29.: return "Bains de Galey"
+		if q.y>56.: return "Crête de Galey"
+		return "Château de Galey"
+	if Vector2(q.x+1880.,q.z+1570.).length()<215.: return "Collines aux cactus"
+	if Vector2(q.x-3360.,q.z-2720.).length()<68.: return "Tour du désert"
 	if Vector2(q.x+1460.,q.z+2670.).length()<113.: return "Aralo"
 	if dans_auberge(q):
 		if q.y>18.8 and q.x>2427.37 and q.z>-2434.3: return "Chambre 201"
@@ -74,6 +90,8 @@ func preparer(d:Dictionary) -> bool:
 	if d.get("format","")!="aincrad.stachion/1": return false
 	if d.poses.size()!=CARTE.NOMBRE or d.stations.size()!=d.poses.size(): return false
 	plan=d
+	plan.sous_roche=plan.sous_roche.map(func(id): return int(id))
+	passages_bas.indexer(plan.voutes)
 	flux=FileAccess.open("res://monde/stachion.bin",FileAccess.READ)
 	if not flux or flux.get_buffer(4).get_string_from_ascii()!="ST6N": return false
 	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
@@ -175,6 +193,8 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 		for point in [Vector2(oeil.x,oeil.z),Vector2(pied.x,pied.z)]:
 			distance=minf(distance,point.distance_to(point.clamp(rect.position,rect.end)))
 		var limite:=portee if capture else 45.
+		if cle.begins_with("galey_") and Vector2(pied.x+2570.,pied.z+3680.).length()<250.:
+			limite=maxf(limite,390.)
 		if distance>limite+28.:
 			if volumes.has(cle):
 				var objet:Node3D=volumes[cle]
@@ -217,6 +237,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 					m.visibility_range_end=Portees.fin_visible(limite+m.get_aabb().size.length()*.5)
 
 func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
+	plan.sous_voute=sous_goskai(oeil) or passages_bas.voie(oeil)>=0
 	if force or vue.distance_squared_to(oeil)>=100. or marche.distance_squared_to(pied)>=100.:
 		_quartiers(oeil,pied)
 		quartiers.suivre(oeil,pied)

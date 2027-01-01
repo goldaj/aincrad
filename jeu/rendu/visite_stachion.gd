@@ -18,6 +18,10 @@ func _cadres(id:int,r:RefCounted) -> void:
 		await _attendre(18)
 
 func _vol_vertical(id:int,attendu:Vector3) -> void:
+	if id in passages.plan.sous_roche:
+		_ok(passages.plan.sous_voute,"plan_galerie")
+		await _poser_vol(attendu,2.1,"vol_sous_voute")
+		return
 	if id==711:
 		# La verticale du salon traverse quatre étages et vient au belvédère.
 		var terrasse:Vector3=passages.appui(joueur.position+Vector3.UP*18.)
@@ -46,6 +50,7 @@ func _vol_vertical(id:int,attendu:Vector3) -> void:
 	await _attendre(16)
 
 func _altitude_sonde(nom:String) -> float:
+	if nom.begins_with("gos_"): return -34.85
 	if nom in ["fours","grenier","kiosque","teinturerie","etals"]: return 16.2
 	if nom=="auberge": return 16.
 	if nom=="cascade": return 9.
@@ -67,6 +72,12 @@ func _trajets() -> Dictionary:
 		[2429.6,-2435.6],[2429.6,-2433.64],[2429.6,-2432.08]]
 	chemins["cascade"]=[[582.61,-4341.93],[570.29,-4341.75],[540.01,-4348.36],
 		[539.43,-4345.72],[540.01,-4348.36],[506.79,-4355.60]]
+	chemins["gos_sud"]=[[31.912,3243.029],[28.936,3255.587],[28.501,3257.420]]
+	chemins["gos_nord"]=[[39.58,3217.418],[43.994,3205.29],[44.638,3203.519]]
+	chemins["gos_meule"]=[[60.203,3189.074],[68.597,3175.446]]
+	chemins["gos_loge"]=[[55.379,3181.383],[59.329,3174.970],[59.871,3174.089],[61.899,3175.338],[61.242,3176.554]]
+	chemins["gos_four"]=[[36.171,3280.152],[36.509,3294.668]]
+	chemins["gos_serre"]=[[13.295,3059.596],[11.505,3045.544]]
 	chemins["teinturerie"]=[[-1438.358,-2653.331],[-1429.762,-2646.709]]
 	chemins["fours"]=[[-1487.751,-2666.097],[-1496.089,-2664.923]]
 	chemins["kiosque"]=[[-1403.372,-2602.925],[-1397.708,-2596.216]]

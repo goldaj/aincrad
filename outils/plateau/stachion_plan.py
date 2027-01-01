@@ -16,6 +16,8 @@ from secteurs_plan import Atlas, Tuile, decouper, lisse, meler, verifier_joint
 from rovia_normales import lisser
 from nappes_plan import emprise
 from relief_jeu import Relief
+from galeries_plan import bouches, gabarits
+from galeries_relief import Galeries
 
 # Départs des quatre traversées, rues longitudinales et venelles raccordées
 # aux deux quais. Même cote que les surfaces de stachion_quais.py.
@@ -43,6 +45,20 @@ DEPARTS = {
     "pont": (689., 2.227, -2732., 708., -2760., .119),
     "rive": (791.65, 2.227, -2879.58, 797.91, -2879.58, .056),
     "aralo": (-1475., 15., -2656.7, -1460., -2670., .076),
+    "galerie1": (-372.45, -6., -3295.93, -390., -3300., .076),
+    "passage": (-2570., 32., -3456., -2570., -3578., .089),
+    "porte": (-2570., 32., -3560., -2570., -3578., .251),
+    "galey": (-2570., 32.12, -3638., -2570., -3680., .238),
+    "arbre": (-2570., 32.12, -3662.31, -2570., -3680., .312),
+    "event": (-2505.75944, 62.12, -3771.74503, -2497.31, -3783.81, -.038),
+    "cactus": (-1880., 14.64, -1570., -1865., -1540., -.052),
+    "galerie2": (-3544.66, -8., -1267.84, -3550., -1250., .088),
+    "galerie3": (-2420., 13., 2570., -2400., 2597., .082),
+    "goskai": (20.01, -36., 3247.45, 35., 3230., .228),
+    "caverne": (-438.13, -36., 2714.95, -440., 2720., .248),
+    "entree": (35., 18., 664., 29., 679., .091),
+    "galerie4": (2210., 11.5, 2510., 2229., 2492., .033),
+    "lanterne": (1208.95, -23., 3734.66, 1210., 3740., .154),
 }
 
 
@@ -59,9 +75,11 @@ class Pays:
         ids = distance_transform_edt(masque, return_distances=False, return_indices=True)
         a.h[masque] = a.h[tuple(ids[:, masque])]
         self.voies = [v["trace"] for v in a.voies]
+        self.coupes = Galeries(gabarits(self.voies), bouches(self.voies))
         self.rues = [r["trace"] for r in a.traces["rues"]]
         rues = [r for r in a.traces["rues"] if not self.sous_voute(r["trace"][0])]
         self.voirie = self.index([v for v in a.voies if v["mode"] != "souterrain"] + rues)
+        self.levees = cKDTree(np.vstack([decouper(self.voies[i], .85) for i in (4, 15)]))
         self.galeries = self.index([v for v in a.voies if v["mode"] == "souterrain"])
         self.eau = cKDTree(decouper(a.traces["rivieres"][0][1], 1.))
         self.villes = [v for v in a.traces["villes"] if not v["couvert"]]
@@ -92,7 +110,13 @@ class Pays:
         if pas >= 5:
             for v in self.villes:
                 seuil |= np.hypot(x-v["x"], z-v["y"]) < v["r"]*1.4
-        return seuil
+        if pas >= 2.5:
+            u, v = x+2570., z+3680.
+            seuil |= (np.hypot(u, v) < 144.) | ((abs(u)<167.) & (v>130.) & (v<230.))
+        if pas >= 2.5:
+            seuil |= np.hypot(x+4180.,z-1170.) < 101.
+            seuil |= np.hypot(x+3050.,z-430.) < 221.
+        return seuil | self.coupes.affiner(q, pas)
 
     def hauteur(self, q):
         x, z = q.T
@@ -126,6 +150,22 @@ class Pays:
                 (3240., 1720., 13., 78., 136.), (-1460., -2670., 15., 112., 181.)):
             if a-exterieur <= x.max() and x.min() <= a+exterieur and b-exterieur <= z.max() and z.min() <= b+exterieur:
                 h = meler(h, y, lisse(exterieur, interieur, np.hypot(x-a, z-b)))
+        # Galey. Le socle cache la cuvette des bains sous la cour haute.
+        u, v = x+2570., z+3680.
+        r = np.hypot(u, v)
+        h = meler(h, 32., lisse(194., 142., r))
+        h = meler(h, 32., lisse(75., 38., abs(u))*lisse(108., 130., v)*lisse(278., 230., v))
+        h = meler(h, 18., lisse(112., 102., r))
+        gorge = abs(v-180.-5.*np.sin(.033*u))
+        h = meler(h, 12.+.46*np.cos(.146*u), lisse(30., 17., gorge)*lisse(154., 93., abs(u)))
+        # Deux bras d'eau originaux prolongent la levée et les derniers
+        # pilotis. Le cœur des routes reste sec au milieu du premier bassin.
+        if x.min() < -2810. and z.max()>200. and z.min()<1280.:
+            cuve = np.minimum(h, .17+.08*np.sin(.09*x)*np.cos(.083*z))
+            h = meler(h, cuve, lisse(94., 52., np.hypot(x+4180., z-1170.)))
+            reserve = self.levees.query(q, distance_upper_bound=39.)[0]
+            h = meler(h, cuve, lisse(211., 132., np.hypot(x+3050., z-430.))*lisse(6., 38., reserve))
+        h = self.coupes.hauteur(q, h)
         return meler(h, -58., lisse(RAYON-.76, RAYON+3.1, rayon)), d
 
     def tuile(self, i, j):
@@ -136,6 +176,7 @@ class Pays:
         jardin = lisse(344., 326., np.maximum(abs(x-VILLE[0]), abs(z-VILLE[1])))
         jardin = np.maximum(jardin, .58*lisse(239., 197., np.hypot(x-735.,z+2720.)))
         t.masques = np.column_stack((d.clip(-9., 51.), jardin))
+        self.coupes.ouvrir(t)
         return t
 
 
@@ -148,11 +189,24 @@ def carte(pays, secteurs, nappes):
     return dict(format="aincrad.stachion/1", nom="006   ·   Les cinq rives de Talpha",
                 centre=[0, 0, 0], rayon=RAYON, nappes=nappes, niveau_eau=EAU, taille=PAS, cote=N, secteurs=secteurs,
                 stations=[stations[k] for k in DEPARTS], poses=list(DEPARTS.values()),
-                batiments=a.bati, pieces=[], lumieres=[], premier=701, sous_roche=[],
+                batiments=a.bati, pieces=[], lumieres=[], premier=701,
+                sous_roche=[701+i for i,k in enumerate(DEPARTS) if DEPARTS[k][1]<0. or k in ("galerie3","galerie4","entree")],
+                voutes=gabarits(pays.voies),
                 contour=[[round(RAYON*cos(i*tau/360), 3), round(RAYON*sin(i*tau/360), 3)] for i in range(360)],
                 voies=pays.voies, annexes=pays.rues, axe=axe[:centre+1],
                 largeurs=[v["largeur"] for v in a.voies], modes=[v["mode"] for v in a.voies],
+                titres=[v["titre"] for v in a.voies],
                 rivieres=a.traces["rivieres"], lacs=a.traces["lacs"], massifs=a.traces["massifs"])
+
+
+def sondes(d, fichier):
+    sondes=Relief.depuis_disque(fichier,d).sondes_trajets(tabliers=QUAIS)
+    for i, ligne in d["voutes"].items():
+        sondes[str(i)]=round(ligne[0][1]+1.15,3)
+    for i, rue in enumerate(d["annexes"]):
+        if Pays.sous_voute(rue[0]):
+            sondes["rue_"+str(i)]=-34.85
+    return sondes
 
 
 def fabriquer(cible):
@@ -180,7 +234,7 @@ def fabriquer(cible):
     tmp.unlink()
     with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
     d=carte(p,secteurs,nappes)
-    d["sondes"]=Relief.depuis_disque(cible/"stachion.bin",d).sondes_trajets(tabliers=QUAIS)
+    d["sondes"]=sondes(d,cible/"stachion.bin")
     (cible/"stachion.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
     print(len(secteurs),"secteurs",sum(x[3] for x in secteurs.values()),"sommets",
           sum(x[4]//3 for x in secteurs.values()),"triangles",len(d["poses"]), "départs")
@@ -198,10 +252,10 @@ def main():
         if args.departs:
             ancien = json.loads((args.sortie/"stachion.json").read_bytes())
             nouveau = carte(Pays(), ancien["secteurs"], ancien["nappes"])
-            nouveau["sondes"]=Relief.depuis_disque(args.sortie/"stachion.bin",nouveau).sondes_trajets(tabliers=QUAIS)
+            nouveau["sondes"]=sondes(nouveau,args.sortie/"stachion.bin")
             # Refuser une mise à jour partielle si le plan ou le tracé a changé.
             for cle, valeur in nouveau.items():
-                if cle not in {"poses", "stations", "sondes"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
+                if cle not in {"poses", "stations", "sondes", "sous_roche", "voutes", "titres"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
                     raise ValueError(f"{cle} modifié, refaire le relief")
             (cible/"stachion.json").write_text(json.dumps(nouveau, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
         else:

@@ -1791,6 +1791,108 @@ python -B outils/plateau/stachion_aralo_controle.py .
 
 Source Blender vérifiée, 8 banques, 96 maillages et 232 462 triangles avant les 896 poses. Neuf cadrages Cycles puis six reprises ont conduit à compléter le marché et les départs de route. Les contrôles relisent les sept tracés, les contacts, les volumes et 1 632 appuis dans les trois traversées et au grenier. Les pierres des accotements ont été écartées des voies 2 et 11. La réserve mesurée au-delà des 3 m de demi-chaussée est de 26,4 cm au moins sur ces accotements. Rendu final du sol, marche sur les raccords et éclairage dans Godot restent à contrôler.
 
+### Suribus · Le jardin des godets
+
+Les [relevés L021 à L023](../cartes/006-v1/donnees/lectures.csv) décrivent une ville rappelant le sud de l’Europe, les rues longitudinales des deux rives, les lampes orange, le pont habité et deux établissements distincts. Traduction de Canon I à vérifier en japonais. Aucune vue d’animé localisée pour ce jardin. La roue de citerne, la loggia d’irrigation et les plantations sont des inventions du projet. Les repères du pont, de l’auberge et du restaurant restent en place.
+
+**À pied.** Depuis la station Suribus (735, −2720), prendre vers (742, −2721), puis (751.3, −2725) et (754, −2725). La volée monte plein nord à X 754 entre Z −2728.42 et −2743.65, de Y 2.208 à 6.62. Passer derrière la vasque à Z −2747.09 jusqu’à X 745.813. Regarder le pont depuis (745.813, 6.62, −2746.172) vers (709, 5, −2759). Revenir par le même escalier. Pour passer sous les voûtes, longer l’ouest de la roue à X 742.92 puis entrer à Z −2746.09. Le détour revient vers le pont par (737, −2752.03). Les points complets figurent dans `trajets()`. Au pied des montants, la roue à vingt-quatre godets et les filets d’eau sont fixes.
+
+**Fabrication.** La [matrice circulaire de Blender 4.5](https://docs.blender.org/manual/id/4.5/modeling/modifiers/generate/array.html), extrait consulté sur le décalage par rotation, a servi à décliner les godets et jantes sur un pivot commun. La réserve des abords et les volées de l’atelier s’appliquent aux jardins et à l’escalier. Le plan réserve 31 axes et les perspectives avant les plantations. Les 18 variantes de sept familles se répartissent en 138 emplacements. L’export de trois banques contient 57 maillages et 149 672 triangles avant instanciation.
+
+**Vérifications.** Contrôle sur les GLB, les implantations de Suribus et les triangles du sol. Les 31 axes et trois accès complémentaires gardent au moins 30 cm au-delà des largeurs éprouvées. Six regards, trois marches aller-retour et 27 036 sondes d’appui ou de volume. Revue CPU sur les vues 709 et 710. Les ombres, feuillages et reflets du jeu restent à confirmer après import. Après ajout de `"jardins": "JardinsStachion"` aux recettes du lanceur du 006, reconstruire et éprouver par les commandes suivantes.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . jardins
+python -B outils/plateau/stachion_jardins_controle.py
+```
+
+### Collines et versants des cinq secteurs
+
+Aux collines aux cactus, le relief rouge et les plantes grasses suivent le [relevé du 006](../../etages/006.md). Les densités et les massifs sont des décisions d’atelier. L’outil de [plantation](../../outils/plateau/pepinieres.py) conserve sur une même transformation la tige, les épines et les fruits éventuels des sujets d’Aralo. Le pied suit le triangle livré. La lisière et la lande occupent 4 660 cellules de 76 m pour 323 837 poses de composants avant les ajouts du marais.
+
+La [découpe des galeries](../../outils/plateau/galeries_relief.py) ménage un passage continu. À chaque bouche, le relief d’approche descend 25 mm sous le radier. Les enveloppes des salles déterminent la couverture minimale. Les points des chemins en plein air ont servi à corriger un premier ressaut de 8 m devant la galerie occidentale. Deux bassins d’atelier sont creusés près des derniers pilotis et au carrefour de la levée, avec nappe à 0,55 m et chaussée de douze mètres au carrefour.
+
+### Galey · Le couchant derrière les losanges
+
+Relu dans les relevés du projet [006, L006, L010–011, L016–018 et L024–035](../cartes/006-v1/donnees/lectures.csv), les [deux coupes de Progressive 5](../sources/progressive-5.md) et la [lecture de Progressive 6](../sources/progressive-6.md). Canon II §6, ouverture japonaise relevée pour le froid du matin, le repas, le pont de pierre et la gorge sèche. Implantation intérieure et cotes tirées des traductions à confirmer en japonais. Aucun original relu directement pour cette fabrication ni vue d’animé localisée dans les fiches consultées.
+
+- **Coupe retenue pour marcher.** Quatre niveaux dans les ailes et cinq au centre, conformément au parcours du tome 6. Les [variantes D82, D83, D84, D265, D270 et D282–283](../divergences.md) restent distinctes. Le tome 5 permet une lecture à trois et quatre niveaux, avec faîte dépassant la lèvre de 5 à 6 m. La salle de repas occupe ici le deuxième niveau du corps central. L’indication secondaire à l’ouest reste ouverte. Le bain de la bêta à l’est n’est pas adopté.
+- **Coordonnées du modèle.** Ajouter (−2570, 32.12, −3680) aux triples locaux X est, Y haut, Z sud en mètres. Pont de 68 m entre Z 146 et 214, chemin large de 10 m élargi au sud-ouest, écart tablier-fond de 19,66 m au milieu. Porte à oriel vers Z 102, cour de l’ordre de 200 m, source de diamètre 30 m, environ 80 m du bord de l’eau au front courbe. Cour à 0, niveaux tous les 5 m, aile à +20, parapet de cour de l’ordre du tiers de mètre, galerie de la porte à +24, faîte central et couronne à +30. La chute nord dépasse légèrement 30 m. La distance au bord d’Aincrad reste de l’ordre de 200 m dans les deux traductions, de part et d’autre de cette valeur (D282).
+- **Choix de décor.** Les cinq pignons d’émail, braseros, bancs, frises à neuf pointes, palette de cuivre et de lapis, érosion, couvertures, dimensions précises, mobilier et reprises d’escalier sont des compositions d’atelier. L’arbre en fourche et la lumière bleue, les fenêtres en losanges, les niches du bain, sa racine pendante et les dalles du toit répondent aux passages relevés. Eau opaque, éclat du tronc et foyers sculptés. Le tracé de la voie 12 sur la carte vers l’évent reste indicatif. Sur place les marches de l’évent finissent sur une grille éclairée, sans créer une entrée ordinaire.
+- **Trajets d’essai, aller et retour.** Dans `stachion_galey_controle.trajets()`, les noms proposés `pont`, `porte`, `galerie`, `promenoir`, `ouest`, `chambre`, `terrasse`, `event`, `vigie`, `bains` et `festin` peuvent changer de numéro. Relier le pont à la porte sur le terrain de Z 144,4 à 120. Depuis (0,0,38), viser la salle du repas par le tour est de la source, la chambre par la porte (−81,0,−17.3), ou les marches sud-ouest par (−40,0,61). Les bains bifurquent au vestibule (−85.2,0,−17.3) et descendent à −9. La chambre ouvre au troisième niveau, le toit au sortir de la quatrième volée. La branche nord par la couronne rejoint l’évent, puis le belvédère oriental. Les autres appartements restent fermés. Le bain s’arrête à la bordure de l’eau pour le parcours vérifié.
+- **Regards locaux à hauteur d’œil.** Pont (0,1.66,214) vers (0,10,130), source (0,1.66,42) vers (0,12,0), chambre (−100,11.68,11) vers (−110,11.32,17), bain (−71,−7.35,16.5) vers (−63,−6,16.5), salle (14,6.65,−92) vers (0,6.24,−99). Valeurs décimales au point dans les triples de parcours.
+
+Fabrication issue du [guide Spin, Blender 4.5](https://docs.blender.org/manual/id/4.5/modeling/meshes/tools/spin.html), extrait technique consulté pour le choix du pivot et le balayage angulaire des profils. `pont_voute`, `tour`, `parement`, `pignons`, `escalier_logis` et les trémies de `Lot.salle` dimensionnent décor et contacts dans le même repère. Après inscription de `galey` dans le lanceur du 006, reconstruire avec les outils de l’atelier.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . galey
+python -B outils/plateau/stachion_galey_controle.py
+```
+
+Audit des sources, attributs GLB et trajets sur 9 banques, 27 maillages, 29 476 triangles d’appui et 420 986 visibles. Gabarit de 62 cm sur 1,79 m balayé dans les deux sens, trois lignes d’appuis au pas maximal de 5 cm, 396 684 relevés sur contacts et volumes visibles. Le contrôle sur le disque régénéré du 006 vérifie aussi 27 462 points de hauteur, les trois raccords et le dégagement du sous-sol. Revue CPU de la coupe et de vues à pied. Import, trajet réel, luminosité et chargement de proximité dans Godot, casque et performances restent du ressort des essais d’intégration.
+
+### Les galeries de Talpha
+
+Le [dépouillement du 006](../cartes/006-v1/donnees/lectures.csv) retient L003, L007 et L010 de *Canon II* § 6, passages japonais déjà relevés. Ils situent l'entrée à mi-paroi au-dessus de la grève, la caverne avant Goskai et les milieux des secteurs successifs. Les crêtes de L024 reposent sur une traduction chinoise à vérifier. L039 et L040 donnent l'itinéraire en anglais et la légende de la planche traduite. L014 ne justifie aucun pont permanent sur le lac. Le lot utilise ces relevés, les [repères](../cartes/006-v1/donnees/reperes.csv) et les [tracés](../cartes/006-v1/donnees/traces.json) de la carte. Aucune vue d'animation n'a été identifiée pour ces cadrages. Les hauteurs des corridors, les chambres et le décor sont des propositions du projet.
+
+Les cinq voies suivent tous les sommets X/Z de la carte et se parcourent en continu. La forêt s'arrête aux racines du portail oriental. Les balances de la lande opposent un arbre aux minerais du plateau. À l'ouest, la rigole et les aiguilles bleues conduisent à la roue du marais. Les cavernes du sud sont scandées de gisements, de treuils, de champignons, de bassins et de gongs, jusqu'au retour des tons chauds du désert. La grande caverne précède Goskai. Son couronnement et le puits des Reflets reçoivent des diffuseurs de lumière entre les dalles, sans trou supplémentaire dans le relief de surface. Les vasques de la Lanterne relèvent de l'extrapolation du projet.
+
+Les chaînages en mètres ci-dessous partent du premier sommet de chaque voie. Pour les vues de travail, placer l'œil à 1,67 m au-dessus du radier.
+
+| Voie | Départ et arrivée en X / Y / Z | Vue ou détour |
+|---|---|---|
+| 1 | (−160 / 12 / −3230) à (−580 / 13 / −3320) | De 222 m vers les balances à 240 m |
+| 3 | (−3470 / 8,5 / −1510) à (−3610 / 9 / −1040) | De 261 m vers la roue à 272 m et le bassin opposé |
+| 5 | (−2420 / 13 / 2570) à (2210 / 11,5 / 2510) | Depuis 2 130 m, repérer la coquille vers le lac. À 3 917 m, la vasque désigne les Reflets |
+| 16 | (35 / 18 / 664) à (−440 / −36 / 2720) | De 1 184 m vers la chambre nacrée. Retrouver la grande caverne en suivant les gongs |
+| 17 | (1050 / −36 / 2930) à (1210 / −23 / 3740) | De 811 m vers les trois bassins sous le puits de jour |
+
+La [construction par profil de Blender](https://docs.blender.org/manual/en/5.0/modeling/geometry_nodes/curve/operations/curve_to_mesh.html) a servi pour les sections ouvertes et leur mise à l'échelle. Les coupes et les contacts reprennent les principes de la galerie du 005. Dans `galeries_plan.py`, les fonctions `axes`, `bouches`, `emprise` et `gabarits` donnent les cotes au relief et au jeu sans Blender. `voutes_blender.py` relie les bissectrices de murs et les deux bandes du radier. La fonction `salle` admet un nombre variable de bras sur un palier. Chaque profil termine le couloir et donne le bord de l'ouverture pour la salle. Les parois entre les ouvertures partagent les sommets de la calotte. Les secteurs statiques de 182 m d'axe au plus et les détails instanciés gardent leurs propres appuis.
+
+Au point 179 de la voie 5 arrive la 16 et au point 327 part la 17, à Y −36 m. Le tronçon compris entre les indices 212 et 269 de la voie 5 appartient à Goskai. Les deux joints se placent dans les plans normaux aux segments 212 vers 213 et 269 vers 268. L'ouverture de 7 m sur 5 m est sertie dans un radier de 9 m sous un parement de 11 m sur 7 m. La pente maximale calculée atteint 16,73 %. La montée extérieure depuis la grève, le découpage du terrain, l'ambiance Godot, la carte et la traversée urbaine sont gérés par les chantiers voisins.
+
+Après déclaration de `GaleriesStachion` dans les scènes du plateau `stachion`, la recette est `stachion_galeries.construire(racine, "GaleriesStachion")`. Dans le registre commun, reprendre le seul bloc `chantiers.GaleriesStachion`. Les sources demeurent éditables dans `sources/plateau/GaleriesStachion.blend`.
+
+```powershell
+$sortie = 'D:\Codex\tmp\essai-galeries-talpha'
+& $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_galeries.py -- $sortie
+python -B outils/plateau/galeries_controle.py --jeu "$sortie\jeu" --terrain jeu --goskai jeu
+```
+
+Le contrôle court après intégration est `python -B outils/plateau/galeries_controle.py --voies 1 3 --terrain jeu`. Le contrôle complet croise chaque triangle avec le volume incliné du chemin sur les largeurs de 4 ou 5 m, de 8,7 cm à 2,48 m au-dessus du sol. Les trois lignes de sondes portent sur le centre et les deux bords tous les 35 cm au plus. Les derniers tronçons avant Goskai reçoivent aussi un essai à 6,99 m sur 4,995 m. Les essais géométriques et les vues CPU de travail précèdent la traversée et le réglage de la lumière dans le moteur.
+
+Sur l'export contrôlé, les 703 tronçons représentent 8 475,96 m hors de la traversée de Goskai. Les 76 086 mesures du radier ont un écart maximal de 22,4 mm en hauteur sur les sondes décalées. Les 273 mesures aux sept bouches confirment les 25 mm du recouvrement prévu avec le relief. Les 948 appuis sur 106,52 m autour des deux raccords urbains coïncident à moins de 0,1 mm. Les 54 GLB représentent 36,8 Mo. Le contrôle des surfaces et des 2 943 poses est passé. Les 833 foyers sont des candidats à l'éclairage local. Les deux embranchements, les principales chambres et les retours restent à valider en marche dans Godot et en VR.
+
+### Goskai, l’astre des verriers
+
+La [lecture L003 de Canon II, section 6](../cartes/006-v1/donnees/lectures.csv), relevée en japonais, situe la plus grande ville du quatrième secteur au sud. La caverne annoncée avant la ville et la paroi de la grève restent distinctes. L010 décrit les rares ouvertures des grottes du sud. L039 reprend le parcours dans la traduction anglaise. La [fiche 006](../../etages/006.md) et le [repère Goskai](../cartes/006-v1/donnees/reperes.csv) maintiennent le terrain de surface au-dessus de la ville. Aucune vue de l’animé identifiée pour ce lieu. Le dôme souterrain, les métiers du verre et du sel, les plantations minérales et les neuf poids suspendus sont inventés.
+
+Le sol est à −36 m autour de (35, 3230). Les [282 empreintes](../cartes/006-v1/donnees/implantations.csv) donnent 245 toits, 28 arbres, 8 kiosques et un portail. Onze maisons se haussent au-dessus de la voie 5. Ses croisements avec les six rues rayonnantes et les cinq couronnes des [rues 61 à 71](../cartes/006-v1/donnees/traces.json) restent libres. L’emprise de 6 × 2 m du portail devient un seuil émaillé sous un astrolabe fixe. La tribune circulaire possède deux escaliers. On traverse les comptoirs du marché et trois ateliers. Les 242 autres maisons restent fermées. Dix jardins de sel et 54 veilleuses à l’écart des circulations complètent le plan.
+
+| Point ou trajet | Coordonnées mondiales XYZ en mètres |
+|---|---|
+| Voie 5, raccords extérieurs 212 et 269 | Pieds (−174.09, −36, 3019.14) et (322.32, −36, 3186.30). Normales entrantes 212→213 et 269→268. Section aux joints 7 × 5 m, radier 9 m, parement 11 × 7 m. Languette sous le sol voisin de 56 mm, abaissée de 12 mm au bord. |
+| Astre depuis la rue 63 | Œil (20.01, −34.34, 3247.45), viser (35, −29, 3230). |
+| Volée sud | Pied (31.912, −36, 3243.029), sommet (28.936, −31.64, 3255.587) et circulation (28.501, −31.64, 3257.420). |
+| Volée nord | Pied (39.580, −36, 3217.418), sommet (43.994, −31.64, 3205.290) et circulation (44.638, −31.64, 3203.519). |
+| Meulerie | Traversée (60.203, −36, 3189.074) à (68.597, −36, 3175.446). Escalier contre la gauche en entrant depuis la place. Monter de (55.379, −36, 3181.383) à (59.329, −33.476, 3174.970). Sur le palier tourner par (59.871, −33.476, 3174.089), (61.899, −33.476, 3175.338) et (61.242, −33.476, 3176.554). |
+| Disques de verre | Œil (61.313, −34.34, 3185.795), viser (71.025, −34.17, 3182.607). Depuis la tribune de l’atelier, œil (62.425, −31.819, 3177.281), viser (69.476, −34.27, 3184.277). |
+| Fournil | Traversée (36.171, −36, 3280.152) à (36.509, −36, 3294.668). Viser le four à (40.449, −34.54, 3287.315). |
+| Serre à rosée | Traversée (13.295, −36, 3059.596) à (11.505, −36, 3045.544). Les deux entonnoirs encadrent l’axe d’entrée. |
+
+Le [tutoriel Godot sur les maillages indexés](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) a servi à la triangulation et au contrôle du sens des faces. `chambre` dans `stachion_goskai_voute.py` accepte un centre, un rayon, deux hauteurs, un échantillonnage et une liste de couples de points orientant les raccords. Chaque bouche réserve une corde dans le contour commun du plancher, des appuis et de la voûte. La section éprouvée est celle des deux galeries de Goskai. Les logis, les ateliers, la végétation et le mobilier présentent deux niveaux de détail aux mêmes poses.
+
+Après inscription de `"goskai": "GoskaiStachion"` dans les recettes du lanceur, depuis la racine du projet avec Agent Toolkit, NumPy et Shapely disponibles, utiliser les deux commandes suivantes.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . goskai
+python -B outils/plateau/stachion_goskai_controle.py .
+```
+
+Fabrication isolée sans écran, source Blender éditable vérifiée, dix GLB et 345 poses appariées. Contrôles sur triangles livrés à leur emplacement final. Les douze axes présentent au moins 27 cm de marge visuelle et 76 cm de marge de contact au-delà de la largeur prévue entre 9,4 cm et 2,20 m au-dessus du sol. Le balayage de trois lignes sous les pieds vérifie 107 685 prises d’appui sur les axes, 2 625 aux huit kiosques, 2 946 dans les trois ateliers et 5 730 sur l’anneau et ses volées. Sur la grille de contrôle de 8 m, le terrain le plus bas reste 8,75 m au-dessus du sommet de la voûte.
+
+Revue de silhouettes et de contrechamps par aperçus Cycles sur processeur. Correction du débouché de l’escalier de meulerie, du débord de son store et des incrustations du sol. Les aperçus à peu d’échantillons et éclairage d’atelier servent aux volumes. Le raccord en marche aux galeries voisines, le changement de couche de la carte, l’éclairage en jeu, les performances et la VR restent à vérifier à l’intégration.
+
 ### Tour du désert du 006
 
 Les [lectures L037 à L040](../cartes/006-v1/donnees/lectures.csv), le [parti de la carte](../cartes/006-v1/README.md#les-10-plans-de-la-tour), les [plans](../cartes/006-v1/donnees/interieurs.json), les [paramètres](../cartes/006-v1/tour.json), le [lecteur](../cartes/006-v1/tour.html#tour-10) et le [chemin de surface](../cartes/006-v1/donnees/traces.json) ont été relus. Le témoignage chinois de *Canon II* § 14 est documenté par L037 et L038. La salle gris-bleu du niveau 10, son plafond étoilé et les angles obscurs guident sa mise en scène. Les cotes C144 et C277 à C280 distinguent le niveau, la hauteur supposée de 100 m et les estimations de 50 m pour la diagonale et de 30 à 31 m pour le côté. D284 reste ouverte. L039 et L040 donnent le contexte désertique et la région du sud-est à partir de la traduction anglaise et de la légende indexée. Ni vérification japonaise directe ni planche d'animation identifiée pour ces cadrages.
