@@ -1516,3 +1516,7 @@ Adresse originale 100047, intérieur non canonique, carte indépendante, accès 
 ### Bains des pierres douces (E00070) — 1 janvier 2027
 
 Adresse originale 100070, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00070.md) et [recette finale](essais.md#bains-des-pierres-douces-e00070--contrôle-final-du-1-janvier-2027).
+
+### Maison des premiers savoirs (E00074) — 1 janvier 2027
+
+Adresse originale 100074, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00074.md) et [recette finale](essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027).

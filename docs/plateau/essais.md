@@ -3720,3 +3720,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Bains des pierres douces : cinq pans et suspension F1C repris pour dégager les appuis et la poutre, sans modifier le plan. Revue indépendante favorable au standard historique ; 44 vues jour/soir, régression E47. Aucune affirmation d'absence exhaustive d'intersections ni de qualité AAA.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `77b7b814aff16e40566b20c2261628418905167d5fc6752bedc1fb6bf0fd8a07`, plan QA `c74c3d984151a01ef67f066ce15462771ffec93e092b7f7692f2f7a698232bd8`, revue indépendante `bbd82a7c4d74ef3b015076aab030d410869810cf359b5b3f4cb90f301819281f`. Reçu de régression prospectif `7d163fee7be4038bc772169b9409ff2c2bcf23f275815af4dfb21da7afce5809`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Maison des premiers savoirs E00074 — contrôle final du 1 janvier 2027
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `a01d478485d006325f9b869dc94d42f457a1276e`. [Fiche](../atelier/001/e00074.md). GLB `9d5e0d576724b48a537b7c02eda90a0b6f1472064e4b2a960b6b73d06710a826`, plan canonique `992f182f4a0f59b41d60fdbdb29a8cfc664248aaa8dc83c566b3b4ee064b4b03`. Recette isolée : 447/447 contrôles, 44 nouvelles vues, 114.86 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 59/59, 0 vues | `696c0fa41e7e7bbb92af623c01a8c9b91edfe079af6278d4073234ff9a9e10fb` |
+| marche | 112/112, 0 vues | `e7495d7aeebfba4f58d92697ee0df64813fefea3b44c1ffa12983fc6f028cac8` |
+| jour | 138/138, 22 vues | `0432d30b8c53db129785219eee26231481bd2efa07ec760245fd6ed0e3f4bc07` |
+| soir | 138/138, 22 vues | `d9f35a97298f8ee40fa472eca62346d24934b6a3edc6fb1160eff75db3ca4b27` |
+| Régression E00070 | 112/112 | `6c4e071ee62fe2c2b74918e3f4d6446f169a223c680335f7597afa2cbecd53b9` |
+
+Maison des premiers savoirs : cinq pans et suspension F1C corrigés pour dégager les appuis et la poutre, plan inchangé. Revue indépendante favorable au standard historique, 44 vues jour/soir et régression E70. Aucune affirmation d'absence exhaustive d'intersections ni de qualité AAA.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `19570af74b6080d15a5063d1d6d16b66079e0cb9bedb67932966208ec80d0ad1`, plan QA `55f06d1fab6b3829b63f9310988c9e90230a9cec054d0f98030664a91c71a917`, revue indépendante `6b11f803351717d091b82e7e123f6aa0f68a97befe5bb264b335de28a6eae4ea`. Reçu de régression prospectif `ae7a31e3d93405fc56ce308fe67caf5b8daa0de619da58900e2363f2197bb999`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
