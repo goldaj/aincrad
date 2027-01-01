@@ -2339,3 +2339,79 @@ python -B outils/plateau/dunes_controle.py --terrain jeu
 Au 007, les deux sources et les surfaces passent les contrôles de l'atelier. Le fût et ses abords occupent 11 GLB de 9,55 Mo, avec 2 663 poses. Les intérieurs et leur banque représentent 21 GLB de 38,85 Mo. Le contrôle réassemble chacun des vingt niveaux et ses motifs. Il relève 39 513 appuis sur les 2 425,40 m de lignes principales en 3D et les 2 360,89 m des 60 branches, y compris les 640 marches. Les 13 689 lectures dans le terrain des abords couvrent 2 190,67 m sur la voie 3, la portion des ossements de la 16 et les trois sentes. Les largeurs contrôlées sont respectivement 6 m, 4 m et 2,10 m. Le gabarit d'approche traverse le porche jusqu'au centre. Le contrôle des obstacles lit 1 387 414 triangles d'abords. La pente maximale y atteint 11,4 %.
 
 En fabrication, les vues depuis (−2 889 / 16,70 / 101,45), (−3 834 / 21,58 / 129,36) et (−4 285,21 / 13,80 / 89,42) regardent vers l'ouest. Dans la salle froide, partir en local de (−28 / 1,67 / −9), regarder vers le nord, puis regarder vers l'est depuis (2 / 1,67 / −9,44) et (12,26 / 1,67 / −9,44). Le dernier niveau s'observe depuis (−9 / 1,67 / 17) vers (0 / 2,44 / 17). Les essais sur processeur ont servi à revoir les détails de près et les roches des bas-côtés. Les contrôles dans le moteur, les raccords actifs, les performances et la VR restent à vérifier.
+
+## Le lac annulaire et les quartiers de Friben · 008
+
+### Friben · Le quartier creusé dans la tour de grès
+
+**Sources.** Les [lectures du 008](../cartes/008-v1/donnees/lectures.csv) distinguent le nom et le séjour au huitième dans SAO 2 §2 (L001), le rocher vertical d’environ 50 m, la vue vers le pré et la taverne 団栗屋 dans Progressive 10 §11 (L004–005, L008 et L010). Ces indications reposent sur les relevés japonais du projet. Les proportions de 30 et 20 m, les trois descentes, les parcours disjoints et la répartition des commerces proviennent de [Nocturne](../sources/nocturne.md#dans-la-roche-de-friben), traduction chinoise à contrôler en japonais (L013–017, D263 et D264). Aucun cadrage d’animé identifié pour comparaison. La place nue, le socle au sud, les portes sur la paroi intérieure, le plafond cintré et la table en demi-rondin aux cernes apparents ont guidé la composition.
+
+**Coupe proposée.** X vers l’est, Z vers le sud, Y aux pieds. Le [plan V1](../cartes/008-v1/) fixe le rocher en (−1920, 3900). Le terrain reste à Y 7 sur 25 m de rayon, le semis s’arrête à 28 m. Le décor monte seul à Y 57. Le double porche libère les voies 0 et 8 sur 6 et 3 m. Les lits de pierre, contreforts végétalisés, ferrures en forme de gland et couleurs des passages sont des inventions. La rue haute est au niveau intérieur 12, Y 51. L’espacement de 4 m, les cages et les fenêtres interprètent les lacunes du plan. Sur 111 devantures fixes, 67 signalent un commerce de bouche. La taverne ouvre sur six places, trois au comptoir et trois autour de la coupe de bois. Le verre dépoli et la plaque de bronze restent visibles sur le battant ouvert. Portail, boutiques et battants de service fixes, sans tintement.
+
+**Marche et retour.** Depuis le milieu du porche, rejoindre (−1916.43, 7, 3905.50), tourner à rayon constant jusqu’à (−1917.55, 7, 3906.07), monter, puis alterner les volées du noyau jusqu’au 12. Une autre bifurcation relie le 10 au 7 puis au 9. Au sommet, les descentes est, nord et ouest desservent la galerie haute. À l’est, déboucher en (−1916.93, 51, 3910.04), prendre à droite jusqu’à (−1909.86, 51, 3897.28), puis à gauche vers le 11. Reprendre la galerie en (−1925.72, 47, 3891.20), remonter au 12 et traverser la porte vers (−1926, 51, 3907). Les arcs et les volées de `friben_ville_plan.marches()` et `helices()` fournissent les points intermédiaires dans les deux sens.
+
+| Vue | Pieds XYZ | Cible XYZ |
+| --- | --- | --- |
+| Arrivée à l’ouest | −1933, 7, 3897.87 | −1917.55, 9.78, 3906.07 |
+| Place et portail | −1920, 57, 3900 | −1920, 59.42, 3905.73 |
+| Pré | −1911.55, 57, 3907.09 | −1670, 7, 4110 |
+| Porte | −1919.18, 51, 3908.22 | −1922.84, 52.42, 3908.53 |
+| Salle | −1923.34, 51, 3908.24 | −1927.03, 52.24, 3907.88 |
+
+**Atelier.** D’après le [guide Blender sur l’extrusion selon les normales](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/extrude_faces_normal.html), décaler la peau extérieure suivant chaque rayon en gardant les joints communs. La fonction `courbe` déduit des mêmes points les marches, les garde-corps et le ruban continu de contact. Elle gère les deux sens d’enroulement. Elle réemploie le gabarit d’hélice du casino et les contrôles d’appui du 006. Reproduction depuis la racine avec l’atelier configuré et `SCENES["Friben008"]="friben"` dans le registre.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import friben_ville; friben_ville.construire(pathlib.Path.cwd())"
+python -B outils/plateau/friben_ville_controle.py
+```
+
+**Contrôles isolés.** Source Blender, 29 GLB, 129 maillages et 408 528 triangles en banque avant instanciation. Les 18 escaliers courbes, leurs paliers, les galeries, la porte et la place cumulent 139 806 sondages d’appui aller-retour. Les largeurs des deux voies et le dégagement du regard jusqu’à la sortie du modèle ont été contrôlés. Les aperçus Cycles sur processeur ont conduit à éclairer le coude et le seuil, compléter le pied de la tour et reprendre le dessous du porche. Restent à éprouver en jeu le raccord au terrain et au plan local, la vue lointaine, la marche réelle, la restitution des lumières et les performances PC et VR.
+
+### Les appuis sur le lac et le rocher
+
+La [fiche d’étage](../../etages/008.md) et le [dessin V1](../cartes/008-v1/composition.txt) fournissent les repères et les limites des sources. Les terrasses, les culées, les profils intérieurs et les implantations détaillées relèvent de la réalisation. Les hauteurs des deux plans de porte restent indépendantes du premier plancher de chaque bâtiment. Le rocher est un volume creux. La voie traverse sa base à 7 m, la ville s’élève jusqu’à 57 m. Le sol de la taverne reste à 51 m. La route des ponts surplombe la nappe à 0,55 m, les postes et les culées sont à 4 m.
+
+Le [guide du maillage indexé](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) a servi pour les indices de faces et les normales partagées. Le [générateur du relief](../../outils/plateau/friben_plan.py) conserve les variations de la carte autour des îlots, dans les criques et le long de la chaussée. Il sélectionne les grands aplats par la distance à la première variation de hauteur de la grille de 10 m. Le fond des nappes ne demande plus une maille de 1,25 m sur toute la couronne.
+
+Le premier disque de 740 secteurs occupait 114 255 901 octets. L’essai des approches a relevé neuf points où le raccord de la porte du midi remontait le fond de 12 cm au plus près des sondes. Après inversion de l’ordre des terrassements et allègement du fond, le disque mesure 37 813 195 octets et les [7 556 sondes](../../outils/plateau/friben_appuis.py) passent. La différence de taille concerne le fichier de terrain compressé. Elle ne mesure ni les images par seconde ni la mémoire totale du jeu.
+
+Pour reproduire le disque et les [départs de l’anneau](../../outils/plateau/friben_departs.py), lancer depuis la racine les commandes suivantes. Le répertoire de sortie contient aussi les registres des ouvrages. Préserver les originaux Blender pendant un nouvel essai.
+
+~~~powershell
+python -B outils/plateau/friben_plan.py --sortie jeu/monde
+python -B outils/plateau/friben_departs.py
+python -B outils/plateau/friben_appuis.py
+~~~
+
+Les [recettes de volumes](../../outils/plateau/friben_blender.py) sont indépendantes de la génération du relief. Les contrôles d’appui en atelier ne remplacent ni les traversées dans Godot, ni la visite à hauteur d’œil.
+
+### Les postes du lac et leurs deux traversées
+
+Le [dossier du 008](../../etages/008.md) et les [lectures L011, L018 à L020 et L022](../cartes/008-v1/donnees/lectures.csv) distinguent la traduction de travail, la [planche japonaise de Progressive 10](https://ebookstore.sony.jp/title/10237007/id/LT000256415004805515/) et son relais de lecteurs. Je reprends du dossier les ponts surveillés du lac annulaire, ses rochers et la relation sud–nord entre la ville et la tour. Aucune vue d’animé confirmée pour ces ouvrages. Le tracé, les portées et les postes de 20,25 et 17,55 m viennent de la [carte du projet](../cartes/008-v1/donnees/traces.json) et des [implantations](../cartes/008-v1/donnees/implantations.csv). Les cotes, usages et décors ci-dessous sont des inventions. Herse levée et chaînes lovées laissent passer le joueur sans personnage.
+
+- Au midi, vingt travées de pierre, deux treilles et une suite d’arcs conduisent au contrôle. À gauche du palier haut, descendre au niveau de la jauge et regarder entre les piles depuis la chambre ajourée. Remonter jusqu’à la balance abritée du côté opposé.
+- Au nord, les câbles et les lames des cinq pylônes guident le regard vers la tour. Monter à droite avant l’ouvrage central, traverser au-dessus de la chaussée à 25,704 m puis redescendre à gauche. Au retour, passer le poste par une des deux baies latérales.
+
+Après le disque, enregistrer `SCENES["PontsFriben"]="friben"` puis appeler `friben_ponts.construire(racine, "PontsFriben")`. Le profil prolonge chaque tablier de 3 m et pénètre de 3 cm dans le sol. Il réutilise `passerelles_plan.Axe`, les piles et le platelage de Lexio. Comme dans le [tutoriel Godot sur la conversion en maillages](https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html), les décors fixes sont construits avant chargement et chaque série de motifs réutilise une seule source.
+
+Blender 4.5.17 sur un cœur. Source et treize banques validées. `python -B outils/plateau/friben_ponts_controle.py .` vérifie les quatre raccords et 6 252 sondes du relief. Sur 1 287,30 m de tabliers, 23 553 appuis testés, écart latéral maximal 1,39 cm. Hauteur vérifiée sur 3,126 m et largeurs libres 10 et 8 m. Les trois détours cumulent 6 270 appuis vérifiés au rayon de 38,2 cm et à 1,96 m sous linteau. Vues et retours relus sous Cycles avec lumière, sol et eau d’atelier. Raccord visuel en jeu, mouvement et VR à confirmer.
+
+### 008 · Tour du nord et Nacres du lac
+
+Les [lectures L018 et L022](../cartes/008-v1/donnees/lectures.csv) décrivent la planche japonaise du tome 10 de *Progressive* et sa traduction. La couronne extérieure reçoit la tour au nord, en face du pont. Le [repère 23](../cartes/008-v1/donnees/reperes.csv) et son [implantation](../cartes/008-v1/donnees/implantations.csv) donnent le cylindre de 104 m au-delà du glacis. La fiche du [008](../../etages/008.md) et le [dossier du roman](../sources/progressive-9-10.md) ont été consultés. Aucune planche de l’animé n’est identifiée pour le porche. Les éditions originales n’ont pas été rouvertes.
+
+**Choix de volume.** La [carte](../cartes/008-v1/atelier.json) donne l’aplomb au 009 et laisse le passage dans la dalle indéterminé. Les décors de coquilles et l’ascension sont des propositions originales. Le pont dessert un seuil orienté vers le nord en (0, 13, −4088.5), dans un vestibule traversable. La voie de 8 m dessert le pied de la lanterne. L’anneau du glacis rejoint deux coupes d’eau sur les côtés. Les Nacres du lac déroulent vingt dessins, 61 détours, vingt objets de rive et 640 marches. Chaque palier reprend la dernière coordonnée du précédent jusqu’à (0, 113, −4140). Les fichiers ne déclenchent aucune liaison.
+
+**Fabrication.** Le [guide Spin de Blender](https://docs.blender.org/manual/en/latest/modeling/meshes/tools/spin.html) a servi au choix du profil, du centre de rotation et de la fermeture des travées. Le noyau `tours_plan.tracer` traite les croquis des 007 et 008, y compris le détour froid du 007. Les quatre rampes des Nacres ont le même sens, rayon, hauteur et giron. Leur congruence est vérifiée marche par marche avant l’export. La banque mutualise le décor et laisse les appuis propres à chaque niveau. Les 21 GLB du donjon pèsent 19,64 Mo. Les quatre modèles de rampe représentent 20 200 triangles sur les 189 322 stockés. Répéter ces maillages cinq fois aurait ajouté 80 800 triangles. L’extérieur occupe six GLB de 6,55 Mo au total, avec 600 poses et 30 points lumineux.
+
+Dans l’atelier configuré pour Blender 4.5, à la racine du chantier avec le plan du 008 et le disque de jeu, les commandes suivantes reproduisent les deux scènes.
+
+```powershell
+$plan = Join-Path $env:TEMP "nacres008.json"
+python -B outils/plateau/nacres_plan.py $plan
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/nacres_blender.py -- . $plan
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import friben_tour; friben_tour.construire(pathlib.Path.cwd())" -- .
+python -B outils/plateau/nacres_controle.py
+```
+
+**Contrôles.** Les GLB des 006 et 007 ont été régénérés dans une destination distincte. Les 32 fichiers sont identiques octet pour octet aux sorties intégrées, de même que le registre du 007. Le registre du 006 diffère uniquement par sa fin de ligne LF au lieu de CRLF. Le contrôle du 008 a mesuré 47 246 appuis sur 2 818,61 m d’axe et 2 923,39 m de détours. Le cylindre vérifie R 52 m et Y 113 m. Le contrôle extérieur relit le terrain du second disque sur 2 991 points du glacis, sur 493,94 m. La vue depuis (0, 24.26, −3900) regarde vers (0, 58, −4140). Continuer à (0, 14.67, −4070) vers le nord. Dans la tour, repère local (0, 1.67, 48.91) vers le nord au premier, puis (−7.729, 1.67, 0) vers (0, 2.09, 2.016) au vingtième. Vues Blender sur processeur, sans la végétation du plateau. Les essais de jeu, de transitions et de VR restent à mener.

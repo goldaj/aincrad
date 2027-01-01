@@ -23,7 +23,7 @@ from fabrique_blender import (
     radial,
 )
 from ensembles_blender import SCENES
-from granit_blender import Galerie, q
+from granit_blender import Galerie, q, cap
 
 
 def chiffre(o, p, u, num, teinte):
@@ -81,7 +81,7 @@ class Tour(Galerie):
                 continue
             u = radial(angle)
             p = point(x, 0, z)
-            self.pose("Portique" + str(self.n), p, angle, (largeur / 3.0, 1.0, 1.0))
+            self.pose(self.nom_portique(), p, angle, (largeur / 3.0, 1.0, 1.0))
             for s in (-1, 1):
                 self.c.bloc(
                     p + u * (s * largeur * 0.458) + Y * 1.382,
@@ -91,13 +91,22 @@ class Tour(Galerie):
                     equerre(u),
                 )
 
+    def nom_portique(self):
+        return "Portique" + str(self.n)
+
     def decoupe(self, a, b, couleur):
         return False
 
     def portique(self, x, z):
         return True
 
-    def colimacon(self):
+    def colimacon(self, modele=None):
+        """Une rampe partagée conserve ses contacts exacts à chaque niveau.
+
+        Le modèle optionnel est dessiné en local avec l'origine au centre
+        du colimaçon et le premier giron sur +X. Il convient aux seuls
+        escaliers de même profil, sens, hauteur et développement.
+        """
         NUIT, BLEU, ETAIN, JAUNE = self.tons
         d = self.d
         s = d["spirale"]
@@ -108,7 +117,9 @@ class Tour(Galerie):
         e = s["largeur"] / 2
         a, b = r - e, r + e
         chemin = [((q(p) - centre).normalized(), y) for p, y in zip(d["axe"][m:], d["cotes"][m:])]
-        o, c = self.lot("Escalier"), self.c
+        o, c = self.lot("Escalier") if modele is None else None, self.c
+        if modele is not None:
+            self.pose(modele, centre, cap(chemin[0][0]))
 
         # Quatre marches à flanc ouvert dégagent l'accès transversal.
         # À la neuvième volée l'arrivée longe la première marche à rebours.
@@ -140,31 +151,37 @@ class Tour(Galerie):
                 C, D = centre + v * z + Y * d1, centre + u * z + Y * d0
                 dalle(c, [A, B, C], NUIT)
                 dalle(c, [A, C, D], NUIT)
-            # Une marche mince laisse passer la première allée sous la volée.
-            coins = [centre + u * a, centre + v * a, centre + v * b, centre + u * b]
-            couche = [p + Y * milieu for p in coins]
-            if retombee(i):
-                couche[2] = coins[2] + Y * ex1
-                couche[3] = coins[3] + Y * ex0
-                # Le nez de marche conserve sa cote sur toute la bande intérieure.
-                couche.insert(2, centre + v * r + Y * t)
-                couche.append(centre + u * r + Y * y)
-                panneaux = [couche[:3] + [couche[5]], couche[2:]]
-            else:
-                panneaux = [couche]
-            for panneau in panneaux:
-                dalle(o, panneau, couleur, GRÈS)
-                dalle(o, [p - Y * 0.107 for p in panneau], NUIT, BLOC, -1)
-            for j, (A, B) in enumerate(pairwise(couche + [couche[0]])):
-                face = [A, B, B - Y * 0.107, A - Y * 0.107]
-                if (u.cross(v)).y > 0:
-                    face.reverse()
-                o.face(face, self.metal if j == 0 else BLEU, CUIVRE)
-            o.poutre(couche[-1] + Y * 0.009, couche[0] + Y * 0.009, 0.019, JAUNE, LAITON, 0.033)
-            if retombee(i):
-                o.poutre(
-                    centre + u * r + Y * (y + 0.009), couche[-2] + Y * 0.009, 0.018, JAUNE, LAITON, 0.031
-                )
+            if o is not None:
+                # Une marche mince laisse passer la première allée sous la volée.
+                coins = [centre + u * a, centre + v * a, centre + v * b, centre + u * b]
+                couche = [p + Y * milieu for p in coins]
+                if retombee(i):
+                    couche[2] = coins[2] + Y * ex1
+                    couche[3] = coins[3] + Y * ex0
+                    # Le nez de marche conserve sa cote sur toute la bande intérieure.
+                    couche.insert(2, centre + v * r + Y * t)
+                    couche.append(centre + u * r + Y * y)
+                    panneaux = [couche[:3] + [couche[5]], couche[2:]]
+                else:
+                    panneaux = [couche]
+                for panneau in panneaux:
+                    dalle(o, panneau, couleur, GRÈS)
+                    dalle(o, [p - Y * 0.107 for p in panneau], NUIT, BLOC, -1)
+                for j, (A, B) in enumerate(pairwise(couche + [couche[0]])):
+                    face = [A, B, B - Y * 0.107, A - Y * 0.107]
+                    if (u.cross(v)).y > 0:
+                        face.reverse()
+                    o.face(face, self.metal if j == 0 else BLEU, CUIVRE)
+                o.poutre(couche[-1] + Y * 0.009, couche[0] + Y * 0.009, 0.019, JAUNE, LAITON, 0.033)
+                if retombee(i):
+                    o.poutre(
+                        centre + u * r + Y * (y + 0.009),
+                        couche[-2] + Y * 0.009,
+                        0.018,
+                        JAUNE,
+                        LAITON,
+                        0.031,
+                    )
             if i >= 4:
                 for rayon in (a, b):
                     origine = q0 + u * rayon
@@ -173,28 +190,32 @@ class Tour(Galerie):
                         origine += Y * (ex0 - y)
                         f += Y * (ex1 - t)
                     c.face([origine, f, f + Y * 1.038, origine + Y * 1.038], NUIT, FER)
+                    if o is None:
+                        continue
                     o.poutre(origine + Y * 0.167, f + Y * 0.167, 0.052, self.metal, FER)
                     if i % 2 == 0:
                         o.fut(origine, origine + Y * 1.042, 0.031, 0.023, self.metal, CUIVRE, 7)
                         o.fut(origine + Y * 0.846, origine + Y * 0.985, 0.057, 0.033, JAUNE, LAITON, 7)
                     if i % 7 == 0 and rayon == a:
                         disque(o, origine + Y * 1.066, Y, 0.066, 0.148, self.lueur, LAMPE, 8)
-        for rayon in (a, b):
-            o.courbe(
-                [
-                    centre + u * rayon + Y * ((bord(i, y) if rayon == b else y) + 1.032)
-                    for i, (u, y) in enumerate(chemin[4:], 4)
-                ],
-                0.045,
-                JAUNE if rayon == a else ETAIN,
-                LAITON,
-                8,
-                lisser=True,
-            )
+        if o is not None:
+            for rayon in (a, b):
+                o.courbe(
+                    [
+                        centre + u * rayon + Y * ((bord(i, y) if rayon == b else y) + 1.032)
+                        for i, (u, y) in enumerate(chemin[4:], 4)
+                    ],
+                    0.045,
+                    JAUNE if rayon == a else ETAIN,
+                    LAITON,
+                    8,
+                    lisser=True,
+                )
         for i, (u, y) in enumerate(chemin):
             if i % 13 == 0:
                 self.feu(centre + u * (r - 0.138) + Y * (y + 1.645), self.lueur, 4.529, 1.441)
-        self.noyau(o, centre, h, chemin, a)
+        if o is not None:
+            self.noyau(o, centre, h, chemin, a)
         self.sas(h, r, e)
 
     def noyau(self, o, centre, h, chemin, a):

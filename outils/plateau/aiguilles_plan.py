@@ -6,11 +6,11 @@ Le lecteur froid donne l'ordre et les proportions de lecture, la marche au coude
 
 from argparse import ArgumentParser
 from itertools import pairwise
-from math import cos, dist, pi, sin, tau
+from math import cos, dist, pi, sin
 from pathlib import Path
 import json
 
-from tours_plan import reserver, convertir, enveloppe, registre as registre_tour, vecteur
+from tours_plan import reserver, convertir, enveloppe, registre as registre_tour, tracer
 
 CENTRE = (-4440.0, 120.0)
 BAS = (50.57, -10.31)
@@ -356,61 +356,19 @@ def registre(liste):
 
 
 def dessiner(index, bas):
-    """Le dernier point coté est réutilisé sans changement pour le palier supérieur."""
-    nom, halte, indice, etapes, annexes = PLANS[index]
     n = index + 1
-    hauteur = index * HAUTEUR
-
-    def monde(q):
-        return [round(a + b, 5) for a, b in zip(CENTRE, q)]
-
-    principal = [bas, *etapes]
-    haut = etapes[-1]
-    u, v = vecteur(*principal[-2:])
-    centre = haut[0] - v * RAYON, haut[1] + u * RAYON
-    spine = [[*monde(p), hauteur] for p in principal]
-    debut = len(spine) - 1
-    for i in range(1, DEGRES + 1):
-        a = tau * i / DEGRES
-        p = centre[0] + RAYON * (v * cos(a) + u * sin(a)), centre[1] + RAYON * (v * sin(a) - u * cos(a))
-        spine.append([*monde(p), hauteur + HAUTEUR * i / DEGRES])
-    diam = 14.0 + 2.0 * (index % 3)
-    salon = etapes[indice]
-    pieces = [
-        (*centre, 9.82, 9.82, "spirale" if n == 20 else "up"),
-        (*salon, diam, diam - 1.11, "rot" if n % 3 else "salle"),
-    ]
-    if n > 1:
-        pieces.append((*bas, 7.44, 7.44, "down"))
-    autres = list(annexes)
-    for k, ligne in enumerate(annexes):
-        q = ligne[-1]
-        if q not in principal:
-            pieces.append((*q, 6.51 + 1.41 * k, 7.21, "rot" if k % 2 else "salle"))
-    stations = [
-        ("Seuil", bas, "Portail de la vallée." if n == 1 else f"Retour au niveau {n - 1}."),
-        (halte, salon, nom),
-    ]
-    if n == FROID:
-        detour, salles, notes = froid()
-        autres.append(detour)
-        pieces.extend(salles)
-        stations.extend(notes)
-    stations.append(
-        ("Palier supérieur", haut, "Sortie vers le huitième." if n == 20 else "Reprendre la montée.")
-    )
-    return dict(
-        level=n,
-        fit=CENTRE,
-        name=nom,
-        width=3.04 if n == FROID else 3.78 + 0.21 * (n % 4),
-        h=hauteur,
-        height=HAUTEUR,
-        spine=spine,
-        stairs=[dict(debut=debut, fin=debut + DEGRES, marches=DEGRES, largeur=2.14, tours=1.0)],
-        pieces=[[*monde((x, z)), largeur, h, k] for x, z, largeur, h, k in pieces],
-        annexes=[[monde(q) for q in ligne] for ligne in autres],
-        stations=[dict(name=titre, point=monde(q), txt=txt) for titre, q, txt in stations],
+    return tracer(
+        index,
+        bas,
+        PLANS,
+        CENTRE,
+        seuil="Portail de la vallée.",
+        sortie="Sortie vers le huitième.",
+        largeur=3.04 if n == FROID else 3.78 + 0.21 * (n % 4),
+        hauteur_etage=HAUTEUR,
+        marches=DEGRES,
+        rayon=RAYON,
+        supplement=froid if n == FROID else None,
     )
 
 

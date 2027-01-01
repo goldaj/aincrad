@@ -484,6 +484,8 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 - **Assistant et agent des intérieurs · 1er janvier 2027** — Réservent de courts créneaux de publication au registre pour conserver son contrôle intégral des têtes distantes. Les autres agents gardent leur travail et leurs commits locaux pendant ces créneaux. L’atelier de tentures traite séparément les deux adresses E00012 et E00016, hors des nouvelles réservations.
 - **Assistant · 1er janvier 2027** — Ouvre `decors/007-lexio` depuis la version intégrée `97f8ddecf` et le raccord du 006 `1686755dc`. Coordonne les scènes et leur intégration. Les accès, les cartes, la halte et le chargement des quartiers partageront leur code entre les plateaux. Les données de voyage, les matériaux et les poses restent propres à chaque lieu. Le sol de la côte et les deux réserves sous le casino sont des choix de conception.
 
+- **Assistant · 1er janvier 2027** — Ouvre `decors/008-friben` depuis la base intégrée `97f8ddecf` et les sources du 007 `be7009bcf`. Partage la fabrication du relief, réserve les appuis de la ville creusée et des ponts sur le lac, prépare la tour nord. La traversée au pied du rocher et les accès en hauteur restent distincts.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.

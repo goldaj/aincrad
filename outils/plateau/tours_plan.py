@@ -212,3 +212,76 @@ def reserver(be, centre, rayon, *, retrait=1.5, angulation=0.0):
             if p.distance(lignes) >= retrait + rayon and sol.covers(p.buffer(rayon)):
                 return [round(x, 5), round(z, 5), round(atan2(x - centre[0], centre[1] - z), 7)]
     raise ValueError(f"{plan['cle']} · meuble trop proche de l'itinéraire")
+
+
+def tracer(
+    index,
+    bas,
+    dessins,
+    origine,
+    *,
+    seuil,
+    sortie,
+    largeur,
+    hauteur_etage=5.0,
+    marches=32,
+    rayon=2.69,
+    voie=2.14,
+    supplement=None,
+):
+    """Le dernier point coté est réutilisé sans changement pour le palier supérieur."""
+    if not 0 <= index < len(dessins) or rayon <= voie / 2 or marches < 4:
+        raise ValueError(f"Géométrie de palier invalide au rang {index + 1}")
+    nom, halte, indice, etapes, annexes = dessins[index]
+    n = index + 1
+    hauteur = index * hauteur_etage
+
+    def monde(q):
+        return [round(a + b, 5) for a, b in zip(origine, q)]
+
+    principal = [bas, *etapes]
+    haut = etapes[-1]
+    u, v = vecteur(*principal[-2:])
+    centre = haut[0] - v * rayon, haut[1] + u * rayon
+    spine = [[*monde(p), hauteur] for p in principal]
+    debut = len(spine) - 1
+    for i in range(1, marches + 1):
+        a = tau * i / marches
+        p = centre[0] + rayon * (v * cos(a) + u * sin(a)), centre[1] + rayon * (v * sin(a) - u * cos(a))
+        spine.append([*monde(p), hauteur + hauteur_etage * i / marches])
+    diam = 14.0 + 2.0 * (index % 3)
+    salon = etapes[indice]
+    pieces = [
+        (*centre, 9.82, 9.82, "spirale" if n == len(dessins) else "up"),
+        (*salon, diam, diam - 1.11, "rot" if n % 3 else "salle"),
+    ]
+    if n > 1:
+        pieces.append((*bas, 7.44, 7.44, "down"))
+    autres = list(annexes)
+    for k, ligne in enumerate(annexes):
+        q = ligne[-1]
+        if q not in principal:
+            pieces.append((*q, 6.51 + 1.41 * k, 7.21, "rot" if k % 2 else "salle"))
+    stations = [
+        ("Seuil", bas, seuil if n == 1 else f"Retour au niveau {n - 1}."),
+        (halte, salon, nom),
+    ]
+    if supplement:
+        detour, salles, notes = supplement()
+        autres.append(detour)
+        pieces.extend(salles)
+        stations.extend(notes)
+    stations.append(("Palier supérieur", haut, sortie if n == len(dessins) else "Reprendre la montée."))
+    return dict(
+        level=n,
+        fit=origine,
+        name=nom,
+        width=largeur,
+        h=hauteur,
+        height=hauteur_etage,
+        spine=spine,
+        stairs=[dict(debut=debut, fin=debut + marches, marches=marches, largeur=voie, tours=1.0)],
+        pieces=[[*monde((x, z)), largeur, h, k] for x, z, largeur, h, k in pieces],
+        annexes=[[monde(q) for q in ligne] for ligne in autres],
+        stations=[dict(name=titre, point=monde(q), txt=txt) for titre, q, txt in stations],
+    )
