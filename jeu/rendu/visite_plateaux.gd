@@ -1,0 +1,179 @@
+extends "res://rendu/visite_rovia.gd"
+## Contrôles d’un plateau chargé par secteurs. Le script du lieu apporte les
+## trajectoires, les prises de vue et les repères. Un seul banc gère les entrées,
+## le retour au 001, les trois échelles, la halte, le vol et la marche aller-retour.
+
+func _numero_rue(code:String,n:int) -> bool:
+	if not code.begins_with("rue_"): return false
+	var k:=code.substr(4)
+	return k.is_valid_int() and k.to_int()>=0 and k.to_int()<n
+
+func _cadres(_id:int,_r:RefCounted) -> void:
+	pass
+
+func _controle_plan(_id:int,_carte:Control,_ici:Vector3) -> void:
+	pass
+
+func _repere_initial(_nom:String) -> int:
+	return -1
+
+func _trajets() -> Dictionary:
+	return {}
+
+func _altitude_sonde(_nom:String) -> float:
+	return 125.
+
+func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte:String) -> void:
+	controle=c
+	jeu=c.jeu
+	joueur=jeu.joueur
+	passages=jeu.passages
+	arbre=jeu.get_tree()
+	joueur.fait.connect(_fait)
+	album="--album" in c.args
+	ident=site.to_lower()
+	var ids:=[]
+	for arg in c.args:
+		if arg.begins_with("--vues="):
+			for code in arg.get_slice("=",1).split(","):
+				if secteur.destination(code.to_int()): ids.append(code.to_int())
+				else: _ok(false,"repere_inconnu")
+	if ids.is_empty():
+		for k in range(secteur.SEUIL,secteur.SEUIL+secteur.CARTE.NOMBRE): ids.append(k)
+	var lumiere:float=jeu.profil.donnees.soir
+	var horizon:int=jeu.profil.donnees.horizon
+	if "--couchant" in c.args: jeu._modifier("soir",1.)
+	if "--lointain" in c.args: jeu._modifier("horizon",1800)
+	if "--carte" in c.args:
+		controle._touche(KEY_M)
+		jeu.interface.bouton_passages.pressed.emit()
+		jeu.interface.choisir_passage(site)
+		_ok(jeu.interface.reperes.size()==secteur.CARTE.NOMBRE and jeu.interface.reperes.has(ids[0]),"menu")
+		jeu.interface.reperes[ids[0]].pressed.emit()
+	else: jeu._repere(ids[0])
+	Engine.max_fps=0
+	await _attendre(17)
+	_ok(passages.get(propriete)!=null and _memoire_001(),"arrivee")
+	if passages.get(propriete):
+		if "--trajets" in c.args: await _parcours_banc(site,propriete)
+		else: await _destinations_banc(ids,site,propriete,rang,secteur,cle_halte)
+	var ancien:Node3D=passages.salle
+	controle._touche(KEY_R)
+	await _attendre(19)
+	_ok(not passages.actif() and not is_instance_valid(ancien) and not passages.get(propriete) and passages.banques.is_empty() and not jeu.village.plateau.en_veille and joueur.collision_mask==7 and joueur.is_on_floor(),"retour_cite")
+	if "--couchant" in c.args: jeu._modifier("soir",lumiere)
+	if "--lointain" in c.args: jeu._modifier("horizon",horizon)
+	joueur.fait.disconnect(_fait)
+
+func _destinations_banc(ids:Array,site:String,propriete:String,rang:int,secteur:Script,cle_halte:String) -> void:
+	var precedent:Node3D=passages.salle
+	for id:int in ids:
+		ident="%s_%d"%[site.to_lower(),id]
+		var attendu:Vector3=secteur.position(passages.plan,id)
+		jeu._repere(id)
+		Engine.max_fps=0
+		if album: jeu.interface.hud.hide()
+		await _attendre(32)
+		var actuel:Vector3=joueur.position
+		_ok(joueur.is_on_floor() and attendu.distance_to(actuel)<.108 and joueur.accessible(actuel+Vector3.UP*.069),"appui")
+		var r:RefCounted=passages.get(propriete)
+		_ok(passages.salle==precedent and passages.plateau()==rang and r.nb_appuis>0 and _memoire_001(),"charge")
+		_ligne_de_vue()
+		print(ident," ",actuel," attendu ",attendu," secteurs ",r.actifs.size()," appuis ",r.nb_appuis," lots ",r.volumes.size()," instances ",r.quartiers.visibles)
+		if "--carte" in controle.args:
+			controle._touche(KEY_M)
+			var ui:Control=jeu.interface
+			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-secteur.SEUIL and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
+			if album: await controle._photo("plan_%d"%id)
+			_controle_plan(id,ui.carte,actuel)
+			controle._touche(KEY_M)
+			if album: ui.hud.show()
+			controle._touche(KEY_TAB)
+			for echelle in 3:
+				# La carte suit le rendu, même si plusieurs pas ont lieu dans l’image.
+				await arbre.process_frame
+				await arbre.process_frame
+				_ok(ui.mini.is_visible_in_tree() and ui.mini.site==site and ui.mini.galerie.plan==passages.plan and ui.mini.niveau==echelle and ui.mini.ici.distance_to(Vector2(actuel.x,actuel.z))<.1,"mini_%d"%echelle)
+				if album and (echelle==0 or id==ids[0]): await controle._photo("mini_%d_%d"%[id,echelle])
+				controle._touche(KEY_V)
+			controle._touche(KEY_TAB)
+			_ok(not ui.mini.is_visible_in_tree(),"mini_fermee")
+		if album:
+			jeu.interface.hud.hide()
+			await controle._images(8)
+			await controle._photo(ident)
+			if "--revers" in controle.args:
+				var direction:Vector3=-joueur.camera.global_basis.z
+				var assiette:float=joueur.tangage
+				for sens in [-1,1,2]:
+					_regard(direction.rotated(Vector3.UP,sens*PI*.5),clampf(assiette-.08,-.161,.094))
+					await controle._images(6)
+					await controle._photo({-1:"droite_",1:"gauche_",2:"retour_"}[sens]+str(id))
+				_regard(direction,assiette)
+			await _cadres(id,r)
+		if "--vol" in controle.args:
+			controle._touche(KEY_F)
+			await _attendre(6)
+			joueur.mobile.global_position=joueur.position+Vector3.UP*18.
+			controle._touche(KEY_G)
+			await _attendre(12)
+			_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15,"vol_pose")
+			if joueur.libre: controle._touche(KEY_F)
+		if "--carte" in controle.args and id==ids[-1]:
+			await _verifier_halte()
+			_ok(passages.get(propriete)!=null and passages.halte.lire().get("lieu","")==cle_halte,"halte")
+	controle.mesures["etapes_%03d"%rang]=ids.size()
+	if album: jeu.interface.hud.show()
+
+func _parcours_banc(site:String,propriete:String) -> void:
+	var d:Dictionary=passages.plan
+	var disponibles:=_trajets()
+	var chemins:=disponibles.duplicate()
+	if "--rues" in controle.args:
+		chemins.clear()
+		for k in d.annexes.size(): chemins["rue_%02d"%k]=d.annexes[k]
+	for arg in controle.args:
+		if arg.begins_with("--voies="):
+			chemins.clear()
+			for code in arg.get_slice("=",1).split(","):
+				if _numero_rue(code,d.annexes.size()): chemins[code]=d.annexes[code.substr(4).to_int()]
+				elif code.is_valid_int() and code.to_int()>=0 and code.to_int()<d.voies.size(): chemins[code]=d.voies[code.to_int()]
+				elif disponibles.has(code): chemins[code]=disponibles[code]
+				else: _ok(false,"trajet_inconnu_"+code)
+	for nom:String in chemins:
+		var trajet:Array=chemins[nom]
+		ident=site.to_lower()+"_voie_"+nom
+		var debut:int=_repere_initial(nom)
+		if debut>=0: jeu._repere(debut)
+		else:
+			var depart:Array=trajet[0]
+			var q:=Vector3(depart[0],_altitude_sonde(nom),depart[1])
+			joueur.placer(q,0.,.0,true)
+			passages.get(propriete).suivre(q,q,true)
+			await _attendre(3)
+			var sol:Vector3=passages.appui(q)
+			_ok(sol.is_finite(),"depart")
+			if not sol.is_finite(): continue
+			joueur.placer(sol,0.,.0,true)
+		await _attendre(12)
+		for sens in 2:
+			ident=site.to_lower()+"_voie_%s_%d"%[nom,sens]
+			var initial:float=joueur.distance
+			var chocs:int=joueur.nbr_collisions
+			perdus=0
+			rattrapages=0
+			max_pas=0.
+			var fait:=true
+			var indice:=0
+			for j in range(1,trajet.size()):
+				indice=j if sens==0 else trajet.size()-j-1
+				var t:Array=trajet[indice]
+				if not await _suivre(Vector3(t[0],0.,t[1])):
+					fait=false
+					break
+				if album and j%24==3: await controle._photo(ident+"_%03d"%j)
+			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
+			controle.mesures[ident]=m
+			print(ident," ",m)
+			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
+			if not fait: break

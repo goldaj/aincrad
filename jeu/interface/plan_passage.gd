@@ -44,6 +44,8 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	if d.get("format","")=="aincrad.rovia/1":
 		paysage.append(load("res://art/rovia/carte.png"))
 		preload("res://interface/carte_rovia.gd").indexer(d)
+	if d.get("format","")=="aincrad.stachion/1":
+		paysage.append(load("res://art/stachion/carte.webp"))
 	if d.get("format","")=="aincrad.karluin/1":
 		paysage.append(load("res://art/karluin/carte.png"))
 		preload("res://interface/carte_karluin.gd").indexer(d)
@@ -290,6 +292,9 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
 	if plan.get("format","")=="aincrad.karluin/1":
 		preload("res://interface/carte_karluin.gd").dessiner(self)
+		return
+	if plan.get("format","")=="aincrad.stachion/1":
+		preload("res://interface/carte_stachion.gd").dessiner(self)
 		return
 	if plan.get("format","")=="aincrad.rovia/1":
 		preload("res://interface/carte_rovia.gd").dessiner(self)

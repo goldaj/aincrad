@@ -1,0 +1,86 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+// Le rouge des grès à l'ouest, la vase puis les sables entourent la
+// forêt. Les deux masques sont mesurés sur le même terrain que la marche.
+#include "res://rendu/matiere.gdshaderinc"
+#include "res://rendu/air.gdshaderinc"
+uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
+varying vec3 monde;
+varying vec3 normale;
+
+void vertex() {
+	monde=VERTEX;
+	normale=NORMAL;
+}
+
+void fragment() {
+	vec2 p=monde.xz;
+	if (dot(p,p)>4800.*4800.) discard;
+	vec3 face=normalize(normale);
+	vec2 pente=p+monde.y*vec2(.309,.476);
+	float distance_oeil=length(monde-CAMERA_POSITION_WORLD);
+	float large=texture(bruit,pente*.0037).r;
+	float feuille=texture(bruit,pente*.063).r;
+	float boue=texture(bruit,pente*.243).r;
+	float grain=texture(bruit,pente*1.713).r;
+	float poussiere=texture(bruit,pente*.957).r;
+	float bord=UV.x+.432*grain+.39*feuille+.24*boue-.53;
+	float voie=1.-smoothstep(-.43,.22,bord);
+	float ralenti=smoothstep(.02,.71,UV.y);
+	float pente_roche=smoothstep(.026,.248,1.-face.y+.055*(feuille-.54));
+	float mixte=.33*large+.4*feuille+.27*boue;
+	vec2 fond=pente*.289;
+	vec2 chemin=p*.257;
+	vec2 dx=dFdx(fond);
+	vec2 dy=dFdy(fond);
+	vec2 cx=dFdx(chemin);
+	vec2 cy=dFdy(chemin);
+	if(distance_oeil<15. && qualite>=2) {
+		vec3 oeil=normalize(CAMERA_POSITION_WORLD-monde);
+		vec2 regard=oeil.xz/max(.38,oeil.y);
+		fond=creuser(12.,fond,dx,dy,regard,.012);
+		chemin=creuser(9.,chemin,cx,cy,regard,.014);
+	}
+	Surface base=scan(12.,fond,dx,dy);
+	Surface route=scan(9.,chemin,cx,cy);
+	Surface banc=scan(7.,pente*.174,dx*.602,dy*.602);
+	Surface sol=transition(base,banc,pente_roche);
+	float angle=atan(p.y,p.x)+(large-.5)*.177;
+	float ouest=1.-smoothstep(-.09,.153,p.x*.001);
+	float marais=ouest*smoothstep(-.65,.85,p.y*.001);
+	float sable=smoothstep(-.49,-.13,angle)*(1.-smoothstep(.75,1.14,angle));
+	float lande=ouest*(1.-marais);
+	float lisiere=1.-smoothstep(3.,16.,bord);
+	vec3 couvert=mix(vec3(.036,.103,.057),vec3(.243,.363,.073),smoothstep(.29,.764,mixte));
+	couvert=mix(couvert,vec3(.36,.389,.137),.49*large*lisiere);
+	couvert=mix(couvert,vec3(.395,.224,.111),lande*.9);
+	couvert=mix(couvert,vec3(.107,.164,.088),marais);
+	couvert=mix(couvert,vec3(.639,.382,.18),sable);
+	vec3 roche=mix(vec3(.22,.235,.259),vec3(.412,.224,.128),lande);
+	vec3 terre=mix(couvert,roche,pente_roche)*(.452+sol.albedo*2.37);
+	float flou=clamp(max(fwidth(p.x),fwidth(p.y)),.001,.4);
+	vec2 dalle=p*2.5;
+	vec2 grille=abs(fract(dalle)-.5);
+	float joint=smoothstep(.449-flou*.95,.499,max(grille.x,grille.y))*(1.-smoothstep(.057,.357,flou));
+	float teinte=fract(52.982*fract(dot(floor(dalle),vec2(.06711056,.00583715))));
+	vec3 ville=mix(vec3(.157,.166,.201),vec3(.324,.338,.365),mixte);
+	ville*=.79+teinte*.33*(1.-smoothstep(.064,.31,flou))-.298*joint;
+	terre=mix(terre,ville*(.69+.99*route.albedo),ralenti*.92);
+	vec3 pierrier=mix(vec3(.27,.172,.122),vec3(.577,.462,.269),mixte);
+	vec3 ruban=mix(pierrier,ville*1.12,ralenti);
+	float rive=abs(UV.x+.27+.027*(grain-.5));
+	float filet=1.-smoothstep(.052,.182+flou,rive);
+	float cailloux=smoothstep(.35,.68,.621*poussiere+.379*grain);
+	ruban*=.865+.241*cailloux+.166*(feuille-.5);
+	ruban*=1.-.21*smoothstep(-1.25,-.13,bord);
+	ruban+=filet*vec3(.164,.16,.118)*(.3+.59*boue)*(1.-sable);
+	terre*=1.-.25*lisiere*(1.-voie);
+	terre=mix(terre,ruban*(.55+route.albedo*1.523),voie);
+	sol=transition(sol,route,max(voie,.64*ralenti));
+	vec3 relief=vec3(sol.pente.x,0.,sol.pente.y)*.803;
+	ALBEDO=terre;
+	NORMAL=normalize(mat3(VIEW_MATRIX)*(face+relief-face*dot(face,relief)));
+	ROUGHNESS=clamp(sol.rugosite+.091-.196*ralenti,.35,.974);
+	AO=clamp(.24+.76*sol.cavite-.27*joint*ralenti,.16,1.);
+	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+}

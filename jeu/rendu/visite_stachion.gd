@@ -1,0 +1,39 @@
+extends "res://rendu/visite_plateaux.gd"
+
+const ST=preload("res://plateau/stachion.gd")
+
+func verifier(c:Node) -> void:
+	await _banc(c,6,"Stachion","talpha",ST,"006.stachion")
+
+func _cadres(id:int,r:RefCounted) -> void:
+	if id==ST.SEUIL:
+		var point:=Vector3(3132.69283,7.,-3495.70675)
+		joueur.placer(point,0.,.0,true)
+		r.suivre(point,point,true)
+		_regard(ST.PORTE-point,.1138)
+		await _attendre(26)
+		_ok(joueur.is_on_floor() and joueur.position.distance_to(point)<.19,"contrechamp")
+		await controle._photo("pavillon")
+		jeu._repere(id)
+		await _attendre(18)
+
+func _altitude_sonde(nom:String) -> float:
+	if nom=="auberge": return 16.
+	if nom=="cascade": return 9.
+	if nom=="residence": return 25.
+	return 26. if nom.begins_with("rue_") else 125.
+
+func _repere_initial(nom:String) -> int:
+	return ST.SEUIL if nom=="lisiere" else -1
+
+func _trajets() -> Dictionary:
+	var d:Dictionary=passages.plan
+	var chemins:Dictionary={"lisiere":d.axe.duplicate(true)}
+	chemins.lisiere[0]=[d.poses[0][0],d.poses[0][2]]
+	chemins["residence"]=[[2200.,-2661.],[2200.,-2697.92],[2175.,-2697.92],[2175.,-2696.75],[2169.,-2696.75],[2169.,-2700.1]]
+	chemins["auberge"]=[[2436.,-2438.],[2432.,-2438.],[2425.,-2438.],[2409.3,-2438.],
+		[2409.3,-2435.6],[2410.6,-2435.6],[2421.8,-2435.6],[2424.8,-2435.6],
+		[2429.6,-2435.6],[2429.6,-2433.64],[2429.6,-2432.08]]
+	chemins["cascade"]=[[582.61,-4341.93],[570.29,-4341.75],[540.01,-4348.36],
+		[539.43,-4345.72],[540.01,-4348.36],[506.79,-4355.60]]
+	return chemins

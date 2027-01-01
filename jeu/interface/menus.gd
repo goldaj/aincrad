@@ -39,8 +39,8 @@ var suivant: Control
 var carte: Control
 const Seuils=preload("res://plateau/passages.gd")
 const CarteInterieurs=preload("res://interface/carte_interieurs_001.gd")
-const SITES=["Grotte","Medai","Tour","Urbus","Zumfut","Rovia","Karluin"]
-const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut","004   ·   Rovia","005   ·   Karluin"]
+const SITES=["Grotte","Medai","Tour","Urbus","Zumfut","Rovia","Karluin","Stachion"]
+const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut","004   ·   Rovia","005   ·   Karluin","006   ·   Stachion"]
 var passages:Node3D
 var souterrain:=""
 var montrer_trace:=true
@@ -515,7 +515,7 @@ func _plan() -> void:
 		var batiments:=_bouton(panneau,"Intérieurs",Rect2(427,28,119,42),func():choisir_passage(passages.interieurs.cles[0]),false,true)
 		batiments.tooltip_text="Bâtiments et souterrains du premier plateau"
 	bouton_passages=_bouton(panneau,"Passages",Rect2(557,28,140,42),func():choisir_passage("Grotte"),false,true)
-	bouton_passages.tooltip_text="Grotte, ruines, tours, Urbus, Zumfut, Rovia et Karluin"
+	bouton_passages.tooltip_text="Grotte, ruines, tours, Urbus, Zumfut, Rovia, Karluin et Stachion"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
 	var pas:=1006./Marche.REGIONS.size()
 	for i in Marche.REGIONS.size():
@@ -728,7 +728,7 @@ func _signet(dedans:bool) -> void:
 	var message:="Enregistrer ma position" if possible else "Enregistrement à pied"
 	enregistrer_halte=_bouton(panneau,message,Rect2(39,611,281,40),_garder_halte,false,true)
 	enregistrer_halte.disabled=not possible
-	enregistrer_halte.tooltip_text="Une seule halte commune aux tours et aux plateaux du 002 au 005." if possible else "Dans une tour ou du 002 au 005, ouvre ton plan à l’arrêt, hors du vol libre."
+	enregistrer_halte.tooltip_text="Une seule halte commune aux tours et aux plateaux du 002 au 006." if possible else "Dans une tour ou du 002 au 006, ouvre ton plan à l’arrêt, hors du vol libre."
 	retour_halte=_bouton(panneau,("Reprendre    ·    "+nom) if not nom.is_empty() else "Aucune halte",Rect2(331,611,289,40),func():action.emit("halte"),false,true)
 	retour_halte.disabled=nom.is_empty()
 	retour_halte.tooltip_text="Retrouver la position et le regard enregistrés sur cet ordinateur."
@@ -759,7 +759,7 @@ func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
 	var d:Dictionary
 	if dedans: d=passages.plan
-	elif souterrain in ["Urbus","Zumfut","Rovia","Karluin"]: d=du_jeu._json(souterrain.to_lower())
+	elif souterrain in ["Urbus","Zumfut","Rovia","Karluin","Stachion"]: d=du_jeu._json(souterrain.to_lower())
 	else: d=du_jeu._json("passages").lieux[souterrain]
 	var indice:=SITES.find(souterrain)
 	var labyrinthe:bool=passages and passages.tour_002()
@@ -783,12 +783,15 @@ func _plan_passage() -> void:
 		if j==indice: commande=tab
 	carte=preload("res://interface/plan_passage.gd").new()
 	carte.position=Vector2(39,142)
-	var halte:bool=passages!=null and souterrain in ["Tour","Urbus","Zumfut","Rovia","Karluin"]
+	var halte:bool=passages!=null and souterrain in ["Tour","Urbus","Zumfut","Rovia","Karluin","Stachion"]
 	carte.size=Vector2(581,458 if halte else 509)
-	if halte and souterrain not in ["Zumfut","Rovia","Karluin"]: _signet(dedans)
+	if halte and souterrain not in ["Zumfut","Rovia","Karluin","Stachion"]: _signet(dedans)
 	carte.trace=montrer_trace
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
+	if souterrain=="Stachion":
+		preload("res://interface/carte_stachion.gd").presenter(self,dedans)
+		return
 	if souterrain=="Karluin":
 		preload("res://interface/carte_karluin.gd").presenter(self,dedans)
 		return

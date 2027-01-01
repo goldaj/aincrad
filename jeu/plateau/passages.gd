@@ -10,6 +10,8 @@ const Rovia=preload("res://plateau/rovia.gd")
 var canaux:Rovia
 const Karluin=preload("res://plateau/karluin.gd")
 var ruines:Karluin
+const Stachion=preload("res://plateau/stachion.gd")
+var talpha:Stachion
 const SolUrbus=preload("res://plateau/sol_urbus.gd")
 var sol_urbus:SolUrbus
 const Galerie=preload("res://plateau/galerie_urbus.gd")
@@ -52,6 +54,7 @@ func tour_004() -> bool:
 	return niveau>0 and entree==Rovia.PARVIS
 
 func plateau() -> int:
+	if talpha: return 6
 	if ruines: return 5
 	if canaux or tour_004(): return 4
 	if foret or tour_003(): return 3
@@ -170,7 +173,7 @@ func actif() -> bool:
 func titre() -> String:
 	if interieurs.numeros.has(entree): return plan.nom
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
-	if ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_004(): return plan.nom
+	if talpha or ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_004(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -185,6 +188,7 @@ func position_seuil(id:int, interieur:bool) -> Vector3:
 	return salle.position+Vector3(uv[0],plan.cotes[i],uv[1])
 
 func trouver() -> int:
+	if talpha: return -1
 	if joueur.libre or joueur.mode_vr: return -1
 	if ruines:
 		var action:=ruines.proche(joueur.position)
@@ -339,6 +343,7 @@ func transition(dt:float) -> bool:
 	return bascule>=0 or fondu>.89
 
 func lieu(p:Vector3) -> String:
+	if talpha: return talpha.lieu(p)
 	if ruines: return ruines.lieu(p)
 	if not actif(): return ""
 	if canaux: return canaux.lieu(p)
@@ -426,6 +431,9 @@ func _ambiance() -> Environment:
 func regler() -> void:
 	if not actif(): return
 	var opt:Dictionary=jeu.profil.donnees
+	if talpha:
+		talpha.regler(self,opt)
+		return
 	if ruines:
 		ruines.regler(self,opt)
 		return
@@ -592,6 +600,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if vallee: vallee.suivre(q)
 	if foret: foret.suivre(q,joueur.position,force)
 	if canaux: canaux.suivre(q,joueur.position,force)
+	if talpha: talpha.suivre(q,joueur.position,force)
 	if ruines: ruines.suivre(q,joueur.position,force)
 	if is_instance_valid(mur_cache):
 		# La branche est dans le prolongement de la salle cachée. Traverser
@@ -625,6 +634,45 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 			var f:float=temps*t[6]+i*3.781
 			l.light_energy=t[5]*(1.+.054*sin(f*2.1)+.038*sin(f*3.77))
 
+
+func vers_stachion(id:int,retour:=false) -> void:
+	if not Stachion.destination(id): return
+	if not talpha:
+		var secteur:=Stachion.new()
+		if not secteur.preparer(monde._json("stachion")):
+			jeu.interface.hud.avis("Plan de Stachion indisponible")
+			return
+		var voile:=fondu
+		if actif(): liberer()
+		fondu=voile
+		site="Stachion"
+		talpha=secteur
+		plan=talpha.plan
+		salle=Node3D.new()
+		salle.name=site
+		add_child(salle)
+		monde.plateau.suspendre()
+		monde.hide()
+		monde.set_process(false)
+		dossier="res://art/stachion/"
+		talpha.construire(self)
+		lanterne=_foyer("ffe5b6",6.,.94)
+		joueur.collision_mask=COUCHE
+		regler()
+		jeu.son.passage(site,plan)
+	entree=id
+	lanterne.visible=false
+	proche=Vector3.INF
+	var cible:=Stachion.position(plan,id)
+	var cap:=Stachion.direction(plan,id)+(PI if retour else .0)
+	joueur.placer(cible,cap,-.062 if retour else plan.poses[id-Stachion.SEUIL][5],true)
+	talpha.suivre(cible,cible,true)
+	jeu.interface.hud.guide=null
+	jeu.interface.hud.passage=""
+	jeu.interface.hud.lieu(plan.nom)
+	var titre_lieu:String=plan.stations[id-Stachion.SEUIL][0]
+	jeu.interface.hud.avis(titre_lieu+"    ·    M   Carte",4.4)
+	jeu.journal.ecrire("arrivee_006",{"site":site,"repere":id})
 
 func vers_karluin(id:int,retour:=false) -> void:
 	if not Karluin.destination(id): return
@@ -1003,7 +1051,8 @@ func liberer(en_chaine:=false) -> void:
 	joueur.collision_mask=1|2|4
 	joueur.camera.environment=null
 	joueur.mobile.environment=null
-	if (vallee or foret or canaux or ruines) and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
+	if (vallee or foret or canaux or ruines or talpha) and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
+	talpha=null
 	ruines=null
 	foret=null
 	canaux=null
@@ -1053,6 +1102,9 @@ func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 	return a+dir*maxf(0.,a.distance_to(choc.position)-.24)
 
 func appui(q:Vector3) -> Vector3:
+	if talpha:
+		if Vector2(q.x,q.z).length()>=Stachion.RAYON-2.1: return Vector3.INF
+		talpha.suivre(q,joueur.position)
 	if ruines:
 		if Vector2(q.x,q.z).length()>=Karluin.RAYON-2.1: return Vector3.INF
 		ruines.suivre(q,joueur.position)
@@ -1062,12 +1114,12 @@ func appui(q:Vector3) -> Vector3:
 	if foret:
 		if Vector2(q.x,q.z).length()>=4917.9: return Vector3.INF
 		foret.suivre(q,joueur.position)
-	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*(240. if foret or canaux or ruines else 30.),COUCHE)
+	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*(240. if foret or canaux or ruines or talpha else 30.),COUCHE)
 	var choc:=sonder(rayon)
 	# Certains rayons sur la diagonale exacte de deux triangles manquent
 	# les deux faces. Interpoler seulement entre deux contacts voisins
 	# du même corps ou du même terrain, de hauteur et pente compatibles.
-	if (vallee or foret or canaux or ruines) and choc.is_empty():
+	if (vallee or foret or canaux or ruines or talpha) and choc.is_empty():
 		var rive:Dictionary={}
 		for dx in [-.002,.002]:
 			rayon.from=q+Vector3.RIGHT*dx
@@ -1084,7 +1136,7 @@ func appui(q:Vector3) -> Vector3:
 
 func basculer_lanterne() -> void:
 	if not actif(): return
-	if vallee or foret or canaux or ruines:
+	if vallee or foret or canaux or ruines or talpha:
 		lanterne.visible=not lanterne.visible
 		return
 	lampe_allumee=not lampe_allumee
@@ -1092,6 +1144,7 @@ func basculer_lanterne() -> void:
 	jeu.interface.hud.avis("Lanterne allumée" if lampe_allumee else "Lanterne éteinte",1.3)
 
 func sol(q:Vector3) -> String:
+	if talpha: return talpha.sol(q)
 	if ruines: return ruines.sol(q)
 	if canaux: return canaux.sol(q)
 	if foret:
