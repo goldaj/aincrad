@@ -14,9 +14,48 @@ REPERES = RACINE / "docs/cartes/001-v2/donnees/reperes.csv"
 SIGNATURE = "Aincrad · atelier de visite du 001"
 
 
-def compiler(source=ICI):
+def lire_axes(source, monde=RACINE / "jeu/monde"):
+    """Résoudre les prises intérieures depuis le plan livré, sans double saisie des optiques."""
     reperes = json.loads((source / "cotes.json").read_text(encoding="utf-8"))
     index = json.loads((source / "regards.json").read_text(encoding="utf-8"))
+    lieux = None
+    for groupe in index["groupes"]:
+        if "interieur" not in groupe:
+            continue
+        if lieux is None:
+            lieux = json.loads((monde / "interieurs_001.json").read_bytes())["lieux"]
+        piece = groupe["interieur"]
+        plan = lieux[piece]
+        for v in groupe["vues"]:
+            nom = v["id"]
+            pose = plan["vues"][v["prise"]]
+            if nom in reperes or len(pose) != 8 or pose[7] not in (0, 1):
+                raise ValueError(f"{nom} · doublon de pose ou optique intérieure à reprendre")
+            if bool(pose[7]) != ("sol" in v) or ("sol" in v and not isfinite(v["sol"])):
+                raise ValueError(f"{nom} · vérifier la cote de marche sous le cadrage en vol")
+            reperes[nom] = pose[:6]
+            v.update(
+                repere=groupe["repere"],
+                interieur=piece,
+                passage=plan["id"],
+                niveau=0,
+                mode="vol" if pose[7] else "marche",
+                lanterne=False,
+                soir=0,
+                champ=pose[6],
+            )
+            if pose[7]:
+                # L'observateur reste à l'aplomb du cadre, debout sur la vraie galerie.
+                pied = nom + "_pied"
+                if pied in reperes:
+                    raise ValueError(f"{nom} · appui en double")
+                reperes[pied] = [pose[0], v["sol"] + 1.67, *pose[2:6]]
+                v["entree"] = pied
+    return reperes, index
+
+
+def compiler(source=ICI, monde=RACINE / "jeu/monde"):
+    reperes, index = lire_axes(source, monde)
     if index.get("etage") != "001" or index.get("format") != "aincrad.regards/1":
         raise ValueError("Format des points de vue du 001 attendu")
     flux, cles, images = [], set(), set()
@@ -47,7 +86,7 @@ def compiler(source=ICI):
                 raise ValueError(f"Départ piéton manquant pour {nom}")
             if not (1.0 < v["champ"] < 179.0 and 0 <= v["soir"] <= 1 and abs(v.get("decentrement", 0)) < 2.0):
                 raise ValueError(f"Réglage à reprendre pour {nom}")
-            if "passage" in v and (v["passage"], v["niveau"]) != (42, 20):
+            if "passage" in v and "interieur" not in quartier and (v["passage"], v["niveau"]) != (42, 20):
                 raise ValueError(f"Repère local inconnu pour {nom}")
             if "passage" in v and not isinstance(v.get("lanterne"), bool):
                 raise ValueError(f"Lanterne non réglée pour {nom}")
@@ -76,15 +115,17 @@ def points_carte(donnees):
             images.append(v["autre_source"])
         position = v["appui"]
         if "passage" in v:
-            # La salle ne se projette pas à la surface. Le seuil 42 est
-            # déjà dans le registre V2 et la fiche des passages du jeu.
+            # Dans le niveau 20 comme dans les pièces, la visée reste locale.
+            # Le repère en surface reste celui de l’accès V2.
             acces = {
                 "type": "passage",
                 "seuil": v["passage"],
-                "repere_surface": "seuil-tour",
+                "repere_surface": repere if "interieur" in v else "seuil-tour",
                 "niveau_interieur": v["niveau"],
                 "oeil_salle_m": position[:3],
             }
+            if "interieur" in v:
+                acces["lieu"] = v["interieur"]
         else:
             acces = {
                 "type": "surface",
@@ -147,6 +188,10 @@ def serie(donnees, passage=None, niveau=None, *, soir=0, horizon=750, circuit=()
         if (vue.get("passage"), vue.get("niveau")) != (passage, niveau):
             continue
         if (vue["soir"], vue.get("horizon", 750)) != (soir, horizon) or (circuit and vue["id"] not in circuit):
+            continue
+        if "interieur" in vue:
+            # controle_interieurs_001.gd lit le drapeau de hauteur juste après le champ.
+            poses[vue["id"]] = [*vue["axe"], vue["champ"], int(vue["mode"] == "vol")]
             continue
         pose = [*vue["axe"], vue["champ"], vue.get("decentrement", 0), vue.get("roulis", 0)]
         if passage is not None:
