@@ -464,6 +464,22 @@ Discussion parallèle à la production du plateau. Les heures de chaque message 
 - **Utilisateur, 10 h 06** — Demande un plan commun incontournable sur chaque branche afin de coordonner les agents et de préparer la fusion.
 - **Assistant, 10 h 06 et suite** — Place le [plan commun](../../AGENTS.md#git--plan-commun-à-tous-les-agents) en tête des consignes. Distingue la publication de la règle des validations de chaque chantier. Les décors 001, les reliefs 002 et les cartes conservent leurs travaux en cours. La copie des cartes est rattachée à `cartes/003-100` sur son commit de départ.
 
+### Coordination des étages · 1er janvier 2027
+
+- **Utilisateur · 07 h 57 UTC** — Confie à un responsable la coordination d’Éclair et des agents des étages 001, 004 et 005. Demande de gérer en autonomie les ressources et les raccordements, et de poursuivre jusqu’à épuisement du quota ou achèvement des cent étages.
+- **Assistant** — Reprend les trois chantiers sur leurs copies respectives. `decors/001-interieurs` traite Horunka, les monuments et les passages du 001. Éclair garde la production, les réservations et la recette des intérieurs ordinaires par adresse. `decors/004-rovia` garde les canaux et le fanal. `decors/005-karluin` assure les deux accès de la tour et sa montée. Les rendus isolés se relaient sur le verrou commun déjà utilisé par la recette des maisons.
+- **Assistant** — Ouvre `integration/etages-0101` depuis `d76269d0` pour vérifier les lots et leurs trajets voisins avant fusion. Les modifications de la carte du jeu, de la halte, du passage entre deux étages et des contrôles sont rapprochées sur cette copie. L’édition Windows 0.8.0 du 31 décembre reste un essai d’intégration. Les cartes des cent étages, les constructions produites et les parcours jouables sont suivis séparément.
+- **Assistant** — Prépare le 006 sur `decors/006-stachion`. Les équipes de la place et du pavillon travaillent sur les sources de leurs propres décors. Le responsable assemble le terrain, les voies et les ressources communes, contrôle la marche, le vol et les retours. Le dessin du [006](../cartes/006-v1/README.md) fournit le repère du seuil à la verticale du 005. Le repère du 007 demande une rotation du plan.
+
+Les échanges accessibles de la coordination sont conservés localement et expurgés. Les travaux d’Éclair sont vérifiables par ses lots et le registre partagé. Son fil de discussion complet ne figure pas dans ce relevé.
+
+- **Utilisateur · 08 h 12 puis 08 h 15 UTC** — Précise que l’objectif prioritaire est de produire le plus de travail utile par token. La vitesse vient en second. Pendant son absence, aucun agent ne lui pose de question. Le responsable tranche en son nom.
+- **Assistant** — Transmet la consigne aux agents joignables. Mutualise les contrôles de raccord, fait remonter les seuls écarts et conserve les preuves détaillées hors du dépôt public. L’agent des intérieurs ordinaires reste actif d’après les réservations et les productions observées. Les instructions communes relaient les décisions au-delà des fils directement accessibles.
+- **Utilisateur · 08 h 50 UTC** — Autorise le responsable à afficher Codex et à contacter Éclaire en son nom. Conserver tous les dossiers du propriétaire.
+- **Assistant** — Consulte les fenêtres et les conversations accessibles. Le fil direct d’Éclaire reste introuvable à cet instant. Les réservations du 001 restent attribuées à leur titulaire.
+- **Utilisateur · 08 h 52 UTC** — Demande à tous les agents d’industrialiser les tâches réutilisables pour simplifier les étages suivants, améliorer la qualité et diminuer la consommation par réalisation.
+- **Assistant** — Transmet la priorité aux chantiers du 001, du 004, du 005 et du 006. Pour le 006, commence par les maillages communs avec Karluin, les tests de déplacement et les recettes des bâtiments et du paysage. Sépare les choix visuels de chaque lieu des méthodes qui se répètent.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
@@ -1117,6 +1133,11 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant, 22 h 37 UTC · 004** — Le hall de Yofel, la toile, le bureau et la galerie sont reliés au jardin. La salle de l’ouest et les deux chambres de l’est ont un plan et un accès physique par leurs escaliers. Les prises en marchant ont révélé un attribut de vent incorrect sur le tapis, des ébénisteries occultées et une saillie dans la chambre. Corrections dans les sources, contrôle des cotes et des vues obliques. Les 247 contrôles des deux ailes et les 193 du circuit des miroirs, de l’embarcadère et du retour à l’est passent. Les coupes intérieures affichent la distribution des pièces sur le plan et la miniature. La méthode et les réserves de lecture sont intégrées aux passages. La suite concerne les viviers et les hauteurs de l’est.
 
 **Assistant · 30 décembre 2026, 23 h 39 UTC.** Sur `decors/004-rovia`, j’ai repris les moulins et les rues de Tolbana du 001 et vérifié les six accès et les raccords du 004. Les [viviers des collines](../plateau/passages.md#les-viviers-des-collines) ont désormais douze maisons, dont trois ateliers traversants, une auberge à deux niveaux et des jardins sur l’eau. La passe et les treuils ont été repris après essai. Les 79 départs correspondent au chantier en cours. Les contrôles et les vues au couchant ne préjugent pas de l’avis du propriétaire.
+
+### Reprise du 004 après intégration du 005 · 1er janvier 2027, 07 h 53 UTC
+
+- **Utilisateur** — Après la coupure, reprendre main dans la branche du 004 et y poursuivre le chantier. Laisser à Éclair les intérieurs du premier plateau.
+- **Assistant** — La sauvegarde du 004 en `90300f4a` est déjà dans l’intégration des cinq plateaux `28aca271`. Avance rapide de `decors/004-rovia` jusqu’à `d76269d0`. L’exécutable de contrôle du 31 décembre reste séparé. Reprendre au débouché du port des Vents, puis compléter les paysages et la vérification des cadrages. Les modules, ressources, tests du 004 et leurs notes restent sur cette branche. Aucune intervention sur les adresses, le registre ni les copies de travail du 001.
 
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 

@@ -273,6 +273,24 @@ La troisième commande exerce les exports sans profil sur les trois tailles des 
 
 Après le terrain, `python -B outils/plateau/urbus_carte.py` produit le plan et les pistes. Avec `--verifier`, il compare le fond au pixel près puis l’index et le contenu décompressé de chaque tuile. [Pavage](plateau/pavage_002.py) rassemble les carrés de 32 m et contrôle leurs bords, coins compris, sur le champ complet. Un seul carré blanc dessert les cases sans chemin ni voisin visible. La table d’adresses de deux octets par carré est lue sans interpolation. Le filtrage linéaire intervient sur la texture des distances avec un pixel de la vraie voisine de chaque côté. Le [chapitre 12 de GPU Gems 2](https://developer.nvidia.com/gpugems/gpugems2/part-ii-shading-lighting-and-shadows/chapter-12-tile-based-texture-mapping) donne le principe de l’adressage indirect. Le recouvrement, la table et le contrôle automatique relèvent du projet. Les fonctions [texelFetch et textureLod](https://docs.godotengine.org/en/latest/tutorials/shaders/shader_reference/shader_functions.html) séparent l’adresse exacte et la lecture filtrée au niveau zéro.
 
+### Préparer un paquet de scènes plus compact
+
+[Le conditionnement](horunka/compacter.py) travaille après l’export Windows, sur une copie distincte du paquet Godot 4.8 non chiffré. Il conserve le format natif [des blocs RSCC](https://github.com/godotengine/godot/blob/4.8-stable/core/io/file_access_compressed.cpp) et [du répertoire PCK](https://github.com/godotengine/godot/blob/4.8-stable/core/io/pck_packer.cpp). Il regroupe les données Zstandard des scènes par blocs de 2 Mio au niveau 17. Le moteur les lit directement. Aucune conversion de texture, perte de précision ou installation supplémentaire chez le joueur.
+
+L’atelier utilise `zstandard==0.26.0` pour Python, avec Zstandard 1.6.0 lors des essais. Le dossier final est neuf. Garder la source intacte et copier le même exécutable auprès du paquet réduit. Les commandes suivantes supposent trois chemins fixés par le constructeur sur D.
+
+```powershell
+python -B outils/horunka/test_compacter.py
+python -B outils/horunka/compacter.py "$source\Aincrad.pck" "$essai\Aincrad.pck" --cache "$cache"
+if ($LASTEXITCODE) { throw 'Relecture du paquet' }
+Copy-Item -LiteralPath "$source\Aincrad.exe" -Destination "$essai\Aincrad.exe"
+python -B outils/horunka/compacter.py "$source\Aincrad.pck" "$essai\Aincrad.pck" --verifier
+```
+
+Le premier passage vérifie le format et les sommes inscrites par Godot, rouvre les deux paquets, compare toutes les scènes modifiées après décompression et exige les mêmes octets pour le reste. Le second contrôle est reproductible sans réécriture. La clé du cache dépend du contenu et de la recette. Chaque reprise compare les données décompressées. Les [tests du conditionnement](horunka/test_compacter.py) couvrent entre autres le multiple exact d’une longueur de bloc, la reprise avec un cache abîmé, le refus d’écraser un export et le rejet d’une source altérée. Jouer les contrôles du binaire réduit dans le bureau isolé avant toute préparation des ZIP avec `livrer.py --existant`. Contrôler ensuite le volume des archives et les [limites de la publication](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases).
+
+Sur l’export de travail des viviers, 500 scènes sur 1 607 ressources ont diminué. Les octets restitués étaient identiques, de 2 420 215 064 à 1 882 735 152 octets sur disque. Un second passage a repris les 500 scènes. Sur ce seul état des quatre plateaux, 176 contrôles de carte, de vol et de retour au sol et 51 contrôles graphiques avec les carrelets sont passés. La consommation mémoire, le temps de chargement en jeu et la taille après l’intégration des étages suivants restent à mesurer sur le paquet concerné.
+
 ## Conserver la dernière distribution Windows
 
 Depuis le 30 décembre 2026, la version de référence locale est la **0.7.0**. Conserver son jeu extrait, l’installateur et le portable dans leurs ZIP avec les deux empreintes. Laisser en place cette version pendant les essais de la suivante. Après validation du nouvel export et contrôle de la publication, indiquer son numéro à [nettoyer_exports.ps1](horunka/nettoyer_exports.ps1). Depuis la racine du dépôt, ces commandes illustrent le cas de la 0.7.0.

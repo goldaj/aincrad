@@ -228,6 +228,23 @@ def palissade(g,o,c,r):
             lot.bloc(m-Y*.017,(.791,.919,3.051),CRAIE,GRÈS)
         o.bloc(m+Y*.436,(.913,.156,3.069),COQUILLE,GRÈS)
         for i in range(5):poterie(g,c,m+X*s*1.018+Z*(i-2)*1.461,r.random()*tau,r,1.044,i%3)
+    # Faire mourir le pavage dans l'herbe après le creux d'érosion. Le
+    # dessus et les filets prennent le même virage que les pas vers la cour.
+    debut=a-Z*8.452
+    def tracé(t):
+        return debut+X*4.493*(t*t*(3.-2.*t))-Z*6.362*t-Y*.076*t**3
+    for i in range(8):
+        p,q=tracé(i/8.),tracé((i+1)/8.)
+        ruban(c,p,q,-X,4.087,CRAIE,PLEIN)
+        ruban(o,p-Y*.012,q-Y*.012,-X,4.087,GRIS_BLEU,GRÈS)
+        for j in (-1,0,1):
+            delta=X*(j*1.358)+Y*.006
+            ruban(o,p.lerp(q,.004)+delta,p.lerp(q,.996)+delta,-X,1.349,r.choice(BLOCS),GRÈS)
+        for s in (-1,1):
+            delta=X*(s*1.864)+Y*.012
+            ruban(o,p+delta,q+delta,-X,.076,VERT_BLEU,ÉMAIL)
+            delta=X*(2.042*s)
+            ruban(o,p+delta-Y*.386,q+delta-Y*.386,Y*s,.782,CRAIE,GRÈS)
 
 
 def cale(g,o,c,r):

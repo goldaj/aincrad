@@ -1,5 +1,23 @@
 # Vérifications de la promenade
 
+## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
+
+Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.
+
+Godot 4.8 a achevé l’import sans diagnostic. Les 79 descripteurs changés uniquement par leurs fins de ligne ont retrouvé leur état de départ après comparaison. Sur cette combinaison, le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) a donné les résultats suivants.
+
+| Arguments de l’atelier | Contrôles | Écarts |
+|---|---:|---:|
+| `--rovia --porte` | 10 | 0 |
+| `--karluin --porte` | 13 | 0 |
+| `--rovia --optique --carte --vol --vues=580,581,515,534` | 55 | 0 |
+| Même série avec `--court --album`, en rendu isolé | 73 | 0 |
+
+La contre-vérification des vues 534 et 581 distingue la montée du fanal, le chemin au jardin et les arches depuis la barque. La grande pente de l’arrière-plan garde une trame répétitive. Le profil de travail sur écran ne mesure ni les performances du casque ni celles du profil Max. La réception par le propriétaire reste distincte.
+
+Les quatre essais de `test_gabarit_trajet.py`, les quatre de `test_raccords_plan.py` et le passage de `karluin_gabarits.py` sur les modèles du 005 réussissent. Les tests de pente portent sur le code ajouté après la première série du moteur. Le contenu chargé en jeu est inchangé depuis cette série. Ces contrôles ne constituent pas une livraison Windows.
+
+
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
 ## Le petit théâtre des coulisses · 31 décembre 2026
@@ -3796,3 +3814,9 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Laverie des mouettes : les cinq noms de vues désormais portables et les trois corrections ciblées (barre de séchage, deux paniers imbriqués sous les tables, cordons des trois piles) sont contrôlés. Plan, adresse, collision et circulation conservés. Revue indépendante favorable au standard historique, 54 nouvelles vues jour/soir, régression E74. Aucun élargissement de la méthode ni de prétention AAA.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `03ab7e1b4d560ebe41b51cea803c665e6d495e078e95c1f8961c84254082808e`, plan QA `8d88bf8755c7c65b3abc641e8980d8c308c8dadc5188117f4912314ea575f3f2`, revue indépendante `d3e97c286f5ae3def391fecaba016d5274ebe9da50870b6156a9d0cb745dc8df`. Reçu de régression prospectif `e0cf54375c5a016bea9121bbf44435e0538aad9249e6eec8711b5ec0feb4e9fc`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Raccords du plan au terrain · 1er janvier 2027
+
+Les deux cartes de part et d’autre d’une liaison peuvent employer des nords différents. Comparer les coordonnées directement faisait échouer à tort le 006 ↔ 007 et le 007 ↔ 008 dans les deux sens. La vérification emploie la rotation portée par l’entrée du plateau supérieur. Les bâtisseurs conservent leurs coordonnées locales. Au 058, la V2 est l’édition active.
+
+Depuis la racine, `python -B -m unittest discover -s outils/tests -p test_raccords_plan.py` contrôle les 99 jonctions, les repères et les derniers paliers de chaque série disponible sur les plans. Les quatre tests passent, dont les refus d’un décalage de 2,5 cm, d’une transformation déformante et d’une mauvaise édition. Les 97 raccords directs et deux changements d’orientation concordent à moins d’un millimètre. Ces essais de plan laissent à contrôler le contact au sol, la hauteur libre et le passage dans le jeu.
