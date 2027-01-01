@@ -1,5 +1,22 @@
 # Vérifications de la promenade
 
+## Intégration de six plateaux · 1er janvier 2027
+
+L’essai commun assemble `77846edb8` pour le 001, `8c0a55d07` pour le 004, `112eaecd9` pour le 005 et `1686755dc` pour le 006. Travail sur PC, avec les sources importées par Godot 4.8. L’essai des quatre lots a révélé une erreur absente de la seule montée du 006. Dans le plan historique du 001, la marche rejoint un point ajouté après les cotes. La généralisation prenait la dernière altitude du couloir à 0 m. Le visiteur arrivait à 4,623 m. Le palier lit désormais la hauteur réelle de la dernière volée à 4,6 m. Les tours suivantes gardent leurs propres hauteurs.
+
+| Épreuve | Contrôles réussis |
+|---|---:|
+| Seuils du Palais, douves, intérieur et accès | 76 + 111 |
+| Album de la tour du 001 sur le bureau isolé, cinq escaliers et grande salle | 54 |
+| Rovia, puis vol et carte | 456 + 1 025 |
+| Karluin, cristal et carte, puis lointain | 204 + 56 + 583 |
+| Carte et vol de Stachion, puis album de la tour des dunes | 359 + 94 |
+| Galey, voies 12 et 11 dans les deux sens | 9 |
+
+Le [témoin des tracés](../../outils/plateau/controle_traces.gd) se lance sans écran avec `--path jeu --script <chemin absolu du témoin>`. Les 1 169 points conservent leur projection. Le chemin ouest du 001 n’a que deux coordonnées et aucune substitution. Le sentier de Galey conserve son altitude pour la marche, le plan prend X et Z. Le 12 parcourt 635,16 m puis 635,07 m sans choc, reprise ni perte d’appui. Écart de hauteur maximal de 3,09 cm à l’aller, 3,51 cm au retour. Les vues des escaliers 1, 7 et 19 conservent le dégagement des marches, la vue vers le palier et l’ouverture haute. Sur le 006, une vue de retour au niveau intérieur 9 cadre surtout le mur courbe. Elle ne suffit pas à juger la salle.
+
+Les huit groupes Python des gabarits, profils, trajets, nappes, échelle et raccords de l’atlas, actions et créneaux de publication totalisent 37 tests sans écart. Ni la VR physique, ni les grandes portées sur le poste de référence, ni un export Windows de cette combinaison ne sont validés ici.
+
 ## Du pavillon à la lande · 006 en atelier
 
 Un même trajet sur le plan ne donne pas toujours une position de départ praticable. Sur le 006 on trouve, à la même adresse en plan, le lit de la rivière, le pont et les étages. Au pavillon, la carte place l'axe du passage au centre du vantail. Le départ de marche reprend donc la pose réellement accessible et les départs sur tablier tiennent compte de la cote du modèle. La grande voie 0 passe sur 4 818,67 m à l’aller, sans choc et sans perte d’appui. La voie 2 a donné 3 586,44 m puis 3 586,39 m. Les passages sous les balcons, le toit à +16,48 m et le retour depuis le ciel ont été contrôlés séparément. La première série a décelé trois départs sous le quai, une confusion entre salon et terrasse et un départ sur le vantail. Les reprises passent sur les deux premières villes et leurs raccords.
@@ -39,6 +56,24 @@ Les 7 contrôles de la boucle de la faille passent dans les deux sens après dé
 `outils/plateau/relief_atlas.py` écrit les secteurs, relie les normales, découpe les nappes et assemble les profils des cartes à partir du 007. Sur le 006, seule la partie commune remplace l’ancien écrivain. `python -B outils/plateau/stachion_plan.py --verifier` confirme l’identité binaire du relief et de l’eau avec l’ancien calcul. Pour garder la coupe des lieux, définir les corrections de cote et les seuils de subdivision dans la classe du plateau. Les axes documentaires restent disponibles dans `voies`. Si le chemin réellement praticable contourne un bâtiment, on fournit sa polyligne dans `lacets`. La carte et l’essai de marche emploient alors les mêmes points, avec la hauteur quand il y a plusieurs planchers.
 
 `python -B outils/tests/test_relief_atlas.py --atlas` charge les 94 cartes du 007 au 100, vérifie les raccords et sonde le relief provisoire aux 1 514 repères. Les 709 axes et 34 857 implantations sont lisibles. Ces nombres mesurent les données disponibles. La fabrication de chaque paysage, les passages et la revue visuelle restent à faire étage par étage.
+
+## Grande salle de la tour du 001 · 1er janvier 2027
+
+**But.** Avant cette reprise, cinq cadres désignaient le verre, le sol, l’allée sombre et l’estrade. Les quatre plans supplémentaires de l’épisode 2 demandaient deux vrais seuils, une vue plongeante sur la pierre colorée et une marche latérale que le sol plein de l’estrade ne permettait pas. Les [neuf repères de caméra](passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) se rejoignent dans le même décor. Les références et les prises de vue de travail restent hors du dépôt public.
+
+**Essai et mesure.** Blender 4.5.17, un fil. L’export isolé de `tour20` produit le même GLB octet pour octet et les mêmes données de niveau que la reconstruction complète. Il écarte dix-huit autres secteurs et la bibliothèque lors d’un ajustement de sculpture. La [commande de contrôle](passages.md#portes-entrelacs-et-chapelle-basse--1er-janvier-2027) relit les 24 banques des passages et de la montée. Les vingt de l’ascension réunissent 124 maillages et 783 020 triangles. Sur cette série, les triangles superposés à géométrie identique passent de 2 480 à zéro, aucun triangle d’aire nulle. Dans le plan exporté, seules les lumières du niveau 20 ont changé. Les balustres et le dessin des chiffres romains des autres paliers changent dans les maillages du 001.
+
+| Épreuve | Résultat dans la copie du chantier |
+|---|---|
+| Débattement à 33 positions par panneau | 3,075 m libres au seuil bas et 1,980 m au seuil haut. Joints fermés respectifs de 28 et 44 mm. Les battants ne se touchent pas. |
+| Appui de la pierre et des contacts | Vingt pieds relus dans les deux maillages. Le fût étroit à l’ouest est aussi sondé à son emplacement réel. La bande de parement gravé appartient aux sculptures. |
+| Axes, pieds et carte | 51 stations d’atelier, 45 plans distincts et 21 repères V2 sur l’ensemble du plateau. Les neuf vues de ce niveau passent dans le jeu sur PC sans écart de pied. L’erreur de centrage de la visée reste inférieure à 0,001 pixel. |
+| Branches et pieds des colonnes | Les 34 218 sondages hors axe des niveaux 2 à 20, dont 912 au niveau 20, trouvent un appui accessible. |
+| Marche physique en Équilibré sous Godot 4.8 | 18 points sur l’axe, 30 par aile, 24 dans la chapelle basse et 8 dans le bas-côté. 110 appuis aller et retour. Plus grand écart à la cible de 10,31 cm dans la double volée, avec le personnage au sol. |
+
+**Contre-vérification.** En début d’essai, seize sommets d’une paroi à la chaux prenaient la rotation des vantaux. Le code de pivot se confondait avec une hauteur de mur. Le test et le matériau relisent à présent aussi la nature de la surface. Une autre passe a inversé le biais des marches, affiné le fût et reculé le retour du parement qui masquait le premier panneau. Les deux jambages libèrent la vue sur le voile froid dès le plan de 22 min 00 s. La prise de vue à la suite d’un déplacement, les vues latérales et les revers restent indispensables en complément de l’épreuve géométrique.
+
+**Relecture de direction du chantier.** Sous Windows, bureau isolé, son muet, profil Équilibré, 1 280 × 720, sans lanterne dans la nef. Les neuf comparaisons conservent la planche à gauche et le jeu à droite. Les volutes d’améthyste s’enchaînent, les portes s’ouvrent avant le passage et les deux compositions de l’estrade sont accessibles à hauteur d’œil. La retombée du verre, les croisements de rubans, le jour des deux foyers et la largeur du retour de gauche restent interprétés. Il n’y a ni figurants ni combat. L’inclinaison de certains plans et le décentrement de l’optique se reproduisent exactement dans le viseur d’atelier. En jeu libre, le joueur retrouve l’emplacement et la direction. La comparaison artistique du propriétaire et l’essai sur casque restent distincts de cette relecture.
 
 ## Intégration du Palais, de la forêt et du cristal · 1er janvier 2027
 
@@ -321,6 +356,69 @@ Les [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physi
 La revue à hauteur d’œil a conduit à avancer les deux huisseries devant le soubassement, décaler le regard du belvédère, éclairer le pont et mieux cadrer le fût. Les quatre vues extérieures corrigées passent 19 contrôles. Les dix vues du pont au dernier palier en passent 38. La marche au sommet reste visible de chaque côté de la spirale. Le traitement des terrains nus, de l’horizon au belvédère et des abords reste à poursuivre.
 
 Le contrôle du dernier palier entre directement par le 311. Il ne valide pas le franchissement réel depuis le 006. Les essais PC en atelier ne valident ni le casque physique, ni les performances Ultra ou Max, ni l’appréciation du joueur.
+
+### 005 · Réserver les noms à l’export
+
+Une maquette séparée du marché de Karluin employait `halles.glb`, déjà occupé dans le jeu par les cinq halles de Mananarena. L’essai a permis de changer ce nom avant fabrication sur la branche et de garder le modèle de la mine intact.
+
+Dans une fabrique de quartier, appeler `garde_lots.reserver(racine, plateau, nom, lots)` avant le premier enregistrement. Conserver la liste rendue dans `exports`, comme le fait la fabrique de `karluin_pierre.py`. Aucun import de Blender n’est requis pour tester la réservation. Une scène peut emprunter les modèles d’une autre pour ses propres poses. Elle ne peut pas se les attribuer à l’export. La comparaison ignore la casse. Cette vérification protège les noms dans la copie de travail, elle ne sérialise pas deux écritures concurrentes du registre. Garder une seule fabrication à la fois par dossier.
+
+```powershell
+python -B outils/tests/test_garde_lots.py
+python -B outils/plateau/controle_quartiers_005.py
+```
+
+Le premier essai reproduit le conflit, le réexport légitime, la réutilisation de poses et la collision de noms avant import. Quatre essais passés. Le second contrôle chaque recette, sa source Blender, les volumes et modèles employés par le jeu, les contacts de série, les cellules et les transformations. Il réutilise les lectures du 004 dans `verifier_quartiers.py`. L’audit porte sur les en-têtes et les poses. Le contrôle par triangles et la marche restent nécessaires.
+
+Les anciennes recettes ne sont pas toutes réexportées pour enrichir le registre. Leurs lots de terrain restent connus. Leurs modèles déjà présents sur disque sont réservés face à une nouvelle recette. L’attribution individuelle des anciens modèles progresse au fil des réexports.
+
+### 005 · Les deux côtés du marché et les marches du guet
+
+**Fabrication.** La [V1 du 005](../cartes/005-v1/README.md) fixe les rues. Le témoin japonais [L001](../cartes/005-v1/donnees/lectures.csv#L2) situe la grande rue désertée après la fête. La répartition des ateliers, la structure du dais, le motif des fruits et les cinq volées appartiennent à cette proposition. Le [travail par groupes](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) a servi à distribuer les façades, pots, comptoirs et textiles existants dans les cellules du marché. Les [lumières de proximité](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) restent limitées aux abords. La [construction des faces](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html) et la [lecture des coordonnées secondaires](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) guident les coutures et les pans de toile. Les [formes de contact](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) suivent le nu des pierres et la pente des marches.
+
+```powershell
+python -B outils/plateau/karluin_lieux.py
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . marche guet
+python -B outils/plateau/controle_quartiers_005.py
+python -B outils/plateau/karluin_gabarits.py
+python -B outils/plateau/karluin_emprises.py --verifier
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --import
+python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu --delai 1200 -- --karluin --trajets --voies=gradins,etals,fruits,cuirs,teintures,loges
+```
+
+**Contrôles du 1ᵉʳ janvier 2027.** Les deux nouvelles recettes portent le relevé à 37 sources, 115 banques et 32 313 placements. Réutiliser les modèles du mobilier et des toiles évite de les exporter à chaque modification des allées. Le contrôle par triangles a repéré le pied d’une colonne dans la première approche du guet. Une fois le virage déplacé, les 82 tronçons sont libres sur 4 556 792 triangles. Cinq coupes de palier extraites des contacts portent le total local à treize. La rue garde son plan de surface.
+
+- La commande courte couvre douze traversées et 21 contrôles réussis. En ajoutant les rues contiguës, la route du château et les boutiques du centre, 102 contrôles réussis sur 66 trajets, soit 18 636 m cumulés. Aucun choc, perte d’appui ou rattrapage. Le plus grand pas vertical est inférieur à 4 cm.
+- `--karluin --vues=602,603,666,667 --carte --revers` couvre les quatre départs, la carte, les coupes, les trois échelles et la reprise de halte. Les 51 contrôles passent après ajout des cinq paliers. Le contrôle par triangles, les 21 contrôles à pied proches et les 51 contrôles de carte ont été rejoués après la retouche du guet.
+
+**Revue du guet.** La [composition promotionnelle d’Aniplex, 2 juillet 2022](https://www.aniplex.co.jp/lineup/sao-p2/news/detail/SYS/CONTENTS/675afcdb-cc05-44a3-ac48-5f4783ecb29e/w709) est en hauteur et de nuit. Au 666, l’escalier borde le mur aux fenêtres verticales, les feuilles retombent sur les pierres, les agrumes sont visibles au premier plan et les baies du quartier éclairent la vue plongeante. L’axe de la ville, le dais à coupoles, les lanternes et le dessin des toiles sont originaux. Les créneaux au-dessus de la loge se lisent de plus loin. La capture du couchant est plus chaude et plus claire que l’affiche. Aucun personnage ni feu d’artifice permanent. L’adresse de l’escalier reste une hypothèse. La première vue du 667 butait sur le mur du guet. Le déplacement du 667 entre l’oranger et l’auvent donne sur les fruits, avec les piles de la terrasse de l’auberge à l’ouest. Des agrumes du dernier parapet semblaient sans attache. Une branche palissée, des montants et des queues de fruits suivent maintenant les assises. Les deux repères corrigés, face, côtés et revers au couchant, passent 17 contrôles. Les douze visées de jour à l’intérieur des halles, sous les tentes et sur les ruelles en passent 40. Les feuillages à contre-jour et la répétition des toits en fond de ville demandent encore une passe avec les îlots voisins.
+
+### 005 · Nuages au pied des murailles
+
+Le [dossier du 005](../../etages/005.md) place une ouverture sur le ciel gris-bleu à l’est. La nappe sous le rebord et la perspective entre les murs sont des propositions. Le même volume de bruit qu’à l’auberge occupe désormais le dehors du cercle à 4 840 m. Le rayon de chaque œil rencontre le relief des nuages dans le repère du monde. Sa profondeur s’arrête à la première pierre. Le couchant reste visible de l’autre côté du plateau. Les échantillons conservent le budget du profil choisi.
+
+Le [tutoriel sur la profondeur et le rejet hors champ](https://docs.godotengine.org/en/stable/tutorials/shaders/advanced_postprocessing.html) a servi à placer la face support près du regard quand elle est active. Aucun fichier de texture supplémentaire. Deux emplacements vérifiables en atelier, avec un dossier isolé neuf par exécution.
+
+```powershell
+python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu -- --karluin --vues=619,604 --revers --carte
+```
+
+Le 1ᵉʳ janvier, les itinéraires vers les deux portes (`--trajets --voies=0,10`) passent huit contrôles, à l’aller et au retour. Pour les deux bords, 31 contrôles sans écran avec les cartes. Les premières vues d’essai couvrent le belvédère, l’auberge et le pavillon au couchant, puis huit visées de jour à l’est. L’axe initial du 619 laissait trop de place au sol et au parapet. Le nouveau départ approche de la rambarde pour voir la mer de nuages à côté du fanal. Les nouvelles vues de jour du 619 et du 604 dans les quatre directions passent 17 contrôles. Les nuages se lisent par la trouée du rempart. Les battants, la terrasse et le restaurant de l’auberge restent visibles au retour. Les trois visées finales au couchant passent 15 contrôles. Depuis le pavillon, les masses de la ville à l’horizon restent à renforcer. Ces vérifications sur écran ne mesurent pas la restitution dans un casque.
+
+### Contrôler le sommet d’un lot pendant la marche simulée
+
+Lors d’une passe de `gabarit_trajet.Degagement`, la boîte de chaque bloc de triangles sert déjà à éviter des intersections inutiles. Le sommet se relève lors de ce passage, y compris pour les objets loin du chemin. La pose tient compte de l’échelle et du décalage. Si l’objet est basculé, la cote maximale se mesure sur les sommets transformés. Après `test.lire(...)`, l’appel facultatif `test.sous_dalle(hauteur)` renvoie la cote ou signale le premier maximum au-dessus de la limite. La hauteur dépend de la zone. Exclure les volumes qui traversent la dalle par conception.
+
+```powershell
+python -B outils/tests/test_gabarit_trajet.py
+python -B outils/plateau/controle_cristal_005.py
+```
+
+Le 1ᵉʳ janvier, six essais de méthode passent, dont une pointe hors du sentier et un bloc tourné. Même résultat pour les passages existants du 005, soit 343 et 168 tronçons. La première maquette du vieux château montait à 111,63 m aux herses et 110,55 m à l’enceinte pour une dalle à 108,44 m. Le réglage des flèches ramène le maximum à 105,614 m sur ces lots. La méthode évite de relire les triangles pour ce contrôle.
+
+### Volées communes aux marches et aux cartes du 005
+
+Les coupes n’ont besoin que de la cote basse, de la cote haute, des deux positions et de la largeur. Dans [profil_volees.py](../../outils/plateau/profil_volees.py), `profil(debut, fin, marches, largeur, repos)` répartit le giron dans le plan après déduction des repos. Les points sont exprimés en mètres est, altitude, sud. `points(volees)` redonne les arêtes du trajet en montée ou en descente, `volee.coupe()` garde toujours l’ordre bas–haut attendu par `niveaux_plan.batiment`. Les nombres de marches peuvent différer par volée. Le contrôle `python -B -m unittest discover -s outils/tests -p "test_profil_volees.py"` vérifie les repos en diagonale, la descente, les arêtes communes et le rejet des profils impossibles. Quatre essais réussis. Les seuils de pente du lieu et le contrôle en jeu restent à la charge de la recette.
 
 ## Les huit maisons de métier · 30 décembre 2026
 

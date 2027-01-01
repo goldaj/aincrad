@@ -431,7 +431,14 @@ def chemin_eau(g,o,c,r):
         q=point(x,hauteur,z+retrait)
         banquette(g,q,Z,4.33,2.176+r.uniform(.27,1.086),6.82 if 5<=j<=16 else 3.324,r)
         if j%2==0:
-            pousse(g,o,q-Z*1.41,Z,r,r.uniform(.693,1.871))
+            origine=q-Z*1.41
+            e=r.uniform(.693,1.871)
+            # Ouvrir la trouée entre les deux aulnes au-dessus de la
+            # passerelle. Les fourches se penchent vers la chute.
+            if j in (8,10):
+                origine+=X*(j-9)*.587+Z*.694
+                e*=.901
+            pousse(g,o,origine,Z,r,e)
         if 5<=j<=16:
             ramee(g,q+Z*.13,.0,r,k=6 if j%2 else 3,largeur=.861,chute=1.113)
             a=point(x,1.,q.z+.461)

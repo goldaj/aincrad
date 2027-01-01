@@ -15,6 +15,7 @@ import shapely as sh
 from couture_002 import triangles
 from karluin_gabarits import RACINE,transformations
 from niveaux_plan import batiment,passages,section,tranches
+from karluin_degres import COINS,PALIER,tours
 
 ART=RACINE/"jeu/art/karluin"
 MONDE=RACINE/"jeu/monde"
@@ -68,6 +69,17 @@ def coupes():
               [(16.,"Tabletiers   ·   Passage bas"),(20.,"Tabletiers   ·   Retour III"),
                (24.,"Tabletiers   ·   Retour II"),(28.,"Tabletiers   ·   Retour I"),
                (32.,"Tabletiers   ·   Atelier")],retour))
+    # Le premier départ est dans la rue, dont le plan d'ensemble reste
+    # actif. Chaque palier supérieur apparie les deux volées qu'il dessert.
+    marches=[]
+    etages=[]
+    for i,a,b,_ in tours():
+        marches.append([a[1],b[1],a[0],a[2],b[0],b[2],2.*PALIER])
+        titre="Terrasse aux oranges" if i==4 else "Guet   ·   Palier "+str(i+1)
+        etages.append((b[1],titre))
+    x,z=zip(*COINS)
+    niveaux.append(batiment(lire,["guet"],[min(x)-PALIER,min(z)-PALIER,
+                             max(x)+PALIER,max(z)+PALIER],etages,marches))
     print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
     return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n").encode()
 

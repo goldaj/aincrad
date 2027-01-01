@@ -61,11 +61,20 @@ def tranches(coupe,limites):
     return [s for s in res if s]
 
 
-def batiment(lire,cles,limites,etages,volees):
+def batiment(lire,cles,limites,etages,volees,*,emprise=None):
     """Prendre les hauteurs aux plans de coupe, et chaque volée à ses deux bouts."""
     tri=np.vstack([t for nom in cles for t in lire(nom)])
-    x,z,a,b=limites
-    cadre=sh.box(x,z,a,b)
+    if emprise is None:
+        cadre=sh.box(*limites)
+    else:
+        x,z,w,d,a=emprise
+        if not (w>0. and d>0. and np.isfinite(emprise).all()):
+            raise ValueError("Cadre orienté invalide")
+        dx=np.array([np.cos(a),np.sin(a)])*w*.5
+        dz=np.array([-np.sin(a),np.cos(a)])*d*.5
+        centre=np.array([x,z])
+        cadre=sh.Polygon([centre+k*dx+j*dz for k,j in [(-1,-1),(1,-1),(1,1),(-1,1)]])
+        limites=list(cadre.bounds)
     plan=[]
     for h,titre in etages:
         sol=passages(tri,h)
@@ -76,10 +85,12 @@ def batiment(lire,cles,limites,etages,volees):
         meubles=sh.difference(sh.union_all([tables,dessus]),murs,grid_size=.008)
         monte=[v for v in volees if v[0]-.01<=h<=v[1]+.01]
         formes=[tranches(v,cadre) for v in (sol,meubles,murs)]
-        if not all(formes[i] for i in (0,2)) or not monte:
+        if not all(formes[i] for i in (0,2)) or (len(etages)>1 and not monte):
             raise ValueError(f"{titre} · marche ou contour manquant")
         plan.append(dict(hauteur=h,titre=titre,formes=formes,escaliers=monte))
-    return dict(cadre=limites,coupes=plan)
+    fiche=dict(cadre=limites,coupes=plan)
+    if emprise is not None:fiche["emprise"]=emprise
+    return fiche
 
 
 def coupes(lire,plan):
@@ -108,5 +119,10 @@ def coupes(lire,plan):
         batiment(lire,["auberge_des_viviers"], [3498.69,-1129.651,3521.31,-1110.349],
                  [(1.36,"Viviers   ·   Table commune"),(5.478,"Viviers   ·   Tribune")],
                  [rampe(66,2,3,2.053)])]
+    import rovia_voiles_plan as sud
+    for i,(_,titre,*_) in zip(sud.OUVERTS,sud.vues(plan),strict=True):
+        niveaux.append(batiment(lire,[sud.coque(i),"metier_des_voiles_%d"%i],
+                                None,[(sud.PLANCHER,titre)],[],
+                                emprise=sud.adresse(plan,i)))
     print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
     return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"))+"\n").encode()

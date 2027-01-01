@@ -73,8 +73,14 @@ func _logis(q:Vector3) -> bool:
 		return false
 	if q.y>10. and q.y<31.866 and absf(absf(q.x-2610.)-57.032)<10.538 and q.z>2652.2 and q.z<2724.22: return true
 	if q.y>18.35 and q.y<53.53 and absf(q.x-2610.)<17.93 and absf(q.z-2655.078)<31.112: return true
+	if q.y>19.83 and q.y<24.13 and absf(q.x+850.)<40. and absf(q.z-4160.)<40.:
+		return _maison(q,[486,490,483])
 	if q.y>23.92 or q.y<20.35 or absf(q.x+3390.)>36. or absf(q.z+1820.)>48.: return false
-	for i in [412,415,419]:
+	return _maison(q,[412,415,419])
+
+
+func _maison(q:Vector3,portes:Array) -> bool:
+	for i in portes:
 		var bat:Array=plan.batiments[i]
 		var ecart:=Vector2(q.x-bat[1],q.z-bat[2]).rotated(-bat[5]).abs()
 		if ecart.x<bat[3]*.5 and ecart.y<bat[4]*.5: return true
@@ -107,6 +113,9 @@ func sol(q:Vector3) -> String:
 	if absf(q.y-EAU)<.08: return "eau"
 	if _viviers(q): return "bois"
 	if q.y>=33.5 and Vector2(q.x-3790.,q.z-790.).length_squared()<31.*31.: return "pierre"
+	if q.y>19.83 and q.y<20.13 and absf(q.x+850.)<99. and absf(q.z-4160.)<99.:
+		if _logis(q): return "bois"
+		if q.y>19.875: return "pierre"
 	if galerie.dedans or _logis(q): return "pierre"
 	if q.y>20.513 and q.y<20.712 and absf(q.x+3390.)<153. and absf(q.z+1820.)<153.: return "pierre"
 	if absf(q.x+2900.)<16. and absf(q.z-3003.6)<15. and q.y>29.37 and q.y<30.: return "bois"
@@ -342,7 +351,7 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
 	if nom.begins_with("CanalVoute"): return eau
-	if nom in ["EauxDesBains","EauxDesMiroirs","EauxOratoire","EauxVerriers","EauxDuBief"] or nom.begins_with("EauxVannes"): return eau
+	if nom in ["EauxDesBains","EauxDesMiroirs","EauxOratoire","EauxVerriers","EauxDuBief","EauxLavandiere"] or nom.begins_with("EauxVannes"): return eau
 	if nom.begins_with("Flacons"): return flacons
 	if nom=="EclatPortail": return transfert
 	if nom=="VerresDuFeu": return optique

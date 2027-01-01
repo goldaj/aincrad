@@ -13,6 +13,11 @@ varying flat float couche;
 #include "res://plateau/nef.gdshaderinc"
 
 void vertex() {
+	if(salle_du_trone && vantail_nef(UV2.y,round(UV2.x))){
+		// Même angle depuis les deux yeux et depuis la passe d'ombres.
+		float regard_z=MAIN_CAM_INV_VIEW_MATRIX[3].z+4501.;
+		gonds_nef(VERTEX,NORMAL,UV2.y,regard_z);
+	}
 	monde=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
 	couche=round(UV2.x);
 	if (vent_roseaux>0. && (couche==46. || couche==47.)) {
@@ -349,6 +354,38 @@ void fragment() {
 			metal*=1.-fondu;
 			brillant*=1.-fondu;
 			FOG=vec4(brume_du_seuil(p,e),fondu);
+		}
+		if(vantail_nef(UV2.y,couche)){
+			emission=bronze_nef(p,n,COLOR.rgb,couche,grain,marbre,UV2.y);
+			teinte=emission*.131;
+			brillant=.119;
+			metal=.134;
+			rug=.641;
+			FOG=vec4(.0);
+		}
+		if(e.z>39. && e.z<74. && abs(e.x)<14. && p.z>40.){
+			float presence=smoothstep(39.,44.,e.z)*(1.-smoothstep(65.,74.,e.z));
+			if(couche==26.) {
+				emission=vec3(1.894,1.062,.137)*(.878+.266*grain);
+				teinte*=.337;
+			}else if(!vantail_nef(UV2.y,couche) && p.z>42.906 && p.z<56.11) {
+				float tour=smoothstep(42.906,43.32,p.z)*presence;
+				float poix=1.-.866*tour;
+				vec3 pierre=vec3(.132,.082,.041)*(.459+.284*marbre+.199*grain);
+				float bord=exp(-.592*length(vec2(abs(p.x)-2.613,p.y-3.738)));
+				float arche=(1.-smoothstep(43.591,44.36,p.z))*smoothstep(3.437,5.291,p.y);
+				pierre*=.446+.41*bord;
+				pierre+=vec3(.785,.389,.132)*bord*exp(-.452*abs(p.z-43.561));
+				pierre*=1.-.439*arche;
+				if(p.y<.153)pierre*=.51;
+				if(couche==9.)pierre*=1.53;
+				teinte*=poix;
+				metal*=poix;
+				brillant*=poix;
+				emission*=poix;
+				emission+=pierre*tour;
+			}
+			emission+=braises_nef(p,e,TIME)*presence;
 		}
 	}
 	// Jour diffus de l'oculus et de la corniche, avec le reflet large de l'anneau

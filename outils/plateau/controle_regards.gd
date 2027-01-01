@@ -4,7 +4,35 @@ extends SceneTree
 func _initialize():
 	debut.call_deferred()
 
+# Le contrôle peut lire les poses compilées dans le dossier de travail.
+# Les deux scripts viennent toujours du répertoire de cet outil. Aucun autoload
+# et aucun fichier supplémentaire dans la copie du joueur.
+func _preparer(fichier: String) -> bool:
+	if root.has_node("Regards") or not FileAccess.file_exists(fichier): return false
+	var poses = JSON.parse_string(FileAccess.get_file_as_string(fichier))
+	if not poses is Array or poses.is_empty(): return false
+	for vue in poses:
+		if not vue is Dictionary or not vue.has_all(["axe","appui","mode","id","groupe","champ","soir"]):
+			return false
+	var base: String = get_script().resource_path.get_base_dir()
+	var lecteur := GDScript.new()
+	var objectif := GDScript.new()
+	lecteur.source_code=FileAccess.get_file_as_string(base.path_join("visiter.gd"))
+	objectif.source_code=FileAccess.get_file_as_string(base.path_join("objectif.gd"))
+	if lecteur.reload()!=OK or objectif.reload()!=OK: return false
+	var outils = lecteur.new()
+	outils.name="Regards"
+	outils.promenade=poses
+	outils.objectif=objectif
+	root.add_child(outils)
+	return true
+
 func debut():
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--stations=") and not _preparer(arg.trim_prefix("--stations=")):
+			printerr("Vérifier le fichier des stations ou la présence d’un autoload Regards")
+			quit(3)
+			return
 	if change_scene_to_file("res://horunka.tscn") != OK:
 		quit(3)
 		return

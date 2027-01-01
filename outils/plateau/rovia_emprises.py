@@ -23,7 +23,7 @@ MONDE=RACINE/"jeu/monde"
 # L'altitude ici est une convention de lecture, pas une cote de l'œuvre.
 MURS={"Yofel":23., "Usco":4.3, "Pavillon":6., "Transfert004":5.6,
       "Chantier004":5.7, "Rues004":7., "Parvis004":14., "Oratoire004":24.,
-      "Marees004":10., "Fort004":27., "Vannes004":31., "Village004":30., "Viviers004":4.2}
+      "Marees004":10., "Fort004":27., "Vannes004":31., "Village004":30., "Viviers004":4.2,"Voiles004":23.56}
 BASE,TOIT,PIERRE,EAU,CRISTAL,RUE=range(6)
 
 
@@ -138,6 +138,12 @@ def produire(cache=None):
     zones=("Village004","Verre004","Souffleurs004")
     verifier_dessertes(adresses,[cle for k in zones for cle in doc["chantiers"][k]["lots"]
                                 if not cle.startswith("allees_")],20.522)
+    import rovia_voiles_plan as sud
+    maisons={i:plan["batiments"][i] for i in sud.MAISONS}
+    if len(maisons)!=26:raise ValueError("Vérifier les adresses du dernier village")
+    verifier_dessertes(maisons,[cle for k in ("Voiles004","Toilerie004","Ouvrages004")
+                               for cle in doc["chantiers"][k]["lots"]
+                               if not cle.startswith("allees_")],sud.DALLES)
     resultat=[]
     for nom,fiche in sorted(doc["chantiers"].items()):
         # Les contours des îlots et les façades des îles de Rovia sont déjà
