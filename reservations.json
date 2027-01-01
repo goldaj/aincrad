@@ -211,7 +211,7 @@
           "op": "merge",
           "owner": "atelier-potions",
           "pin": "d2f486147d67a6af6a5d24a741b707c846e57032",
-          "reason": "Art03 revue et natif 582/582, 50 vues, correctifs valid\u00e9s int\u00e9gration parent",
+          "reason": "Art03 revue et natif 582/582, 50 vues, correctifs validés intégration parent",
           "utc_ns": 1798722816505631000
         }
       ],
@@ -240,7 +240,7 @@
           "prior_candidate_pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
           "prior_owner": "unassigned",
           "prior_registry_pin": "691fc9fbe7e5351d345130f818e055ff2cdb2f96",
-          "qa_proof": "docs/plateau/essais.md#logis-des-sonorit\u00e9s-de-bois-e00027--contr\u00f4le-final-du-31-d\u00e9cembre-2026",
+          "qa_proof": "docs/plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026",
           "qa_registry_sha256": "a7907e94cbe20be0870e3e3aecfb1739950d299e9b5b7a927c334d7e7b14ca69",
           "reason": "Published exact historical candidate after isolated native QA 791/791, 52 reviewed captures, ordinary pre-13:04 rubric, no ownership reassignment before this reconciliation",
           "refs_sha256": "9fc9458f06327c20709370e01154e30a396463c371e9d8972ba3baac1ab1a221",
@@ -367,7 +367,7 @@
           "prior_owner": "unassigned",
           "prior_registry_pin": "6c08a83c6bc4420b3abe6ed2839fedd3e661216f",
           "published_fiche_sha256": "d88e9d3cf80b618436565f7df973cd1209fd1fb4b31e1f77b8494ca263007f07",
-          "qa_proof": "docs/plateau/essais.md#joaillerie-du-tr\u00e8fle-dargent-e00028--contr\u00f4le-final-du-31-d\u00e9cembre-2026",
+          "qa_proof": "docs/plateau/essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026",
           "qa_proof_sha256": "1ff6af16f1489fcede2c1b3b80b52402e5d0292595b3f02e92e32e4f94e1ac12",
           "qa_registry_sha256": "c5bd8060efaf28b3f50be0d55ecca3f0d69dda3ecebb3ca1fabdb7e9866a9bdd",
           "reason": "E28 V5b exact corrected descendant published a6267765 after 564/564 native and 46 independently reviewed images; 38 gem contacts verified, historical two-commit chain and publication artifacts exact, inventory QA validated, no new owner.",
@@ -405,7 +405,7 @@
           "prior_candidate_pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
           "prior_owner": "unassigned",
           "prior_registry_pin": "8041038eda611bbb980584256cae399ae06746d5",
-          "reason": "Reprise historique coordonn\u00e9e E29 apr\u00e8s pr\u00e9vol physique exact; corrections appuis et jonction plafond, sans validation automatique.",
+          "reason": "Reprise historique coordonnée E29 après prévol physique exact; corrections appuis et jonction plafond, sans validation automatique.",
           "refs_sha256": "9bcc4c4d7b9088a2eaaf09abc5ac6bacb8109a9ada36a7b3bc512c38d74397e2",
           "source_ref": "refs/heads/dot/interieurs001-artisan-08-e00029",
           "utc_ns": 1798743856736400100
@@ -415,7 +415,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "f5af4533944d6e477ed024ceb19ea8cf5021e321",
-          "reason": "V2 correction cibl\u00e9e appuis jouets et couronnement, 36 props, 6 points roue/patin et 396 rayons ind\u00e9pendants; revue CPU favorable, native requise.",
+          "reason": "V2 correction ciblée appuis jouets et couronnement, 36 props, 6 points roue/patin et 396 rayons indépendants; revue CPU favorable, native requise.",
           "utc_ns": 1798744416235482400
         },
         {
@@ -525,7 +525,7 @@
           "op": "candidate",
           "owner": "atelier-potions",
           "pin": "ecbf27d0702b17d0b9e28a5e0893331a9126d11b",
-          "reason": "V4 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 9/9 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
+          "reason": "V4 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU indépendante 9/9 favorable, branche distante vérifiée, QA native en attente",
           "utc_ns": 1798744504532176400
         },
         {
@@ -566,7 +566,7 @@
           "prior_candidate_pin": "68a631650e118650940edd99e39ef3659b771338",
           "prior_owner": "unassigned",
           "prior_registry_pin": "cca9fde3c3528d91649495f358cd639150863109",
-          "reason": "Claim explicite coordinateur E33 historique, correction 63 appuis et jonction physique mesur\u00e9e, QA native \u00e0 venir.",
+          "reason": "Claim explicite coordinateur E33 historique, correction 63 appuis et jonction physique mesurée, QA native à venir.",
           "refs_sha256": "30b0c51a0dde4f35f524cc86847e4f3e474e219124709fda947dbcf5d7d6e3ab",
           "source_ref": "refs/heads/dot/interieurs001-artisan-10-e00033",
           "utc_ns": 1798744697876465600
@@ -576,7 +576,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "c528503fa3f42fd40f93dbbbf5ecd5154691de3a",
-          "reason": "V4 correction historique appuis confiseries (149 composants, 2656 points), jonction 396 rayons, revues ind\u00e9pendantes num\u00e9riques et CPU favorables; native requise.",
+          "reason": "V4 correction historique appuis confiseries (149 composants, 2656 points), jonction 396 rayons, revues indépendantes numériques et CPU favorables; native requise.",
           "utc_ns": 1798745747961998600
         },
         {
@@ -584,7 +584,7 @@
           "op": "merge",
           "owner": "atelier-artisan",
           "pin": "40d432a8e2a23804256060ce2a5016296a6fe645",
-          "reason": "QA native 704/704, 50 PNG, 239.15 m, revue root et inventaire favorables, r\u00e9gression E5124 178/178; preuve finale 089b73ddfe4cb86060f754b00031a1f61fd9f4c087e6fd07ed3fdf0a0238a04e. Quatre blobs candidats exacts publi\u00e9s main et dot.",
+          "reason": "QA native 704/704, 50 PNG, 239.15 m, revue root et inventaire favorables, régression E5124 178/178; preuve finale 089b73ddfe4cb86060f754b00031a1f61fd9f4c087e6fd07ed3fdf0a0238a04e. Quatre blobs candidats exacts publiés main et dot.",
           "utc_ns": 1798752010420799300
         }
       ],
@@ -627,7 +627,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "89d5c36326f9363672ae195285f80b55bf6fe1f3",
-          "reason": "V3 cibl\u00e9e: joint plafond, attaches, bases et pieds; plan identique. Contre-revue CPU ind\u00e9pendante favorable, QA native requise.",
+          "reason": "V3 ciblée: joint plafond, attaches, bases et pieds; plan identique. Contre-revue CPU indépendante favorable, QA native requise.",
           "utc_ns": 1798748407929068300
         }
       ],
@@ -660,7 +660,7 @@
           "prior_candidate_pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
           "prior_owner": "unassigned",
           "prior_registry_pin": "f47e013bcb1626d602d3cb874b2510235cb84832",
-          "reason": "Reprise historique E36 autoris\u00e9e par coordinateur: fixations lanternes, presse et liasses, matelas et panneaux \u00e0 appuis mesur\u00e9s. G\u00e9om\u00e9trie murs, m\u00e9tier, voie et regard conserv\u00e9s, QA native obligatoire.",
+          "reason": "Reprise historique E36 autorisée par coordinateur: fixations lanternes, presse et liasses, matelas et panneaux à appuis mesurés. Géométrie murs, métier, voie et regard conservés, QA native obligatoire.",
           "refs_sha256": "99abaf28e394bf682a491b691b0878b0b7fed8fcedfe865028c40a16c69dfc54",
           "source_ref": "refs/heads/dot/interieurs001-metiers-07",
           "utc_ns": 1798744772089260200
@@ -670,7 +670,7 @@
           "op": "candidate",
           "owner": "atelier-potions",
           "pin": "7c2471687a45c327306f7aca2435b030b8181a15",
-          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
+          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU indépendante 7/7 favorable, branche distante vérifiée, QA native en attente",
           "utc_ns": 1798745240473812100
         },
         {
@@ -785,7 +785,7 @@
           "prior_candidate_pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
           "prior_owner": "unassigned",
           "prior_registry_pin": "058cbac0914f306354608336c242642574e85ca8",
-          "reason": "Reprise historique E41 autoris\u00e9e par coordinateur: fixations lanternes et panneaux, appuis fauteuils et lits, moule et berceau de d\u00e9coupe d\u00e9coratifs, objets sur table; arriv\u00e9e, m\u00e9tier, voie, murs conserv\u00e9s. QA native obligatoire.",
+          "reason": "Reprise historique E41 autorisée par coordinateur: fixations lanternes et panneaux, appuis fauteuils et lits, moule et berceau de découpe décoratifs, objets sur table; arrivée, métier, voie, murs conservés. QA native obligatoire.",
           "refs_sha256": "57a122c01c45c12c02d8f38638ebc036f696ec7b743c00ed59522b5e0fdcac8f",
           "source_ref": "refs/heads/dot/interieurs001-metiers-08",
           "utc_ns": 1798745871555020800
@@ -795,7 +795,7 @@
           "op": "candidate",
           "owner": "atelier-potions",
           "pin": "41d1f1ff0ca9cd4cd86de7bc649ed6171c9beaaf",
-          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
+          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU indépendante 7/7 favorable, branche distante vérifiée, QA native en attente",
           "utc_ns": 1798746274578408300
         },
         {
@@ -846,7 +846,7 @@
           "op": "candidate",
           "owner": "maison-residentielle",
           "pin": "abf5a45c3a124bffa43e6e3dff021e98718d352b",
-          "reason": "Reprise historique V4: plan/Appuis exacts, supports structures et plaques mesur\u00e9s; 36/42 payloads exacts, prevol 263 temoins independants et 25 caps/117 bords/24 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
+          "reason": "Reprise historique V4: plan/Appuis exacts, supports structures et plaques mesurés; 36/42 payloads exacts, prevol 263 temoins independants et 25 caps/117 bords/24 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
           "utc_ns": 1798749037590976000
         },
         {
@@ -1255,11 +1255,19 @@
           "pin": "eaad5cdf92f37d795e2f16cb33b0e80b67038630",
           "reason": "E63 V2 correction locale traverse, paniers et liens du linge. Plan et fiche exacts, controle numerique cible des contacts et visuel CPU favorables; QA native et artistique finale obligatoires.",
           "utc_ns": 1798769174475129000
+        },
+        {
+          "nonce": "129f0dfe72134c019bffb641eb17fa44",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "f2c84356c879088ed43364ec501d24aa04e1fafe",
+          "reason": "Publication native E63 V2 654/654, 54 captures, regression E74 112/112; revue independante d3e97c286f5ae3def391fecaba016d5274ebe9da50870b6156a9d0cb745dc8df, preuve publication 3cd929b12cc9bc99e58a107be9bba33575b71f1ab4afe834712c8766d5f8b663.",
+          "utc_ns": 1798769916348238400
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "eaad5cdf92f37d795e2f16cb33b0e80b67038630",
-      "status": "candidate"
+      "pin": "f2c84356c879088ed43364ec501d24aa04e1fafe",
+      "status": "merged"
     },
     "e00064": {
       "history": [
@@ -1392,7 +1400,7 @@
           "prior_candidate_pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
           "prior_owner": "unassigned",
           "prior_registry_pin": "c7fa59c8c88cb74f0a1a451d7b36e1ae030dbc8f",
-          "reason": "Claim exclusif du coordinateur : reprise historique cibl\u00e9e des appuis et jonctions mesur\u00e9s E70 avant QA native.",
+          "reason": "Claim exclusif du coordinateur : reprise historique ciblée des appuis et jonctions mesurés E70 avant QA native.",
           "refs_sha256": "112189ee073eb59a2e403c98301de67f6cacea3bf88301782785cddbcfe2ccde",
           "source_ref": "refs/heads/dot/interieurs001-metiers-15",
           "utc_ns": 1798751626026079900
@@ -1402,7 +1410,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "fabdd29f0fd6bc9acddfcfb251c9bbcea133310c",
-          "reason": "Reprise V3 historique cibl\u00e9e, appuis et anneaux/eau/coins coplanaires corrig\u00e9s. Rejeu exact source/Blend, revue num\u00e9rique ind\u00e9pendante ee3b08e4896d674b1605df0e37be968a98d7912a7d14e7d75de57bb75099fd1b et blind favorable 11e63f37105f2ab47f366c2f815e5b7841162e7adeaa82dcd842e01425127a88. Native encore requise.",
+          "reason": "Reprise V3 historique ciblée, appuis et anneaux/eau/coins coplanaires corrigés. Rejeu exact source/Blend, revue numérique indépendante ee3b08e4896d674b1605df0e37be968a98d7912a7d14e7d75de57bb75099fd1b et blind favorable 11e63f37105f2ab47f366c2f815e5b7841162e7adeaa82dcd842e01425127a88. Native encore requise.",
           "utc_ns": 1798752619665980800
         },
         {
@@ -1476,7 +1484,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "17227398d5a50de47a322dc23f7d66f524789adc",
-          "reason": "V2 appuis et lutrin cibl\u00e9s; controles numeriques et visuels ind\u00e9pendants favorables, qualification native en attente",
+          "reason": "V2 appuis et lutrin ciblés; controles numeriques et visuels indépendants favorables, qualification native en attente",
           "utc_ns": 1798752542157165100
         },
         {
@@ -2552,7 +2560,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "a204b62660f7553fcc713dca5bc071530c8a4702",
-          "reason": "V2 retouche preventive des carnets et repas apres pre-revue CPU, plan inchang\u00e9, premi\u00e8re QA native attendue.",
+          "reason": "V2 retouche preventive des carnets et repas apres pre-revue CPU, plan inchangé, première QA native attendue.",
           "utc_ns": 1798733330643821200
         },
         {
@@ -2590,7 +2598,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "e4a3ed97d7ca918d7325081bafb9ca3f5e004968",
-          "reason": "V2 cap cibl\u00e9 joint 58mm, 44/44 centre; plan et Appuis exacts, contre-revue CPU favorable, QA native requise",
+          "reason": "V2 cap ciblé joint 58mm, 44/44 centre; plan et Appuis exacts, contre-revue CPU favorable, QA native requise",
           "utc_ns": 1798736855085546400
         },
         {
@@ -2886,7 +2894,7 @@
           "op": "merge",
           "owner": "atelier-artisan",
           "pin": "77ebb2dcffc444c1ed7638e1ccc7704811865f4f",
-          "reason": "Publication V7c v\u00e9rifi\u00e9e: main/dot exact, 661 contr\u00f4les natifs sur 661, 54 captures, 192.12 m; GLB et plan canonique valid\u00e9s.",
+          "reason": "Publication V7c vérifiée: main/dot exact, 661 contrôles natifs sur 661, 54 captures, 192.12 m; GLB et plan canonique validés.",
           "utc_ns": 1798739943763495700
         }
       ],
@@ -2916,7 +2924,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "b6174b30929a9d0aed5ff2560902113e8ae3122c",
-          "reason": "V6 joint 55/55 et textile 2401/2401; contre-revue CPU ind\u00e9pendante favorable, QA native n\u00e9cessaire",
+          "reason": "V6 joint 55/55 et textile 2401/2401; contre-revue CPU indépendante favorable, QA native nécessaire",
           "utc_ns": 1798736840077903400
         },
         {
@@ -3028,7 +3036,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "e5862a42a5a5a7edacf273cc40d7c379658096b5",
-          "reason": "V9 correctif cibl\u00e9 literie apr\u00e8s refus natif V7; A/B CPU ind\u00e9pendant favorable, 26/27 payloads exacts dont Appuis, plan inchang\u00e9, contr\u00f4le analytique et topographie favorables; QA native requise.",
+          "reason": "V9 correctif ciblé literie après refus natif V7; A/B CPU indépendant favorable, 26/27 payloads exacts dont Appuis, plan inchangé, contrôle analytique et topographie favorables; QA native requise.",
           "utc_ns": 1798740732672496100
         },
         {
@@ -3036,7 +3044,7 @@
           "op": "merge",
           "owner": "atelier-artisan",
           "pin": "11b22d6e85ea89a49b12f91624b2e7ba1f4ac378",
-          "reason": "Publication V9 v\u00e9rifi\u00e9e main/dot exacts, 676/676, 56 captures, 186.44m, r\u00e9gression E31 186/186; GLB et plan canonique valid\u00e9s.",
+          "reason": "Publication V9 vérifiée main/dot exacts, 676/676, 56 captures, 186.44m, régression E31 186/186; GLB et plan canonique validés.",
           "utc_ns": 1798741445135364100
         }
       ],
@@ -4603,7 +4611,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "8b77ea0fadea1658d2734e64d9800d5ed938bd1d",
-          "reason": "V7 retouche logis apr\u00e8s refus ind\u00e9pendant, 24 maillages exacts, route et stations inchang\u00e9es; pr\u00e9vol z\u00e9ro, 23 vues CPU, QA en attente",
+          "reason": "V7 retouche logis après refus indépendant, 24 maillages exacts, route et stations inchangées; prévol zéro, 23 vues CPU, QA en attente",
           "utc_ns": 1798726875366367000
         },
         {
@@ -13891,7 +13899,7 @@
           "nonce": "908e3a2d71114b7b98bf921b3197f429",
           "op": "reserve",
           "owner": "architecture-interieurs",
-          "reason": "Atelier composition florale et foyer, Cite0, deux niveaux, modele distinct. Fabrication renforc\u00e9e",
+          "reason": "Atelier composition florale et foyer, Cite0, deux niveaux, modele distinct. Fabrication renforcée",
           "utc_ns": 1798724477334618800
         },
         {
@@ -13907,7 +13915,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "57477dbba866cbd70c8092d40f455d174f5b517c",
-          "reason": "V6 prevention cibl\u00e9e support couette et etole, 26/27 lots exacts et plan identique, CPU A/B independant favorable, QA native requise",
+          "reason": "V6 prevention ciblée support couette et etole, 26/27 lots exacts et plan identique, CPU A/B independant favorable, QA native requise",
           "utc_ns": 1798742955109386700
         },
         {
@@ -13999,7 +14007,7 @@
           "nonce": "ba8d97fe25e54392960107dfec292463",
           "op": "reserve",
           "owner": "architecture-interieurs",
-          "reason": "Atelier de cachets d\u00e9coratifs fictifs, cire et matrices artisanales, foyer Cite8, deux niveaux; finition renforc\u00e9e",
+          "reason": "Atelier de cachets décoratifs fictifs, cire et matrices artisanales, foyer Cite8, deux niveaux; finition renforcée",
           "utc_ns": 1798727630398562500
         },
         {
@@ -14015,7 +14023,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "b51d8cecbb2de24d706b67a29bb7ec5ab230df9b",
-          "reason": "V5 prevention cibl\u00e9e support couette/oreiller, plan exact, 27/28 lots identiques, 8 PNG CPU ind\u00e9pendants favorables, QA native requise",
+          "reason": "V5 prevention ciblée support couette/oreiller, plan exact, 27/28 lots identiques, 8 PNG CPU indépendants favorables, QA native requise",
           "utc_ns": 1798742849120925800
         },
         {
@@ -14293,7 +14301,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "0946449da3981c554b948a7ca5e5ec56dc9a1150",
-          "reason": "V9 prevention cibl\u00e9e support lit/banc, assemblages repas/chevet et portions, 29/33 lots exacts et plan identique, CPU independant favorable, QA native requise",
+          "reason": "V9 prevention ciblée support lit/banc, assemblages repas/chevet et portions, 29/33 lots exacts et plan identique, CPU independant favorable, QA native requise",
           "utc_ns": 1798743655458872500
         },
         {
@@ -60424,7 +60432,7 @@
           "op": "merge",
           "owner": "atelier-potions",
           "pin": "eefbaf85aefdfae1bf51f6a3eddbd3b9882e9318",
-          "reason": "Publication L4 V5 main/dot v\u00e9rifi\u00e9e, quatre fichiers exacts et fiche pr\u00e9serv\u00e9e; QA native 475/475, 48 vues, 99.28 m, revue favorable",
+          "reason": "Publication L4 V5 main/dot vérifiée, quatre fichiers exacts et fiche préservée; QA native 475/475, 48 vues, 99.28 m, revue favorable",
           "utc_ns": 1798744138302861000
         }
       ],
