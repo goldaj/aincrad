@@ -29,7 +29,7 @@ def marqueterie(o,p,ray,largeur,nb,clairs,sombre,forme=0):
         w=radial((a+b)*.5)
         ton=clairs[(j+forme)%len(clairs)]
         q=[p+u*ray,p+v*ray,p+v*(ray+largeur),p+u*(ray+largeur)]
-        o.face(q,ton,GRÈS)
+        o.face(q if ray else q[1:],ton,GRÈS)
         if forme==0: continue
         a1=p+Y*.006
         debut=a1+u*(ray+.5*largeur)
@@ -41,7 +41,7 @@ def marqueterie(o,p,ray,largeur,nb,clairs,sombre,forme=0):
         else:
             o.face([debut,sommet,pied],sombre,GRÈS)
             o.face([pied,sommet,fin],BLOND,GRÈS)
-    for d in [ray,ray+largeur]:
+    for d in ([ray,ray+largeur] if ray else [largeur]):
         anneau(o,p+Y*.009,X,Z,d,.027,CENDRE,GRÈS,nb)
 
 

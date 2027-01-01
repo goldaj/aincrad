@@ -146,7 +146,8 @@ def recueillir(g,o,c,p,eau,r):
                     z=b+v*e*s*.251*sin(f*pi)**.642-Y*e*.094*sin(pi*f)
                     if ligne:
                         b0,z0=ligne[-1]
-                        o.face([b0,z0,z,b],BLANC,GRÈS)
+                        aile=[b0,z,b] if l==1 else [b0,z0,b] if l==9 else [b0,z0,z,b]
+                        o.face(aile,BLANC,GRÈS)
                         o.poutre(z0,z,.016*e,OR,LAITON)
                     ligne.append((b,z))
                 if s<0.: o.courbe([a[0] for a in ligne],.019*e,OR,CUIVRE,6)

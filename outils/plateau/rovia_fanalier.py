@@ -1,4 +1,5 @@
 """Phare des Trois Vents, sa vis extérieure et le balcon autour de l'optique."""
+from fabrique_blender import premier_montant
 from rovia_lieux import (FEU,DALLE_FEU,MARCHES_FEU,TOURS_FEU,PAS_FEU,RAYON_FEU,COTE_FEU,
                          OUVERTURE_FEU,FUT_FEU,EXTERIEUR_FEU,BALCON_FEU,CABINE_FEU,fanal,tour_de_feu)
 from rovia_squares import marqueterie
@@ -132,6 +133,7 @@ def grille(o,c,a,b,h=1.094,petit=True):
         v=(b-a)*.389
         q=a.lerp(b,.5)+Y*.501*h
         for t in (a,b):
+            if not premier_montant(o,t,'grille',h): continue
             o.poutre(t+Y*.202*h,t+Y*.875*h,.043,VERT_FONCE,CUIVRE)
         for s in (-1,1):
             o.poutre(q+v*s,q+Y*.303*h,.029,OR,LAITON)

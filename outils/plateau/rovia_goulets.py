@@ -397,7 +397,7 @@ def belvedere(g,o,c,p,r):
         for j in range(5):
             n=int((j-2)*1.61)
             a=p+Y*3.197+X*n+Z*s*3.24
-            o.poutre(a,a-Z*s*6.48,.174,CHENE,BOIS)
+            if s<0: o.poutre(a,a-Z*s*6.48,.174,CHENE,BOIS)
             if j%2==1: continue
             ramee(g,a,s*pi*.5-pi*.5,r,k=5 if j==2 else 4,largeur=1.111,chute=.813)
         q=p+Y*3.274+X*s*3.942

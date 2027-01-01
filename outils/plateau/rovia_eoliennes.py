@@ -24,6 +24,9 @@ def volet(o,p,u,v,e,ton):
             pts=[pan(x,y) for x,y in [(i,j),(i+1,j),(i+1,j+1),(i,j+1)]]
             t=CHAMPAGNE if j in (0,5) else ton
             if (i+j*3)%11==0 and 1<=j<5: t=melange(ton,.912)
+            # Les deux bords convergent en une pointe à chaque extrémité.
+            if i==0: pts=pts[:3]
+            elif i+1==n: pts=pts[:2]+pts[3:]
             o.face([q for q,w in pts],t,ÉTOFFE,vent=[w for q,w in pts])
         a,_=pan(i,0)
         b,_=pan(i+1,0)

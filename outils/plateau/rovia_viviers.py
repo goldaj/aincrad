@@ -63,8 +63,6 @@ def charpente(o,c,q,u,h,k,ouvert):
             for j in (-1,1):
                 a=q+v*3.887*s+u*j*1.814
                 o.bloc(a+Y*1.565,(.205,3.155,.327),NOIX,BOIS,axes)
-            for x in (-3.546,-1.536,1.536,3.546):
-                o.bloc(q+u*x+Y*3.306,(.198,.271,8.456),PIN,BOIS,axes)
         for j in (-1,1):
             a=q+u*3.328*j+v*3.981*s
             jalousie(o,a+Y*1.678,u*s,couleur,1.274,1.449,True)
@@ -82,6 +80,8 @@ def charpente(o,c,q,u,h,k,ouvert):
         anneau(o,p+v*s*.163,u,Y,.678,.047,OR,LAITON,24)
         ecaille(o,p+v*s*.169,u*s,ECRU,.97,.416)
     if ouvert:
+        for x in (-3.546,-1.536,1.536,3.546):
+            o.bloc(q+u*x+Y*3.306,(.198,.271,8.456),PIN,BOIS,axes)
         # Deux linteaux apparents sous le plancher du grenier.
         for z in (-1.613,1.613):o.bloc(q+v*z+Y*3.209,(10.,.286,.249),NOIX,BOIS,axes)
         for s in (-1,1):

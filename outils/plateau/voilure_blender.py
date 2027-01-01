@@ -7,7 +7,7 @@ pièce entière et ne repartent pas à zéro à chaque lé.
 from fabrique_blender import *
 
 
-def toile_tendue(o,a,b,c,d,ton,lisere,creux,vent=.176,les=6,hauteur=10,ralingue=.022,motif=0):
+def toile_tendue(o,a,b,c,d,ton,lisere,creux,vent=.176,les=6,hauteur=10,ralingue=.022,motif=0,*,bord_haut=True):
     """a et b longent le bord haut, c et d le bas dans l'ordre inverse.
 
     creux est un vecteur, de sorte que la même coupe peut pendre contre
@@ -51,5 +51,6 @@ def toile_tendue(o,a,b,c,d,ton,lisere,creux,vent=.176,les=6,hauteur=10,ralingue=
             couleur=lisere if galon else melange(ton,1.+.059*sin(4.79*(i//3))-.018*(i%3==0))
             o.face(ligne,couleur,ÉTOFFE,uv=uv,vent=poids)
     if ralingue:
-        for p,q in ((a,b),(b,c),(c,d),(d,a)):
+        bords=((a,b),(b,c),(c,d),(d,a))
+        for p,q in (bords if bord_haut else bords[1:]):
             o.fut(p,q,ralingue,ralingue,CORDAGE,BOIS,6)

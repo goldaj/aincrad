@@ -1,4 +1,5 @@
 """Yofel · depuis les chaînes du ponton jusqu'aux verrières du logis nord."""
+from fabrique_blender import premier_montant
 from fabrique_blender import *
 from rovia_ogives import *
 from rovia_pilotis import passerelle,pieu,ACAJOU,CIRE,SABLE,TECK
@@ -116,6 +117,7 @@ def escalier(o,c,a,b,w,n,u=X,lisse=True,bas=True,haut=True):
         c.poutre(q+Y*.417,f+Y*.417,1.16,NACRE,PLEIN,.63)
         for j in range(5):
             p=q.lerp(f,j*.25)
+            if not premier_montant(o,p,'yofel',tuple(u)): continue
             o.bloc(p+Y*.591,(.869,1.338,.978),ALBATRE,GRÈS,axes)
             o.bloc(p+Y*1.316,(.943,.174,1.057),NACRE,GRÈS,axes)
             o.fut(p+Y*1.411,p+Y*1.62,.276,.163,NACRE,GRÈS,8)

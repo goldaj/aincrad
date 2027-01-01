@@ -32,7 +32,7 @@ def nacres(o,p,dx,r):
         a,b=j/11.,(j+1)/11.
         col=melange(ton,.841+.291*r.random())
         o.face([p,valve(a,.661),valve(b,.661)],col,GRÈS)
-        for t in (a,b):
+        for t in ((a,b) if j==10 else (a,)):
             o.poutre(p,valve(t,.684),dx*.023,IVOIRE[0],GRÈS)
         o.face([valve(a,.661),valve(a,1.),valve(b,1.),valve(b,.661)],col,GRÈS)
 

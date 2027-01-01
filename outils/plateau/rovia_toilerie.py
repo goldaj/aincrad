@@ -136,7 +136,7 @@ def puits(g,o,c,p,r):
         o.poutre(a+v*1.713,a+Y*.67,.215,NOIX,BOIS)
         b=p+Y*4.791
         t=p+v*s*1.826+Y*4.067
-        toile_tendue(o,b-u*2.437,b+u*2.437,t+u*2.437,t-u*2.437,CARMIN,SEL,-Y*.271,.094,8,7,.034,2)
+        toile_tendue(o,b-u*2.437,b+u*2.437,t+u*2.437,t-u*2.437,CARMIN,SEL,-Y*.271,.094,8,7,.034,2,bord_haut=s<0)
         o.bloc(t,(5.012,.188,.186),MELEZE,BOIS,axes)
         c.face([b-u*2.437,b+u*2.437,t+u*2.437,t-u*2.437],NOIX,PLEIN)
     o.bloc(p+Y*4.81,(5.149,.141,.182),NOIX,BOIS,axes)

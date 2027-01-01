@@ -125,6 +125,10 @@ class Desserte:
         # de part et d'autre d'une intersection.
         points0=points0[::-1]
         a=[self.position(x) for x in points0]
+        # Le passage au repère du monde en simple précision confond parfois
+        # deux coins des intersections les plus fines. Une arête ne pave rien.
+        if len({tuple(q) for q in a})<3:
+            return
         uv=[(x*.353,z*.352) for x,z in points0]
         o.face(a,ton,GRÈS,uv,vent=18.)
         c.face(a,ton,PLEIN)

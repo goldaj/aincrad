@@ -34,8 +34,10 @@ def rayon(o,p,v,u,e,k):
         t=p+u0*e*(.881+.192*sin(23.*a+.9*k))+Y*e*(.111+.431*(j%2))
         ton=melange(c,1.19) if j%2==0 else c
         t0=q.lerp(t,.352)-Y*.011
-        for s in (-1,1):
-            o.face([q,t0+d*s*e*.217,t,t0+Y*.018],ton,PETALE,vent=15.)
+        pli=t0+Y*.018
+        gauche,droite=t0-d*e*.217,t0+d*e*.217
+        for points in ([q,gauche,pli],[pli,gauche,t],[q,pli,droite],[pli,t,droite]):
+            o.face(points,ton,PETALE,vent=15.)
     o.boule(p+Y*e*.298,(e*.42,e*.551,e*.42),c,PETALE,8,6)
     for j in range(18):
         t=p+Y*e*(.1+.043*j)+radial(2.4*j)*e*(.192+.23*sin(pi*j/17.))

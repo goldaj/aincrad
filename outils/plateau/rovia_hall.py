@@ -389,11 +389,11 @@ def lustre(g,o,p,h,r,n):
     disque(o,q-Y*.146,Y,1.351*r,.251,LAPIS,GRÈS,24)
     disque(o,q-Y*.256,Y,1.115*r,.289,FER_DORE,LAITON,24)
     o.fut(p+Y*1.471,q,.086,.102,FER_NOIR,FER,10)
+    f=p+Y*4.116
+    disque(o,f,Y,.327,.313,FER_DORE,LAITON,9)
     for j in range(3):
         v=radial(j*tau/3)
-        f=p+Y*4.116
         o.fut(f,p+v*r,.041,.039,OR,LAITON,8)
-        disque(o,f,Y,.327,.313,FER_DORE,LAITON,9)
     for a,l in ((.0,r),(.318,.968*r),(1.344,.671*r)):
         anneau(o,p+Y*a,X,Z,l,.091,OR,LAITON,30)
     for j in range(n):

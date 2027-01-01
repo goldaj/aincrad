@@ -90,7 +90,7 @@ def couverture(o,p,u,w,d,h,k,r,saillie=.832):
                 teinte_pan=r.choice(COLS)
                 o.face(pan,teinte_pan,BOIS)
                 o.face([m-v*.17*bord for m in reversed(pan)],teinte_pan,BOIS)
-                if j%2==0:
+                if j%2==0 and (j>0 or s<0):
                     m=p+v*z+u*l*s*j/8.
                     o.poutre(m-Y*.095,toit(j/8.,z)-Y*.091,.136,NOIX,BOIS,.174)
             b=q+v*bord*.22

@@ -475,14 +475,14 @@ def porte(g,o,c,p):
             for k in range(6):
                 g.pose("treilles","Glycine%d"%((k+4)%5),b+Y*16.713+u*(k-2.5)*1.51+v*.723,
                        pi*j*.5,1.141,176)
-            q=a+Y*19.273
-            o.fut(q,q+Y*4.521,.084,.056,FONCE,BOIS,8)
-            for k in range(12):
-                def fanion(t):
-                    return q+Y*(4.312-t*.708)+X*(2.92*t)+Z*(.414*sin(6.281*t))
-                h0=fanion(k/12.)
-                h1=fanion((k+1)/12.)
-                o.face([h0,h1,h1-Y*(1.412-.108*k),h0-Y*(1.52-.108*k)],JADE,ÉTOFFE,vent=.047)
+        q=a+Y*19.273
+        o.fut(q,q+Y*4.521,.084,.056,FONCE,BOIS,8)
+        for k in range(12):
+            def fanion(t):
+                return q+Y*(4.312-t*.708)+X*(2.92*t)+Z*(.414*sin(6.281*t))
+            h0=fanion(k/12.)
+            h1=fanion((k+1)/12.)
+            o.face([h0,h1,h1-Y*(1.412-.108*k),h0-Y*(1.52-.108*k)],JADE,ÉTOFFE,vent=.047)
     o.bloc(p+Y*11.846,(18.082,3.719,6.12),MURS[2],CHAUX)
     for s in (-1,1):
         a=p+Z*3.108*s
