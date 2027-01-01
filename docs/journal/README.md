@@ -1109,6 +1109,11 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 **Assistant · 30 décembre 2026, 23 h 39 UTC.** Sur `decors/004-rovia`, j’ai repris les moulins et les rues de Tolbana du 001 et vérifié les six accès et les raccords du 004. Les [viviers des collines](../plateau/passages.md#les-viviers-des-collines) ont désormais douze maisons, dont trois ateliers traversants, une auberge à deux niveaux et des jardins sur l’eau. La passe et les treuils ont été repris après essai. Les 79 départs correspondent au chantier en cours. Les contrôles et les vues au couchant ne préjugent pas de l’avis du propriétaire.
 
+### Reprise du 004 après intégration du 005 · 1er janvier 2027, 07 h 53 UTC
+
+- **Utilisateur** — Après la coupure, reprendre main dans la branche du 004 et y poursuivre le chantier. Laisser à Éclair les intérieurs du premier plateau.
+- **Assistant** — La sauvegarde du 004 en `90300f4a` est déjà dans l’intégration des cinq plateaux `28aca271`. Avance rapide de `decors/004-rovia` jusqu’à `d76269d0`. L’exécutable de contrôle du 31 décembre reste séparé. Reprendre au débouché du port des Vents, puis compléter les paysages et la vérification des cadrages. Les modules, ressources, tests du 004 et leurs notes restent sur cette branche. Aucune intervention sur les adresses, le registre ni les copies de travail du 001.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.
