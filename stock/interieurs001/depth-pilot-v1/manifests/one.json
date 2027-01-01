@@ -1,0 +1,130 @@
+{
+  "archives": {
+    "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa": {
+      "bytes": 1191231,
+      "members": {
+        "docs/atelier/001/e15734.md": {
+          "bytes": 876,
+          "sha256": "0cb17b9ac7d46c96b85682d1dfcea03f119787904dcb7f2255644a7d874ca38c"
+        },
+        "jeu/art/interieurs_001/e15734.glb": {
+          "bytes": 4424200,
+          "sha256": "8e91e4ce6e1ee430efc44f2954b9d36dea1f432fe794c78c5a0e445e3bb1c8fc"
+        },
+        "jeu/monde/interieurs_001_additions/e15734.json": {
+          "bytes": 12574,
+          "sha256": "ca17601c7e38fcedc86dd769c32bc3a0bc1c314bbc99ec1259bcc00f6d6cee93"
+        },
+        "outils/plateau/interieur_e15734.py": {
+          "bytes": 18536,
+          "sha256": "05d16d20f961c5a5a24520abf88f654ce12a99b69e9e256da918a313370553e0"
+        },
+        "sources/plateau/E15734.blend": {
+          "bytes": 673772,
+          "sha256": "cc4b0ee19583ef8713068fe23d15d9f62b03d4e2f8528e65f7eac653afd9a5c0"
+        }
+      }
+    }
+  },
+  "owner": "maison-residentielle",
+  "records": {
+    "e15734": {
+      "docs/atelier/001/e15734.md": {
+        "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+        "bytes": 876,
+        "member": "docs/atelier/001/e15734.md",
+        "sha256": "0cb17b9ac7d46c96b85682d1dfcea03f119787904dcb7f2255644a7d874ca38c"
+      },
+      "jeu/art/interieurs_001/e15734.glb": {
+        "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+        "bytes": 4424200,
+        "member": "jeu/art/interieurs_001/e15734.glb",
+        "sha256": "8e91e4ce6e1ee430efc44f2954b9d36dea1f432fe794c78c5a0e445e3bb1c8fc"
+      },
+      "jeu/monde/interieurs_001_additions/e15734.json": {
+        "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+        "bytes": 12574,
+        "member": "jeu/monde/interieurs_001_additions/e15734.json",
+        "sha256": "ca17601c7e38fcedc86dd769c32bc3a0bc1c314bbc99ec1259bcc00f6d6cee93"
+      },
+      "outils/plateau/interieur_e15734.py": {
+        "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+        "bytes": 18536,
+        "member": "outils/plateau/interieur_e15734.py",
+        "sha256": "05d16d20f961c5a5a24520abf88f654ce12a99b69e9e256da918a313370553e0"
+      },
+      "sources/plateau/E15734.blend": {
+        "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+        "bytes": 673772,
+        "member": "sources/plateau/E15734.blend",
+        "sha256": "cc4b0ee19583ef8713068fe23d15d9f62b03d4e2f8528e65f7eac653afd9a5c0"
+      }
+    }
+  },
+  "reservation_pin": "79b44f3e8e5f9478c0c10fdd5a4c4f810a543371",
+  "reservation_sha256": "c97100d028742d301977566953faa64554c764925aa75c516d460e0614410a18",
+  "schema": "aincrad.authored-stock/2",
+  "shared_sources": {
+    "outils/plateau/ateliers_004.py": "824392c3bb20de04eb5df2985c386be5d950e317920ec5b7b1b0f392a7e22f69",
+    "outils/plateau/bati_bannes.py": "73eabaee5213cccd66c9fa938ff4e90bd818799da8f428e66be1ce1386985440",
+    "outils/plateau/bati_bourgs.py": "f03b6c717404c750b163d513e3c475a6e5cb646a44f07ac425eb2f5bdcbd2d4c",
+    "outils/plateau/bati_charroi.py": "cfcfeb8286dded2f12db853565c63b2078f20b553f5acd68c40fbfe48f7cb8e8",
+    "outils/plateau/bati_ciselure.py": "7e663d6a1d0fdc23cd901edbd935ffb775aef5eb96f0ee0402a98b859c005681",
+    "outils/plateau/bati_comptoirs.py": "f21d983a8cb2712e38653ea6b14a28def041568fe5352e6b3d1f452381f148c9",
+    "outils/plateau/bati_cours.py": "9f26f29fbef3bc866e551e6b925a5b3dfa46a9680706d2e7f8b06768707aeb6c",
+    "outils/plateau/bati_etalages.py": "cc2cdc46f9aa654dd8cdef0701da5f0b1f30cb433998e57bf4518e4711f0beed",
+    "outils/plateau/bati_formes.py": "5cff687d04d675545c6c6085af1cc6ee97527125a5dac9074de716118f7aa986",
+    "outils/plateau/bati_halle.py": "1d20b3a8958474155320c7a5d2a4f60dbc369dca5c99928455d25530302ada96",
+    "outils/plateau/bati_jardinieres.py": "b190f25f5458dad52a558ac74d24bfaa159e1399f70810a61fd824455023c958",
+    "outils/plateau/bati_maisons.py": "3cf44e82893caea5c2fe19b8c8f4752fcdfa9cd6174175ebef92b1d7d18a3d25",
+    "outils/plateau/bati_medai.py": "63cb4b1b74c4525d64048c1a8c4ada686d7475aa7f7c7b4246ccf2d510bed463",
+    "outils/plateau/bati_mobilier.py": "d4be868c8b163cd1c69a750043d87e63763e3e69b6314b3dc3f6bfe4593a2e09",
+    "outils/plateau/bati_passages.py": "a61bbdda3ae05f80ff84d2f87ce2d1f240e8d8e19857669ae900b8013acc9616",
+    "outils/plateau/bati_plan.py": "83202c3b5514e01b62d773984a82161b4cf14d5219815b0a9b6457f830414ac6",
+    "outils/plateau/bati_primeurs.py": "e0e75b36e4514d0aadb42b1b2d4c4b73a26aef854410833c85bf6f123f80024d",
+    "outils/plateau/bati_relief.py": "b8813e301564a2b93f11a9c1b1a7b348b14dde6a8956eb1e0d8e06fc01fe248b",
+    "outils/plateau/bati_rezeru.py": "bb7eed92b72175d4aad02ae775736744f706f13930539bd4dfcff45c2c904aea",
+    "outils/plateau/bati_rivages.py": "09930496e7b5fd2604f3baad8fc5ea0893911ed19271f1cdb15da896f62a70af",
+    "outils/plateau/bati_rues.py": "cf603effa570706aeed46656af380722d96774051b8fa77a955d07562964b133",
+    "outils/plateau/bati_terrasse.py": "b36e326300d36b3a94d0ac17deeb36a99934e49ea0d4dbbe9e1d41cab7a6fff3",
+    "outils/plateau/bati_toits.py": "5b5eb378ff527409d218e0a158ffed37a2412bd0c0c8f9dde2dfa96aabf341c9",
+    "outils/plateau/bati_venelle.py": "bbe25b199502ae76972ccbc7055cc0954910159dc8198e1cbbc65767bd5cd9d9",
+    "outils/plateau/bati_ville.py": "ab9c028544a199bbcf82c98ceb15c27a749c410ee8b1526df72c9e52362bce8d",
+    "outils/plateau/ceramiques.py": "1db9e7d7d82b33c2705ded9098c91856dfee52917943e2209fe263ac312dcb78",
+    "outils/plateau/charpente_logis.py": "7456bafb25b747959f7c3946f2fd26e676add3ac8c174eb9162f92f1876ed4b1",
+    "outils/plateau/chemins.py": "255ae54ae47074e48e8cc6663a45cbd9cfbb84ae40f1f591d72429e86ddd88a1",
+    "outils/plateau/contact_logis.py": "ab46c9e3d8fa54b3e6643720a8881db0da3513195be20c5a848b3d4e102ad982",
+    "outils/plateau/coteaux_ouest.py": "c2798d3599b8f910e7668569ff46748912b00f0f0492322232aa916c47d9e5d0",
+    "outils/plateau/coulisses_plan.py": "cb52d59310c57378a7da1ece439604adc443df19dd87a6450308116fa4e7c774",
+    "outils/plateau/cour_est.py": "76e4bc6e13893e65c56f0e2c4438bdd96ab9c215e8163efce3e59cd802b6b4bd",
+    "outils/plateau/dalhari.py": "b16bb3767dce311f8eb5d0c6047d3e83583a0113a6d9f7eaad501f8d54fb6039",
+    "outils/plateau/eaux.py": "78883cd53cad6043c74f2b6fa3e22f4ade567b0ba1f222d2b7eb99ae102f48b8",
+    "outils/plateau/eglise_plan.py": "6d08d1679c3f28ef5a981091ed4e0de68908ba1178a77574aedb60b9e3099be8",
+    "outils/plateau/enseignes.py": "aed7dcd7bd1176e6534850c1decec8e7f18a5251216ada282c4a2d67a12437fa",
+    "outils/plateau/ensembles_blender.py": "dfab373227b7ddac150ba8e2091d9d995b8e76e05c261c42c6a3e9be4049650a",
+    "outils/plateau/eperon.py": "7edc6c3322db80122851ead8e3cefe6182ca6f1b71c5fe94b2072d8ef3685059",
+    "outils/plateau/escales.py": "e2cd13e49f69eca3e58bba1adc6e54a1d2bf201e84004a97807ccceab9b9ba74",
+    "outils/plateau/fournil.py": "5d25dffe670d3b01830a0996bc571361c9e7202e779968e289a2a7ddb040bef2",
+    "outils/plateau/front_sud.py": "0950fd7d9d65338f03942a3620866728e59b5334b956110a84680c88064c060e",
+    "outils/plateau/gazon_tilleul.py": "23e8ce46e04016bab0ec65c93aecd4a80202cbd8f1e6f8420c35f4a19ee1c724",
+    "outils/plateau/halle_plan.py": "65aa8eeb83586d3b8200a364a5201a447482d3f9f92c45dc03d1d6e480e7bdef",
+    "outils/plateau/inscriptions_palais.py": "5e84ca317fe11cf4c151fa6a345fd3cfa58f6d5ae0b234220acca60c83939473",
+    "outils/plateau/interieurs_001_batch_tronc.py": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded",
+    "outils/plateau/interieurs_001_batch_tronc_v2.py": "783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90",
+    "outils/plateau/interieurs_001_blender.py": "266b78c868c454766940e62ee9bc33c62138e3080d0c6e510c4129c9eda85300",
+    "outils/plateau/mobilier_interieur.py": "c36dbde6c8e847142e8e1c389c2682abe6ad51f0a0bf842a1361c018b3695d0d",
+    "outils/plateau/ouvrages.py": "266100ddda627f71649e6e1be2af0831586738c326c89e2eadaa77d5d39a77c8",
+    "outils/plateau/parcs.py": "cfda73e090f2c612a3c01532a27c75b2a4425aeaa3a7185b6175a87f4f6c6616",
+    "outils/plateau/parvis.py": "ee227209318e455c8b74df76fc19f9fd04c468402c159b206a3e9f94c341b898",
+    "outils/plateau/placette.py": "c5288279667df71432ee626649056b9df73cb4c530daf2b685cc723b986358f8",
+    "outils/plateau/profils.py": "ef543d33df464189f9236176cf7c5f0a019e3edb1accdb20a04923f2aeeeee11",
+    "outils/plateau/soieries.py": "f3b8738d1dd2312660a679e3206b12eb769e100700dbd24b63449908774310f5",
+    "outils/plateau/surfaces.py": "76459d3da5aab2129f7e90c03ee337c433065819c89b59383b15d09e94182530",
+    "outils/plateau/terrain.py": "98245a3f7dc0171ca90101dbd7c3c57ce21d04efbe2257193f780a3e27a4400d",
+    "outils/plateau/tremies.py": "9bf510426210c18b962c74faaf9a39a0251e9d009021658ed8f7480c9e22ad96",
+    "outils/plateau/venelles_plan.py": "c777fd16bb6074f07e300d91039170fdb54c80a0be3335e6df92bc75284bf0f0",
+    "outils/plateau/vestiges.py": "6889cfb19d063fdff44671bc57557081b1e764a7235c60f8c6bae71d8f769bcb",
+    "outils/plateau/voirie.py": "b4c21e87ebb6bfceb73b344d3ae63fb0e3aee46a47f33b22bcee4dc58229d4df"
+  },
+  "toolkit_pin": "817e076633d78a16231f258a8daaad2108c82e45"
+}

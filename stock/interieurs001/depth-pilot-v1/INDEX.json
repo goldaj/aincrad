@@ -1,0 +1,33 @@
+{
+  "addresses": [
+    "e15734"
+  ],
+  "art_qa": false,
+  "bounded_independent_actual_physical": {
+    "depth-e15734-independent-actual-physical.json": "628aa8b378454c989c8fcb1219e397937a90dc8362425826c1b72082dba2061e",
+    "depth-e15734-route-stools-proof.json": "1030a56542a3281a6c0f24a0032659ec324a511cb2aecccc6f21533a3d0f0899",
+    "depth-e15734-targeted-actual.json": "50876ff2dd47ab0ee738e34fff6ec3d1d674849e6521edbd34f0b2bf99222fa0"
+  },
+  "compact_files": 3,
+  "dependencies_sha256": "5f6e747250352f769ca0e3a15aa5e76d05a175f03ed5b3485a892f23fd3708af",
+  "inherited_facade_flags_retained": true,
+  "manifests": {
+    "one": {
+      "historical_registry_raw_sha256": "c97100d028742d301977566953faa64554c764925aa75c516d460e0614410a18",
+      "historical_reservation_pin": "79b44f3e8e5f9478c0c10fdd5a4c4f810a543371",
+      "keys": [
+        "e15734"
+      ],
+      "manifest_sha256": "372f367f3282b6aedb57c30f094645cf7f53de86f3b87e37ecd8d19a200219cf",
+      "receipt_sha256": "5351ab8d8878a99961cb9b7d266bb98d659b8c71efddd0e579ca469497303c66"
+    }
+  },
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 5,
+  "schema": "aincrad.depth-pilot-stock-index/1",
+  "scope": "Separate depth-only two-storey residential singleton trial; not mass wave; no broad selector release",
+  "source_main_pin": "d76269d05450451d15890b246640a04854e9367a",
+  "source_only": true
+}

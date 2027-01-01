@@ -1,0 +1,50 @@
+{
+  "addresses": [
+    "e15017",
+    "e15170",
+    "e15258",
+    "e16118",
+    "e16765",
+    "e16975",
+    "e17508",
+    "e18676"
+  ],
+  "art_qa": false,
+  "bounded_independent_actual_physical": {
+    "depth-bridge-first3-independent-actual-physical.json": "d13022d7f49d11de5a258f511c2bf29e5c4ef9df886a2b58bbaedda055a0a6c7",
+    "depth-bridge-first3-route-stools-proof.json": "bf0d3cbe95383fdd1235168491f6efeb1f659656897031a34acb98e4c8815981",
+    "depth-bridge-first3-targeted-actual.json": "d9cc50ce8d9097b568166b628785dad3449d148f44a393cfea459f63cbc9e760",
+    "depth-bridge-next5-independent-actual-physical.json": "76391d39af3411ce6c4e326064e8745d32c5e2411520f360694510fb55f14812",
+    "depth-bridge-next5-route-stools-proof.json": "6d8ccba37c0697c85bade5c3a1930af21328b35c599e8f32a0409dc7268ab854",
+    "depth-bridge-next5-targeted-actual.json": "c11e72c7853c21e6fcf01aed2a4adfef5897d80f2bdeb7519220be25d0f50c22"
+  },
+  "compact_files": 24,
+  "dependencies_sha256": "9460936701bc2eb3d0065136b03495ac3d2d063d3084b284ffd9f18162acce17",
+  "inherited_facade_flags_retained": true,
+  "manifests": {
+    "eight": {
+      "historical_registry_raw_sha256": "00580b7471877ddcfff4029492c6aa0624a4509a21170319b68a9ffee1c5f36e",
+      "historical_reservation_pin": "2e979be4fbcf183e25ae2eb250aec361edbeb6c5",
+      "keys": [
+        "e15017",
+        "e15170",
+        "e15258",
+        "e16118",
+        "e16765",
+        "e16975",
+        "e17508",
+        "e18676"
+      ],
+      "manifest_sha256": "a95163825225f781b1dad208badaef98a0f33bb9f540ea2c91959fcebf091efe",
+      "receipt_sha256": "ec9aaf66ba7c3ed10306a470f20bb1db1555e93b0d2b042dee4af0fe77dc5d22"
+    }
+  },
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 40,
+  "schema": "aincrad.depth-bridge8-pilot-stock-index/1",
+  "scope": "Separate depth-only two-storey residential bridge diagnostic eight trial; not mass wave; no broad selector release",
+  "source_main_pin": "d76269d05450451d15890b246640a04854e9367a",
+  "source_only": true
+}

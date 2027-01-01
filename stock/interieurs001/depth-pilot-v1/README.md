@@ -1,0 +1,3 @@
+# Depth-only pilot stock (not game content)
+
+One separately reserved two-storey depth-only residential authored interior, under the maison-residentielle owner and delegated technical execution, source/plan/fiche only. Standard stock /2 verified raw archives retained independently. The dependency index pins full exact common inputs in main and toolkit. Native and artistic review pending; inherited facade flags retained; no candidate registration, release or gameplay publication follows from this archive. Keep broad-wave, compact-pilot and architecture high-ground-pilot counts separate. Actual bounded physical proof retains 49 inherited facade advisories, 372 common facade internal substantive pairs and 2 unsimulated height transitions; no global or native claim.

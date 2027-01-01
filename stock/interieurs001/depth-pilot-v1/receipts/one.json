@@ -1,0 +1,56 @@
+{
+  "art_qa": false,
+  "candidate_registered": false,
+  "complete_archives": [
+    "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa"
+  ],
+  "keys": [
+    "e15734"
+  ],
+  "manifest_sha256": "372f367f3282b6aedb57c30f094645cf7f53de86f3b87e37ecd8d19a200219cf",
+  "members": [
+    {
+      "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+      "artifact": "docs/atelier/001/e15734.md",
+      "bytes": 876,
+      "member": "docs/atelier/001/e15734.md",
+      "sha256": "0cb17b9ac7d46c96b85682d1dfcea03f119787904dcb7f2255644a7d874ca38c"
+    },
+    {
+      "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+      "artifact": "jeu/art/interieurs_001/e15734.glb",
+      "bytes": 4424200,
+      "member": "jeu/art/interieurs_001/e15734.glb",
+      "sha256": "8e91e4ce6e1ee430efc44f2954b9d36dea1f432fe794c78c5a0e445e3bb1c8fc"
+    },
+    {
+      "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+      "artifact": "jeu/monde/interieurs_001_additions/e15734.json",
+      "bytes": 12574,
+      "member": "jeu/monde/interieurs_001_additions/e15734.json",
+      "sha256": "ca17601c7e38fcedc86dd769c32bc3a0bc1c314bbc99ec1259bcc00f6d6cee93"
+    },
+    {
+      "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+      "artifact": "outils/plateau/interieur_e15734.py",
+      "bytes": 18536,
+      "member": "outils/plateau/interieur_e15734.py",
+      "sha256": "05d16d20f961c5a5a24520abf88f654ce12a99b69e9e256da918a313370553e0"
+    },
+    {
+      "archive_sha256": "2bfb2a3980ce5d86a3e91275c51de922ffe80e375771c0cc3052ee85c3a6c1fa",
+      "artifact": "sources/plateau/E15734.blend",
+      "bytes": 673772,
+      "member": "sources/plateau/E15734.blend",
+      "sha256": "cc4b0ee19583ef8713068fe23d15d9f62b03d4e2f8528e65f7eac653afd9a5c0"
+    }
+  ],
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "reservation_pin": "79b44f3e8e5f9478c0c10fdd5a4c4f810a543371",
+  "reservation_sha256": "c97100d028742d301977566953faa64554c764925aa75c516d460e0614410a18",
+  "schema": "aincrad.authored-stock-archive-check/2",
+  "scope": "all files in required ZIP archives; selected exact five address paths; pinned historical reservation only",
+  "selected_artifacts": 5
+}
