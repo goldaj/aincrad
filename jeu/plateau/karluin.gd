@@ -167,6 +167,7 @@ func construire(p:Node) -> void:
 	capture=DisplayServer.get_name()!="headless"
 	enduit=p.monde.enduit.duplicate(false)
 	enduit.set_shader_parameter("ancrage_sur_001",false)
+	enduit.set_shader_parameter("feuillage_des_ruines",true)
 	for mat:ShaderMaterial in [terre,enduit,plafond,eau,quartz,stratus,vapeur,granit]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	if capture:

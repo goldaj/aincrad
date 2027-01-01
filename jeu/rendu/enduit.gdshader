@@ -11,6 +11,7 @@ uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float vent = 1.0;
 uniform float plein_detail = 0.;
 uniform bool patine_des_canaux=false;
+uniform bool feuillage_des_ruines=false;
 // Le sol du 001 ne donne les altitudes que pour sa propre végétation.
 // Les autres plateaux placent feuilles et racines dans le repère du décor.
 uniform bool ancrage_sur_001=true;
@@ -626,6 +627,12 @@ void fragment() {
 		RIM_TINT=.913;
 	}
 	float pied = mix(0.635,1.0,smoothstep(2.05,2.638,monde.y+.212*(n-.5)));
+	// Le lierre à deux faces reçoit le jour à travers la feuille mince.
+	// Ne pas toucher aux racines, aux pétales ni aux jardinières (code 15).
+	if (feuillage_des_ruines && touche==46. && abs(UV2.y-14.)<.1) {
+		BACKLIGHT=base*vec3(.39,.54,.32);
+		EMISSION+=base*vec3(.135,.182,.098)*(1.-.75*soir);
+	}
 	if (patine_des_canaux && (touche==46. || touche==47.)) {
 		BACKLIGHT=base*vec3(.32,.43,.294);
 		EMISSION+=base*vec3(.094,.133,.079)*(1.-.613*soir);
