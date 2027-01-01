@@ -1096,6 +1096,14 @@ La porte basse lance une ascension de 526 marches, soit 371,28 m en suivant le r
 
 Le [visuel promotionnel du studio A-1, Scherzo, 2022](https://a1p.jp/wp/wp-content/uploads/2022/04/sap5.png) est une indication de contraste et de densité des traits relevée dans la fiche d’étage. L’image isolée n’a pas pu être revue directement pendant cette reprise. Les veines, reflets mobiles, constellations et gravures sont des inventions de l’atelier. La teinte des lumières, les changements d’altitude et la taille des passages restent réglables dans les sources. Aucune image du film n’est embarquée.
 
+### La place des lampions et le guet
+
+À Karluin, le repère **602** fait face à une suspension de laiton. Les quatre arcs du dais laissent voir les rues dans le prolongement de la rose du sol. Des fanions restent tendus entre les maisons. Le prologue et la première section de [*Canon* I en japonais](https://ebookstore.sony.jp/title/10237007/id/LT000094199000756487/) distinguent la grande rue après la fête et les ruines remployées en ville. Ici, les bâtiments et les étals sont vides.
+
+À l’est, la traverse du **marché des toiles** donne accès aux échoppes des teinturiers et aux tables des relieurs. Les pots d’agrumes précèdent le départ d’un escalier contre le mur de guet. Les cinq volées font le tour de la maçonnerie. Au terme des 174 marches, le petit toit s’ouvre sur les corbeilles de fruits et le panorama des anciennes rues. Le plan du palier se lit à la première échelle de la mini-carte.
+
+La [vue des marches de Scherzo, affiche Aniplex du 2 juillet 2022](https://www.aniplex.co.jp/lineup/sao-p2/news/detail/SYS/CONTENTS/675afcdb-cc05-44a3-ac48-5f4783ecb29e/w709) montre des baies hautes, du lierre, des créneaux et des toiles devant la ville éclairée. L’emplacement, le nombre de marches, la loge à +29,754 m et les deux perspectives proposées en 666 et 667 sont des inventions. Voir la [comparaison au couchant](essais.md#005--les-deux-côtés-du-marché-et-les-marches-du-guet).
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.

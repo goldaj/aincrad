@@ -36,6 +36,8 @@ SCENES_005 = {
     "fut": "TourDuNordEst005",
     "rempart": "CheminDeRonde005",
     "dedale": "GrandeEnceinte005",
+    "marche": "HalleDesToiles005",
+    "guet": "GuetDesOranges005",
 }
 
 

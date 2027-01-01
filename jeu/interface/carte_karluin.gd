@@ -5,7 +5,7 @@ const Plan=preload("res://interface/carte_etage.gd")
 const Logis=preload("res://interface/plan_logis.gd")
 const GROUPES={
 	"Pavillon":[0,27,28,29],
-	"Karluin":[1,2,4,5,7],
+	"Karluin":[1,2,65,66,4,5,7],
 	"Auberge":[59,60,61,62,64,3,63],
 	"Logis":[42,43,44,6],
 	"Galeries":[30,31,32,33,34],
@@ -26,7 +26,7 @@ const NOMS={
 }
 const NOTES={
 	0:"Au sud, le grand battant sculpté ramène à la tour du 004. Les lumières de Karluin apparaissent entre les colonnes brisées du pavillon.",
-	1:"La grande rue traverse les anciennes travées. À l’ouest, les lanternes d’une ruelle annoncent la terrasse de l’auberge.",
+	1:"La grande rue passe sous le dais. À l’est, le guet et les toiles du marché. À l’ouest, la ruelle de l’auberge.",
 	3:"À l’ouest de Karluin, la salle du Blink & Brink ouvre sur la terrasse entre deux piles incurvées. Au couchant, les étoiles apparaissent au-dessus de la mer de nuages.",
 	5:"Sous la grande ruine, descends entre les deux statues. Les galeries de la ville se prolongent en direction du puits de remontée.",
 	8:"Les marches débouchent hors du bourg. Le puits de la mine se trouve plus bas, au fond de la cuvette.",

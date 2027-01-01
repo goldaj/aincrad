@@ -51,7 +51,31 @@ def eprouver(cle,azimut,boites,origine=(0.,0.,0.),repetes=False):
     if erreurs: raise ValueError(erreurs)
 
 
+def centre():
+    from gabarit_trajet import Degagement
+    from karluin_degres import marche,itineraire
+    jeu=RACINE/"jeu"
+    dossier=jeu/"art/karluin"
+    plan=json.loads((jeu/"monde/karluin.json").read_text(encoding="utf-8"))
+    registre=json.loads((jeu/"monde/quartiers_karluin.json").read_text(encoding="utf-8"))
+    trajets={"guet":itineraire()}
+    def rue(k,pts):
+        trajets[k]=[(x,19.,z) for x,z in pts]
+    marche(plan,lambda k,h,p:rue(k,p) if k!="gradins" else None)
+    for k,ligne in plan["detours"].items():
+        if k.startswith(("toile","cuir","arcade","retour")): rue(k,ligne)
+    for i in [13,15,16,17,18,20,22,24]:
+        rue(f"rue{i}",plan["annexes"][i])
+    rue("chateau",plan["voies"][5][:19])
+    test=Degagement(trajets)
+    test.lire(dossier,["fanions","dais","portiques_toiles","guet"])
+    test.lire(dossier,["arcades","parements","tissus","franges","etalages","boutiques",
+                       "bordures","vernisseurs","futaie","citrons","clairevoie","plantations","massifs"],registre)
+    test.verifier("Place et marché")
+
+
 def verifier():
+    centre()
     eprouver("filons",ANGLE,[
         ("Allée de l'atelier",(-7.93,.032,117.38),(8.982,1.863,120.938)),
         ("Vue entre les piliers",(-1.819,.941,111.97),(1.964,2.657,117.891)),

@@ -282,6 +282,27 @@ Le premier essai reproduit le conflit, le réexport légitime, la réutilisation
 
 Les anciennes recettes ne sont pas toutes réexportées pour enrichir le registre. Leurs lots de terrain restent connus. Leurs modèles déjà présents sur disque sont réservés face à une nouvelle recette. L’attribution individuelle des anciens modèles progresse au fil des réexports.
 
+### 005 · Les deux côtés du marché et les marches du guet
+
+**Fabrication.** La [V1 du 005](../cartes/005-v1/README.md) fixe les rues. Le témoin japonais [L001](../cartes/005-v1/donnees/lectures.csv#L2) situe la grande rue désertée après la fête. La répartition des ateliers, la structure du dais, le motif des fruits et les cinq volées appartiennent à cette proposition. Le [travail par groupes](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) a servi à distribuer les façades, pots, comptoirs et textiles existants dans les cellules du marché. Les [lumières de proximité](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) restent limitées aux abords. La [construction des faces](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html) et la [lecture des coordonnées secondaires](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) guident les coutures et les pans de toile. Les [formes de contact](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) suivent le nu des pierres et la pente des marches.
+
+```powershell
+python -B outils/plateau/karluin_lieux.py
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . marche guet
+python -B outils/plateau/controle_quartiers_005.py
+python -B outils/plateau/karluin_gabarits.py
+python -B outils/plateau/karluin_emprises.py --verifier
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --import
+python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu --delai 1200 -- --karluin --trajets --voies=gradins,etals,fruits,cuirs,teintures,loges
+```
+
+**Contrôles du 1ᵉʳ janvier 2027.** Les deux nouvelles recettes portent le relevé à 37 sources, 115 banques et 32 313 placements. Réutiliser les modèles du mobilier et des toiles évite de les exporter à chaque modification des allées. Le contrôle par triangles a repéré le pied d’une colonne dans la première approche du guet. Une fois le virage déplacé, les 82 tronçons sont libres sur 4 556 792 triangles. Cinq coupes de palier extraites des contacts portent le total local à treize. La rue garde son plan de surface.
+
+- La commande courte couvre douze traversées et 21 contrôles réussis. En ajoutant les rues contiguës, la route du château et les boutiques du centre, 102 contrôles réussis sur 66 trajets, soit 18 636 m cumulés. Aucun choc, perte d’appui ou rattrapage. Le plus grand pas vertical est inférieur à 4 cm.
+- `--karluin --vues=602,603,666,667 --carte --revers` couvre les quatre départs, la carte, les coupes, les trois échelles et la reprise de halte. Les 51 contrôles passent après ajout des cinq paliers. Le contrôle par triangles, les 21 contrôles à pied proches et les 51 contrôles de carte ont été rejoués après la retouche du guet.
+
+**Revue du guet.** La [composition promotionnelle d’Aniplex, 2 juillet 2022](https://www.aniplex.co.jp/lineup/sao-p2/news/detail/SYS/CONTENTS/675afcdb-cc05-44a3-ac48-5f4783ecb29e/w709) est en hauteur et de nuit. Au 666, l’escalier borde le mur aux fenêtres verticales, les feuilles retombent sur les pierres, les agrumes sont visibles au premier plan et les baies du quartier éclairent la vue plongeante. L’axe de la ville, le dais à coupoles, les lanternes et le dessin des toiles sont originaux. Les créneaux au-dessus de la loge se lisent de plus loin. La capture du couchant est plus chaude et plus claire que l’affiche. Aucun personnage ni feu d’artifice permanent. L’adresse de l’escalier reste une hypothèse. La première vue du 667 butait sur le mur du guet. Le déplacement du 667 entre l’oranger et l’auvent donne sur les fruits, avec les piles de la terrasse de l’auberge à l’ouest. Des agrumes du dernier parapet semblaient sans attache. Une branche palissée, des montants et des queues de fruits suivent maintenant les assises. Les deux repères corrigés, face, côtés et revers au couchant, passent 17 contrôles. Les douze visées de jour à l’intérieur des halles, sous les tentes et sur les ruelles en passent 40. Les feuillages à contre-jour et la répétition des toits en fond de ville demandent encore une passe avec les îlots voisins.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

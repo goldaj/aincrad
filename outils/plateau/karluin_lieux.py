@@ -10,11 +10,12 @@ from karluin_tunnel import bifurcations, relier
 from karluin_fosse import fosse, vue, PALIER, GALERIE, QUAI
 from karluin_cable import acces
 from karluin_enclos import renseigner
+from karluin_degres import marche as marche_des_toiles
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
     "seuil": (-181.37,58.,4511.3,640.,3730.,-.039),
-    "karluin": (640.,19.,3750.,640.,3730.,.131),
+    "karluin": (640.,19.,3750.,640.,3730.,.231),
     "auvents": (752.,19.,3739.,781.,3740.,.098),
     "blink": (321.69,38.89,3800.,300.,3800.,-.083),
     "parvis": (380.,19.,3552.,356.,3539.,.044),
@@ -118,6 +119,10 @@ AUTRES = [
      "Le soleil baisse à gauche des deux piles. Plus loin le ciel se teinte d’indigo et les étoiles apparaissent au-dessus des nuages."),
     ("lunette","La longue-vue",(324.279,43.731,3796.578,322.613,3794.843,-.083),
      "Une lunette sur trépied et des anneaux de laiton occupent un coin de la chambre. Les trois baies ouvrent sur le ciel du soir."),
+    ("gradins","Les marches du guet",(677.977,48.754,3741.202,650.,3741.202,-.463),
+     "La dernière volée longe le toit du marché. Au-dessus du muret, les lanternes dessinent le tour de la place."),
+    ("oranges","La terrasse aux oranges",(675.751,48.754,3748.166,671.041,3753.62,-.109),
+     "Les corbeilles de fruits jouxtent le banc de guet. Par temps clair, la vue porte jusqu’aux grandes colonnes de l’auberge."),
 ]
 
 
@@ -152,6 +157,7 @@ def parcours(d):
                             (190,4131.24),(190,4118)])
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
     bifurcations(d,ajouter)
+    marche_des_toiles(d,ajouter)
     fosse(d,ajouter)
     acces(d,ajouter)
     ajouter("auberge",39.842,[(351.,3800.),(348.,3800.),(345.,3800.),(339.45,3800.),(331.,3800.),
