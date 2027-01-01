@@ -18,6 +18,16 @@ func _cadres(id:int,r:RefCounted) -> void:
 		await _attendre(18)
 
 func _vol_vertical(id:int,attendu:Vector3) -> void:
+	if id==711:
+		# La verticale du salon traverse quatre étages et vient au belvédère.
+		var terrasse:Vector3=passages.appui(joueur.position+Vector3.UP*18.)
+		print(ident," · toit de l’auberge ",terrasse)
+		_ok(terrasse.is_finite() and absf(terrasse.y-attendu.y-16.48)<.15,"belvedere")
+		await _poser_vol(attendu,2.4,"sous_balcons")
+		await _poser_vol(terrasse,18.,"vol_terrasse")
+		jeu._repere(id)
+		await _attendre(18)
+		return
 	if id!=ST.SEUIL:
 		await super._vol_vertical(id,attendu)
 		return
@@ -44,7 +54,7 @@ func _altitude_sonde(nom:String) -> float:
 	return 26. if nom.begins_with("rue_") else 125.
 
 func _repere_initial(nom:String) -> int:
-	return ST.SEUIL if nom=="lisiere" else -1
+	return ST.SEUIL if nom in ["lisiere","0"] else -1
 
 func _trajets() -> Dictionary:
 	var d:Dictionary=passages.plan

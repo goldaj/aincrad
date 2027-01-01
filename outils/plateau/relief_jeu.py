@@ -25,8 +25,13 @@ class Relief:
         r._repere()
         return r
 
-    def sondes_trajets(self, marge=1.15):
-        """Commencer la marche au-dessus de la chaussée, sous les surplombs."""
+    def sondes_trajets(self, marge=1.15, *, tabliers=None):
+        """Commencer la marche au-dessus de la chaussée, sous les surplombs.
+
+        Les ponts et quais peuvent se superposer au lit du cours d'eau.
+        tabliers associe leurs départs à l'altitude de la surface praticable.
+        """
+        tabliers = {} if tabliers is None else tabliers
         if marge <= 0:
             raise ValueError("Sonde sous le sol")
         d = {}
@@ -35,7 +40,11 @@ class Relief:
                 if not voie:
                     continue
                 x, z = voie[0]
-                d[prefixe+str(i)] = round(self.hauteur(x, z)+marge, 3)
+                nom = prefixe+str(i)
+                sol = self.hauteur(x, z)
+                d[nom] = round(max(sol, tabliers.get(nom, sol))+marge, 3)
+        if set(tabliers).difference(d):
+            raise ValueError("Départ d’ouvrage absent du plan")
         return d
 
     def _repere(self):

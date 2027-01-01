@@ -17,6 +17,10 @@ from rovia_normales import lisser
 from nappes_plan import emprise
 from relief_jeu import Relief
 
+# Départs des quatre traversées, rues longitudinales et venelles raccordées
+# aux deux quais. Même cote que les surfaces de stachion_quais.py.
+QUAIS = {f"rue_{i}": 2.227 for i in (28,29,30,31,32,38,39,40,41,42,43,50,52,53,54,55)}
+
 RACINE = Path(__file__).resolve().parents[2]
 RAYON, PAS, N = 4800, 320, 32
 DEMI = PAS*N//2
@@ -175,7 +179,7 @@ def fabriquer(cible):
     tmp.unlink()
     with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
     d=carte(p,secteurs,nappes)
-    d["sondes"]=Relief.depuis_disque(cible/"stachion.bin",d).sondes_trajets()
+    d["sondes"]=Relief.depuis_disque(cible/"stachion.bin",d).sondes_trajets(tabliers=QUAIS)
     (cible/"stachion.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
     print(len(secteurs),"secteurs",sum(x[3] for x in secteurs.values()),"sommets",
           sum(x[4]//3 for x in secteurs.values()),"triangles",len(d["poses"]), "départs")
@@ -193,7 +197,7 @@ def main():
         if args.departs:
             ancien = json.loads((args.sortie/"stachion.json").read_bytes())
             nouveau = carte(Pays(), ancien["secteurs"], ancien["nappes"])
-            nouveau["sondes"]=Relief.depuis_disque(args.sortie/"stachion.bin",nouveau).sondes_trajets()
+            nouveau["sondes"]=Relief.depuis_disque(args.sortie/"stachion.bin",nouveau).sondes_trajets(tabliers=QUAIS)
             # Refuser une mise à jour partielle si le plan ou le tracé a changé.
             for cle, valeur in nouveau.items():
                 if cle not in {"poses", "stations", "sondes"} and ancien.get(cle) != json.loads(json.dumps(valeur)):

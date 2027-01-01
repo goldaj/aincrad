@@ -49,6 +49,7 @@ func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte
 		jeu.interface.bouton_passages.pressed.emit()
 		jeu.interface.choisir_passage(site)
 		_ok(jeu.interface.reperes.size()==secteur.CARTE.NOMBRE and jeu.interface.reperes.has(ids[0]),"menu")
+		await _onglets(secteur,ids[0],rang)
 		jeu.interface.reperes[ids[0]].pressed.emit()
 	else: jeu._repere(ids[0])
 	Engine.max_fps=0
@@ -119,6 +120,48 @@ func _destinations_banc(ids:Array,site:String,propriete:String,rang:int,secteur:
 	controle.mesures["etapes_%03d"%rang]=ids.size()
 	if album: jeu.interface.hud.show()
 
+func _onglets(secteur,id:int,numero:int) -> void:
+	var ui:Control=jeu.interface
+	var onglets:Dictionary=secteur.CARTE.GROUPES
+	var retenu:=0
+	var vus:={}
+	var valides:=true
+	var fin:=0.
+	for j in ui.SITES.size():
+		var passage:Button=ui.panneau.get_node("Passage%d"%j)
+		var texte:float=ui.gras.get_string_size(passage.text,HORIZONTAL_ALIGNMENT_LEFT,-1,passage.get_theme_font_size("font_size")).x
+		valides=valides and passage.position.x>=fin and texte<=passage.size.x-12.
+		fin=passage.position.x+passage.size.x
+	for k in onglets.size():
+		if onglets.size()>8 and k%8==0: ui.panneau.get_node("Region%d"%floori(k/8.)).pressed.emit()
+		var b:Button=ui.panneau.get_node_or_null("Onglet%d"%k)
+		if not b or not b.is_visible_in_tree():
+			_ok(false,"onglet_%d"%k)
+			return
+		b.pressed.emit()
+		var groupe:Array=onglets.values()[k]
+		if id-secteur.SEUIL in groupe: retenu=k
+		for decalage in groupe:
+			if vus.has(decalage) or not ui.reperes.has(decalage+secteur.SEUIL): valides=false
+			vus[decalage]=true
+		for i:int in ui.reperes:
+			var cible:Button=ui.reperes[i]
+			valides=valides and cible.visible==((i-secteur.SEUIL) in groupe)
+			if cible.visible:
+				var largeur:float=ui.gras.get_string_size(cible.text,HORIZONTAL_ALIGNMENT_LEFT,-1,cible.get_theme_font_size("font_size")).x
+				if largeur>cible.size.x-11.:
+					print("Libellé à resserrer ",cible.text," · ",largeur," px")
+					valides=false
+	if onglets.size()>8: ui.panneau.get_node("Region%d"%floori(retenu/8.)).pressed.emit()
+	ui.panneau.get_node("Onglet%d"%retenu).pressed.emit()
+	ui.reperes[id].mouse_entered.emit()
+	_ok(valides and vus.size()==ui.reperes.size() and ui.reperes[id].is_visible_in_tree(),"onglets_et_titres")
+	if album: await controle._photo("plan_%03d"%numero)
+	ui.vue_urbus.pressed.emit()
+	_ok(ui.carte.pas<5. and ui.carte.accent==id-secteur.SEUIL,"echelle_locale")
+	if album: await controle._photo("plan_local_%03d"%numero)
+	ui.vue_urbus.pressed.emit()
+
 func _vol_vertical(_id:int,attendu:Vector3) -> void:
 	await _poser_vol(attendu,18.,"vol_pose")
 
@@ -156,10 +199,14 @@ func _parcours_banc(site:String,propriete:String) -> void:
 				elif disponibles.has(code): chemins[code]=disponibles[code]
 				else: _ok(false,"trajet_inconnu_"+code)
 	for nom:String in chemins:
-		var trajet:Array=chemins[nom]
+		var trajet:Array=chemins[nom].duplicate(true)
 		ident=site.to_lower()+"_voie_"+nom
 		var debut:int=_repere_initial(nom)
-		if debut>=0: jeu._repere(debut)
+		if debut>=0:
+			# Le trait de carte peut partir du centre d’un vantail fermé.
+			# Partir de la véritable position de voyage dans les deux sens.
+			jeu._repere(debut)
+			trajet[0]=[joueur.position.x,joueur.position.z]
 		else:
 			var depart:Array=trajet[0]
 			var rue:bool=nom.begins_with("rue_")
