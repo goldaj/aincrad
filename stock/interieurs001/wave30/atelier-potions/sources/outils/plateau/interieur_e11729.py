@@ -1,0 +1,40 @@
+"""E11729 — Les gaufrettes de voyage fictives. Original ordinary interior, recovered author's candidate; native QA pending."""
+from pathlib import Path
+import sys,os,hashlib,importlib.util,json
+ICI=Path(__file__).resolve().parent
+sys.path.insert(0,str(ICI))
+for name in ('AINCRAD_RECETTES','AINCRAD_BATCH_TOOLS','AINCRAD_COMMERCE_MODULE'):
+    if os.getenv(name):sys.path.insert(0,os.environ[name])
+sys.path.insert(0,str(ICI/'batch_shared'/'atelier-potions'))
+for name,expected in [('commerce_finish_r1', '74508b63f8b21d83032d8b6105c1abf2cbac70657b7373e362b3fe98a98aaa05'), ('commerce_r13', '45d1215b315a9b8bd073de0bdcbfbf0661f347bafac3862c0eb306aadbfa56d4'), ('commerce_r14', '4c79c1b0f6f4da1acaa8e50c98a3baf5f169ffaa27d6f34ec4f1acea56c84161'), ('commerce_r15', 'f1c3aa0c352c58d4135634463153b7958ce6d1cbba7b835c9a6b79865c27c38b'), ('commerce_r16', '046143bf67afe138c2474a09d4e03fd0c939cd1e6116a56486143f65296a4350'), ('commerce_r17', 'b88efb26603e53acec4d2da265c95e2e931565c250a21926fc3afe2383bc8603'), ('commerce_r18', 'ee0c84b188e3d12fb0aaa30a789b3c5dcf29d08bbcb7c4bd7452ba3af60b5c93'), ('commerce_r19', '22da33236c2b187131997bf3dc3fa9d819eb87e55897dc1e27b55d1b780ca033'), ('commerce_r20', 'ca8d3cf7a48115706cfa4b4a5edd846d2137d58f61a03d9aac7e32c58c7226e4'), ('commerce_r21', '39ace1b67e2e1963884d224aeca24c4f75a3f199be6ae06d69052649a9bfd2cc'), ('commerce_r22', 'a089b87ae899fec376b80a4a0ecd5b1df57902f009025480f07133a64519273a'), ('commerce_r23', '27f3584a2c82e01a0aca0355a4ef7682f9c62ac0a12c3758d35548f74355ea6f'), ('commerce_r24', 'f9fd2b752a40d8ce28bea4684a7d1fdcfa3d6883d4760a15bef6397c55121501'), ('commerce_r25', '46307542eb9e4e2075a63e69f1d6cb08af8a955177d5a7feb0d1a14acd26febb'), ('commerce_r26', '3fcd3ab627fdc948c250883634ecd6019ea43071fed8ca5bd0f8179f5366b10e'), ('commerce_r27', '4521f40a827f1c6ca9da525a1533736dd2670b4d63b293ab3c1ba0831b009002'), ('commerce_r28', '6f8a4b8d91e2fb503accf919450a2b2c41c6a58fd2490c5eae2067640f3367ec'), ('commerce_r28_1', '7241a444f675892dc064ccf9d35491e9c9d12fcb222191959caf46298f9e6a5e'), ('commerce_r29', '854da8c4da12ec2d5392de539d6c630680966a789e4738e31b20242e640ef01c'), ('commerce_r30', '75078837ddb6e684d8df5b2e7ab932ac824046dbf0d7ad8661d23b4680b27d01'), ('commerce_r8', '519aea159988bacd7fa9d3a678e37d1d853fb96a2a96a68caa4de61e0ec310b7'), ('commerce_v1', '11abd51236d3a703610c16be0c38d2c5f69e05c51fc2edadcf576012b49d36b2'), ('commerce_v2', '36f9ce262430bd639a0ba59d33ef88b9bb7caf32eda0a95a39b8f5adf6c337ed'), ('commerce_v3', '0db0d20fb71aedc3c907dcfddc2394274d36b43d280cb28133e314d254f69d0a'), ('commerce_v3_1', '425a3e4e003fd925e3a5802bf068e4cffcc849e686d351f46aa9685dd09ab66d'), ('commerce_v4', '6881f4863f760d3ee595c017fd05c9834e1b9b9fb196e07ee4bbf91e34bc9515'), ('commerce_v5', '1d08b8eba4405400cf82241cd2a743472d0071eccf2b0622357d1da31bf15a10'), ('commerce_v5_1', '6a1915e23944bf1a7c3aa07ca6abf86a05ebfac587ede8502c07ea3287c383e8'), ('commerce_v6', '35cac81ebbdfd683ad3b8c5abb812294a01a8da2fa351ab633f2611cc8b8158b'), ('commerce_v7', '38baeab6db2933a582c1666ab397770eb34bf47aa35c8bfb53781a7024c04c54'), ('interieurs_001_batch_tronc', 'f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded')]:
+    spec=importlib.util.find_spec(name)
+    if spec is None or spec.origin is None:raise ValueError('Missing pinned batch module '+name)
+    actual=hashlib.sha256(Path(spec.origin).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    if actual!=expected:raise ValueError('Batch module revision mismatch '+name)
+import commerce_r30 as C
+import interieurs_001_batch_tronc as T
+ROW={'origin': 'E11729', 'entrance_id': '111729', 'model': 'Cite5', 'sx': '1.399444417', 'sy': '1.090928555', 'sz': '1.223275873', 'shell_width': '23.286755105', 'shell_depth': '12.526344939', 'ground_storey_height': '4.076800008', 'upper_storey_height': '3.392787805', 'storeys': '3', 'door_width': '3.162744383', 'door_height': '2.991326097', 'door_local_x': '0.000000000', 'threshold_x': '1705.631083527', 'threshold_z': '3444.243295288', 'outward_x': '0.268415487', 'outward_z': '0.963303237'}
+PROFILE={'titre': 'Les gaufrettes de voyage fictives', 'role': 'gaufrettes_voyage_fictives', 'stock': 'gaufrettes_voyage_fictives', 'shape': 'stackedwaferplates', 'form': 0, 'display': 'etable_paniers', 'apparatus': 'atelier_table_fentes', 'wood': '635444', 'warm': 'b0997e', 'accent': '875e4e', 'secondary': 'd4c2b2', 'wall': 'e4ddcd', 'dark': '625649', 'variant': 1072}
+CLE='e11729'
+SCENE='ServiceE11729'
+COMPACT_MEAL=False
+PRIVATE_STATION_FALLBACK=False
+def construire(cle=CLE):
+    import commerce_v1 as base,commerce_finish_r1 as finish
+    old=base.meal_local;oldplace=finish._native_placement;legacy=base.make_room_item
+    def small(m,w,d,h):return old(m,1.18,.68,h)
+    def scoped(d,nom,fn,preferred,y,entries,caption,*,orient=0.,required=True):
+        if y<=0:return oldplace(d,nom,fn,preferred,y,entries,caption,orient=orient,required=required)
+        def decorated(lot):
+            fn(lot)
+            if nom=='Rangement1':finish.private_top(lot)
+        return legacy(d,nom,decorated,preferred,y,entries,caption,orient=orient,required=required)
+    if COMPACT_MEAL:base.meal_local=small
+    if PRIVATE_STATION_FALLBACK:finish._native_placement=scoped
+    try:return C.construire(ROW,PROFILE,cle)
+    finally:base.meal_local=old;finish._native_placement=oldplace
+
+def main():
+    sortie=Path(sys.argv[sys.argv.index('--')+1]);T.atelier.RECETTES[CLE]=(SCENE,'interieur_'+CLE);T.SCENES[SCENE]='interieurs_001';plan=T.atelier.fabriquer(CLE,sortie)
+    f=sortie/'jeu/monde/interieurs_001_additions'/(CLE+'.json');f.parent.mkdir(parents=True,exist_ok=True);f.write_text(json.dumps(plan,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8',newline='\n')
+if __name__=='__main__':main()
