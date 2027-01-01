@@ -61,6 +61,15 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 				c.draw_line(repere,q,CLAIR,1.8,true)
 				c.draw_circle(repere,2.1,CLAIR,true,-1.,true)
 		var choisi:bool=i==c.accent
+		if choisi and not c.mini and not tout:
+			var v:Array=c.plan.poses[i]
+			var a:Vector2=c.localiser(Vector2(v[0],v[2]))
+			var visee:=Vector2(v[3]-v[0],v[4]-v[2]).normalized()
+			if a.distance_to(repere)>17.:
+				if c.cadastre: c.draw_dashed_line(repere,a,SOMBRE,3.2,4.)
+				c.draw_dashed_line(repere,a,CHOIX,1.5,4.)
+				c.draw_circle(a,4.,CHOIX,true,-1.,true)
+				c.draw_arc(a,12.,visee.angle()-.51,visee.angle()+.51,12,CHOIX,2.4,true)
 		var rayon:=4.4 if tout else (5. if c.mini else 9.)
 		var ton:Color=CHOIX if choisi else (OR if t[5]!="Extrapolation" else Color("f5a589"))
 		c.draw_circle(q,rayon+2.,SOMBRE,true,-1.,true)
@@ -73,15 +82,6 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 			c.draw_string(c.police,a,n[0],HORIZONTAL_ALIGNMENT_LEFT,131,14,CLAIR)
 		elif not tout and not c.mini:
 			c.draw_string(c.police,q+Vector2(-12,4),str(i+1),HORIZONTAL_ALIGNMENT_CENTER,24,12,SOMBRE)
-		if choisi and not c.mini and not tout:
-			var v:Array=c.plan.poses[i]
-			var a:Vector2=c.localiser(Vector2(v[0],v[2]))
-			var visee:=Vector2(v[3]-v[0],v[4]-v[2]).normalized()
-			if a.distance_to(repere)>17.:
-				if c.cadastre: c.draw_dashed_line(repere,a,SOMBRE,3.2,4.)
-				c.draw_dashed_line(repere,a,CHOIX,1.5,4.)
-				c.draw_circle(a,4.,CHOIX,true,-1.,true)
-				c.draw_arc(a,12.,visee.angle()-.51,visee.angle()+.51,12,CHOIX,2.4,true)
 	if c.mini: return
 	var pied:=Vector2(23,c.size.y-24)
 	var pas:=1000 if tout else (100 if c.pas>1. else 50 if c.pas>.45 else 20)
