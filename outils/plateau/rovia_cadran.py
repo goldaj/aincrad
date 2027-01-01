@@ -4,7 +4,7 @@ from rovia_cadran_plan import FUT, VIS, HAUT, PARVIS, FOND, BAIES
 from rovia_huis import mur_perce
 from rovia_palais import balconnet, colonne, lucarne, portail, stores, toit
 from rovia_ramees import ramee, poterie
-from gradins_blender import gradins, balustrade
+from gradins_blender import gradins, balustrade, parcours
 
 PIERRE="ecd8b7"
 TRAVERTIN="dec8a4"
@@ -155,6 +155,36 @@ def email_des_heures(o,p,u,v,rayon,quart,phase,voile=False):
         a.eclat(a.axe(angle)*(.831*r),angle,.073*r,.071*r,SEL if i<=phase else PONANT,13)
 
 
+def rose_du_retour(o,p,u,v,n):
+    """En face du paysage, l’aiguille progresse d’un seizième de tour par volée."""
+    from incrustations import Marqueterie
+
+    axes=equerre(u)
+    couleur=(PONANT,EMAUX,"862f31",NUIT)[n//4%4]
+    o.bloc(p+v*.019,(1.089,1.346,.058),TRAVERTIN,GRÈS,axes)
+    o.bloc(p+v*.052,(1.014,1.263,.043),couleur,ÉMAIL,axes)
+    a=Marqueterie(o,p+v*.075,DORURE,u,Y,v,pas=.003)
+    a.bague(.47,.47,1,ton=NUIT,mat=ÉMAIL,n=32)
+    a.bague(.48,.027,2,n=32)
+    for signe in (-1,1):
+        for i in range(4):
+            q=u*((i-1.5)*.216)+Y*(signe*.546)
+            a.eclat(q,0.,.078,.044,SEL if i<=n//4 else DORURE,2)
+    for i in range(16):
+        angle=i*tau/16
+        b=a.axe(angle)
+        if i%4==0:
+            a.eclat(b*.249,angle,.181,.076,DORURE,4)
+        else:
+            a.eclat(b*.374,angle,.054,.023,SEL,3)
+    angle=pi*.5-n*tau/16
+    axe=a.axe(angle)
+    a.eclat(axe*.204,angle,.229,.072,CERISE,6)
+    a.eclat(-axe*.143,angle,.156,.051,SEL,7)
+    a.bague(.066,.066,8,n=12)
+    disque(o,p+v*.113,v,.038,.033,PONANT,ÉMAIL,10)
+
+
 def jalons(o,q,u,v,i):
     # Le panneau est ancré dans un trumeau, au-delà des baies.
     for k in range(VIS.tours):
@@ -163,8 +193,7 @@ def jalons(o,q,u,v,i):
         a=q-v*.29+Y*(1.794+h)
         email_des_heures(o,a+u*VIS.rayon,-u,-v,.718,k,i)
         if n<4*VIS.tours-1:
-            j=n+1
-            email_des_heures(o,a-u*VIS.rayon+Y*VIS.levee,-u,-v,.718,j//4,j%4)
+            rose_du_retour(o,a-u*VIS.rayon+Y*VIS.levee,-u,-v,n+1)
     if i==3:
         # Le grand émail sur le quai marque la porte en dessous des fenêtres.
         email_des_heures(o,q+v*.29+Y*4.113+u*.536,u,v,2.218,1,3,voile=True)
@@ -323,19 +352,17 @@ def galerie(g,o,c,p,r):
     sortie=VIS.rayon-VIS.demi_palier
     pan(bas,6.537,sortie,6.537)
     pan(haut,6.537,-bas-.27,sortie)
-    def garde(b,t,decor=False):
-        axe=(t-b).normalized()
-        balustrade(o,c,[(q,Y.cross(axe),axe) for q in (b,t)],0.,pierre=PIERRE,
+    def garde(points,decor=False):
+        balustrade(o,c,list(parcours(points)),0.,pierre=PIERRE,
                    main=EMAUX if decor else NOIX,metal=DORURE,rythme=3.149)
     def q(x,z):return a+X*x+Z*z
-    for b,t in [((-bas,bas),(bas,bas)),((-bas,-bas-.27),(-bas,bas)),
-                ((-bas,-bas-.27),(haut,-bas-.27)),((haut,-bas-.27),(haut,sortie))]:
-        garde(q(*b),q(*t))
+    # Une seule ligne autour du vide. Chaque angle porte un potelet unique.
+    garde([q(bas,bas),q(-bas,bas),q(-bas,-bas-.27),q(haut,-bas-.27),q(haut,sortie)])
     for j in range(4):
         u=radial(pi*.5*j)
         v=u.cross(Y)
         b=a+v*6.389
-        garde(b-u*6.347,b+u*6.347,True)
+        garde([b-u*6.347,b+u*6.347],True)
         axes=equerre(u)
         for y,saillie,ep,col in [(-.262,.0,.216,SEL),(-.492,-.114,.119,EMAUX),(-.711,-.268,.252,PIERRE)]:
             o.bloc(b+Y*y+v*saillie,(12.812+saillie*2,ep,.391),col,GRÈS,axes)
