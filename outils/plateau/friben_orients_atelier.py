@@ -1,6 +1,7 @@
 """Les mêmes coordonnées servent au façonnage et à la vérification des appuis."""
 # ruff: noqa: F403,F405,F401
 from friben_suruva_atelier import *
+from fabrique_blender import premier_montant
 from friben_orients_plan import *
 from stachion_detour import passage,banc,couchage,seau,bobine
 from stachion_galey_feuilles import bouquet
@@ -47,8 +48,9 @@ def barriere(m,a,b,h=1.054,poteaux=True):
         n=max(1,ceil((b-a).length/1.587))
         for i in range(n):
             p=a.lerp(b,i/n)
-            o.poutre(p,p+Y*(h+.12),.158,NOIX,BOIS)
-            disque(d,p+Y*(h+.146),Y,.118,.089,OR,LAITON,7)
+            if premier_montant(o,p,'orients',h):
+                o.poutre(p,p+Y*(h+.12),.158,NOIX,BOIS)
+                disque(d,p+Y*(h+.146),Y,.118,.089,OR,LAITON,7)
             o.poutre(p+Y*.18,a.lerp(b,(i+1)/n)+Y*(h-.11),.072,MIEL,BOIS)
 
 

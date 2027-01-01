@@ -1,6 +1,7 @@
 """Une montée entre deux galeries, cinq paliers traversants et le lanternon des cloches."""
 # ruff: noqa: F403,F405
 from friben_suruva_atelier import *
+from fabrique_blender import premier_montant
 from gradins_blender import balustrade
 
 
@@ -25,6 +26,7 @@ def garde(m,a,b,e=.976):
     n=max(1,ceil((b-a).length/.294))
     for i in range(n+1):
         p=a.lerp(b,i/n)
+        if not premier_montant(m.d,p,'beffroi',e,bool(i%4)): continue
         m.d.poutre(p,p+h,.059 if i%4 else .099,BASALTE if i%4 else NOIX,FER)
         if i%4==0:
             disque(m.d,p+h,Y,.071,.149,OR,LAITON,7)

@@ -48,7 +48,7 @@ def anneaux(r,a,b,n,h):
     return [rayon(r,a+(b-a)*t/n,h) for t in range(n+1)]
 
 
-def ruban_sol(m,bas,haut,a,b,h,col=MARCHE,ep=.219,pas=4.):
+def ruban_sol(m,bas,haut,a,b,h,col=MARCHE,ep=.219,pas=4.,*,rive_externe=True):
     """Tranche de dalle annulaire. Les coupes restent libres jusqu'à l'intrados."""
     n=ceil((b-a)/pas)
     for i in range(n):
@@ -60,7 +60,8 @@ def ruban_sol(m,bas,haut,a,b,h,col=MARCHE,ep=.219,pas=4.):
         if ep:
             m.face([q-Y*ep for q in reversed(points)],SCHISTE,ROC)
             if bas: m.face([p+u*bas,p+v*bas,p+v*bas-Y*ep,p+u*bas-Y*ep],PIERRE,ROC)
-            m.face([p+u*haut,p+v*haut,p+v*haut-Y*ep,p+u*haut-Y*ep],PIERRE,ROC)
+            if rive_externe:
+                m.face([p+u*haut,p+v*haut,p+v*haut-Y*ep,p+u*haut-Y*ep],PIERRE,ROC)
 
 
 def cloison(m,r,a,b,h,z,col=PIERRE,ep=.168,pas=8.):

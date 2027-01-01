@@ -49,11 +49,12 @@ def sols(g):
         r=9.213
         debut=6.179
         ruban_sol(m,r,14.693,0.,360.,h,PIERRE)
+        # Seuls les arcs calés sur le même pas de 4° partagent la rive à 9,213 m.
         if j==2:
-            ruban_sol(m,debut,r,180.,360.,h)
+            ruban_sol(m,debut,r,180.,360.,h,rive_externe=False)
             ruban_sol(m,debut,r,0.,67.873,h)
         elif j in (3,4,5,6,7,11):
-            ruban_sol(m,debut,r,0.,360.,h)
+            ruban_sol(m,debut,r,0.,360.,h,rive_externe=False)
         elif j==8:
             ruban_sol(m,debut,r,183.,207.,h)
         elif j==10:
