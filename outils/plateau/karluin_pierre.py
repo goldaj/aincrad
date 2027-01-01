@@ -7,6 +7,15 @@ from math import floor, hypot
 from fabrique_blender import *
 from fabrique_blender import rosace as ornement
 from relief_jeu import Relief
+from fabrique_blender import Fabrique as FabriqueCommune
+from garde_lots import reserver as reserver_sorties
+
+
+class Fabrique(FabriqueCommune):
+    """Réserver chaque GLB avant que Blender écrive la scène et ses modèles."""
+    def finir(self,centre,distance=31.,**annexes):
+        sorties=reserver_sorties(self.cible,self.plateau,self.nom,self.lots)
+        super().finir(centre,distance,exports=sorties,**annexes)
 
 BASALTE="485168"
 SOMBRE="343947"

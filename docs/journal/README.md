@@ -542,6 +542,16 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Coordination, 1ᵉʳ janvier 2027** — L’intégration prend la liaison effective avec le pavillon du 006 et la mise à jour des contrôles communs. La branche du 005 fournit le fût, ses deux entrées et le retour depuis le dernier palier. Le travail de fabrication réutilisable reste prioritaire.
 - **Assistant, 1ᵉʳ janvier 2027** — Sur `decors/005-karluin`, la [tour du cristal](../plateau/passages.md#du-mur-à-prises-au-cristal-noir) relie les entrées 309 et 310 au palier 311 dans un seul volume. La [contre-vérification](../plateau/essais.md#005--les-deux-entrées-du-dédale-et-la-chambre-de-cristal) inclut les trajets dans les deux sens, le plan, la halte et un appel de retour simulé par `entrer_cristal(311)`. Les adaptations communes portent sur les passages, la halte, les cartes, le registre Blender et l’atelier de contrôle. Les abords et la revue visuelle complète restent en cours. Aucune livraison globale depuis cette branche.
 
+- **Assistant, 1ᵉʳ janvier 2027** — Après reprise de `origin/main` à `5e2e52b1b`, un [contrôle de noms avant export](../plateau/essais.md#005--réserver-les-noms-à-lexport) protège en particulier les cinq halles de la mine. La vérification réutilise les outils du 004. Les autres fabriques peuvent adopter la réservation sans changer leur moteur.
+
+- **Assistant, 1ᵉʳ janvier 2027** — 005, la [place et le guet](../plateau/passages.md#la-place-des-lampions-et-le-guet) reprennent les rues et les motifs du marché dans une composition propre à la ville. L’affiche officielle du 2 juillet 2022 a été examinée directement. Deux repères ajoutés, 666 et 667. Les [contrôles et les limites](../plateau/essais.md#005--les-deux-côtés-du-marché-et-les-marches-du-guet) distinguent la lecture au couchant du visuel nocturne. La terrasse ouvre sur cinq coupes de palier. Le décor des îlots alentour demeure en travail.
+
+- **Assistant, 1ᵉʳ janvier 2027** — Le [belvédère du dédale](../plateau/essais.md#005--nuages-au-pied-des-murailles) réemploie le volume de nuages de l’auberge. La limite suit le cercle du 005. Le repère 619 s’approche du garde-corps. La tour de `0c65f40b2` est reprise dans la branche intégrée à `97f8ddecf`. La coordination garde le passage réel vers le 006.
+
+- **Assistant, 1ᵉʳ janvier 2027** — 005, reprise de `origin/main` à `97f8ddecf` dans la copie du chantier. Le [contrôle de hauteur](../plateau/essais.md#contrôler-le-sommet-dun-lot-pendant-la-marche-simulée) rejoint les gabarits de passage. La hauteur limite reste un paramètre du lieu. Les essais du cristal gardent leurs propres cotes.
+
+- **Assistant, 1ᵉʳ janvier 2027, 10 h 39 UTC** — Sur `decors/005-karluin`, le lot du vieux château utilise désormais une ligne de coupe commune à la marche, à la 3D et au plan. Le [calcul de volées](../plateau/essais.md#volées-communes-aux-marches-et-aux-cartes-du-005) reste indépendant du plateau et de Blender. Les données de lieu restent dans la recette du 005.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
