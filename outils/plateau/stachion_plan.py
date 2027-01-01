@@ -1,0 +1,167 @@
+"""Stachion et les cinq secteurs du 006. Un seul sol pour l'image et pour la marche."""
+from __future__ import annotations
+
+import argparse
+import json
+from math import cos, hypot, sin, tau
+from pathlib import Path
+import struct
+import tempfile
+
+import numpy as np
+from scipy.ndimage import distance_transform_edt
+from scipy.spatial import cKDTree
+
+from secteurs_plan import Atlas, Tuile, decouper, lisse, meler, verifier_joint
+from rovia_normales import lisser
+
+RACINE = Path(__file__).resolve().parents[2]
+RAYON, PAS, N = 4800, 320, 32
+DEMI = PAS*N//2
+VILLE = (2200., -2420.)
+SEUIL = (3150., -3500.)
+TOUR = (3360., 2720.)
+
+# Est, hauteur d'appui, sud, point visé dans le plan et inclinaison.
+DEPARTS = {
+    "seuil": (3147.6745, 7.04, -3498.8372, 3139.15, -3494.7, -.033),
+    "stachion": (2192., 15.052, -2402., 2200., -2420., .09),
+}
+
+
+class Pays:
+    def __init__(self):
+        a = self.a = Atlas(6)
+        if a.rayon != RAYON or a.pas != 10 or a.raccord("entree", 5) != SEUIL:
+            raise ValueError("Édition ou arrivée du 006 modifiée")
+        if a.raccord("sortie", 7) != TOUR:
+            raise ValueError("Revoir le débouché du désert")
+        # Étendre la dernière mesure de la carte uniquement pour interpoler
+        # la lèvre avant la coupe circulaire finale du shader.
+        masque = a.h == -64.
+        ids = distance_transform_edt(masque, return_distances=False, return_indices=True)
+        a.h[masque] = a.h[tuple(ids[:, masque])]
+        self.voies = [v["trace"] for v in a.voies]
+        self.rues = [r["trace"] for r in a.traces["rues"]]
+        rues = [r for r in a.traces["rues"] if not self.sous_voute(r["trace"][0])]
+        self.voirie = self.index([v for v in a.voies if v["mode"] != "souterrain"] + rues)
+        self.galeries = self.index([v for v in a.voies if v["mode"] == "souterrain"])
+        self.eau = cKDTree(decouper(a.traces["rivieres"][0][1], 1.))
+        self.villes = [v for v in a.traces["villes"] if not v["couvert"]]
+
+    @staticmethod
+    def sous_voute(point):
+        return hypot(point[0]-35, point[1]-3230) < 400
+
+    @staticmethod
+    def index(voies):
+        lignes = [decouper(v["trace"], .85) for v in voies]
+        return cKDTree(np.concatenate(lignes)), np.repeat(
+            [v["largeur"]*.5 for v in voies], [len(v) for v in lignes])
+
+    @staticmethod
+    def distance(reseau, q, limite=100.):
+        arbre, largeurs = reseau
+        d, k = arbre.query(q, distance_upper_bound=limite+6.)
+        return np.minimum(limite, d-largeurs[np.minimum(k, len(largeurs)-1)])
+
+    def choix(self, q, pas):
+        x, z = q.T
+        bord = np.abs(np.hypot(x, z)-RAYON)
+        largeur = {10: 71., 5: 31., 2.5: 11., 1.25: 3.9}[pas]
+        seuil = (self.distance(self.voirie, q, largeur) < largeur) | (bord < pas*3.4)
+        seuil |= self.distance(self.galeries, q, largeur) < largeur
+        seuil |= self.eau.query(q, distance_upper_bound=largeur+17)[0] < largeur+14
+        if pas >= 5:
+            for v in self.villes:
+                seuil |= np.hypot(x-v["x"], z-v["y"]) < v["r"]*1.4
+        return seuil
+
+    def hauteur(self, q):
+        x, z = q.T
+        rayon = np.hypot(x, z)
+        d = self.distance(self.voirie, q)
+        h = self.a.hauteur(q)
+        # Affleurements et talus s'éteignent sur l'axe des chemins.
+        bancs = np.sin(.021*x + .018*z) * np.cos(.034*z + np.sin(.024*x))
+        mousses = np.cos(.084*z + .07*x) * np.sin(.077*x - .062*z)
+        h += lisse(.55, 37., d) * (2.77*bancs + .58*mousses) * lisse(1.5, 9., h)
+        eau = self.eau.query(q, distance_upper_bound=55.)[0]
+        h = meler(h, .27 + .48*lisse(6., 12., eau), lisse(15., 10., eau))
+        ville = np.maximum(abs(x-VILLE[0]), abs(z-VILLE[1]))
+        plateau = 15. + 9.*lisse(-2490., -2576., z) - 6.*lisse(-2330., -2265., z)
+        h = meler(h, plateau, lisse(403., 335., ville))
+        for a, b, y, interieur, exterieur in (
+                (*SEUIL, 7., 32., 64.), (*TOUR, 13., 61., 140.),
+                (3240., 1720., 13., 78., 136.), (-1460., -2670., 15., 112., 181.)):
+            if a-exterieur <= x.max() and x.min() <= a+exterieur and b-exterieur <= z.max() and z.min() <= b+exterieur:
+                h = meler(h, y, lisse(exterieur, interieur, np.hypot(x-a, z-b)))
+        return meler(h, -58., lisse(RAYON-.76, RAYON+3.1, rayon)), d
+
+    def tuile(self, i, j):
+        t = Tuile([i*PAS-DEMI, j*PAS-DEMI], PAS, [20, 10, 5, 2.5, 1.25], self.choix)
+        h, d = self.hauteur(t.q)
+        t.xyz[:, 1] = np.round(h, 3)
+        x, z = t.q.T
+        jardin = lisse(344., 326., np.maximum(abs(x-VILLE[0]), abs(z-VILLE[1])))
+        t.masques = np.column_stack((d.clip(-9., 51.), jardin))
+        return t
+
+
+def carte(pays, secteurs):
+    a = pays.a
+    stations = {t[4]: t for t in a.stations(a.lieux)}
+    return dict(format="aincrad.stachion/1", nom="006   ·   Les cinq rives de Talpha",
+                centre=[0, 0, 0], rayon=RAYON, taille=PAS, cote=N, secteurs=secteurs,
+                stations=[stations[k] for k in DEPARTS], poses=list(DEPARTS.values()),
+                batiments=a.bati, pieces=[], lumieres=[], premier=701, sous_roche=[],
+                contour=[[round(RAYON*cos(i*tau/360), 3), round(RAYON*sin(i*tau/360), 3)] for i in range(360)],
+                voies=pays.voies, annexes=pays.rues, axe=pays.voies[0][:167],
+                largeurs=[v["largeur"] for v in a.voies], modes=[v["mode"] for v in a.voies],
+                rivieres=a.traces["rivieres"], lacs=a.traces["lacs"], massifs=a.traces["massifs"])
+
+
+def fabriquer(cible):
+    p=Pays()
+    secteurs={}
+    bords={}
+    tmp=cible/"terrain.tmp"
+    with tmp.open("wb") as f:
+        # Conteneur commun avec le 004. Sa signature temporaire permet de
+        # réutiliser le calcul des normales sur les deux éventails du joint.
+        f.write(struct.pack("<4sIII",b"RV04",PAS,N,RAYON))
+        for j in range(N):
+            for i in range(N):
+                if hypot((i+.5)*PAS-DEMI,(j+.5)*PAS-DEMI)>RAYON+PAS*.708: continue
+                t=p.tuile(i,j)
+                verifier_joint(t,PAS,i,j,bords)
+                secteurs[str(j*N+i)]=t.ecrire(f,t.masques,[])+[False,[]]
+            if j%4==3: print(j+1,"rangées",f.tell(),"octets",flush=True)
+    lisser(tmp,cible/"stachion.bin",secteurs)
+    tmp.unlink()
+    with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
+    d=carte(p,secteurs)
+    (cible/"stachion.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
+    print(len(secteurs),"secteurs",sum(x[3] for x in secteurs.values()),"sommets",
+          sum(x[4]//3 for x in secteurs.values()),"triangles",len(d["poses"]), "départs")
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verifier",action="store_true")
+    parser.add_argument("--sortie",type=Path,default=RACINE/"jeu/monde")
+    args=parser.parse_args()
+    args.sortie.mkdir(exist_ok=True,parents=True)
+    with tempfile.TemporaryDirectory(prefix="relief-006-", dir=args.sortie) as tmp:
+        cible=Path(tmp)
+        fabriquer(cible)
+        for fichier in cible.iterdir():
+            sortie=args.sortie/fichier.name
+            if args.verifier:
+                if sortie.read_bytes()!=fichier.read_bytes():
+                    raise ValueError(f"{sortie.name} à régénérer")
+            else: fichier.replace(sortie)
+
+
+if __name__=="__main__":
+    main()
