@@ -36,9 +36,14 @@ void fragment() {
 	float talus=1.-smoothstep(.1,2.45,chemin);
 	float basalte=smoothstep(.0,.45,1.-length((p-vec2(1360.,2200.))/vec2(1060.,680.)));
 	float graviers=smoothstep(.27,.75,.49*grain+.36*mousse+.2*bois);
-	vec2 plat=p*.39;
+	// Déphasage continu des matériaux à l'échelle de la pente. Les mêmes
+	// lectures couvrent les deux couches, sans grille de cases ni couture.
+	vec2 gauchissement=sin(vec2(dot(p,vec2(.127,.079)),dot(p,vec2(-.076,.164)))+h*vec2(.091,.042));
+	vec2 plat=(p+.716*gauchissement)*.39;
+	vec2 litiere=vec2(dot(plat,vec2(.8,.6)),dot(plat,vec2(-.6,.8)))*.713;
 	Surface herbe=scan(12.,plat,dFdx(plat),dFdy(plat));
-	Surface sous=scan(13.,plat*.73,dFdx(plat)*.73,dFdy(plat)*.73);
+	Surface sous=scan(13.,litiere,dFdx(litiere),dFdy(litiere));
+	sous.pente=vec2(dot(sous.pente,vec2(.8,-.6)),dot(sous.pente,vec2(.6,.8)));
 	// Couverture à distance des lames. Le sous-bois reste chaud dans
 	// les trouées, l'herbe des rives prend davantage de bleu.
 	float sous_bois=smoothstep(.57,.798,.44*veine+.32*pan+.25*bois);
@@ -77,19 +82,26 @@ void fragment() {
 		relief=mix(relief,vec3(axe.pente.x,.0,axe.pente.y)*.47,max(venelle,sable));
 	}
 	if(a>.0) {
-		vec2 falaise=vec2(dot(p,normalize(vec2(.73,.65))),h);
-		vec2 u=vec2(p.x,h)*vec2(.149,.17);
-		vec2 v=vec2(p.y,h)*vec2(.156,.18);
+		// Désolidariser les joints de l'altitude des sommets. La crête et
+		// le bas d'une même dalle partagent le pli du banc de pierre.
+		vec2 pli=sin(vec2(dot(p,vec2(.094,-.081))+.132*h,dot(p,vec2(.058,.096))-.073*h));
+		float cote=h+pli.y*1.482+pli.x*.681+1.174*(veine-.5);
+		vec2 falaise=vec2(dot(p,normalize(vec2(.73,.65)))+1.416*pli.x,cote);
+		vec2 u=vec2(p.x+pli.x*1.529,cote+p.x*.123)*vec2(.149,.17);
+		vec2 v=vec2(p.y-pli.y*1.813,cote-p.y*.086)*vec2(.156,.18);
 		float masque=smoothstep(.20,.82,abs(face.x));
 		Surface roc=transition(scan(7.,u,dFdx(u),dFdy(u)),scan(7.,v,dFdx(v),dFdy(v)),masque);
 		float patine=texture(bruit,falaise*vec2(.257,.053)).r;
 		float strate=texture(bruit,falaise*vec2(.008,.354)+pan*.1).r;
-		float lit=fract((h+.514*veine+.43*pan)*.33);
-		float joint=1.-smoothstep(.012,.06,min(lit,1.-lit));
+		float lit=fract(.216*cote+.191*bois+.096*pan+.16*patine);
+		float erosion=smoothstep(.367,.772,.64*patine+.436*mousse+.269*veine);
+		float joint=(1.-smoothstep(.007,.058,min(lit,1.-lit)))*erosion;
 		vec3 pierre=vec3(.263,.332,.427)*(.51+roc.albedo*1.791);
 		pierre=mix(pierre,vec3(.771,.716,.579)*(.57+roc.albedo*1.07),smoothstep(.24,.824,.53*patine+.45*strate+.23*pan));
 		pierre*=mix(vec3(1.),vec3(.247,.236,.319),basalte);
-		pierre*=(.73+.496*grain)*(1.-.269*joint);
+		pierre*=(.692+.476*grain)*(1.-.271*joint);
+		pierre*=mix(vec3(.702,.773,.855),vec3(1.088,1.036,.958),
+		            smoothstep(.267,.763,.518*bois+.274*strate+.344*veine));
 		float vert=smoothstep(.654,.843,.26*pan+.42*mousse+.286*patine+.258*face.y);
 		float ouverture=smoothstep(.564,.831,.45*veine+.29*strate+.34*pan);
 		pierre=mix(pierre,pierre*vec3(.577,.676,.737),.541*ouverture);

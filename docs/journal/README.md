@@ -1114,6 +1114,12 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Utilisateur** — Après la coupure, reprendre main dans la branche du 004 et y poursuivre le chantier. Laisser à Éclair les intérieurs du premier plateau.
 - **Assistant** — La sauvegarde du 004 en `90300f4a` est déjà dans l’intégration des cinq plateaux `28aca271`. Avance rapide de `decors/004-rovia` jusqu’à `d76269d0`. L’exécutable de contrôle du 31 décembre reste séparé. Reprendre au débouché du port des Vents, puis compléter les paysages et la vérification des cadrages. Les modules, ressources, tests du 004 et leurs notes restent sur cette branche. Aucune intervention sur les adresses, le registre ni les copies de travail du 001.
 
+### 004 · Reprise du jardin, coupes et prochains ateliers · 1er janvier 2027
+
+- **Utilisateur, consigne relayée à 08 h 52 UTC.** Réemployer les outils qui ont fait leurs preuves, isoler les réglages de lieu et rendre les contrôles faciles à reproduire. La qualité et l’économie de travail priment sur la vitesse.
+- **Assistant, `decors/004-rovia`.** Après `a45a25cc`, je reprends le jardin et les voies du fanal, le bord de la forêt puis le dernier village. Je réserve le raccord dans `visite_rovia.gd` et les numéros suivants de la [carte du 004](../../jeu/interface/carte_rovia.gd). Le nouveau [profil de marche](../../jeu/rendu/profil_de_marche.gd) et son [essai sans rendu](../../outils/plateau/test_profil_de_marche.gd) sont réutilisables indépendamment. Les calculs de contact, les voies et les seuils locaux restent propres à l’étage. Les essais du 001 et du 005 gardent leurs propres branchements. L’intégration commune reste séparée.
+- **Couverture.** La consigne sur la méthode vient de la coordination. L’heure de sa transmission n’est pas attribuée à un message direct du joueur.
+
 ### Recherche documentaire en arrière-plan · 28 décembre 2026, 14 h 58 (Europe/Paris)
 
 - **Utilisateur** — Demande de compléter sans interruption l'espace documentaire d'Aincrad au moyen des romans principaux, de Progressive, des jeux, des animés et mangas, et des hypothèses des fans ; conserver GOLD-R&D, AGENTS.md et les conventions du projet. Cinq volets en parallèle, décalés d'une minute, indépendants du travail de développement et sans lancer de tâche Codex ou Work.
