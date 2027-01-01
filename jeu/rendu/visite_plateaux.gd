@@ -217,13 +217,16 @@ func _onglets(secteur,id:int,numero:int) -> void:
 func _vol_vertical(_id:int,attendu:Vector3) -> void:
 	await _poser_vol(attendu,18.,"vol_pose")
 
-func _poser_vol(attendu:Vector3,hauteur:float,libelle:String) -> void:
+func _poser_vol(attendu:Vector3,hauteur:float,libelle:String,decalage:=Vector3.ZERO) -> void:
 	controle._touche(KEY_F)
 	await _attendre(6)
-	joueur.mobile.global_position=joueur.position+Vector3.UP*hauteur
+	joueur.mobile.global_position=joueur.position+Vector3.UP*hauteur+decalage
 	controle._touche(KEY_G)
 	await _attendre(12)
-	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15,libelle)
+	var pose:bool=not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15
+	if not pose:
+		print(ident," · ",libelle," en ",joueur.position," cible ",attendu," vol ",joueur.libre," sol ",joueur.is_on_floor())
+	_ok(pose,libelle)
 	if joueur.libre: controle._touche(KEY_F)
 
 func _ouvrir_carnet(chemin:String) -> Dictionary:

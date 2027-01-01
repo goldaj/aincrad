@@ -30,6 +30,22 @@ func _vol_vertical(id:int,attendu:Vector3) -> void:
 	print(ident," · plan haut ",haut," attendu ",cible," depuis ",position)
 	_ok(haut.is_finite() and haut.distance_to(cible)<.093,"niveau_haut")
 	await _poser_vol(attendu,1.96,"vol_sous_abri")
-	await _poser_vol(cible,hauteur,"vol_niveau_haut")
+	var decalage:=Vector3.ZERO
+	if id==903:
+		# La projection de la taverne passe à 29 cm du socle du portail.
+		# Le rayon atteint la terrasse, la capsule de 31 cm doit être refusée.
+		_ok(not joueur.accessible(haut),"socle_trop_proche")
+		controle._touche(KEY_F)
+		await _attendre(6)
+		joueur.mobile.global_position=position+Vector3.UP*hauteur
+		controle._touche(KEY_G)
+		await _attendre(12)
+		_ok(joueur.libre and joueur.position.distance_to(position)<.15,"vol_refus_socle")
+		if joueur.libre: controle._touche(KEY_F)
+		await _attendre(12)
+		decalage=Vector3.LEFT*.8
+		var libre:Vector3=passages.appui(position+Vector3.UP*hauteur+decalage)
+		_ok(libre.is_finite() and libre.distance_to(cible+decalage)<.093 and joueur.accessible(libre),"terrasse_libre")
+	await _poser_vol(cible+decalage,hauteur,"vol_niveau_haut",decalage)
 	jeu._repere(id)
 	await _attendre(18)
