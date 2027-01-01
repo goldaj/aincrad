@@ -11,7 +11,7 @@ class Lot:
 	var points:=PackedVector2Array()
 	var faces:=PackedInt32Array()
 	var tons:=PackedColorArray()
-	var bords:Array[PackedVector2Array]=[]
+	var bords:=PackedVector2Array()
 
 	func preparer() -> void:
 		for forme:Array in formes:
@@ -24,9 +24,9 @@ class Lot:
 			for indice in forme[2]: faces.append(debut+int(indice))
 			var depart:=debut
 			for fin in forme[3]:
-				var ligne:=points.slice(depart,debut+int(fin))
-				ligne.append(ligne[0])
-				bords.append(ligne)
+				for j in range(depart,debut+int(fin)):
+					bords.append(points[j])
+					bords.append(points[depart if j+1==debut+int(fin) else j+1])
 				depart=debut+int(fin)
 		formes.clear()
 
@@ -53,5 +53,4 @@ func dessiner(c:Control,zone:Rect2,bas:bool) -> void:
 		if lot.bas!=bas or not cadre.intersects(lot.cadre): continue
 		if not lot.formes.is_empty(): lot.preparer()
 		RenderingServer.canvas_item_add_triangle_array(c.get_canvas_item(),lot.faces,vue*lot.points,lot.tons)
-		for ligne:PackedVector2Array in lot.bords:
-			c.draw_polyline(vue*ligne,ENCRE,largeur,true)
+		c.draw_multiline(vue*lot.bords,ENCRE,largeur,true)

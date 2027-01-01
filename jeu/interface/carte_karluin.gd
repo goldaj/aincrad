@@ -91,6 +91,7 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 		for salle in [Rect2(275.,3152.,20.,16.),Rect2(-247.5,332.5,15.,15.)]:
 			if zone.intersects(salle):
 				c.draw_rect(Rect2(c.localiser(salle.position),salle.size/c.pas),Color("8976ae"))
+	var pistes:=[]
 	for i in p.segments.size():
 		var tunnel:bool=i==2
 		if tunnel!=sous: continue
@@ -98,9 +99,15 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 		var largeur:=float(p.largeurs[i]) if i<p.voies.size() else 3.
 		for section:Array in p.segments[i]:
 			if not section[0].intersects(zone): continue
-			Plan.bandeaux(c,section[1],maxf(1.,largeur/c.pas),Color(couleur,.44))
-			if c.trace and i<p.voies.size():
-				Plan.bandeaux(c,section[1],2.08 if i==0 else 1.43,couleur)
+			var w:=maxf(1.,largeur/c.pas)
+			pistes.append([section[1],w,couleur,i])
+			if not sous: Plan.bandeaux(c,section[1],w+1.84,Color("665948"))
+	for trait:Array in pistes:
+		var j:int=trait[3]
+		var fond:=Color(trait[2],.44) if sous else Color("f5e1b5") if j==0 else Color("e4c69d")
+		Plan.bandeaux(c,trait[0],trait[1],fond)
+		if c.trace and j<p.voies.size():
+			Plan.bandeaux(c,trait[0],2.08 if j==0 else 1.43,trait[2])
 
 static func _enceintes(c:Control,zone:Rect2) -> void:
 	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return

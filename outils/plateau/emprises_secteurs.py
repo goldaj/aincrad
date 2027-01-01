@@ -102,14 +102,19 @@ def projeter(nom, cle, lots):
         ton = BOIS
     if cle.startswith(("aralo_butte", "strates_", "rameaux_rocs", "volupta_dunes")):
         ton = ROCHE
-    if cle == "geodes_faille":
+    if cle == "geodes_auvent":
         ton = CRISTAL
-    if cle == "rameaux_serres":
+    if cle == "geodes_faille":
         ton = VERRE
     formes = []
-    for style, faces in [(ton, xz), (HAUT, xz[y > socle+1.85])]:
-        if style == HAUT and ton != PIERRE:
-            continue
+    couches = [(ton, xz)]
+    if cle == "rameaux_serres":
+        # Dalle et gradins en pierre. Isoler les jardinières et treilles
+        # au-dessus du dallage à 16 m (friben_rameaux_jardins.serres).
+        couches.append((VERRE, xz[y > 16.56]))
+    elif ton == PIERRE:
+        couches.append((HAUT, xz[y > socle+1.85]))
+    for style, faces in couches:
         for donnees in decouper(faces):
             formes.append([style, *donnees])
     return formes
@@ -136,17 +141,25 @@ def produire(racine, site, cache=None):
                 bas = nom in SOUTERRAINS or (site == "karluin" and cle in SOUS_KARLUIN)
                 points = np.concatenate([f[1] for f in dessins]).reshape(-1, 2)
                 cadre = np.concatenate([points.min(axis=0), points.max(axis=0)]).tolist()
-                scene.append([int(bas), cle, cadre, dessins])
+                haut = max(t[:, :, 1].max() for t in lots)
+                scene.append((haut, [int(bas), cle, cadre, dessins]))
+    # Les étages hauts recouvrent le mobilier des salles basses.
+    scene = [f for _, f in sorted(scene, key=lambda ligne: ligne[0])]
     if not scene:
         raise ValueError(f"Aucune emprise pour {site}")
     n = sum(len(formes) for _, _, _, formes in scene)
-    print(f"{site} · {len(scene)} lots · {n} formes · {contours.lus} repris · {contours.calcules} recalculés", flush=True)
+    detail = f" · {contours.lus} repris · {contours.calcules} recalculés" if cache else ""
+    print(f"{site} · {len(scene)} lots · {n} formes{detail}", flush=True)
     return (json.dumps(scene, separators=(",", ":"), allow_nan=False)+"\n").encode()
 
 
 def enregistrer(cible, donnees, verifier):
     if verifier:
-        if cible.read_bytes() != donnees:
+        # Git peut ajouter un CR juste avant l'unique LF final sous Windows.
+        brut = cible.read_bytes()
+        if brut.endswith(b"\r\n"):
+            brut = brut[:-2]+b"\n"
+        if brut != donnees:
             raise ValueError(f"Régénérer {cible.name}")
         return
     with tempfile.TemporaryDirectory(dir=cible.parent) as dossier:
