@@ -71,8 +71,29 @@ func _vol_vertical(id:int,attendu:Vector3) -> void:
 	var haut:Vector3=passages.appui(position+Vector3.UP*18.)
 	print(ident," · appui supérieur ",haut," depuis ",position)
 	await _poser_vol(attendu,1.96,"vol_sous_abri")
-	_ok(haut.is_finite() and haut.y>attendu.y+2. and haut.y<attendu.y+18.1,"toiture")
-	if haut.is_finite():
-		await _poser_vol(haut,18.,"vol_toiture")
+	if id==823 or id==830:
+		var ciel:=position+Vector3.UP*18.
+		var rayon:=PhysicsRayQueryParameters3D.create(ciel,ciel-Vector3.UP*24.,passages.COUCHE)
+		var choc:Dictionary=passages.sonder(rayon)
+		print(ident," · obstacle en hauteur ",choc.get("position")," normale ",choc.get("normal"))
+		_ok(not haut.is_finite() and not choc.is_empty() and choc.normal.y<.75 and choc.position.y>attendu.y+2.,"pente_couverture")
+		controle._touche(KEY_F)
+		await _attendre(6)
+		joueur.mobile.global_position=ciel
+		controle._touche(KEY_G)
+		await _attendre(12)
+		_ok(joueur.libre and joueur.position.distance_to(position)<.18,"refus_pente")
+		# Retrouver la marche depuis le même vol, sur le ponton ou la route.
+		var libre:=Vector3(-2350.,19.61,3041.) if id==823 else Vector3(-3853.77,39.,128.12)
+		var sol:Vector3=passages.appui(libre)
+		print(ident," · point de dégagement ",sol)
+		joueur.mobile.global_position=libre
+		controle._touche(KEY_G)
+		await _attendre(12)
+		_ok(sol.is_finite() and not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(sol)<.15,"vol_degage")
+		if joueur.libre: controle._touche(KEY_F)
+	else:
+		_ok(haut.is_finite() and haut.y>attendu.y+2. and haut.y<attendu.y+18.1,"toiture")
+		if haut.is_finite(): await _poser_vol(haut,18.,"vol_toiture")
 	jeu._repere(id)
 	await _attendre(18)
