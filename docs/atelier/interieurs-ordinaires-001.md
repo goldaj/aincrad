@@ -159,3 +159,13 @@ foreach ($adresse in 'e00012','e00016') {
 }
 & $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/controle_tentures.py -- $sortie e00012 e00016
 ```
+
+### Dégagement des parcours sur plan · 1er janvier 2027
+
+Pour examiner un plan avant de relancer Blender ou la recette native, lancer `python -B outils/plateau/degagement_001.py jeu/monde/interieurs_001_additions`. Un ou plusieurs chemins de fiches JSON conviennent aussi. Avec `--json`, la sortie contient les mesures par fichier, y compris les plans sans alerte. Le programme ne modifie aucun fichier. Les alertes sont indicatives. Un plan illisible ou invalide renvoie le code 2. Essai court avec `python -B outils/tests/test_degagement_001.py`.
+
+**Lecture.** Le segment d’indice *i* arrive à `parcours[i]`. L’origine du premier est le point d’accueil. Les deux coordonnées d’un ancien tracé correspondent à X et Z à hauteur zéro. Le troisième nombre donne la hauteur du pied. La sonde reprend le rayon de 31 cm et la hauteur de 1,79 m de [la marche](../../jeu/marche.gd). À hauteur constante, elle calcule la distance minimale entre l’axe vertical de la capsule et les boîtes de `murs` ou les cylindres de `piliers`, y compris au niveau du pied et de la tête. Le point indiqué est celui du pied à cette distance minimale. Un indice reprend l’ordre du tableau du plan, à partir de zéro.
+
+**Cas témoin.** Dans la maison des Fils d’Indigo E00016, après le déplacement des meubles en `af2699c53`, les six segments 53, 54, 60, 124, 130 et 131 touchent le volume 95. L’axe de deux d’entre eux le traverse. Après le détour de quatre points en `465918d20`, les 179 segments à plat sont libres de ces alertes. Les 114 de la maison aux Rosettes E00012 en `d3cb8dec5` le sont également. Les deux candidats restent sur `atelier/001-tentures`, soumis à la revue indépendante.
+
+**Portée.** Sur les 71 plans de `56246f33e`, 3 160 segments à plat sont mesurés. Les 188 transitions de hauteur et les 40 points successifs identiques sont décomptés séparément. 45 rapprochements se répartissent sur huit plans déjà intégrés. Aucun ne donne une distance nulle. Un passage près d’un angle peut être praticable avec le glissement en jeu. La géométrie des GLB, les pentes et la marche réelle restent à vérifier avec les [outils de recette](../../outils/plateau/QA_INTERIEURS_001.md). Ce diagnostic ne réserve aucune adresse, ne change aucun statut et ne remplace aucun contrôle.
