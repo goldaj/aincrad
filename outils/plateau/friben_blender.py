@@ -11,7 +11,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from ensembles_blender import SCENES
 
 RECETTES = {
-    "ville":"Friben008", "ponts":"PontsFriben", "tour":"TourFriben"
+    "ville":"Friben008", "ponts":"PontsFriben", "tour":"TourFriben",
+    "suruva":"SuruvaFriben", "mail":"MailFriben", "chateau":"ChateauFriben"
 }
 
 

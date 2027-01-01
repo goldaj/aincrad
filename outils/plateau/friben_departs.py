@@ -13,14 +13,16 @@ POSES = {
     "controle": (0.,4.,2919.,0.,2900.,.113),
     "ponant": (-139.,None,771.,-414.,771.,-.039),
     "levant": (139.,None,760.,415.,760.,-.039),
-    "bassin": (-193.,None,-304.,-282.,-304.,-.055),
+    "bassin": (-282.,24.034,-310.,-282.,-304.,-.064),
+    "suruva": (0.,10.053,1700.,-24.,1714.,.387),
+    "chateau": (0.,24.03,-320.,0.,130.,.066),
     "pont-nord": (0.,16.4,-3310.,0.,-3390.,.053),
     "garde": (0.,4.,-2882.,0.,-2900.,.112),
     "tour": (0.,13.,-4087.,0.,-4140.,.135),
 }
 VUES = {
     "bosquet":"masure", "exterieur":"friben", "ouest":"anneau", "interieur":"suruva",
-    "suruva":"mail", "mail":"chateau", "barbacane":"chateau", "chateau":"mail",
+    "mail":"chateau", "barbacane":"chateau",
     "sanctuaire":"chateau", "branches":"tour", "suspendu":"planches", "planches":"suspendu",
     "chenes":"tour", "serres":"sanctuaire", "relais":"garde", "dalle":"ouest",
 }

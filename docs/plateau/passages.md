@@ -2566,3 +2566,63 @@ python -B outils/plateau/nacres_controle.py
 ```
 
 **Contrôles.** Les GLB des 006 et 007 ont été régénérés dans une destination distincte. Les 32 fichiers sont identiques octet pour octet aux sorties intégrées, de même que le registre du 007. Le registre du 006 diffère uniquement par sa fin de ligne LF au lieu de CRLF. Le contrôle du 008 a mesuré 47 246 appuis sur 2 818,61 m d’axe et 2 923,39 m de détours. Le cylindre vérifie R 52 m et Y 113 m. Le contrôle extérieur relit le terrain du second disque sur 2 991 points du glacis, sur 493,94 m. La vue depuis (0, 24.26, −3900) regarde vers (0, 58, −4140). Continuer à (0, 14.67, −4070) vers le nord. Dans la tour, repère local (0, 1.67, 48.91) vers le nord au premier, puis (−7.729, 1.67, 0) vers (0, 2.09, 2.016) au vingtième. Vues Blender sur processeur, sans la végétation du plateau. Les essais de jeu, de transitions et de VR restent à mener.
+
+### Suruva · De l’avenue du royaume au balcon des cloches
+
+**Lecture.** Le [relevé du 008](../cartes/008-v1/donnees/lectures.csv) retient la capitale スルーヴァ du royaume カレス・オー sur la [planche japonaise de Progressive 10](https://ebookstore.sony.jp/title/10237007/id/LT000256415004805515/), carte de 來栖達也, L020. Depuis le pont sud, l’axe traverse l’habitat, passe entre les étangs puis gagne le château. L011 situe l’ensemble dans le domaine boisé, avec une dimension encore tributaire de la traduction chinoise. L022 conserve la carte traduite. La graphie française et les [implantations V1](../cartes/008-v1/donnees/implantations.csv) sont des choix du projet. Les documents étudiés ne donnent aucun plan de rue coté ni cadrage d’animé pour cette place.
+
+**Proposition.** Le quartier occupe le replat Y 10 autour de (0, 1700). Six rayons et neuf anneaux desservent les 762 empreintes de logis, 84 arbres et 16 kiosques de la carte. La rose de transfert de 6 m est incrustée à fleur de sol, sous un astrolabe porté par quatre câbles. Les charpentes sombres, les toits vert-de-gris, les cloches et les tentures de la guilde sont des inventions. L’avenue de 10 m et les deux sentiers vers le sanctuaire et les dolmens restent libres. La place monte de 53 mm sur son pourtour. Aucun second relief.
+
+**Détours à pied.** Du centre, gagner l’ouverture est du beffroi en (−16.519, 10.053, 1709.819), puis le départ (−22.37, 10.053, 1711.182). Dix volées de 1.90 m alternent entre paliers et galeries. Revenir par le même escalier. En face, la halle à quatre entrées réunit trois cuves, un métier à tisser, des fils de chaîne et des bobines, deux tables de coupe et des lés suspendus. Traversée de (16.2, 10.053, 1714) à (35.8, 10.053, 1714). Les horloges, cloches, boutiques et métiers sont fixes. Les logis ont des façades et, selon le type, un porche traversant.
+
+| Regard | Pieds XYZ | Cible XYZ |
+| --- | --- | --- |
+| Place depuis le nord | −3, 10.053, 1664 | 2, 19.46, 1706 |
+| Station 12 | 0, 10.053, 1700 | −24, 23.4, 1714 |
+| Chambre des cloches | −22.37, 29.053, 1709.82 | −24, 32.46, 1716.07 |
+| Balcon vers la halle | −19.13, 29.053, 1714 | 24, 14.2, 1700 |
+| Métier | 31, 10.053, 1714 | 31, 11.71, 1709.61 |
+
+**Fabrication.** Suivant le [guide Blender sur les instances aux points](https://docs.blender.org/manual/en/5.0/modeling/geometry_nodes/instances/instance_on_points.html), chaque parcelle reçoit rotation et échelle propres sans dupliquer les maillages. Le générateur reprend la distribution de Lexio, les dégagements de Stachion et les gradins continus. Pour les grandes villes, il affecte les 18 variantes en excluant les voisines proches, réserve les accotements par tronçons et partage les poses entre volumes, contacts et ferrures. Après configuration de l’atelier, depuis la racine du projet avec le disque du 008 en place.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import friben_suruva; friben_suruva.construire(pathlib.Path.cwd())"
+python -B outils/plateau/friben_suruva_controle.py
+```
+
+**Contrôles isolés.** 29 GLB (21.16 Mo), 170 maillages, 210 024 triangles en banque, 2 802 500 en pose avec détails et contacts. Les 18 axes passent sur toute leur largeur. 80 104 sondages du relief, 34 548 appuis sur 287 traversées (2 820 m) et 36 534 sur les parcours aller-retour du centre. Les vues Cycles sur processeur ont servi à corriger les fenêtres arrière, la lumière des volées, le fronton de la halle et les attaches des cloches. Relief nu en aperçu, contrôle géométrique sur le disque réel. Trajets dans le moteur, éclairage, affichage de la carte, performances PC et VR restent à vérifier.
+
+### Du mail aux deux étangs et à la rive ouest
+
+Le [008](../../etages/008.md) relie le domaine intérieur au lac annulaire par les deux passages surveillés. Les [lectures L011, L018 à L020](../cartes/008-v1/donnees/lectures.csv) distinguent la traduction de travail de la planche japonaise de *Progressive 10* examinée pour le dossier. J’en retiens les rochers, la forêt aménagée et la composition des deux étangs encadrant le chemin du château. Aucune vue d’animé confirmée. L’axe, les deux haies à 28 m et les quatre départs sont ceux de la [carte du projet](../cartes/008-v1/donnees/traces.json). La cote d’eau, les constructions et les espèces végétales sont proposées pour la marche.
+
+- Depuis Suruva, suivre les colonnes d’émail vers les toits bleus. Quatre passages sous glycine et neuf ouvertures par haie desservent les contre-allées. Au mail, prendre la trouée du couchant à Z 771 ou celle du levant à Z 760.
+- Au couchant, contourner les lotus sous une coupole à douze pointes puis aligner la lunette annulaire et les berges opposées. Au levant, les deux ailes dégagent la vue avant la descente vers les verrières suspendues.
+- Sur la couronne extérieure, suivre le chemin du cap à Z −220, franchir la voûte, descendre les deux volées et repérer l’arche dans le lac depuis la rose des vents. Les deux lunettes fixes sont décoratives. Les marches finissent au belvédère sans rejoindre l’île.
+
+Après le disque, déclarer `SCENES["MailFriben"]="friben"`, puis appeler `friben_mail.construire(racine, "MailFriben")`. Les pontons reprennent les pilotis du 006. Les terre-pleins et les ouvertures sont calculés dans le même plan que les trajets. Les rives sont échantillonnées sur le maillage final autour des deux centres. Le [tutoriel Godot sur MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) guide le regroupement des motifs en cellules indépendantes de 76 m avec détails rapprochés.
+
+Blender 4.5.17 sur un cœur. `python -B outils/plateau/friben_mail_controle.py .` vérifie les quatre départs sur disque, l’axe dégagé sur 10 m, les six perspectives et 857,6 m de parcours cumulés dont les boucles sur pilotis. Pour les pontons, 4 158 sondes du terrain et 12 903 appuis sur trois lignes, écart maximal 1,14 cm à la jonction d’une courbe. Les trois parcours reviennent au palier par l’autre branche. Les vues Cycles utilisent les triangles du terrain de jeu et une nappe simplifiée. Vérifier en jeu la chaussée de l’axe, le raccord au bâti, le feuillage animé, les ombres et le mouvement. Aucun essai au casque pour ce lot.
+
+La mise en commun des corbeilles de fleurs conserve 4 643 376 triangles en situation avant l’inscription des contacts des plantations et du mobilier dans le registre. Le total vérifié avec ces contacts est de 4 663 716 triangles toutes portées confondues. Les vingt-deux GLB passent de 66 209 172 à 49 938 340 octets et de 660 322 à 500 778 triangles sources. Le coût de l’affichage reste à mesurer en jeu.
+
+### 008 · Porte et château du royaume
+
+Le [relevé du 008](../../etages/008.md) et les [lectures L020 et L021](../cartes/008-v1/donnees/lectures.csv) décrivent la planche japonaise de *Progressive* 10. Depuis les deux étangs du sud, l’axe rejoint une enceinte circulaire, des maçonneries claires et des flèches bleues. Le nord du site est en partie masqué. Le trait sur l’eau turquoise à l’ouest peut correspondre à un franchissement. Le [dossier du roman](../sources/progressive-9-10.md) a été relu. Aucune vue d’animé de ces cadrages n’y est établie. La planche originale n’a pas été rouverte.
+
+**Implantation.** Les [repères 16 à 18](../cartes/008-v1/donnees/reperes.csv) et les [axes](../cartes/008-v1/donnees/traces.json) du projet fixent la porte en (0, 10, 130) et le château en (0, 24, −320). Le rayon de 450 m suit l’écart entre ces deux points. Les trois voies conservent leurs largeurs de 10, 6 et 9 m. La passerelle de 4 m suit le trait de (−381, −310) à (−181, −310). Son approche ouest se prolonge sur 39 m pour rejoindre la pente. Le disque passe de Y 0,42 à Y 23,37 sur le contour du bassin. Une digue en pierre retient l’eau à Y 23,56. Le repère 18 est dans l’eau à Z −304. Pour arriver à pied, poser le joueur en (−282, 24.034, −310) sur le pont. Cette eau de cour est une surface décorative fixe.
+
+Le cloître des parterres, les astres du transept, le buffet d’orgue, la table du lac, la nef et sa tribune sont des inventions. La marche traverse les ailes sur Z −310. Les deux volées de 36 marches à X ±20 relient le sol au balcon à Y 28,834. Les tours, les salles hautes et le sommet des courtines restent fermés.
+
+**Reproduction.** Le [guide Blender du biseau](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/edge/bevel.html) a servi au choix des chanfreins du mobilier vu de près. Réemploi des croupes de Lexio avec un canal d’ardoise préservant les bleus, du tablier de Harin, du contrôle des galeries et du recul des relais. Depuis le projet configuré avec le disque de jeu du 008, une commande produit la scène et l’autre relit les trajets.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import friben_chateau; friben_chateau.construire(pathlib.Path.cwd())" -- .
+python -B outils/plateau/friben_chateau_controle.py
+```
+
+**Essais.** Sur le disque de référence et les GLB réassemblés, 18 trajets au sol couvrent 2 597,36 m. Sur le bassin et la tribune, 14 412 mesures d’appui couvrent 975,16 m, avec un écart maximal de 1,6 cm sur les ouvrages et de 4,5 cm au raccord du pont. La pointe culmine à Y 110,693. La scène comprend 22 secteurs et 7 banques, 2 046 poses et 224 lumières déclarées. Les 29 GLB occupent 33,63 Mo. Le contrôle visuel sur processeur part de (0, 25.42, −86) face au nord, de (−381, 25.70, −310) face à l’est et de (0, 30.50, −367) face au sud depuis la tribune. Reste à vérifier dans le moteur le raccord des chaussées, le rendu des lumières, la marche et la VR.
+
+### Bois de la couronne et du domaine intérieur
+
+Les [semis de l’anneau](../../outils/plateau/friben_bois.py) utilisent les appuis du disque partagé avec le jeu, les travées du lac, la découpe des voies et les réserves des quartiers. Le domaine royal ménage l’axe de l’eau, les deux chaussées, les contrôles et les terrasses basses. La forêt se referme à l’est et découvre les prés du sud. Sur la révision du disque à 37 813 195 octets, le semis initial comprend 96 742 charmes, 14 122 pins et 404 saules. Avec les brins et les éléments de chaque sujet, il produit 654 371 poses sur 9 831 cellules. Les banques du 006 sont partagées. Lancer `python -B outils/plateau/friben_bois.py` après toute modification du terrain, des voies ou des emprises.
