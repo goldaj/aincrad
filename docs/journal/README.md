@@ -541,6 +541,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 1ᵉʳ janvier 2027** — 005, la [place et le guet](../plateau/passages.md#la-place-des-lampions-et-le-guet) reprennent les rues et les motifs du marché dans une composition propre à la ville. L’affiche officielle du 2 juillet 2022 a été examinée directement. Deux repères ajoutés, 666 et 667. Les [contrôles et les limites](../plateau/essais.md#005--les-deux-côtés-du-marché-et-les-marches-du-guet) distinguent la lecture au couchant du visuel nocturne. La terrasse ouvre sur cinq coupes de palier. Le décor des îlots alentour demeure en travail.
 
+- **Assistant, 1ᵉʳ janvier 2027** — Le [belvédère du dédale](../plateau/essais.md#005--nuages-au-pied-des-murailles) réemploie le volume de nuages de l’auberge. La limite suit le cercle du 005. Le repère 619 s’approche du garde-corps. La tour de `0c65f40b2` est reprise dans la branche intégrée à `97f8ddecf`. La coordination garde le passage réel vers le 006.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

@@ -1,8 +1,9 @@
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, depth_test_disabled, shadows_disabled, cull_disabled, fog_disabled;
 
-// La nappe se tient sous la corniche, dans la dépression à l'ouest. Chaque
-// oeil arrête son rayon à la première pierre visible. Aucune image du lieu.
+// Nappe basse sous la corniche de l'auberge ou au-delà du bord du plateau.
+// Le relief du banc est dans le monde, le premier plan est propre à chaque œil.
+uniform float rayon = 4840.;
 uniform sampler2D profondeur : hint_depth_texture, filter_nearest, repeat_disable;
 uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
 uniform sampler3D bancs : filter_linear, repeat_enable;
@@ -60,7 +61,7 @@ vec3 crepuscule(vec3 d,float ligne) {
 	return ciel+ligne*vec3(.236,.089,.043)*feu;
 }
 
-vec4 banc(vec3 origine,vec3 d,float distance_utile,vec3 fond,float eclat) {
+vec4 banc(vec3 origine,vec3 d,float distance_utile,vec3 fond,float eclat,bool dehors) {
 	float plongee=max(.003,-d.y);
 	float avant=max(.0,(origine.y-36.421)/plongee);
 	float fond_utile=min(distance_utile,(origine.y-15.67)/plongee);
@@ -80,7 +81,7 @@ vec4 banc(vec3 origine,vec3 d,float distance_utile,vec3 fond,float eclat) {
 		if (i>=compte || reste<.022) break;
 		float t=avant+(float(i)+.206+.588*alea)*section;
 		vec3 p=origine+d*t;
-		float rive=1.-smoothstep(281.,303.,p.x);
+		float rive=dehors?smoothstep(rayon,rayon+22.,length(p.xz)):1.-smoothstep(281.,303.,p.x);
 		if (rive<=.001) continue;
 		vec2 motif=p.xz*vec2(.00418,.00622)+derive;
 		float houle=textureLod(bruit,motif*.512+.217,.881).r-.5;
@@ -96,7 +97,10 @@ vec4 banc(vec3 origine,vec3 d,float distance_utile,vec3 fond,float eclat) {
 		vec3 couleur=mix(ombre,reflets,smoothstep(.162,.896,lumiere));
 		couleur+=vec3(.17,.214,.331)*forme.a*(1.-forme.g)*(.494+.47*soir);
 		couleur+=vec3(.994,.443,.177)*eclat*(.106+.477*lumiere);
-		couleur=mix(couleur,fond,smoothstep(64.,479.,t));
+		if (dehors) {
+			couleur=mix(couleur*vec3(.474,.682,.94),couleur,smoothstep(.15,.769,lumiere));
+			couleur=mix(couleur,fond,smoothstep(171.,632.,t));
+		} else couleur=mix(couleur,fond,smoothstep(64.,479.,t));
 		toute+=couleur*(reste*epaisseur);
 		reste*=1.-epaisseur;
 	}
@@ -114,19 +118,38 @@ void fragment() {
 	vec4 camera=INV_PROJECTION_MATRIX*vec4(ndc,1.);
 	vec3 d=normalize(mat3(INV_VIEW_MATRIX)*camera.xyz);
 	float profondeur_vue=z<.0000001 ? 7100. : length(camera.xyz)/max(.000001,camera.w);
-	float poids=(1.-smoothstep(34.,165.,abs(origine.z-3800.)))*smoothstep(22.,38.77,origine.y);
-	poids*=smoothstep(193.,299.,origine.x)*(1.-smoothstep(352.,501.,origine.x));
-	poids*=smoothstep(.051,.537,-d.x)*(1.-smoothstep(94.,138.,origine.y));
-	if (poids<.0001 || profondeur_vue<max(2.,origine.x-304.)) discard;
+	float r=length(origine.xz);
+	bool dehors=r>rayon-501.;
+	float poids;
+	float bord;
+	if (dehors) {
+		// La nappe suit la courbe réelle du disque, même à la tangente.
+		poids=smoothstep(rayon-490.,rayon-236.,r)*(1.-smoothstep(127.,188.,origine.y));
+		poids*=smoothstep(-.381,.138,dot(d.xz,origine.xz/r))*smoothstep(-2.,12.,origine.y);
+		bord=rayon-r;
+		origine.y+=21.;
+	} else {
+		poids=(1.-smoothstep(34.,165.,abs(origine.z-3800.)))*smoothstep(22.,38.77,origine.y);
+		poids*=smoothstep(193.,299.,origine.x)*(1.-smoothstep(352.,501.,origine.x));
+		poids*=smoothstep(.051,.537,-d.x)*(1.-smoothstep(94.,138.,origine.y));
+		bord=origine.x-304.;
+	}
+	if (poids<.0001 || profondeur_vue<max(2.,bord)) discard;
 	float couchant=smoothstep(.03,1.,soir);
 	float eclat=pow(max(.0,dot(d,soleil)),21.);
-	vec3 lointain=crepuscule(d,exp(-abs(d.y)*36.));
+	vec3 lointain=vec3(.132,.157,.371)+vec3(.183,.132,.153)*exp(-abs(d.y)*12.);
+	if (couchant>.001 && (!dehors || d.x<-.196)) {
+		vec3 couchant_ouest=crepuscule(d,exp(-abs(d.y)*36.));
+		lointain=dehors?mix(lointain,couchant_ouest,smoothstep(.196,.753,-d.x)):couchant_ouest;
+	}
 	vec3 fond=mix(vec3(.748,.926,1.128),lointain,couchant);
-	vec4 plume=banc(origine,d,profondeur_vue,fond,eclat);
+	vec4 plume=banc(origine,d,profondeur_vue,fond,eclat,dehors);
 	float couche=1.-smoothstep(.003,.051,d.y);
-	float air=smoothstep(14.,43.,profondeur_vue)*couche*(1.-smoothstep(272.,302.,origine.x+d.x*min(profondeur_vue,973.)));
+	vec2 fin=origine.xz+d.xz*min(profondeur_vue,973.);
+	float air=smoothstep(14.,43.,profondeur_vue)*couche*(dehors?smoothstep(rayon,rayon+30.,length(fin)):1.-smoothstep(272.,302.,fin.x));
 	air*=mix(.694,1.,smoothstep(36.,163.,profondeur_vue));
 	float haut=couchant*(1.-smoothstep(.198,.746,d.y))*smoothstep(99.,270.,profondeur_vue);
+	if (dehors && z>.0000001) haut=.0;
 	float voile=clamp(max(air,haut),.0,1.);
 	float grain=textureLod(bruit,vec2(d.z*2.1,d.y*3.134)+.641,2.).r;
 	vec3 dessous=mix(fond,mix(vec3(.404,.686,.951),vec3(.093,.069,.214),couchant),

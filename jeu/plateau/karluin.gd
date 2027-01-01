@@ -160,6 +160,7 @@ func construire(p:Node) -> void:
 	if capture:
 		var voile:=QuadMesh.new()
 		voile.size=Vector2(2.,2.)
+		stratus.set_shader_parameter("rayon",RAYON)
 		nuages=_volume(salle,voile,stratus)
 		nuages.position=Vector3(316.,40.,3800.)
 		nuages.extra_cull_margin=412.
@@ -268,7 +269,9 @@ func regler(p:Node,opt:Dictionary) -> void:
 
 func _lumiere(q:Vector3) -> void:
 	if nuages:
-		nuages.visible=q.y>21. and q.y<139. and q.x>192. and q.x<502. and absf(q.z-3800.)<166.
+		var rive:=q.y> -2. and q.y<188. and Vector2(q.x,q.z).length()>RAYON-490.
+		nuages.visible=rive or (q.y>21. and q.y<139. and q.x>192. and q.x<502. and absf(q.z-3800.)<166.)
+		if nuages.visible: nuages.position=q
 	var mine:=1.-smoothstep(230.,491.,Vector2(q.x,q.z).length())
 	abri=profondeur_locale(q)
 	plan.sous_voute=profondeur_locale(joueur.position)>.24
