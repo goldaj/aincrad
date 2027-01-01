@@ -50,7 +50,7 @@ VISITES_003 = {
     "voies": "--zumfut --route",
 }
 VISITES.update(VISITES_003)
-COUVERTURES_004 = (512, 538, 545, 559, 572)
+COUVERTURES_004 = (512, 538, 545, 559, 572, 590)
 ESCALES_004 = (502, 505, 519, 527, 536, *COUVERTURES_004, 547, 551, 554, 558,
                573, 574, 575, 533, 576, 577, 579,
                580, 581, 582, 583, 584, 528, 585, 586, 587, 588, 589)
@@ -130,7 +130,8 @@ TEMOINS.update({
                + ["canaux_%d_%s" % (n, test) for n in COUVERTURES_004
                   for test in ("plafond", "dessus", "sous_abri")]
                + ["canaux_558_plafond", "canaux_512_quai_couvert", "canaux_538_quai_couvert",
-                  "canaux_589_pont_calfats", "canaux_589_hangar"],
+                  "canaux_589_pont_calfats", "canaux_589_hangar",
+                  "canaux_590_belvedere", "canaux_590_coupe_plan"],
     "conduits": ["rive_00_0_parcours", "rive_06_1_parcours", "rive_11_0_bief_117",
                  "rive_11_1_bief_240", "rive_34_1_parcours", "rive_43_0_parcours",
                  "rive_48_0_cote_11", "rive_52_1_parcours", "rive_53_0_cote_39",
@@ -140,8 +141,8 @@ TEMOINS.update({
                  "rive_70_0_cote_17", "rive_71_0_cote_38", "rive_72_1_cote_04",
                  "rive_73_1_parcours", "rive_74_0_cote_06", "rive_75_1_parcours",
                  "rive_76_0_cote_09", "rive_77_0_cote_11", "rive_78_1_cote_18",
-                 "rive_79_0_cote_05", "rive_80_1_parcours", "rovia_itineraires"]
-                + ["rive_%02d_%d_appui_continu" % (i, s) for i in (19, 20, 78, 79, 80) for s in (0, 1)],
+                 "rive_79_0_cote_05", "rive_80_1_parcours", "rive_81_0_cote_55", "rive_81_1_cote_03", "rovia_itineraires"]
+                + ["rive_%02d_%d_appui_continu" % (i, s) for i in (19, 20, 78, 79, 80, 81) for s in (0, 1)],
     "refuges": ["granit_10_salle", "granit_18_revenir", "granit_18_fermeture"],
     "granit": ["granit_20_aller_porte_fermee", "granit_20_aller_halte_haute",
                "granit_01_retour_sortie"],

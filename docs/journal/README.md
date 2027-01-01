@@ -3052,3 +3052,7 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Assistant** — La coordination reprend sur `coordination/reprise-001`, depuis `c7b2d2e73`, les sources laissées en réserve après `778d9ae56`. Les dix-huit repos de la tour, la grotte, Medai et le vestibule restent à produire et à vérifier en copie distincte. Préserver les contacts, les reliefs, les passages au 002 et la copie des auteurs. Les maisons ordinaires du 001 gardent leur circuit de réservation et de validation individuel.
 - **Assistant** — Après raccord avec les cartes de `bedfbe729`, la [reprise des passages et des repos](../plateau/essais.md#galeries-et-repos-du-001--1er-janvier-2027) conserve les contacts et les plans. Les 253 contrôles de parcours et les 200 appuis complémentaires passent sur PC. Les 77 angles relus servent aux reprises suivantes. Aucune nouvelle distribution ni validation au casque.
+
+### Reprise du cadran et des jardins du 004 · 1er janvier 2027
+
+- **Assistant** — La coordination reprend seule sur `coordination/reprise-004`, depuis `56ee49cb3`, deux études laissées hors de la livraison `19543f76c`. D’abord le cadran de Rovia, puis les jardins d’Usco. Les registres, les coupes, le menu et les contrôles du 004 évoluent ensemble. Les anciennes copies et le travail d’Éclaire restent indépendants.

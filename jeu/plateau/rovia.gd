@@ -91,6 +91,8 @@ func abrite(q:Vector3) -> bool:
 	if galerie.dedans: return true
 	if absf(q.x+1080.)<4.1 and absf(q.z+4140.)<3.51 and q.y<7.6: return true
 	if absf(q.x+2900.)<14.5 and absf(q.z-3003.6)<14.47 and q.y<35.99: return true
+	if absf(q.x-1014.23)<6.31 and absf(q.z+2853.26)<6.31 and q.y>2.91 and q.y<46.213: return true
+	if absf(q.x-1063.13)<3.16 and absf(q.z+2961.)<2.31 and q.y<8.23: return true
 	if absf(q.x-963.)<13. and absf(q.z+2691.036)<16.85 and q.y<7.11: return true
 	if absf(q.x-975.54)<7.576 and absf(q.z+2731.63)<5.36 and q.y<7.83: return true
 	return false

@@ -16,6 +16,19 @@ def arrivee(ident):
 
 
 class ToitsDuQuatrieme(unittest.TestCase):
+    def test_cadran(self):
+        from rovia_cadran_plan import FUT, HAUT, VIS
+        x,y,z=arrivee(590)
+        self.assertAlmostEqual(y,HAUT)
+        fichier=ART/"tour_des_heures.glb"
+        self.assertAlmostEqual(dessus(fichier,"AppuisCadran",Aplomb(x,y+1.79,z)),y,delta=.009)
+        self.assertAlmostEqual(dessus(fichier,"AppuisCadran",Aplomb(x,70.,z)),46.816,delta=.011)
+        x,_,z=FUT
+        confronter(fichier,"CadranDesPasses","AppuisCadran",
+                   [(x+i,70.,z+j) for i,j in [(0.,-5.796),(5.76,.137),(-.352,4.632),(-5.448,.737)]])
+        doc=json.loads((JEU/"monde"/"rovia.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(doc["cotes_marche"]["81"]),4*VIS.tours*3+8)
+
     def test_pignons(self):
         from rovia_calfat_plan import pignons
         d=json.loads((JEU/"monde"/"rovia.json").read_text(encoding="utf-8"))

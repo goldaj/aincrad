@@ -1,4 +1,4 @@
-"""Accès du dernier village et des calfats. Contrôle sur les volumes exportés.
+"""Accès aux lieux et liaisons de Rovia. Contrôle sur les volumes exportés.
 
 Les appuis et les modèles réemployés ont des origines distinctes. Les lire
 dans les mêmes axes que le jeu, sans lancer Blender ni charger le monde.
@@ -48,19 +48,35 @@ def venelles(plan,*,verifier_plan=True):
     return chemins
 
 
+def cadran(plan,*,verifier_plan=True):
+    from rovia_cadran_plan import axes, PARVIS
+    chemins=dict(axes())
+    if verifier_plan: verifier_traces(plan,chemins)
+    x,y,z=PARVIS
+    chemins["loge_ouest_est"]=[(x-4.141,y,z),(x+4.141,y,z)]
+    chemins["loge_nord_sud"]=[(x,y,z-3.739),(x,y,z+3.841)]
+    return chemins
+
+
+ZONES={
+    "village":("Dernier village",entrees,SECTEURS),
+    "calfat":("Quartier des calfats",venelles,("Calfat004","Chantier004")),
+    "cadran":("Chambre des heures",cadran,("Cadran004",)),
+}
+
+
 def verifier(zone="village"):
     plan=json.loads((JEU/"monde/rovia.json").read_text(encoding="utf-8"))
     doc=json.loads((JEU/"monde/quartiers_rovia.json").read_text(encoding="utf-8"))
-    secteurs=SECTEURS if zone=="village" else ("Calfat004","Chantier004")
+    libelle,traces,secteurs=ZONES[zone]
     registre={"chantiers":{k:doc["chantiers"][k] for k in secteurs}}
     art=JEU/"art/rovia"
-    chemins=(entrees if zone=="village" else venelles)(plan)
-    espace=Degagement(chemins)
+    espace=Degagement(traces(plan))
     for chantier in registre["chantiers"].values():
         espace.lire(art,chantier["lots"])
     cles=sorted({cle for secteur in registre["chantiers"].values() for cle in secteur["instances"]})
     espace.lire(art,cles,registre)
-    espace.verifier("Dernier village" if zone=="village" else "Quartier des calfats")
+    espace.verifier(libelle)
 
 
 def avant_export(lots):
@@ -68,8 +84,9 @@ def avant_export(lots):
     from gabarit_blender import examiner
     plan=json.loads((JEU/"monde/rovia.json").read_text(encoding="utf-8"))
     for nom in lots:
-        if nom not in ("voiles","toilerie","ouvrages","cordiers","calfat"):raise ValueError(nom)
-        chemins=(venelles if nom=="calfat" else entrees)(plan,verifier_plan=False)
+        zone="village" if nom in ("voiles","toilerie","ouvrages","cordiers") else nom
+        if zone not in ZONES or nom=="village": raise ValueError(nom)
+        chemins=ZONES[zone][1](plan,verifier_plan=False)
         def controler(g):
             espace=Degagement(chemins)
             examiner(espace,g,JEU/"art/rovia")
@@ -80,9 +97,9 @@ def avant_export(lots):
 if __name__=="__main__":
     if "--" in sys.argv:
         avant_export(sys.argv[sys.argv.index("--")+1:] or ["toilerie"])
-    elif sys.argv[1:]==["calfat"]:
-        verifier("calfat")
+    elif len(sys.argv)==2 and sys.argv[1] in ZONES:
+        verifier(sys.argv[1])
     elif len(sys.argv)==1:
         verifier()
     else:
-        raise SystemExit("rovia_gabarits.py [calfat]")
+        raise SystemExit("rovia_gabarits.py [village|calfat|cadran]")

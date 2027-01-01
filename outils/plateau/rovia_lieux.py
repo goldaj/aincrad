@@ -758,6 +758,12 @@ def completer(d):
     halte(d,"calfats","Le pont des calfats",
           "De part et d’autre du passage des barques, les logis de bois encadrent une coque en chantier. Sur l’autre rive, les rames sèchent à l’abri des balcons.",
           (x,y,z-.426),(961.74,.067,-2749.23))
+    from rovia_cadran_plan import axes,poste
+    for nom,points in axes():
+        d["detours"][nom]=[[x,z] for x,y,z in points]
+        d["sondes"][nom]=points[0][1]+.871
+        cotes(d,nom,{i:y for i,(_,y,_) in enumerate(points)})
+    halte(d,*poste())
     for k in (0,4):
         vus=set()
         for station in d["stations"]:
