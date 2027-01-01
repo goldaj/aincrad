@@ -3672,3 +3672,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Atelier des oiseaux de cuivre : automates, engrenages et maquettes. Les cinq rideaux ont été dégagés des appuis (+30,098 mm, 1 484 croisements stricts éliminés) ; la barre et les pans de la baie centrale F1C dégagent la solive (+10,541 mm, 576 croisements de l'assemblage vers zéro). Les attaches historiques restent en place, pas de prétention à l'absence globale de croisements. Les deux niveaux, les décors, le plan et les interfaces existants sont préservés. Avis artistique indépendant favorable à cette norme historique, régression E42 réussie.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `529b9a046d167ea771de44629197d9be6c2c4ef20c7e77adff1d7b6151ccd74b`, plan QA `ead2a2b8bad6ade3edee2b65c3141e0596203d06426cac6b948dbedf3ba677b6`, revue indépendante `8db3f568d29e11c7a4fda344109130a2e3fa163c640a31428955a2a0c0c48c69`. Reçu de régression prospectif `8b20a525a83142b6ff78567cda69ed7323ac4da4230af27e5961e6e3244184dd`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Tonnellerie des sources E00046 — contrôle final du 1 janvier 2027
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `83130df4a92ba074a6e6522c27da4cdf2b9e8189`. [Fiche](../atelier/001/e00046.md). GLB `8f2c7a0a2cd88db9d9ea49d458aaa815333e7be5a623a362fa08db65eb0f269e`, plan canonique `e81bdf7d2ad08925cb799c534f6a607498dcf830af32b2e115e976ffd6a65fec`. Recette isolée : 620/620 contrôles, 46 nouvelles vues, 187.04 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 56/56, 0 vues | `851e2c4aadc5b75bbabf9263214f326a8a98032d6cde60c6d3429514af125697` |
+| marche | 170/170, 0 vues | `901991479786de5cb7bfcf2e05bbb012dfe9247377fd0d93e6c15c1709126afe` |
+| jour | 197/197, 23 vues | `c1dd9efede5c1334ab37c1c44f3ed3d6d9cce5d6d6c8f38bb76c9d06ff761404` |
+| soir | 197/197, 23 vues | `02677668432ac8f8c0a270e50e2dbd5aa3c9c9b71c88e13b5b3bdb70a0ac776f` |
+| Régression E00044 | 122/122 | `da9ca532f94b065a8435ac2f07c75d9542c4d8b3591d528ca3308226e45ba135` |
+
+Tonnellerie des sources : les trois anneaux et trois outils de l'etabli ont ete rearranges sans suppression (427 croisements stricts indesirables cibles elimines), plan et mobilier conserve. Avis artistique independant favorable au standard historique; regression E44 verifiee. Aucune affirmation de zero intersection globale.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `50e8a37ce02ec77a7d9f555d00c92a365eff832ce41a7cdc8cc1730f492710dd`, plan QA `4049d3af372bd66501356a3f294ded624777e734721f709c9977730df3949578`, revue indépendante `94f6b95303fdb1efc7313f9d070357b766a87cdda345a1e287cb2a4d9bd40834`. Reçu de régression prospectif `b4198beef877eb7e6741f2873f7a17bf9e00d852f8953550a6d170784c66c268`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

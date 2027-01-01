@@ -2889,3 +2889,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00042** — [Recette finale](../plateau/essais.md#logis-du-rucher-de-cire-e00042--contrôle-final-du-31-décembre-2026) : 911/911, 56 nouvelles vues, 401.35 m à pied et régression E00041 112/112. Revue indépendante favorable.
 
 - **Assistant · E00044** — [Recette finale](../plateau/essais.md#atelier-des-oiseaux-de-cuivre-e00044--contrôle-final-du-1-janvier-2027) : 483/483, 46 nouvelles vues, 168.90 m à pied et régression E00042 256/256. Revue indépendante favorable.
+
+- **Assistant · E00046** — [Recette finale](../plateau/essais.md#tonnellerie-des-sources-e00046--contrôle-final-du-1-janvier-2027) : 620/620, 46 nouvelles vues, 187.04 m à pied et régression E00044 122/122. Revue indépendante favorable.

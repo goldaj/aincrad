@@ -923,6 +923,20 @@
       },
       "preuve": "docs/plateau/essais.md#atelier-des-oiseaux-de-cuivre-e00044--contrôle-final-du-1-janvier-2027",
       "plan_sha256": "af6fd0405708bc0952b6444f9334f382d3e49771a34ddfc88d30186682fd4acd"
+    },
+    "E00046": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00046.glb": "8f2c7a0a2cd88db9d9ea49d458aaa815333e7be5a623a362fa08db65eb0f269e"
+      },
+      "preuve": "docs/plateau/essais.md#tonnellerie-des-sources-e00046--contrôle-final-du-1-janvier-2027",
+      "plan_sha256": "e81bdf7d2ad08925cb799c534f6a607498dcf830af32b2e115e976ffd6a65fec"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"
