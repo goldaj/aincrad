@@ -3,8 +3,8 @@ extends Node2D
 ## Une translation du joueur dans les mêmes secteurs ne refait aucun maillage.
 const Bloc=preload("res://plateau/bloc_secteur.gd")
 const Encre=preload("res://interface/relief_carte.gdshader")
-# Le point de vue du lac de Talpha ouvre un rectangle de cinq cases sur trois.
-const MAX_SECTEURS=16
+# Cinq cases sur quatre au Grand dédale, dont trois sont hors du disque.
+const MAX_SECTEURS=20
 var flux:FileAccess
 var actifs:={}
 var lectures:=0
@@ -81,7 +81,7 @@ func _ajouter(cle:int,d:Dictionary) -> bool:
 	return true
 
 func afficher(d:Dictionary,site:String,rang:int,centre:Vector2,taille:Vector2,pas:float,sous:bool) -> bool:
-	if pas<=0. or pas>2. or sous or not d.has("secteurs"):
+	if pas<=0. or pas>2.25 or sous or not d.has("secteurs"):
 		if flux: vider()
 		return false
 	var n:=int(d.cote)
