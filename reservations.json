@@ -1278,11 +1278,31 @@
           "pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058565854
+        },
+        {
+          "asset_sha256": "fe0a428c5d13ca9f1d9ad341bd79962f6a2541f7fa05e2f30c92b3e3641ee275",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "a096ab929cb5fc7a0b3976fc8a2a1a6ed02f37169829814ecf12a954036024a2",
+          "inventory_source_commit": "f2c84356c879088ed43364ec501d24aa04e1fafe",
+          "inventory_summary_sha256": "4e73afc871fc01adfce375bddda73df64ca9d938fd5b75593444b2821c64cdbe",
+          "main_pin": "d76269d05450451d15890b246640a04854e9367a",
+          "nonce": "07d41e27def044df8c25586956deb91b",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "atelier-artisan",
+          "pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
+          "plan_sha256": "58f33e4787ac336cfacb73588996534645aea17f144dd1eef265d3821a3386b1",
+          "prior_candidate_pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "e3149fd90c57e724399392a41587b346688f6028",
+          "reason": "Candidat historique E64 relais de coursiers et logement, reprise exacte avec consentement atelier-artisan. Recette native et artistique obligatoires, aucune validation presumee.",
+          "refs_sha256": "900431019a599943947aa634310c069fa39e000a30cafb6b3b0196f8e6bdfe35",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-19-e00064",
+          "utc_ns": 1798771361168374100
         }
       ],
-      "owner": "unassigned",
+      "owner": "atelier-artisan",
       "pin": "a35890829b6f545cd08cf8db8f055c96410c6b94",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00065": {
       "history": [
