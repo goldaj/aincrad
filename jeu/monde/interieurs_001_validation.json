@@ -951,6 +951,20 @@
       },
       "preuve": "docs/plateau/essais.md#logis-des-joncs-souples-e00047--contrôle-final-du-1-janvier-2027",
       "plan_sha256": "360b5de462e8866cc7b151892f611b33dcb5e74e435ed36c47d8ba82a8781bb3"
+    },
+    "E00070": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00070.glb": "63aaeb92609317825297ec64c62c8a01012f8c608814574bd79ec89d080fb687"
+      },
+      "preuve": "docs/plateau/essais.md#bains-des-pierres-douces-e00070--contrôle-final-du-1-janvier-2027",
+      "plan_sha256": "2713f3c263471ea8783c3dfa39b7d8f39724702de916a9dbc6a8fcbb03af2e17"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

@@ -3704,3 +3704,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Logis des joncs souples : contrôle ciblé des rideaux, des attaches et du pot de joncs, artisanat de vannerie et trois niveaux conservés. Revue indépendante favorable au standard historique, 62 vues jour/soir et régression E46. Aucune affirmation d'absence exhaustive d'intersections ni de qualité AAA.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `f582d9d6d9a97cfe8f2a268593bf9852ce7776c9ffefdcf75c56964fffd981d5`, plan QA `0bce07a6e83bec8c6dc0b5eb95ad5706debcb7f643b9991498be4bef25f23b1a`, revue indépendante `36ee69f1989ac61111a515ceb9e4b2349113be0a54b175ce9cfae553370cf25a`. Reçu de régression prospectif `e96c1bf92005c309970211998fc221ad6fdfd522aadc47380e7df1f6125882e9`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Bains des pierres douces E00070 — contrôle final du 1 janvier 2027
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `146be6e77469fa7fe6e971875073b3a98f50e0f3`. [Fiche](../atelier/001/e00070.md). GLB `63aaeb92609317825297ec64c62c8a01012f8c608814574bd79ec89d080fb687`, plan canonique `2713f3c263471ea8783c3dfa39b7d8f39724702de916a9dbc6a8fcbb03af2e17`. Recette isolée : 447/447 contrôles, 44 nouvelles vues, 108.38 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 59/59, 0 vues | `696c0fa41e7e7bbb92af623c01a8c9b91edfe079af6278d4073234ff9a9e10fb` |
+| marche | 112/112, 0 vues | `c7e2196e02470f5186eabcf77730835fdcb27a5402db92149d86ae802399b0d1` |
+| jour | 138/138, 22 vues | `b4d50f8fc77d62b48a8fe17ff089058ea72dbd376e22c3f1ffb0d1c857461956` |
+| soir | 138/138, 22 vues | `6a5c2513d319a94953bfcc877cb2cb1204f86f5e43e176e87988fea7351f9034` |
+| Régression E00047 | 270/270 | `ac8072cd90b891453f0f1fc1d8a4197959c47b4036f19eedf867c27dc8380a6c` |
+
+Bains des pierres douces : cinq pans et suspension F1C repris pour dégager les appuis et la poutre, sans modifier le plan. Revue indépendante favorable au standard historique ; 44 vues jour/soir, régression E47. Aucune affirmation d'absence exhaustive d'intersections ni de qualité AAA.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `77b7b814aff16e40566b20c2261628418905167d5fc6752bedc1fb6bf0fd8a07`, plan QA `c74c3d984151a01ef67f066ce15462771ffec93e092b7f7692f2f7a698232bd8`, revue indépendante `bbd82a7c4d74ef3b015076aab030d410869810cf359b5b3f4cb90f301819281f`. Reçu de régression prospectif `7d163fee7be4038bc772169b9409ff2c2bcf23f275815af4dfb21da7afce5809`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
