@@ -1250,6 +1250,14 @@ La [scène éditable](../../sources/plateau/Pavillon005.blend) est issue du [pav
 
 Les [contrôles du disque](essais.md#appuis-du-pays-des-ruines) précisent les dépendances du chantier.
 
+### Le méridien rompu au 005
+
+En arrivant de la tour du 004, le dessin de la forteresse sur la porte, les colonnes sous la coupole et les asters donnent le départ du 005. Le [pavillon à demi ruiné, L016](../cartes/005-v1/donnees/lectures.csv), et le regard en direction de la ville proviennent d’un passage traduit en chinois dont le japonais reste à vérifier. Le [pavage et les asters](../../outils/plateau/karluin_asters.py), la [lunette de bronze](../../outils/plateau/karluin_meridien.py), les cercles d’observation et les [vestiges au bord de la chaussée](../../outils/plateau/karluin_bords.py) sont des créations du projet. Garder la percée vers Karluin entre les deux fûts courts.
+
+Depuis le 601, longer le bord gauche de la chaussée. Deux volées de 18 marches et une passerelle mènent à la terrasse octogonale à 64,12 m. Le 679 donne la grande lunette de profil. Au 680, avancer jusqu’à l’oculaire en regardant les bagues du tube, puis suivre les étoiles du dallage jusqu’à la seconde descente. Deux volées de 22 marches conduisent à un chemin bordé de fleurs. Les cercles de bronze encadrent la terrasse quand on revient du bout de l’allée. Tourner sous le pont et retrouver la chaussée. Le [profil des marches](../../outils/plateau/karluin_meridien_plan.py) et le passage sous la voûte doivent rester praticables en sens inverse. La lunette est un décor fixe. La longue-vue dans la chambre de l’auberge garde son propre repère au 665.
+
+Les [deux séries de poses](../../outils/plateau/karluin_voies.py) couvrent le départ du pavillon et les premiers 897 m de la route. Les masses de pierre conservent leurs appuis. Les feuillages et les frises suivent une portée plus courte qui s’étend avec le détail choisi. Les [essais du belvédère](essais.md#le-belvédère-du-méridien-au-005--1er-janvier-2027) donnent le périmètre et les limites.
+
 ### La descente sur Karluin
 
 L016 place la forteresse sombre et les lumières de Karluin au nord-est du pavillon. L’axe de regard et la route qui tourne vers l’est se séparent dès la sortie. Depuis le 601, la ville est à environ 1,13 km. Le [bastion des heures](../../sources/plateau/BastionDesHeures005.blend), ouvrage avancé inventé à environ 510 m, marque le premier accès aux quartiers bas. Ses quatre tours, l’astrolabe, la cour, les deux escaliers et la courtine sont une création du projet. Au sud de la ville, ce vestige n’occupe pas l’emplacement du vieux château, à l’est. La courtine culmine à 12,60 m au-dessus de la rue. Chaque montée, large de 6,10 m, comprend deux volées de 36 marches et un palier. Le [passage voûté](../../outils/plateau/karluin_bastion.py) reste libre sur l’axe au-dessous. Aucun changement de plateau.
