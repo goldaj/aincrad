@@ -493,6 +493,8 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 
 - **Assistant · 1er janvier 2027** — Essaie une correction commune des voilages de deux intérieurs existants d’Éclair sur `atelier/001-tentures`, copie indépendante de `97f8ddecf`. Les sources de travail E00012 et E00016 sont celles de `ef382ac62` et `a6eadeb0b`. Ni les réservations, ni la charpente des autres intérieurs, ni les copies de leur auteur ne sont modifiées. L’essai géométrique ne tient pas lieu de validation en jeu ou de publication des maisons.
 
+- **Assistant** — Sur `coordination/registre-001`, prend en charge les budgets de lecture et les créneaux de publication après signalement de trois appels réseau consommant la durée de lecture du lot. Les réservations du 001 restent chez leur titulaire. La tentative W87 conserve son contrôle d’origine.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
