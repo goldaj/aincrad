@@ -1520,3 +1520,7 @@ Adresse originale 100070, intérieur non canonique, carte indépendante, accès 
 ### Maison des premiers savoirs (E00074) — 1 janvier 2027
 
 Adresse originale 100074, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00074.md) et [recette finale](essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027).
+
+### Laverie des mouettes (E00063) — 1 janvier 2027
+
+Adresse originale 100063, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00063.md) et [recette finale](essais.md#laverie-des-mouettes-e00063--contrôle-final-du-1-janvier-2027).

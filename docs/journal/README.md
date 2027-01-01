@@ -2897,3 +2897,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00070** — [Recette finale](../plateau/essais.md#bains-des-pierres-douces-e00070--contrôle-final-du-1-janvier-2027) : 447/447, 44 nouvelles vues, 108.38 m à pied et régression E00047 270/270. Revue indépendante favorable.
 
 - **Assistant · E00074** — [Recette finale](../plateau/essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027) : 447/447, 44 nouvelles vues, 114.86 m à pied et régression E00070 112/112. Revue indépendante favorable.
+
+- **Assistant · E00063** — [Recette finale](../plateau/essais.md#laverie-des-mouettes-e00063--contrôle-final-du-1-janvier-2027) : 654/654, 54 nouvelles vues, 204.68 m à pied et régression E00074 112/112. Revue indépendante favorable.

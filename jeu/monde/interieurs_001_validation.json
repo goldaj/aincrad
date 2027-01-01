@@ -979,6 +979,20 @@
       },
       "preuve": "docs/plateau/essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027",
       "plan_sha256": "992f182f4a0f59b41d60fdbdb29a8cfc664248aaa8dc83c566b3b4ee064b4b03"
+    },
+    "E00063": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00063.glb": "f30ab1b336005bbfa474d493fca95306455fe282c55f26eab915555807d5c541"
+      },
+      "preuve": "docs/plateau/essais.md#laverie-des-mouettes-e00063--contrôle-final-du-1-janvier-2027",
+      "plan_sha256": "04bf642d6b5cd94722eaa89280090e7fa37f5635c3f62c22d8d5fb759a9fdea3"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

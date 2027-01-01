@@ -3736,3 +3736,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Maison des premiers savoirs : cinq pans et suspension F1C corrigés pour dégager les appuis et la poutre, plan inchangé. Revue indépendante favorable au standard historique, 44 vues jour/soir et régression E70. Aucune affirmation d'absence exhaustive d'intersections ni de qualité AAA.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `19570af74b6080d15a5063d1d6d16b66079e0cb9bedb67932966208ec80d0ad1`, plan QA `55f06d1fab6b3829b63f9310988c9e90230a9cec054d0f98030664a91c71a917`, revue indépendante `6b11f803351717d091b82e7e123f6aa0f68a97befe5bb264b335de28a6eae4ea`. Reçu de régression prospectif `ae7a31e3d93405fc56ce308fe67caf5b8daa0de619da58900e2363f2197bb999`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Laverie des mouettes E00063 — contrôle final du 1 janvier 2027
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `2b04762e73a6da935e1ee53e810ff551e04b9bf6`. [Fiche](../atelier/001/e00063.md). GLB `f30ab1b336005bbfa474d493fca95306455fe282c55f26eab915555807d5c541`, plan canonique `04bf642d6b5cd94722eaa89280090e7fa37f5635c3f62c22d8d5fb759a9fdea3`. Recette isolée : 654/654 contrôles, 54 nouvelles vues, 204.68 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 70/70, 0 vues | `2a3bede79b66cd15cce7c50b9a9d9ba6ee3282c99fccf99f25cd4c578f9d9957` |
+| marche | 174/174, 0 vues | `07b03372ef5eb63605bbc92347e3277cc85eb8d15c3768aeb91b9ef4562b83b8` |
+| jour | 205/205, 27 vues | `b4a72aa20de8a5874f795890d10d6168fc706b23e7bcfb891047b13b94b9dc4a` |
+| soir | 205/205, 27 vues | `e48263022c858ce67022761d5a96e715230a0bde027554ea5727d0e49fa4d9ee` |
+| Régression E00074 | 112/112 | `b071fd1c1d735ee7b90fb75f1486e1fd292433d6bc7898765701aa1d9556737a` |
+
+Laverie des mouettes : les cinq noms de vues désormais portables et les trois corrections ciblées (barre de séchage, deux paniers imbriqués sous les tables, cordons des trois piles) sont contrôlés. Plan, adresse, collision et circulation conservés. Revue indépendante favorable au standard historique, 54 nouvelles vues jour/soir, régression E74. Aucun élargissement de la méthode ni de prétention AAA.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `03ab7e1b4d560ebe41b51cea803c665e6d495e078e95c1f8961c84254082808e`, plan QA `8d88bf8755c7c65b3abc641e8980d8c308c8dadc5188117f4912314ea575f3f2`, revue indépendante `d3e97c286f5ae3def391fecaba016d5274ebe9da50870b6156a9d0cb745dc8df`. Reçu de régression prospectif `e0cf54375c5a016bea9121bbf44435e0538aad9249e6eec8711b5ec0feb4e9fc`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
