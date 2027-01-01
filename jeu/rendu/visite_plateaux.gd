@@ -232,7 +232,7 @@ func _parcours_banc(site:String,propriete:String) -> void:
 			chemins.clear()
 			for code in arg.get_slice("=",1).split(","):
 				if _numero_rue(code,d.annexes.size()): chemins[code]=d.annexes[code.substr(4).to_int()]
-				elif code.is_valid_int() and code.to_int()>=0 and code.to_int()<d.voies.size(): chemins[code]=d.voies[code.to_int()]
+				elif code.is_valid_int() and code.to_int()>=0 and code.to_int()<d.voies.size(): chemins[code]=d.get("lacets",{}).get(code,d.voies[code.to_int()])
 				elif disponibles.has(code): chemins[code]=disponibles[code]
 				else: _ok(false,"trajet_inconnu_"+code)
 	for nom:String in chemins:

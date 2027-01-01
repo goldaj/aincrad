@@ -5,17 +5,16 @@ import argparse
 import json
 from math import cos, hypot, sin, tau
 from pathlib import Path
-import struct
 import tempfile
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
 
-from secteurs_plan import Atlas, Tuile, decouper, lisse, meler, verifier_joint
-from rovia_normales import lisser
-from nappes_plan import eloignement, emprise
+from secteurs_plan import Atlas, Tuile, decouper, lisse, meler
+from relief_atlas import prolonger, publier_secteurs
+from nappes_plan import eloignement
 from relief_jeu import Relief
+from stachion_galey_plan import vers_event
 from galeries_plan import bouches, gabarits
 from galeries_relief import Galeries
 
@@ -82,9 +81,7 @@ class Pays:
             raise ValueError("Revoir le débouché du désert")
         # Étendre la dernière mesure de la carte uniquement pour interpoler
         # la lèvre avant la coupe circulaire finale du shader.
-        masque = a.h == -64.
-        ids = distance_transform_edt(masque, return_distances=False, return_indices=True)
-        a.h[masque] = a.h[tuple(ids[:, masque])]
+        prolonger(a)
         self.voies = [v["trace"] for v in a.voies]
         self.coupes = Galeries(gabarits(self.voies), bouches(self.voies))
         self.rues = [r["trace"] for r in a.traces["rues"]]
@@ -201,6 +198,15 @@ def carte(pays, secteurs, nappes):
     axe = pays.voies[0]
     cible = [stations["stachion"][1], stations["stachion"][2]]
     centre = next(i for i, t in enumerate(axe) if list(t) == cible)
+    # Le plan des sources indique les destinations, le trajet jouable passe
+    # par les volées ouest pour gagner le sommet à 30 m au-dessus de la cour.
+    event = vers_event()
+    depart = event[0][::2]
+    axe_galey = pays.voies[11]
+    coupe = next(i for i, t in enumerate(axe_galey) if t[1] < depart[1] and t[0] == depart[0])
+    if not (0 < coupe and abs(axe_galey[coupe][1]-depart[1]) < 3.):
+        raise ValueError("Vérifier le raccord des voies 11 et 12 au bord de la source")
+    passages = {"11": axe_galey[:coupe]+[depart], "12": event}
     return dict(format="aincrad.stachion/1", nom="006   ·   Les cinq rives de Talpha",
                 centre=[0, 0, 0], rayon=RAYON, nappes=nappes, niveau_eau=EAU, taille=PAS, cote=N, secteurs=secteurs,
                 stations=[stations[k] for k in DEPARTS], poses=list(DEPARTS.values()),
@@ -208,7 +214,7 @@ def carte(pays, secteurs, nappes):
                 sous_roche=[701+i for i,k in enumerate(DEPARTS) if DEPARTS[k][1]<0. or k in ("galerie3","galerie4","entree")],
                 voutes=gabarits(pays.voies),
                 contour=[[round(RAYON*cos(i*tau/360), 3), round(RAYON*sin(i*tau/360), 3)] for i in range(360)],
-                voies=pays.voies, annexes=pays.rues, axe=axe[:centre+1],
+                voies=pays.voies, annexes=pays.rues, axe=axe[:centre+1], lacets=passages,
                 largeurs=[v["largeur"] for v in a.voies], modes=[v["mode"] for v in a.voies],
                 titres=[v["titre"] for v in a.voies],
                 rivieres=a.traces["rivieres"], lacs=a.traces["lacs"], massifs=a.traces["massifs"])
@@ -225,29 +231,12 @@ def sondes(d, fichier):
 
 
 def fabriquer(cible):
-    p=Pays()
-    secteurs={}
-    nappes={}
-    debut, suite=p.a.traces["rivieres"][0][1][:2]
-    amont=(debut,np.subtract(suite,debut))
-    bords={}
-    tmp=cible/"terrain.tmp"
-    with tmp.open("wb") as f:
-        # Conteneur commun avec le 004. Sa signature temporaire permet de
-        # réutiliser le calcul des normales sur les deux éventails du joint.
-        f.write(struct.pack("<4sIII",b"RV04",PAS,N,RAYON))
-        for j in range(N):
-            for i in range(N):
-                if hypot((i+.5)*PAS-DEMI,(j+.5)*PAS-DEMI)>RAYON+PAS*.708: continue
-                t=p.tuile(i,j)
-                surface=emprise(t,EAU,RAYON-80.,amont if j*PAS-DEMI<-4320 else None)
-                if surface: nappes[str(j*N+i)]=surface
-                verifier_joint(t,PAS,i,j,bords)
-                secteurs[str(j*N+i)]=t.ecrire(f,t.masques,[])+[False,[]]
-            if j%4==3: print(j+1,"rangées",f.tell(),"octets",flush=True)
-    lisser(tmp,cible/"stachion.bin",secteurs)
-    tmp.unlink()
-    with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
+    p = Pays()
+    debut, suite = p.a.traces["rivieres"][0][1][:2]
+    amont = debut, np.subtract(suite, debut)
+    secteurs, nappes = publier_secteurs(
+        p, cible/"stachion.bin", PAS, N, EAU, b"ST6N",
+        amont=lambda i, j: amont if j*PAS-DEMI < -4320 else None)
     d=carte(p,secteurs,nappes)
     d["sondes"]=sondes(d,cible/"stachion.bin")
     rives(cible, d)
@@ -277,7 +266,7 @@ def main():
             nouveau["sondes"]=sondes(nouveau,args.sortie/"stachion.bin")
             # Refuser une mise à jour partielle si le plan ou le tracé a changé.
             for cle, valeur in nouveau.items():
-                if cle not in {"poses", "stations", "sondes", "sous_roche", "voutes", "titres"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
+                if cle not in {"poses", "stations", "sondes", "sous_roche", "voutes", "titres", "lacets"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
                     raise ValueError(f"{cle} modifié, refaire le relief")
             (cible/"stachion.json").write_text(json.dumps(nouveau, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
         else:

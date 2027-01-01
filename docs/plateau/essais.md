@@ -16,6 +16,30 @@ python -B outils/plateau/carnet_trajets.py $carnet --galey --galeries 1 3 5 16 1
 
 Ajouter `--stachion --trajets --carnet=...` aux arguments de l'essai avec le chemin du carnet. La sélection `--voies=galey_pont,galey_porte` isole deux parcours. Le document ne sert qu'à l'atelier. Pour une nouvelle série, réutiliser les fonctions `ajouter` et `consigner` avec les mêmes trajectoires que pour les contacts et les appuis du modèle.
 
+### De la galerie nord à l’évent de Galey
+
+Sur la copie de raccord des plateaux, lancer les essais de [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) avec `--stachion`. Les décomptes correspondent à des séries distinctes. Les mêmes approches peuvent être rejouées par plusieurs séries.
+
+| Passage ou situation | Vérification du 1er janvier 2027 |
+|---|---|
+| Départs | 146 contrôles sur les 37 destinations. En marchant, trajectoires aller-retour sur Goskai (21), ses onze rues d’approche (37) et les jardins (13). |
+| Cinq souterrains | 19 contrôles de marche sur 8 475,96 m dans chaque sens, sans choc et avec les cotes du plancher. La couche d’atelier contient les hauteurs pour surveiller les écarts sous la roche. |
+| Tour du désert | `--tour` donne 82 contrôles sur dix niveaux et 580 marches dans les deux sens. Chanfreins aux paliers 1, 4, 6 et 7. Le centre du niveau chargé est désormais local. Aux coordonnées du plateau, l’erreur de contact créait un ressaut atteignant 16,58 cm. L’ancien centre reste disponible pour la carte. |
+| Cristal du 005 | `--karluin --cristal --carte` donne 56 contrôles, dont l’aller par E et le retour par B. Se présenter de dos conserve la porte fermée. Les commandes de la galerie d’Urbus ont été séparées de celles du cristal. Le test `outils/tests/test_actions_passages.py` surveille ce partage. |
+| Rives et galeries | 46 contrôles des pilotis, 9 de la levée et de la liaison 15. Là où le platelage rentre dans le talus, le contrôle suit le plus haut du sol et du tablier. Talpha et la grève donnent 19 contrôles. Les séries de vues de ce lot, des souterrains et du bord de l’eau passent 98, 196 et 52 vérifications. |
+| Grès et quartiers | 82 contrôles au relais, 46 au damier, 30 sur les détours et 154 sur les vues de reprise. Sur le trajet 6, le marcheur atteint le seuil utilisable à moins de 30 cm de l’axe et vérifie l’action disponible avant de repartir. Rejoindre à pied le centre géométrique de la tour depuis le dehors traverserait sa façade. |
+| Vol | Deux cibles de la première série complète aboutissaient sous une toiture. Les reprises 715 et 732 vérifient le contact depuis le haut puis la marche sous abri. Les 41 contrôles de la série ciblée passent. |
+
+L’évaluation sur écran ne mesure ni les performances du casque, ni son confort. Les vues des créations sans planche utilisable font l’objet d’une revue d’atelier. L’avis du propriétaire reste distinct.
+
+Les 7 contrôles de la boucle de la faille passent dans les deux sens après déplacement des deux traversées des fourrés. La hauteur du couloir d’essai comprend les obstacles dès 4,5 cm du sol. À Galey, 37 contrôles couvrent les onze parcours de la cour et 84 les cinq départs 714 à 718, leurs retours et leurs plans. Sur les vues GPU, la frondaison découpe le ciel depuis l’entrée, les racines plongent dans l’eau à hauteur d’œil et le revers de la couronne montre la grille. La sortie du tablier sur le sable à l’opposé des tours reste très franche.
+
+### Un même relief de la carte au jeu
+
+`outils/plateau/relief_atlas.py` écrit les secteurs, relie les normales, découpe les nappes et assemble les profils des cartes à partir du 007. Sur le 006, seule la partie commune remplace l’ancien écrivain. `python -B outils/plateau/stachion_plan.py --verifier` confirme l’identité binaire du relief et de l’eau avec l’ancien calcul. Pour garder la coupe des lieux, définir les corrections de cote et les seuils de subdivision dans la classe du plateau. Les axes documentaires restent disponibles dans `voies`. Si le chemin réellement praticable contourne un bâtiment, on fournit sa polyligne dans `lacets`. La carte et l’essai de marche emploient alors les mêmes points, avec la hauteur quand il y a plusieurs planchers.
+
+`python -B outils/tests/test_relief_atlas.py --atlas` charge les 94 cartes du 007 au 100, vérifie les raccords et sonde le relief provisoire aux 1 514 repères. Les 709 axes et 34 857 implantations sont lisibles. Ces nombres mesurent les données disponibles. La fabrication de chaque paysage, les passages et la revue visuelle restent à faire étage par étage.
+
 ## Intégration du Palais, de la forêt et du cristal · 1er janvier 2027
 
 Sur la cible `5e2e52b1b`, le lot du Palais `753ed0456`, les sylves du 004 `8b42008d3` et le cristal du 005 `0c65f40b2` ont été repris successivement. La réunion `54d048e45` a été importée sans diagnostic dans Godot 4.8. Sur Windows, les dix exécutions ont totalisé **524 contrôles sans écart**. Le total inclut les contrôles communs aux séries avec et sans rendu.

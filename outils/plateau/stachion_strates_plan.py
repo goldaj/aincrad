@@ -3,6 +3,8 @@ from math import hypot
 
 CENTRE=(-3710.,-2210.)
 LARGEUR=3.36
+# Traversées des fourrés jusqu’aux deux pieds de volée.
+ACCES=((13.5,-47.5),(-13.5,42.85))
 MINERAUX=((4.44,-24.531),(4.86,-10.178),(4.37,12.773),(4.811,24.508),(5.16,33.846))
 NIVEAU=25.36
 MONTEE=[(13.5,14.12,-45.),(13.5,15.72,-35.),(13.5,21.6,-16.),

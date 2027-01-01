@@ -80,6 +80,6 @@ static func dessiner(c:Control) -> void:
 	for i in p.voies.size():
 		if tout and not c.trace: continue
 		var couleur:=Color("d1addd") if p.modes[i]=="souterrain" else Color("d7c6a9")
-		Plan.bandeaux(c,p.voies[i],1.22 if tout else maxf(1.65,p.largeurs[i]/c.pas),couleur)
+		Plan.bandeaux(c,Plan.chemin(p,i),1.22 if tout else maxf(1.65,p.largeurs[i]/c.pas),couleur)
 	if c.trace: Plan.bandeaux(c,p.axe,2.38,Plan.OR)
 	Plan.borner(c,NOMS)

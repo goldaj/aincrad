@@ -678,6 +678,11 @@ func _niveaux(debut:int,sombre:bool,granit:=false,secteur:Script=null) -> void:
 					_ok(false,"arret_%d"%j)
 					return
 				ecart=maxf(ecart,absf(joueur.position.y-q.y))
+				if album and propre and secteur!=null and n in [1,3,dernier-1,dernier]:
+					# Conserver l’œil du joueur qui suit les marches dans les deux sens.
+					if i==maxi(1,int(d.axe.size()*.46)) or (sens>0 and i==1):
+						await controle._images(3)
+						await controle._photo("%s_%03d"%[ident,j])
 				if sombre and n==20 and j in [int(d.depart_spirale),int(d.depart_spirale)+48,int(d.depart_spirale)+96,d.axe.size()-1]:
 					_ok(absf(joueur.position.y-q.y)<.109,"spirale_%d"%j)
 					controle._touche(KEY_M)

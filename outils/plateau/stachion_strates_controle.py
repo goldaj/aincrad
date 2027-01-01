@@ -7,7 +7,7 @@ from degagements_quartiers import instances
 from relief_jeu import Relief
 from stachion_auberge_controle import rencontre,verifier_trajet
 from stachion_place_controle import RACINE,scene_assets
-from stachion_strates_plan import CENTRE,MONTEE,RETOUR,PASSAGE,DALLES,NIVEAU,MINERAUX,axes
+from stachion_strates_plan import ACCES,CENTRE,MONTEE,RETOUR,PASSAGE,DALLES,NIVEAU,MINERAUX,axes
 from surfaces import surfaces,verifier_surfaces
 
 
@@ -80,13 +80,14 @@ def verifier(racine,disque):
         a,b=trajet[0],trajet[1]
         for x in (-.58,0.,.58):
             assert base(a[0]+x,a[2])>a[1] and base(b[0]+x,b[2])<b[1]
-    for x,z,pas in ((13.5,-42.,1),(-13.5,42.,-1)):
-        trajet=np.array([[a,b] for a,b in zip(np.linspace(0,x,81),np.linspace(z-2*pas,z,81))])
+    for (x,z),pied in zip(ACCES,(MONTEE[0],RETOUR[-1]),strict=True):
+        trajet=np.vstack((np.linspace((0.,z),(x,z),81),
+                          np.linspace((x,z),(pied[0],pied[2]),23)[1:]))
         y=np.array([base(a,b) for a,b in trajet])
         pente=np.max(abs(np.diff(y))/np.linalg.norm(np.diff(trajet,axis=0),axis=1))
         assert pente<.36,(x,z,pente)
         for (a,b),h in zip(trajet,y):
-            assert not rencontre(c,np.array([a-.358,h+.166,b-.358]),np.array([a+.358,h+1.911,b+.358])),(a,b,h)
+            assert not rencontre(c,np.array([a-.405,h+.045,b-.405]),np.array([a+.405,h+1.94,b+.405])),(a,b,h)
     print(prises,"appuis, deux transitions et sentier libres")
     for x,y,z in MONTEE+PASSAGE[1:-1]+RETOUR:
         b,d=CENTRE+u*x+v*z

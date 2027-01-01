@@ -49,7 +49,7 @@ def main():
     args = parser.parse_args()
     traces = {}
     if args.galey:
-        from stachion_galey_controle import ORIGINE, trajets
+        from stachion_galey_plan import ORIGINE, trajets
         for cle, ligne in trajets().items():
             ajouter(traces, "galey_"+cle, ligne, ORIGINE)
     if args.jardins:
@@ -81,12 +81,13 @@ def main():
         for cle, ligne in CHEMINS.items():
             ajouter(traces, "damier_"+cle.replace(" ", "_"), [(x,terrain.hauteur(x,z),z) for x,z in ligne])
     if args.strates:
-        from stachion_strates_plan import CENTRE, MONTEE, PASSAGE, RETOUR, axes
+        from stachion_strates_plan import ACCES, CENTRE, MONTEE, PASSAGE, RETOUR, axes
         u,v = axes(terrain.plan["voies"][14])
         detour = []
-        for x,y,z in [(0., -100., -44.), (13.5, -100., -42.),
+        (x1,z1),(x2,z2) = ACCES
+        for x,y,z in [(0., -100., z1), (x1, -100., z1),
                       *MONTEE, *PASSAGE[1:], *RETOUR[1:],
-                      (-13.5, -100., 42.), (0., -100., 44.)]:
+                      (x2, -100., z2), (0., -100., z2)]:
             a,b = (k+i*x+j*z for k,i,j in zip(CENTRE,u,v,strict=True))
             detour.append((a,max(y,terrain.hauteur(a,b)),b))
         ajouter(traces, "strates", detour)

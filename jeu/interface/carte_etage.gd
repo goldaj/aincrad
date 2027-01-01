@@ -5,6 +5,15 @@ const SOMBRE=Color("0a222d")
 const CLAIR=Color("c4e7d4")
 const CHOIX=Color("8affdd")
 
+# La coupe du passage précise la hauteur aux escaliers et sous les voûtes.
+# Seules les coordonnées horizontales servent au dessin.
+static func chemin(p:Dictionary,i:int) -> Array:
+	var points:Array=p.get("lacets",{}).get(str(i),p.voies[i])
+	if points.is_empty() or points[0].size()==2: return points
+	var plan:=[]
+	for pt:Array in points: plan.append([pt[0],pt[2]])
+	return plan
+
 static func bandeaux(c:Control,points:Array,largeur:float,couleur:Color) -> void:
 	var zone:=Rect2(Vector2.ZERO,c.size).grow(largeur+3.)
 	var t:=PackedVector2Array()
