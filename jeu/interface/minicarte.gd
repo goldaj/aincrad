@@ -134,7 +134,11 @@ func suivre(p: Vector3, direction: float, guide: RefCounted) -> void:
 			galerie.effacer()
 		ici=Vector2.INF
 	if not site.is_empty():
-		if passages.interieurs.lieux.has(site): galerie.altitude=p.y-passages.salle.position.y
+		if passages.tour_005():
+			var h:float=p.y-passages.salle.position.y
+			if absf(galerie.altitude-h)>.043: ici=Vector2.INF
+			galerie.altitude=h
+		elif passages.interieurs.lieux.has(site): galerie.altitude=p.y-passages.salle.position.y
 		elif site in ["Rovia","Karluin"]: galerie.altitude=p.y
 		var haut:=galerie.sur_crete(p)
 		var vue_locale:=""
@@ -271,12 +275,14 @@ func _legende() -> void:
 	if site=="Rovia": libelles=["Rive","Canal","Plateau"]
 	if site in ["Karluin","Stachion"]: libelles=["Rue","Quartier","Plateau"]
 	var piece:bool=galerie.plan.get("format","")=="aincrad.interieur/1"
+	var tour_cristal:bool=galerie.plan.get("format","")=="aincrad.cristal/1"
 	if piece: libelles=["Pièce","Bâtiment","Plan entier"]
+	if tour_cristal: libelles=["Volée","Paliers","Fût entier"]
 	if site=="Zumfut": libelles=["Sentier","Clairière","Plateau"]
 	if galerie.en_haut: libelles=["Crête","Sept ponts","Vallée"]
 	draw_string(police,Vector2(39,y+5),NOMS[niveau] if site.is_empty() else libelles[niveau],HORIZONTAL_ALIGNMENT_LEFT,110,15,Voyages.SEL)
 	var m:float=MESURES[niveau] if site.is_empty() else [10.,25.,50.][niveau]
-	if piece:
+	if piece or tour_cristal:
 		m=1. if pas*size.x<14. else (2. if pas*size.x<31. else (5. if pas*size.x<77. else 10.))
 	elif not galerie.interieur.is_empty():
 		m=2. if pas*size.x<25. else (5. if pas*size.x<55. else 10.)

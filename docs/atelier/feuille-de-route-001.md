@@ -141,7 +141,7 @@ Les dix priorités portent sur la **finition**. Préparer plus tôt les accès s
 
 ### Sous le palais de Fer Noir · intérieurs du 001
 
-- [x] Accès par les douves, galeries, carrefour et salle blanche au programme du 30 décembre. Le [relevé des neuf plans](../plateau/passages.md#sous-le-palais-de-fer-noir) et le [retour à la cour](../plateau/passages.md#palais-de-fer-noir) restent à contrôler sur chaque nouvelle distribution.**, jusqu’à la salle blanche incluse. Reprendre [les vues du passage et de la salle](../plateau/passages.md#sous-le-palais-de-fer-noir) lors de la création de ce souterrain du 001. Préserver la distinction entre la cour, la galerie du palais et le donjon. Réserver l’accès, la remontée et le repère à cette future intervention. Pour l’instant, travailler la cour et les volumes en surface.
+- [x] Accès par les douves, galeries, carrefour et salle blanche au programme du 30 décembre. Le [relevé des neuf plans](../plateau/passages.md#sous-le-palais-de-fer-noir) et le [retour à la cour](../plateau/passages.md#palais-de-fer-noir) restent à contrôler sur chaque nouvelle distribution. Conserver la distinction entre la cour, la galerie du palais et le donjon.
 
 ### Piliers de soutènement · backlog mineur du 29 décembre 2026
 

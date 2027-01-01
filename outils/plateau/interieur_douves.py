@@ -37,6 +37,8 @@ BAIE = 1.36
 HAUTEUR = 2.154
 CADRE = 1.67
 MONTANT = 2.364
+# Décalage transversal et hauteur de chaque repère, depuis l’ouverture.
+BORNES = {-1: (1.134, 1.612), 1: (1.713, 1.913)}
 
 NUIT = "242433"
 BANDES = "383b4c"
@@ -68,7 +70,8 @@ def escalier(d, x, z, haut, n, w, pas=0.36, *, egout=False):
         cx = x + s * passage
         xo = x + s * w * 0.5
         if not egout:
-            # Limon plein en schiste. Le mur de soutènement s’efface dans les piles.
+            # Au grand escalier, dégager la vue sur le mur et les fûts latéraux.
+            rive = 0.187 if n == 56 else 2.38
             for j in range(0, n, 7):
                 k = min(j + 7, n)
 
@@ -78,12 +81,12 @@ def escalier(d, x, z, haut, n, w, pas=0.36, *, egout=False):
                 flanc = [
                     point(j, 0.002, -0.31),
                     point(k, 0.002, -0.31),
-                    point(k, 0.002, 2.38),
-                    point(j, 0.002, 2.38),
+                    point(k, 0.002, rive),
+                    point(j, 0.002, rive),
                 ]
                 o.face(flanc, "434455", ROC, tons=("292838", "292838", "454557", "474758"))
                 o.face(
-                    [point(t, u, 2.38) for t, u in [(j, 0.002), (k, 0.002), (k, 1.841), (j, 1.841)]],
+                    [point(t, u, rive) for t, u in [(j, 0.002), (k, 0.002), (k, 1.841), (j, 1.841)]],
                     "393848",
                     GRÈS,
                 )
@@ -93,12 +96,14 @@ def escalier(d, x, z, haut, n, w, pas=0.36, *, egout=False):
                     o.face(
                         [
                             point(t, u, h)
-                            for u, h in [(0.002, -0.31), (0.002, 2.38), (1.841, 2.38), (1.841, -0.31)]
+                            for u, h in [(0.002, -0.31), (0.002, rive), (1.841, rive), (1.841, -0.31)]
                         ],
                         "313240",
                         ROC,
                     )
-                o.poutre(point(j, 0.047, 2.332), point(k, 0.047, 2.332), 0.114, "525062", GRÈS, 0.163)
+                o.poutre(
+                    point(j, 0.047, rive - 0.048), point(k, 0.047, rive - 0.048), 0.114, "525062", GRÈS, 0.163
+                )
                 o.poutre(point(j, 0.024, 0.021), point(k, 0.024, 0.021), 0.066, "3a394b", GRÈS, 0.053)
         o.face(
             [
@@ -355,20 +360,22 @@ def croisee(o, z, angle=0.0):
                 for s in (-1, 1):
                     developpe = 0.0
                     ancien = None
-                    for i in range(15):
-                        a = i * pi / 28
+                    for i in range(29):
+                        a = i * pi / 56
                         u, v = s * r * sin(a), 2.375 * cos(a)
-                        if i == 14:
+                        if i == 28:
                             u = s * r
                         if ancien:
                             avant, h, d = ancien
                             developpe += sqrt((u - avant) ** 2 + (v - h) ** 2)
                             points = [(avant, h, abs(avant)), (avant, h, r), (u, v, r), (u, v, abs(u))]
                             uv = [(abs(avant), s * d), (r, s * d), (r, s * developpe), (abs(u), s * developpe)]
-                            if i == 14:
+                            if i == 28:
                                 points.pop()
                                 uv.pop()
-                            o.face(points, "343241", BLOC, uv=uv)
+                            # Les assises ceinturent le berceau. Leur ligne suit
+                            # la longueur développée de l'ellipse, jusqu'à l'arête.
+                            o.face(points, "343241", BLOC, uv=[(b, a) for a, b in uv])
                         ancien = (u, v, developpe)
         for s in (-1, 1):
             o.bloc((6.438 * s, 0.146, 0), (4.319, 0.311, PORTEE + 0.04), MORTIER, BLOC)
@@ -380,16 +387,18 @@ def croisee(o, z, angle=0.0):
 
 def doubleau(o, t):
     """Les joints clairs donnent la courbe même contre une travée sans lumière."""
+
+    def cintre(angle, rayon, profondeur):
+        # Même ellipse sur les pierres, le joint de face et le retour sous l’arc.
+        return (cos(angle) * rayon, 8.296 + sin(angle) * rayon * 0.546, profondeur - t)
+
     n = 43
     for i in range(n):
         a, b = i * pi / n, (i + 1) * pi / n
         ton = melange("686879", o.r.uniform(0.73, 1.128))
 
         def face(z):
-            return [
-                (cos(v) * r, 8.296 + sin(v) * r * 0.546, z - t)
-                for v, r in ((a, 4.282), (a, 4.694), (b, 4.694), (b, 4.282))
-            ]
+            return [cintre(v, r, z) for v, r in ((a, 4.282), (a, 4.694), (b, 4.694), (b, 4.282))]
 
         p, q = face(0.256), face(-0.256)
         o.face(p, ton, GRÈS, tons=("77778a", ton, ton, "5e5b68"))
@@ -397,10 +406,7 @@ def doubleau(o, t):
         o.face([p[0], p[3], q[3], q[0]], melange(ton, 0.7), GRÈS)
         for z in (0.261, -0.261):
             o.face(
-                [
-                    (cos(v) * r, 8.296 + sin(v) * r * 0.546, z - t)
-                    for v, r in ((a, 4.276), (a, 4.687), (a + 0.007, 4.687), (a + 0.007, 4.276))
-                ],
+                [cintre(v, r, z) for v, r in ((a, 4.276), (a, 4.687), (a + 0.007, 4.687), (a + 0.007, 4.276))],
                 "b4b1b8",
                 GRÈS,
             )
@@ -408,8 +414,8 @@ def doubleau(o, t):
             [
                 p[0],
                 q[0],
-                (cos(a + 0.007) * 4.279, 8.296 + sin(a + 0.007) * 4.279, -0.256 - t),
-                (cos(a + 0.007) * 4.279, 8.296 + sin(a + 0.007) * 4.279, 0.256 - t),
+                cintre(a + 0.007, 4.279, -0.256),
+                cintre(a + 0.007, 4.279, 0.256),
             ],
             "9999ab",
             GRÈS,
@@ -471,7 +477,7 @@ def couloir(d, x, z, n, y, angle=0.0, *, libre=(), depart=True, fin=True):
             base.enter_context(obj.repere(x, y, z, angle))
         if x > 40.0 and z == AXE:
             opus(sol, 0, 0, -(longueur - PORTEE) / 2, 11.967, longueur - PORTEE, module=(0.578, 0.485))
-            opus(sol, 0, 0, -longueur + PORTEE / 2, 11.967, PORTEE, module=(0.334, 0.267))
+            opus(sol, 0, 0, -longueur + PORTEE / 2, 11.967, PORTEE, module=(0.308, 0.266))
         else:
             opus(sol, 0, 0, -longueur / 2, 11.967, longueur, module=(0.578, 0.485))
         for i in range(n):
@@ -578,33 +584,40 @@ def borne(o, x, z, h, s):
     n = 49
 
     def diam(t):
-        return 0.298 * (1.0 - t) ** 0.86 + 0.038 + 0.098 * max(0.0, 1 - t * 6.0)
+        # Évasement de pied, taille resserrée et éclats sous la pointe.
+        bord = 0.303 * (1.0 - t) ** (0.683 if s < 0 else 0.89) + (0.031 if s < 0 else 0.047)
+        bord += 0.082 * max(0.0, 1.0 - t * 6.0) + 0.013 * sin(18 * t + s)
+        return bord - 0.018 * max(0.0, 1.0 - abs(t - 0.32) * 13.0)
 
-    with o.repere(x, 0, z, 0.28 + s * 0.23):
+    with o.repere(x, 0, z, 0.314 + s * 0.142):
         rx = [o.r.uniform(0.935, 1.021) for _ in range(n)]
 
         def point(a, t, k=1.0):
-            r = diam(t) * k
-            return V((r * sin(a) + s * 0.086 * t, h * t, r * cos(a)))
+            strate = sin(t * 67.2 + 2.61 * sin(2 * a + s) + s * 1.75)
+            faille = cos(a * 5 + t * 11.6) * sin(3 * a + t * 7.6)
+            r = diam(t) * (1.0 + 0.041 * strate + 0.132 * faille) * k
+            dx = s * ((0.048 if s < 0 else 0.096) * t + 0.017 * sin(10 * t) + 0.012 * t * t)
+            return V((r * sin(a) + dx, h * t, r * cos(a) + 0.036 * sin(6.7 * t)))
 
         avant = []
         for j in range(73):
             t = j / 72
-            d = 1.0 + 0.037 * cos(j * 1.281) + 0.023 * sin(2.267 * j)
+            d = 1.0 + 0.054 * cos(j * 1.281) + 0.031 * sin(2.267 * j)
             anneau = []
             for i in range(n):
                 u = t if j in (0, 72) else t + o.r.uniform(-0.006, 0.006)
                 a = tau * i / n
                 k = rx[i] * d * o.r.uniform(0.952, 1.008)
-                if i in (7, 8, 9, 10) and 0.392 < t < 0.491:
+                if 7 <= i <= 10 and 0.392 < t < 0.491:
                     k *= 0.57
                 anneau.append(point(a, u, k))
             if j:
                 for i in range(n):
+                    a = tau * (i - 0.5) / n
                     ton = melange(
-                        "706650",
-                        0.85
-                        + 0.108 * sin(a * 3 + 2 * t)
+                        "635945",
+                        0.872
+                        + 0.131 * sin(a * 3 + 2 * t)
                         + 0.196 * cos(j * 0.781 + a * 1.59)
                         + o.r.uniform(-0.119, 0.114),
                     )
@@ -630,14 +643,14 @@ def borne(o, x, z, h, s):
             o.fut(p, q, r * 0.578, 0.023, "7b715f", MOUSSE, 7, nuance=0.247)
 
         def signe(points, rayon=0.011):
-            pts = [point(a, 0.083 + 0.848 * t if s < 0 else 0.02 + t * 0.85, 1.093) for a, t in points]
-            o.courbe(pts, rayon * 1.26, "691833", PLEIN, n=6)
+            pts = [point(a, 0.098 + 0.853 * t if s < 0 else 0.017 + t * 0.769, 1.096) for a, t in points]
+            o.courbe(pts, rayon * 1.23, "691833", PLEIN, n=6)
             o.courbe([p + V((0.0, 0.0, 0.0076)) for p in pts], rayon, "ff2039", LAMPE, n=7)
 
         if s < 0:
             for t in (0.589, 0.644):
                 signe([(-1.43 + j * 2.86 / 24, t + 0.019 * cos(2 * pi * j / 24)) for j in range(25)])
-            signe([(-0.074, 0.243 + j * 0.033) for j in range(10)], 0.014)
+            signe([(-0.074, 0.243 + j * 0.033) for j in range(10)], 0.017)
             for k in (-1, 1):
                 signe(
                     [
@@ -691,7 +704,8 @@ def blanche(d):
     for s in (-1, 1):
         d.bloc((x + r, y + mur_haut / 2, z + s * (r + dep)), (LARGEUR, mur_haut, ep))
         d.bloc((x, y + 5.2, z + s * (PORTEE + demi) * 0.5), (0.458, 11.114, PORTEE - demi))
-        d.pilier(x - 0.452, z + s * 1.208, 0.318, 1.984 if s > 0 else 1.839, y, n=10)
+        ecart, hauteur = BORNES[s]
+        d.pilier(x - 0.452, z + s * ecart, 0.318, hauteur, y, n=10)
         d.lumiere((x - 0.568, y + 1.061, z + s * 0.218), "fff3cf", 2.826, 0.268)
     with ExitStack() as base:
         for obj in [o, p, q]:
@@ -706,7 +720,8 @@ def blanche(d):
                 "555451",
                 GRÈS,
             )
-            borne(p, 1.208 * s, 0.452, 1.839 if s < 0 else 1.984, s)
+            ecart, hauteur = BORNES[s]
+            borne(p, s * ecart, 0.452, hauteur, s)
             o.bloc((s * (r + dep), mur_haut * 0.5, -r), (ep, mur_haut, LARGEUR), "eeede3", CHAUX)
             o.bloc(
                 ((r + demi + 0.046) * 0.5 * s, mur_haut * 0.5, -0.052),
@@ -753,13 +768,13 @@ def construire(_cle):
     reseau(d)
     ailes = d.lot("Poussiere", "Travées")
     for s in (-1, 1):
-        for i in range(68):
+        for i in range(45):
             rayon = ailes.r.uniform(0.006, 0.022)
             ailes.boule(
                 (
-                    32 + s * ailes.r.uniform(3.28, 6.12),
+                    32 + s * ailes.r.uniform(3.62, 5.57),
                     MILIEU + ailes.r.uniform(6.915, 8.52),
-                    ailes.r.uniform(-57.89, -54.102),
+                    ailes.r.uniform(-57.67, -54.828),
                 ),
                 (rayon,) * 3,
                 "7e91ff",
@@ -771,12 +786,12 @@ def construire(_cle):
     d.vue("douves", (0, 1.67, -1.89), (0, -1.876, -13.56), 59)
     d.vue("canal", (1.27, PIED + 1.67, -12.63), (22.55, PIED + 1.61, -12.92), 62)
     d.vue("marche", (32.0, PIED + 1.67, -21.24), (32.0, MILIEU + 2.01, -48.12), 63)
-    d.vue("escalier", (30.825, -8.981, -43.719), (31.94687, -11.74406, -38.51257), 57.154, 1)
-    d.vue("colonnade", (32.032, -10.259, -45.969), (33.76593, -9.5149, -51.66459), 39.522, 1)
-    d.vue("plongee", (30.174, -5.11, -43.763), (31.32348, -6.75325, -49.41795), 35.87, 1)
-    d.vue("brique", (32.138, -10.82, -53.741), (32.12606, -4.91304, -54.79344), 55.637, 1)
-    d.vue("carrefour", (56.814, -9.489, -121.443), (62.70483, -10.55944, -121.83324), 30.268, 1)
-    d.vue("bornes", (89.452, -15.461, -122.173), (94.26552, -17.60231, -119.30163), 37.467, 1)
+    d.vue("escalier", (30.955, -8.3846, -43.59345), (32.15984, -10.54074, -37.59345), 67.192, 1)
+    d.vue("colonnade", (30.33, -11.25, -46.76), (32.62786, -10.47307, -52.24783), 42.84, 0)
+    d.vue("plongee", (30.245, -5.122, -43.71), (31.89745, -7.27416, -49.06141), 38.17, 1)
+    d.vue("brique", (24.865, -11.25, -48.47), (27.6024, -6.8101, -51.43545), 25.61, 0)
+    d.vue("carrefour", (54.26, -9.384, -120.38), (60.15954, -10.38668, -120.81593), 28.161, 1)
+    d.vue("bornes", (87.62892, -14.93014, -123.12939), (92.43114, -16.9603, -120.16002), 23, 1)
     d.vue(
         "console",
         (PORTE + 6.382, FOND + 5.719, AXE + 0.039),
@@ -791,14 +806,7 @@ def construire(_cle):
         53.01,
         1,
     )
-    d.vue(
-        "veines",
-        (PORTE + CENTRE + 2.7798, FOND + 4.3912, AXE - 1.6052),
-        (PORTE + CENTRE + 0.0885, FOND + 1.37, AXE - 0.28),
-        25.113,
-        1,
-    )
-    d.plan["vues"]["veines"].extend([0.0, -2.723])
+    d.vue("veines", (93.6477, -12.73794, -119.31422), (97.3865, -17.11401, -121.00874), 25.20991, 1)
     d.vue("interieur", (PORTE + 1.087, FOND + 1.67, AXE + 0.255), (PORTE + CENTRE, FOND + 0.556, AXE), 61)
     d.vue("retour", (PORTE + 6.485, FOND + 1.67, AXE + 0.21), (PORTE, FOND + 1.132, AXE - 0.24), 59)
     return d
