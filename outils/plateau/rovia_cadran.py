@@ -282,7 +282,17 @@ def galerie(g,o,c,p,r):
         for k in range(-4,5):
             t=b+u*k*1.354
             o.bloc(t-Y*1.091,(.339,.713,.411),SEL,GRÈS,axes)
-            if k%3==0:
+            if k==0:
+                # Fenêtre sur le canal. La jardinière prend appui sur la
+                # corniche, sous la ligne de vue depuis la baie centrale.
+                bac=t+v*.284-Y*.203
+                o.bloc(bac,(3.174,.247,.468),EMAUX,GRÈS,axes)
+                o.bloc(bac+Y*.109,(3.221,.056,.494),DORURE,LAITON,axes)
+                for signe in (-1,1):
+                    o.poutre(bac+u*signe*1.216-Y*.117+v*.159,
+                             t+u*signe*1.216-Y*.687,.085,SEL,GRÈS)
+                ramee(g,bac+Y*.126,atan2(u.z,u.x),r,(j*4)%6,.989,1.045,342)
+            elif k%3==0:
                 ramee(g,t+v*.241+Y*.844,atan2(u.z,u.x),r,(j*4+k)%6,1.088,1.829,342)
         for k in (-1,1):
             t=b+u*k*4.141-v*.349
