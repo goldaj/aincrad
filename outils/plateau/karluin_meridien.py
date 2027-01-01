@@ -21,6 +21,7 @@ VERRE="3a948d"
 OBSIDIENNE="242838"
 CORAIL="a75337"
 LAITON_OR="e5ae63"
+FEUILLES_CLAIRES=("b6ca60","83b557","94bd69","799c44","94b55e","c0cb7a")
 
 
 def q(x,z,h=ALT):
@@ -283,6 +284,86 @@ def passerelle(g,o,d,c,r,relief):
     baladeuse(g,o,d,t+Y*4.268,F,1.222,JAUNE,1.256,8.911,1.699)
 
 
+def armille(g,o,d,f,c,relief):
+    """Un cercle d'observation entre deux fûts et un chemin sous le soleil."""
+    r=Random(565521)
+
+    def pied(x,z):
+        p=q(x,z)
+        p.y=relief.hauteur(p.x,p.z)
+        return p
+
+    haut=64.62
+    m=q(-48.,-26.,haut)
+    # Les chapiteaux partagent une cote. Les dés s'enfoncent dans le talus.
+    for s in (-1,1):
+        p=pied(-48.+s*5.61,-26.)
+        a=p+Y*.34
+        bloc(o,c,a-Y*.569,(3.467,1.138,3.476),MUR[1],BLOC,U)
+        colonne(o,c,a,.982,haut-a.y,PONCE,n=18,flutes=True)
+        for k in range(3):
+            couronne(o,a+Y*(1.653+.199*k),1.024,.112,BRONZE if k!=1 else PATINE,LAITON,18)
+        t=m+U*(s*5.61)
+        bloc(o,c,t+Y*.175,(2.81,.363,2.822),MUR[3],GRÈS,U)
+        brassee(f,t+Y*.361,1.947,FOUGERES,r,1.088,16,True)
+        lierre(d,t+F*1.418,U,F,r,2.564,2.348,FEUILLES_CLAIRES,6)
+        for j in (-1,1):
+            b=a+Y*4.74+F*j*1.016
+            o.poutre(b,b+F*j*.921,.137,BRONZE,LAITON)
+            baladeuse(g,o,d,b+F*j*.833-Y*1.332,U,1.419,JAUNE,.882,9.509,1.613)
+    cintre(o,m+Y*.351,U,-F,4.956,4.197,.91,1.453,MUR[1],21,claveaux=True)
+    for s in (-1,1):
+        cintre(d,m+Y*.351+F*.773*s,U,-F,5.21,4.49,.104,.154,BRONZE,LAITON,21)
+    # Le soleil dans sa cage de bronze signale l'axe du passage au piéton.
+    a=m+Y*.509
+    anneau(o,a,U,Y,3.337,.154,BRONZE,LAITON,52)
+    anneau(o,a,U,Y,3.058,.083,PATINE,ÉMAIL,52)
+    anneau(o,a,U,(Y+F*.819).normalized(),2.731,.093,LAITON_OR,LAITON,48)
+    anneau(o,a,(U+F*.859).normalized(),Y,2.409,.119,BRONZE,LAITON,48)
+    o.poutre(a-U*5.628,a+U*5.628,.177,BRONZE,LAITON)
+    o.poutre(a-Y*2.445,a+Y*4.271,.169,BRONZE,LAITON)
+    disque(o,a,F,1.069,.405,VERRE,ÉMAIL,24)
+    for s in (-1,1):
+        roue(d,a+F*(.214*s),-U*s,Y,.976,12)
+        disque(d,a+F*(.311*s),F,.337,.207,JAUNE,LAMPE,16)
+    for j in range(36):
+        b=U*cos(j*tau/36)+Y*sin(j*tau/36)
+        o.poutre(a+b*(2.872 if j%3==0 else 3.037),a+b*3.351,
+                 .092 if j%3==0 else .051,LAITON_OR,LAITON)
+    # La rangée interrompue garde les axes de marche sous le ciel ouvert.
+    for j,(x,z,h) in enumerate(((-61.,-19.,6.82),(-36.,-24.,5.72),(-35.,-17.,2.01),
+                               (-63.,-7.,3.12),(-63.,4.,8.63),(-60.,-33.,4.72),
+                               (-55.,-42.,8.24),(-41.,-42.,5.03),(-32.,-36.,3.118),
+                               (-31.95,6.,2.88),(-21.55,9.,5.67),(-20.2,-7.3,1.81))):
+        t=pied(x,z)
+        bloc(o,c,t-Y*.201,(2.33,.881,2.33),MUR[0],BLOC,U)
+        colonne(o,c,t+Y*.171,.711,h,MUR[j%6],brisee=True,n=12)
+        brassee(f,t+Y*(h+.156),1.343,FOUGERES,r,.813,12,True)
+        lierre(d,t+Y*(h+.177)+F*.659,U,F,r,min(3.21,h*.69),1.548,FEUILLES_CLAIRES,4)
+        for k in range(6):
+            b=t+radial(k*2.399)*r.uniform(1.46,2.031)
+            b.y=relief.hauteur(b.x,b.z)
+            brassee(f,b,r.uniform(.79,1.51),FOUGERES,r,.426,7,True)
+            gerbe(d,b,r,r.uniform(.59,1.47),True,FEUILLES_CLAIRES,6)
+    # Liserés irréguliers. Chacune des pierres prend la hauteur à ses
+    # quatre coins pour suivre le dévers sans créer une marche fictive.
+    for i in range(31):
+        z=-9.287-i*.928
+        for s in (-1.,1.):
+            x=-48.+s*1.83
+            if s>0 and abs(z+12.14)<2.06: continue
+            if r.random()<.93:
+                l=r.uniform(.31,.581)
+                pts=[pied(x+dx,z+dz)+Y*.037 for dx,dz in ((-l,-.421),(-l,.421),(l,.421),(l,-.421))]
+                o.face(pts,JASPE[(i+int(s))%6],GRÈS)
+                if i%4==0:
+                    d.poutre(pts[0]+Y*.009,pts[2]+Y*.009,.019,BRONZE,LAITON,.091)
+            for k in range(4):
+                t=pied(x+s*r.uniform(.952,1.817),z+r.uniform(-.478,.476))
+                brassee(f,t,r.uniform(.556,1.21),FOUGERES,r,.316,6,True)
+                if k==1: gerbe(d,t,r,1.294,True,FEUILLES_CLAIRES,8)
+
+
 def construire(racine,nom):
     g=Fabrique(nom,"karluin",racine)
     relief=Relief(racine,"karluin")
@@ -294,5 +375,6 @@ def construire(racine,nom):
     terrasse(g,o,d,f,c,r)
     tube(g,o,d,c,r)
     passerelle(g,o,d,c,r,relief)
+    armille(g,o,d,f,c,relief)
     g.ajouter(cle,o,d,f,c)
-    g.finir(Q+Y*3.1,43.)
+    g.finir(q(-35.,1.,62.),67.)

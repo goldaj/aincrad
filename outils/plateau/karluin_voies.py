@@ -40,7 +40,8 @@ def preparer(plan):
         sol.rue(trajet,plan["largeurs"][j]+1.714)
     for trajet in plan["sentiers"]: sol.rue(trajet,6.127)
     for trajet in meridien().values(): sol.rue([(x,z) for x,y,z in trajet],5.631)
-    for x,d,l,e in ((-48.,24.,32.,32.),(-18.,24.,38.,8.617),(-48.,1.,7.14,21.)):
+    for x,d,l,e in ((-48.,24.,32.,32.),(-18.,24.,38.,8.617),(-48.,1.,7.14,21.),
+                    (-48.,-24.,42.,45.)):
         a,_,b=sur(x,d)
         sol.reserver(Emprise(a,b,l,e,atan2(VX,-VZ),"méridien"))
     return sol

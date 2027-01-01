@@ -41,6 +41,8 @@ def chemins():
                     sur(-34.,24.),sur(-38.39,24.),sur(-42.12,24.)],
         "astres":[rond(9.671,i*tau/32.) for i in range(33)],
         "oculaire":[sur(-48.,14.27),sur(-48.,16.082)],
+        "armille":[sur(-48.,d,h) for d,h in ((-12.14,56.),(-19.,55.7),(-26.,55.15),
+                                               (-32.,54.71),(-38.,54.08))],
         "retour_sud":[sur(-48.,14.27),*points(SUD),sur(-48.,-8.94,56.122),
                       sur(-48.,-12.14,56.),sur(-27.616,-12.14,57.689),sur(-27.616,24.,57.218),
                       sur(-27.616,32.,56.711),sur(-4.378,32.,57.602),sur(2.617,32.,57.61)],
@@ -71,6 +73,10 @@ if __name__=="__main__":
             a,b=x+(u-x)*j/n,z+(v-z)*j/n
             suite.append((a,terrain.hauteur(a,b),b))
     axes["retour_sud"]=suite
+    axes["armille"]=[]
+    for i in range(32):
+        x,y,z=sur(-48.,-12.14-25.86*i/31.)
+        axes["armille"].append((x,terrain.hauteur(x,z),z))
     axes["seuil"]=[sur(.0,-2.,58.),sur(.0,.0,58.),(-176.53,58.,4506.69)]
     axes["route"]=[(x,terrain.hauteur(x,z),z) for x,z in terrain.plan["voies"][0][:7]]
     verifier_site(axes,"Méridien",["meridien","vestibule_du_ciel"],

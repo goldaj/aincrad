@@ -1,5 +1,5 @@
 """Calades du pavillon, asters de pierre et derniers vestiges du dôme."""
-from karluin_meridien import U,F,q,PATINE
+from karluin_meridien import U,F,q,PATINE,FEUILLES_CLAIRES
 from karluin_pavillon import P,R
 from karluin_lichen import *
 from karluin_mecanique import *
@@ -25,7 +25,7 @@ def pierrier(o,d,f,c,p,u,v,r):
         else:
             t=a+Y*(h+.137)
             brassee(f,t,.799,JAUNE_LICHEN if j%2 else FOUGERES,r,.236,9,True)
-            if j%2: lierre(d,t+v*.763,u,v,r,.941,1.062,VERT_MOUSSE,4)
+            if j%2: lierre(d,t+v*.763,u,v,r,.941,1.062,FEUILLES_CLAIRES,4)
 
 
 def construire(racine,nom):
@@ -51,7 +51,7 @@ def construire(racine,nom):
                 anneau(d,a-Y*.077*j,X,Z,.661,.023,BRONZE if j!=1 else PATINE,LAITON,20)
             t=p+Y*(h-.183)
             brassee(f,t,.754,FOUGERES,r,.633,9,True)
-            lierre(d,t-v*.636,-u,-v,r,min(h-.174,1.273),.876,VERT_MOUSSE,3)
+            lierre(d,t-v*.636,-u,-v,r,min(h-.174,1.273),.876,FEUILLES_CLAIRES,3)
         else:
             a=p+Y*4.324
             for y in (0.,.333):
@@ -63,14 +63,14 @@ def construire(racine,nom):
                 lanterne(o,q0+u*.541*s-Y*.621,u,.86,"ffd494")
             if i in (2,4,7,9):
                 q0=p+Y*9.826-v*.491
-                lierre(d,q0,-u,-v,r,4.541,2.449,VERT_MOUSSE,6)
+                lierre(d,q0,-u,-v,r,4.541,2.449,FEUILLES_CLAIRES,6)
                 brassee(f,q0,1.011,FOUGERES,r,.52,10)
         # Rester hors du passage vers la porte basse et de sa plateforme.
         for j in range(5):
             n=v*cos(j*1.193)+u*sin(j*1.193)
             q0=p+n*1.081+Y*.031
             if abs((q0-P).dot(U))<2.616: continue
-            nappe(d,q0,u,v,r.uniform(.36,1.037),.613,r.choice(VERT_MOUSSE),r)
+            nappe(d,q0,u,v,r.uniform(.36,1.037),.613,r.choice(FEUILLES_CLAIRES),r)
             gerbe(d,q0,r,r.uniform(.672,1.418),True,FOUGERES,11)
             brassee(f,q0,.677,FOUGERES,r,.318,8,True)
     # Dalles sciées en biais. Une légère variation de joint fait
@@ -90,7 +90,7 @@ def construire(racine,nom):
                 for s in (-1,1):
                     pale(d,a+U*.186*s,U,F,.072,1.09,VERT,ÉMAIL)
             if abs(j)>=3 and r.random()<.691:
-                nappe(d,p0+Y*.043,F,U,.637,.589,r.choice(JAUNE_LICHEN),r)
+                gerbe(d,p0+Y*.043,r,.784,True,FEUILLES_CLAIRES,6)
     for j in (-1,1):
         p0=q(j*12.713,6.158)
         p0.y=relief.hauteur(p0.x,p0.z)
@@ -104,6 +104,6 @@ def construire(racine,nom):
             taille=r.uniform(.467,1.344)
             brassee(f,q0+Y*.181*taille,taille,FOUGERES,r,.366,9,True)
             gerbe(d,q0,r,taille*1.583,True,JAUNE_LICHEN,8)
-            nappe(d,q0+Y*.029,F,U,taille*.813,taille*.563,r.choice(VERT_MOUSSE),r)
+            nappe(d,q0+Y*.029,F,U,taille*.813,taille*.563,r.choice(FEUILLES_CLAIRES),r)
     g.ajouter(cle,o,d,f,c)
     g.finir(P,22.)
