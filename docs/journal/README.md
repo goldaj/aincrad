@@ -3033,3 +3033,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 ### Fin des lots de volumes du 008 · 1er janvier 2027
 
 - **Assistant** — Rassemble sur `decors/008-friben` les neuf ensembles du lac, de la couronne et du domaine intérieur, leurs contrôles et les sources éditables, dont les derniers prés, rameaux et chemins de l’est. La branche ne modifie à ce stade aucun accès. La station 28 et la vérification en jeu restent ouvertes. Les équipes locales clôturent les chantiers. Les détails et limites figurent dans [les passages du 008](../plateau/passages.md#le-lac-annulaire-et-les-quartiers-de-friben--008).
+
+- **Assistant** — Après la clôture des trois ateliers locaux, la coordination continue sur le 008. Première liaison du lac avec la tour des aiguilles, trente destinations, tour des Nacres et contrôle de l’ancienne porte. Ajoute le [Relais des géodes](../plateau/passages.md#relais-des-géodes--008), dernier repère du plan resté sans volumes. La double vérification des atterrissages au-dessus et au-dessous d’un étage concerne la taverne, la porte royale, les hautes branches, le pont nord et le palier du tronc.

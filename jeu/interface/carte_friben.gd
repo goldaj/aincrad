@@ -18,7 +18,8 @@ const NOTES={
 	8:"À l’ouest, le cap avance entre les eaux de l’anneau et les bois de la rive.",
 	12:"Les rues de la capitale ouvrent des vues sur le beffroi et sur la grande avenue.",
 	13:"Deux échappées entre les buis mènent des corbeilles de fleurs aux étangs.",
-	18:"Une galerie longe les reflets des flèches bleues et les fleurs de la cour."
+	18:"Une galerie longe les reflets des flèches bleues et les fleurs de la cour.",
+	28:"Entre les tentes, les balises de pierre indiquent la coupe violette. L’autre versant abrite un filon vert d’eau."
 }
 
 static func presenter(m:Control,dedans:bool) -> void:

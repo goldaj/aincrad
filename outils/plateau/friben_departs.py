@@ -20,13 +20,14 @@ POSES = {
     "garde": (0.,4.,-2882.,0.,-2900.,.112),
     "tour": (0.,13.,-4087.,0.,-4140.,.135),
     "suspendu": (3690.,14.05,1230.,3700.48,1232.81,.057),
+    "relais": (2470.,None,-3200.,2481.47,-3213.62,.105),
     "planches": (3895.,20.01,-260.,3895.,-298.,-.039),
 }
 VUES = {
     "bosquet":"masure", "exterieur":"friben", "ouest":"anneau", "interieur":"suruva",
     "mail":"chateau", "barbacane":"chateau",
     "sanctuaire":"chateau", "branches":"tour",
-    "chenes":"tour", "serres":"sanctuaire", "relais":"garde", "dalle":"ouest",
+    "chenes":"tour", "serres":"sanctuaire", "dalle":"ouest",
 }
 
 

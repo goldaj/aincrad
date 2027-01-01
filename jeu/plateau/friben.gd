@@ -51,6 +51,7 @@ static func toponyme(q:Vector3) -> String:
 		if q.z>210. and q.z<1160.: return "Le mail des deux étangs"
 	if p.distance_to(Vector2(1470.,-475.))<74.: return "Sanctuaire de la clé"
 	if p.distance_to(Vector2(-2700.,-2930.))<115.: return "Les Trois Chênes"
+	if p.distance_to(Vector2(2470.,-3200.))<83.: return "Relais des géodes"
 	if p.distance_to(Vector2(2080.,260.))<89.: return "Serres de l’est"
 	if p.distance_to(Vector2(-1350.,-1780.))<72.: return "Les hautes branches"
 	if p.length()>2910. and p.length()<3620. and q.y<5.: return "Le lac annulaire"

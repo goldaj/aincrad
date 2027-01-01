@@ -13,7 +13,8 @@ from ensembles_blender import SCENES
 RECETTES = {
     "ville":"Friben008", "ponts":"PontsFriben", "tour":"TourFriben",
     "suruva":"SuruvaFriben", "mail":"MailFriben", "chateau":"ChateauFriben",
-    "pres":"PresFriben", "rameaux":"RameauxFriben", "orients":"OrientsFriben"
+    "pres":"PresFriben", "rameaux":"RameauxFriben", "orients":"OrientsFriben",
+    "geodes":"GeodesFriben"
 }
 
 
