@@ -69,6 +69,12 @@ func lieu(q:Vector3) -> String:
 	if Vector2(q.x+1880.,q.z+1570.).length()<215.: return "Collines aux cactus"
 	if Vector2(q.x-3360.,q.z-2720.).length()<68.: return "Tour du désert"
 	if Vector2(q.x+1460.,q.z+2670.).length()<113.: return "Aralo"
+	if Vector2(q.x-2240.,q.z+2510.).length()<37.: return "Auberge blanche"
+	if Vector2(q.x-2200.,q.z+2220.).length()<73.: return "Les paliers du sud"
+	if Vector2(q.x+350.,q.z+320.).length()<53.: return "Grève blanche"
+	if Vector2(q.x,q.z).length()<597. and q.y>-.5: return "Lac de Talpha"
+	if Vector2(q.x+4180.,q.z-1170.).length()<113.: return "Passerelle des hérons"
+	if q.x< -1980. and q.z> -1090. and q.z<2040.: return "Marais de l’ouest"
 	if dans_auberge(q):
 		if q.y>18.8 and q.x>2427.37 and q.z>-2434.3: return "Chambre 201"
 		return "Auberge de l’Est"
@@ -112,6 +118,14 @@ func construire(p:Node) -> void:
 	couche=p.COUCHE
 	joueur=p.joueur
 	capture=DisplayServer.get_name()!="headless"
+	if capture:
+		var carte_rive:=FileAccess.get_file_as_bytes("res://monde/talpha.bin")
+		if carte_rive.size()==512*512:
+			var image:=Image.create_from_data(512,512,false,Image.FORMAT_R8,carte_rive)
+			image.generate_mipmaps()
+			eau.set_shader_parameter("rive",ImageTexture.create_from_image(image))
+			eau.set_shader_parameter("bassin",Vector3(0.,0.,1536.))
+		else: push_error("Rives de Talpha illisibles")
 	enduit=p.monde.enduit.duplicate(false)
 	for mat:ShaderMaterial in [terre,enduit,plafond,chutes,eau]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
@@ -193,6 +207,8 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 		for point in [Vector2(oeil.x,oeil.z),Vector2(pied.x,pied.z)]:
 			distance=minf(distance,point.distance_to(point.clamp(rect.position,rect.end)))
 		var limite:=portee if capture else 45.
+		if capture and cle.begins_with("talpha_cap_"):
+			limite=maxf(limite,1250.)
 		if cle.begins_with("galey_") and Vector2(pied.x+2570.,pied.z+3680.).length()<250.:
 			limite=maxf(limite,390.)
 		if distance>limite+28.:

@@ -14,7 +14,7 @@ from scipy.spatial import cKDTree
 
 from secteurs_plan import Atlas, Tuile, decouper, lisse, meler, verifier_joint
 from rovia_normales import lisser
-from nappes_plan import emprise
+from nappes_plan import eloignement, emprise
 from relief_jeu import Relief
 from galeries_plan import bouches, gabarits
 from galeries_relief import Galeries
@@ -59,6 +59,12 @@ DEPARTS = {
     "entree": (35., 18., 664., 29., 679., .091),
     "galerie4": (2210., 11.5, 2510., 2229., 2492., .033),
     "lanterne": (1208.95, -23., 3734.66, 1210., 3740., .154),
+    "blanche": (2230., 15., -2476., 2240., -2497., .20),
+    "marches": (2200., 9., -2220., 2200., -2290., .089),
+    "greve": (-350., 8.08, -320., 220., 316., -.015),
+    "talpha": (-410., 8.667, -344., 220., 316., -.021),
+    "marais": (-3050., 13.46, 430., -3110., 468., -.092),
+    "roseaux": (-4180., 2.10, 1170., -4195., 1189., .081),
 }
 
 
@@ -136,7 +142,11 @@ class Pays:
                 cuvette = np.maximum(cuvette, lisse(1.42, 1.12, np.hypot(x-u, z-v)/r))
         h -= .93 * cuvette * lisse(3., 1., h)
         eau = self.eau.query(q, distance_upper_bound=55.)[0]
-        h = meler(h, .27 + .48*lisse(6., 12., eau), lisse(15., 10., eau))
+        # À son embouchure la rivière ne doit jamais recréer deux digues
+        # dans le lac. Le fondu se termine avant les quais de Suribus.
+        lit = .27 + .48*lisse(6., 12., eau)
+        lit = meler(lit, np.minimum(h, lit), lisse(820., 680., np.hypot(x, z)))
+        h = meler(h, lit, lisse(15., 10., eau))
         # Lit de 24 m au droit des quais. Le sommet du mur de rive
         # prolonge exactement le trottoir. Fond assez bas pour rester sous l'eau.
         bord = lisse(10.75, 12.35, eau)
@@ -235,9 +245,16 @@ def fabriquer(cible):
     with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
     d=carte(p,secteurs,nappes)
     d["sondes"]=sondes(d,cible/"stachion.bin")
+    rives(cible, d)
     (cible/"stachion.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
     print(len(secteurs),"secteurs",sum(x[3] for x in secteurs.values()),"sommets",
           sum(x[4]//3 for x in secteurs.values()),"triangles",len(d["poses"]), "départs")
+
+
+def rives(cible, d):
+    terrain = Relief.depuis_disque(cible/"stachion.bin", d)
+    large = eloignement(terrain.hauteur, (0., 0.), 1536., EAU)
+    (cible/"talpha.bin").write_bytes(large.tobytes())
 
 
 def main():

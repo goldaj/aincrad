@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--galey", action="store_true")
     parser.add_argument("--jardins", action="store_true")
     parser.add_argument("--galeries", nargs="+", type=int)
+    parser.add_argument("--marais", action="store_true")
+    parser.add_argument("--talpha", action="store_true")
     args = parser.parse_args()
     traces = {}
     if args.galey:
@@ -51,6 +53,18 @@ def main():
         from stachion_jardins_controle import trajets as jardins
         for cle, ligne in jardins().items():
             ajouter(traces, "jardin_"+cle, ligne)
+    if args.marais:
+        from stachion_marais_plan import SITES
+        from stachion_marais_controle import monde
+        for site, (repere, _, chemins, _) in SITES.items():
+            for i, (_, ligne) in enumerate(chemins):
+                ajouter(traces, f"{site.lower()}_{i}", monde(repere, ligne))
+    if args.talpha:
+        from stachion_talpha_controle import trajets as talpha
+        from relief_jeu import Relief
+        relief = Relief(Path(__file__).resolve().parents[2], "stachion")
+        for cle, ligne in talpha(relief.plan).items():
+            ajouter(traces, "talpha_"+cle, [(x, relief.hauteur(x, z), z) for x,z in ligne])
     if args.galeries:
         from galeries_plan import axes
         fichier = Path(__file__).resolve().parents[2]/"jeu/monde/stachion.json"

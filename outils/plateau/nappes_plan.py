@@ -50,3 +50,27 @@ def emprise(tuile, niveau, rayon, amont=None):
     if len(polygone) < 3:
         return []
     return np.round(polygone, 5).tolist()
+
+
+def eloignement(hauteur, centre, largeur, cote, *, pixels=512, saturation=240.):
+    """Distance en plan à la terre émergée, encodée en R8 linéaire.
+
+    Lire exactement les triangles du jeu au centre du texel (est, sud).
+    Écarter les flaques sans communication avec le centre du lac.
+    """
+    from scipy.ndimage import distance_transform_edt, label
+
+    if min(largeur, saturation) <= 0 or pixels < 4:
+        raise ValueError("Échelle de rive invalide")
+    pas = largeur/pixels
+    axe = [(i+.5-pixels*.5)*pas for i in range(pixels)]
+    x, z = centre
+    y = np.fromiter((hauteur(x+u, z+v) for v in axe for u in axe), float).reshape(pixels, pixels)
+    if not np.isfinite(y).all():
+        raise ValueError("Trou dans le champ de hauteur")
+    bassins, _ = label(y < cote)
+    eau = bassins[pixels//2, pixels//2]
+    if not eau or not (bassins == 0).any():
+        raise ValueError("Le centre et une rive sont requis")
+    distance = distance_transform_edt(bassins == eau)*pas
+    return np.rint(np.minimum(distance/saturation, 1.)*255.).astype("u1")

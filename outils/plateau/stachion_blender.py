@@ -23,7 +23,9 @@ RECETTES = {"seuil": "SeuilStachion", "place": "PlaceStachion", "sylve": "SylveS
             "galey": "GaleyStachion",
             "goskai": "GoskaiStachion",
             "galeries": "GaleriesStachion",
-            "jardins": "JardinsStachion"}
+            "jardins": "JardinsStachion",
+            "marais": "MaraisStachion",
+            "talpha": "TalphaStachion"}
 
 
 def main():

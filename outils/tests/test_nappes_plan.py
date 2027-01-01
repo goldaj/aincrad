@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"plateau"))
-from nappes_plan import aval, emprise  # noqa: E402
+from nappes_plan import aval, emprise, eloignement  # noqa: E402
 
 
 def carre(x=0.):
@@ -17,6 +17,19 @@ def carre(x=0.):
 
 
 class Nappes(unittest.TestCase):
+    def test_distance_aux_caps_et_aux_rives(self):
+        def cuvette(x, z):
+            return 0. if max(abs(x-10.), abs(z+3.)) < 3. or x == 6. else 2.
+
+        image = eloignement(cuvette, (10., -3.), 9., 1., pixels=9, saturation=3.)
+        self.assertEqual(list(image[4]), [0, 0, 85, 170, 255, 170, 85, 0, 0])
+        self.assertEqual(image.dtype, np.uint8)
+
+    def test_centre_et_cote(self):
+        for valeur in (0., 1., float("nan")):
+            with self.assertRaises(ValueError):
+                eloignement(lambda x,z: valeur, (0., 0.), 10., 1., pixels=8)
+
     def test_rebord_du_plateau(self):
         t = carre(10.)
         t.xyz[:, 1] = -58.

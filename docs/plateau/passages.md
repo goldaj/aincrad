@@ -1992,3 +1992,66 @@ Depuis la racine, lancer Blender en arrière-plan avec `--threads 1 -noaudio --f
 Pour une modification des points de départ seuls, `python -B outils/plateau/stachion_plan.py --departs` conserve le relief et vérifie que le plan et ses voies sont restés identiques. Ajouter `--verifier` pour comparer sans réécrire. Un changement des hauteurs, des secteurs ou de l’eau exige une fabrication complète. Le [calcul de la surface d’eau](../../outils/plateau/nappes_plan.py) réunit les faces immergées par secteur et coupe le premier plan à la sortie de la vasque. Les nappes occupent 64 secteurs à la cote de projet de 0,55 m, du pilier jusqu’au lac de Talpha et dans les bassins des marais. Les [six cas synthétiques](../../outils/tests/test_nappes_plan.py) couvrent entre autres le bord du plateau, un raccord de secteurs et deux orientations de la source.
 
 Le [banc des plateaux](../../jeu/rendu/visite_plateaux.gd) centralise la marche dans les deux sens, le changement de carte, les trois échelles en marche, le vol, la halte et la libération au retour. Pour un autre lieu, reprendre uniquement les paramètres et les itinéraires de [l’exemple du 006](../../jeu/rendu/visite_stachion.gd). Dans le contrôle isolé, ajouter `--stachion --carte --vol` pour les départs ou `--stachion --trajets --voies=lisiere,residence,auberge,cascade` pour les appuis. L’option `--rues` sélectionne la voirie du plateau. Utiliser `--rues=0-27` pour Stachion et `--rues=28-55` pour Suribus. Les hauteurs des départs de rue viennent du [relief triangulé](../../outils/plateau/relief_jeu.py), avec une sonde au-dessus du terrain et sous les arcades. Les vues de l’atelier ne donnent lieu à aucune commande en jeu.
+
+### Talpha · Les cinq pointes depuis la grève
+
+[Canon II, § 6, relevés japonais](../sources/progressive-6.md) et [L008–009, L013 et L014](../cartes/006-v1/donnees/lectures.csv). Dans le deuxième secteur, deux avancées rocheuses encadrent la plage blanche, deux autres se détachent à distance de chaque côté et la dernière fait face au regard. L’eau transparente passe du vert émeraude au bleu cobalt. La blancheur du voile lointain est à distinguer du sable. À environ 200 m du bord d’arrivée, le rivage et la falaise redeviennent nets. L’exception du récit ne donne aucun pont ni gué permanent au joueur. Les deux valeurs de l’ordre du kilomètre, largeur du couloir à la première vue et traversée du lac, sont distinctes ([D88](../divergences.md#d88)). Les relevés du projet ont été consultés sans nouvelle lecture de l’original japonais. Aucune planche d’animé localisée pour ce point de vue.
+
+**À pied.** Après les collines aux cactus, suivre la voie 13 à partir de (−1875.79, −1563.23). L’arrivée de la carte (−350, 8.08, −320) fait face au cap sud-est vers (220, 316). Descendre sur le sable à (−314, 1.385, −287). Le regard balaie les pointes des [cinq crêtes de la V1](../cartes/006-v1/donnees/traces.json). Le trajet de contrôle s’arrête sur le sable à (−311, −284.39). La largeur du champ de vision ne permet pas de réunir tous les éperons dans un seul cadrage normal.
+
+**Détour créé pour le jeu.** À (−391.89, −388.02), prendre à l’ouest par (−415, −384). Au pied de la première arche, rejoindre (−433, −369) et regarder à droite dans la géode. Marcher vers (−445.936, −357.861) puis (−449.63, −354.87), revenir au pied du porche et passer sous ses cristaux vers le belvédère au sol (−410, 8.667, −344). Revenir à la grève par (−380, −346). Les affleurements érodés, l’Œil du sel, les druses, les fleurs, les coquillages et les formes et teintes des cinq pointes sont des compositions d’atelier.
+
+**Atelier.** Le guide [Displace de Blender 4.5](https://docs.blender.org/manual/en/4.5/modeling/modifiers/deform/displace.html), extrait sur la direction du déplacement, a conduit à dissocier cassure verticale d’une strate et érosion horizontale des sections. Le profil de chaque rocher fournit aussi les contacts. La partie haute du cap aride recule de 23 m par rapport à son nez bas pour dégager le cap des marais depuis le belvédère. La grève recoupe les triangles réels du disque aux hauteurs de sable sec, de sable mouillé et d’immersion. Sa peau colorée est à 18 mm du sol, sans contact supplémentaire. Garder les cinq banques `talpha_cap_0` à `talpha_cap_4` visibles depuis l’autre rive. Le rendu de l’eau et le voile atmosphérique relèvent des matériaux communs. Après enregistrement de `"talpha": "TalphaStachion"` dans les recettes du 006, reconstruire sur le disque corrigé.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . talpha
+python -B outils/plateau/stachion_talpha_controle.py
+```
+
+Revue CPU de l’approche, de l’Œil du sel, des deux côtés de la grève et du lac. Audit sans écran de 13 banques et 32 maillages. Le balayage géométrique de la voie 13 à partir du point 56, de la plage et des détours livre 228 924 sondes aller-retour sur appuis et décor, avec contrôle des quatre mètres du sentier. Les cinq caps et le centre se dégagent à hauteur d’œil aux trois postes. Depuis (−314, −287), les relèvements des parois par rapport au sud vers l’est valent −36,7°, −2,6°, 41,2°, 87,7° et 116,7°. Le regard central se situe donc entre deux paires. Ces angles appartiennent au modèle. Restent à vérifier dans Godot la lecture sous brume, la première apparition de l’eau dans la passe et la marche avec les semis actifs.
+
+### Marais de l’ouest et passerelle des hérons
+
+La [lecture L010](../cartes/006-v1/donnees/lectures.csv) et la [fiche 006](../../etages/006.md) consignent en japonais la région marécageuse à l’ouest et le risque de s’enfoncer hors du chemin. La traduction anglaise L039 renseigne aussi le sens du trajet. Aucune vue identifiée du lieu dans l’animé. La géométrie des jeux dérivés reste distincte. Le [repère roseaux](../cartes/006-v1/donnees/reperes.csv) propose une plateforme et des marches sur pieux. L’affût, les deux ailes, les lunettes de visée fixes, les carrelets, la barque et le métier à tresser relèvent de l’interprétation du projet.
+
+Les [voies 4 et 15](../cartes/006-v1/donnees/traces.json) desservent quatre ouvrages et 29 haltes. Sept lacs du plan et deux bassins ajoutés au relief alimentent les roselières à Y +0,55 m. La chaussée reste haute au carrefour. L’escalier terminal descend au niveau des joncs. Les fossés et la végétation indiquent la limite entre chaussée et vase. L’enlisement, les variations du niveau d’eau et la manœuvre des appareils restent à traiter séparément.
+
+| Repère | Pieds XYZ en mètres et directions de regard |
+|---|---|
+| Pont des nasses, voie 4 | Du (−3266.35, 3.62, −473.34) au (−3251.51, 3.62, −421.42). Au centre (−3258.93, 3.62, −447.38), bifurquer vers (−3277.20, 1.81, −442.16), (−3281.04, 1.81, −441.06), (−3293.82, 1.81, −445.72) puis (−3300.55, 1.81, −443.80) pour la barque. |
+| Marais, carrefour | Départ (−3050, 13.46, 430), viser (−3037.72, 15.9, 425.75). Premier treuil à (−3042.82, 14, 427.51). Descendre depuis (−3032.99, 14, 424.11) par (−3014.09, 7.86, 417.57), (−3010.31, 7.86, 416.27) et (−2990.46, 1.71, 409.40). |
+| Grands filets | Œil (−2982.39, 3.37, 408.26), viser (−2983.43, 4, 395.79). Poursuivre par (−2981.40, 1.71, 414.20), (−2980.58, 1.71, 416.56), (−2978.29, 1.28, 423.17), (−2977.64, 1.28, 425.06), (−2965.53, 1.28, 432.52), (−2951.94, 1.28, 432.05) et (−2942.49, 1.28, 428.78). |
+| Passerelle des hérons, voie 15 | De (−4102.40, 8.93, 1111.80) aller à (−4112, 8.93, 1119), (−4134.40, 2.10, 1135.80) puis (−4173.60, 2.10, 1165.20). Œil (−4158.40, 3.76, 1153.80), viser (−4180, 5.21, 1170). **Le repère jouable est sur le plancher à +2,10 m** au-dessus du fond à +0,115 m. |
+| Affût bas et poste haut | À gauche (−4190.30, 2.10, 1169.60), (−4197.50, 1.24, 1175), (−4198.90, 1.24, 1176.05), (−4202.40, 1.24, 1176.80) et (−4206.40, 1.24, 1179.80). À droite (−4182.50, 2.10, 1180), (−4193.70, 6.32, 1188.40) et (−4196.10, 6.32, 1190.20). |
+| Vannerie, voie 4 | Quitter (−2963.51, 8.40, 1487.65) par (−2972.01, 8.78, 1483.64) puis (−2974.36, 8.78, 1482.53), (−3000.59, 1.66, 1470.15) et (−3014.16, 1.66, 1463.75). Œil (−3020.83, 3.32, 1461.03), viser (−3021.89, 3.16, 1456.79). |
+
+Le [tutoriel Godot sur les MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) guide les poses par secteur. Le module `stachion_marais_plan.py` donne la même emprise aux pieux, au semis et au contrôle. La classe `Pilotis` réserve les ouvertures des garde-corps d’après les arrivées du tablier et ancre les supports sur les triangles du fond. Les paliers ont une surface de marche continue. Le dessin des escaliers utilise la recette des gradins.
+
+La banque **roseliere** réunit 15 variantes en six familles. Les saules et les souches portent les collisions. Les poses des couronnes, rameaux, feuilles, inflorescences et détails coïncident avec celles des pieds. Le fichier `stachion_marais.json` est produit avec les gabarits mesurés. Dans `stachion_marais_semis.py`, `rivage` découpe chaque triangle traversé par l’eau, `massifs` regroupe les plantes en bouquets orientés et `marais(p, carte, f, lots)` utilise les mêmes boîtes de poses que la lande. Garder les exemptions des deux bouches souterraines et les deux demi-largeurs de chaussée au carrefour.
+
+Après enregistrement de `"marais": "MaraisStachion"` dans le lanceur, appeler `decompte.update(marais(p, carte, f, lots))` dans le bloc de lecture binaire de `stachion_bois.fabriquer`, avant écriture du flux commun. Depuis la racine du projet, avec Agent Toolkit, NumPy, SciPy et Shapely disponibles, utiliser le disque du relief comportant les deux bassins.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . marais
+python -B outils/plateau/stachion_bois.py
+python -B outils/plateau/stachion_marais_controle.py .
+```
+
+Essai isolé en arrière-plan sur un cœur du processeur. La source Blender et six GLB sont vérifiés. Le semis propre au marais rassemble 76 103 sujets, dont 9 632 avec appuis et 1 606 flottants, en 172 597 poses dans 2 057 cellules. Les quatre ouvrages passent 16 017 prises d’appui. Les pentes maximales échantillonnées sur les deux raccords de chaussée atteignent 22,6 % et 24,4 %. Les gabarits de feuillage laissent au moins 39 cm au-delà des bords des voies. Les haltes laissent plus de 1,66 m. Le contrôle a conduit à dissocier la pente d’un coude du carrelet et à corriger le dégagement des plantes entre les deux axes.
+
+Revue par aperçus Cycles sur processeur, végétation aux alentours des points de vue et eau indicative. Restent à vérifier dans le moteur le raccord des voies aux galeries, les éclairages, l’animation des feuillages, les portées et la marche PC et VR.
+
+### Du cristal au pavillon et de la rive au large
+
+Dans la chambre du cristal, se tourner vers l’est au sommet pour franchir la porte. Au 006, la sortie regarde le bois du nord-est. Il faut regagner la porte et lui faire face pour revenir. La touche E et le bouton B interrogent la même action 311. La maison du nord d’Urbus utilise les actions locales 3101 à 3106. Les boutons de carte, le numéro du niveau dans une tour et ces gestes sont trois choses distinctes.
+
+La tour du désert conserve son aplomb (3360, 2720) sur le disque. Chaque pièce chargée travaille près de l’origine en XZ pour éviter les ressauts dus à la précision des contacts sur une hélice de 1,65 m de rayon. L’altitude, le point de retour et les coordonnées locales de la halte ne changent pas. Quatre marches d’entrée ont un chanfrein intérieur progressif sur les volées 1, 4, 6 et 7.
+
+La hauteur des deux berges artificielles de la rivière est plafonnée par le fond du lac à l’embouchure. Les deux témoins (±11, −200) sont passés de +0,626 à +0,07 m sous la nappe à +0,55. Le dégradé de l’émeraude au cobalt s’appuie sur la distance en plan aux rives. Le générateur des nappes mesure cette distance sur les triangles du jeu tous les trois mètres, jusqu’à 240 m. Le champ R8 de 512 × 512 pixels est réservé au bassin relié au centre. Les mares isolées gardent leur teinte. La brume de la grève se lève au-delà de 183 m et laisse émerger les crêtes.
+
+Les deux contrôles réutilisent les parcours de l’atelier, transmis au jeu avec `--stachion --trajets --carnet=...` dans un fichier de travail séparé.
+
+```powershell
+python -B outils/plateau/carnet_trajets.py "$env:TEMP/greve-qa.json" --talpha
+python -B outils/plateau/carnet_trajets.py "$env:TEMP/marais-qa.json" --marais
+```

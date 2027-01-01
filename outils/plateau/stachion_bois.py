@@ -10,6 +10,7 @@ from scipy.spatial import Delaunay
 
 from secteurs_plan import Boites, decouper, lire, lisse
 from pepinieres import Pepiniere
+from stachion_marais_semis import marais
 from stachion_plan import DEMI, N, PAS, Pays, RACINE, RAYON, SEUIL, VILLE
 
 MODELES = lire(Path(__file__).with_name("stachion_sylve.json"))["sujets"]
@@ -94,7 +95,7 @@ def lande(p, carte, f, lots):
         garde &= (h>3.) & (h<61.) & (d>np.where(grand, 1.4, .45)) & np.isfinite(h)
         garde &= p.distance(p.galeries, q) > 15.
         for a,b,r in ((-2570.,-3680.,251.),(-1460.,-2670.,118.),(-1599.,-2676.,52.),
-                      (-1356.,-2565.,52.),(-3710.,-2210.,32.),(-350.,-320.,64.)):
+                      (-1356.,-2565.,52.),(-3710.,-2210.,69.),(-350.,-320.,64.),(-418.,-365.,58.)):
             garde &= np.hypot(x-a, z-b) > r
         for k in np.flatnonzero(garde):
             if grand[k]:
@@ -193,6 +194,7 @@ def fabriquer(racine=RACINE, dossier=None):
                 decompte[famille] += 1
     with (dossier/"stachion.bin").open("rb") as f:
         decompte.update(lande(p, carte, f, lots))
+        decompte.update(marais(p, carte, f, lots))
     lots.ecrire(dossier/"lisiere_stachion.bin")
     print(dict(decompte), len(lots.cellules), "cellules", lots.n, "poses")
 

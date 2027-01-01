@@ -6,6 +6,9 @@ render_mode cull_disabled,unshaded,blend_mix,depth_draw_never,shadows_disabled;
 uniform sampler2D opaque : hint_screen_texture,filter_linear_mipmap,repeat_disable;
 uniform sampler2D zbuffer : hint_depth_texture,filter_nearest,repeat_disable;
 uniform sampler2D bruit : repeat_enable,filter_linear_mipmap;
+// La profondeur optique du lac se mesure en plan depuis sa rive.
+uniform sampler2D rive : filter_linear_mipmap,repeat_disable;
+uniform vec3 bassin=vec3(0.);
 uniform int qualite=2;
 uniform float soir=0.;
 uniform vec3 soleil;
@@ -89,6 +92,21 @@ void fragment(){
 	float vernis=clamp(fresnel+(sous_roche?.298:.138),.0,.944);
 	vec3 couleur=mix(diffuse,image,vernis)+eclat*frange*(.156+.325*ride);
 	if(!sous_roche)couleur+=vec3(1.,.823,.577)*pow(max(.0,dot(soleil,v)),271.)*1.14;
+	if (bassin.z>0. && !sous_roche) {
+		vec2 relatif=(p-bassin.xy)/bassin.z;
+		float libre=texture(rive,.5+relatif).r;
+		float lac=1.-smoothstep(.41,.5,length(relatif));
+		float large=smoothstep(.04,.88,libre+.014*(k+l-1.));
+		vec3 azur=mix(vec3(.021,.352,.243),vec3(.014,.062,.243),large);
+		azur*=mix(vec3(1.),vec3(.87,.64,.59),soir);
+		vec3 fond_lac=mix(azur*(.961+.039*l),image,.19+fresnel*.58);
+		fond_lac+=eclat*.033*ride*(1.-large);
+		fond_lac+=vec3(1.,.839,.55)*pow(max(.0,dot(soleil,v)),246.)*1.41;
+		couleur=mix(couleur,fond_lac,lac*smoothstep(.0,.051,libre));
+		vec3 lait=mix(vec3(.695,.825,.858),vec3(.881,.499,.311),soir);
+		float voile=1.-smoothstep(42.,292.,CAMERA_POSITION_WORLD.y);
+		couleur=mix(couleur,lait,lac*voile*.928*smoothstep(183.,855.,-VERTEX.z));
+	}
 	ALBEDO=couleur;
 	ALPHA=.986;
 }

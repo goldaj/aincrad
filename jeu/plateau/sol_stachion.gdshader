@@ -82,5 +82,9 @@ void fragment() {
 	NORMAL=normalize(mat3(VIEW_MATRIX)*(face+relief-face*dot(face,relief)));
 	ROUGHNESS=clamp(sol.rugosite+.091-.196*ralenti,.35,.974);
 	AO=clamp(.24+.76*sol.cavite-.27*joint*ralenti,.16,1.);
-	FOG=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
+	float nappe=(1.-smoothstep(7.,38.,monde.y))*(1.-smoothstep(621.,814.,length(monde.xz)));
+	nappe*=1.-smoothstep(42.,292.,CAMERA_POSITION_WORLD.y);
+	nappe*=smoothstep(183.,855.,distance(CAMERA_POSITION_WORLD,monde));
+	FOG=mix(air,vec4(mix(vec3(.695,.825,.858),vec3(.881,.499,.311),soir),.932),nappe);
 }
