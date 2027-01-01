@@ -8,6 +8,7 @@ const MAX_SECTEURS=16
 var flux:FileAccess
 var actifs:={}
 var lectures:=0
+var plateau:=0
 var dernier:=Rect2i()
 
 func _init() -> void:
@@ -31,6 +32,7 @@ func _encre(d:Dictionary,coins:Array) -> ShaderMaterial:
 	var mat:=ShaderMaterial.new()
 	mat.shader=Encre
 	mat.set_shader_parameter("rayon",float(d.rayon))
+	mat.set_shader_parameter("plateau",plateau)
 	if coins.is_empty(): return mat
 	# Quatre demi-plans, même trapèze ou rectangle que pour l'eau en 3D.
 	var bords:=PackedVector3Array()
@@ -97,6 +99,7 @@ func afficher(d:Dictionary,site:String,rang:int,centre:Vector2,taille:Vector2,pa
 	scale=Vector2.ONE/pas
 	if dernier==limites: return visible
 	if not flux:
+		plateau=rang
 		# Le premier disque à secteurs précède la convention P007, P008…
 		var signature:="ST6N" if rang==6 else "P%03d"%rang
 		flux=Bloc.ouvrir(site.to_lower(),signature,d,d.rayon)

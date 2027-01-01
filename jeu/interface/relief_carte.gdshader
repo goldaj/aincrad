@@ -4,6 +4,7 @@ render_mode unshaded;
 // Les hauteurs interpolées sont celles des triangles du jeu.
 // L'emprise seule ne suffit pas à décider de la présence d'eau.
 uniform sampler2D sommets : filter_nearest, repeat_disable;
+uniform int plateau;
 uniform float rayon;
 uniform bool nappe=false;
 uniform vec3 bords[4];
@@ -33,6 +34,23 @@ void fragment() {
 	float grain=fract(52.982*fract(dot(floor(xz*4.),vec2(.06711,.00584))))-.5;
 	vec3 lande=mix(vec3(.415,.587,.466),vec3(.69,.75,.49),smoothstep(1.,23.,h));
 	lande=mix(lande,vec3(.675,.709,.687),smoothstep(21.,64.,h));
+	// Limites du sol de marche (sol_stachion), sans le bruit des textures.
+	if (plateau==6) {
+		float angle=atan(xz.y,xz.x+.00001);
+		float ouest=1.-smoothstep(-90.,153.,xz.x);
+		float marais=ouest*smoothstep(-650.,850.,xz.y);
+		float sable=smoothstep(-.49,-.13,angle)*(1.-smoothstep(.75,1.14,angle));
+		lande=mix(lande,vec3(.726,.591,.439),.86*ouest);
+		lande=mix(lande,vec3(.314,.542,.457),marais);
+		lande=mix(lande,vec3(.832,.693,.463),sable);
+	} else if (plateau==7) {
+		float crete=1.-smoothstep(-3590.,-2090.,xz.x);
+		float estran=smoothstep(3120.,3720.,xz.y)*(1.-smoothstep(2.6,6.3,h));
+		float sel=smoothstep(2080.,2310.,xz.x)*smoothstep(2690.,3390.,xz.y);
+		lande=mix(lande,vec3(.72,.708,.604),crete);
+		lande=mix(lande,vec3(.871,.748,.546),estran);
+		lande=mix(lande,vec3(.858,.85,.77),sel);
+	}
 	lande=mix(lande,vec3(.57,.61,.58),smoothstep(.38,1.32,length(pente)));
 	float indicatrice=filet(h,10.,dh);
 	float courbe=filet(h,2.,dh);
