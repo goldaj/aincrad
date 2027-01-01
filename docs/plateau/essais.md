@@ -4217,3 +4217,21 @@ Arguments du banc de rendu pour les 23 vues en chemin, à réunir dans un même 
 --angle=83,4,-78,-6,0 --angle=83,8,133,2,0 --angle=84,3,0,-9,0 --angle=84,5,170,8,1
 --angle=82,12,-169,6,1 --angle=82,9,180,4,1 --angle=82,3,162,9,1
 ```
+
+## Les rues de Shiyaya au 005 · 1er janvier 2027
+
+Sur `coordination/reprise-005`, depuis `2db970125`, le [village](passages.md#shiyaya-autour-du-puits) garde les 76 premières stations et les axes des maisons de la V1. Le regard du 613 se relève vers le puits. Le 677 et le 678 ouvrent deux vues de près. Les 78 repères sont atteignables par les 15 onglets du plan.
+
+- **Fabriquer.** Exécuter `karluin_lieux.py`, puis [karluin_blender.py](../../outils/plateau/karluin_blender.py) avec `-- . shiyaya simples puits` depuis la racine. Actualiser `emprises_secteurs.py karluin` et le relire avec `--verifier`. Trois sources Blender et douze banques vérifiées. 124 maillages, 567 300 triangles conformes. 48 recettes, 144 banques, 40 612 poses sur le 005. Le plan conserve 914 formes dans 54 lots.
+- **Écarter les répétitions.** Avant correction, 26 paires d’entrées du même modèle à moins de 72 m et une paire à 9,48 m. Après [répartition par voisinage](../../outils/plateau/variantes_plan.py) et reprise des frontons et des perrons, 86,75 m au minimum entre deux portes identiques. Mesure horizontale au centre du vantail, après rotation et application de l’échelle. Le contrôle des [cinq essais](../../outils/plateau/test_variantes_plan.py) rapproche aussi chaque devanture de sa parure et de sa lampe dans le registre exporté.
+- **Marcher.** `karluin_shiyaya_plan.py` sonde 7 073 671 triangles sur 984 tronçons, `karluin_bains_plan.py` 164 630 sur 36 tronçons. Avec `--karluin --vues=613 --trajets --rues --voies=romarin,sauge,treilles,tisanes,source,cote_des_pres,poternes,paturages,bains,palmes,chaises,pignon,rue_44,rue_45,rue_46,rue_47,rue_48,rue_49`, 18 trajets dans les deux sens, 8 325,534 m sans choc, reprise ou perte d’appui. Le plus grand pas vertical est de 3,82 cm. Rejouer aussi `--karluin --vues=613,614,676,677,678 --carte --revers`, puis avec `--album`.
+- **Relire.** Les cinq essais en jeu donnent 59, 57, 90, 84 et 22 contrôles réussis, soit 312 sans écart. Parmi les 65 images revues, 31 couvrent les départs et les plans, 24 la marche autour des maisons, quatre le survol et six les mêmes repères au couchant. Les portes voisines se distinguent par les couleurs, la position du perron et le profil de l’auvent. La lucarne reste lisible près des séchoirs. Depuis la hauteur du puits, la grille se traverse et les branches libèrent la vue sur les allées. L’extérieur du cercle reste dégagé et le dessin concentrique des rues se remarque en altitude. Revue d’atelier sur PC, sans essai physique du casque ni avis du propriétaire.
+
+Pour rejouer les cadrages [du jour](../../outils/plateau/angles_005/shiyaya.txt) et [du soir](../../outils/plateau/angles_005/shiyaya_soir.txt), fournir le chemin de Godot sans console et deux dossiers de sortie neufs. Depuis PowerShell, après l’import et sous le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan), les lignes du fichier sont les arguments du jeu.
+
+```powershell
+$jour = Get-Content -LiteralPath outils/plateau/angles_005/shiyaya.txt
+$soir = Get-Content -LiteralPath outils/plateau/angles_005/shiyaya_soir.txt
+python -B outils/horunka/controle_isole.py $godot $dossierJour --projet jeu -- @jour
+python -B outils/horunka/controle_isole.py $godot $dossierSoir --projet jeu -- @soir
+```

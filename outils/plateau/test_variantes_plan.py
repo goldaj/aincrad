@@ -29,6 +29,30 @@ class Voisinage(unittest.TestCase):
             with self.assertRaises(ValueError):
                 repartition(points,formes,r)
 
+    def test_import_et_eclairage(self):
+        monde=Path(__file__).resolve().parents[2]/"jeu/monde"
+        lot=json.loads((monde/"quartiers_karluin.json").read_bytes())["chantiers"]["ToituresDeShiyaya005"]
+        series=lot["instances"]
+        poses=set()
+        lampes=lot["lumieres"]
+        self.assertEqual(len(lampes),64)
+        for cle,cellule in series["porches_des_simples"].items():
+            for nom,rayons in cellule.items():
+                n=int(nom.removeprefix("Simples"))
+                lignes=series["herbiers"+str(n//4)][cle]["Porte"+nom]
+                self.assertEqual(rayons["247"],lignes["106"])
+                bloc=rayons["247"]
+                for i in range(0,len(bloc),7):
+                    x,y,z,a,w,h,_=bloc[i:i+7]
+                    poses.add((n,round(x,2),round(z,2)))
+                    dx=decalage(n)*w
+                    point=(x+cos(a)*dx-sin(a)*.889,y+2.232*h,z+sin(a)*dx+cos(a)*.889)
+                    self.assertEqual(sum(dist(point,l[:3])<.003 for l in lampes),1)
+        logis=list(maisons(json.loads((monde/"karluin.json").read_bytes())))
+        self.assertEqual(len(poses),64)
+        for (*_,x,z),n in zip(logis,devantures(logis),strict=True):
+            self.assertTrue(any(k==n and dist((x,z),(a,b))<.009 for k,a,b in poses))
+
     def test_seuils_shiyaya(self):
         lieu=Path(__file__).resolve().parents[2]/"jeu/monde/karluin.json"
         logis=list(maisons(json.loads(lieu.read_bytes())))

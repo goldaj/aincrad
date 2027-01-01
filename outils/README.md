@@ -582,6 +582,12 @@ Pour récupérer le même GLB sans navigateur ni nouvelle préparation des image
 Les [cadrages et mesures de rendu d’Horunka](../docs/horunka/comparaison.md) reprennent les profils du jeu. Lancer `python -B outils/horunka/ressources.py` pour vérifier les empreintes des ressources extérieures. Utiliser la [procédure de fabrication](../docs/horunka/fabrication.md) après toute modification des sources Blender ou des données de quartier. Avant publication, contrôler les [chemins des scènes Blender](../docs/plateau/fabrication.md#enregistrement-des-scènes-blender) avec `python -B outils/horunka/source_blender.py`.
 
 
+### Varier les formes visibles depuis une rue
+
+[variantes_plan.repartition](plateau/variantes_plan.py) reçoit des centres distincts (X, Z), un catalogue de tuples de même longueur et un rayon de voisinage en mètres. Chaque tuple décrit une variante par ses traits visibles, du plus important au plus discret. Le choix privilégie les modèles absents des alentours, départage les silhouettes apparentées puis tient compte de la fréquence. Si le catalogue est épuisé dans le voisinage, la variante identique la plus éloignée est retenue. L’ordre des coordonnées d’entrée ne change aucune attribution.
+
+Fixer les axes et composer les maisons avant de répartir les modèles. Pour [Shiyaya](plateau/karluin_shiyaya_plan.py), les traits sont le décalage, le type d’auvent, le motif d’enseigne et la famille de teinte. Le rayon est un objectif. Contrôler la distance obtenue aux vrais seuils, en tenant compte de la largeur et de la rotation, puis regarder les abords. Rejouer `python -B outils/plateau/test_variantes_plan.py`.
+
 ### Intérieurs ordinaires : export indépendant
 
 Pour une maison ordinaire du 001, utiliser [le lanceur additif](plateau/EXPORT_INTERIEUR_ADDITIF.md), son contrat `CLE`/`SCENE` et le [registre d'adresses](../docs/atelier/interieurs-ordinaires-001.md). Préférer une source Blender et un fragment distincts, puis générer l'index depuis les fragments avec `python -B outils/plateau/index_interieurs_additions.py` et vérifier avec `--check`. La recette seule ne justifie jamais la validation ; rejouer les contrôles du jeu et inspecter les vues avant fusion.
