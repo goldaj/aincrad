@@ -5,7 +5,8 @@ rejoignent le profil de sol du plateau autour de la faille sèche.
 """
 # ruff: noqa: F403,F405
 from stachion_galey_ouvrage import *
-from karluin_verger import brassee
+from stachion_galey_feuilles import source_doree, feuillu
+from stachion_galey_taille import strate, levre
 
 
 def dallage(lot):
@@ -93,13 +94,15 @@ def mosaique(lot):
 
 
 def source(lot):
-    o,d,r=lot.o,lot.d,lot.r
-    lot.fut(P(0.,-.47),P(0.,-.152),15.226,15.214,"368e91",ÉMAIL,96)
+    o,r=lot.o,lot.r
+    lot.c.fut(P(0.,-.47),P(0.,-.152),15.226,15.214,"368e91",PLEIN,96)
+    tiges=[]
     for k in range(25):
         a=r.uniform(-pi,pi)
         rad=r.uniform(5.1,14.73)
-        anneau(d,P(0.,-.145),X,-Z,rad,.017,r.choice(("b0e8d4","79bda8","54a9aa")),ÉMAIL,
-               16,a,a+3.031/rad)
+        # Conserver le tirage des racines et les contacts entre les versions.
+        tiges.append((a,rad,r.choice(("ffd487","f4af64","88c1b6"))))
+    racines=[]
     # Tronc dédoublé devant la lueur bleue et côtes vivantes sous les départs.
     lot.c.fut(P(),P(.31,23.),3.83,1.363,BRUN,PLEIN,13)
     for i in range(9):
@@ -114,6 +117,7 @@ def source(lot):
             seq=[p+Y*4.4,p+v*1.117+Y*1.871,p+v*3.097+u*s*.924+Y*.617,t,t+v*1.68-Y*.583]
             o.courbe(seq,(1.099,1.057,.608,.319,.074),BRUN if s>0 else CHENE,TRONC,10,lisser=True)
             lot.c.courbe(seq,(1.111,1.069,.611,.341,.074),BRUN,PLEIN,7)
+            racines.append(seq)
     o.fut(P(0.,-.249),P(0.,23.),3.147,1.693,NOYER,TRONC,12)
     q=P(0.,4.794,3.994)
     o.boule(q,(1.621,3.569,.613),NUIT,TRONC,21,11)
@@ -124,29 +128,7 @@ def source(lot):
         t1=q+X*(.88*sin(t*16.))*sin(t*pi)+Y*(t-.5)*5.237+Z*.682
         o.boule(t1,(.247,.391,.162),"65dffa",LAMPE,7,5)
     lot.g.eclairer(q+Z*1.283,"36d8ff",8.417,3.23,.104)
-    for i in range(17):
-        u,v=orientation(2.39996*i)
-        h=10.734+i*.703
-        p=P()+Y*h
-        e=1.-.034*i
-        seq=[p+v*.81,p+Y*1.917+v*4.189,p+Y*4.794+v*6.219*e+u*1.95,
-             p+Y*6.426+v*10.771*e,p+Y*8.373+v*13.178*e-u*1.344]
-        o.courbe(seq,(1.112,1.014,.811,.58,.227),CHENE if i%3 else BRUN,TRONC,10,lisser=True)
-        for j in range(-1,2):
-            a=seq[2+j%2]
-            b=seq[-1]+u*(j*4.697)+Y*r.uniform(-2.77,3.172)
-            o.courbe([a,(a+b)*.5-Y*.858,b],(.516,.372,.062),NOYER,TRONC,8,lisser=True)
-            teintes=r.choice((("295a52","4b895c","9bae58"),("32715b","70ab5c","bfcf71"),("7f8e41","bbaa48","d89737")))
-            o.boule(b,(3.89,2.266,3.73),teintes[0],TRONC,10,5,.217)
-            brassee(o,b,4.223,teintes,r,h=.537,nb=38)
-            for m in (-1,1):
-                t=b+u*m*2.98-Y*.57
-                brassee(d,t,2.748,teintes,r,h=.62,nb=26)
-                n=t-Y*r.uniform(2.797,4.043)
-                d.poutre(t,n,.037,OCRE,TRONC)
-                d.boule(n,(.212,.361,.217),OR,FRUIT,7,5)
-    o.boule(P(.7,30.44,-.389),(5.329,3.333,5.866),"809631",TRONC,11,7)
-    brassee(o,P(0.,31.),5.64,("4b895c","9bae58","d89737"),r,h=.596,nb=68)
+    return source_doree(lot,racines,tiges),feuillu(lot)
 
 
 def couronne(lot):
@@ -253,11 +235,13 @@ def construire_cour(g):
     cour_basse(lot)
     lot.ajouter()
     lot=Lot(g,"source","Source")
-    source(lot)
-    lot.ajouter()
+    eau,feuilles=source(lot)
+    lot.ajouter(eau,feuilles)
     lot=Lot(g,"rebord","Canyon")
     couronne(lot)
     ressauts(lot)
+    strate(lot)
+    levre(lot)
     lot.ajouter()
 
 
@@ -358,6 +342,9 @@ def ressauts(lot):
             for k,(f,g) in enumerate(zip(profils,profils[1:])):
                 ton=(BRUN,GRES,ROSE,OCRE,GRES)[k]
                 for i in range(6):
-                    lot.face([f[i],g[i],g[i+1],f[i+1]],melange(ton,r.uniform(.849,1.098)),ROC)
+                    # La normale éclairée regarde l'extérieur du contrefort.
+                    faces=[f[i],g[i],g[i+1],f[i+1]]
+                    lot.c.face(faces,ton,PLEIN)
+                    lot.o.face(faces[::-1],melange(ton,r.uniform(.849,1.098)),ROC)
             for i in range(6):
                 lot.face([p+Y*h-v*2.9,profils[-1][i],profils[-1][i+1]],"d19067",ROC)

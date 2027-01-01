@@ -1,6 +1,7 @@
 """Pont de grès, passage de la porte et montée aux parapets de Galey."""
 # ruff: noqa: F403,F405
 from stachion_galey_ouvrage import *
+from stachion_galey_taille import culées
 
 
 def pont_voute(lot, p, u, longueur, largeur, fleche, biais=0.):
@@ -183,4 +184,5 @@ def construire_pont(g):
     lot.ajouter()
     lot=Lot(g,"arche","Pont")
     pont_voute(lot,P(0.,0.,180.),Z,68.,10.,15.4,4.866)
+    culées(lot)
     lot.ajouter()
