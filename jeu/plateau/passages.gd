@@ -54,7 +54,10 @@ func entrer_cristal(acces:int) -> void:
 func _haut() -> Vector3:
 	if tour_005(): return Cristal.palier(plan,Cristal.SORTIE)
 	var a:Array=plan.axe[-1]
-	return Vector3(a[0],plan.cotes[-1],a[1])
+	# Dans le premier plan historique du 001, le dernier point de l’axe
+	# est ajouté après les cotes. La volée porte l’altitude du palier.
+	var y:float=plan.volees[-1][4] if entree==42 and niveau==1 else plan.cotes[-1]
+	return Vector3(a[0],y,a[1])
 
 func _bas() -> Vector3:
 	if tour_005(): return Cristal.palier(plan,Cristal.BAS)

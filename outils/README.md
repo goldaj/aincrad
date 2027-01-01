@@ -380,6 +380,9 @@ python -B outils/horunka/controle_isole.py $jeu "$essai\chateau" --delai 7200 --
 
 ## Essais Windows en arrière-plan
 
+Sur le poste de fabrication, préfixer la commande de contrôle habituelle par `python -B outils/plateau/creneau_essai.py --`. Garder le lancement isolé des captures et le pilote audio silencieux. Le [client de poste](plateau/creneau_essai.py) prend une des deux places avant le verrou GPU, vérifie que moins de deux processus Godot sont déjà ouverts et que 4 096 Mio sont disponibles. La mesure de mémoire est ponctuelle. L’option `--etat` permet de la consulter. Le code 75 signale une attente expirée avant démarrage. La commande doit rester au premier plan du lanceur jusqu’à la fin du contrôle. La fermeture du lanceur libère la place. Ces réglages d’atelier ne modifient aucun profil du joueur.
+
+
 Le [lanceur régional](plateau/visites_002.py) peut tester le 004 sur
 l’exécutable Windows. Les témoins de chaque commande vérifient que le
 jeu a bien emprunté le trajet demandé. Une étape incomplète ou la

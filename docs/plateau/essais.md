@@ -1,5 +1,22 @@
 # Vérifications de la promenade
 
+## Intégration de six plateaux · 1er janvier 2027
+
+L’essai commun assemble `77846edb8` pour le 001, `8c0a55d07` pour le 004, `112eaecd9` pour le 005 et `1686755dc` pour le 006. Travail sur PC, avec les sources importées par Godot 4.8. L’essai des quatre lots a révélé une erreur absente de la seule montée du 006. Dans le plan historique du 001, la marche rejoint un point ajouté après les cotes. La généralisation prenait la dernière altitude du couloir à 0 m. Le visiteur arrivait à 4,623 m. Le palier lit désormais la hauteur réelle de la dernière volée à 4,6 m. Les tours suivantes gardent leurs propres hauteurs.
+
+| Épreuve | Contrôles réussis |
+|---|---:|
+| Seuils du Palais, douves, intérieur et accès | 76 + 111 |
+| Album de la tour du 001 sur le bureau isolé, cinq escaliers et grande salle | 54 |
+| Rovia, puis vol et carte | 456 + 1 025 |
+| Karluin, cristal et carte, puis lointain | 204 + 56 + 583 |
+| Carte et vol de Stachion, puis album de la tour des dunes | 359 + 94 |
+| Galey, voies 12 et 11 dans les deux sens | 9 |
+
+Le [témoin des tracés](../../outils/plateau/controle_traces.gd) se lance sans écran avec `--path jeu --script <chemin absolu du témoin>`. Les 1 169 points conservent leur projection. Le chemin ouest du 001 n’a que deux coordonnées et aucune substitution. Le sentier de Galey conserve son altitude pour la marche, le plan prend X et Z. Le 12 parcourt 635,16 m puis 635,07 m sans choc, reprise ni perte d’appui. Écart de hauteur maximal de 3,09 cm à l’aller, 3,51 cm au retour. Les vues des escaliers 1, 7 et 19 conservent le dégagement des marches, la vue vers le palier et l’ouverture haute. Sur le 006, une vue de retour au niveau intérieur 9 cadre surtout le mur courbe. Elle ne suffit pas à juger la salle.
+
+Les huit groupes Python des gabarits, profils, trajets, nappes, échelle et raccords de l’atlas, actions et créneaux de publication totalisent 37 tests sans écart. Ni la VR physique, ni les grandes portées sur le poste de référence, ni un export Windows de cette combinaison ne sont validés ici.
+
 ## Du pavillon à la lande · 006 en atelier
 
 Un même trajet sur le plan ne donne pas toujours une position de départ praticable. Sur le 006 on trouve, à la même adresse en plan, le lit de la rivière, le pont et les étages. Au pavillon, la carte place l'axe du passage au centre du vantail. Le départ de marche reprend donc la pose réellement accessible et les départs sur tablier tiennent compte de la cote du modèle. La grande voie 0 passe sur 4 818,67 m à l’aller, sans choc et sans perte d’appui. La voie 2 a donné 3 586,44 m puis 3 586,39 m. Les passages sous les balcons, le toit à +16,48 m et le retour depuis le ciel ont été contrôlés séparément. La première série a décelé trois départs sous le quai, une confusion entre salon et terrasse et un départ sur le vantail. Les reprises passent sur les deux premières villes et leurs raccords.
