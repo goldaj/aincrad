@@ -178,7 +178,11 @@ def construire():
         targets={"Linge propre":(-4.9,-2.62),"Pliage":(0,-3.04),"Dépôt":(4.41,-2.44),"Lavage":(-4.45,-6.1),"Rinçage":(-4.45,-7.81),"Brosse":(-.1,-6.18),"Séchage":(3.98,-5.06),"Draps":(3.98,-7.82),"Réserve":(-4.9,-2.95),"Couche":(4.33,-2.9),"Repas":(0,-3.5),"Assise":(-1.39,-3.5),"Assise deux":(1.39,-3.5),"Repassage":(-3.72,-6.43),"Linge réservé":(4.10,-6.56),"Placard":(0,-8.07)}
         if n in targets:
             tx,tz=targets[n];views.append((n,(x,y+1.67,z),(tx,y+1.05,tz),64,int(y>0)))
-    for n,pos,target,fov,level in views:d.vue(n.lower().replace(" ","_"),pos,target,fov,level)
+    # Alias des seuls reperes du banc natif non portables; stations et poses inchangees.
+    aliases={'dépôt': 'depot', 'rinçage': 'rincage', 'séchage': 'sechage', 'réserve': 'reserve', 'linge_réservé': 'linge_reserve'}
+    for n,pos,target,fov,level in views:
+        nom=n.lower().replace(" ","_")
+        d.vue(aliases.get(nom,nom),pos,target,fov,level)
     d.plan["vues"]["montee"][0]=-4.836;d.plan["vues"]["descente"][0]=4.866
     d.plan["parcours"]=[[0,-1.98],[-3.63,-1.98],[-3.63,-2.62],[-3.10,-4.95],[-3.10,-5.73],[-3.10,-7.81],[-3.10,-4.45],[-5.68,-4.45],[-5.68,-10.08],[-4.836,-10.08],[-3.90,-10.08],[3.90,-10.08,H],[4.866,-10.08,H],[4.866,-8.90,H],[2.5,-8.90,H],[2.5,-7.00,H],[0,-7.00,H],[0,-5.35,H],[-3.72,-5.35,H],[-3.63,-2.95,H],[-3.63,-2.36,H],[0,-2.36,H],[3.08,-2.36,H],[3.08,-2.90,H],[3.08,-5.44,H],[4.10,-5.44,H],[2.50,-5.44,H],[2.5,-8.90,H],[4.866,-8.90,H],[4.866,-10.08,H],[3.90,-10.08,H],[-3.90,-10.08],[-4.836,-10.08],[-5.68,-10.08],[-5.68,-4.45],[-3.10,-4.45],[-3.10,-5.14],[-.10,-5.14],[2.80,-5.14],[2.80,-7.82],[2.80,-5.06],[3.01,-2.44],[3.01,-1.98],[0,-1.26]]
     return d
