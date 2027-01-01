@@ -526,6 +526,16 @@ python -B outils/plateau/creneau_essai.py -- python -B outils/horunka/controle_i
 
 [Le contrôle des tracés](plateau/controle_traces.gd) reconstitue aussi les joints des portions en mètres. [Le contrôle graphique](plateau/controle_cartes_locales.gd) affiche ensemble le plan, la rue et le quartier. Vérifier les images à la taille native. Remplacer le dernier argument par `-` pour ne rien conserver ou ajouter les numéros après ce dernier argument pour limiter le passage, par exemple `712 722 730 820 821 913 929`. Les huit rappels par destination vérifient que le cadrage fixe ne relit pas de secteur. Le chronométrage du premier dessin inclut une attente de rendu, celui des rappels s’arrête au signal de dessin du dernier contrôle. Ces deux mesures sont propres au banc. En complément, utiliser les commandes du jeu avec `--stachion --carte --album --vues=712,722` pour vérifier la marche, le vrai changement de couche et les cadres du menu. Les trois formats côte à côte simulent la couche du repère sélectionné.
 
+Pour les ouvrages fixes du 005 au 008, installer NumPy et Shapely 2.1 ou ultérieur avec GEOS 3.10 ou ultérieur dans l’environnement de cartographie. Les versions utilisées pour la première recette étaient NumPy 2.4.6 et Shapely 2.2.0. Depuis la racine, en remplaçant au besoin la liste par un seul nom de plateau et en gardant `$Cache` sur D hors du dépôt, utiliser les commandes suivantes.
+
+```powershell
+python -B outils/plateau/emprises_secteurs.py karluin stachion lexio friben --cache $Cache
+python -B outils/plateau/emprises_secteurs.py karluin stachion lexio friben --verifier
+python -B outils/tests/test_emprises_secteurs.py
+```
+
+[Le générateur](plateau/emprises_secteurs.py) lit les lots fixes et les nœuds `Appuis` des GLB exportés. Chaque plateau produit son fichier `jeu/monde/emprises_<lieu>.json`. La première commande recalcule les maillages nouveaux ou modifiés. Le cache dépend aussi de la méthode et des versions de calcul. La deuxième recalcule tout sans cache et compare les octets. Seul un CR immédiatement avant l’unique LF final est toléré pour un fichier extrait par Git sous Windows. [Les tests](tests/test_emprises_secteurs.py) comparent les aires du contour et du remplissage en entiers, après retrait des ouvertures. Pour un étage supplémentaire, affecter ses galeries et écarter les plafonds dans le générateur puis contrôler les entrées, les escaliers et les bords sur le banc graphique. La carte ne remplace ni les gabarits ni la marche.
+
 ### Vérifier les portes du 006 au 008
 
 Dans la copie de contrôle importée, ajouter à `--controle` les arguments d’une ligne à la fois. Exécuter la marche sans écran. Réserver les options d’album au bureau isolé. Le jeu du propriétaire ne propose aucun de ces parcours.

@@ -4132,3 +4132,20 @@ Sur la cible `4794b34f2`, `coordination/cartes-locales` corrige les emprises (`0
 - **En jeu** — 81 contrôles sur Stachion, 70 sur Lexio, 70 sur Friben. Le menu, les onglets et la mini-carte ont aussi été revus à Rovia et Karluin avec 38 et 35 contrôles. Après correction des teintes des grèves, des dunes et des marais, les retours ciblés sur le 006 et le 007 ajoutent 48 et 48 contrôles. Aucun échec. Les reprises portent parfois sur le même trajet.
 
 Les clichés relus incluent Aralo, Goskai, le pont de Pramio, les rives du sud, Suruva et le relais. Les grands volumes propres à certains quartiers, en particulier le casino de Lexio et les serres orientales de Friben, dépassent encore les symboles déclarés au plan. Reste à compléter leurs contours. Essais sur Godot 4.8 avec Vulkan, sans export Windows ni essai sur casque.
+
+## Cartes et grands ouvrages du 005 au 008 · 1er janvier 2027
+
+Suite de `coordination/cartes-locales` sur `c7b2d2e73`. Le 005 rejoint les [plans de proximité](passages.md#plans-de-proximité-des-plateaux-à-secteurs) avec ses coupes. Le dernier ajustement de Goskai est `c4458064c`.
+
+| Disque | Lots fixes | Formes | Anneaux intérieurs |
+|---|---:|---:|---:|
+| Karluin | 53 | 753 | 34 |
+| Stachion | 93 | 752 | 299 |
+| Lexio | 145 | 816 | 15 |
+| Friben | 100 | 953 | 171 |
+
+Les quatre fichiers font 1 191 511 octets dans Git. Reproduction complète hors cache, six tests de projection et huit tests des nappes réussis. Les deux calculs d’aire concordent pour les 3 274 formes et les 46 548 triangles de la carte. Les 519 anneaux sont des découpes de la projection et ne correspondent pas tous à des cours praticables.
+
+- **179 destinations** sur le banc graphique, en trois formats. 757 ouvertures de secteurs, 17 au maximum en même temps sur une vue, aucune relecture à cadrage fixe en 1 432 rappels. Premier affichage médian 17,2 ms, maximum 161,2 ms. Rappel moyen des trois vues ensemble 4,7 ms. Les résultats incluent la première lecture du plan sur ce PC. Les 179 lieux diffèrent du premier échantillon de 103.
+- **444 contrôles en jeu** en comptant les reprises, sans échec. Rovia 38, Karluin 115, Stachion 81, Lexio 81, Friben 70. Après retrait des faux traits de voûte sur le plan de Goskai, 59 contrôles supplémentaires au seuil, dans la cité, à la grande caverne et aux vasques.
+- **Revue** sur des vues dont le pavillon, les entrées et les coupes basses de Karluin, le Grand dédale, Galey, Goskai, la grève de Volupta, le casino, les serres orientales et les deux géodes. Le rectangle du Grand dédale exige vingt cases dont trois hors du disque. Les numéros 17 à 21 se distinguent à présent. La méthode traite la projection des appuis fixes. Elle ne distingue pas tous les niveaux superposés d’un bâtiment hors coupe. Aucune mesure sur casque.
