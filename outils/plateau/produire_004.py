@@ -80,6 +80,12 @@ def commandes(selection, blender, godot, plan, cache=None):
     for k in selection:
         if k not in SCENES_004 and k not in ("granit", "emprises"):
             yield python + [ICI / (ENTREES[k] + ".py")]
+    # Un point ajouté en fin de plan peut échapper au contrôle de continuité
+    # des indices déjà présents. Le signaler avant les exports de Blender.
+    if godot and "lieux" in selection:
+        yield [godot, "--headless", "--audio-driver", "Dummy", "--xr-mode", "off",
+               "--path", RACINE / "jeu", "--script", ICI / "onglets_plan.gd", "--", "rovia"]
+
     def editer(fichier, *noms):
         return [blender, "--background", "--threads", "2", "-noaudio", "--factory-startup",
                 "--python-exit-code", "1", "--python", ICI / fichier, "--", RACINE, *noms]

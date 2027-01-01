@@ -1099,6 +1099,67 @@ python -B outils/horunka/controle_isole.py $editeur "$essai\vol" --projet jeu --
 python -B outils/horunka/controle_isole.py $editeur "$essai\couvertures" --projet jeu --delai 7200 -- --rovia --album --vues=545,559,572,512,538,527 --carte --vol --couchant --revers
 ```
 
+### Le chantier et la cour des calfats
+
+La [fiche du 004](../../etages/004.md) rapproche la vieille maison et la fosse de 4,6 m décrites dans le roman traduit (L011) de [Barcarolle 2, chapitre 007](https://booklive.jp/product/index/title_id/572067/vol_no/002) (aperçu japonais consulté, L044). Aux pages 14 et 15, le montant de bois, le rebord et les deux bancs clairs situent la barque. La comparaison se fait depuis 512 et 538. Aux pages 19 et 20, les embarcations se croisent entre des façades rapprochées. Le tracé par le petit chenal de la voie 20 et la forme des bâtiments restent des choix du projet. Aucune vue de l’animé fournie ne situe le chantier.
+
+Sur les 45 m en avant de la porte, les logis resserrent maintenant le champ au-dessus de l’eau. Les échappées entre leurs coursives montrent les rames, les lanternes et le fond de la cale. Le pont des calfats (589), la charpente ouverte à l’est et la placette pavée au sud sont des inventions. La disposition des [ateliers de San Trovaso à Venise](https://www.veneziaunica.it/en/things-to-do-in-venice/itineraries/dorsoduro-the-art-district) a suggéré la différence de hauteur entre l’abri des barques et les logis à balcon en bois. Les trois façades sont fermées. On peut entrer par les deux pignons du hangar, suivre la coque, ressortir par l’autre bout et revenir sur l’eau ou à pied.
+
+Dans le hangar, le [tutoriel de WoodenBoat sur la mise sur chantier](https://access.woodenboat.com/videos/setting-up-the-construction-jig/) a servi pour la pose à l’endroit, l’assise de la quille, l’espacement des couples et le contrôle de l’alignement. Le résumé technique est accessible, la vidéo intégrale n’a pas été utilisée. La barque en cours de bordage mesure 9,80 m sur 2,40 m, sur 17 couples. Les planches s’arrêtent à des hauteurs différentes pour laisser voir les courbes et le maillet depuis le passage. Ces dimensions illustrent le travail des calfats, indépendamment de la coque ivoire au sous-sol.
+
+Le profil dans `charpente_navale.py` donne les mêmes points aux couples et aux virures. Le choix du site, le profil du pont et les passages se règlent dans `rovia_calfat_plan.py`. Le même outil de vérification sert au dernier village et à ces nouvelles venelles. Il relit les hauteurs de marche du jeu et teste les deux sens de circulation à pied au-dessus d’un chenal resté navigable.
+
+Lors du premier chargement, la liste des repères comportait un point de plus que les onglets. Le contrôle de continuité des indices existants laissait passer ce dernier oubli. `onglets_plan.gd` compare le total à celui des poses et des stations, et signale aussi les doublons, les groupes vides et les indices hors tableau. Il se lance automatiquement avant Blender pour `lieux` avec `--godot`. Il marche aussi avec le nom d’une autre carte qui utilise les mêmes conventions. Dix cas d’essai, dont l’absence du dernier jalon, précèdent la lecture des 89 départs de Rovia et des 65 de Karluin sans charger le monde.
+
+Le premier retour en barque perdait l’appui sur sept pas de simulation. Le pied du premier madrier était à 1,137 m devant la nappe à 1 m. Les 22 madriers et leur appui suivent désormais la même pente, de 0,967 m à 1,48 m. La vérification de ces cinq trajets demande un appui continu dans chaque sens, y compris au retour de la cale.
+
+Les deux modèles de demi-coques à l’intérieur reprennent les sections de la barque en contrebas du pont. Sous les fanions, voir le pied de cuivre et de fer sur le quai. Les deux chevrons sont tissés le long des mailles déviées, sans crénelage diagonal. Les loggias et les auvents sur les quatre façades latérales suivent l’orientation et les proportions effectives des petits palais voisins. Le report de ces dimensions sur les ouvertures est vérifié lors de la fabrication. L’abri de travail comporte aussi deux grandes baies sous le même linteau côté pont.
+
+Le contrôle avant export parcourt 48 tronçons dans le quartier, dont le passage de la barque et les douze intervalles du nouveau pont. Le même contrôle relit ensuite 1 868 535 triangles avec les contacts de la vieille maison et de sa cale. Depuis 589, les logis et le chant du pont encadrent la perspective vers le canal. Le retour montre la porte de mise à l’eau avec ses deux fanaux.
+
+Lors de la contre-revue du 1er janvier, je retrouvais bien la coque, ses deux planches claires et le montant à droite de la fosse, mais la pointe gauche touchait presque le bord à 538. Le nouvel axe conserve les deux pointes et leurs amarres dans le champ. Depuis le pont, la première version laissait deux murs presque nus autour de la placette. Les nouvelles loges, les stores des ferrures, l’établi du vernisseur et la coupe abaissée de la pile de bois se voient dans les deux sens. J’ai repris les premiers plans des fanions et relu le passage derrière le hangar. La poterie qui empiétait sur la marge de vue a été reculée.
+
+Bilan en atelier sur PC, 124 contrôles en marche et sur les plans, 76 à l’image avec vol et retour au sol, 137 dans les prises de vue en mouvement, sans écart. Rendu Équilibré. Les façades ordinaires de la place restent fermées. Le retour du propriétaire et l’essai sur casque physique restent distincts de cette relecture.
+
+```powershell
+python -B outils/plateau/test_charpente_navale.py
+& $blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/rovia_gabarits.py -- calfat
+python -B outils/plateau/produire_004.py lieux chantier calfat --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/plateau/test_rovia_toits.py
+python -B outils/plateau/rovia_gabarits.py calfat
+& $godot --headless --audio-driver Dummy --xr-mode off --path jeu --script ../outils/plateau/onglets_plan.gd -- --essai
+& $godot --headless --audio-driver Dummy --xr-mode off --path jeu --script ../outils/plateau/onglets_plan.gd -- rovia
+python -B outils/horunka/controle_isole.py $editeur "$essai\calfats" --projet jeu --delai 7200 -- --rovia --album --carte --vol --couchant --revers --vues=589,512,538,537,544
+python -B outils/horunka/controle_isole.py $editeur "$essai\venelles" --projet jeu --delai 7200 -- --rovia --album --vues=589 --trajets --voies=19,20,78,79,80 --angle=19,76,180,4 --angle=20,1,-1,8,1 --angle=78,10,71,7 --angle=78,25,33,6 --angle=79,5,-120,-5 --angle=79,8,103,7,1 --angle=80,8,-100,4
+```
+
+### L’anse de l’escalier, depuis la corniche et la grève
+
+Deux lectures parallèles de la [fiche 004](../../etages/004.md) guident l’approche du nouveau plateau. Dans [Progressive 3, § 1, aperçu japonais](https://ebookstore.sony.jp/title/10237007/id/LT000060776000574706/), un sentier de mousse descend le flanc sud. Un seul feuillu surmonte le pavillon, en retrait au nord. Le fond de sable clair reste visible à travers l’eau. Les embruns cachent la partie haute des parois. Retenir la pente humide même si la [peinture de travail, quart supérieur droit](../cartes/004-v1/ambiances.webp), propose un escalier. La couleur, le degré d’érosion de la roche et la courbure des rives sont des décisions d’atelier.
+
+Reprendre la vue de la grève (502) et le balcon des embruns (536) dans les deux sens. Le premier cadre confronte la couronne et le toit au dessin de [Barcarolle 1, chapitre 001, aperçu japonais](https://booklive.jp/product/index/title_id/572067/vol_no/001), vers la page 15. La double page 4–5 porte sur les remous, les ruptures de falaise et la variété de largeur des chutes près de l’arrivée. La vue d’en haut est une invention qui rend ces volumes lisibles ensemble. Le contrôle des références fournies du 1er janvier n’a pas identifié de vue de la série 2012 localisée sur cet îlot.
+
+Sept des seize sources du pourtour traversent neuf vasques intermédiaires. Le [profil des jets](../../outils/plateau/profil_chute.py) accepte une série de niveaux, des largeurs relatives à la source et des longueurs de replat. Les positions des décharges, des lèvres, des embruns et des dalles d’appui en découlent. Les points de départ et les choix de calcaire restent dans [les corniches du 004](../../outils/plateau/rovia_corniches.py). Les jets hauts ont leur brumisation au niveau de la vasque. Seule la chute basse peut recevoir une source sonore. Les épaules de roche autour de la butte dégagent un bord de sable et laissent ouvert le chemin d’embarquement.
+
+Le [tutoriel sur les caustiques](https://godotshaders.com/shader/water-with-caustics/) a servi à distinguer la lecture du lit sous-marin de celle des vaguelettes. La teinte dépend de la distance à la butte et la part du reflet baisse juste au bord dans l’eau peu profonde. Le réseau de lumière conserve le relief du fond et les rides en surface. La [fiche horticole de la fausse capillaire](https://www.rhs.org.uk/plants/1731/asplenium-trichomanes/details) a suggéré la nervure brun sombre et les pennes arrondies. Les frondes sont amplifiées pour les voir depuis la barque et le chemin opposé. Elles poussent sur la branche au-dessus du balcon et restent présentes au retour.
+
+Le 1er janvier, la première relecture au ras de la barque et le retour depuis le balcon rocheux ont mis en évidence trois défauts. La tranche de chaque vasque barrait le filet inférieur d’un trait noir, l’écume se voyait par-dessous et certains filets latéraux s’arrêtaient en l’air. Les lèvres sont désormais ébréchées et les jets repartent de la cote de chaque bassin. Les deux piédroits descendent sous le niveau du plan d’eau.
+
+Un autre défaut persistait à la sortie du défilé. Un bouquet vu de très bas dessinait une poche noire sur le calcaire. Le contrôle dans l’axe du regard, à hauteur des yeux dans la barque (1,12 m au-dessus de l’eau), a permis de retrouver la plante à 19 m du bateau, dans une cellule de rive. Les 142 bouquets de la même famille au pied de la butte et au droit des deux passes utilisent désormais le relief et la teinte de la mousse humide. Les 82 153 positions, orientations et dimensions du fichier de rive sont inchangées. Les 78 tableaux de sommets, d’attributs et d’indices relus sur les anciens modèles de fougères et de chutes sont identiques après ajout des variantes.
+
+L’avance de 41,5 cm du point 536 dégage l’anneau de sable. La lecture de la peinture et celle du jeu restent distinctes. Les falaises du projet enferment davantage la scène, le feuillage de l’arbre passe au-dessus du pavillon et les fleurs du balcon se voient dans le contrechamp. Les deux bras du ruisselet sur la dent orientale sont une composition de l’atelier. L’accès depuis la porte du 003, le sentier et les premiers coups de rame gardent leurs cotes. La roche du premier plan, son contour sur la carte et les points d’appui sont tirés des mêmes plans de fracture.
+
+La dernière passe sur PC réunit 130 contrôles sans écart. Onze concernent les trajets 0, 3 et 21 à l’aller et au retour, 34 la progression de la barque sur huit vues du tronçon 2 et 85 les points 501, 502, 536 et 503 avec la carte, le vol et les contrechamps. Les trois essais du calcul des profils passent également. Les essais précédents couvrent le franchissement de la porte du 003, le sentier et les vues du couchant. Les images du jeu restent à soumettre au propriétaire. Aucun essai au casque physique dans ce lot.
+
+```powershell
+python -B outils/plateau/test_profil_chute.py
+python -B outils/plateau/produire_004.py berges lieux balcon canopee corniches goulets --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/horunka/controle_isole.py $editeur "$essai\butte" --projet jeu --delai 7200 -- --rovia --album --carte --vol --revers --vues=501,502,536,503,505,545
+python -B outils/horunka/controle_isole.py $editeur "$essai\anse" --projet jeu --delai 7200 -- --rovia --trajets --voies=0,1,2,3,21 --vues=536
+python -B outils/horunka/controle_isole.py $editeur "$essai\passe" --projet jeu --delai 7200 -- --rovia --album --echantillons --vues=536 --coupes=2,12,1904,1959,0,9 --coupes=2,16,1963.8,1969,-57,10 --coupes=2,8,1967,1980,0,8
+python -B outils/horunka/controle_isole.py $editeur "$essai\revers" --projet jeu --delai 7200 -- --rovia --album --trajets --voies=2,21 --couchant --vues=536 --angle=2,164,151,9,0 --angle=2,166,-23,10,1 --angle=21,68,-31,1,0
+```
+
 ## Le pays des ruines
 
 **Chantier du 005.** Au sud, deux colonnes brisées laissent voir le quartier bas de Karluin au nord-est. La [carte du 005](../cartes/005-v1/donnees/README.md) fixe le pavillon à (−180, 4 510) et la tour à (3 150, −3 500). Son rayon de 4 840 m vient du choix de conception. Les 10 km du récit restent dans [les observations et les variantes](../../etages/005.md). Le repère du jeu conserve l’est sur X, le sud sur Z et porte l’altitude locale sur Y. La traversée du plafond sépare les deux zéros de hauteur.

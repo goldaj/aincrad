@@ -45,6 +45,81 @@ def etablis(o,c,p,u,r):
         disque(o,a,Y,.087,.164,r.choice([FONTE,"9b412b",JADE]),TERRE,9)
 
 
+def demi_coque(o,c,p,u):
+    """La forme de la coque en construction est lisible en coupe sur l'établi."""
+    from charpente_navale import Barque
+    v=u.cross(Y)
+    axes=equerre(u)
+    t=p+v*.271
+    for s in (-1,1):
+        for d in (-1,1):
+            q=t+u*1.791*s+v*.472*d
+            o.bloc(q+Y*.479,(.148,.957,.148),CHENE,BOIS,axes)
+            o.bloc(q+Y*.111,(.184,.221,.184),FONTE,FER,axes)
+        o.poutre(t+u*1.79*s+v*.512+Y*.291,t+u*1.79*s-v*.512+Y*.291,.111,CHENE,BOIS)
+        for k in range(3):
+            q=t+u*(1.894*s)+Y*1.168+v*(.356*k-.363)
+            disque(o,q,Y,.136,.344,"a55e34" if k%2 else JADE,TERRE,12)
+            disque(o,q+Y*.183,Y,.091,.043,OR,LAITON,10)
+    o.bloc(t+Y*.311,(3.671,.096,1.08),"a86738",BOIS,axes)
+    o.taille_douce(t+Y*.943,(4.181,.123,1.279),FONCE,BOIS,axes,coupe=.019)
+    c.bloc(t+Y*.526,(4.181,1.052,1.279),FONCE,PLEIN,axes)
+    c.bloc(t+Y*1.489,(3.877,.872,.654),FONCE,PLEIN,axes)
+    gabarit=Barque(3.462,.851,.369,.232,17,7)
+    def au(s,h):
+        x,y,z=gabarit.point(s,h,1)
+        return t+u*x+v*(z-.157)+Y*(1.259+y)
+    for j in range(4):
+        a=t+u*(j-1.5)*.844
+        for k in range(3):
+            anneau(o,a+Y*(.403+k*.067),u,v,.319,.039,CORDAGE,BOIS,17)
+    for s in (-1,1):
+        b=au(.527*s,.0)
+        o.bloc(b-Y*.162,(.181,.344,.674),CHENE,BOIS,axes)
+        o.poutre(b-v*.221,b+v*.207+Y*.068,.058,OR,LAITON)
+    points=gabarit.lignes(1)
+    for k in range(7):
+        a,b=k/7.,(k+1)/7.
+        for j,l in zip(points,points[1:]):
+            if k in (3,4,5) and l<-.111:continue
+            o.face([au(j,a),au(l,a),au(l,b),au(j,b)],
+                   ("763322","984a2e","b86737",LIN,LIN,"d6bc8e",JADE)[k],BOIS)
+    for s in gabarit.sections():
+        o.courbe([au(s,j/6.)-v*.008 for j in range(7)],.014,"b88951",BOIS,5)
+    o.courbe([au(j,1.) for j in points],.033,OR,LAITON,7)
+    o.courbe([au(j,0.) for j in points],.037,FONCE,BOIS,7)
+    for j in range(-2,3):
+        q=au(j*.293,1.)
+        o.poutre(q,q-v*.359,.057,CHENE,BOIS,.122)
+    # Plans de travail roulés et tiges de traçage, au premier plan.
+    for j in range(2):
+        a=t+v*(.507-.124*j)+Y*1.06-u*1.796
+        o.fut(a,a+u*(.957-.179*j),.051,.051,LIN,GRÈS,9)
+        disque(o,a+u*.36,u,.058,.071,FONTE,FER)
+
+
+def courbes(o,c,p,u,r):
+    """Séchage des pièces courbes avec deux traverses et des cales en fer."""
+    v=u.cross(Y)
+    for s in (-1,1):
+        a=p+u*1.421*s
+        o.bloc(a+Y*1.133,(.144,2.266,.193),FONCE,BOIS,equerre(u))
+        o.poutre(a+v*.639+Y*.042,a+Y*1.129,.149,CHENE,BOIS)
+    for k in range(4):
+        q=p+Y*(.226+.456*k)+v*.181
+        o.poutre(q-u*1.751,q+u*1.751,.141,FONCE,BOIS)
+        for s in (-1,1):
+            a=q+u*1.192*s
+            o.poutre(a,a+v*.699,.092,FONTE,FER)
+            o.poutre(a+v*.692,a+v*.692+Y*.153,.056,OR,LAITON)
+        for m in range(3):
+            a=q+v*(.196+m*.178)+Y*.113
+            l=r.uniform(1.622,2.083)
+            o.courbe([a+u*(l*j*.2)+Y*(.239*(j*.2)**2) for j in range(-5,6)],
+                     .079,r.choice(("ba7645","ce915c","84512d")),BOIS,6)
+    c.bloc(p+Y*1.122+v*.381,(3.943,2.244,.948),CHENE,PLEIN,equerre(u))
+
+
 def armoire(o,c,p,u,r):
     v=u.cross(Y)
     axe=(u,Y,v)
@@ -99,16 +174,21 @@ def hall(g,o,c,p):
     for x1,x2 in [(950.,960.7),(965.3,976.)]:
         digue(o,c,x1,x2,-2716.,-2708.,1.48)
         # Parois du sas et dessus maçonné de la cour.
-        o.bloc(point((x1+x2)*.5,2.411,-2711.961),(x2-x1,1.151,8.067),AST,BLOC)
+        o.bloc(point((x1+x2)*.5,2.214,-2711.961),(x2-x1,1.546,8.067),AST,BLOC)
         c.bloc(point((x1+x2)*.5,2.242,-2711.961),(x2-x1,1.516,8.067),AST)
         paves(o,point((x1+x2)*.5,3.,-2712.),X,x2-x1,8.01)
     # Cale d'accostage prolongeant le fond de la fosse, sans ressaut à la rive.
-    f=p-Z*2.
-    for a,b,y,z in [(f-Z*3.69,f-Z*1.912,-.343,-.343),(f-Z*1.912,f,-.343,.0)]:
-        ruban(c,a+Y*y,b+Y*z,X,4.498,LIN,PLEIN)
-        for j in range(11):
-            q=a.lerp(b,(j+.5)/11)+Y*(y+(z-y)*(j+.5)/11)
-            o.bloc(q-Y*.041,(4.49,.082,(b-a).length/11-.007),r.choice([CHENE,"8f603c","9e623b"]),BOIS)
+    # La lèvre plonge légèrement sous la nappe à 1 m. Même pente
+    # pour les 22 madriers et l'appui dans les deux sens.
+    b=p-Z*2.
+    a=b-Z*3.69-Y*(b.y-.967)
+    axe=(b-a).normalized()
+    haut=axe.cross(X)
+    ruban(c,a,b,X,4.498,LIN,PLEIN)
+    for j in range(22):
+        q=a.lerp(b,(j+.5)/22)
+        o.bloc(q-haut*.041,(4.49,.082,(b-a).length/22-.007),r.choice([CHENE,"8f603c","9e623b"]),
+               BOIS,(X,haut,axe))
     for s in (-1,1):
         x=p+X*2.355*s
         o.bloc(x+Y*.057-Z*13.518,(.208,.182,23.116),"734b34",BOIS)
@@ -186,7 +266,9 @@ def outils(g,o,c,p):
     for s in (-1.,1.):
         for j in range(5):
             a=p+X*12.049*s+Z*(-20.923+j*5.594)
-            armoire(o,c,a,Z*s,r)
+            if j==2: demi_coque(o,c,a,Z*s)
+            elif (j==0 and s<0) or (j==4 and s>0): courbes(o,c,a,Z*s,r)
+            else: armoire(o,c,a,Z*s,r)
             if j in (0,1,3):
                 etablis(o,c,a-X*s*r.uniform(2.413,3.24),Z*s,r)
         for j in range(7):

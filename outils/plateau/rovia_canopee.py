@@ -154,14 +154,21 @@ def couverture(g):
         e=r.uniform(.541,1.216)
         if z>0. and bord<1.549: e*=.61
         k=r.choice([0,1,1,2,3,3])
-        g.pose("frondes","CanopTapis%d"%k,COEUR+point(x,y-.061*e,z),r.uniform(0.,tau),e,93)
+        # Le sentier est mouillé, le sable de l'anse reste visible au
+        # pied de la butte. Réduire les touffes vers sa lisière irrégulière.
+        distance=d+.42*sin(a*7.33)+.29*cos(a*3.57)
+        e*=min(1.,max(.096,(14.-distance)*.451))
+        direction=r.uniform(0.,tau)
+        if e>.236:
+            g.pose("frondes","CanopTapis%d"%k,COEUR+point(x,y-.061*e,z),direction,e,93)
     for i in range(114):
         a=r.uniform(.0,tau)
         d=r.uniform(5.246,13.834)
         x,z=cos(a)*d,sin(a)*d
         if z>0 and abs(x-.11*z)<1.933: continue
         h=hauteur(x,z)
-        g.pose("fougeres","Palmure%d"%r.randrange(3),COEUR+point(x,h-.069,z),a,r.uniform(.51,1.496),122)
+        e=min(1.,max(.21,(14.14-d)*.561))
+        g.pose("fougeres","Palmure%d"%r.randrange(3),COEUR+point(x,h-.069,z),a,e*r.uniform(.51,1.496),122)
 
 
 def canopee(sortie):

@@ -98,7 +98,11 @@ def table(jeu,r,x,z,y,a,w,h,d,motif,limite=0):
 def bouquet(jeu,r,q,y,a,taille,genre,vert=True):
     x,z=q
     if vert:
-        jeu.placer("fougeres","Vire%d"%r.randrange(4),x,y,z,a,(taille*.981,taille*1.325,taille*.946),205)
+        # Le dessous de ces fougères se voit depuis la première barque.
+        # La roche humide y reçoit le reflet de l'eau au bas des deux passes.
+        ilot=(x+1080.)**2+(z+4140.)**2<75.**2
+        modele="VireHumide%d" if ilot else "Vire%d"
+        jeu.placer("fougeres",modele%r.randrange(4),x,y,z,a,(taille*.981,taille*1.325,taille*.946),205)
     if r.random()<.54:
         jeu.placer("fougeres","Palmure%d"%r.randrange(3),x,y+.117,z,a,taille*.941,99)
     if r.random()<(1. if not vert else .77):
