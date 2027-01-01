@@ -1076,6 +1076,16 @@ La [carte du 005](../cartes/005-v1/) place le repère à 334 m à l’est et 3 8
 
 Les piles portent les bannières hautes. Les tables de la terrasse ont leur propre ferronnerie et les lampes de la rue restent distinctes des candélabres de l’intérieur. Au crépuscule le ciel va du rouge au violet puis à l’indigo, le long de la bande éclairée. Les nuages, les dégradés et les étoiles sont procéduraux.
 
+### Du cristal au seuil du 006
+
+**Contrat de raccord proposé le 1ᵉʳ janvier 2027.** La [coupe du 005](../cartes/005-v1/README.md#plans-et-coupes) et l’[arrivée du 006](../cartes/006-v1/donnees/reperes.csv) se superposent en X 3 150 et Z −3 500. L’altitude locale du pavillon appartient au 006. Le récit donne la spirale vers Stachion. Il ne chiffre ni le chemin jusqu’à la ville ni le numéro du niveau intérieur de la porte haute.
+
+- Sur le 005, garder les repères 601 à 699. Le 618 conduit à la porte basse et le 620 dessert la petite porte du chemin de ronde à +18,40 m. La [lecture de Progressive 4](../sources/progressive-4.md) distingue un raccourci d’environ 20 % du parcours et la hauteur du rempart. La montée se fait à pied, en continu, dans le même intérieur. Les coupes locales changent avec la hauteur. L’identifiant commun est `Karluin.PARVIS` (618). La valeur technique 1 du champ `niveau` désigne l’unique volume chargé.
+- Dans `jeu/plateau/passages.gd`, réserver les actions 309 et 310 aux deux entrées et 311 à la sortie haute vers le 006. La spirale de la salle terminale atteint le dernier palier en **(2,38 m, 91,44 m, 0 m)**, relativement au centre du fût à sa base. Sortir vers +X. Garder la porte fermée jusqu’au branchement effectif. Au retour depuis le 006, appeler `passages.entrer_cristal(311)` pour reprendre le palier face à −X, en direction de la descente. La reconnaissance de l’intérieur passe par `passages.tour_005()`. La halte locale emploie la clé `005.tour` dans `jeu/plateau/halte.gd`.
+- Réserver le 701 à l’arrivée sur le 006. L’intégrateur du 006 fournira la position des pieds, le cap vers les arbres et la détection du retour dans son propre repère. À l’assemblage vérifier **E**, **B**, la halte de chaque côté, le déchargement du secteur précédent, la carte, le demi-tour à pied et la reprise de l’ascension. La position et le regard dans le 006 restent indépendants des coordonnées intérieures de la tour.
+
+Ce raccord est une convention de fabrication. Sa présence dans cette fiche ne vaut pas ouverture de la porte ni recette de la traversée.
+
 ## Reconnaissance et raccords
 
 **Avis sur les décors.** Dans l’[épisode 2 de 2012, AJ02](../visuel/02.md), les plans de 00:11–00:18 et 10:53 donnent à voir la tour claire, presque uniforme, en partie noyée dans le ciel. Vers 10:59, un double battant brun à reliefs symétriques apparaît entre deux feux. La coupe laisse la position exacte de cette porte incertaine. Pour le seuil sud, le jeu conserve cette symétrie, les feux latéraux et l’opposition entre le bois et le fût clair. L’encadrement bleu et or, les motifs et la lumière extérieure relèvent du projet. Les files de colonnes de la salle terminale, visibles plus tard dans l’épisode, ne fixent pas la distribution de ce niveau.
