@@ -1,0 +1,37 @@
+{
+  "addresses": [
+    "r0075",
+    "r0224",
+    "r0780"
+  ],
+  "art_qa": false,
+  "bounded_independent_actual_physical": {
+    "r-cite3-independent-actual-physical.json": "436eaa5d18327401ea2c181d9eed0a6c4e3a48c9a3da97b4adb99ef21f2b49b2",
+    "r-cite3-route-stools-proof.json": "58ee5c9ec65003673a7569f835b3e33ff2dcc04b5ae086c690ed569ae69c22f2",
+    "r-cite3-targeted-actual.json": "faddb3d76146963cf0114e40269c68c6bec3ac60decc16bc3928edb52b1b0af7"
+  },
+  "compact_files": 9,
+  "dependencies_sha256": "aea94e4c4ab2c9c909303ff1cb5bbf4eca3f5570906527f1f4c86514d761f825",
+  "inherited_facade_flags_retained": true,
+  "manifests": {
+    "three": {
+      "historical_registry_raw_sha256": "0e59faa012a294637db2f47cb01885b4fb53ea238e6df6bc8ef6b3753f6b4f79",
+      "historical_reservation_pin": "7b06ac1ebb73256239a3498660c2e612de18f828",
+      "keys": [
+        "r0075",
+        "r0224",
+        "r0780"
+      ],
+      "manifest_sha256": "a3791d6a46bc880c2be7de14d220afa5d707b081b7ec82d9ac508ce29af0ee37",
+      "receipt_sha256": "daa4c27be9a587a4b212c0850b903489355e5895da0cdc61ca04e23355f2ce54"
+    }
+  },
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 15,
+  "schema": "aincrad.r-cite3-pilot-stock-index/1",
+  "scope": "Separate R-origin two-storey Cite residential exact three placement diagnostic trial; not mass wave; no broad selector release",
+  "source_main_pin": "d76269d05450451d15890b246640a04854e9367a",
+  "source_only": true
+}
