@@ -1,0 +1,49 @@
+{
+  "registry_pin": "c85470238f35be69203a3035acd1790f5f576e75",
+  "registry_sha256": "8ba5035f605a2c2deec6e578e62e2d4b9e59fcc4093f7dd07198a1abb28e5f05",
+  "current_inventory_pin": "f2c84356c879088ed43364ec501d24aa04e1fafe",
+  "inventory_sha256": "a096ab929cb5fc7a0b3976fc8a2a1a6ed02f37169829814ecf12a954036024a2",
+  "historical_manifest_sha256": "6b6ab0e08eb86d9badfc69f5c73e6e011f20d9db1d39c833e84324755bb5ac6c",
+  "entries": {
+    "e16281": {
+      "profile_equal": true,
+      "reservation": {
+        "history": [
+          {
+            "nonce": "25fe9a89e26e4334bb45209b449bcf86",
+            "op": "reserve",
+            "owner": "maison-residentielle",
+            "reason": "Vague 1 production originale des interieurs ordinaires; QA native et artistique differes, aucune publication avant validation.",
+            "utc_ns": 1798753179151583300
+          }
+        ],
+        "owner": "maison-residentielle",
+        "pin": null,
+        "status": "reserved"
+      },
+      "original_role": 21,
+      "original_seed": 2230936993,
+      "original_recipe_sha256": "08df35f9b61d0862ca02b060fcd56fcfe155586bda916d5a9cb654b3c4d56d23"
+    },
+    "e18863": {
+      "profile_equal": true,
+      "reservation": {
+        "history": [
+          {
+            "nonce": "c9824141eafe4570bfb3ac934ce7b38f",
+            "op": "reserve",
+            "owner": "maison-residentielle",
+            "reason": "Vague 1 production originale des interieurs ordinaires; QA native et artistique differes, aucune publication avant validation.",
+            "utc_ns": 1798753179151583300
+          }
+        ],
+        "owner": "maison-residentielle",
+        "pin": null,
+        "status": "reserved"
+      },
+      "original_role": 27,
+      "original_seed": 2976575758,
+      "original_recipe_sha256": "51b34a07d5f54100fbc3c44111ef42b39893f3d2595d07fc61a88db3cde46792"
+    }
+  }
+}

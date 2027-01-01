@@ -1,0 +1,37 @@
+{
+  "addresses": [
+    "e16281",
+    "e18863"
+  ],
+  "art_qa": false,
+  "compact_count_separate": 2,
+  "contracts": {
+    "e16281": {
+      "historical_ownership_proof_sha256": "4135ab77cc8d5ac310c46c3aed83d472f34b24d8df9e3adfe2d1721f868dc453",
+      "historical_registry_raw_sha256": "8ba5035f605a2c2deec6e578e62e2d4b9e59fcc4093f7dd07198a1abb28e5f05",
+      "historical_reservation_pin": "c85470238f35be69203a3035acd1790f5f576e75",
+      "manifest_sha256": "c1027ce3b5f57f2f78fcb0be5af0c8728ebd0cd3cf8353553d05d18870ece601",
+      "receipt_sha256": "71549f94fa35a81568960ee3284dac8649a1e7fbd533d2d77d531c984e828d30",
+      "shared_carrier_sha256": "6591b4bf729073b282e1b72d6761b85fb991d7cf023479cad82c0cc96f09a452",
+      "source_delta_sha256": "1eabb41b5758a60165ce66134187d1fd097385413c5a11942da0e06a6681221d",
+      "source_witness_sha256": "07a7c02ae73173b2d2b450d685f923cb5e986f68688489bcdf101d4f0f252bdc"
+    },
+    "e18863": {
+      "historical_ownership_proof_sha256": "4135ab77cc8d5ac310c46c3aed83d472f34b24d8df9e3adfe2d1721f868dc453",
+      "historical_registry_raw_sha256": "8ba5035f605a2c2deec6e578e62e2d4b9e59fcc4093f7dd07198a1abb28e5f05",
+      "historical_reservation_pin": "c85470238f35be69203a3035acd1790f5f576e75",
+      "manifest_sha256": "3e16570b4b338fc2122b3b79cd818984c7f42b5dbd3fa3bf8c361141490e3776",
+      "receipt_sha256": "970d856b79bec110a8b8aa77187ac673a44b8ae04f7d9b64472c04c69063c7e2",
+      "shared_carrier_sha256": "8219abca5e0bd1b1dea6002ef5c2cf2b9ea0e0608fac9695fa85623b25e65a7d",
+      "source_delta_sha256": "45c3f5769c0360d07aefefa8ddef5468d5d4f02efdef9cde7e3fd1982fed8c4c",
+      "source_witness_sha256": "5899ac20eb06514f3a047d0ccb7095c03ffadff32f574688a62247246b4adb47"
+    }
+  },
+  "dependencies_sha256": "d10ef930127c16848b9709dc9806ccd0f6f61fbdeea99411d55e70c820f36224",
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 10,
+  "schema": "aincrad.historical-w1-residence-supplement-index/1",
+  "source_only": true
+}

@@ -1,0 +1,70 @@
+{
+  "limits": "Exact declared /2 shared source modules. Eight existing raw Git stock dependencies retained by pin; one additional source recovery module isolated under supplemental namespace. No duplication of previous broad dependencies.",
+  "modules": {
+    "outils/plateau/batch_shared/maison-residentielle/foyers_batch.py": {
+      "bytes": 4414,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "7c50c05a467c69885c1b57f6524e201a9a779b27de3eecfb8cc2797fa1602e52",
+      "stock_path": "stock/interieurs001/source-dependencies/7c50c05a467c69885c1b57f6524e201a9a779b27de3eecfb8cc2797fa1602e52/foyers_batch.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_layout.py": {
+      "bytes": 8916,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "1eebf32f5f0a19f17a5ba8a92ce04e889b3df62602a1440012b9e413f5ec86ed",
+      "stock_path": "stock/interieurs001/source-dependencies/1eebf32f5f0a19f17a5ba8a92ce04e889b3df62602a1440012b9e413f5ec86ed/foyers_layout.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_layout_v5.py": {
+      "bytes": 9988,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "a0046e47236efe8eff644a9190e979aa3cd1f09ddc44cbcc138c340b4f49dbf3",
+      "stock_path": "stock/interieurs001/source-dependencies/a0046e47236efe8eff644a9190e979aa3cd1f09ddc44cbcc138c340b4f49dbf3/foyers_layout_v5.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles.py": {
+      "bytes": 16783,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "20adbd073b3fa24d0aaee63390fd4f0a5d42069e9c5b951a4ab4adfa1a4597e6",
+      "stock_path": "stock/interieurs001/source-dependencies/20adbd073b3fa24d0aaee63390fd4f0a5d42069e9c5b951a4ab4adfa1a4597e6/foyers_roles.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles_v2.py": {
+      "bytes": 16797,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "5bbbaf83198a8b558156116f5789cb8f9172f4cff47a878dba5a37dcec67b3cf",
+      "stock_path": "stock/interieurs001/source-dependencies/5bbbaf83198a8b558156116f5789cb8f9172f4cff47a878dba5a37dcec67b3cf/foyers_roles_v2.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_roles_v3.py": {
+      "bytes": 15613,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "4b31876cd2bd0d82030c9407943798c909dbe4be539cb12b117c9951766a9f0d",
+      "stock_path": "stock/interieurs001/source-dependencies/4b31876cd2bd0d82030c9407943798c909dbe4be539cb12b117c9951766a9f0d/foyers_roles_v3.py"
+    },
+    "outils/plateau/batch_shared/maison-residentielle/foyers_w1_compact_recovery.py": {
+      "bytes": 771,
+      "new_separate_dependency": true,
+      "prior_stock_pin": null,
+      "sha256": "9769a35d9956dc86cbb2733c0a7b8fa48ce90fe3edf66c551bcd63add551e403",
+      "stock_path": "stock/interieurs001/historical-w1-residence-supplement-v1/dependencies/9769a35d9956dc86cbb2733c0a7b8fa48ce90fe3edf66c551bcd63add551e403/foyers_w1_compact_recovery.py"
+    },
+    "outils/plateau/interieurs_001_batch_tronc.py": {
+      "bytes": 16800,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded",
+      "stock_path": "stock/interieurs001/source-dependencies/f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded/interieurs_001_batch_tronc.py"
+    },
+    "outils/plateau/interieurs_001_batch_tronc_v2.py": {
+      "bytes": 3671,
+      "new_separate_dependency": false,
+      "prior_stock_pin": "9928f49c2249826aa5c61aaa0f730ec9d2fe6936",
+      "sha256": "783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90",
+      "stock_path": "stock/interieurs001/source-dependencies/783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90/interieurs_001_batch_tronc_v2.py"
+    }
+  },
+  "schema": "aincrad.historical-w1-residence-supplement-dependencies/1",
+  "toolkit_pin": "817e076633d78a16231f258a8daaad2108c82e45"
+}

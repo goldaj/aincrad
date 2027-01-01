@@ -1,0 +1,494 @@
+{
+  "native_qa": false,
+  "exported": false,
+  "entries": {
+    "e16281": {
+      "original_seed": 2230936993,
+      "history": [
+        {
+          "seed": 2230936993,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((4.61391240336, -7.326724027), (-1.7276715977351578, -5.182106615735157), 4.038103824)"
+        },
+        {
+          "seed": 2230944912,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.61391240336, -7.326724027), (-1.7371317359535516, -5.191566753953551), 4.038103824)"
+        },
+        {
+          "seed": 2230952831,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: E162812230957460 level 1 required bed no supported place"
+        },
+        {
+          "seed": 2230960750,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.61391240336, -7.326724027), (-1.6988366069980874, -5.153271624998086), 4.038103824)"
+        },
+        {
+          "seed": 2230968669,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((4.61391240336, -7.326724027), (1.62054511668047, -5.093889901319528), 4.038103824)"
+        },
+        {
+          "seed": 2230976588,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.61391240336, -7.326724027), (-1.7504836992367587, -5.204918717236758), 4.038103824)"
+        },
+        {
+          "seed": 2230984507,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((4.61391240336, -7.326724027), (-1.7304370962684184, -5.184872114268417), 4.038103824)"
+        },
+        {
+          "seed": 2230992426,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.61391240336, -7.326724027), (-1.7180085774746447, -5.172443595474643), 4.038103824)"
+        },
+        {
+          "seed": 2231000345,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: E162812231004974 level 1 required bed no supported place"
+        },
+        {
+          "seed": 2231008264,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.61391240336, -7.326724027), (-1.639762899922717, -5.094197917922716), 4.038103824)"
+        },
+        {
+          "seed": 2231016183,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: E162812231020812 level 1 required bed no supported place"
+        },
+        {
+          "seed": 2231024102,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.61391240336, -7.326724027), (1.6169009334819324, -5.097534084518066), 4.038103824)"
+        },
+        {
+          "seed": 2231032021,
+          "pass": false,
+          "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((4.61391240336, -7.326724027), (1.6225956427584087, -5.091839375241589), 4.038103824)"
+        }
+      ],
+      "success": null
+    },
+    "e18863": {
+      "original_seed": 2976575758,
+      "history": [
+        {
+          "seed": 2976575758,
+          "pass": false,
+          "reason": "E18863: no valid fit after 4 attempts: Pas de trajet ((1.5022362528387483, -5.718891003661252), (5.248814248728472, -5.827313007771528), 3.593026105)"
+        },
+        {
+          "seed": 2976583677,
+          "pass": true
+        }
+      ],
+      "success": {
+        "seed": 2976583677,
+        "search_index": 1,
+        "effective_seed": 2976583677,
+        "attempt": 0,
+        "route_points": 53,
+        "role_index": 27,
+        "role_identity": {
+          "title": "Foyer du seuil accueillant",
+          "occupants": "Couple h\u00e9bergeant un ami",
+          "ritual": "Pr\u00e9pare tasse et linge de rechange, ouvre coffre priv\u00e9",
+          "hero": "tea",
+          "private": "travel",
+          "motif": "cadre",
+          "geometry": {
+            "table": "f94900caa3541d84ef4e9460719ac7bc665144cadd17abf0dbed5bf32a4d4dc2",
+            "bed": "f27b3dfebc9aa56e25b2860bbe22afa2ebeda1ab7137e90bfbe4b6b3cd91688c",
+            "stock": "5dd4054c395d4fd9210aafa10dc55a8566a726941980a9c9eb42d6ff90feec8b",
+            "bench": "7e9c040187c57af2b5ac31a0877a8f28855f5ea1bac4b3891489194b821ecc1c"
+          }
+        },
+        "view_count": 13,
+        "layout": [
+          {
+            "level": 0,
+            "kind": "table",
+            "variante": "treteaux",
+            "series": "SerieMV1f0a0026178880ece8fc_0",
+            "seed": 1985530725,
+            "position": [
+              2.7229218440971223,
+              -3.443205412402879,
+              0.0,
+              1.5707963267948966
+            ],
+            "view": [
+              1.3429218440971222,
+              -3.443205412402879
+            ],
+            "role": "tea"
+          },
+          {
+            "level": 0,
+            "kind": "bench",
+            "variante": "coffre_siege",
+            "series": "SerieMV603a9d2b8c435d49927a_0",
+            "seed": 1085279145,
+            "position": [
+              -3.2709948879977966,
+              -1.037122144497797,
+              0.0,
+              -1.5707963267948966
+            ],
+            "view": [
+              -2.1109948879977964,
+              -1.037122144497797
+            ],
+            "role": null
+          },
+          {
+            "level": 0,
+            "kind": "stock",
+            "variante": "commode",
+            "series": "SerieMV4353ef083060e0f51396_0",
+            "seed": 1686759024,
+            "position": [
+              2.8099407184662715,
+              -0.9561865380337293,
+              0.0,
+              1.5707963267948966
+            ],
+            "view": [
+              1.5799407184662715,
+              -0.9561865380337292
+            ],
+            "role": null
+          },
+          {
+            "level": 0,
+            "kind": "table",
+            "variante": "pied_central",
+            "series": "SerieMV9e4310e406e5f04aff17_0",
+            "seed": 4004335892,
+            "position": [
+              -2.653519393738523,
+              -5.2196466502385235,
+              0.0,
+              1.5707963267948966
+            ],
+            "view": [
+              -3.9985193937385226,
+              -5.2196466502385235
+            ],
+            "role": "meal"
+          },
+          {
+            "level": 0,
+            "kind": "bed-small",
+            "variante": "alcove",
+            "series": "SerieMV086233a4963e3c7e73f8_0",
+            "seed": 3609163812,
+            "position": [
+              5.253321570931252,
+              -5.112805685568747,
+              0.0,
+              1.5707963267948966
+            ],
+            "view": [
+              3.283321570931252,
+              -5.112805685568747
+            ],
+            "role": null
+          },
+          {
+            "level": 0,
+            "kind": "stock",
+            "variante": "commode",
+            "series": "SerieMVb77a25b1b8dca9160719_0",
+            "seed": 2977070725,
+            "position": [
+              -5.635680231663362,
+              -3.401807488163363,
+              0.0,
+              3.141592653589793
+            ],
+            "view": [
+              -5.635680231663362,
+              -4.631807488163362
+            ],
+            "role": null
+          },
+          {
+            "level": 0,
+            "kind": "bench",
+            "variante": "coffre_siege",
+            "series": "SerieMVa6a224a2e958922bdff5_0",
+            "seed": 3753409842,
+            "position": [
+              -5.682491988654771,
+              -1.0486192451547716,
+              0.0,
+              3.141592653589793
+            ],
+            "view": [
+              -5.682491988654771,
+              -2.2086192451547717
+            ],
+            "role": null
+          },
+          {
+            "level": 1,
+            "kind": "bed",
+            "variante": "baldaquin",
+            "series": "SerieMVa718acb935671603ca63_0",
+            "seed": 3191038213,
+            "position": [
+              5.127387488064158,
+              -4.638739768435841,
+              3.593026105,
+              1.5707963267948966
+            ],
+            "view": [
+              3.1573874880641575,
+              -4.638739768435841
+            ],
+            "role": null
+          },
+          {
+            "level": 1,
+            "kind": "stock",
+            "variante": "commode",
+            "series": "SerieMV8353f5f92e08ecb57cf9_0",
+            "seed": 2455286260,
+            "position": [
+              -5.66193939987102,
+              -1.6280666563710213,
+              3.593026105,
+              3.141592653589793
+            ],
+            "view": [
+              -5.66193939987102,
+              -2.8580666563710215
+            ],
+            "role": null
+          },
+          {
+            "level": 1,
+            "kind": "table",
+            "variante": "pied_central",
+            "series": "SerieMVe79ace3dcbe772597d30_0",
+            "seed": 3647387500,
+            "position": [
+              -2.54995938834835,
+              -5.71608664484835,
+              3.593026105,
+              -1.5707963267948966
+            ],
+            "view": [
+              -1.2049593883483498,
+              -5.71608664484835
+            ],
+            "role": "travel"
+          },
+          {
+            "level": 1,
+            "kind": "bed-small",
+            "variante": "alcove",
+            "series": "SerieMV9943974b6837f640bb71_0",
+            "seed": 356359480,
+            "position": [
+              5.253965255694964,
+              -2.7121620008050353,
+              3.593026105,
+              1.5707963267948966
+            ],
+            "view": [
+              3.2839652556949637,
+              -2.7121620008050353
+            ],
+            "role": null
+          },
+          {
+            "level": 1,
+            "kind": "stock",
+            "variante": "commode",
+            "series": "SerieMVe0a4acba8d22ea291f42_0",
+            "seed": 221575572,
+            "position": [
+              5.803417181270774,
+              -0.9627100752292268,
+              3.593026105,
+              1.5707963267948966
+            ],
+            "view": [
+              4.573417181270774,
+              -0.9627100752292267
+            ],
+            "role": null
+          },
+          {
+            "level": 1,
+            "kind": "bench",
+            "variante": "treteaux_banc",
+            "series": "SerieMV8212530bad7dedabfe73_0",
+            "seed": 114099606,
+            "position": [
+              -2.0002771864517284,
+              -0.9664044429517286,
+              3.593026105,
+              -1.5707963267948966
+            ],
+            "view": [
+              -0.8402771864517282,
+              -0.9664044429517284
+            ],
+            "role": null
+          },
+          {
+            "level": 1,
+            "kind": "table-small",
+            "variante": "pied_central",
+            "series": "SerieMVead06c8d3f0074d9f88f_0",
+            "seed": 1757487149,
+            "position": [
+              1.6571611108056046,
+              -5.708966145694395,
+              3.593026105,
+              1.5707963267948966
+            ],
+            "view": [
+              0.3471611108056045,
+              -5.708966145694395
+            ],
+            "role": "travel"
+          },
+          {
+            "level": 2,
+            "kind": "bed",
+            "variante": "baldaquin",
+            "series": "SerieMV74ffca2b493e1444514d_0",
+            "seed": 2273921870,
+            "position": [
+              5.221221629986586,
+              -6.3449056265134125,
+              6.704780822,
+              1.5707963267948966
+            ],
+            "view": [
+              3.251221629986586,
+              -6.3449056265134125
+            ],
+            "role": null
+          },
+          {
+            "level": 2,
+            "kind": "stock",
+            "variante": "commode",
+            "series": "SerieMV22402219a812d2eb5345_0",
+            "seed": 1600848093,
+            "position": [
+              -5.668593657977722,
+              -2.834720914477722,
+              6.704780822,
+              3.141592653589793
+            ],
+            "view": [
+              -5.668593657977722,
+              -4.064720914477721
+            ],
+            "role": null
+          },
+          {
+            "level": 2,
+            "kind": "table",
+            "variante": "treteaux",
+            "series": "SerieMV7859adf1b106866cbb03_0",
+            "seed": 3787801060,
+            "position": [
+              -2.643467120759734,
+              -5.809594377259734,
+              6.704780822,
+              3.141592653589793
+            ],
+            "view": [
+              -2.643467120759734,
+              -7.154594377259734
+            ],
+            "role": "travel"
+          },
+          {
+            "level": 2,
+            "kind": "bed-small",
+            "variante": "montants",
+            "series": "SerieMVec601ed8f30f4a4347a3_0",
+            "seed": 342995130,
+            "position": [
+              5.782048563997307,
+              -2.184078692502694,
+              6.704780822,
+              3.141592653589793
+            ],
+            "view": [
+              5.782048563997307,
+              -4.154078692502694
+            ],
+            "role": null
+          },
+          {
+            "level": 2,
+            "kind": "bench",
+            "variante": "treteaux_banc",
+            "series": "SerieMV5aab03b11cef38e3da93_0",
+            "seed": 966402547,
+            "position": [
+              1.581005841167427,
+              -0.9851214153325726,
+              6.704780822,
+              1.5707963267948966
+            ],
+            "view": [
+              0.4210058411674269,
+              -0.9851214153325725
+            ],
+            "role": null
+          },
+          {
+            "level": 2,
+            "kind": "table-small",
+            "variante": "pied_central",
+            "series": "SerieMVbfa6a41b7a795d30031a_0",
+            "seed": 945669680,
+            "position": [
+              -3.854503318624053,
+              -5.820630575124053,
+              6.704780822,
+              1.5707963267948966
+            ],
+            "view": [
+              -5.164503318624053,
+              -5.820630575124053
+            ],
+            "role": "travel"
+          },
+          {
+            "level": 2,
+            "kind": "bed-small",
+            "variante": "alcove",
+            "series": "SerieMV47aefcc7c11a120185af_0",
+            "seed": 2487809483,
+            "position": [
+              3.963010329979226,
+              -8.803116926520774,
+              6.704780822,
+              1.5707963267948966
+            ],
+            "view": [
+              1.9930103299792257,
+              -8.803116926520774
+            ],
+            "role": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "key": "e16281",
+  "native_qa": false,
+  "exported": false,
+  "entries": [
+    {
+      "seed": 2230936993,
+      "pass": false,
+      "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((4.562289009, -7.326724027), (-1.7276715977351578, -5.182106615735157), 4.038103824)"
+    },
+    {
+      "seed": 2230944912,
+      "pass": false,
+      "reason": "E16281: no valid fit after 4 attempts: Pas de trajet ((-4.562289009, -7.326724027), (-1.7371317359535516, -5.191566753953551), 4.038103824)"
+    },
+    {
+      "seed": 2230952831,
+      "pass": true
+    }
+  ],
+  "accepted": {
+    "seed": 2230952831,
+    "search_index": 2,
+    "effective_seed": 2230957460,
+    "attempt": 3,
+    "route_points": 54,
+    "role_index": 21,
+    "role_identity": {
+      "title": "Appartement des bols d'argile",
+      "occupants": "Une personne et un invit\u00e9",
+      "ritual": "Prepare un repas simple, r\u00e9cipients et bol d\u00e9coratif model\u00e9",
+      "hero": "ceramics",
+      "private": "tea",
+      "motif": "spirale",
+      "geometry": {
+        "table": "597a4c75bad93842aa681919e43177c34caacdfbee1212303117779e37391b7f",
+        "bed": "c3c5956faed5cb7749760aacca61110092155cc0659c6707112897af66bce8fc",
+        "stock": "239ea3cb79bb2d958baeb237903aff1c42eac15f4e55968b93a5ac1cf8795251",
+        "bench": "e68ddebd378c941c0ba1b5596d382d1347e399653948e7b4ea5186dbe3431b37"
+      }
+    },
+    "view_count": 10,
+    "layout": [
+      {
+        "level": 0,
+        "kind": "table",
+        "variante": "pied_central",
+        "series": "SerieMV18861e449990e887241f_0",
+        "seed": 574374206,
+        "position": [
+          -2.419951780093861,
+          -3.3043867980938613,
+          0.0,
+          -1.5707963267948966
+        ],
+        "view": [
+          -1.0899517800938607,
+          -3.3043867980938613
+        ],
+        "role": "ceramics"
+      },
+      {
+        "level": 0,
+        "kind": "bench",
+        "variante": "treteaux_banc",
+        "series": "SerieMVcc16baa9aead4d75f947_0",
+        "seed": 2498555008,
+        "position": [
+          2.8727462835204896,
+          -1.0116887344795107,
+          0.0,
+          1.5707963267948966
+        ],
+        "view": [
+          1.7127462835204894,
+          -1.0116887344795107
+        ],
+        "role": null
+      },
+      {
+        "level": 0,
+        "kind": "stock",
+        "variante": "etagere",
+        "series": "SerieMVc9479fbf4a288a49816f_0",
+        "seed": 3079555059,
+        "position": [
+          -2.4631484085242032,
+          -0.947583426524204,
+          0.0,
+          -1.5707963267948966
+        ],
+        "view": [
+          -1.2331484085242033,
+          -0.9475834265242039
+        ],
+        "role": null
+      },
+      {
+        "level": 1,
+        "kind": "table-small",
+        "variante": "treteaux",
+        "series": "SerieMVd7d8cf2cd09756ad845a_0",
+        "seed": 2430037244,
+        "position": [
+          -2.23940370183584,
+          -5.223838719835839,
+          4.038103824,
+          -1.5707963267948966
+        ],
+        "view": [
+          -0.9594037018358399,
+          -5.223838719835839
+        ],
+        "role": "tea"
+      },
+      {
+        "level": 1,
+        "kind": "stock",
+        "variante": "etagere",
+        "series": "SerieMV12aa2d20edb5f7f6fef9_0",
+        "seed": 3683749235,
+        "position": [
+          -4.252433340880078,
+          -0.936868358880077,
+          4.038103824,
+          -1.5707963267948966
+        ],
+        "view": [
+          -3.022433340880078,
+          -0.9368683588800769
+        ],
+        "role": null
+      },
+      {
+        "level": 1,
+        "kind": "table",
+        "variante": "pied_central",
+        "series": "SerieMVb8b8a0978355033f53dc_0",
+        "seed": 3196425781,
+        "position": [
+          4.136483393738004,
+          -5.147951624261995,
+          4.038103824,
+          0
+        ],
+        "view": [
+          4.136483393738004,
+          -3.802951624261995
+        ],
+        "role": "tea"
+      },
+      {
+        "level": 2,
+        "kind": "bed",
+        "variante": "montants",
+        "series": "SerieMV6af30edef5c9994bae68_0",
+        "seed": 1692220663,
+        "position": [
+          -4.321877714625695,
+          -5.806312732625695,
+          7.295821824000001,
+          0
+        ],
+        "view": [
+          -4.321877714625695,
+          -3.836312732625695
+        ],
+        "role": null
+      },
+      {
+        "level": 2,
+        "kind": "stock",
+        "variante": "etagere",
+        "series": "SerieMV00f9c834ff1f2fe79b26_0",
+        "seed": 4247161306,
+        "position": [
+          1.1665112301429188,
+          -8.11792378785708,
+          7.295821824000001,
+          1.5707963267948966
+        ],
+        "view": [
+          -0.06348876985708118,
+          -8.11792378785708
+        ],
+        "role": null
+      },
+      {
+        "level": 2,
+        "kind": "table",
+        "variante": "treteaux",
+        "series": "SerieMVfd9aaf8ec764cbb0e44d_0",
+        "seed": 1445007146,
+        "position": [
+          -2.526659999916753,
+          -5.211095017916753,
+          7.295821824000001,
+          -1.5707963267948966
+        ],
+        "view": [
+          -1.181659999916753,
+          -5.211095017916753
+        ],
+        "role": "tea"
+      }
+    ]
+  },
+  "gate_relaxed": false
+}

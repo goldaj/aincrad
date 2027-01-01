@@ -1,0 +1,24 @@
+{
+  "key": "e16281",
+  "old_source_sha256": "08df35f9b61d0862ca02b060fcd56fcfe155586bda916d5a9cb654b3c4d56d23",
+  "new_source_sha256": "5fd2205c31b53626c5ba6045d041753e30ad8f0b2fc087a1ec47168dc588d671",
+  "old_seed": 2230936993,
+  "new_seed": 2230952831,
+  "role_profile_original_modules_exact": true,
+  "new_modules": {
+    "interieurs_001_batch_tronc_v2.py": "783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90",
+    "batch_shared/maison-residentielle/foyers_roles_v2.py": "5bbbaf83198a8b558156116f5789cb8f9172f4cff47a878dba5a37dcec67b3cf",
+    "batch_shared/maison-residentielle/foyers_roles_v3.py": "4b31876cd2bd0d82030c9407943798c909dbe4be539cb12b117c9951766a9f0d",
+    "batch_shared/maison-residentielle/foyers_layout_v5.py": "a0046e47236efe8eff644a9190e979aa3cd1f09ddc44cbcc138c340b4f49dbf3",
+    "batch_shared/maison-residentielle/foyers_w1_compact_recovery.py": "9769a35d9956dc86cbb2733c0a7b8fa48ce90fe3edf66c551bcd63add551e403"
+  },
+  "registry_pin": "c85470238f35be69203a3035acd1790f5f576e75",
+  "inventory_pin": "f2c84356c879088ed43364ec501d24aa04e1fafe",
+  "source_witness_sha256": "07a7c02ae73173b2d2b450d685f923cb5e986f68688489bcdf101d4f0f252bdc",
+  "route_points": 54,
+  "views": 10,
+  "top_floor_sleep_retained": true,
+  "intermediate_level_compact_private_table_existing_V5_fallback": true,
+  "gate_relaxed": false,
+  "native_qa": false
+}

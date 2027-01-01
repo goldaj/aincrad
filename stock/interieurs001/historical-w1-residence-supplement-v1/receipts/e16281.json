@@ -1,0 +1,63 @@
+{
+  "art_qa": false,
+  "candidate_registered": false,
+  "complete_archives": [
+    "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f"
+  ],
+  "keys": [
+    "e16281"
+  ],
+  "manifest_sha256": "c1027ce3b5f57f2f78fcb0be5af0c8728ebd0cd3cf8353553d05d18870ece601",
+  "members": [
+    {
+      "archive_sha256": "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f",
+      "artifact": "docs/atelier/001/e16281.md",
+      "bytes": 3825,
+      "member": "docs/atelier/001/e16281.md",
+      "sha256": "9f98a39145dccc6fa9e085d6f686837d864637f530e44eea2667348c9ed608d7"
+    },
+    {
+      "archive_sha256": "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f",
+      "artifact": null,
+      "bytes": 7471,
+      "member": "handoff/checkpoint.json",
+      "sha256": "182120323afdef1869ed6371e54cf986bf874e8000494936cd33290004ad73ce"
+    },
+    {
+      "archive_sha256": "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f",
+      "artifact": "jeu/art/interieurs_001/e16281.glb",
+      "bytes": 5873216,
+      "member": "jeu/art/interieurs_001/e16281.glb",
+      "sha256": "fd280ccec4e04fd9e75e65b7f6be2198aa8b67b4658103090b744c1e9917a8f1"
+    },
+    {
+      "archive_sha256": "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f",
+      "artifact": "jeu/monde/interieurs_001_additions/e16281.json",
+      "bytes": 18127,
+      "member": "jeu/monde/interieurs_001_additions/e16281.json",
+      "sha256": "0801e5d6ba4e5995bd3b11bcd83e85bb74ddabf826c9d9aebf5cc563fb78b690"
+    },
+    {
+      "archive_sha256": "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f",
+      "artifact": "outils/plateau/interieur_e16281.py",
+      "bytes": 3335,
+      "member": "outils/plateau/interieur_e16281.py",
+      "sha256": "5fd2205c31b53626c5ba6045d041753e30ad8f0b2fc087a1ec47168dc588d671"
+    },
+    {
+      "archive_sha256": "785967cd10fd478c1b7ff03409df6d041c33e81b578441777719d339ebec277f",
+      "artifact": "sources/plateau/E16281.blend",
+      "bytes": 860460,
+      "member": "sources/plateau/E16281.blend",
+      "sha256": "0322f33a0e613de4745a2cb5a2f9c3787eddb190e11795b1fed1941c6e8211f8"
+    }
+  ],
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "reservation_pin": "c85470238f35be69203a3035acd1790f5f576e75",
+  "reservation_sha256": "8ba5035f605a2c2deec6e578e62e2d4b9e59fcc4093f7dd07198a1abb28e5f05",
+  "schema": "aincrad.authored-stock-archive-check/2",
+  "scope": "all files in required ZIP archives; selected exact five address paths; pinned historical reservation only",
+  "selected_artifacts": 5
+}
