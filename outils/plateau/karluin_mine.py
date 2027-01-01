@@ -340,7 +340,8 @@ def nacelle(g,o,d,c,r):
             p=P+v*(s*8.76)+Y*7.652
             o.poutre(p+u*.356*k,q+u*(1.941*k),.498,PEAU,BOIS)
             o.poutre(q+u*(1.941*k),P+v*(20.54*s)+Y*5.131,.433,FER_BRUNI,BOIS)
-            o.poutre(q+u*(1.941*k),t+u*(1.941*k)-v*11.53*s,.411,PIN,BOIS)
+            if s==1:  # Entre les deux réas, la même traverse vue de chaque bout.
+                o.poutre(q+u*(1.941*k),t+u*(1.941*k)-v*11.53,.411,PIN,BOIS)
             disque(o,q+u*(k*2.514),u,.631,.338,FER_NOIR,FER,10)
             disque(o,q+u*(k*2.711),u,.339,.068,OR,LAITON,8)
         a=axe+v*(s*2.624)

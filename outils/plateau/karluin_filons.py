@@ -531,6 +531,19 @@ def verrier(g,o,d,c,m,r):
         g.eclairer(t+Y*2.379,"ffcb81",5.967,1.096)
 
 
+def losange(d,x):
+    """Quatre pans coupés à onglet, sans plier un tube à angle droit."""
+    avant=VUE*.011
+    coins=(U,Y,-U,-Y)
+    for a,b in zip(coins,coins[1:]+coins[:1]):
+        p,q=x+a*.1865,x+b*.1865
+        u,v=x+a*.1555,x+b*.1555
+        d.face([p+avant,q+avant,v+avant,u+avant],EAUX,ÉMAIL)
+        d.face([p-avant,u-avant,v-avant,q-avant],EAUX,ÉMAIL)
+        d.face([p-avant,q-avant,q+avant,p+avant],EAUX,ÉMAIL)
+        d.face([u-avant,u+avant,v+avant,v-avant],EAUX,ÉMAIL)
+
+
 def essais(d,m,a,q,r,i):
     origine=q+Y*.947
     if i==3:
@@ -566,7 +579,8 @@ def essais(d,m,a,q,r,i):
         for k in range(3):
             x=z+U*.567*(k-1)+VUE*.071
             anneau(d,x,U,Y,.227,.012,CHANT,LAITON,10)
-            anneau(d,x,U,Y,.171,.011,EAUX,ÉMAIL,4+k)
+            if k==0: losange(d,x)
+            else: anneau(d,x,U,Y,.171,.011,EAUX,ÉMAIL,4+k)
             for s in (-1,1):
                 e=x+Y*.427*s
                 anneau(d,e,U,Y,.129,.014,OR,LAITON,6+k)

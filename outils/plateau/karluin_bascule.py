@@ -16,7 +16,7 @@ CARRIÈRE="82645d"
 CHALEUR="ffb864"
 
 
-def dalle(o,d,c,x0,x1,y,z0,z1,col=PEAU):
+def dalle(o,d,c,x0,x1,y,z0,z1,col=PEAU,*,rive_amont=True):
     w,e=x1-x0,z1-z0
     p=point((x0+x1)*.5,y,(z0+z1)*.5)
     bloc(o,c,p-Y*.216,(w,.432,e),CHOCOLAT,BOIS,X,0)
@@ -29,7 +29,8 @@ def dalle(o,d,c,x0,x1,y,z0,z1,col=PEAU):
     for k in (-1,1):
         a,b=p+Z*e*.5*k,p+X*w*.5*k
         for y1,h,t,m in [(.197,.34,CHOCOLAT,BOIS),(.308,.086,OR,LAITON)]:
-            o.bloc(a-Y*y1,(w+.135,h,.139),t,m)
+            if k>0 or rive_amont:
+                o.bloc(a-Y*y1,(w+.135,h,.139),t,m)
             o.bloc(b-Y*y1,(.157,h,e+.163),t,m)
 
 
@@ -102,7 +103,8 @@ def escaliers(g,o,d,c):
     lisse(d,c,GRUE,10.,285.257,10.,284.89)
     lisse(d,c,GRUE,10.,284.89,12.42,284.89)
     vol(g,o,d,c,point(10.,GRUE,287.25),point(-3.,HAUT,287.25),4.,32)
-    dalle(o,d,c,-10.492,-3.,HAUT,285.25,289.25)
+    # La grande dalle porte la rive continue, y compris au pied du retour.
+    dalle(o,d,c,-10.492,-3.,HAUT,285.25,289.25,rive_amont=False)
     lisse(d,c,HAUT,-10.418,285.25,-10.418,289.17)
     lisse(d,c,HAUT,-10.418,289.17,-2.973,289.17)
     # Trois piles de fond, libres au droit de la dernière volée.
