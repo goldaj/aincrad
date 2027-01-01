@@ -41,7 +41,14 @@ func titre() -> String:
 	if d.lieu=="006.stachion":
 		if d.y<-.5:
 			return "Goskai" if Vector2(d.x-35.,d.z-3230.).length()<276. else "Galeries de Talpha"
+		if Vector2(d.x+3710.,d.z+2210.).length()<69.: return "Les strates sonores"
+		if Vector2(d.x+4180.,d.z-1170.).length()<113.: return "Passerelle des hérons"
+		if Vector2(d.x-3240.,d.z-1720.).length()<110.: return "Village du désert"
+		if Vector2(d.x-3970.,d.z-440.).length()<148.: return "Arches de gypse"
+		if Vector2(d.x-3360.,d.z-2720.).length()<68.: return "Tour du désert"
+		if Vector2(d.x-3100.,d.z-1210.).length()<320.: return "Désert oriental"
 		if Vector2(d.x+2570.,d.z+3680.).length()<230.: return "Galey"
+		if d.x< -1980. and d.z> -1090. and d.z<2040.: return "Marais de l’ouest"
 		if Vector2(d.x+1460.,d.z+2670.).length()<120.: return "Aralo"
 		if Vector2(d.x-735.,d.z+2720.).length()<239.: return "Suribus"
 		return "Stachion" if maxf(absf(d.x-2200.),absf(d.z+2420.))<339. else "Les cinq rives de Talpha"

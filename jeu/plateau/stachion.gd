@@ -14,6 +14,7 @@ var quartiers:=preload("res://plateau/vestiges.gd").new()
 var parent:Node
 var joueur:CharacterBody3D
 var enduit:ShaderMaterial
+var caps:ShaderMaterial
 var feuillage:=ShaderMaterial.new()
 var damier:=ShaderMaterial.new()
 var chutes:=ShaderMaterial.new()
@@ -69,6 +70,11 @@ func lieu(q:Vector3) -> String:
 	if Vector2(q.x+1880.,q.z+1570.).length()<215.: return "Collines aux cactus"
 	if Vector2(q.x-3360.,q.z-2720.).length()<68.: return "Tour du désert"
 	if Vector2(q.x+1460.,q.z+2670.).length()<113.: return "Aralo"
+	if Vector2(q.x+3710.,q.z+2210.).length()<69.: return "Les strates sonores"
+	if Vector2(q.x-3211.,q.z-1702.).length()<16.: return "Source du désert"
+	if Vector2(q.x-3240.,q.z-1720.).length()<110.: return "Village du désert"
+	if Vector2(q.x-3970.,q.z-440.).length()<148.: return "Arches de gypse"
+	if Vector2(q.x-3100.,q.z-1210.).length()<320.: return "Désert oriental"
 	if Vector2(q.x-2240.,q.z+2510.).length()<37.: return "Auberge blanche"
 	if Vector2(q.x-2200.,q.z+2220.).length()<73.: return "Les paliers du sud"
 	if Vector2(q.x+350.,q.z+320.).length()<53.: return "Grève blanche"
@@ -132,6 +138,7 @@ func construire(p:Node) -> void:
 	for nom:String in p.MAT.PLANS.values():
 		for mat:ShaderMaterial in [terre,enduit]:
 			mat.set_shader_parameter(nom,p.monde.terre.get_shader_parameter(nom))
+	caps=enduit.duplicate(false)
 	var grille:=PlaneMesh.new()
 	grille.size=Vector2.ONE*10006.
 	grille.subdivide_depth=255
@@ -177,13 +184,14 @@ func regler(p:Node,opt:Dictionary) -> void:
 	soleil.shadow_normal_bias=source.shadow_normal_bias
 	portee=opt.horizon
 	detail=Portees.etendre(86.+19.*Portees.niveau(opt),opt)
-	for mat:ShaderMaterial in [terre,enduit,plafond,feuillage,damier,halo,chutes,eau]:
+	for mat:ShaderMaterial in [terre,enduit,plafond,feuillage,damier,halo,chutes,eau,caps]:
 		mat.set_shader_parameter("soir",opt.soir)
 		mat.set_shader_parameter("soleil",soleil.global_basis.z)
 		mat.set_shader_parameter("vent",opt.vent)
 		mat.set_shader_parameter("qualite",Portees.niveau(opt))
 		mat.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
 		mat.set_shader_parameter("limite",portee)
+	caps.set_shader_parameter("limite",maxf(portee,1340.))
 	quartiers.regler(opt)
 	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("c1d9ff"),.225)
 	climat.ambient_light_energy=ciel.ambient_light_energy*.98
@@ -241,7 +249,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 				forme.shape=f
 				fixe.add_child(forme)
 			elif capture:
-				var visible:=_volume(bati,mesh,_matiere(nom))
+				var visible:=_volume(bati,mesh,caps if cle.begins_with("talpha_cap_") else _matiere(nom))
 				visible.name=nom
 				if nom.begins_with("HaloStachion") or nom.begins_with("SourceStachion"):
 					visible.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -250,6 +258,8 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			for m in groupe.get_children():
 				if m is GeometryInstance3D:
 					var limite:=minf(portee,detail) if m.name.begins_with("Proche") else portee
+					if groupe.name.begins_with("talpha_cap_"):
+						limite=maxf(limite,1250.)
 					m.visibility_range_end=Portees.fin_visible(limite+m.get_aabb().size.length()*.5)
 
 func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:

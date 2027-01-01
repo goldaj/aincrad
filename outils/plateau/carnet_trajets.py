@@ -43,6 +43,9 @@ def main():
     parser.add_argument("--galeries", nargs="+", type=int)
     parser.add_argument("--marais", action="store_true")
     parser.add_argument("--talpha", action="store_true")
+    parser.add_argument("--strates", action="store_true")
+    parser.add_argument("--relais", action="store_true")
+    parser.add_argument("--damier", action="store_true")
     args = parser.parse_args()
     traces = {}
     if args.galey:
@@ -53,18 +56,47 @@ def main():
         from stachion_jardins_controle import trajets as jardins
         for cle, ligne in jardins().items():
             ajouter(traces, "jardin_"+cle, ligne)
+    if args.marais or args.talpha or args.strates or args.relais or args.damier:
+        from relief_jeu import Relief
+        terrain = Relief(Path(__file__).resolve().parents[2], "stachion")
     if args.marais:
         from stachion_marais_plan import SITES
         from stachion_marais_controle import monde
-        for site, (repere, _, chemins, _) in SITES.items():
+        for site, (repere, _, chemins, raccords) in SITES.items():
             for i, (_, ligne) in enumerate(chemins):
-                ajouter(traces, f"{site.lower()}_{i}", monde(repere, ligne))
+                voie = monde(repere, ligne)
+                # Une amorce enfouie ne porte pas le pied. Seuls les tronçons
+                # de raccord au terrain suivent la plus haute des deux faces.
+                if i in raccords:
+                    voie = [(x, max(y, terrain.hauteur(x,z)), z) for x,y,z in voie]
+                ajouter(traces, f"{site.lower()}_{i}", voie)
     if args.talpha:
         from stachion_talpha_controle import trajets as talpha
-        from relief_jeu import Relief
-        relief = Relief(Path(__file__).resolve().parents[2], "stachion")
-        for cle, ligne in talpha(relief.plan).items():
-            ajouter(traces, "talpha_"+cle, [(x, relief.hauteur(x, z), z) for x,z in ligne])
+        for cle, ligne in talpha(terrain.plan).items():
+            ajouter(traces, "talpha_"+cle, [(x, terrain.hauteur(x, z), z) for x,z in ligne])
+    if args.damier:
+        from stachion_damier_plan import GRANDE_RUE, GALERIE, DETOURS, CHEMINS
+        for i, voie in enumerate((GRANDE_RUE, GALERIE, *DETOURS)):
+            ajouter(traces, "marches_"+str(i), voie)
+        for cle, ligne in CHEMINS.items():
+            ajouter(traces, "damier_"+cle.replace(" ", "_"), [(x,terrain.hauteur(x,z),z) for x,z in ligne])
+    if args.strates:
+        from stachion_strates_plan import CENTRE, MONTEE, PASSAGE, RETOUR, axes
+        u,v = axes(terrain.plan["voies"][14])
+        detour = []
+        for x,y,z in [(0., -100., -45.), *MONTEE, *PASSAGE[1:], *RETOUR[1:], (0., -100.,42.)]:
+            a,b = (k+i*x+j*z for k,i,j in zip(CENTRE,u,v,strict=True))
+            detour.append((a,max(y,terrain.hauteur(a,b)),b))
+        ajouter(traces, "strates", detour)
+    if args.relais:
+        from stachion_relais_controle import parcours
+        fichier = terrain.nom.with_name("quartiers_stachion.json")
+        chantier = json.loads(fichier.read_bytes())["chantiers"]["RelaisStachion"]
+        halles, detours, haltes = parcours(terrain.plan, chantier)
+        for cle, ligne, _, _ in halles:
+            ajouter(traces, cle.replace(" ", "_"), ligne)
+        for cle, ligne in detours+haltes:
+            ajouter(traces, cle.replace(" ", "_"), [(x,terrain.hauteur(x,z),z) for x,z in ligne])
     if args.galeries:
         from galeries_plan import axes
         fichier = Path(__file__).resolve().parents[2]/"jeu/monde/stachion.json"

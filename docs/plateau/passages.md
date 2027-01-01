@@ -1997,7 +1997,7 @@ Le [banc des plateaux](../../jeu/rendu/visite_plateaux.gd) centralise la marche 
 
 [Canon II, § 6, relevés japonais](../sources/progressive-6.md) et [L008–009, L013 et L014](../cartes/006-v1/donnees/lectures.csv). Dans le deuxième secteur, deux avancées rocheuses encadrent la plage blanche, deux autres se détachent à distance de chaque côté et la dernière fait face au regard. L’eau transparente passe du vert émeraude au bleu cobalt. La blancheur du voile lointain est à distinguer du sable. À environ 200 m du bord d’arrivée, le rivage et la falaise redeviennent nets. L’exception du récit ne donne aucun pont ni gué permanent au joueur. Les deux valeurs de l’ordre du kilomètre, largeur du couloir à la première vue et traversée du lac, sont distinctes ([D88](../divergences.md#d88)). Les relevés du projet ont été consultés sans nouvelle lecture de l’original japonais. Aucune planche d’animé localisée pour ce point de vue.
 
-**À pied.** Après les collines aux cactus, suivre la voie 13 à partir de (−1875.79, −1563.23). L’arrivée de la carte (−350, 8.08, −320) fait face au cap sud-est vers (220, 316). Descendre sur le sable à (−314, 1.385, −287). Le regard balaie les pointes des [cinq crêtes de la V1](../cartes/006-v1/donnees/traces.json). Le trajet de contrôle s’arrête sur le sable à (−311, −284.39). La largeur du champ de vision ne permet pas de réunir tous les éperons dans un seul cadrage normal.
+**À pied.** Après les collines aux cactus, suivre la voie 13 à partir de (−1875.79, −1563.23). Le sentier (−350, 8.08, −320) fait face au cap sud-est vers (220, 316). Descendre sur le sable à (−314, 1.385, −287). Le regard balaie les pointes des [cinq crêtes de la V1](../cartes/006-v1/donnees/traces.json). Le trajet de contrôle s’arrête sur le sable à (−311, −284.39). La largeur du champ de vision ne permet pas de réunir tous les éperons dans un seul cadrage normal.
 
 **Détour créé pour le jeu.** À (−391.89, −388.02), prendre à l’ouest par (−415, −384). Au pied de la première arche, rejoindre (−433, −369) et regarder à droite dans la géode. Marcher vers (−445.936, −357.861) puis (−449.63, −354.87), revenir au pied du porche et passer sous ses cristaux vers le belvédère au sol (−410, 8.667, −344). Revenir à la grève par (−380, −346). Les affleurements érodés, l’Œil du sel, les druses, les fleurs, les coquillages et les formes et teintes des cinq pointes sont des compositions d’atelier.
 
@@ -2054,4 +2054,89 @@ Les deux contrôles réutilisent les parcours de l’atelier, transmis au jeu av
 ```powershell
 python -B outils/plateau/carnet_trajets.py "$env:TEMP/greve-qa.json" --talpha
 python -B outils/plateau/carnet_trajets.py "$env:TEMP/marais-qa.json" --marais
+```
+
+### Stachion · l'auberge blanche et la montée des lampistes
+
+Les relevés [L019 et L028](../cartes/006-v1/donnees/lectures.csv) de *Canon I* sont des extraits chinois. Le chapitre 4 fait monter la ville du sud vers le nord par des marches, entre de petites constructions de bois. Le retour de jour distingue une grande auberge blanche au nord. Le japonais reste à vérifier sur ces deux points. Aucun plan animé identifié pour ces vues dans les relevés. L'emprise de 40 × 27,2 m et l'orientation viennent du [dessin du projet](../cartes/006-v1/donnees/implantations.csv). La verrière, les éclats de jour dans les petits carreaux, la cuvette émaillée, les ateliers de papier et leurs altitudes sont des créations du projet.
+
+- **Blanche**. Depuis (2230, 15, −2476), regarder vers (2240, 21, −2497). Traverser le soleil de pierre, passer entre les fûts et longer les neuf travées vers la pergola ou le bassin. La porte sud reste fermée. Les chambres de l'auberge orientale appartiennent à un autre établissement.
+- **Marches**. Depuis (2200, 9, −2220), suivre le nord jusqu'à Z −2231. À gauche, rejoindre X 2181, gravir les 22 marches de Z −2233 à −2247 puis traverser à Z −2249,24 sur la galerie à Y 12,43. Redescendre à X 2192. L'arc à X 2186,33 mène au comptoir sous la galerie. En face, l'officine s'ouvre à l'ouest.
+- **Vers la place**. Remonter sur l'axe jusqu'à Z −2275, tourner vers X 2188 et prendre la voie de 5,60 m de large de Z −2278 à −2321,2. Quatre volées, trois haltes couvertes en retrait à l'ouest, 43,68 m développés de Y 9,635 à 14,714. Reprendre la rue transversale à Z −2323,4 vers X 2200. Les deux sens restent libres. L'axe principal garde sa pente praticable. Le passage par les marches, présenté comme inévitable dans la traduction, reste donc facultatif dans le jeu.
+
+Les paliers, le profil des appuis et les trajets ont une définition commune dans `stachion_damier_plan.py`. Le séchoir et les boutiques reprennent la recette des gradins et des garde-corps. La dépouille aux extrémités des tringles est mesurée sur l'arête selon le [guide du biseau de Blender 4.5](https://docs.blender.org/manual/en/4.5/modeling/meshes/editing/vertex/bevel_vertices.html). Les côtes des lanternes utilisent des bandes et les anneaux jointifs n'ont plus de faces intérieures.
+
+Essais de fabrication hors écran sur CPU. Les quatre GLB totalisent 20,69 Mo, 213 030 triangles visibles et 2 140 de contact. Le contrôle réemploie le relief triangulé et les appuis des rues, de la place et des abords. Les 18 336 prises de pied et le passage de 0,62 × 1,79 m sont vérifiés le long des tracés. Les volumes, débords compris, restent en dehors des rues avec au moins 5,7 cm de marge. Les essais techniques et dix cadrages d'atelier ont conduit à reculer la frise au-dessus de la rue est, décaler les poteries des deux volées et alléger les nervures. Contrôle du fichier Blender sans chemin local. Le soleil, les matières et les portées de l'aperçu Cycles restent indicatifs. Marche et lumière en jeu à confirmer séparément.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . damier
+python -B outils/plateau/stachion_damier_controle.py
+```
+
+### Les strates sonores
+
+Le [repère strates](../cartes/006-v1/donnees/reperes.csv) propose des dalles creuses posées en travers d’une tranchée sèche au terminus de la [voie 14](../cartes/006-v1/donnees/traces.json). La [fiche 006](../../etages/006.md) et les [lectures L007, L012 et L042](../cartes/006-v1/donnees/lectures.csv) décrivent la lande aride, ses plantes grasses, le grès et les buttes. Aucune image identifiée du lieu dans l’animé. La faille est une invention de la carte. Les deux conques, les alidades, le tracé haut et le nombre des dalles sont des choix de conception. Le vent est évoqué visuellement, sans piste audio.
+
+Entre les éperons roux, huit dalles à ouïes et une neuvième habitable laissent 4 m libres au sol dans le prolongement de la piste. La terrasse est à Y +25,36 m, environ 11 m au-dessus du sentier. Les escaliers de 3,36 m offrent une boucle par la chambre suspendue. La galerie s’ouvre sur les deux files de dalles par quatorze fenêtres. La végétation reprend les modèles d’Aralo. Le semis régional réserve un rayon de **69 m** autour du centre. Le décor local tient dans les 62 m de la carte et la pente réelle du disque est conservée.
+
+| Lieu | Positions mondiales XYZ en mètres |
+|---|---|
+| Repère | Pieds (−3710, 14.170, −2210), viser (−3715.969, 18.1, −2210.605) dans l’axe des conques. |
+| Vue d’ensemble accessible | Œil (−3666.224, 15.570, −2205.567), viser (−3705.025, 21.84, −2209.496). |
+| Départ latéral | Quitter la piste à (−3666.224, 13.910, −2205.567) vers (−3669.574, 14.647, −2192.337). |
+| Montée | (−3676.538, 15.720, −2193.042), (−3695.442, 21.600, −2194.957), (−3699.421, 21.600, −2195.360), (−3710.365, 25.360, −2196.468). |
+| Traversée | Entrer en (−3717.330, 25.360, −2197.173), franchir la chambre jusqu’en (−3714.609, 25.360, −2224.036), tourner en (−3721.574, 25.360, −2224.741). |
+| Descente | (−3731.523, 22.300, −2225.749), (−3735.502, 22.300, −2226.152), (−3744.457, 19.766, −2227.058), (−3748.436, 19.587, −2227.461). |
+| Retour | Reprendre le sol par (−3750.426, 19.933, −2227.663) et (−3753.776, 21.350, −2214.433), revenir vers le repère sous les dalles. |
+| Conque méridionale | Œil (−3713.317, 16.02, −2210.751), viser (−3716.435, 16.372, −2205.777). |
+
+Le [guide Godot sur SurfaceTool](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html) a servi au choix des attributs des faces et des indices. Dans `stachion_strates.py`, `percer` relie la boucle du chant extérieur, les biseaux et les deux lèvres de chaque conduit. Il partage cette géométrie entre le dessin et la collision. Les gradins, les garde-corps, la taille des cristaux et la banque `aralo_terres_seches` viennent des recettes locales. Charger cette banque avant l’essai. Inscrire `"strates": "StratesStachion"` dans les recettes du lanceur.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . strates
+python -B outils/plateau/stachion_strates_controle.py .
+```
+
+Construction sans écran sur un cœur du processeur, source Blender et cinq GLB du lot. Les essais balayent le gabarit au sol, les 51 ouïes dans le décor et les collisions, 4 053 appuis sur le détour et les deux raccords au terrain. Les aperçus Cycles ont servi à corriger les bagues qui coupaient certaines ouvertures. Les socles de cornaline sont prolongés dans le talus. La marche dans le moteur, les ombres, la restitution des plantes et la VR restent à vérifier à l’intégration.
+
+### Le relais et les arches de gypse du 006
+
+Les [repères](../cartes/006-v1/donnees/reperes.csv), [tracés](../cartes/006-v1/donnees/traces.json) et [empreintes](../cartes/006-v1/donnees/implantations.csv) du 006 fixent les emplacements du jeu. Le [dossier de lectures](../cartes/006-v1/donnees/lectures.csv) retient de *Progressive* 7 §1 un étal dans le village du désert (L011, relevé japonais du projet). Le secteur final de sable est rappelé par L039 et L040 (tome 6 en anglais et encadré géographique indexé). Pas d'image de référence attribuée à ces lieux dans les lignes consultées. Ces renvois ont été lus dans les fiches du projet. Les originaux et l'illustration japonaise n'ont pas été réexaminés ici.
+
+Le nom de Murutsuki reste une piste. [D86](../divergences.md#d86) rapproche les palmiers et cycas de deux indications secondaires, [C146](../cartes/cotes.md#étage-006) autour de 20 m de diamètre dans l'index de lecteurs et C143 autour de 25 m dans la traduction automatique. La source est distincte des bains de Galey. Le bassin repose sur le palier à Y 13 m. Sa margelle s'étend sur 19,19 m selon son grand axe. La rive sud se resserre pour la rue 74. Sa surface colorée et les cinq jets sont des volumes fixes en émail. La chaussée reste inchangée. À la jonction du sentier et des rues, le puits du plan est couvert par une grille de plain-pied.
+
+Les trois commerces sous le dais, les coupoles et les ateliers traversants des douze maisons, les onze abris, les balanciers aux châles, les veines du gypse et la rose d'aiguilles sont des propositions originales du projet. Les six types de loggias ouvrent sur les deux faces. Les logements restent fermés. Les huit haltes de piste reprennent des métiers et de petits jardins du marché. Les couronnes rocheuses encadrent la dernière ligne droite. Les espaces sous les arches, les deux anneaux et les ruelles gardent leurs propres accès. La tour et la bouche de la galerie sont traitées dans leurs lots respectifs.
+
+**Points d'observation**. Coordonnées X, Y, Z des yeux, puis du point regardé, en mètres. Rejoindre à pied par les deux voies 6 et 18 ou par les neuf rues 72 à 80, numérotation des données du jeu.
+
+| Lieu | Yeux | Regard |
+|---|---|---|
+| Portique au sud-ouest | 3204,50 / 14,67 / 1757,62 | 3241 / 17 / 1718 |
+| Le puits et l'étal de fruits | 3233,21 / 14,67 / 1728,65 | 3240 / 15,95 / 1720 |
+| L'eau des palmes | 3216,24 / 14,67 / 1710,18 | 3210 / 15,44 / 1700 |
+| Loggia sous la grande coupole | 3252 / 14,67 / 1720,11 | 3264 / 15,94 / 1720,16 |
+| La piste de la tour | 2649,82 / 11,77 / 2178,20 | 2786 / 15 / 2302 |
+| Au-dessus du sable roux | 3102,46 / 16,53 / 1270,86 | 3100 / 21 / 1210 |
+| Couronnes de gypse | 3908,22 / 8,21 / 454,94 | 3970 / 22,90 / 440 |
+| Rose d'aiguilles | 3970 / 7,07 / 440 | 3997,31 / 11,44 / 433,52 |
+
+**Fabrication**. Le [guide des profils sur courbe](https://docs.blender.org/manual/en/5.4/modeling/geometry_nodes/curve/operations/curve_to_mesh.html) a servi à la variation des sections selon la tangente des ponts rocheux. Le [guide de distribution des points](https://docs.blender.org/manual/en/5.1/modeling/geometry_nodes/point/distribute_points_on_faces.html) a inspiré les exclusions par distance minimale. Le calcul est transcrit en Python, sur le relief triangulé du jeu. Le module `stachion_relais_erosion.py` donne les croissants de dunes, les pitons, les arches et leurs contacts. `stachion_relais_plan.py` sépare les emprises des motifs, les distances le long des axes et les marges des chemins. Le dispositif se réemploie avec un autre relief et une autre distribution. Les coordonnées du 006 restent dans les fonctions d'implantation.
+
+Depuis la racine intégrée, après la fabrication du relief, ajouter `"relais": "RelaisStachion"` aux recettes du lanceur. Garder la clé `RelaisStachion` dans le registre commun. L'édition manuelle se fait dans `sources/plateau/RelaisStachion.blend`.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . relais
+python -B outils/plateau/stachion_relais_controle.py
+```
+
+**Contrôles du lot isolé**. Blender 4.5.17 LTS avec un cœur et sans écran. La génération ici a employé les fichiers `stachion.bin` et `stachion.json` de la version des roseaux, transmis à `construire` par `Relief.depuis_disque`. Le lanceur intégré prend directement la paire du jeu. L'audit de géométrie, des surfaces, des poses et de la source est passé. Les 27 lots et les trois banques représentent 30 GLB pour 34,35 Mo, 177 maillages et 312 635 triangles avant pose. Les 3 199 poses, finitions comprises, correspondent à 1 957 objets de base, dont 31 dattiers et 98 cycas. Les 171 foyers sont des candidats à l'éclairage local.
+
+Les deux voies et les neuf rues ont gardé leurs tracés et leurs largeurs sur 4 894,36 m en plan. Le contrôle a relu 1 359 692 triangles après pose, contacts compris, et sondé le centre et les deux bords du relief en 44 304 points. La pente absolue observée reste sous 19 %. Les 2 748 mesures d'appui des douze traversées couvertes sur 102 m coïncident à moins de 0,1 mm. Les 6 189 mesures des accès aux onze abris et des trois détours (étal, source et rose) restent sous 25 %. Les vues fixes de construction sur processeur ont servi à corriger les espaces vides autour de la source, le regard vers la rose et la lecture des châles depuis la piste. L'éclairage du moteur, le raccord complet en marchant, l'horizon en vol, les coûts en jeu et la VR restent à éprouver après assemblage.
+
+Les essais de marche du damier, des dalles et du relais utilisent les mêmes points que leurs générateurs. Rejouer chaque carnet dans les deux sens avec `--stachion --trajets --carnet=...`. Les coordonnées Y des raccords enfouis des ouvrages suivent le sol tant qu’il recouvre le tablier.
+
+```powershell
+python -B outils/plateau/carnet_trajets.py "$env:TEMP/damier-qa.json" --damier
+python -B outils/plateau/carnet_trajets.py "$env:TEMP/strates-qa.json" --strates
+python -B outils/plateau/carnet_trajets.py "$env:TEMP/relais-qa.json" --relais
 ```

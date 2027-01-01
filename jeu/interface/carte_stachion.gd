@@ -1,15 +1,16 @@
 extends RefCounted
 ## Le même cadre en mètres pour M et Tab, avec les rues visibles de près.
 const Plan=preload("res://interface/carte_etage.gd")
-const NOMBRE=32
-const GROUPES={"Stachion":[0,1,2,3], "Damier":[26,27,7],"Suribus":[8,9,10,4,5],"Lande":[12,11,18,19],"Galey":[13,14,15,16,17],
-	"Marais":[30,31],"Cavernes":[20,21,22,25],"Talpha":[29,28,23],"Désert":[24,6]}
+const NOMBRE=37
+const GROUPES={"Stachion":[0,1,2,3], "Damier":[26,27,7],"Suribus":[8,9,10,4,5],"Lande":[12,11,18,19,36],"Galey":[13,14,15,16,17],
+	"Marais":[30,31],"Cavernes":[20,21,22,25],"Talpha":[29,28,23],"Désert":[34,35,24],"Relais":[32,33,6]}
 const NOMS={0:["Pavillon",-70,-8],1:["Stachion",-72,15],2:["Résidence",10,-9],3:["Auberge",9,14],4:["Cascade",11,15],5:["Pilier",11,-8],
 	6:["Tour des dunes",9,-9],7:["Abris",10,-7],8:["Suribus",12,16],9:["Pont",-48,-6],10:["Balcons",10,-8],11:["Aralo",-49,-7],
 	12:["Galerie",-52,6],15:["Galey",-48,6],18:["Cactus",9,6],19:["Galerie",9,6],
 	20:["Cavernes",-70,-10],21:["Goskai",10,-7],23:["Grève",9,-9],24:["Sables",9,6],25:["Vasques",10,8],
 	26:["Auberge blanche",10,8],27:["Paliers",-52,6],28:["Grève blanche",-90,-8],29:["Talpha",12,8],
-	30:["Marais",-56,5],31:["Hérons",10,8]}
+	30:["Marais",-56,5],31:["Hérons",10,8],32:["Relais",10,8],33:["Oasis",-40,-10],
+	34:["Dunes",10,-7],35:["Gypse",-47,-6],36:["Strates",10,8]}
 const NOTES={
 	0:"Le sentier franchit la lisière au sud-ouest du pavillon. Suis les lacets sous les pins pour gagner la porte nord de Stachion.",
 	1:"Dans le damier, les joints épais dessinent de petits carrés de neuf cases de côté. Les dalles s’interrompent au pied du portail bleu.",
@@ -42,7 +43,12 @@ const NOTES={
 	28:"Les falaises se rapprochent. Devant le sable clair, la rive fait une dernière pointe vers l’eau libre.",
 	29:"Les cinq crêtes partagent le lac. Cherche les sentiers des rives pour changer de secteur.",
 	30:"Depuis la levée, guette les piquets de saule au bord des mares. Au nord, un pont conduit à la barque et aux nasses.",
-	31:"Sous l’affût, le passage bas rase les roseaux. De l’autre côté du tablier, les marches gagnent le poste haut."
+	31:"Sous l’affût, le passage bas rase les roseaux. De l’autre côté du tablier, les marches gagnent le poste haut.",
+	32:"Les loggias ouvertes donnent sur les trois étals sous le dais. L’ombre des palmes indique le chemin du bassin.",
+	33:"Au milieu des palmiers et des cycas, le bassin renvoie la lumière vers les coupoles.",
+	34:"Le vent a dessiné une suite de crêtes. Des abris se nichent entre les langues de sable roux.",
+	35:"Entre sous les grandes arches pâles. La dernière dévoile une rose d’aiguilles dans le gypse.",
+	36:"Quitte la faille par le flanc et traverse la neuvième dalle. La descente ramène sous les conques de pierre."
 }
 
 static func presenter(m:Control,dedans:bool) -> void:
