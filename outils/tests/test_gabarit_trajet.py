@@ -12,6 +12,22 @@ from gabarit_trajet import Degagement, intersection, transformations  # noqa: E4
 
 
 class Passages(unittest.TestCase):
+    def test_poincon_hors_du_chemin(self):
+        controle = Degagement({"cour": [(0., 0., 0.), (0., 0., 3.)]})
+        pointe = np.array([[[0., 0., 0.], [1., 0., 0.], [.5, 2., 1.]]])
+        controle.objet("Flèche", pointe, [(np.diag([1., 3., 1.]), np.array([34., 6., 51.]))])
+        self.assertEqual(controle.sous_dalle(12.), 12.)
+        with self.assertRaisesRegex(ValueError, "Flèche"):
+            controle.sous_dalle(11.9)
+        self.assertFalse(controle.erreurs)
+
+    def test_cote_apres_bascule(self):
+        controle = Degagement({"cour": [(0., 0., 0.), (0., 0., 3.)]})
+        t = np.array([[[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]]])
+        orient = np.array([[.8, .6, 0.], [-.6, .8, 0.], [0., 0., 1.]])
+        controle.objet("Corbeau", t, [(orient, np.array([13., 0., 5.]))])
+        self.assertAlmostEqual(controle.sous_dalle(1.), .8)
+
     def test_pente_dans_les_deux_sens(self):
         # Incliner, tourner puis translater un sol. Aucun sommet du triangle
         # ne se trouve dans la boîte des épaules, même quand la face la coupe.

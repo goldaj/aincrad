@@ -330,6 +330,17 @@ python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu -- --karl
 
 Le 1ᵉʳ janvier, les itinéraires vers les deux portes (`--trajets --voies=0,10`) passent huit contrôles, à l’aller et au retour. Pour les deux bords, 31 contrôles sans écran avec les cartes. Les premières vues d’essai couvrent le belvédère, l’auberge et le pavillon au couchant, puis huit visées de jour à l’est. L’axe initial du 619 laissait trop de place au sol et au parapet. Le nouveau départ approche de la rambarde pour voir la mer de nuages à côté du fanal. Les nouvelles vues de jour du 619 et du 604 dans les quatre directions passent 17 contrôles. Les nuages se lisent par la trouée du rempart. Les battants, la terrasse et le restaurant de l’auberge restent visibles au retour. Les trois visées finales au couchant passent 15 contrôles. Depuis le pavillon, les masses de la ville à l’horizon restent à renforcer. Ces vérifications sur écran ne mesurent pas la restitution dans un casque.
 
+### Contrôler le sommet d’un lot pendant la marche simulée
+
+Lors d’une passe de `gabarit_trajet.Degagement`, la boîte de chaque bloc de triangles sert déjà à éviter des intersections inutiles. Le sommet se relève lors de ce passage, y compris pour les objets loin du chemin. La pose tient compte de l’échelle et du décalage. Si l’objet est basculé, la cote maximale se mesure sur les sommets transformés. Après `test.lire(...)`, l’appel facultatif `test.sous_dalle(hauteur)` renvoie la cote ou signale le premier maximum au-dessus de la limite. La hauteur dépend de la zone. Exclure les volumes qui traversent la dalle par conception.
+
+```powershell
+python -B outils/tests/test_gabarit_trajet.py
+python -B outils/plateau/controle_cristal_005.py
+```
+
+Le 1ᵉʳ janvier, six essais de méthode passent, dont une pointe hors du sentier et un bloc tourné. Même résultat pour les passages existants du 005, soit 343 et 168 tronçons. La première maquette du vieux château montait à 111,63 m aux herses et 110,55 m à l’enceinte pour une dalle à 108,44 m. Le réglage des flèches ramène le maximum à 105,614 m sur ces lots. La méthode évite de relire les triangles pour ce contrôle.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.
