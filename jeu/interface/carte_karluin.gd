@@ -102,12 +102,12 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 			var w:=maxf(1.,largeur/c.pas)
 			pistes.append([section[1],w,couleur,i])
 			if not sous: Plan.bandeaux(c,section[1],w+1.84,Color("665948"))
-	for trait:Array in pistes:
-		var j:int=trait[3]
-		var fond:=Color(trait[2],.44) if sous else Color("f5e1b5") if j==0 else Color("e4c69d")
-		Plan.bandeaux(c,trait[0],trait[1],fond)
+	for ruban:Array in pistes:
+		var j:int=ruban[3]
+		var fond:=Color(ruban[2],.44) if sous else Color("f5e1b5") if j==0 else Color("e4c69d")
+		Plan.bandeaux(c,ruban[0],ruban[1],fond)
 		if c.trace and j<p.voies.size():
-			Plan.bandeaux(c,trait[0],2.08 if j==0 else 1.43,trait[2])
+			Plan.bandeaux(c,ruban[0],2.08 if j==0 else 1.43,ruban[2])
 
 static func _enceintes(c:Control,zone:Rect2) -> void:
 	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return
@@ -132,7 +132,7 @@ static func _enceintes(c:Control,zone:Rect2) -> void:
 
 static func _forteresse(c:Control,zone:Rect2) -> void:
 	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return
-	# Le trait de cuivre garde son altitude. Un liseré sombre le sépare
+	# Le ruban de cuivre garde son altitude. Un liseré sombre le sépare
 	# du chemin bleu au sol quand les passages se superposent.
 	var ronde:Array=c.plan.detours.ronde
 	Plan.bandeaux(c,ronde,maxf(3.,7.36/c.pas),Color("3a3042"))
