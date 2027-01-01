@@ -10,7 +10,10 @@ def surfaces(path, prefixe="", *, canal=0):
     """UV2.x code le matériau. UV2.y donne sa variante ou sa prise au vent."""
     if canal not in (0, 1):
         raise ValueError(f"{path} · canal UV2 inconnu")
-    raw = path.read_bytes()
+    yield from _maillages(path, path.read_bytes(), prefixe, canal)
+
+
+def _maillages(path, raw, prefixe, canal, *, appuis=False):
     taille = struct.unpack_from("<I", raw, 12)[0]
     doc = json.loads(raw[20 : 20 + taille])
     debut = 28 + taille
@@ -25,16 +28,75 @@ def surfaces(path, prefixe="", *, canal=0):
         offset = debut + vue.get("byteOffset", 0) + d.get("byteOffset", 0)
         return np.frombuffer(raw, element, count=d["count"] * dimensions, offset=offset)
 
+    if appuis:
+        # Ces banques sont exportées à plat, tous les sommets en repère local.
+        # Refuser une pose ou une hiérarchie que les tableaux ne décrivent pas.
+        scene = doc["scenes"][doc.get("scene", 0)]
+        noeuds = [doc["nodes"][i] for i in scene["nodes"]]
+        actifs = sorted(n["mesh"] for n in noeuds if "mesh" in n)
+        if (actifs != list(range(len(doc["meshes"]))) or
+                any(set(n) - {"name", "mesh"} for n in noeuds)):
+            raise ValueError(f"{path} · comparaison réservée aux banques à plat")
+        for noeud in noeuds:
+            if "mesh" not in noeud:
+                continue
+            nom = doc["meshes"][noeud["mesh"]]["name"]
+            etiquette = noeud.get("name", "")
+            if nom != etiquette and (nom.startswith(prefixe) or etiquette.startswith(prefixe)):
+                raise ValueError(f"{nom} · nom de nœud différent du maillage")
+        if doc.get("animations"):
+            raise ValueError(f"{path} · animation de la banque non prise en charge")
     for x in doc["meshes"]:
         if not x["name"].startswith(prefixe):
             continue
         if len(x["primitives"]) != 1:
             raise ValueError(f"{x['name']} · nombre de matériaux inattendu")
         prim = x["primitives"][0]
+        if appuis and prim.get("mode", 4) != 4:
+            raise ValueError(f"{x['name']} · triangles indépendants attendus")
         pts = donnees(prim["attributes"]["POSITION"]).reshape(-1, 3)
         idx = donnees(prim["indices"]).reshape(-1, 3)
         nature = donnees(prim["attributes"]["TEXCOORD_1"])[canal::2]
         yield x["name"], pts, idx, nature
+
+
+def _appuis(chemin, contenu):
+    resultat = {}
+    prefixes = ("Appuis", "Contacts", "Relief")
+    for nom, pts, tri, nature in _maillages(chemin, contenu, prefixes, 0, appuis=True):
+        if nom in resultat:
+            raise ValueError(f"{nom} · nom d’appui ambigu")
+        resultat[nom] = (pts, tri, nature)
+    return resultat
+
+
+def comparer_appuis(chemin, origine):
+    """Refuser aussi les inversions de faces et les changements de matériau."""
+    avant = _appuis(chemin, origine)
+    apres = _appuis(chemin, chemin.read_bytes())
+    for nom in sorted(avant.keys() | apres.keys()):
+        if nom not in avant or nom not in apres:
+            raise ValueError(f"{nom} · appui ajouté ou retiré")
+        for label, a, b in zip(("sommets", "triangles", "matériaux"), avant[nom], apres[nom]):
+            if not np.array_equal(a, b):
+                raise ValueError(f"{nom} · {label} des appuis modifiés")
+    return len(avant), sum(len(t) for _, t, _ in avant.values())
+
+
+def _origine(git, commit, nom):
+    """Lire un GLB à la fois sur un unique flux Git local."""
+    if "\n" in nom or "\r" in nom:
+        raise ValueError("nom de banque incompatible avec la lecture Git par ligne")
+    git.stdin.write(f"{commit}:{nom}\n".encode("utf-8"))
+    git.stdin.flush()
+    entete = git.stdout.readline().split()
+    if len(entete) != 3 or entete[1] != b"blob":
+        raise ValueError("banque absente du commit de comparaison")
+    taille = int(entete[2])
+    contenu = git.stdout.read(taille)
+    if len(contenu) != taille or git.stdout.read(1) != b"\n":
+        raise ValueError("lecture de la banque Git incomplète")
+    return contenu
 
 
 def verifier_surfaces(chemin):
@@ -101,6 +163,7 @@ def situer(pts, tri, indice):
 
 def main():
     from argparse import ArgumentParser
+    from contextlib import nullcontext
     from pathlib import Path
     import subprocess
     import sys
@@ -108,7 +171,11 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("banques", nargs="*", type=Path, help="Fichiers GLB à relire")
     parser.add_argument("--depuis", help="Inclure les GLB ajoutés ou modifiés sous jeu/art depuis ce commit, même non suivis")
+    parser.add_argument("--appuis-identiques", action="store_true",
+                        help="Exiger les mêmes appuis que dans le commit --depuis")
     args = parser.parse_args()
+    if args.appuis_identiques and not args.depuis:
+        parser.error("--appuis-identiques exige --depuis avec un commit de référence.")
     banques = set(p.resolve() for p in args.banques)
     if args.depuis:
         racine = Path(__file__).resolve().parents[2]
@@ -117,7 +184,8 @@ def main():
             return subprocess.check_output(["git", *options], cwd=racine)
 
         base = git("rev-parse","--verify","--end-of-options",args.depuis+"^{commit}").decode().strip()
-        suivis = git("diff","--no-renames","--name-only","--diff-filter=AMT","-z",base,"--","jeu/art")
+        filtre = "AMTD" if args.appuis_identiques else "AMT"
+        suivis = git("diff","--no-renames","--name-only","--diff-filter="+filtre,"-z",base,"--","jeu/art")
         nouveaux = git("ls-files","--others","--exclude-standard","-z","--","jeu/art")
         for nom in (suivis+nouveaux).decode("utf-8").split("\0"):
             if nom.lower().endswith(".glb"):
@@ -127,17 +195,31 @@ def main():
             parser.error("Indiquer au moins une banque ou --depuis.")
         print("Aucune banque GLB modifiée")
         return 0
-    echecs = 0
-    maillages = triangles = 0
-    for fichier in sorted(banques):
-        try:
-            n, t = bilan_surfaces(fichier)
-        except (ValueError, KeyError, OSError, IndexError, struct.error) as erreur:
-            print(f"{fichier} · {erreur}",file=sys.stderr)
-            echecs += 1
-        else:
-            maillages += n
-            triangles += t
+    flux = nullcontext()
+    if args.appuis_identiques:
+        flux = subprocess.Popen(["git", "cat-file", "--batch"], cwd=racine,
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    echecs = maillages = triangles = appuis = contacts = 0
+    with flux as objets:
+        for fichier in sorted(banques):
+            try:
+                n, t = bilan_surfaces(fichier)
+                if objets is not None:
+                    nom = fichier.relative_to(racine).as_posix()
+                    a, c = comparer_appuis(fichier, _origine(objets, base, nom))
+                    appuis += a
+                    contacts += c
+            except (ValueError, KeyError, OSError, IndexError, struct.error) as erreur:
+                print(f"{fichier} · {erreur}",file=sys.stderr)
+                echecs += 1
+            else:
+                maillages += n
+                triangles += t
+    if args.appuis_identiques:
+        if flux.returncode:
+            print("Échec du lecteur Git", file=sys.stderr)
+            return 1
+        print(f"{appuis} maillages d’appui comparés · {contacts} triangles identiques")
     print(f"{len(banques)} banques · {maillages} maillages et {triangles} triangles conformes · {echecs} banques à revoir")
     return int(bool(echecs))
 
