@@ -29,6 +29,7 @@ func verifier(c:Node) -> void:
 	for arg in c.args:
 		if arg.begins_with("--vues="):
 			for code in arg.get_slice("=",1).split(","): ids.append(code.to_int())
+	if "--cristal" in c.args: ids=[618]
 	if ids.is_empty():
 		for k in range(passages.Karluin.SEUIL,passages.Karluin.DERNIER+1): ids.append(k)
 	var lumiere:float=jeu.profil.donnees.soir
@@ -47,7 +48,8 @@ func verifier(c:Node) -> void:
 	await _attendre(17)
 	_ok(passages.ruines!=null and _memoire_001(),"arrivee")
 	if passages.ruines:
-		if "--porte" in c.args: await _forteresse()
+		if "--cristal" in c.args: await preload("res://rendu/controle_cristal.gd").new().verifier(self)
+		elif "--porte" in c.args: await _forteresse()
 		elif "--bennes" in c.args: await _bennes()
 		elif "--trajets" in c.args: await _routes()
 		elif "--echantillons" in c.args: await _paysages()

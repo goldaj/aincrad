@@ -773,6 +773,7 @@ func _plan_passage() -> void:
 		if labyrinthe and j==2: libelle_onglet="002   ·   Labyrinthe"
 		if sombre and j==2: libelle_onglet="003   ·   Tour sombre"
 		if granit and j==2: libelle_onglet="004   ·   Tour du sud"
+		if passages and passages.tour_005() and j==2: libelle_onglet="005   ·   Cristal noir"
 		var largeur:=1006./SITES.size()
 		var px:=13
 		while px>11 and gras.get_string_size(libelle_onglet,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>largeur-18.: px-=1
@@ -789,6 +790,9 @@ func _plan_passage() -> void:
 	carte.trace=montrer_trace
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
+	if d.get("format","")=="aincrad.cristal/1":
+		preload("res://interface/carte_cristal.gd").presenter(self)
+		return
 	if souterrain=="Karluin":
 		preload("res://interface/carte_karluin.gd").presenter(self,dedans)
 		return

@@ -9,6 +9,7 @@ from pathlib import Path
 from karluin_tunnel import bifurcations, relier
 from karluin_fosse import fosse, vue, PALIER, GALERIE, QUAI
 from karluin_cable import acces
+from karluin_enclos import renseigner
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
@@ -28,11 +29,11 @@ POSES = {
     "bains": (-757.,26.,-2691.,-768.,-2691.,.04),
     "mort": (1960.,33.,-1630.,2110.,-1740.,.031),
     "mur": (3585.5,17.,-3207.5,3585.21,-3215.55,.238),
-    "dedale": (2773.,17.,-3091.,2789.,-3127.,.147),
-    "bas": (3138.75,17.,-3485.,3150.,-3500.,.188),
-    "balcon": (3360.,35.4,-3360.,3462.,-3436.,-.147),
-    "haut": (3165.,35.4,-3488.75,3150.,-3500.,.065),
-    "tour": (3154.,17.,-3424.8,3150.,-3500.,.369),
+    "dedale": (2803.79,17.27494,-3144.98,2848.5,-3186.5,.201),
+    "bas": (3138.75,17.,-3485.,3150.,-3500.,.371),
+    "balcon": (3363.31,35.4,-3365.94,3412.01,-3453.27,-.239),
+    "haut": (3165.,35.4,-3488.75,3150.,-3500.,.148),
+    "tour": (3154.,17.,-3424.8,3150.,-3500.,.427),
     "arches": (-3330.,31.,-1475.,-3330.,-1490.,.233),
     "forum": (-2680.,39.,1430.,-2680.,1405.,.077),
     "verriere": (3460.,32.,861.,3460.,820.,.147),
@@ -133,6 +134,10 @@ def parcours(d):
         d["detours"][nom]=points
         d["sondes"][nom]=y
     ajouter("descente",59.5,d["voies"][0][:107])
+    ajouter("dedale",31.21,d["voies"][0][828:])
+    ajouter("ronde",17.972,d["voies"][10][146:])
+    ajouter("prises",18.729,d["voies"][10][144:])
+    ajouter("terrasse_du_ciel",36.284,[(3360.,-3360.),(3363.31,-3365.94),(3365.23,-3369.39)])
     for k,(u,v) in enumerate(((1,0),(0,1),(-1,0),(0,-1))):
         def place(x,z):
             return (640.+u*x-v*z,3730.+v*x+u*z)
@@ -205,6 +210,7 @@ def completer(d):
                  "filons","geants","lac","verrier",*d["caveaux"]}
     d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in souterrains]
     parcours(d)
+    renseigner(d)
     assert len(d["stations"])==len({s[4] for s in d["stations"]})==len(d["poses"])<100
 
 

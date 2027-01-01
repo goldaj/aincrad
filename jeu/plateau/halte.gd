@@ -15,9 +15,10 @@ func lire() -> Dictionary:
 	for cle in ["niveau","x","y","z","cap","tangage"]:
 		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
-	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour"]): return {}
+	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour","005.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
 	if absf(d.y)>150.: return {}
+	if d.lieu=="005.tour" and (d.niveau!=1 or d.y< -.32 or d.y>92. or Vector2(d.x,d.z).length()>15.36): return {}
 	if d.lieu=="005.karluin":
 		if Vector2(d.x,d.z).length()>4840. or d.get("galerie",false)!=false: return {}
 	elif d.lieu=="004.rovia":
@@ -33,6 +34,7 @@ func lire() -> Dictionary:
 func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
+	if d.lieu=="005.tour": return preload("res://plateau/cristal_005.gd").nom(d.y)
 	if d.lieu=="005.karluin":
 		if d.y<7. and d.z>320.: return "Sous les ruines"
 		if Vector2(d.x,d.z).length()<285.: return "Mananarena"
@@ -137,6 +139,7 @@ func reprendre(p:Node) -> void:
 	elif d.lieu=="004.rovia": p.vers_rovia(p.Rovia.SEUIL)
 	elif d.lieu=="003.zumfut": p.vers_zumfut(p.Zumfut.SEUIL)
 	elif n==0: p.vers_urbus(p.Urbus.FALAISE)
+	elif d.lieu=="005.tour": p.entrer_cristal(p.Cristal.BAS)
 	elif d.lieu=="004.tour": p.entrer(p.Rovia.PARVIS,n)
 	elif d.lieu=="003.tour": p.entrer(p.Zumfut.PARVIS,n)
 	else: p.entrer(p.Urbus.PARVIS if d.lieu=="002.tour" else 42,n)

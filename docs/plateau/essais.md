@@ -1,5 +1,20 @@
 # Vérifications de la promenade
 
+## Intégration du Palais, de la forêt et du cristal · 1er janvier 2027
+
+Sur la cible `5e2e52b1b`, le lot du Palais `753ed0456`, les sylves du 004 `8b42008d3` et le cristal du 005 `0c65f40b2` ont été repris successivement. La réunion `54d048e45` a été importée sans diagnostic dans Godot 4.8. Sur Windows, les dix exécutions ont totalisé **524 contrôles sans écart**. Le total inclut les contrôles communs aux séries avec et sans rendu.
+
+| Vérification sur la copie réunie | Contrôles |
+|---|---:|
+| `controle_interieurs_001.gd` puis `verifier_acces_001.gd` avec `--lieu=palais,douves` | 76 + 111 |
+| `--rovia --porte`, carte aux départs 533, 573, 574 et 579, puis trajets 73 et 74 | 10 + 57 + 77 |
+| `--karluin --porte`, carte et revers aux départs 616 à 621, puis `--karluin --cristal --carte` | 13 + 59 + 49 |
+| Bureau isolé, Rovia en vol et contrechamps 583 et 579, puis traversées et plans du cristal | 24 + 48 |
+
+Les rives de l’escalier des douves ont été mesurées à 0,37 pixel d’écart maximal dans la projection contrôlée. Les deux accès du fût permettent les quatre traversées. La carte montre trois altitudes distinctes à l’entrée, au chemin de ronde et au palier terminal. L’ouverture vers le pavillon du 006 dépend encore de son lot. Les angles examinés à l’écran confirment les garde-corps et plantations de la forêt et le cadrage du port. Les vérifications ne valent ni avis du propriétaire ni test en casque.
+
+Les calculs de dégagement du cristal et de son dédale, les cinq cas d’assise végétale, les quatre cas de gabarit et les quatre cas des raccords de plans passent sur les mêmes sources. Les 30 différences locales d’import à la sortie de Godot portaient sur les fins de ligne.
+
 ## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
 
 Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.
@@ -231,6 +246,42 @@ Une voie est une suite de points de pied **X, Y vertical, Z** en mètres. Depuis
 
 La hauteur par défaut est 2,079 m. Pour les contacts, le passage laisse 36,9 cm de part et d’autre de l’axe à partir de 4,2 cm du sol. Le décor visible laisse 54,2 cm par côté au-dessus de 24,5 cm pour tolérer les nez de marche. Les arguments `contact`, `visible` et `hauteur` modifient ces dimensions. Le cisaillement suit la pente entre deux paliers. Les virages restent à contrôler en marchant, tout comme les surfaces de soutien, l’ouverture des portes et la hauteur des rampes.
 
+### 005 · Les deux entrées du dédale et la chambre de cristal
+
+Base du 1ᵉʳ janvier 2027 sur `decors/005-karluin`. Les sources de travail sont les recettes Blender `cristal fut rempart dedale`, la V1 du 005 et le [dossier de l’étage](../../etages/005.md). Depuis la racine, en reprenant les exécutables et dépendances de [l’atelier](../../outils/README.md), les commandes PowerShell sont les suivantes.
+
+```powershell
+python -B outils/plateau/karluin_plan.py --verifier
+python -B outils/plateau/karluin_carte.py --verifier
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . cristal fut
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . rempart dedale
+python -B outils/tests/test_gabarit_trajet.py
+python -B outils/plateau/karluin_cristal_plan.py
+python -B outils/plateau/controle_cristal_005.py
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --import
+python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu --delai 1200 -- --karluin --cristal --carte
+```
+
+Donner un dossier vide distinct à chaque essai. Après modification du tracé, relancer les deux premières commandes sans `--verifier` avant la fabrication. La ligne des pieds sert au plan, à la mesure des longueurs et au contrôle par triangles. La marche dans le moteur reste libre de prendre ou de perdre appui.
+
+| Contrôle | Constat |
+|---|---|
+| Terrain | 788 secteurs. 40 457 joints, 53 482 sondes et 11 236,91 m du tracé central vérifiés. La régénération retrouve le terrain, les 40 981 sommets de bord, les données du plan et la carte à l’octet près. Les derniers mètres de chaque accès s’arrêtent devant les battants. |
+| Gabarit | 343 tronçons dans le fût et 168 au-dehors. Les deux premiers défauts concernaient l’entrée latérale sur un nez de marche et l’approche du colimaçon. Après correction, 406 286 triangles dans la tour et 6 699 263 dans les décors du dédale et du rempart, sans contact avec les volumes testés. |
+| `--karluin --cristal --epreuves` | 83 contrôles réussis, avec reprise à chaque volée testée. |
+| `--karluin --cristal --carte` | 49 contrôles réussis. Les deux allers et les deux retours passent sans choc, perte d’appui ni reprise. L’écart vertical maximal au palier est 6,7 cm. Les directions au retour sont contrôlées à la fois sur le cap et l’inclinaison. Le premier essai comparait le cap seul à la projection d’un regard incliné. |
+| `--karluin --porte` | 13 contrôles réussis, avec le retour par le 004. |
+| `--karluin --vues=616,617,618,619,620,621 --carte --revers` | 59 contrôles réussis après correction de la cote du chemin devant les coupoles. |
+| `--karluin --trajets --voies=prises,terrasse_du_ciel,dedale` | 12 contrôles réussis. La voie basse depuis le dernier tournant avant les coupoles mesure 1 317 m à l’aller. |
+
+Les recettes s’inscrivent dans le registre commun des ensembles par `ateliers_005.SCENES_005`. Un appel à la fabrication n’a plus à modifier ce registre à la volée. Pour un parcours en hauteur, transmettre à `gabarit_trajet.Degagement` des polylignes nommées en (est, hauteur du pied, sud). Le même contrôle lit les volumes placés à la main et ceux répétés par le registre. Il complète la marche en détectant aussi les triangles décoratifs qui entrent dans le passage.
+
+Les [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) ont guidé la séparation des marches visibles et des contacts continus. Les [ombrages spatiaux](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) servent à ramener le regard dans le repère du cristal. Les [plages de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) et les [lots de modèles](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) permettent de séparer les sept portions de rempart et de répartir les 1 175 travées dans les cellules existantes. Les treize murs courbes et leurs refends sont découpés en 186 parois, soit environ 13,94 km. Les moulures sont chargées à proximité. Les grandes masses gardent la portée demandée au jeu.
+
+La revue à hauteur d’œil a conduit à avancer les deux huisseries devant le soubassement, décaler le regard du belvédère, éclairer le pont et mieux cadrer le fût. Les quatre vues extérieures corrigées passent 19 contrôles. Les dix vues du pont au dernier palier en passent 38. La marche au sommet reste visible de chaque côté de la spirale. Le traitement des terrains nus, de l’horizon au belvédère et des abords reste à poursuivre.
+
+Le contrôle du dernier palier entre directement par le 311. Il ne valide pas le franchissement réel depuis le 006. Les essais PC en atelier ne valident ni le casque physique, ni les performances Ultra ou Max, ni l’appréciation du joueur.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.
@@ -305,6 +356,26 @@ Les 30 Hz servent à la reproductibilité de la marche. Le débit réel, Ultra e
 Les [lumières locales de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html) apportent le reflet du feu sur les surfaces voisines. Le [plafond HDR du halo](https://docs.godotengine.org/en/stable/classes/class_environment.html#class-environment-property-glow-hdr-luminance-cap) limite l’étalement autour des vitraux. Pour garder les travées occultables indépendamment, l’atelier partage le maillage entre des instances distinctes, en tenant compte des [limites de visibilité des groupes MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html). [Commandes de reproduction](../../outils/README.md#ouvrir-un-intérieur-du-001).
 
 Validation interne sur la copie de travail, hors de la distribution 0.7.0. Les vues de la nef et des chambres sont une interprétation du texte. Leur correspondance à un plan de l’animé, le casque physique, les performances Ultra et Max et l’avis du propriétaire sur ces nouveaux volumes ne sont pas établis.
+
+## Relecture du palais et des douves · 1er janvier 2027
+
+**But.** Une marche peut avoir le bon nombre de degrés sans retrouver la perspective du plan. Distinguer trois contrôles. Vérifier la géométrie après export, la convergence des deux rives puis l’image réellement vue en jeu.
+
+**Géométrie.** Les attaches circulaires du palais reprennent le [serti en onglet](../../outils/horunka/sertis.py). Le [contrôle des surfaces](../../outils/plateau/surfaces.py) porte sur les 35 GLB associés aux 26 lieux de `jeu/monde/interieurs_001.json`, banques de série incluses, en dehors du circuit des maisons ordinaires. L’état initial comptait 4 160 triangles sans aire et 2 465 répétitions. La correction concerne entre autres les arêtes d’ornements, les fonds de meubles et les raccords de pétales. Les modèles déjà corrigés dans `fc75dc20` sont conservés. Après nouvelle fabrication du hall et des douves, aucun des deux défauts sur les 1 146 maillages relus. Le contrôle par maillage ne détecte pas à lui seul un objet à peine détaché du mur ni deux surfaces proches de profondeur différente.
+
+**Cadrage.** Pour [la montée vue du palier, épisode 12 à 07 min 40 s](https://github.com/goldaj/aincrad-visual-references/blob/62952eba8d7ef7f585f09bcc76d1c2ab07ed2a54/etages/001/anime/AJ12-0460000-palais-souterrain-escalier.jpg), la lecture manuelle à 554 pixels de largeur situe les deux rives vers 264 et 383 au bord supérieur, puis 1 et 548 à l’ordonnée 285. Projeter les droites du bord des marches entre `(x, −3,40, −23)` et `(x, −12,92, −43,16)`, pour x de 36,60 puis 27,40 m, à l’aide du regard `escalier` et de son champ vertical. La première pose donnait 161 et 484 en haut, −101 et 628 en bas. La nouvelle donne 264 et 383, puis 1 et 548 après arrondi. Ces nombres portent sur les droites idéales, avant relief des pierres et masquage par les rives. Le repère sert à juger une perspective. Il ne valide ni une dimension canonique ni la qualité du rendu.
+
+Lancer `python -B outils/plateau/controle_rives.py` depuis la racine. Le [contrôle](../../outils/plateau/controle_rives.py) relit la deuxième volée, le regard et le GLB. Avant correction, l’écart maximal atteint 102,71 px. Après correction, il reste 0,37 px pour une tolérance de 5 px. Les sept sondes atteignent la géométrie des marches après exclusion des appuis physiques invisibles. Pour une nouvelle volée, passer un relevé JSON avec `--releve` sur le modèle de `DOUVES`. Mesurer au moins deux largeurs à différentes hauteurs et choisir des points de contrôle à l’intérieur des marches. Vérifier visuellement les lumières, les ornements mobiles, les éléments instanciés à part et les transparences.
+
+**Méthode.** Le [guide Godot sur les matériaux projetés](https://docs.godotengine.org/en/stable/tutorials/3d/using_decals.html) a servi à distinguer le détail de surface du volume porteur. Les [limites des effets d’écran](https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html) motivent le calcul du reflet de la baie avec les dimensions de la pièce. Les deux approches évitent de plaquer la référence sur le décor.
+
+**Détail vu d’en bas.** Le premier essai sous les arcs a révélé des pointes claires. Les joints de retour montaient suivant un cercle au lieu de l’ellipse des claveaux. Désormais une seule fonction donne les trois profils. La rubrique facultative `sommets` du relevé vérifie aussi la hauteur maximale d’un matériau dans un maillage. Dans `Voûtes_0`, le grès des doubleaux atteint −2,063 m dans le repère du lieu. Les [bornes de la salle blanche](https://github.com/goldaj/aincrad-visual-references/blob/62952eba8d7ef7f585f09bcc76d1c2ab07ed2a54/etages/001/anime/AJ12-0825000-palais-seuil-pierres-gravees.jpg) de l’épisode 12 à 13 min 45 s se distinguent par leur assise, la pente de leur pointe érodée et la direction des éclats. Le décalage se retrouve sur le plan des appuis. Le point de vue `veines` montre le bloc par l’angle opposé afin d’écarter le reflet de la porte hors champ sans rouler la caméra.
+
+**Marche et remise en place.** Les contrôles sans écran de la place et des plans (202) servent de témoin sur cette copie. L’essai des intérieurs a réussi ses 150 contrôles. Le [parcours aux seuils](../../outils/plateau/verifier_acces_001.gd) a couvert 149,12 m dans le hall et 586,51 m sous les douves, avec 111 contrôles cumulés. Après déplacement des deux bornes, la traversée des douves et le retour ont repassé 66 contrôles sur la même distance. Les volées, le tracé, les salles et les accès restent inchangés.
+
+**Contre-revue du 001.** Profil Équilibré sous Godot 4.8, 1 280 × 720, bureau isolé, sans son. Dans le hall, les six prises de vue de face, de biais et au revers (31 contrôles) gardent la ligne d’inscriptions lisible et le double reflet des montants. Dans le souterrain, comparer côte à côte les neuf regards associés aux plans AJ12, puis les marches et les deux sens de la chambre à hauteur d’œil. La recherche d’angle a écarté un point de contre-plongée contre la paroi ouest, occupé à pied. Le point retenu à 1,67 m passe la vérification d’appui. La série de douze vues (59 contrôles) a conduit à adoucir la rupture lumineuse devant la deuxième descente. Six vues affectées rejouées ensuite, 40 contrôles sans écart. La profondeur des arcades et la surface du bloc se lisent dans le rendu direct du jeu.
+
+La correspondance la plus précise porte sur les rives et le bloc. La [vue de la voûte à 10 min 13 s](https://github.com/goldaj/aincrad-visual-references/blob/62952eba8d7ef7f585f09bcc76d1c2ab07ed2a54/etages/001/anime/AJ12-0613000-palais-voute-briques.jpg) garde un angle de doubleau plus oblique et les dalles prennent plus de lumière par endroits. Le [carrefour à 13 min 30 s](https://github.com/goldaj/aincrad-visual-references/blob/62952eba8d7ef7f585f09bcc76d1c2ab07ed2a54/etages/001/anime/AJ12-0810000-palais-couloir-porte-lumineuse.jpg) laisse ouverts les accès à la herse et à l’éboulis. La vue en hauteur n’impose aucune focale à la marche. Les cadrages de diagnostic ne font pas partie de l’interface du jeu. Reste la revue de direction lors de l’intégration. Ni validation artistique du propriétaire ni test en casque dans cette passe.
 
 ## Palais et douves du 001 · 30 décembre 2026
 
