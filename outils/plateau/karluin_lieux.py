@@ -11,6 +11,7 @@ from karluin_fosse import fosse, vue, PALIER, GALERIE, QUAI
 from karluin_cable import acces
 from karluin_enclos import renseigner
 from karluin_degres import marche as marche_des_toiles
+import karluin_vieux_plan as vieux
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
@@ -21,7 +22,7 @@ POSES = {
     "parvis": (380.,19.,3552.,356.,3539.,.044),
     "catacombes": (560.,19.,3444.,560.,3423.,.223),
     "chapelle": (285.,5.,3165.,285.,3154.,.058),
-    "vieux": (1260.,49.,3573.,1260.,3520.,.165),
+    "vieux": (1260.,49.,3573.,1267.,3476.,.208),
     "remontee": (-243.87,32.,360.48,-240.,340.,.179),
     "mananarena": (.38,53.4,271.061,0.,0.,-.213),
     "mine": (0.,9.,33.2,0.,0.,.244),
@@ -123,6 +124,7 @@ AUTRES = [
      "La dernière volée longe le toit du marché. Au-dessus du muret, les lanternes dessinent le tour de la place."),
     ("oranges","La terrasse aux oranges",(675.751,48.754,3748.166,671.041,3753.62,-.109),
      "Les corbeilles de fruits jouxtent le banc de guet. Par temps clair, la vue porte jusqu’aux grandes colonnes de l’auberge."),
+    *vieux.VUES,
 ]
 
 
@@ -157,6 +159,7 @@ def parcours(d):
                             (190,4131.24),(190,4118)])
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
     bifurcations(d,ajouter)
+    vieux.decrire(ajouter)
     marche_des_toiles(d,ajouter)
     fosse(d,ajouter)
     acces(d,ajouter)
@@ -207,12 +210,13 @@ def completer(d):
     relier(d)
     d["stations"]=d["stations"][:len(POSES)]
     assert [s[4] for s in d["stations"]]==list(POSES)
+    d["stations"][7][3]="La loge du couchant domine les bassins de la cour. À l’est, l’escalier sous la petite cloche descend à la fonderie."
     d["poses"]=list(POSES.values())
     for cle,nom,p,notice in AUTRES:
         if cle in d["caveaux"]: p=cadrage(d["caveaux"][cle],p)
         d["stations"].append([nom,p[0],p[2],notice,cle,"Extrapolation"])
         d["poses"].append(p)
-    souterrains={"chapelle","vestibule","jour","devers","boyau","treuil","roulage",
+    souterrains={"clefs","cloche","chapelle","vestibule","jour","devers","boyau","treuil","roulage",
                  "filons","geants","lac","verrier",*d["caveaux"]}
     d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in souterrains]
     parcours(d)

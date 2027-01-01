@@ -548,6 +548,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 1ᵉʳ janvier 2027, 10 h 39 UTC** — Sur `decors/005-karluin`, le lot du vieux château utilise désormais une ligne de coupe commune à la marche, à la 3D et au plan. Le [calcul de volées](../plateau/essais.md#volées-communes-aux-marches-et-aux-cartes-du-005) reste indépendant du plateau et de Blender. Les données de lieu restent dans la recette du 005.
 
+- **Assistant, 1ᵉʳ janvier 2027, 11 h 40 UTC** — Sur `decors/005-karluin`, le [vieux château](../plateau/passages.md#des-trois-herses-à-la-fonderie) relie les chemins du marché et des fouilles. Trois herses, deux jardins, une loge haute et deux salles en sous-sol. Les coupes, le plan du plateau et sa vérification lisent les six nouveaux départs. Le [contrôle](../plateau/essais.md#005--les-deux-jardins-la-loge-et-les-caves-du-vieux-château) intègre les poses des banques voisines. Socle intégré `97f8ddecf`, profil de volée `112eaecd9`. Les compositions et les dimensions sont des interprétations. La route au-delà des lices reste en chantier. Le raccord du cristal au 006 reste à l’intégration.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

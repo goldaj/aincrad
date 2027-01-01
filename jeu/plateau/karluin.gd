@@ -81,6 +81,8 @@ func profondeur_locale(q:Vector3) -> float:
 		return 1.-smoothstep(20.,31.8,q.y)
 	if q.x>=279. and q.x<=291. and q.z>=3151. and q.z<=3205.:
 		return 1.-smoothstep(25.1,32.4,q.y)
+	if q.x>1232. and q.x<1293. and q.z>3483. and q.z<3561.:
+		return 1.-smoothstep(41.,49.,q.y)
 	if q.y>=17.8: return .0
 	if q.y<9. and maxf(absf(q.x),absf(q.z))<160.:
 		return (1.-smoothstep(2.1,8.8,q.y))*lerpf(.72,1.,smoothstep(16.,28.,q.length()))

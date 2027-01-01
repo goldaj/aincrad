@@ -345,6 +345,29 @@ Le 1ᵉʳ janvier, six essais de méthode passent, dont une pointe hors du senti
 
 Les coupes n’ont besoin que de la cote basse, de la cote haute, des deux positions et de la largeur. Dans [profil_volees.py](../../outils/plateau/profil_volees.py), `profil(debut, fin, marches, largeur, repos)` répartit le giron dans le plan après déduction des repos. Les points sont exprimés en mètres est, altitude, sud. `points(volees)` redonne les arêtes du trajet en montée ou en descente, `volee.coupe()` garde toujours l’ordre bas–haut attendu par `niveaux_plan.batiment`. Les nombres de marches peuvent différer par volée. Le contrôle `python -B -m unittest discover -s outils/tests -p "test_profil_volees.py"` vérifie les repos en diagonale, la descente, les arêtes communes et le rejet des profils impossibles. Quatre essais réussis. Les seuils de pente du lieu et le contrôle en jeu restent à la charge de la recette.
 
+### 005 · Les deux jardins, la loge et les caves du vieux château
+
+Le plan initial réserve le point du château et l’entrée du sous-sol. Le chantier lit les coordonnées du relevé et utilise le même [profil de volée](../../outils/plateau/profil_volees.py) pour répartir les marches à giron constant, réserver la longueur de chaque palier et remettre les extrémités dans l’ordre bas–haut des cartes. Le [contrôle de secteur](../../outils/plateau/karluin_gabarit_site.py) ajoute aux GLB locaux les exemplaires placés dans le registre, y compris les banques réemployées d’un quartier voisin. La [patine des lices](../../outils/plateau/karluin_lichen.py) peut aussi couvrir les murs d’un autre site sans répéter ses lacunes à l’identique. Les choix de couleur, de voûte, de limon et de garde-corps restent dans la fabrique locale. Les 148 marches de la loge gagnent 26,64 m. La descente en compte 64 puis deux fois 28, de 49 à 28,408 m.
+
+Les [exemples d’occlusion de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html) ont servi à interposer des piles et des tympans pleins entre les salles. Pas de calcul d’occlusion précuit. Les [plages de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) servent à séparer les silhouettes lointaines des ferrures, feuillages et joints de proximité. Les [limites du rendu par MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) motivent le découpage des vergers et du mobilier en cellules du registre. Les deux salles enterrées gardent leur portée propre.
+
+```powershell
+python -B -m unittest discover -s outils/tests -p "test_profil_volees.py"
+python -B outils/plateau/karluin_lieux.py
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . fonte courtine
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . donjon preau barbacane
+python -B outils/plateau/karluin_emprises.py
+python -B outils/plateau/karluin_emprises.py --verifier
+python -B outils/plateau/controle_chateau_005.py
+python -B outils/plateau/controle_quartiers_005.py
+```
+
+Après import, les [contrôles isolés](../../outils/README.md#essais-windows-en-arrière-plan) prennent `--karluin --vues=608,668,669,670,671,672,673 --carte --revers` pour le plan, les trois échelles et les retours, puis `--karluin --trajets --voies=5,9,herse,loge_haute,est_ouest,clefs,cloche,aula,carillon,miroirs` pour la marche aller-retour. Pour la contre-revue, ajouter `--album` aux vues en séries courtes et conserver les quatre directions. La surface et les caves se contrôlent séparément.
+
+Le 1ᵉʳ janvier, les 79 contrôles des sept départs, dont les six nouvelles coupes, passent. La contre-revue du jeu a relevé un reflet de maison dans les vitraux de la galerie, une entretoise sans appui et une rosace de façade reportée au sol par erreur. Les vues des caves (51 contrôles) et celles des quatre départs extérieurs (72) ont été reprises après correction. La marche et le contrôle de gabarit ont aussi conduit à dégager les deux jardins et à abaisser deux flèches. Le point culminant est à 105,614 m pour une dalle à 108,44 m. La vérification finale porte sur 2 752 085 triangles et 97 tronçons. 42 scènes, 124 banques et 32 941 poses au registre du plateau.
+
+Avant la dernière reprise des abords, les dix parcours aller-retour totalisaient 16 948,97 m sans choc, perte d’appui ou repositionnement. Après reprise des lices, les huit parcours locaux rejoués dans les deux sens totalisent 2 269,31 m avec un pas vertical maximal de 39,59 mm, sans choc, perte d’appui ou repositionnement (27 contrôles). La vue depuis la herse montre encore le terrain nu au-delà des lices. Ces essais sur PC ne valent ni avis du propriétaire ni test du casque.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

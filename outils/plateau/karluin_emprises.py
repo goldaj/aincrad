@@ -16,6 +16,7 @@ from couture_002 import triangles
 from karluin_gabarits import RACINE,transformations
 from niveaux_plan import batiment,passages,section,tranches
 from karluin_degres import COINS,PALIER,tours
+import karluin_vieux_plan as vieux
 
 ART=RACINE/"jeu/art/karluin"
 MONDE=RACINE/"jeu/monde"
@@ -80,6 +81,20 @@ def coupes():
     x,z=zip(*COINS)
     niveaux.append(batiment(lire,["guet"],[min(x)-PALIER,min(z)-PALIER,
                              max(x)+PALIER,max(z)+PALIER],etages,marches))
+    # La chambre de fonte a des piles qui montent plus haut que les clefs.
+    # Leur section ne forme aucun mur au niveau de la galerie voisine.
+    descentes=[v.coupe() for v in vieux.DESCENTE+vieux.ROTONDE]
+    fonte=batiment(lire,["creuset","clefs"],[1235.,3502.,1279.,3559.],
+              [(vieux.CLOCHE,"Château   ·   Fonderie")],descentes)
+    clefs=batiment(lire,["clefs","fondeurs"],[1251.,3485.,1291.,3526.],
+              [(vieux.CLEFS,"Château   ·   Galerie des clefs")],descentes)
+    for etage in (fonte,clefs):
+        etage["coupes"][0]["limites"]=etage["cadre"]
+    niveaux.append(dict(cadre=[1235.,3485.,1291.,3559.],coupes=fonte["coupes"]+clefs["coupes"]))
+    galerie=[(v.fin[1],"Château   ·   "+("Loge du couchant" if v.fin[1]==vieux.LOGE else "Palier "+str(i+1)))
+             for i,v in enumerate(vieux.GRANDE)]
+    niveaux.append(batiment(lire,["grand_degre"],[1209.,3452.,1247.,3535.],
+              galerie,[v.coupe() for v in vieux.GRANDE]))
     print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
     return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"),allow_nan=False)+"\n").encode()
 
