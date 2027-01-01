@@ -31,6 +31,7 @@ def barriere(o,c,a,b,col=BRONZE,h=1.054,r=.054,fin=False):
     o.poutre(a+v*.839,b+v*.839,r*.923,FER_NOIR,FER,r*.9)
     for k in range(2 if fin else 1):
         p=[a,b][k]
+        if not premier_montant(o,p,'lisse',h,r): continue
         o.poutre(p-Y*.17,p+v,r*1.49,FER_NOIR,FER,r*1.42)
         o.fut(p+v*.873,p+v*1.011,r*1.12,r*.941,col,LAITON,7)
         o.fut(p-Y*.081,p+v*.138,r*1.64,r*1.24,LAITON_VERT,GRAVURE,6)

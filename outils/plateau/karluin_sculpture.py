@@ -5,6 +5,21 @@ porte le poids des ailes. La pierre reste mate sous les éclats de bronze.
 """
 from karluin_rue import *
 
+
+def premier_montant(lot,p,modele,*dimensions):
+    """Un seul montant à la jonction de deux lisses du même maillage.
+
+    Coordonnées exactes, sans arrondi qui réunirait des départs voisins.
+    La lame de contact et les traverses restent propres à chaque travée.
+    """
+    if not hasattr(lot,"_montants"):
+        lot._montants=set()
+    cle=(modele,tuple(p),dimensions)
+    if cle in lot._montants:
+        return False
+    lot._montants.add(cle)
+    return True
+
 SEL="d8cdbb"
 CENDRE="9d9398"
 POUSSIERE="baa99a"

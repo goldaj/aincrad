@@ -325,8 +325,10 @@ def fonderie(g,o,d,c,eau,r):
         C=p+Y*16.646
         o.bloc(C+v*14.16,(28.42,1.414,2.777),MORTIER,BLOC,equerre(u))
         for j in (-1,1):
-            t0=C+v*14.16+u*j*7.377
-            o.poutre(t0,C-v*14.16+u*j*7.377,.984,MORTIER,BLOC,.867)
+            # Les côtés opposés partagent la même poutre traversante.
+            if k<2:
+                t0=C+v*14.16+u*j*7.377
+                o.poutre(t0,C-v*14.16+u*j*7.377,.984,MORTIER,BLOC,.867)
             caisse(d,t-X*.01-v*3.34+u*j*16.277,(1.917,1.391,1.732),u)
             c.bloc(t-X*.01-v*3.34+u*j*16.277+Y*.684,(1.917,1.39,1.732),PIERRE,PLEIN,equerre(u))
         q=p+u*10.331+v*10.331
