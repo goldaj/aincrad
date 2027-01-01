@@ -1024,10 +1024,18 @@
           "pin": "f9d749607b75793698157a03c08de6be133f8940",
           "reason": "V2 historical targeted repair, independent numerical and ten CPU views favorable; native QA pending",
           "utc_ns": 1798750661065653000
+        },
+        {
+          "nonce": "31aaff98463141ecb420d37f6abef7fb",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "79448a5cc393a0651832b3525b4bc983bf28ac3f",
+          "reason": "Revision V3c ciblee E46 cercles et outils de tonnelier, delegation technique owner et autorisation coordinateur; plan intact; QA native a refaire.",
+          "utc_ns": 1798761697433676300
         }
       ],
       "owner": "atelier-potions",
-      "pin": "f9d749607b75793698157a03c08de6be133f8940",
+      "pin": "79448a5cc393a0651832b3525b4bc983bf28ac3f",
       "status": "candidate"
     },
     "e00047": {
