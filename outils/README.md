@@ -515,6 +515,17 @@ Pour préparer les prochains secteurs de la [feuille de route 002](../docs/ateli
 
 Pour retoucher les [abords d’Urbus](../docs/plateau/passages.md#chargement-et-fabrication-de-la-liaison), employer le [générateur de la scène](plateau/urbus_blender.py). Puis `python -B outils/plateau/urbus_carte.py` produit le fond du plan à partir des reliefs et poses de la scène. Avec `--verifier`, il confronte aussi les tracés, axes des ponts et repères du jeu aux données de l’édition 002 V1.
 
+### Lire le plan de rue et la mini-carte
+
+Dans les [passages du 006](../docs/plateau/passages.md), le plan de rue, les deux petites échelles et la vue du disque partagent les mêmes axes. Pour tout plateau de [l’atlas du jeu](../jeu/plateau/atlas.gd), vérifier les chemins, les quatre coins des constructions et le retour à la vue du disque. Depuis la racine du dépôt en PowerShell, utiliser le chemin du moteur console dans `$Moteur`, celui du moteur graphique dans `$Graphique` et deux dossiers distincts hors dépôt. Créer le dossier vide `$Images` et laisser le lanceur créer `$Essai`.
+
+```powershell
+python -B outils/plateau/creneau_essai.py -- $Moteur --headless --audio-driver Dummy --path jeu --script "$PWD/outils/plateau/controle_traces.gd"
+python -B outils/plateau/creneau_essai.py -- python -B outils/horunka/controle_isole.py $Graphique $Essai --projet "$PWD/jeu" --graphique --script "$PWD/outils/plateau/controle_cartes_locales.gd" -- $Images
+```
+
+[Le contrôle des tracés](plateau/controle_traces.gd) reconstitue aussi les joints des portions en mètres. [Le contrôle graphique](plateau/controle_cartes_locales.gd) affiche ensemble le plan, la rue et le quartier. Vérifier les images à la taille native. Remplacer le dernier argument par `-` pour ne rien conserver ou ajouter les numéros après ce dernier argument pour limiter le passage, par exemple `712 722 730 820 821 913 929`. Les huit rappels par destination vérifient que le cadrage fixe ne relit pas de secteur. Le chronométrage du premier dessin inclut une attente de rendu, celui des rappels s’arrête au signal de dessin du dernier contrôle. Ces deux mesures sont propres au banc. En complément, utiliser les commandes du jeu avec `--stachion --carte --album --vues=712,722` pour vérifier la marche, le vrai changement de couche et les cadres du menu. Les trois formats côte à côte simulent la couche du repère sélectionné.
+
 ### Vérifier les portes du 006 au 008
 
 Dans la copie de contrôle importée, ajouter à `--controle` les arguments d’une ligne à la fois. Exécuter la marche sans écran. Réserver les options d’album au bureau isolé. Le jeu du propriétaire ne propose aucun de ces parcours.
