@@ -341,6 +341,10 @@ python -B outils/plateau/controle_cristal_005.py
 
 Le 1ᵉʳ janvier, six essais de méthode passent, dont une pointe hors du sentier et un bloc tourné. Même résultat pour les passages existants du 005, soit 343 et 168 tronçons. La première maquette du vieux château montait à 111,63 m aux herses et 110,55 m à l’enceinte pour une dalle à 108,44 m. Le réglage des flèches ramène le maximum à 105,614 m sur ces lots. La méthode évite de relire les triangles pour ce contrôle.
 
+### Volées communes aux marches et aux cartes du 005
+
+Les coupes n’ont besoin que de la cote basse, de la cote haute, des deux positions et de la largeur. Dans [profil_volees.py](../../outils/plateau/profil_volees.py), `profil(debut, fin, marches, largeur, repos)` répartit le giron dans le plan après déduction des repos. Les points sont exprimés en mètres est, altitude, sud. `points(volees)` redonne les arêtes du trajet en montée ou en descente, `volee.coupe()` garde toujours l’ordre bas–haut attendu par `niveaux_plan.batiment`. Les nombres de marches peuvent différer par volée. Le contrôle `python -B -m unittest discover -s outils/tests -p "test_profil_volees.py"` vérifie les repos en diagonale, la descente, les arêtes communes et le rejet des profils impossibles. Quatre essais réussis. Les seuils de pente du lieu et le contrôle en jeu restent à la charge de la recette.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

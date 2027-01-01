@@ -546,6 +546,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 
 - **Assistant, 1ᵉʳ janvier 2027** — 005, reprise de `origin/main` à `97f8ddecf` dans la copie du chantier. Le [contrôle de hauteur](../plateau/essais.md#contrôler-le-sommet-dun-lot-pendant-la-marche-simulée) rejoint les gabarits de passage. La hauteur limite reste un paramètre du lieu. Les essais du cristal gardent leurs propres cotes.
 
+- **Assistant, 1ᵉʳ janvier 2027, 10 h 39 UTC** — Sur `decors/005-karluin`, le lot du vieux château utilise désormais une ligne de coupe commune à la marche, à la 3D et au plan. Le [calcul de volées](../plateau/essais.md#volées-communes-aux-marches-et-aux-cartes-du-005) reste indépendant du plateau et de Blender. Les données de lieu restent dans la recette du 005.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.
