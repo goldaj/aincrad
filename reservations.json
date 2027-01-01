@@ -1368,10 +1368,18 @@
           "pin": "fabdd29f0fd6bc9acddfcfb251c9bbcea133310c",
           "reason": "Reprise V3 historique cibl\u00e9e, appuis et anneaux/eau/coins coplanaires corrig\u00e9s. Rejeu exact source/Blend, revue num\u00e9rique ind\u00e9pendante ee3b08e4896d674b1605df0e37be968a98d7912a7d14e7d75de57bb75099fd1b et blind favorable 11e63f37105f2ab47f366c2f815e5b7841162e7adeaa82dcd842e01425127a88. Native encore requise.",
           "utc_ns": 1798752619665980800
+        },
+        {
+          "nonce": "13b4fa060ddc48ccb0142dc27ed39929",
+          "op": "candidate",
+          "owner": "atelier-artisan",
+          "pin": "9019012a0f89a76b4783c6f50e9b84e390d5d8cb",
+          "reason": "Revision V4b ciblee E70 cinq rideaux/appuis et F1C, delegation technique owner et autorisation coordinateur; plan intact; QA native a refaire.",
+          "utc_ns": 1798765102376038500
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "fabdd29f0fd6bc9acddfcfb251c9bbcea133310c",
+      "pin": "9019012a0f89a76b4783c6f50e9b84e390d5d8cb",
       "status": "candidate"
     },
     "e00072": {
