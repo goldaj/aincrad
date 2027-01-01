@@ -169,6 +169,7 @@ func preparer(d:Dictionary) -> bool:
 func construire(p:Node) -> void:
 	parent=p
 	portes=p.monde.enduit.duplicate(false)
+	portes.set_shader_parameter("ancrage_sur_001",false)
 	salle=p.salle
 	couche=p.COUCHE
 	joueur=p.joueur

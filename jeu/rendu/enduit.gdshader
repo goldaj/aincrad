@@ -11,6 +11,9 @@ uniform sampler2D bruit : filter_linear_mipmap, repeat_enable;
 uniform float vent = 1.0;
 uniform float plein_detail = 0.;
 uniform bool patine_des_canaux=false;
+// Le sol du 001 ne donne les altitudes que pour sa propre végétation.
+// Les autres plateaux placent feuilles et racines dans le repère du décor.
+uniform bool ancrage_sur_001=true;
 varying vec3 monde;
 varying flat float touche;
 varying flat vec4 glacis;
@@ -29,7 +32,7 @@ void vertex() {
 		UV += INSTANCE_CUSTOM.xy;
 	}
 	monde = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	if (touche==5. && UV2.y>.55 && UV2.y<2.5) {
+	if (ancrage_sur_001 && touche==5. && UV2.y>.55 && UV2.y<2.5) {
 		// 1 pour l'empattement du tronc, 2 pour les racines qui suivent la terre.
 		float poids=(1.-smoothstep(.015,.251,VERTEX.y))*smoothstep(.018,.158,length(VERTEX.xz));
 		if(poids>.0001){
@@ -68,7 +71,7 @@ void vertex() {
 		vec3 geste=vec3(.039,.017,.024)*souffle*vent*prise*pow(clamp(UV.y,0.,1.),1.81);
 		VERTEX+=geste;
 		monde+=geste;
-	} else if (touche==46.) {
+	} else if (ancrage_sur_001 && touche==46.) {
 		// Les feuilles mortes sont ancrées à la surface sous chaque nervure.
 		float delta=relief(monde.xz)+.0016+VERTEX.y*proportions.y-monde.y;
 		VERTEX.y+=delta/max(.016,proportions.y);

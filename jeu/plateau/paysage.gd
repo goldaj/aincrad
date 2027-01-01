@@ -63,6 +63,7 @@ func _installer(p:Node,nom_etage:String,axe:Vector2,lisiere:=true) -> void:
 	capture=DisplayServer.get_name()!="headless"
 	if capture: _rive()
 	enduit=p.monde.enduit.duplicate(false)
+	enduit.set_shader_parameter("ancrage_sur_001",false)
 	for mat:ShaderMaterial in [terre,enduit,plafond,chutes,eau]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	for nom:String in p.MAT.PLANS.values():
