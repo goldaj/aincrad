@@ -74,6 +74,20 @@ class Horloge(unittest.TestCase):
         finally:
             r.close()
 
+    def test_reentrance_refusee_avant_le_cache(self):
+        with WaveAudit(self.f.repo, separate_network=True) as g:
+            r = g.reader
+            commit = r.get(self.f.main, 'commit')
+            appels = (r.requests, r.hits)
+            with r.network_wait():
+                for oid in (self.f.main, self.f.reg):
+                    with self.assertRaisesRegex(ValueError, "during network wait"):
+                        r.get(oid, 'commit')
+                with self.assertRaisesRegex(ValueError, "during network wait"), r.network_wait():
+                    self.fail("attente imbriquée")
+            self.assertEqual((r.requests, r.hits), appels)
+            self.assertEqual(r.get(self.f.main, 'commit'), commit)
+
     def test_rupture_reseau_rearme(self):
         with WaveAudit(self.f.repo, separate_network=True) as g:
             with patch('subprocess.run', side_effect=subprocess.TimeoutExpired('git', 30)):

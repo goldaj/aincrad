@@ -50,6 +50,7 @@ class ObjectReader:
         self.env=os.environ.copy();self.env["GIT_NO_REPLACE_OBJECTS"]="1";self.env["GIT_NO_LAZY_FETCH"]="1";self.env["GIT_OPTIONAL_LOCKS"]="0"
         self.proc=subprocess.Popen(["git","-c","gc.auto=0","-c","maintenance.auto=false","-C",self.repo,"cat-file","--batch"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,env=self.env)
         self.closed=False;self.timed_out=threading.Event()
+        self._network_active=False
         self._deadline=time.monotonic()+max_seconds
         self.timer=threading.Timer(max_seconds,self._timeout);self.timer.daemon=True;self.timer.start()
     @contextlib.contextmanager
@@ -61,15 +62,18 @@ class ObjectReader:
         """
         with self.lock:
             if self.closed:raise ValueError("object reader closed")
+            if self._network_active:raise ValueError("object access during network wait")
             self.timer.cancel()
             self.timer.join()
             start=time.monotonic()
             if self.timed_out.is_set() or start>=self._deadline:
                 self._timeout()
                 raise ValueError("object scan deadline exceeded")
+            self._network_active=True
             try:
                 yield
             finally:
+                self._network_active=False
                 self._deadline+=time.monotonic()-start
                 if not self.closed:
                     self.timer=threading.Timer(max(0,self._deadline-time.monotonic()),self._timeout)
@@ -93,6 +97,7 @@ class ObjectReader:
         if not PIN.fullmatch(oid):raise ValueError("invalid exact SHA1 object id")
         with self.lock:
             if self.closed:raise ValueError("object reader closed")
+            if self._network_active:raise ValueError("object access during network wait")
             if self.timed_out.is_set():raise ValueError("object scan deadline exceeded")
             if oid in self.cache:
                 kind,raw=self.cache[oid];self.hits+=1
