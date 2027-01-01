@@ -11,7 +11,8 @@ const PORTE=Vector3(-183.4776,58.,4513.3085)
 const NORD_EST=Vector3(.7245,0.,-.68927)
 const TOUR=Vector3(3150.,17.,-3500.)
 static var DERNIER:int=SEUIL+preload("res://interface/carte_karluin.gd").nombre()-1
-var quartiers:=preload("res://plateau/vestiges.gd").new()
+var quartiers:=preload("res://plateau/cellules_terrain.gd").new()
+var lisiere:=preload("res://plateau/cellules_terrain.gd").new()
 var dessous:=preload("res://plateau/vestiges.gd").new()
 var parent:Node
 var joueur:CharacterBody3D
@@ -205,6 +206,11 @@ func construire(p:Node) -> void:
 		fiches.chantiers.erase(cle)
 		for banque:String in lot.get("appuis",[]): dessous.appuis[banque]=true
 	decor=quartiers.installer(p,fiches,_matiere)
+	lisiere.installer(p,{"chantiers":{}},_matiere)
+	if not quartiers.annexer("res://monde/karluin_voies.bin"):
+		push_error("005 · index des pierres de bord de voie indisponible")
+	if not lisiere.annexer("res://monde/karluin_voies_proches.bin"):
+		push_error("005 · index des ornements de bord de voie indisponible")
 	var bas:Dictionary=dessous.installer(p,voutes,_matiere)
 	decor.lumieres.append_array(bas.lumieres)
 	decor.lots.merge(bas.lots)
@@ -262,6 +268,8 @@ func regler(p:Node,opt:Dictionary) -> void:
 		mat.set_shader_parameter("limite",portee)
 	vapeur.set_shader_parameter("soir",opt.soir)
 	quartiers.regler(opt)
+	lisiere.regler(opt)
+	lisiere.portee=minf(lisiere.portee,Portees.etendre(137.,opt))
 	dessous.regler(opt)
 	dessous.portee=minf(portee,116.)
 	climat.ambient_light_color=ciel.ambient_light_color.lerp(Color("a3b8ed"),.321)
@@ -383,5 +391,6 @@ func suivre(oeil:Vector3,pied:Vector3,force:=false) -> void:
 	if force or vue.distance_squared_to(oeil)>=100. or marche.distance_squared_to(pied)>=100.:
 		_quartiers(oeil,pied)
 		quartiers.suivre(oeil,pied)
+		if lisiere.rendu: lisiere.suivre(oeil,pied)
 		dessous.suivre(oeil,pied)
 		_secteurs(oeil,pied,force)

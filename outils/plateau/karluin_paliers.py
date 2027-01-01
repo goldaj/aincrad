@@ -9,6 +9,7 @@ from karluin_mecanique import *
 def escalier_pierre(o,d,c,volees,tons,r,*,rives=(1,-1),bord=.31,ornement=None):
     """Appuis inclinés, sous-face de pierre, palier à plat, joints et limons."""
     fin=None
+    volees=list(volees)
     for numero,tr in enumerate(volees):
         a,b=point(*tr.debut),point(*tr.fin)
         v=b-a
@@ -24,11 +25,19 @@ def escalier_pierre(o,d,c,volees,tons,r,*,rives=(1,-1),bord=.31,ornement=None):
             coutures(d,t,u,l,e,tons,r)
             for s in rives:
                 remblais(o,d,c,fin+u*s*(l-bord)*.5,a+u*s*(l-bord)*.5,
-                          u,bord,tons,r)
+                          u,bord,tons,r,poteau_fin=False)
         volée(o,c,a,b,l,tr.marches,r.choice(tons))
+        # La pièce suivante pose son premier montant. Garder le dernier
+        # de cette volée quand le limon change de largeur ou de direction.
+        fin_rive=True
+        if numero+1<len(volees):
+            suite=volees[numero+1]
+            axe=point(*suite.fin)-point(*suite.debut)
+            prochain=Y.cross(axe).normalized()*(suite.largeur-bord)*.5
+            fin_rive=(prochain-u*(l-bord)*.5).length>.001
         for s in rives:
             m=u*s*(l-bord)*.5
-            remblais(o,d,c,a+m,b+m,u,bord,tons,r)
+            remblais(o,d,c,a+m,b+m,u,bord,tons,r,poteau_fin=fin_rive)
         for j in range(tr.marches):
             t=a.lerp(b,(j+.5)/tr.marches)+Y*abs(b.y-a.y)*.5/tr.marches
             for s in (-1,1):
@@ -41,7 +50,7 @@ def escalier_pierre(o,d,c,volees,tons,r,*,rives=(1,-1),bord=.31,ornement=None):
         fin=b
 
 
-def remblais(o,d,c,a,b,u,ep,tons,r):
+def remblais(o,d,c,a,b,u,ep,tons,r,*,poteau_fin):
     delta=b-a
     l=delta.length
     o.poutre(a+Y*.098,b+Y*.098,.691,tons[1],BLOC,ep)
@@ -53,7 +62,7 @@ def remblais(o,d,c,a,b,u,ep,tons,r):
         # Compenser la pente dans les joints. Le contact suit les lisses.
         d.poutre(t+Y*.311,q+Y*.311,.184,r.choice(tons),GRÈS,ep+.059)
     c.poutre(a+Y*.051,b+Y*.051,.78,PIERRE,PLEIN,ep)
-    rambarde(o,c,a+Y*.396,b+Y*.396,1.916,couleur=FER_BRUNI,h=.703)
+    rambarde(o,c,a+Y*.396,b+Y*.396,1.916,couleur=FER_BRUNI,h=.703,poteau_fin=poteau_fin)
 
 
 def coutures(d,p,u,l,e,tons,r,pas=1.611):

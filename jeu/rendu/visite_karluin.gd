@@ -197,7 +197,7 @@ func _reperes(ids:Array) -> void:
 		var r:RefCounted=passages.ruines
 		_ok(passages.salle==precedent and passages.plateau()==5 and r.nb_appuis>0 and _memoire_001(),"charge")
 		_ligne_de_vue()
-		print(ident," ",actuel," attendu ",attendu," secteurs ",r.actifs.size()," appuis ",r.nb_appuis," lots ",r.volumes.size()," instances ",r.quartiers.visibles," sous roche ",r.dessous.visibles)
+		print(ident," ",actuel," attendu ",attendu," secteurs ",r.actifs.size()," appuis ",r.nb_appuis," lots ",r.volumes.size()," instances ",r.quartiers.visibles+r.lisiere.visibles," sous roche ",r.dessous.visibles)
 		if "--carte" in controle.args:
 			controle._touche(KEY_M)
 			var ui:Control=jeu.interface
@@ -397,4 +397,4 @@ func _a_pied(q:Vector3,cap:Vector3,h:float,objectif:=Vector3.INF) -> void:
 		jeu.interface.hud.hide()
 		await controle._images(6)
 		await controle._photo(ident)
-	print(ident," · ",joueur.position," chantiers ",passages.ruines.volumes.size()," instances ",passages.ruines.quartiers.visibles)
+	print(ident," · ",joueur.position," chantiers ",passages.ruines.volumes.size()," instances ",passages.ruines.quartiers.visibles+passages.ruines.lisiere.visibles)

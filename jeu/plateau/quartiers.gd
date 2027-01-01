@@ -3,6 +3,8 @@ extends RefCounted
 ## dépasser sa valeur normale en plein détail, tout en suivant l'horizon.
 const Portees=preload("res://rendu/portees.gd")
 const MAILLE=76.
+const MARGE_OUVERTURE=86.
+const MARGE_APPUI=36.
 var cellules:Dictionary={}
 var actifs:Dictionary={}
 var visibles:=0
@@ -158,12 +160,15 @@ func replier() -> void:
 	visibles=0
 	jardin.clear()
 
+func _cases_a_suivre(_oeil:Vector3,_pied:Vector3) -> Dictionary:
+	return cellules
+
 func suivre(oeil:Vector3,pied:Vector3) -> void:
 	var q:=Vector2(oeil.x,oeil.z)
 	var corps:=Vector2(pied.x,pied.z)
 	var attente:=[]
 	var sol:=[]
-	for cle:Vector2i in cellules:
+	for cle:Vector2i in _cases_a_suivre(oeil,pied):
 		var bas:=Vector2(cle)*MAILLE
 		var d:=q.distance_to(q.clamp(bas,bas+Vector2.ONE*MAILLE))
 		var distance_pied:=minf(d,corps.distance_to(corps.clamp(bas,bas+Vector2.ONE*MAILLE)))
@@ -174,7 +179,7 @@ func suivre(oeil:Vector3,pied:Vector3) -> void:
 				lot.get_parent().remove_child(lot)
 				lot.queue_free()
 				actifs.erase(cle)
-		elif rendu and d<=portee+86.:
+		elif rendu and d<=portee+MARGE_OUVERTURE:
 			_charger(cle)
 			attente.append(cle)
 		if contacts.has(cle):
@@ -183,7 +188,7 @@ func suivre(oeil:Vector3,pied:Vector3) -> void:
 				bloc.get_parent().remove_child(bloc)
 				bloc.queue_free()
 				contacts.erase(cle)
-		elif distance_pied<36.:
+		elif distance_pied<MARGE_APPUI:
 			_charger(cle)
 			sol.append(cle)
 		if distance_pied>maxf(portee+120.,70.): jardin.erase(cle)

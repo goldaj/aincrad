@@ -49,6 +49,9 @@ SCENES_005 = {
     "shiyaya": "ToituresDeShiyaya005",
     "simples": "PlantesDeShiyaya005",
     "puits": "CollineDeShiyaya005",
+    "bords": "BordsDesVoies005",
+    "meridien": "MeridienRompu005",
+    "asters": "AstersDuPavillon005",
 }
 
 

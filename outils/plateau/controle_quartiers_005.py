@@ -3,6 +3,7 @@ from math import isfinite
 from pathlib import Path
 
 from ateliers_005 import SCENES_005
+from controle_annexe import verifier_annexe
 from verifier_quartiers import lire, relever_modeles, verifier_poses
 
 
@@ -44,6 +45,10 @@ def verifier(racine):
             if cle not in fiche["lots"]:
                 raise ValueError(f"{chantier} · support absent de {banque}")
             pris.add(banque)
+    for nom in ("karluin_voies","karluin_voies_proches"):
+        cellules,occurrences = verifier_annexe(racine/"jeu/monde"/(nom+".bin"),modeles,pris)
+        print(f"{nom} · {cellules} cellules · {occurrences} poses")
+        poses += occurrences
     if pris != set(modeles):
         raise ValueError(f"Lots manquants ou inutilisés · {sorted(set(modeles) ^ pris)}")
     print(f"Karluin · {len(recettes)} recettes · {len(pris)} banques · {poses} poses")

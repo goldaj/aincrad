@@ -4,7 +4,7 @@ extends RefCounted
 const Plan=preload("res://interface/carte_etage.gd")
 const Logis=preload("res://interface/plan_logis.gd")
 const GROUPES={
-	"Pavillon":[0,27,28,29],
+	"Pavillon":[0,27,78,79,28,29],
 	"Karluin":[1,2,65,66,4,5],
 	"Château":[7,67,68,69,70,71,72],
 	"Auberge":[59,60,61,62,64,3,63],
@@ -27,7 +27,7 @@ const NOMS={
 	24:["Fouilles",11,4],25:["Citerne",9,-8],26:["Fours",9,3]
 }
 const NOTES={
-	0:"Au sud, le grand battant sculpté ramène à la tour du 004. Les lumières de Karluin apparaissent entre les colonnes brisées du pavillon.",
+	0:"Au sud, le grand battant sculpté ramène à la tour du 004. Entre les fûts brisés, la route descend vers Karluin. À gauche, deux volées de pierre conduisent à la lunette.",
 	1:"La grande rue passe sous le dais. À l’est, le guet et les toiles du marché. À l’ouest, la ruelle de l’auberge.",
 	3:"À l’ouest de Karluin, la salle du Blink & Brink ouvre sur la terrasse entre deux piles incurvées. Au couchant, les étoiles apparaissent au-dessus de la mer de nuages.",
 	5:"Sous la grande ruine, descends entre les deux statues. Les galeries de la ville se prolongent en direction du puits de remontée.",

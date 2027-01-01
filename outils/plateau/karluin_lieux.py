@@ -14,6 +14,7 @@ from karluin_degres import marche as marche_des_toiles
 import karluin_vieux_plan as vieux
 import karluin_citerne_plan as citerne
 import karluin_bains_plan as bains
+import karluin_meridien_plan as meridien
 import karluin_shiyaya_plan as hameau
 import karluin_parvis_plan as parvis
 
@@ -135,6 +136,7 @@ AUTRES = [
      "La grille en fonte se trouve au sommet du pré. Au nord-ouest, le sentier des bains quitte le bouquet de maisons."),
     ("grenier_vent","Le grenier à vent",(-591.83,26.,-2675.04,-596.878,-2676.44,.604),
      "Une girouette signale les réserves d’herbes. Le passage entre les treilles rejoint les deux autres greniers."),
+    *meridien.VUES,
 ]
 
 
@@ -175,6 +177,7 @@ def parcours(d):
     citerne.decrire(ajouter)
     bains.decrire(ajouter)
     hameau.decrire(d,ajouter)
+    meridien.decrire(ajouter)
     parvis.decrire(ajouter)
     marche_des_toiles(d,ajouter)
     fosse(d,ajouter)

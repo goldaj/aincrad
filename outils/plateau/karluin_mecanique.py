@@ -145,11 +145,11 @@ def berline(o,d,c,p,u,r,teinte=SUREAU,minerai=True):
         o.bloc(p+Y*.886,(2.26,.092,1.45),CHENE,BOIS,equerre(u))
 
 
-def rambarde(o,c,a,b,ecart=1.81,couleur=CHANT,h=1.068):
+def rambarde(o,c,a,b,ecart=1.81,couleur=CHANT,h=1.068,*,poteau_fin=True):
     """Garde-corps à lisses, pieds et barreaux. Le contact suit la pente."""
     n=max(1,ceil((b-a).length/ecart))
     for j in range(n):
-        barriere(o,c,a.lerp(b,j/n),a.lerp(b,(j+1)/n),couleur,h,.062,fin=j+1==n)
+        barriere(o,c,a.lerp(b,j/n),a.lerp(b,(j+1)/n),couleur,h,.062,fin=poteau_fin and j+1==n)
 
 
 def baladeuse(g,o,d,p,u=X,e=.92,teinte="ffca72",chute=.7,rayon=7.1,force=2.2):
