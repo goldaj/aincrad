@@ -164,6 +164,8 @@ static func _ilots(c:Control,zone:Rect2) -> void:
 static func dessiner(c:Control) -> void:
 	var p:Dictionary=c.plan
 	var coupe:=Logis.choisir(c)
+	var sous:bool=c.sous_roche()
+	c.fond_local("karluin",5,sous or not coupe.is_empty())
 	if not coupe.is_empty():
 		# La carte d'ensemble cadre chaque pièce. La miniature reste
 		# centrée sur la marche et conserve son échelle.
@@ -179,10 +181,9 @@ static func dessiner(c:Control) -> void:
 		c.pas=pas
 		return
 	var tout:bool=c.pas>5.
-	var sous:bool=(601+c.accent) in p.sous_roche if c.accent>=0 and not c.mini else p.get("sous_voute",false)
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas).grow(18.)
 	var coin:Vector2=c.localiser(Vector2(-5120.,-5120.))
-	if c.paysage.size()>0 and c.paysage[0]:
+	if not c.relief_local.visible and c.paysage.size()>0 and c.paysage[0]:
 		c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*10240./c.pas),false)
 	if tout:
 		c.draw_arc(c.localiser(Vector2.ZERO),4840./c.pas,0.,TAU,240,Plan.OR,1.29,true)
@@ -196,6 +197,7 @@ static func dessiner(c:Control) -> void:
 		else:
 			_ilots(c,zone)
 			_enceintes(c,zone)
+		c.tracer_ouvrages("karluin",zone,sous)
 		_voies(c,zone,sous)
 		if not sous: _forteresse(c,zone)
 	Plan.borner(c,NOMS,-1 if tout else (1 if sous else 0))

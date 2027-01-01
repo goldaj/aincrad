@@ -100,8 +100,8 @@ func afficher(d:Dictionary,site:String,rang:int,centre:Vector2,taille:Vector2,pa
 	if dernier==limites: return visible
 	if not flux:
 		plateau=rang
-		# Le premier disque à secteurs précède la convention P007, P008…
-		var signature:="ST6N" if rang==6 else "P%03d"%rang
+		# Les anciens disques à secteurs précèdent la convention P007, P008…
+		var signature:String={5:"KR5N",6:"ST6N"}.get(rang,"P%03d"%rang)
 		flux=Bloc.ouvrir(site.to_lower(),signature,d,d.rayon)
 		if not flux: return false
 	var vus:={}

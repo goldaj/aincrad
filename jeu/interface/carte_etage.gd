@@ -235,7 +235,7 @@ static func dessiner_plateau(c:Control,noms:Dictionary,galeries:=false) -> void:
 		if not c.cadastre:
 			c.cadastre=Cadastre.new()
 			c.cadastre.indexer(p,galeries,chemin)
-		c.cadastre.rues(c,zone,sous)
+		c.cadastre.rues(c,zone,sous,c.Atlas.depuis_plan(p))
 		c.cadastre.constructions(c,zone,sous)
 	if c.trace and not sous: bandeaux(c,p.axe,2.38,OR)
 	borner(c,noms,int(sous) if galeries and not tout else -1)

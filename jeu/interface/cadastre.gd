@@ -47,7 +47,7 @@ func indexer(p:Dictionary,galeries:bool,projection:Callable) -> void:
 		parcelles.append(Rect2(q,Vector2.ZERO).grow(.5*Vector2(t[3],t[4]).length()))
 		souterrains.append(int(galeries and q.distance_to(GOSKAI)<274.))
 
-func rues(c:Control,zone:Rect2,sous:bool) -> void:
+func rues(c:Control,zone:Rect2,sous:bool,site:String) -> void:
 	var vue:=Transform2D(0.,Vector2.ONE/c.pas,0.,c.localiser(Vector2.ZERO))
 	var bord:=Color("594e6d") if sous else BORD
 	var largeur:=1.4 if c.mini else 2.2
@@ -59,6 +59,7 @@ func rues(c:Control,zone:Rect2,sous:bool) -> void:
 		if emprise.grow(276.).has_point(GOSKAI):
 			c.draw_circle(c.localiser(GOSKAI),276./c.pas,Color("3b3853"),true,-1.,true)
 			c.draw_circle(c.localiser(GOSKAI),276./c.pas,ROCHER,false,1.3,true)
+	c.tracer_ouvrages(site,zone,sous)
 	# Le trait de rive passe sous toutes les chaussées, y compris au carrefour.
 	for t:Troncon in voies:
 		if t.bas!=sous or not emprise.intersects(t.cadre,true): continue
