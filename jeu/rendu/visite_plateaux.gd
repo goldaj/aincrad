@@ -65,7 +65,7 @@ func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte
 	if passages.get(propriete):
 		if "--liaison" in c.args: await _liaison()
 		elif "--tour" in c.args: await _tour_plateau(secteur)
-		elif "--trajets" in c.args: await _parcours_banc(site,propriete)
+		elif "--trajets" in c.args: await _parcours_banc(site,propriete,secteur)
 		else: await _destinations_banc(ids,site,propriete,rang,secteur,cle_halte)
 	var ancien:Node3D=passages.salle
 	controle._touche(KEY_R)
@@ -205,7 +205,7 @@ func _ouvrir_carnet(chemin:String) -> Dictionary:
 				if not cote is float or not is_finite(cote): return {}
 	return lignes
 
-func _parcours_banc(site:String,propriete:String) -> void:
+func _parcours_banc(site:String,propriete:String,secteur:Script) -> void:
 	var d:Dictionary=passages.plan
 	var disponibles:=_trajets()
 	for arg in controle.args:
@@ -251,8 +251,18 @@ func _parcours_banc(site:String,propriete:String) -> void:
 				if seuil.distance_to(Geometry2D.get_closest_point_to_segment(seuil,a,b))<.3:
 					coupe=i
 					break
-			_ok(coupe>=0 and seuil.distance_to(fin)<36.,"axe_entree")
-			if coupe<0 or seuil.distance_to(fin)>=36.: continue
+			# Le trait atteint le centre du fût, à une distance variable du parvis.
+			# Éprouver le centre prévu, le pied de porte et le sens de franchissement.
+			var repere:Array=d.stations[entree-int(d.premier)]
+			var centre:=Vector2(repere[1],repere[2])
+			var pied:Vector3=secteur.PIED_TOUR
+			var axe:Vector3=secteur.AXE_TOUR
+			var recul:=pied-Vector3(seuil.x,cible[1],seuil.y)
+			var alignement:=seuil.direction_to(centre).dot(Vector2(axe.x,axe.z))
+			var juste:=coupe>=0 and fin.distance_to(centre)<.05 and alignement>.99
+			juste=juste and recul.dot(axe)>.3 and recul.dot(axe)<2.55 and recul.cross(axe).length()<.09
+			_ok(juste,"axe_entree")
+			if not juste: continue
 			trajet.resize(coupe+1)
 			trajet.append([seuil.x,seuil.y])
 		if debut>=0:
