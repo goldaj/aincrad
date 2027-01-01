@@ -1,0 +1,64 @@
+{
+  "addresses": [
+    "e15449",
+    "e15462",
+    "e15640",
+    "e16266",
+    "e16383",
+    "e16935",
+    "e17135",
+    "e17180",
+    "e17370",
+    "e17395",
+    "e17566",
+    "e17973",
+    "e18301",
+    "e18539",
+    "e18819"
+  ],
+  "art_qa": false,
+  "bounded_independent_actual_physical": {
+    "depth-extension-first3-independent-actual-physical.json": "cc0cc14cb66b35df1eca557b1863e59fbead3adfaa40162680c5a68711e20474",
+    "depth-extension-first3-route-stools-proof.json": "b10978724bf4da5f32f990c1c9bb28183b59894d48b9cf3b34760c383dd1529a",
+    "depth-extension-first3-targeted-actual.json": "caafa2ba91ce737f88e80681b57e36ed33952a1a8cf0dd524188246a5477b815",
+    "depth-extension-next12-independent-actual-physical.json": "dfd826b0772365d6beed8f7bfb2ccd27b36b769e78edfc48170d7d9f6882b778",
+    "depth-extension-next12-route-stools-proof.json": "aaf2479fc2d2d8340d332026b93b5cbd89f558c47573efa08cf89a51a1c3c704",
+    "depth-extension-next12-targeted-actual.json": "7345045c11ba13471c911b848c70423ce3691806ff01b96b49ef7c76ce326bf7"
+  },
+  "compact_files": 45,
+  "dependencies_sha256": "3bf5913674762e677d0fe79bdfe81885da52d30cfaa02d288026a2459a42aa3d",
+  "inherited_facade_flags_retained": true,
+  "manifests": {
+    "fifteen": {
+      "historical_registry_raw_sha256": "8ba5035f605a2c2deec6e578e62e2d4b9e59fcc4093f7dd07198a1abb28e5f05",
+      "historical_reservation_pin": "c85470238f35be69203a3035acd1790f5f576e75",
+      "keys": [
+        "e15449",
+        "e15462",
+        "e15640",
+        "e16266",
+        "e16383",
+        "e16935",
+        "e17135",
+        "e17180",
+        "e17370",
+        "e17395",
+        "e17566",
+        "e17973",
+        "e18301",
+        "e18539",
+        "e18819"
+      ],
+      "manifest_sha256": "da7d2684fb0573a8033d415a8a1e7fe2afac6ca8b2f0ef99e25eb23259706415",
+      "receipt_sha256": "90c8dafb6694501358245ffe1fedc7c3dc587cebae126588eed0bd5f6101bc0e"
+    }
+  },
+  "native_qa": false,
+  "owner": "maison-residentielle",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 75,
+  "schema": "aincrad.depth-extension15-pilot-stock-index/1",
+  "scope": "Separate depth-only two-storey residential pooled-axis fifteen diagnostic trial; not mass wave; no broad selector release",
+  "source_main_pin": "d76269d05450451d15890b246640a04854e9367a",
+  "source_only": true
+}
