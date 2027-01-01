@@ -54,7 +54,7 @@ def drying_frame(m):
         m.taille_douce((x,1.09,0),(.13,2.18,.13),OAK,BOIS,coupe=.024)
         m.poutre((x,.09,-.46),(x,.09,.46),.09,OAK,BOIS)
         m.poutre((x,.12,-.36),(x,1.01,0),.052,PINE,BOIS)
-    for y in (1.20,2.04):m.poutre((-1.20,y,0),(1.20,y,0),.05,PINE,BOIS)
+    for y in (.95,2.04):m.poutre((-1.20,y,0),(1.20,y,0),.05,PINE,BOIS)
     for j,(w,h,col) in enumerate(((.70,.96,WHITE),(.62,.65,SEA),(.47,.80,ROSE))):
         x=-.77+j*.79
         for i in range(8):
@@ -69,8 +69,14 @@ def folding_counter(m):
     m.bloc((0,.27,0),(2.14,.11,.86),OAK,BOIS)
     for x,z,col,n in ((-.65,.10,LIN,4),(.02,-.20,SEA,3),(.72,.16,ROSE,2)):
         for j in range(n):m.taille_douce((x,.98+j*.09,z),(.51,.085,.38),col if j%2 else WHITE,ÉTOFFE,coupe=.035)
-        m.courbe([(x-.22,.99+n*.09,z-.15),(x,.99+n*.09,z-.16),(x+.22,.99+n*.09,z-.15)],.009,TEAL,ÉTOFFE,6)
+        m.courbe([(x-.22,.940+n*.09,z-.12),(x,.940+n*.09,z-.13),(x+.22,.940+n*.09,z-.12)],.009,TEAL,ÉTOFFE,6)
+    # Deux petits paniers sur le rayon bas, sans traverser le plateau de pliage.
+    debut=len(m.sommets)
     with m.repere(.28,.34,0):baskets(m)
+    base=min(v[2] for v in m.sommets[debut:])
+    for i in range(debut,len(m.sommets)):
+        v=m.sommets[i]
+        m.sommets[i]=(.52*(v[0]-.28),.52*v[1],.324+.52*(v[2]-base))
 def linen_hutch(m):
     for x in (-1.10,1.10):m.taille_douce((x,1.23,0),(.14,2.46,.76),TEAL,BOIS,coupe=.029)
     m.bloc((0,1.23,-.33),(2.1,2.42,.09),OAK,BOIS)
