@@ -283,7 +283,7 @@ def escalier_ouvert_surpassage(d, x0, x1, z, w, y, *, bas=0.0, n=None, ouvert=Fa
 
 def construire(blueprint_path=None):
     b=json.loads(Path(blueprint_path or Path(__file__).with_name('e00012_blueprint.json')).read_text(encoding='utf-8'));assert b['origin']==ORIGIN and b['status']=='blueprint_checked' and b['stairs']['topology']=='straight_x'
-    d=Interieur(ENTRANCE,'Maison aux Rosettes','Porte de la maison aux volets ocre',SEUIL,DEHORS,ambiance='auberge',recul=2.9)
+    d=Interieur(ENTRANCE,'Maison aux Rosettes','Porte de la Maison aux Rosettes',SEUIL,DEHORS,ambiance='auberge',recul=2.9)
     d.plan.update(court='Maison rosettes',largeur_entree=DOOR[0]*.5+.25,largeur_sortie=DOOR[0]*.5+.30,accueil=.92,portee=3.45,regard=-.045,superpose=True)
     d.plan['axe']=[[0.,0.],[0.,-.92],[2.603,-.92],[2.603,-5.875]]
     shell=tuple(b['shell']);midz=(shell[1]+shell[3])/2
@@ -333,7 +333,11 @@ def construire(blueprint_path=None):
             dp=r['door']['point'];vx,vz=cx,cz
             if r['door']['side']=='rear':vx,vz=dp[0],dp[1]+.53
             elif r['door']['side']=='west':vx,vz=dp[0]+.59,dp[1]
-            elif r['door']['side']=='east':vx,vz=dp[0]-.55,(-1.72 if level==1 and i==0 else dp[1])
+            elif r['door']['side']=='east':vx,vz=dp[0]-.55,dp[1]
+            if level==1 and i==0:
+                # Voir d'un même regard le meuble à rosettes et la baie.
+                d.vue('piece_1_0',(-1.82,y+1.66,-3.18),(-2.87,y+1.35,-.73),74,niveau=level)
+                continue
             d.vue(f'piece_{level}_{i}',(vx,y+1.66,vz),(cx*.48+target[0]*.52,y+1.28,cz*.25+target[2]*.75),74,niveau=level)
         for q in floor:
             if area(q)<.001:continue
@@ -362,7 +366,7 @@ def construire(blueprint_path=None):
     d.lot('Plafond','Charpente').bloc((0,TOP-.10,midz),(W-.32,.20,D-.32),'70462d',BOIS)
     d.bloc((0,TOP-.10,midz),(W-.32,.20,D-.32),plan=False)
     d.vue('entree',(0,1.66,-.91),(1.30,1.52,-5.75),65)
-    d.vue('escalier',(2.603,1.66,-5.85),(-3.5,2.4,STAIRCZ),65)
+    d.vue('escalier',(-5.17,1.66,-7.11),(-1.32,2.64,STAIRCZ),72)
     d.vue('palier2',(2.603,Y[2]+1.66,-5.86),(2.603,Y[2]+1.36,-1.7),65,niveau=2)
     # Parcours prospectif de 26 stations, trois niveaux et deux volees, retour au seuil.
     # Capsule statique .31 x 1.79, appui reel et pas .05: les quatre approches pied de volee restent a valider dans le jeu.
