@@ -16124,6 +16124,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02494": {
+      "history": [
+        {
+          "nonce": "b654f0411c38483985f894ea1fd51f2c",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Diagnostic exact trois logements Cite10 hauts E02494 E03611 E13255 par maison-residentielle, preuve source et LOD0 independante, sans ouverture de gate generale.",
+          "utc_ns": 1798787974699345700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02495": {
       "history": [
         {
@@ -22710,6 +22724,20 @@
         }
       ],
       "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03611": {
+      "history": [
+        {
+          "nonce": "84e49e65fca1478bbab226e8e22c9576",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Diagnostic exact trois logements Cite10 hauts E02494 E03611 E13255 par maison-residentielle, preuve source et LOD0 independante, sans ouverture de gate generale.",
+          "utc_ns": 1798787974699345700
+        }
+      ],
+      "owner": "maison-residentielle",
       "pin": null,
       "status": "reserved"
     },
@@ -84182,6 +84210,20 @@
         }
       ],
       "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e13255": {
+      "history": [
+        {
+          "nonce": "30276979af9b458a9cc8142330bb6b1a",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Diagnostic exact trois logements Cite10 hauts E02494 E03611 E13255 par maison-residentielle, preuve source et LOD0 independante, sans ouverture de gate generale.",
+          "utc_ns": 1798787974699345700
+        }
+      ],
+      "owner": "maison-residentielle",
       "pin": null,
       "status": "reserved"
     },
