@@ -189,7 +189,10 @@ def pose(camera, haut=False, portee=6.0, *, arrondir=True):
 
 def axes(dossier):
     """Les positions et la focale proviennent des deux registres du jeu."""
-    from preparer_regards import lire_axes
+    if __package__:
+        from .preparer_regards import lire_axes
+    else:
+        from preparer_regards import lire_axes
 
     cotes, registres = lire_axes(dossier)
     vus = {}

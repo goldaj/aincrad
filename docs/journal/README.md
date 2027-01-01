@@ -958,6 +958,10 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant.** Sur `decors/001-interieurs`, le [raccord des neuf vues souterraines](../plateau/essais.md#neuf-cadrages-sous-le-palais--1er-janvier-2027) exploite le plan intérieur livré et le repère du Palais. Les deux positions à pied et les sept vues hautes ont été contrôlées dans le jeu. Les séries se préparent sans dupliquer l’installation. La carte et le moteur restent à l’intégration.
 
+**Coordination au nom du propriétaire, 1er janvier 2027.** Clore le lot vérifié pour limiter la consommation. Garder les essais inachevés à part et laisser l’intégration sur `main` à la coordination.
+
+**Assistant.** Le lot des neuf cadrages du souterrain (`e306b4cf3`) inclut désormais le contrôle du calage par import et par script. Les repos des niveaux 2 à 19, la grotte d’Horunka, Medai, le premier niveau de la tour et le repérage de la futaie restent des travaux locaux. Leur revue visuelle et leur fabrication finale restent à achever avant intégration.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
