@@ -2146,3 +2146,196 @@ python -B outils/plateau/carnet_trajets.py "$env:TEMP/damier-qa.json" --damier
 python -B outils/plateau/carnet_trajets.py "$env:TEMP/strates-qa.json" --strates
 python -B outils/plateau/carnet_trajets.py "$env:TEMP/relais-qa.json" --relais
 ```
+
+## Entre les lacs et la mer, plateau 007
+
+La [fiche d’étage](../../etages/007.md) et les [données de la V1](../cartes/007-v1/donnees/) distinguent les sources et les choix du projet. Les volumes, intérieurs, soutènements, parcours de détail et altitudes de départ sont des compositions de l’atelier. L’axe de chaque ouvrage vient du tracé du plan. Les tronçons supplémentaires servent aux appuis sur le terrain, aux rencontres entre sentiers et au retour à pied. La porte chaude du 006 débouche à l’est. La tour de l’ouest garde le départ vers le plateau suivant distinct de la salle froide.
+
+### Trois traversées
+
+Le pont du torrent garde une arche haute qui dégage le défilé. Des piles plus rapprochées portent les deux tabliers bas près de la forêt et de Pramio. La [méthode de raccord des boucles](https://docs.blender.org/manual/en/5.2/modeling/meshes/editing/edge/bridge_edge_loops.html) a servi à fixer l’ordre des profils, le raccord linéaire et le sens des faces dans les courbes. Les sections du tablier et les appuis du pied emploient le même axe curviligne. Les extrémités se prolongent sur la rive. Le nombre de travées et les flèches du [profil](../../outils/plateau/lexio_ponts_plan.py) sont des choix de conception. Les regards sont décalés du milieu de chaque franchissement pour montrer la courbe depuis le parapet.
+
+Le [générateur du relief](../../outils/plateau/lexio_plan.py) reprend la lecture commune des cartes. Les cavités du casino interrompent la surface à deux endroits sous la rue. La [mise en place des départs](../../outils/plateau/lexio_departs.py) relit les hauteurs du disque, celles des tabliers et les appuis particuliers. Les 36 vues gardent l’ordre des stations de la carte. Pour reconstruire un ensemble isolé, donner à [lexio_blender.py](../../outils/plateau/lexio_blender.py) la racine d’export et la clé de sa recette, par exemple `ponts`. Les fichiers Blender restent éditables.
+
+### Lexio, les venelles et l'enseigne ronde
+
+Les [lectures du 007](../cartes/007-v1/donnees/lectures.csv) L001 à L004 et la [fiche d'étage](../../etages/007.md) donnent l'ombre d'un feuillu sur la place de transfert, la chaleur et le plafond lumineux, le rayonnement des rues et les assemblages de pierre, de bois et d'enduit. Le projet les a relevés dans *Progressive* 7 §1 et 9, chapitre 1 pour le plafond. L018 (récit annexe en anglais) situe le départ sur le bord ouest. L029 (planche japonaise du tome 8 décrite dans le corpus) place Lexio à l'est du disque. Ces renvois et les [repères](../cartes/007-v1/donnees/reperes.csv) ont été relus dans les fiches du projet. Les originaux et la planche n'ont pas été réexaminés ici. Aucune image de l'animé n'est identifiée dans ces lignes pour la place ou le petit restaurant.
+
+La [carte du 007](../cartes/007-v1/donnees/README.md) fixe le portail à (3 860, 180). Les [implantations](../cartes/007-v1/donnees/implantations.csv) et les [tracés](../cartes/007-v1/donnees/traces.json) sont des choix de jeu. Le sol de cette édition est à Y 18 m. Quatre arcs à feuilles de cuivre portent une rosace lumineuse de six mètres au-dessus de la jonction des routes. Le passage est libre sous les anneaux. Les banquettes sous les arbres s'ouvrent en trois endroits. Le cadran des maisons du levant, les loges en saillie, les éventaires, les treilles et les petites halles sont des inventions. La lumière générale relève du plateau.
+
+**Chez Min**. La voie 7 fait deux coudes avant la porte orientale de la parcelle (3 740, 316). Le nombre de coudes relève du dessin. L004 impose la porte ouverte sous une enseigne ronde en bois, les six places au comptoir, les deux tables de deux et la fenêtre dans la salle étroite de Min’s Eatery. Le médaillon gravé, les casseroles, le service de table, la réserve et la vigne au sud interprètent les parties peu décrites. Le jeu ouvre la salle et le passage sous la vigne. Les logements à l'étage restent clos. Le lot utilise « auberge » comme catégorie de la carte. Les dix places sont celles du restaurant.
+
+| Position de contrôle | X, Y, Z des yeux en mètres | X, Y, Z visés |
+|---|---|---|
+| En venant du nord | 3862,18 / 19,67 / 140 | 3860 / 22,95 / 180 |
+| Rosace et feuilles de cuivre | 3861,49 / 19,67 / 158 | 3860 / 23,57 / 180 |
+| Banc sous les feuillus | 3831 / 19,67 / 202 | 3860 / 22,98 / 180 |
+| Premier coude | 3784 / 19,67 / 234 | 3758 / 21,11 / 254 |
+| Enseigne et porte | 3754 / 19,67 / 316 | 3749,78 / 20,94 / 314,85 |
+| Vue depuis le seuil | 3749,17 / 19,67 / 314,90 | 3741,31 / 19,41 / 315 |
+| Comptoir | 3746 / 19,67 / 315,17 | 3742 / 19,43 / 312,54 |
+| Retour vers la rue | 3738 / 19,67 / 314,95 | 3747 / 19,53 / 315,61 |
+| Fenêtre de la galerie | 3740 / 19,67 / 321,30 | 3746 / 19,92 / 319 |
+
+**Fabrication**. Le [guide des instances de Blender](https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html) et la [pose sur points](https://docs.blender.org/manual/en/5.0/modeling/geometry_nodes/instances/instance_on_points.html) ont servi pour dissocier les volumes de la répétition de leurs poses. Le même repère place le bâti, son appui et sa finition. Les avancées de toiture, les croisées, les oriels et la sélection de silhouettes différentes entre voisins se réemploient sur d'autres emprises. Les réservations d'espace viennent du relais du 006. Les tests de largeur reprennent le prisme de marche des galeries. Les fichiers `lexio_ville*.py` alimentent la scène éditable `sources/plateau/VilleLexio.blend`, les GLB sous `jeu/art/lexio` et la seule entrée `chantiers.VilleLexio` du registre `quartiers_lexio.json`.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import lexio_ville; lexio_ville.construire(pathlib.Path.cwd())" -- .
+python -B outils/plateau/lexio_ville_controle.py
+```
+
+**Vérifications de l'atelier**. Blender 4.5.17 LTS avec un cœur et sans écran. La première implantation utilisait le replat convenu. Le contrôle final a relu `lexio.bin` et `lexio.json`. Les 283 maisons suivent les 283 emprises avec deux baies de commerce ou de jardin, les onze halles et les 28 arbres du plan sont conservés. Les 69 arbres ajoutés par le projet ombragent les anneaux. Les quatre treilles et les quinze clôtures plantées resserrent la venelle du restaurant tout en laissant passer ses quatre mètres.
+
+Le contrôle géométrique porte sur les quatre voies à l'intérieur du replat et les seize rues. La largeur de la carte est libre sur les 9 102,97 m cumulés. Le relevé du terrain compte 55 449 sondes. Les 18 993 appuis des 96 porches traversants et 11 halles coïncident à moins de 0,1 mm. Les 810 appuis de la salle et de la galerie méridionale restent à moins de 1,1 mm de la cote. Les hauteurs des six tabourets, des quatre chaises, des deux tables et du comptoir ont été relues dans le GLB. La porte est dégagée depuis la ruelle. Les essais ne font intervenir aucun personnage.
+
+La source éditable et les surfaces passent l'audit. Les 17 lots fixes et quatre banques représentent 21 GLB de 42,22 Mo et 432 938 triangles avant répétition. Les 3 540 poses superposent 1 770 objets et leurs finitions. L'examen compte 7 206 787 triangles à toutes distances réunies, contacts inclus. Les ferrures et les petites plantes ont une portée courte. Les 615 sources lumineuses sont des candidates à l'éclairage local. Les vues de fabrication sur processeur ont servi à reprendre les lettres en relief, l'habillage de la porte et l'encadrement de la venelle. Le contrôle de jonction signale désormais un pavé coplanaire avec la mosaïque. Après arrêt des bordures au cercle extérieur, le nombre de sommets concernés est passé de 800 à zéro. Les feuilles, les ombres, la sous-face lumineuse du plateau, la marche réelle, les distances d'affichage, les performances et la VR restent à contrôler dans le moteur.
+
+### Du palier aux herbes de Verdia
+
+La [fiche 007](../../etages/007.md) et les [relevés L001, L003, L029 et L031](../cartes/007-v1/donnees/lectures.csv) distinguent le texte japonais de *Progressive* 7 §1 et la carte liminaire du 8. Le premier décrit la clarté, la chaleur et le plan rayonnant de Lexio. La seconde situe les marches au nord, la route du vent arrière au sud et la prairie de Verdia avant Volupta. Relecture des relevés du projet, sans vérification supplémentaire de l’édition japonaise. Aucun cadrage d’animation établi pour ces constructions. Les [positions du plan](../cartes/007-v1/donnees/implantations.csv) sont des choix d’implantation.
+
+Le palier reste en (4192, 17, −1056) à l’aplomb du 006. Sa façade de 16,20 × 3 m se tourne vers la première corde de la voie 0, au lieu de l’angle schématique de 0°. Le pied à 2,60 m de la porte se trouve en (4190,834, 17,025, −1053,676), le regard en (4186,616, 18,50, −1045,275). Les petits carrés des vantaux s’ouvrent en éventail sur la terrasse. Deux volées extérieures y montent. Les passages sous les marches conduisent à un bouilleur de fleurs et à deux vasques étagées. L’ensemble est une invention. Le portail de transfert de la ville reste distinct.
+
+Les voies 0 et 1 gardent 8 m libres à partir de la pose d’arrivée. La première s’arrête avant le rayon de 330 m de Lexio. La seconde reprend au-delà de ce rayon et laisse 450 m à Volupta. Les cinq métiers des dix-sept haltes, les ombrages, le rouet à sept voiles de Verdia, la corbeille de toile en face et les deux silos des meules sont des créations du projet. Les axes et les deux nappes de plantation évitent le carrefour de la voie 10. Les agrès et les filets d’eau sont fixes.
+
+**Repères d’atelier** · Depuis (4176,155, 18,66, −1024,792), viser (4192, 22, −1056). Pour le rouet, viser (2831,36, 18,63, 1732,991) depuis (2813,937, 12,122, 1721,224). Aux meules, regarder vers (2411,076, 18,112, 2340,217) depuis (2434,496, 15,395, 2333,427). Les pieds de la boucle, du pont, de la corbeille et des meules se calculent avec `BELVÉDÈRE`, `vent`, `corbeille`, `meules` de `lexio_seuil_plan.py`. Réserver l’axe d’approche, les trois passages surélevés, leurs reprises au sol et les deux traversées du palier pour les contrôles PC et VR.
+
+Le [tutoriel Godot sur SurfaceTool](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html) a servi à la séparation des normales et des coordonnées de texture des plis. Les recettes locales des marches, voiles, ébénisteries et bouquets servent de base. `Parcours`, `Face` et `Couloirs` réunissent l’abscisse, le repère du bord et le contrôle de largeur. La banque d’ombre sépare les silhouettes, les branches proches et les contacts. Le registre associe `ombre_lexio` et `fleurs_lexio` aux deux chantiers. Construire SeuilLexio puis VerdiaLexio dans Blender, après le relief, avec `SCENES` réglé à `lexio` et les modules `lexio_seuil`, `lexio_seuil_verdia`.
+
+```powershell
+python -B outils/plateau/lexio_seuil_controle.py .
+python -B outils/plateau/lexio_seuil_verdia_controle.py .
+```
+
+Essai sur le disque final. Les 30 secteurs comparés le long des axes sont identiques à ceux de fabrication. Blender sans écran, un cœur, deux sources relues et 34 GLB contrôlés, 188 maillages et 465 708 triangles avant répétition. Les essais balayent 419 tronçons et 5 304 appuis aux haltes. La boucle des marches offre 104,5 m et 5 118 appuis vérifiés. À Verdia, 3 036 appuis sur 63,4 m de passerelle et d’accès, 1 380 sur 28,9 m sous la tente, 2 967 sur 62,2 m le long des silos et 261 vers la bascule. Les aperçus Cycles ont guidé la pose des fleurs dans l’éventail, le fond de l’atelier et les comptoirs. Les essais ont fait reculer une jarre et remplacer le coude des escaliers de la minoterie par un palier. Ces vues ne reproduisent pas les matériaux du moteur. Marche en jeu, vol, ombres, portée, feuillage et VR restent à contrôler à l’intégration.
+
+### Volupta · la descente vers la mer
+
+Les [relevés du 007](../cartes/007-v1/donnees/lectures.csv) décrivent la plage d'après la planche japonaise (L031, L032) et les rues d'après des traductions de *Rhapsodie I* (L012, L013, L020). Relecture des relevés du projet pour ce lot, sans nouvelle consultation du roman. Le japonais du tome 7 reste à contrôler. Aucune image d'animé de ces rues identifiée dans les fiches consultées.
+
+- **Coupes**. La [divergence D269](../divergences.md#d269) et les [cotes C162–C165](../cartes/cotes.md#étage-007) restent ouvertes. Les terrasses anglaises d'environ 9,14 × 3,05 m et les mesures chinoises de 10 m et 3 m conduisent ici à 10 m de large sur 3 m de profondeur utile. Les trois descentes suivent X 521,29, 565 et 608,71. La rue usée à l'ouest mesure 4,84 m de large et la troisième 5,48 m. Chacune comporte 189 marches visibles en huit tronçons. Les paliers de rue restent libres. Les contacts suivent une pente continue sous les nez de marche.
+- **Place**. Le [dessin du projet](../cartes/007-v1/donnees/implantations.csv) centre le symbole de la fontaine au croisement (565, 3480). La vasque de 16 m est construite au nord-ouest (548, 3462) pour préserver les axes et le point de départ. Depuis le carrefour, regarder vers la perle suspendue entre les anneaux. Les conques, les loges d'étals, les mosaïques, les toits-terrasses et le mélange de corail et d'indigo sont des inventions du projet.
+- **Vue sur la plage**. Au départ de la descente sud, regarder depuis (565, 3566) vers (565, 3885). La porte ouvre sur le sable puis l'eau à Y 0,55. Au bas de la dernière volée, rejoindre le côté ouest à (558,71 / 3764,63). Le pilier blanc masque cette même ligne de vue. La mer reste visible au milieu de l'ouverture. Une seconde vue plus rapprochée est possible à (565, 3699). Les deux portes de la rue principale, les trois passages vers le sud et le retour à pied restent libres.
+- **Rivage**. Suivre la porte basse, les fanions puis la grève. Au pied du chemin, tourner vers l'ouest (565, 3882) → (476, 3881) → (431, 3881) → (389, 3905) → (361, 3929) → (325, 3950). Passer sous les huit arceaux de toile à Z 3959 vers X 299. Retour possible par le même sol. Ce pavillon, les parasols et les tissages au vent sont des compositions d'atelier. Bâtiments de rue vus extérieurement. L'ensemble du casino et sa cour sont réservés au lot suivant.
+
+Les coupes du [générateur de la ville](../../outils/plateau/lexio_volupta_plan.py) donnent les mêmes cotes aux paliers, aux volées et au contrôle. Le [guide Blender sur les répétitions](https://docs.blender.org/manual/id/4.5/modeling/modifiers/generate/array.html) a servi pour les intervalles en mètres des loges et des arceaux. Les façades et leurs retraits sont posés par cellules. 103 maisons, 64 petites boutiques, 90 parterres et 57 figuiers, avec des modèles de détail distincts. Les banques fixes gardent les édifices singuliers.
+
+Vérification CPU hors écran sur le disque corrigé. Les 17 GLB occupent 49,86 Mo pour 136 maillages. Le contrôle a relu 907 poses, 527 286 prises de pied, les contacts de rue et les deux lignes de vue. Il inclut la montée et la descente sur trois lignes par escalier, les croisements, la fontaine et le détour du rivage. La matière des feuilles, les jets et la lumière de la mer restent à confirmer en jeu. Les aperçus Cycles emploient une mer et un éclairage simplifiés.
+
+Après ajout de `volupta` au lanceur du 007, les commandes de reproduction sont les suivantes.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/lexio_blender.py -- . volupta
+python -B outils/plateau/lexio_volupta_controle.py
+```
+
+### Volupta · la cour et les bains du Grand Casino
+
+Les [relevés du projet](../cartes/007-v1/donnees/lectures.csv) L005–L010, d’après *Progressive 8* en japonais (§14–15), situent les bains au troisième des quatre niveaux, la cour, les arrivages et la galerie. L014, d’après *Rhapsodie I* en anglais, décrit le hall lumineux octogonal, ses trois portes et ses escaliers, le japonais reste à vérifier. [D127](../divergences.md#d127) maintient à part le petit casino. Aucun nouvel examen direct des romans ni cadrage d’animé localisé dans les pièces consultées.
+
+- **Implantation proposée.** Les [trois repères](../cartes/007-v1/donnees/reperes.csv) sont sur l’axe X 800. Depuis le parvis (X 800 et Z 3600), prendre dix mètres au nord puis se tourner vers l’est. La façade se dresse au-delà de la rue X 827,29. Pour relier le palais et la cour sans couper les rues, deux portiques ouverts encadrent la voie 9. La coupole nervurée, les tympans en coquille, l’étoile d’émail et les kiosques sont propres au projet.
+- **Coupe et circulation.** Depuis (X 834,13 et Z 3589,50), à gauche, rejoindre (X 832 et Z 3577,25) puis descendre vers l’est au salon Y 7,50. À droite, rejoindre (X 832 et Z 3602,19). Les paliers successifs sont à Y 12,08, 17,28, 22,48 et 27,68. Demi-tour sur la volée sud en Z 3605,964. Au troisième niveau, sortir au nord depuis X 831,83 puis tourner vers l’est en Z 3596. Passer par les fauteuils inclinables et les vestiaires, tourner au nord en X 858,84. La salle de pierre sombre, sans fenêtre, mesure environ 13,4 × 13 m. Le bassin occupe près de la moitié de la salle. Retour par les mêmes seuils, ou troisième volée vers le belvédère au-dessus de l’entrée.
+- **Détour au nord.** À partir de (X 800 et Z 3500), regarder au nord vers l’écurie de 30 × 20,4 m, au sud vers l’ouverture carrossable et ses deux portes, puis longer la voie étroite en Z 3504,98 jusqu’à la grille. Le mur de près de 4 m laisse l’axe de la carte libre. La cour pavée occupe environ 735 m² avant déduction du mur, le parvis 567 m². Retour par l’ouverture médiane. Regarder la porte au dragon depuis (X 803 et Z 3510,9), à moins de 5 m. Tourner au sud après la porte, longer les réserves puis entrer dans la cage en X 815,12. La vis de rayon 2,61 m descend de 4,58 m en 36 marches. Passer l’arcade vers l’ouest en Z 3512,47. À droite se succèdent barreaux, treillis puis pièce à litière d’environ 2,5 m de côté. La dernière ouverture se termine sur un renfoncement. Les longueurs et les autres mesures restent des choix d’atelier, voir les [cotes C156–C160](../cartes/cotes.md#étage-007).
+- **Atelier.** Le [guide de révolution de Blender 4.5](https://docs.blender.org/manual/th/4.5/modeling/modifiers/generate/screw.html) sert au calage du premier profil sur un axe. La recette `volute` partage ses rayons entre la trémie, les marches, la rampe et les appuis. `verifier_vis` contrôle trois lignes polaires et le dégagement par corde sur les triangles exportés. Les deux décaissés à Y 6,65 sont sous les dalles du palais et de la remise. Les seuils reviennent à la rue par un court glacis.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/lexio_blender.py -- . casino
+python -B outils/plateau/lexio_casino_controle.py
+```
+
+**Contrôle hors moteur.** Les 15 GLB comprennent 46 maillages et 484 022 triangles, appuis inclus. Les allers-retours donnent 94 878 prises de pied et un retrait minimal de 15 cm sur les contacts vérifiés à hauteur des rues. Les aperçus logiciels ont conduit à reprendre le mobilier du salon, les appliques de la vis et les pots de la voie nord. Les étages hauts de la remise, les réserves fermées et les chambres sont des volumes d’extérieur. Les tables et les portes n’ont pas d’interaction. À revoir dans le jeu pour les matières, la transparence du bain, les lumières, les performances, les transitions entre secteurs et le franchissement réel des seuils.
+
+### Harin, les pierres mouvantes et la chambre d'ambre
+
+La [fiche du 007](../../etages/007.md), les [accès de Harin](../sources/progressive-7-8.md#les-accès-de-harin) et les [lectures du plan](../cartes/007-v1/donnees/lectures.csv) L015, L016, L021 à L028 et L033 ont été relus dans le corpus du projet. La convergence des quatre trouées provient de la planche japonaise du tome 8 de *Progressive*. Les [mesures C168 à C191](../cartes/cotes.md) restent provisoires, à partir de l'anglais et du chinois traditionnel du tome 7. Ni les originaux ni les traductions intégrales n'ont été rouverts ici. Aucune vue d'animé de cet endroit n'est identifiée dans ces fiches.
+
+La [carte du 007](../cartes/007-v1/donnees/README.md) fixe le pied de l'arbre en (−145, 5). Sa section est de 50 m au-dessus des racines. Par le sud on franchit une cavité de 9,51 m puis deux vantaux de bois à chevrons en retrait, conformément aux [deux estimations de hauteur](../divergences.md#d268). Le jeu laisse les vantaux ouverts. La [distinction entre trouée et porte](../divergences.md#d267) est conservée. Pour suivre sans coupure les quatre axes du plan, le projet ouvre trois arches secondaires entre les racines. Elles débouchent dans un vestibule à quatre couleurs autour d'un luminaire en forme de graine. Les loges de façade, leurs teintes, la ramure et les autels sont des interprétations. La loge haute occidentale a un balcon à 50 m au-dessus de la place. Elle réserve le repère du septième niveau du bâtiment. Les chambres, la descente suspendue et le deuxième sous-sol restent à traiter séparément.
+
+Sous les voûtes de feuillage d'environ 30 m, les petites pierres de la lisière changent de section et les derniers prismes se resserrent. Le dessus de la chaussée se situe à Y 3,55, trois mètres au-dessus de l'eau. Le passage continu et les retours du lit peu profond sur des marches avec pente de contact sont des aménagements pour l'exploration. Les diamètres et interstices décrits à un pas particulier ne sont pas imposés aux milliers d'autres appuis. Les chapeaux et leurs lueurs restent statiques. L'extinction en chaîne des champignons est réservée. Les ponts en arc s'ouvrent sur quatre grandes îles et treize petits paliers avec des lanternes végétales, un mobile, des pendeloques ou une fleur d'ambre.
+
+Dans le repère X, Y, Z du jeu, le départ des pierres sur la voie 12 touche la voie 11 en (81, 10,39, 1 890). Pour la marche du contrôle, ajouter les tabliers `{"12":10.39,"13":3.55,"14":3.55,"15":3.55}` à `Relief.sondes_trajets`. Les repères 23 à 25 sont à Y 3,55. La 12 remonte les 18 derniers mètres de la 11 et la 13 les 42 derniers de la 16. Les rampes est et nord suivent les tangentes des voies 14 et 15 jusqu'aux replats situés à 94 et 97 m des extrémités, en (1 523,48, 17,18, −139,89) et (−18,19, 18,64, −1 556,28). Ces deux rampes desservent uniquement la rive proche.
+
+Pour regarder à pied, partir de (−145, 5,2, 68) vers le pied du tronc, puis regarder depuis (−145, 5,2, 37) vers le luminaire et depuis (−145, 5,2, 15) vers la voûte. Le pont latéral à (−149, 5,2, 221) se tourne vers l'ouest. On peut redescendre dans l'eau à (−156,65, 3,52, 430,04) puis retrouver l'escalier en regardant vers le nord depuis (−157,85, 0,087, 453,55). En vol, regarder la loge depuis (−251, 49, 36).
+
+Le [tutoriel Blender sur le rééchantillonnage des courbes](https://docs.blender.org/manual/en/4.4/modeling/geometry_nodes/curve/operations/resample_curve.html) a servi pour la répétition des travées. `passerelles_plan.Axe` conserve les sommets du tracé et répartit les joints intermédiaires selon l'abscisse en plan. `rampe` permet de prolonger une voie sur un autre tracé ou sur sa tangente avec des cotes imposées. Ces deux éléments et le contrôle de gabarit des galeries du 006 sont réutilisables indépendamment des motifs de Harin.
+
+Depuis la racine du projet équipé avec le disque du 007 et les scripts communs, le lot `HarinLexio` se reproduit ainsi.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import lexio_harin; lexio_harin.construire(pathlib.Path.cwd())" -- .
+python -B outils/plateau/lexio_harin_controle.py
+```
+
+**Vérification en atelier**. Blender 4.5.17 LTS a produit la source éditable de 5,99 Mo, 50 secteurs fixes et 4 banques. Les 54 GLB représentent 32,93 Mo, 238 maillages et 330 890 triangles avant répétition. Les 8 531 poses ont été relues, dont les nénuphars, volves et petits prismes à distance limitée. Les 875 lueurs sont des candidates à l'éclairage local. Les grilles de mesures emploient les maillages `Appuis` et les poses du registre, indépendamment du terrain. Le relief de `lexio.bin` est relu ensuite pour vérifier son dégagement.
+
+Les quatre voies et leurs rampes totalisent 6 789,54 m, les 17 traversées latérales 428,03 m et les dix retours depuis l'eau 279,59 m. Le contrôle porte sur 1 156 tronçons, avec une largeur et une hauteur libres de 2,54 × 2,80 m sur les axes, 1,79 × 2,60 m sur les ponts latéraux et 1,33 × 2,60 m dans les descentes. Les 77 532 sondes des 31 trajets relèvent un écart maximal de 4,65 cm au profil. Les quatre raccords de rive présentent un écart maximal de 6,75 cm et les pentes des voies restent sous 14,3 %. Les arbres et les champignons initialement trop proches de deux haltes et d'un escalier ont été écartés. Le contrôle final examine 5 979 488 triangles, relief et contacts compris.
+
+Les vues de Blender sur processeur ont servi à revoir la galerie, les arbres au-dessus des ponts, le porche, la salle et le regard de retour. Deux balises supplémentaires par escalier rendent le retour visible depuis le lit. La végétation lointaine, les reflets, les éclairages du moteur, le comportement en eau peu profonde, la marche réelle, les performances et la VR restent à vérifier à l'intégration.
+
+### Tripla, de l’église à l’étang
+
+La [fiche du 007](../../etages/007.md), la [divergence D121](../divergences.md#d121) et les [relevés L017 et L030](../cartes/007-v1/donnees/lectures.csv) distinguent deux apports. L’ouverture de *7th Floor, Once More* situe un village hors de la zone protégée. La terrasse surchauffée de son église domine les autres toits et donne sur la boutique et les plaines. Le relevé du récit en anglais emploie *Tribula*. Le japonais du passage reste à contrôler. La carte japonaise de [Progressive 8](https://booklive.jp/product/index/title_id/382778/vol_no/008) place トリプラ et un étang à l’ouest. Nous gardons le nom de plan Tripla. Aucun cadrage d’animation identifié pour ce chantier.
+
+La position des stations 5 à 8, les dimensions et les rues viennent des [implantations](../cartes/007-v1/donnees/implantations.csv) et des [tracés](../cartes/007-v1/donnees/traces.json) du projet. Les formes sont inventées. Des verriers ont leur place autour du portail encastré dans le pavage. La grande lentille de la boutique forme une cible depuis le toit. L’église garde deux roses, un transept libre au droit du repère, une galerie de côté et quatre volées successives contre le mur ouest. La terrasse pâle et les arêtes dorées évoquent la réverbération. Dans l’atelier, on approche les lunettes et les registres de la mezzanine. À l’étang, une allée descend entre les érables jusqu’au bois des pontons. Deux abris et un bras latéral précèdent la rotonde aux huit toiles. Quatre barques sont amarrées. Les cannes, iris, saules et lotus suivent la rive et le plan d’eau. Les instruments, la cloche et les barques sont des décors.
+
+**Atelier** · La nef et la boutique sont à 12,044 m, la mezzanine à 16,876 m, le toit à 30,432 m, la nappe à 0,55 m et le ponton à 1,392 m. Depuis (−2353,327, 32,092, −2680,882), regarder la lentille en (−2304, 19,174, −2596,426). La terrasse se rejoint par le bas en (−2373,621, 12,044, −2679,82). La rive quitte la voie 4 à son point 704 en (−1819,62, 10,778, −2603,2) et finit au centre de l’étang en (−1760, 1,392, −2930). Les accès de la place, les escaliers, le bras latéral et la vue sont conservés dans `lexio_tripla_plan.py` pour la marche, le vol et les futures vérifications en casque.
+
+Le [guide Godot sur les MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) motive la répartition des répétitions par cellules avec les portées locales du projet. `lexio_bourgs.py` reprend les adresses et banques de VilleLexio. Il adapte au plan les gabarits, les bordures, les réserves du mobilier et les deux débouchés des porches. Les marches, les toiles et la roselière reprennent les recettes communes. Fabriquer `TriplaLexio` après le relief et `VilleLexio` avec Blender, un fil CPU, module `lexio_tripla`, destination `lexio`. Rejouer le contrôle avec `python -B outils/plateau/lexio_tripla_controle.py .`.
+
+**Réemploi à Pramio** · `b = Bourg(racine, "pramio", 15., 221.)` retrouve les 130 toits, 11 arbres, deux kiosques et le portail de la V1. La voie 2 et les rues 55 à 66 passent dans le rayon plat. Donner à `bâtir(g,b,graine,réserves,personnaliser)` les réserves de la place et la variante des façades. `revêtir(g,b,teintes)` prend les tons des rayons, de la ceinture, du bord et de son filet. Prévoir les appuis de `MURS`, `RUE` et `VERGER`. Exécuter `lexio_bourgs_controle.examiner(racine/"jeu","lexio",nom,b,relief)` sur les nouveaux exports. Ce relevé de Pramio vérifie la lecture du plan et sa cote centrale. La construction reste distincte.
+
+
+**Contrôles locaux** · Source Blender 4.5.17 relue, 18 GLB du lot et quatre banques de VilleLexio contrôlés. Les 88 toits emploient 11 variantes et 28 porches traversables. Les 12 axes de rue totalisent 2 936,05 m et 15 942 sondes du sol. Le balayage vérifie 5 904 appuis sous les porches et quatre halles, cinq accès depuis la place, puis 5 436 appuis à l’église et 1 407 à la boutique. La descente et la jetée mesurent 328,18 m depuis l’amorce de maçonnerie, avec 8 313 appuis. Le détour de 69,24 m en ajoute 1 761.
+
+Les aperçus Cycles à hauteur d’œil et les essais sur les triangles ont fait corriger une ouverture haute, dégager la vue devant la boutique et ouvrir le transept au point d’arrivée. La terrasse surplombe les autres bâtiments de plus de 1,23 m. La ligne de visée atteint le verre sur 98,17 m. Le contrechamp à travers les deux disques suspendus s’ouvre sur 94,36 m depuis (−2307,856, 18,536, −2595,975) en direction de (−2359,327, 29, −2687). Les aperçus de travail utilisent une nappe et des éclairages simplifiés. La visibilité des plaines, les portées des détails, les matériaux et l’éclairage en jeu, la marche, le vol et la VR restent à vérifier à l’intégration.
+
+### Les aiguilles et la tour de l'ouest du 007
+
+Dans la [fiche d'étage](../../etages/007.md) et les [lectures du plan](../cartes/007-v1/donnees/lectures.csv), L029 et L033 donnent, d'après les planches japonaises de *Progressive*, la grand-route de l'ouest, la formation ramifiée du dragon, les pitons de la vallée et le cylindre. Le relevé du texte japonais de *Progressive* 9 § 2, L011, décrit l'air froid et sec, l'obscurité en hauteur, une cinquantaine de mètres jusqu'au coude puis une porte de pierre camouflée. Le texte en chinois traditionnel indexé par L019 renseigne le débouché dans la tour du quatrième. Le [constat D262](../divergences.md#d262) maintient ce passage à part. Le rang intérieur de départ reste inconnu. Les renvois dans les fiches et le [schéma du passage](../cartes/index.html#007/plan:froid) ont été relus. Cette fabrication n'a pas rouvert les éditions originales. Aucune image de l'animé n'est identifiée dans ces fiches pour ces cadrages.
+
+Sur le [plan des abords](../cartes/007-v1/donnees/traces.json), les repères 28 à 30 en base zéro se succèdent le long des voies 16 et 3. La chaîne de calcaire blanchi forme une grande arête au-dessus de la voie 16. Les côtes se ramifient à l'écart de la chaussée. Le long de la 3, trois sentes s'écartent des schistes jusqu'à des carillons de cuivre. Le chas de l'aiguille prend la forme d'une arche double sur le chemin. Les vitraux de la tour, ses éperons métalliques, les vantaux ouverts du porche et la lentille suspendue du vestibule sont des compositions d'atelier.
+
+Le fût de 104 m de diamètre suit l'[emprise du dessin](../cartes/007-v1/donnees/implantations.csv) et monte de Y 11 à Y 111 au-dessus de (−4 440, 120). L002 et C161 étayent la séparation de 100 m. En l'absence de série d'intérieurs métriques au 007, le projet retient vingt niveaux de cinq mètres et change la forme de chaque circulation et le mobilier des salles. Des vitrines à hauteur d'œil reprennent le motif de la voûte, de la boussole d'entrée aux lentilles de l'observatoire. Les dessins restent des inventions du jeu. L'escalier terminal aboutit à l'aplomb (−4 440, 111, 120), tourné sur le [plan du 008](../cartes/008-v1/donnees/reperes.csv) vers le seuil (−2 568, 3 624) proche de Friben. Le repère d'altitude repart de la dalle de destination.
+
+Le palier 18 du 007 reçoit la salle froide par choix de conception. Le schéma du [lecteur](../cartes/lecteur/plans.js) donne l'ordre et les proportions de lecture. La ligne courbe est ajustée pour obtenir 50 m depuis la sortie de la salle protégée jusqu'au coude, à 6 mm près après échantillonnage. La porte en retrait laisse entrevoir les anneaux. Le disque froid, la porte et l'escalier ordinaire ont des positions différentes.
+
+#### Raccords du moteur
+
+Le point proposé pour le parvis 831 est à (−4 387 / 11 / 109,2) face à la tour. Son seuil est à (−4 389,43 / 11 / 109,69). Le premier point intérieur est (+50,57 / 0 / −10,31), le regard entrant (−0,9806262 / +0,1958885) en X et Z. Le champ `centre` de chaque niveau s'ajoute à la position locale (`axe[i][0]`, `cotes[i]`, `axe[i][1]`). `jeu/monde/aiguilles.json` suit le format `aincrad.aiguilles/1` et les conventions de `dunes.json`. Les fichiers `aiguilles01.glb` à `aiguilles20.glb` se chargent séparément avec `aiguilles_parures.glb`. Les surfaces qui portent le pied sont `Appuis` et `Relief`.
+
+Au niveau 18, ajouter (−4 440 / 96 / 120) aux coordonnées locales. Le disque est centré en (20,06119 / 0 / −9,71904), rayon de contact proposé 1,25 m. Le retour peut se poser en (17,60 / 0 / −9,71904) face à l'ouest. L'activation de ce dispositif reste à vérifier avec le niveau 18 du 004. Les données de la salle ne déclenchent aucun transport à elles seules.
+
+#### Fabrication et contrôles
+
+Le [guide du modificateur Screw](https://docs.blender.org/manual/en/5.4/modeling/modifiers/generate/screw.html) donne la relation entre angle, pas, profil et hauteur de l'hélice. Les colimaçons ont ici 32 intervalles cotés par tour. La fabrication sépare la surface inclinée et les nez de marche. Les logiciels de l'atelier restent Blender 4.5.17 LTS sur un cœur pour ces essais, Python, NumPy et Shapely dans l'environnement du projet.
+
+Les trois modules `tours_plan`, `tours_blender` et `tours_controle` servent maintenant au 006 et au 007. Le premier traduit les coordonnées, perce les trémies et cherche des emplacements libres de circulation pour le mobilier. Le deuxième partage la coque, les arches, les mains courantes, les deux bandes de contact d'une volée, son sas et l'export. Le dernier replace chaque motif à partir du registre et éprouve les axes et leurs branches par échantillonnage sur les vrais triangles. Le désert conserve la coupe des dunes, ses rattrapages de volée, ses textures et la salle de l'étoile. Une prochaine tour à volée circulaire peut fournir ses propres plans, sa palette, son décor et son contrôle d'approche.
+
+Depuis la racine équipée, dans une copie de fabrication contenant le disque et les modules communs, créer les deux scènes et relire le résultat.
+
+```powershell
+$plan = Join-Path "D:\Codex\tmp" "aiguilles-plan.json"
+python -B outils/plateau/aiguilles_plan.py $plan
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/aiguilles_blender.py -- . $plan
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import lexio_tour; lexio_tour.construire(pathlib.Path.cwd())" -- .
+python -B outils/plateau/aiguilles_controle.py
+```
+
+La sortie du 006 a été reconstruite dans un autre dossier à partir de ses données métriques. Les onze GLB et le registre ont chacun la même empreinte SHA-256 que leurs prédécesseurs. Cette comparaison porte sur les ressources chargées en jeu. La source Blender éditable ne fait pas partie de cette comparaison binaire. Les dix niveaux du 006 passent les 13 170 sondes et l'approche conserve ses 238 contacts.
+
+```powershell
+$temoin = Join-Path "D:\Codex\tmp" "dunes-temoin"
+$plan = Join-Path "D:\Codex\tmp" "dunes-plan.json"
+python -B outils/plateau/dunes_plan.py $plan
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/dunes_blender.py -- $temoin $plan
+$fichiers = @("jeu/monde/dunes.json") + @(Get-ChildItem jeu/art/dunes -Filter "*.glb" | ForEach-Object { "jeu/art/dunes/" + $_.Name })
+if ($fichiers.Count -ne 12) { throw "Ressources du désert incomplètes" }
+foreach ($f in $fichiers) {
+    if ((Get-FileHash $f).Hash -ne (Get-FileHash (Join-Path $temoin $f)).Hash) { throw "Différence de sortie $f" }
+}
+python -B outils/plateau/dunes_controle.py --terrain jeu
+```
+
+Au 007, les deux sources et les surfaces passent les contrôles de l'atelier. Le fût et ses abords occupent 11 GLB de 9,55 Mo, avec 2 663 poses. Les intérieurs et leur banque représentent 21 GLB de 38,85 Mo. Le contrôle réassemble chacun des vingt niveaux et ses motifs. Il relève 39 513 appuis sur les 2 425,40 m de lignes principales en 3D et les 2 360,89 m des 60 branches, y compris les 640 marches. Les 13 689 lectures dans le terrain des abords couvrent 2 190,67 m sur la voie 3, la portion des ossements de la 16 et les trois sentes. Les largeurs contrôlées sont respectivement 6 m, 4 m et 2,10 m. Le gabarit d'approche traverse le porche jusqu'au centre. Le contrôle des obstacles lit 1 387 414 triangles d'abords. La pente maximale y atteint 11,4 %.
+
+En fabrication, les vues depuis (−2 889 / 16,70 / 101,45), (−3 834 / 21,58 / 129,36) et (−4 285,21 / 13,80 / 89,42) regardent vers l'ouest. Dans la salle froide, partir en local de (−28 / 1,67 / −9), regarder vers le nord, puis regarder vers l'est depuis (2 / 1,67 / −9,44) et (12,26 / 1,67 / −9,44). Le dernier niveau s'observe depuis (−9 / 1,67 / 17) vers (0 / 2,44 / 17). Les essais sur processeur ont servi à revoir les détails de près et les roches des bas-côtés. Les contrôles dans le moteur, les raccords actifs, les performances et la VR restent à vérifier.
