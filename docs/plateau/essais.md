@@ -379,6 +379,33 @@ python -B outils/tests/test_assise_sol.py
 python -B outils/tests/test_controle_annexe.py
 ```
 
+### 005 · Les deux marches sous l’eau, les bains et la place
+
+Les [masques de détail de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) ont servi à distinguer le parement de sa couverture végétale. Sur la place moussue, les lacunes du tapis de lichen suivent les lits de pierre et les parapets par morceaux. Le feu et la couleur locale du soir sont indépendants des réglages de la carte. Pour les deux salles d’eau, la [lecture de l’écran en 3D](https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html) montre pourquoi une surface transparente ne peut pas compter sur la présence d’une autre dans la couleur opaque. Les anneaux de bronze et les pierres affleurent réellement. Les filets des robinets et de la vasque partagent le même [profil de chute](../../outils/plateau/karluin_chute.py). La seconde ordonnée de texture du lot d’eau distingue ciel ouvert, réserve sous roche et filets. Les [sorties de matière](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) séparent le poli et le grain du granite de l’opacité de la vapeur. Les deux becs rejoignent la cote de l’eau. Le contrôle de Shiyaya inspecte les trois surfaces transparentes du bain sans les compter comme des obstacles.
+
+```powershell
+python -B outils/plateau/karluin_lieux.py
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . parvis citerne bains
+python -B outils/plateau/karluin_emprises.py
+python -B outils/plateau/karluin_emprises.py --verifier
+python -B outils/plateau/controle_quartiers_005.py
+python -B outils/plateau/karluin_parvis_plan.py
+python -B outils/plateau/karluin_citerne_plan.py
+python -B outils/plateau/karluin_bains_plan.py
+```
+
+Après import, compléter `--karluin` dans le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) avec chacun des arguments suivants.
+
+- `--vues=605,614,626,674,675,676 --carte --revers`
+- `--trajets --rues --voies=ruines_nord,ruines_ouest,travee,foyer,margelle,angle_froid,rue_01,rue_04,rue_05,rue_07`
+- `--trajets --voies=7,acces_citerne,quai_citerne,vasque,citerne_haute`
+- `--trajets --voies=bains,palmes,chaises,pignon`
+- En image, `--album --vues=605,614,676 --revers --carte`, puis `--album --vues=626,674,675 --revers --carte` et `--album --couchant --echantillons --point=feu,378.16,19.74,3552.37,351.76,19.81,3561.43`.
+
+Le 1ᵉʳ janvier, les vérifications ont conduit à écarter le puits du kiosque, à dégager les deux traversées de la place et à déplacer une poterie et des feuillages autour de la citerne. La contre-revue du premier bain montrait des rides sans filet sous les becs. Les filets sont maintenant visibles des deux côtés et la seconde passe a étoffé le contour de la trémie, les canalisations et le seuil du canal. Le paramètre `couches_eau` du matériau partagé reste inactif par défaut. Seul Karluin l’active pour ses toits et ses jets. Le 006 conserve le traitement de ses rives.
+
+Les gabarits de la place, de la réserve et des bains couvrent respectivement 29, 41 et 36 tronçons. 45 sources, 132 banques de modèles, 33 120 poses, 76 départs et 24 coupes dans le registre du 005. Sur PC, les six départs passent 75 contrôles de pose, de vue de retour, de halte et de carte. Vingt trajets à Karluin et dix-huit autour des pièces d’eau, dans les deux sens, donnent 10 666,05 m au cumul des deux séries. Aucun choc, aucune perte d’appui ni reprise. Le plus grand pas vertical mesuré est de 3,82 cm. Contre-revue des captures à hauteur d’œil, dans l’escalier, au bord et dans l’eau. La reprise des becs et celle de la citerne passent 40 contrôles chacune. La place au couchant en passe 37, la vérification des deux extérieurs de jour avec la carte en passe 41. Le dos de la place donne encore sur une rue peu meublée. La sélection explicite des couches a été isolée à la clôture du lot. Vérifier de nouveau les eaux des deux étages dans la recette intégrée. Pas de mesure au casque.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

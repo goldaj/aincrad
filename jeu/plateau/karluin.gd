@@ -18,6 +18,8 @@ var joueur:CharacterBody3D
 var enduit:ShaderMaterial
 var quartz:=ShaderMaterial.new()
 var stratus:=ShaderMaterial.new()
+var vapeur:=ShaderMaterial.new()
+var granit:=ShaderMaterial.new()
 var nuages:MeshInstance3D
 var feuillage:=ShaderMaterial.new()
 var decor:Dictionary
@@ -83,6 +85,8 @@ func profondeur_locale(q:Vector3) -> float:
 		return 1.-smoothstep(25.1,32.4,q.y)
 	if q.x>1232. and q.x<1293. and q.z>3483. and q.z<3561.:
 		return 1.-smoothstep(41.,49.,q.y)
+	if absf(q.x+1630.)<33. and q.z> -3881. and q.z< -3826.:
+		return 1.-smoothstep(22.1,31.2,q.y)
 	if q.y>=17.8: return .0
 	if q.y<9. and maxf(absf(q.x),absf(q.z))<160.:
 		return (1.-smoothstep(2.1,8.8,q.y))*lerpf(.72,1.,smoothstep(16.,28.,q.length()))
@@ -142,6 +146,10 @@ func preparer(d:Dictionary) -> bool:
 	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(RAYON): return false
 	terre.shader=preload("res://plateau/dalles_karluin.gdshader")
 	eau.shader=preload("res://plateau/onde_karluin.gdshader")
+	eau.set_shader_parameter("couches_eau",true)
+	vapeur.shader=preload("res://plateau/vapeur_karluin.gdshader")
+	vapeur.render_priority=3
+	granit.shader=preload("res://plateau/granit_karluin.gdshader")
 	quartz.shader=preload("res://plateau/quartz_karluin.gdshader")
 	stratus.shader=preload("res://plateau/stratus_karluin.gdshader")
 	feuillage.shader=preload("res://plateau/ramure_karluin.gdshader")
@@ -157,7 +165,7 @@ func construire(p:Node) -> void:
 	joueur=p.joueur
 	capture=DisplayServer.get_name()!="headless"
 	enduit=p.monde.enduit.duplicate(false)
-	for mat:ShaderMaterial in [terre,enduit,plafond,eau,quartz,stratus]:
+	for mat:ShaderMaterial in [terre,enduit,plafond,eau,quartz,stratus,vapeur,granit]:
 		mat.set_shader_parameter("bruit",p.monde.ambiance.bruit)
 	if capture:
 		var voile:=QuadMesh.new()
@@ -251,6 +259,7 @@ func regler(p:Node,opt:Dictionary) -> void:
 		mat.set_shader_parameter("qualite",Portees.niveau(opt))
 		mat.set_shader_parameter("plein_detail",Portees.portee_shader(Portees.detail(opt)))
 		mat.set_shader_parameter("limite",portee)
+	vapeur.set_shader_parameter("soir",opt.soir)
 	quartiers.regler(opt)
 	dessous.regler(opt)
 	dessous.portee=minf(portee,116.)
@@ -277,11 +286,15 @@ func _lumiere(q:Vector3) -> void:
 	var mine:=1.-smoothstep(230.,491.,Vector2(q.x,q.z).length())
 	abri=profondeur_locale(q)
 	plan.sous_voute=profondeur_locale(joueur.position)>.24
-	soleil.light_energy=soleil_normal*(1.-abri)
-	climat.ambient_light_energy=lerpf(ambiante,.31,abri)
-	climat.ambient_light_color=reflet.lerp(Color("688aac"),abri)
-	climat.fog_depth_end=lerpf(profondeur,61.,abri)
-	climat.fog_light_color=brume.lerp(Color("d8b381"),mine*.41).lerp(Color("172540"),abri)
+	# Hors de la grande rue, la place reçoit très peu de lumière en fin
+	# de journée (L003). L'ombre s'atténue au-dessus du couronnement.
+	var angle:=maxf(absf(q.x-360.),absf(q.z-3540.))
+	var ombre:float=heure*(1.-smoothstep(19.,39.,angle))*(1.-smoothstep(3.,16.,absf(q.y-20.)))
+	soleil.light_energy=soleil_normal*(1.-abri)*(1.-ombre*.866)
+	climat.ambient_light_energy=lerpf(ambiante*(1.-ombre*.524),.31,abri)
+	climat.ambient_light_color=reflet.lerp(Color("727acd"),ombre).lerp(Color("688aac"),abri)
+	climat.fog_depth_end=lerpf(lerpf(profondeur,minf(profondeur,142.),ombre),61.,abri)
+	climat.fog_light_color=brume.lerp(Color("d8b381"),mine*.41).lerp(Color("292c5b"),ombre).lerp(Color("172540"),abri)
 	climat.fog_depth_curve=lerpf(courbe,.87,abri)
 	if capture and not sources_feu.is_empty():
 		var temps:=Time.get_ticks_msec()*.001
@@ -340,6 +353,8 @@ func _bois(_d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("Canop"): return feuillage
 	if nom.begins_with("Nappe"): return eau
+	if nom.begins_with("Vapeur"): return vapeur
+	if nom.begins_with("Granit"): return granit
 	if nom.begins_with("Mineral"): return quartz
 	return enduit
 
@@ -391,7 +406,7 @@ func _quartiers(oeil:Vector3,pied:Vector3) -> void:
 			elif capture:
 				var visible:=_volume(bati,mesh,_matiere(nom))
 				visible.name=nom
-				if nom.begins_with("Nappe"):
+				if nom.begins_with("Nappe") or nom.begins_with("Vapeur"):
 					visible.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if cle=="telepherique" and capture:
 			parent._charger("suspentes",true)

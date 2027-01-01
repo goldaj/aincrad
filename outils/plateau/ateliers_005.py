@@ -43,6 +43,9 @@ SCENES_005 = {
     "donjon": "LogeDuCouchant005",
     "preau": "JardinDesNeufSons005",
     "barbacane": "LicesDesTroisHerses005",
+    "parvis": "PlaceMoussue005",
+    "citerne": "CiterneDesArcs005",
+    "bains": "BainsDeShiyaya005",
 }
 
 

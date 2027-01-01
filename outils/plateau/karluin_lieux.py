@@ -12,6 +12,9 @@ from karluin_cable import acces
 from karluin_enclos import renseigner
 from karluin_degres import marche as marche_des_toiles
 import karluin_vieux_plan as vieux
+import karluin_citerne_plan as citerne
+import karluin_bains_plan as bains
+import karluin_parvis_plan as parvis
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
 POSES = {
@@ -19,7 +22,7 @@ POSES = {
     "karluin": (640.,19.,3750.,640.,3730.,.231),
     "auvents": (752.,19.,3739.,781.,3740.,.098),
     "blink": (321.69,38.89,3800.,300.,3800.,-.083),
-    "parvis": (380.,19.,3552.,356.,3539.,.044),
+    "parvis": (378.16,19.,3552.37,351.76,3561.43,-.039),
     "catacombes": (560.,19.,3444.,560.,3423.,.223),
     "chapelle": (285.,5.,3165.,285.,3154.,.058),
     "vieux": (1260.,49.,3573.,1267.,3476.,.208),
@@ -28,7 +31,7 @@ POSES = {
     "mine": (0.,9.,33.2,0.,0.,.244),
     "cafe": (150.86,21.6,-97.16,145.952,-89.1,.138),
     "shiyaya": (-700.,26.,-2616.,-700.,-2650.,.066),
-    "bains": (-757.,26.,-2691.,-768.,-2691.,.04),
+    "bains": bains.VUE_EST,
     "mort": (1960.,33.,-1630.,2110.,-1740.,.031),
     "mur": (3585.5,17.,-3207.5,3585.21,-3215.55,.238),
     "dedale": (2803.79,17.27494,-3144.98,2848.5,-3186.5,.201),
@@ -40,7 +43,7 @@ POSES = {
     "forum": (-2680.,39.,1430.,-2680.,1405.,.077),
     "verriere": (3460.,32.,861.,3460.,820.,.147),
     "fouilles": (2040.,29.,2499.,2040.,2480.,.044),
-    "citerne": (-1630.,31.,-3845.,-1630.,-3860.,-.113),
+    "citerne": (-1626.36,31.,-3845.62,-1630.,-3871.48,.278),
     "four": (-3933.,43.,120.,-3950.,120.,.083),
 }
 AUTRES = [
@@ -125,6 +128,8 @@ AUTRES = [
     ("oranges","La terrasse aux oranges",(675.751,48.754,3748.166,671.041,3753.62,-.109),
      "Les corbeilles de fruits jouxtent le banc de guet. Par temps clair, la vue porte jusqu’aux grandes colonnes de l’auberge."),
     *vieux.VUES,
+    *citerne.VUES,
+    *bains.VUES,
 ]
 
 
@@ -138,6 +143,8 @@ def parcours(d):
                  "6":11., "7":30., "8":30., "9":50., "10":60.}
     d["detours"]={}
     def ajouter(nom,y,points):
+        if nom in d["detours"] or nom in d["sondes"]:
+            raise ValueError(f"Nom de trajet réutilisé · {nom}")
         d["detours"][nom]=points
         d["sondes"][nom]=y
     ajouter("descente",59.5,d["voies"][0][:107])
@@ -160,6 +167,9 @@ def parcours(d):
     ajouter("gardiennes",20.,[(560,3444),(560,3430),(560,3400),(560,3398)])
     bifurcations(d,ajouter)
     vieux.decrire(ajouter)
+    citerne.decrire(ajouter)
+    bains.decrire(ajouter)
+    parvis.decrire(ajouter)
     marche_des_toiles(d,ajouter)
     fosse(d,ajouter)
     acces(d,ajouter)
@@ -216,7 +226,7 @@ def completer(d):
         if cle in d["caveaux"]: p=cadrage(d["caveaux"][cle],p)
         d["stations"].append([nom,p[0],p[2],notice,cle,"Extrapolation"])
         d["poses"].append(p)
-    souterrains={"clefs","cloche","chapelle","vestibule","jour","devers","boyau","treuil","roulage",
+    souterrains={"arc_souterrain","vasque","clefs","cloche","chapelle","vestibule","jour","devers","boyau","treuil","roulage",
                  "filons","geants","lac","verrier",*d["caveaux"]}
     d["sous_roche"]=[601+i for i,s in enumerate(d["stations"]) if s[4] in souterrains]
     parcours(d)
