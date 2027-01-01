@@ -65,6 +65,26 @@ class T(unittest.TestCase):
    with self.assertRaisesRegex(ValueError,'plan ID/format'):verify(a,r,{h:self.p})
   a,r,h=self.logette('r0000',200000);files=a['records']['r0000'];n=next(k for k in files if k.endswith('.glb'));files[n.replace('r0000','l0000')]=files.pop(n)
   with self.assertRaisesRegex(ValueError,'outside exact address'):verify(a,r,{h:self.p})
+ def test_shared_source_bound(self):
+  for count in (32,33,128,129):
+   a=copy.deepcopy(self.x);a['shared_sources'].update({f'outils/plateau/batch_shared/fixture-owner/module_{i}.py':f'{i+1:064x}'for i in range(count-1)})
+   self.assertEqual(len(a['shared_sources']),count)
+   if count==129:
+    with self.assertRaisesRegex(ValueError,'explicit pinned shared source paths'):verify(a,self.r,{self.h:self.p})
+   else:self.assertEqual(verify(a,self.r,{self.h:self.p})['selected_artifacts'],5)
+ def test_shared_source_strict_at_33(self):
+  a=copy.deepcopy(self.x);a['shared_sources'].update({f'outils/plateau/batch_shared/fixture-owner/module_{i}.py':f'{i+1:064x}'for i in range(32)})
+  for n,h in (('outils/plateau/../unsafe.py','a'*64),('outils/plateau/unsafe.txt','a'*64),('outils/plateau/safe.py','z'*64),('outside.py','a'*64)):
+   b=copy.deepcopy(a);b['shared_sources'][n]=h
+   with self.assertRaisesRegex(ValueError,'explicit pinned shared source paths'):verify(b,self.r,{self.h:self.p})
+  a['shared_sources'].pop('outils/plateau/interieurs_001_batch_tronc.py')
+  with self.assertRaisesRegex(ValueError,'common trunk required'):verify(a,self.r,{self.h:self.p})
+ def test_json_byte_bound_unchanged(self):
+  self.assertEqual(MAX_JSON,16*1024*1024);f=self.p.parent/'byte-budget.json'
+  with f.open('wb')as w:w.truncate(MAX_JSON)
+  self.assertEqual(len(read(f,MAX_JSON)),MAX_JSON)
+  with f.open('ab')as w:w.write(b'x')
+  with self.assertRaisesRegex(ValueError,'input size limit'):read(f,MAX_JSON)
  def test_json(self):
   for b in (b'{"x":1e309}',b'{"x":1,"x":2}',b'{"x":NaN}'):
    with self.assertRaises(ValueError):parse(b)

@@ -4,7 +4,7 @@ from pathlib import Path,PurePosixPath
 S='aincrad.authored-stock/2';R='aincrad.authored-stock-archive-check/2'
 HEX64=re.compile('[0-9a-f]{64}');HEX40=re.compile('[0-9a-f]{40}');KEY=re.compile('(?:e[0-9]{5}|[rl][0-9]{4})')
 OWNER=re.compile('[a-z0-9][a-z0-9_-]{1,63}');ICONIC={'e03937','e04059','e04267','e04633','e04679','e04478','e04761','e04864'}
-MAX_JSON=16*1024*1024;MAX_ARCHIVE=512*1024*1024;MAX_MEMBER=512*1024*1024;MAX_UNPACK=2*1024**3;BLOCK=1024**2
+MAX_SHARED_SOURCES=128;MAX_JSON=16*1024*1024;MAX_ARCHIVE=512*1024*1024;MAX_MEMBER=512*1024*1024;MAX_UNPACK=2*1024**3;BLOCK=1024**2
 def need(c,m):
  if not c:raise ValueError(m)
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -42,7 +42,7 @@ def contract(x,registry):
  need(type(x)is dict and set(x)=={'schema','owner','reservation_pin','reservation_sha256','toolkit_pin','shared_sources','archives','records'}and x['schema']==S,'invalid exact stock contract')
  owner=x['owner'];need(type(owner)is str and OWNER.fullmatch(owner)and owner not in ('unassigned','coordinateur'),'explicit owner')
  need(hexmatch(x['reservation_pin'],HEX40)and hexmatch(x['reservation_sha256'])and hexmatch(x['toolkit_pin'],HEX40),'exact pinned inputs')
- shared=x['shared_sources'];need(type(shared)is dict and 1<=len(shared)<=32 and all(safe(n)and n.startswith('outils/plateau/')and n.endswith('.py')and hexmatch(h)for n,h in shared.items()),'explicit pinned shared source paths')
+ shared=x['shared_sources'];need(type(shared)is dict and 1<=len(shared)<=MAX_SHARED_SOURCES and all(safe(n)and n.startswith('outils/plateau/')and n.endswith('.py')and hexmatch(h)for n,h in shared.items()),'explicit pinned shared source paths')
  need('outils/plateau/interieurs_001_batch_tronc.py'in shared,'common trunk required')
  ars=x['archives'];need(type(ars)is dict and 1<=len(ars)<=30,'bounded archives')
  for h,a in ars.items():

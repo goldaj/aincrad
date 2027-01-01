@@ -4,7 +4,7 @@ A compact stock manifest is not a candidate or a QA validation. The owner is sti
 
 Input aincrad.authored-stock/2, exact fields:
 - owner; reservation_pin (Git commit SHA40); reservation_sha256 (raw exported reservation Git blob SHA256); toolkit_pin (generation dependency SHA40);
-- shared_sources: map of repository source path to canonical LF SHA256, including common trunk; declare all actual versions;
+- shared_sources (1–128 explicitly pinned Python source paths): map of repository source path to canonical LF SHA256, including common trunk; declare all actual versions;
 - archives: map of archive SHA256 to {bytes, members:{zip member path:{sha256,bytes}}}. Include all regular files, also transfer manifest and receipt. Explicit directory entries carry no payload. Archive SHA binds compressed bytes; member SHA independently binds decompressed bytes. No external URL, internal Library ID, username or local path in public contract. Retain the private locator map only in authorized operational storage.
 - records: map of 1-30 actual ordinary E keys (positive, non-iconic) or R0000 through R1809 ordinary Rue keys or L0000 through L1687 Logette keys to exactly five files (GLB, plan, source recipe, fiche, editable Blend), each mapping repo-relative path to {archive_sha256,member,sha256,bytes}. Archive member must match exact repo-relative suffix. No implied QA count.
 
