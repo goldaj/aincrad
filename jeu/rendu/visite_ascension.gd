@@ -672,7 +672,9 @@ func _niveaux(debut:int,sombre:bool,granit:=false,secteur:Script=null) -> void:
 				var j:int=i if sens>0 else d.axe.size()-1-i
 				var t:Array=d.axe[j]
 				var q:=ancien.position+Vector3(t[0],d.cotes[j],t[1])
-				if not await _suivre(q):
+				# Dans les hélices, viser le point à un centimètre pour ne
+				# pas raccourcir la courbe au passage des nez de marche.
+				if not await _suivre(q,.011 if d.has("spirale") and d.has("centre_plateau") else .052):
 					_ok(false,"arret_%d"%j)
 					return
 				ecart=maxf(ecart,absf(joueur.position.y-q.y))

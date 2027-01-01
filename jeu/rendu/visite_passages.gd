@@ -24,7 +24,7 @@ func _regard(dir:Vector3,angle:float) -> void:
 func _attendre(n:int) -> void:
 	for i in n: await arbre.physics_frame
 
-func _suivre(q:Vector3) -> bool:
+func _suivre(q:Vector3,proximite:=.052) -> bool:
 	var minimum:=INF
 	var fige:=0
 	var y:=joueur.position.y
@@ -34,7 +34,7 @@ func _suivre(q:Vector3) -> bool:
 	for i in maxi(2700,ceili(20.*distance)):
 		var dir:Vector3=(q-joueur.position)*Vector3(1.,0.,1.)
 		var d:=dir.length()
-		if d<.052: break
+		if d<proximite: break
 		if d+.018<minimum:
 			minimum=d
 			fige=0

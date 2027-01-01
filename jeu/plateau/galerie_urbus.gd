@@ -1,11 +1,12 @@
 extends RefCounted
 ## Niveau de passage en coordonnées du 002. Un seul sol actif par traversée.
-const MAISON=311
-const RUE=312
-const CACHE=313
-const ECHELLE=314
-const TRAPPE=315
-const CRETE=316
+## Les gestes de la maison utilisent la plage libre après les accès du 001.
+const MAISON=3101
+const RUE=3102
+const CACHE=3103
+const ECHELLE=3104
+const TRAPPE=3105
+const CRETE=3106
 const PORTE:=Vector3(-44.,3.,-92.)
 const PALIER:=Vector3(-50.,-1.,-139.)
 const HAUT:=Vector3(-50.,40.,-139.)

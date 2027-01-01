@@ -188,10 +188,13 @@ class Salle(Galerie):
             # Les faces d'appui se rejoignent sur chaque point du tracé.
             # Deux bandes font porter l'axe sur une arête, même en diagonale.
             ex0,ex1=bord(i,y),bord(i+1,t)
-            # Petit chanfrein intérieur au croisement sous les marches.
-            coupe=self.n in (1,4,6,7)
-            e0=(.068 if coupe and i<3 else 0.)
-            e1=(.068 if coupe and i<2 else 0.)
+            # Au débouché radial, le flanc intérieur rejoint le sol sur
+            # toute la première marche. La pente se résorbe en huit pas.
+            def aile(j, hauteur):
+                if self.n not in (1,4,6,7) or j>=9:
+                    return 0.
+                return min(hauteur, chemin[1][1]*(9-j)/8)
+            e0,e1=aile(i,y),aile(i+1,t)
             for x,z,d0,d1 in ((a,r,y,t),(r,b,ex0,ex1)):
                 A,B=q0+u*x-Y*(e0 if x==a else 0.),q1+v*x-Y*(e1 if x==a else 0.)
                 C,D=centre+v*z+Y*d1,centre+u*z+Y*d0

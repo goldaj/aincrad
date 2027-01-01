@@ -32,7 +32,7 @@ const TOUR_DUNES=312
 # Le nombre de niveaux ne modifie jamais le rang du plateau.
 const TOURS={
 	Rovia.PARVIS:{"plateau":4,"serie":"granit","nombre":20,"titre":"Tour du sud","fin":FORTERESSE},
-	Stachion.PARVIS:{"plateau":6,"serie":"dunes","nombre":10,"titre":"Tour du désert","fin":-1}
+	Stachion.PARVIS:{"plateau":6,"serie":"dunes","local":true,"nombre":10,"titre":"Tour du désert","fin":-1}
 }
 const PORTES={TOUR_GRANIT:Rovia.PARVIS,TOUR_DUNES:Stachion.PARVIS,TOUR_SOMBRE:Zumfut.PARVIS,PARVIS:Urbus.PARVIS}
 const SEUIL_002:=Vector3(2245.,0.,8120.)
@@ -275,7 +275,7 @@ func _indication(id:int) -> String:
 	if interieurs.numeros.has(id):
 		var texte:=interieurs.indication(self,id)
 		return bouton+"    "+texte if not texte.is_empty() else ""
-	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
+	if vallee and Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
 	if id==Cristal.SORTIE and talpha:
 		return bouton+"    Revenir dans la chambre du cristal    ·    Plateau 005" if joueur.camera.global_basis.z.dot(Stachion.SORTIE)>.09 else ""
 	if id in [Cristal.BAS,Cristal.RONDE,Cristal.SORTIE]: return Cristal.indication(self,id,bouton)
@@ -338,13 +338,12 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
-		if bascule==Cristal.SORTIE and _indication(bascule).is_empty(): bascule=-1
 		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE,Cristal.BAS,Cristal.RONDE,Cristal.SORTIE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
-		if bascule==Galerie.CACHE:
+		if vallee and bascule==Galerie.CACHE:
 			galerie.ouvrir()
 			bascule=-1
-		elif bascule==Galerie.ECHELLE:
+		elif vallee and bascule==Galerie.ECHELLE:
 			galerie.grimper(self,1)
 			bascule=-1
 		if bascule>=0: joueur.velocity=Vector3.ZERO
@@ -1044,6 +1043,13 @@ func entrer(id:int,n:=1,retour:=false) -> void:
 	site=nom
 	niveau=n if nom=="Tour" else 0
 	plan=d
+	# Les contacts sur une hélice étroite deviennent instables à plusieurs
+	# kilomètres de l'origine. Seul l'intérieur actif se place en repère
+	# local. L'adresse du plateau est conservée et les altitudes restent liées.
+	if specifique and TOURS[id].get("local",false):
+		plan=d.duplicate(false)
+		plan.centre_plateau=d.centre
+		plan.centre=[0.,d.centre[1],0.]
 	salle=Node3D.new()
 	salle.name=site
 	salle.position=Vector3(plan.centre[0],plan.centre[1],plan.centre[2])

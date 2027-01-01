@@ -151,7 +151,7 @@ func _aller_retour_006() -> bool:
 	c._touche(KEY_E)
 	v._ok(p.bascule<0 and p.tour_005() and p._indication(Tour.SORTIE).is_empty(),"dos_006")
 	v._regard(Vector3.RIGHT,.0)
-	v._ok(not p._indication(Tour.SORTIE).is_empty(),"face_006")
+	v._ok(p._indication(Tour.SORTIE).contains("006"),"face_006")
 	c._touche(KEY_E)
 	await v._attendre_seuil()
 	var arrivee:bool=p.talpha!=null and p.plateau()==6
@@ -170,7 +170,7 @@ func _aller_retour_006() -> bool:
 	c._pad(JOY_BUTTON_B)
 	v._ok(p.trouver()==Tour.SORTIE and p.bascule<0 and p._indication(Tour.SORTIE).is_empty(),"dos_005")
 	v._regard(-p.Stachion.SORTIE,.0)
-	v._ok(not p._indication(Tour.SORTIE).is_empty(),"face_005")
+	v._ok(p._indication(Tour.SORTIE).contains("005"),"face_005")
 	c._pad(JOY_BUTTON_B)
 	await v._attendre_seuil()
 	var retour:bool=p.tour_005() and not p.talpha
