@@ -11,7 +11,12 @@ var canaux:Rovia
 const Karluin=preload("res://plateau/karluin.gd")
 var ruines:Karluin
 const Stachion=preload("res://plateau/stachion.gd")
-var talpha:Stachion
+const Lexio=preload("res://plateau/lexio.gd")
+const Atlas=preload("res://plateau/atlas.gd")
+const Paysage=preload("res://plateau/paysage.gd")
+var paysage:Paysage
+var talpha:Stachion:
+	get: return paysage as Stachion
 const SolUrbus=preload("res://plateau/sol_urbus.gd")
 var sol_urbus:SolUrbus
 const Galerie=preload("res://plateau/galerie_urbus.gd")
@@ -28,13 +33,16 @@ const TOUR_GRANIT=307
 const FORTERESSE=308
 const Cristal=preload("res://plateau/cristal_005.gd")
 const TOUR_DUNES=312
+const PORTE_VENT=313
+const TOUR_AIGUILLES=314
 # Les tours à parures propres partagent le lecteur, les paliers, la carte et la halte.
 # Le nombre de niveaux ne modifie jamais le rang du plateau.
 const TOURS={
 	Rovia.PARVIS:{"plateau":4,"serie":"granit","nombre":20,"titre":"Tour du sud","fin":FORTERESSE},
-	Stachion.PARVIS:{"plateau":6,"serie":"dunes","local":true,"nombre":10,"titre":"Tour du désert","fin":-1}
+	Stachion.PARVIS:{"plateau":6,"serie":"dunes","local":true,"nombre":10,"titre":"Tour du désert","fin":PORTE_VENT},
+	Lexio.PARVIS:{"plateau":7,"serie":"aiguilles","local":true,"nombre":20,"titre":"Tour des aiguilles","fin":-1}
 }
-const PORTES={TOUR_GRANIT:Rovia.PARVIS,TOUR_DUNES:Stachion.PARVIS,TOUR_SOMBRE:Zumfut.PARVIS,PARVIS:Urbus.PARVIS}
+const PORTES={TOUR_AIGUILLES:Lexio.PARVIS,TOUR_GRANIT:Rovia.PARVIS,TOUR_DUNES:Stachion.PARVIS,TOUR_SOMBRE:Zumfut.PARVIS,PARVIS:Urbus.PARVIS}
 const SEUIL_002:=Vector3(2245.,0.,8120.)
 const AXE_002:=Vector3(.6,0.,.8)
 const CENTRE_002:=Vector3(2320.,0.,8220.)
@@ -54,7 +62,10 @@ func entrer_cristal(acces:int) -> void:
 func _haut() -> Vector3:
 	if tour_005(): return Cristal.palier(plan,Cristal.SORTIE)
 	var a:Array=plan.axe[-1]
-	return Vector3(a[0],plan.cotes[-1],a[1])
+	# Dans le premier plan historique du 001, le dernier point de l’axe
+	# est ajouté après les cotes. La volée porte l’altitude du palier.
+	var y:float=plan.volees[-1][4] if entree==42 and niveau==1 else plan.cotes[-1]
+	return Vector3(a[0],y,a[1])
 
 func _bas() -> Vector3:
 	if tour_005(): return Cristal.palier(plan,Cristal.BAS)
@@ -78,7 +89,7 @@ func nombre_niveaux() -> int:
 
 func plateau() -> int:
 	if tour_propre(): return TOURS[entree].plateau
-	if talpha: return 6
+	if paysage: return Atlas.SITES[site].RANG
 	if ruines or tour_005(): return 5
 	if canaux: return 4
 	if foret or tour_003(): return 3
@@ -116,7 +127,10 @@ func changer_niveau(sens:int) -> void:
 	if porte>=0 and n==0:
 		_vers_parvis(porte,true)
 		return
-	if porte==Stachion.PARVIS and n>nombre_niveaux(): return
+	if porte==Stachion.PARVIS and n>nombre_niveaux():
+		vers_atlas(Lexio.SEUIL)
+		return
+	if porte==Lexio.PARVIS and n>nombre_niveaux(): return
 	if porte==Rovia.PARVIS and n>nombre_niveaux():
 		vers_karluin(Karluin.SEUIL)
 		return
@@ -140,7 +154,7 @@ func changer_niveau(sens:int) -> void:
 	entrer(porte if porte>=0 else (Zumfut.PARVIS if sombre else (Urbus.PARVIS if autre else 42)),n,sens<0)
 
 func _vers_parvis(id:int,retour:=false) -> void:
-	if id==Stachion.PARVIS: vers_stachion(id,retour)
+	if Atlas.destination(id)!="": vers_atlas(id,retour)
 	elif id==Rovia.PARVIS: vers_rovia(id,retour)
 
 func _quitter_palier(n:int,retour:bool) -> void:
@@ -164,6 +178,7 @@ func _quitter_palier(n:int,retour:bool) -> void:
 		if n==nombre_niveaux(): aide="Descends le colimaçon    ·    M   Plan" if tour_004() else "Prends le colimaçon à droite    ·    M   Plan"
 		elif n>1: aide="Vers le niveau %d    ·    Tab   Mini-carte"%(n-1)
 		elif entree==Stachion.PARVIS: aide="Retour au désert    ·    M   Plan"
+		elif entree==Lexio.PARVIS: aide="Retour aux aiguilles    ·    M   Plan"
 		else: aide="Retour au quai du canyon    ·    M   Plan" if tour_004() else "Retour à la porte sud    ·    M   Plan"
 	jeu.interface.hud.avis(aide,3.7)
 const SEUILS := {
@@ -208,7 +223,7 @@ func actif() -> bool:
 func titre() -> String:
 	if interieurs.numeros.has(entree): return plan.nom
 	if galerie.active(): return "Urbus   ·   Maison du nord et galerie"
-	if talpha or tour_005() or ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_propre(): return plan.nom
+	if paysage or tour_005() or ruines or canaux or foret or vallee or niveau>1 or tour_002() or tour_003() or tour_propre(): return plan.nom
 	return SEUILS[entree][2] if actif() else ""
 
 func position_seuil(id:int, interieur:bool) -> Vector3:
@@ -224,10 +239,13 @@ func position_seuil(id:int, interieur:bool) -> Vector3:
 
 func trouver() -> int:
 	if joueur.libre or joueur.mode_vr: return -1
-	if talpha:
-		var action:=talpha.proche(joueur.position)
-		if action==Stachion.PARVIS: return TOUR_DUNES
-		return Cristal.SORTIE if action==Stachion.SEUIL else -1
+	if paysage:
+		var action:=paysage.proche(joueur.position)
+		if action<0: return -1
+		if action==Stachion.SEUIL: return Cristal.SORTIE
+		if action==Lexio.SEUIL: return PORTE_VENT
+		if PORTES.values().has(action): return PORTES.find_key(action)
+		return -1
 	if ruines:
 		var action:=ruines.proche(joueur.position)
 		if action==Karluin.PARVIS: return Cristal.BAS
@@ -284,6 +302,16 @@ func _indication(id:int) -> String:
 		return bouton+"    Franchir la porte de la forteresse    ·    Plateau 005"
 	if id==BARQUE:
 		return bouton+"    Franchir la porte à la barque    ·    Plateau 004" if joueur.camera.global_basis.z.z>.05 else ""
+	if id==PORTE_VENT:
+		if paysage is Lexio:
+			return bouton+"    Revenir dans la tour du désert    ·    Plateau 006" if joueur.camera.global_basis.z.dot(Lexio.SORTIE)>.09 else ""
+		if entree!=Stachion.PARVIS or niveau!=nombre_niveaux(): return ""
+		var avant:Array=plan.axe[-2]
+		var dernier:Vector3=_haut()
+		var sens:=Vector3(dernier.x-avant[0],0.,dernier.z-avant[1]).normalized()
+		return bouton+"    Franchir la porte du vent    ·    Plateau 007" if joueur.camera.global_basis.z.dot(sens)<-.04 else ""
+	if id==TOUR_AIGUILLES:
+		return bouton+"    Entrer dans la tour des aiguilles    ·    Niveau 1" if joueur.camera.global_basis.z.dot(Lexio.AXE_TOUR)<-.05 else ""
 	if id==TOUR_DUNES:
 		return bouton+"    Entrer dans la tour du désert    ·    Niveau 1" if joueur.camera.global_basis.z.dot(Stachion.AXE_TOUR)<-.05 else ""
 	if id==TOUR_GRANIT:
@@ -303,6 +331,8 @@ func _indication(id:int) -> String:
 			return bouton+"    Revenir dans la tour du sud    ·    Niveau 20" if joueur.camera.global_basis.z.dot(Karluin.NORD_EST)>.04 else ""
 		if canaux:
 			return bouton+"    Redescendre dans la tour sombre    ·    Niveau 20" if joueur.camera.global_basis.z.z>.05 else ""
+		if entree==Lexio.PARVIS and niveau==1:
+			return bouton+"    Sortir sur le parvis du 007" if joueur.camera.global_basis.z.dot(Lexio.AXE_TOUR)>.05 else ""
 		if entree==Stachion.PARVIS and niveau==1:
 			return bouton+"    Sortir sur le parvis du 006" if joueur.camera.global_basis.z.dot(Stachion.AXE_TOUR)>.05 else ""
 		if tour_004() and niveau==1:
@@ -338,7 +368,7 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
-		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE,Cristal.BAS,Cristal.RONDE,Cristal.SORTIE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
+		if bascule in [PORTE_VENT,TOUR_AIGUILLES,BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE,Cristal.BAS,Cristal.RONDE,Cristal.SORTIE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if vallee and bascule==Galerie.CACHE:
 			galerie.ouvrir()
@@ -364,6 +394,14 @@ func transition(dt:float) -> bool:
 				liberer(true)
 				fondu=etat
 				entrer(PORTES[id])
+			elif id==PORTE_VENT:
+				if paysage is Lexio:
+					var etat:=fondu
+					liberer(true)
+					fondu=etat
+					entrer(Stachion.PARVIS,TOURS[Stachion.PARVIS].nombre,true)
+				else:
+					vers_atlas(Lexio.SEUIL)
 			elif id==Cristal.SORTIE:
 				if tour_005(): vers_stachion(Stachion.SEUIL)
 				elif talpha: entrer_cristal(Cristal.SORTIE)
@@ -396,7 +434,7 @@ func transition(dt:float) -> bool:
 	return bascule>=0 or fondu>.89
 
 func lieu(p:Vector3) -> String:
-	if talpha: return talpha.lieu(p)
+	if paysage: return paysage.lieu(p)
 	if ruines: return ruines.lieu(p)
 	if tour_005(): return Cristal.nom(p.y-salle.position.y)
 	if not actif(): return ""
@@ -485,8 +523,8 @@ func _ambiance() -> Environment:
 func regler() -> void:
 	if not actif(): return
 	var opt:Dictionary=jeu.profil.donnees
-	if talpha:
-		talpha.regler(self,opt)
+	if paysage:
+		paysage.regler(self,opt)
 		return
 	if ruines:
 		ruines.regler(self,opt)
@@ -656,7 +694,7 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 	if vallee: vallee.suivre(q)
 	if foret: foret.suivre(q,joueur.position,force)
 	if canaux: canaux.suivre(q,joueur.position,force)
-	if talpha: talpha.suivre(q,joueur.position,force)
+	if paysage: paysage.suivre(q,joueur.position,force)
 	if ruines: ruines.suivre(q,joueur.position,force)
 	if is_instance_valid(mur_cache):
 		# La branche est dans le prolongement de la salle cachée. Traverser
@@ -692,26 +730,31 @@ func suivre(oeil:Vector3,_pied:=Vector3.ZERO,force:=false) -> void:
 
 
 func vers_stachion(id:int,retour:=false) -> void:
-	if not Stachion.destination(id): return
-	if not talpha:
-		var secteur:=Stachion.new()
-		if not secteur.preparer(monde._json("stachion")):
-			jeu.interface.hud.avis("Plan de Stachion indisponible")
+	if Stachion.destination(id): vers_atlas(id,retour)
+
+func vers_atlas(id:int,retour:=false) -> void:
+	var nom:=Atlas.destination(id)
+	if nom.is_empty(): return
+	var modele:Script=Atlas.SITES[nom]
+	if not paysage or site!=nom:
+		var secteur:Paysage=modele.new()
+		if not secteur.preparer(monde._json(nom.to_lower())):
+			jeu.interface.hud.avis("Plan de "+nom+" indisponible")
 			return
 		var voile:=fondu
 		if actif(): liberer()
 		fondu=voile
-		site="Stachion"
-		talpha=secteur
-		plan=talpha.plan
+		site=nom
+		paysage=secteur
+		plan=paysage.plan
 		salle=Node3D.new()
 		salle.name=site
 		add_child(salle)
 		monde.plateau.suspendre()
 		monde.hide()
 		monde.set_process(false)
-		dossier="res://art/stachion/"
-		talpha.construire(self)
+		dossier="res://art/"+nom.to_lower()+"/"
+		paysage.construire(self)
 		lanterne=_foyer("ffe5b6",6.,.94)
 		joueur.collision_mask=COUCHE
 		regler()
@@ -719,16 +762,16 @@ func vers_stachion(id:int,retour:=false) -> void:
 	entree=id
 	lanterne.visible=false
 	proche=Vector3.INF
-	var cible:=Stachion.position(plan,id)
-	var cap:=Stachion.direction(plan,id)+(PI if retour else .0)
-	joueur.placer(cible,cap,-.062 if retour else plan.poses[id-Stachion.SEUIL][5],true)
-	talpha.suivre(cible,cible,true)
+	var cible:Vector3=modele.position(plan,id)
+	var cap:float=modele.direction(plan,id)+(PI if retour else .0)
+	joueur.placer(cible,cap,-.062 if retour else plan.poses[id-modele.SEUIL][5],true)
+	paysage.suivre(cible,cible,true)
 	jeu.interface.hud.guide=null
 	jeu.interface.hud.passage=""
 	jeu.interface.hud.lieu(plan.nom)
-	var titre_lieu:String=plan.stations[id-Stachion.SEUIL][0]
+	var titre_lieu:String=plan.stations[id-modele.SEUIL][0]
 	jeu.interface.hud.avis(titre_lieu+"    ·    M   Carte",4.4)
-	jeu.journal.ecrire("arrivee_006",{"site":site,"repere":id})
+	jeu.journal.ecrire("arrivee_%03d"%modele.RANG,{"site":site,"repere":id})
 
 func vers_karluin(id:int,retour:=false) -> void:
 	if not Karluin.destination(id): return
@@ -1115,8 +1158,8 @@ func liberer(en_chaine:=false) -> void:
 	joueur.collision_mask=1|2|4
 	joueur.camera.environment=null
 	joueur.mobile.environment=null
-	if (vallee or foret or canaux or ruines or talpha) and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
-	talpha=null
+	if (vallee or foret or canaux or ruines or paysage) and jeu.interface.mini: jeu.interface.mini.quitter_vallee()
+	paysage=null
 	ruines=null
 	foret=null
 	canaux=null
@@ -1166,9 +1209,9 @@ func deplacement(a:Vector3, ecart:Vector3) -> Vector3:
 	return a+dir*maxf(0.,a.distance_to(choc.position)-.24)
 
 func appui(q:Vector3) -> Vector3:
-	if talpha:
-		if Vector2(q.x,q.z).length()>=Stachion.RAYON-2.1: return Vector3.INF
-		talpha.suivre(q,joueur.position)
+	if paysage:
+		if Vector2(q.x,q.z).length()>=float(plan.rayon)-2.1: return Vector3.INF
+		paysage.suivre(q,joueur.position)
 	if ruines:
 		if Vector2(q.x,q.z).length()>=Karluin.RAYON-2.1: return Vector3.INF
 		ruines.suivre(q,joueur.position)
@@ -1178,12 +1221,12 @@ func appui(q:Vector3) -> Vector3:
 	if foret:
 		if Vector2(q.x,q.z).length()>=4917.9: return Vector3.INF
 		foret.suivre(q,joueur.position)
-	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*(240. if foret or canaux or ruines or talpha else 30.),COUCHE)
+	var rayon:=PhysicsRayQueryParameters3D.create(q,q-Vector3.UP*(240. if foret or canaux or ruines or paysage else 30.),COUCHE)
 	var choc:=sonder(rayon)
 	# Certains rayons sur la diagonale exacte de deux triangles manquent
 	# les deux faces. Interpoler seulement entre deux contacts voisins
 	# du même corps ou du même terrain, de hauteur et pente compatibles.
-	if (vallee or foret or canaux or ruines or tour_005() or talpha) and choc.is_empty():
+	if (vallee or foret or canaux or ruines or tour_005() or paysage) and choc.is_empty():
 		var rive:Dictionary={}
 		for dx in [-.002,.002]:
 			rayon.from=q+Vector3.RIGHT*dx
@@ -1200,7 +1243,7 @@ func appui(q:Vector3) -> Vector3:
 
 func basculer_lanterne() -> void:
 	if not actif(): return
-	if vallee or foret or canaux or ruines or talpha:
+	if vallee or foret or canaux or ruines or paysage:
 		lanterne.visible=not lanterne.visible
 		return
 	lampe_allumee=not lampe_allumee
@@ -1208,7 +1251,7 @@ func basculer_lanterne() -> void:
 	jeu.interface.hud.avis("Lanterne allumée" if lampe_allumee else "Lanterne éteinte",1.3)
 
 func sol(q:Vector3) -> String:
-	if talpha: return talpha.sol(q)
+	if paysage: return paysage.sol(q)
 	if ruines: return ruines.sol(q)
 	if canaux: return canaux.sol(q)
 	if foret:

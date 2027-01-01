@@ -55,31 +55,4 @@ static func presenter(m:Control,dedans:bool) -> void:
 	Plan.presenter(m,dedans,701,GROUPES,NOTES)
 
 static func dessiner(c:Control) -> void:
-	var p:Dictionary=c.plan
-	var tout:bool=c.pas>5.
-	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas).grow(28.)
-	var coin:Vector2=c.localiser(Vector2(-4800.,-4800.))
-	if c.paysage.size()>0 and c.paysage[0]:
-		c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*9600./c.pas),false)
-	if tout:
-		c.draw_arc(c.localiser(Vector2.ZERO),4800./c.pas,0.,TAU,240,Plan.OR,1.29,true)
-	else:
-		for i in p.annexes.size():
-			if (i>=61 and i<=71)!=p.get("sous_voute",false): continue
-			Plan.bandeaux(c,p.annexes[i],maxf(1.2,3.5/c.pas),Color("cab794"))
-		for t:Array in p.batiments:
-			var q:=Vector2(t[1],t[2])
-			if not zone.has_point(q): continue
-			if (q.distance_to(Vector2(35.,3230.))<274.)!=p.get("sous_voute",false): continue
-			var centre:Vector2=c.localiser(q)
-			var u:Vector2=Vector2.from_angle(t[5])*.5*t[3]/c.pas
-			var v:Vector2=Vector2.from_angle(t[5]+PI*.5)*.5*t[4]/c.pas
-			var coins:=PackedVector2Array([centre-u-v,centre+u-v,centre+u+v,centre-u-v])
-			c.draw_colored_polygon(coins.slice(0,4),Color("644435") if t[0]=="toit" else Color("313957"))
-			c.draw_polyline(coins,Color("d9d3bb"),1.,true)
-	for i in p.voies.size():
-		if tout and not c.trace: continue
-		var couleur:=Color("d1addd") if p.modes[i]=="souterrain" else Color("d7c6a9")
-		Plan.bandeaux(c,Plan.chemin(p,i),1.22 if tout else maxf(1.65,p.largeurs[i]/c.pas),couleur)
-	if c.trace: Plan.bandeaux(c,p.axe,2.38,Plan.OR)
-	Plan.borner(c,NOMS)
+	Plan.dessiner_plateau(c,NOMS,true)

@@ -186,3 +186,33 @@ static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:D
 	m._label(m.panneau,"Choisis un lieu pour t’y rendre",644,564,395,37,16,OR,m.gras)
 	m._label(m.panneau,"E   Franchir le seuil     •     Tab   Changer de lieu     •     M   Fermer",39,662,608,36,15,CLAIR)
 	m._label(m.panneau,c.plan.nom,645,662,395,36,15,OR,m.gras)
+
+static func dessiner_plateau(c:Control,noms:Dictionary,galeries:=false) -> void:
+	var p:Dictionary=c.plan
+	var tout:bool=c.pas>5.
+	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas).grow(28.)
+	var coin:Vector2=c.localiser(Vector2(-float(p.rayon),-float(p.rayon)))
+	if c.paysage.size()>0 and c.paysage[0]:
+		c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*(float(p.rayon)*2.)/c.pas),false)
+	if tout:
+		c.draw_arc(c.localiser(Vector2.ZERO),float(p.rayon)/c.pas,0.,TAU,240,OR,1.29,true)
+	else:
+		for i in p.annexes.size():
+			if galeries and (i>=61 and i<=71)!=p.get("sous_voute",false): continue
+			bandeaux(c,p.annexes[i],maxf(1.2,3.5/c.pas),Color("cab794"))
+		for t:Array in p.batiments:
+			var q:=Vector2(t[1],t[2])
+			if not zone.has_point(q): continue
+			if galeries and (q.distance_to(Vector2(35.,3230.))<274.)!=p.get("sous_voute",false): continue
+			var centre:Vector2=c.localiser(q)
+			var u:Vector2=Vector2.from_angle(t[5])*.5*t[3]/c.pas
+			var v:Vector2=Vector2.from_angle(t[5]+PI*.5)*.5*t[4]/c.pas
+			var coins:=PackedVector2Array([centre-u-v,centre+u-v,centre+u+v,centre-u-v])
+			c.draw_colored_polygon(coins.slice(0,4),Color("644435") if t[0]=="toit" else Color("313957"))
+			c.draw_polyline(coins,Color("d9d3bb"),1.,true)
+	for i in p.voies.size():
+		if tout and not c.trace: continue
+		var couleur:=Color("d1addd") if p.modes[i]=="souterrain" else Color("d7c6a9")
+		bandeaux(c,chemin(p,i),1.22 if tout else maxf(1.65,p.largeurs[i]/c.pas),couleur)
+	if c.trace: bandeaux(c,p.axe,2.38,OR)
+	borner(c,noms)

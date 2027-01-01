@@ -1,4 +1,5 @@
 extends RefCounted
+const Atlas=preload("res://plateau/atlas.gd")
 ## Un signet local de promenade, sans modification du point de départ.
 ## Repère relatif à la salle, stable si son origine change de plateau.
 var chemin:="user://halte_aincrad.json"
@@ -15,13 +16,15 @@ func lire() -> Dictionary:
 	for cle in ["niveau","x","y","z","cap","tangage"]:
 		if typeof(d.get(cle)) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(d[cle]): return {}
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
-	if (d.niveau==0 and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin","006.stachion"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour","005.tour","006.tour"]): return {}
+	if not d.get("lieu") is String: return {}
+	var nom_site:=Atlas.depuis_halte(d.lieu)
+	if (d.niveau==0 and nom_site.is_empty() and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour","005.tour","006.tour","007.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
 	if d.lieu=="006.tour" and d.niveau>10: return {}
 	if absf(d.y)>150.: return {}
 	if d.lieu=="005.tour" and (d.niveau!=1 or d.y< -.32 or d.y>92. or Vector2(d.x,d.z).length()>15.36): return {}
-	if d.lieu=="006.stachion":
-		if Vector2(d.x,d.z).length()>4800. or d.get("galerie",false)!=false: return {}
+	if not nom_site.is_empty():
+		if Vector2(d.x,d.z).length()>Atlas.SITES[nom_site].RAYON or d.get("galerie",false)!=false: return {}
 	elif d.lieu=="005.karluin":
 		if Vector2(d.x,d.z).length()>4840. or d.get("galerie",false)!=false: return {}
 	elif d.lieu=="004.rovia":
@@ -38,6 +41,8 @@ func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
 	if d.lieu=="005.tour": return preload("res://plateau/cristal_005.gd").nom(d.y)
+	if d.lieu=="007.lexio":
+		return Atlas.SITES.Lexio.toponyme(Vector3(d.x,d.y,d.z))
 	if d.lieu=="006.stachion":
 		if d.y<-.5:
 			return "Goskai" if Vector2(d.x-35.,d.z-3230.).length()<276. else "Galeries de Talpha"
@@ -121,7 +126,7 @@ func titre() -> String:
 	return ("Tour %02d" if d.lieu=="001.tour" else d.lieu.left(3)+" · Tour %02d")%int(d.niveau)
 
 func disponible(p:Node) -> bool:
-	return (p.niveau>0 or p.vallee!=null or p.foret!=null or p.canaux!=null or p.ruines!=null or p.talpha!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
+	return (p.niveau>0 or p.vallee!=null or p.foret!=null or p.canaux!=null or p.ruines!=null or p.paysage!=null) and not p.joueur.libre and p.joueur.is_on_floor() and p.bascule<0 and not p.galerie.sens and p.fondu<=0.
 
 func retenir(p:Node) -> Error:
 	if not disponible(p): return ERR_UNAVAILABLE
@@ -129,7 +134,7 @@ func retenir(p:Node) -> Error:
 	var d:={"format":"aincrad.halte/1","lieu":("%03d.tour"%p.plateau()) if p.niveau>0 else ("004.rovia" if p.canaux else ("003.zumfut" if p.foret else "002.urbus")),
 		"niveau":p.niveau,"x":q.x,"y":q.y,"z":q.z,
 		"cap":wrapf(p.joueur.cap,-PI,PI),"tangage":p.joueur.tangage}
-	if p.talpha: d["lieu"]="006.stachion"
+	if p.paysage: d["lieu"]=Atlas.lieu(p.site)
 	if p.ruines: d["lieu"]="005.karluin"
 	if p.canaux and p.canaux.galerie.au_sol: d["conduit"]=true
 	if p.galerie.active():
@@ -153,13 +158,15 @@ func reprendre(p:Node) -> void:
 		return
 	var n:=int(d.niveau)
 	if p.actif(): p.liberer()
-	if d.lieu=="006.stachion": p.vers_stachion(p.Stachion.SEUIL)
+	var nom_site:=Atlas.depuis_halte(d.lieu)
+	if not nom_site.is_empty(): p.vers_atlas(Atlas.SITES[nom_site].SEUIL)
 	elif d.lieu=="005.karluin": p.vers_karluin(p.Karluin.SEUIL)
 	elif d.lieu=="004.rovia": p.vers_rovia(p.Rovia.SEUIL)
 	elif d.lieu=="003.zumfut": p.vers_zumfut(p.Zumfut.SEUIL)
 	elif n==0: p.vers_urbus(p.Urbus.FALAISE)
 	elif d.lieu=="005.tour": p.entrer_cristal(p.Cristal.BAS)
 	elif d.lieu=="006.tour": p.entrer(p.Stachion.PARVIS,n)
+	elif d.lieu=="007.tour": p.entrer(p.Lexio.PARVIS,n)
 	elif d.lieu=="004.tour": p.entrer(p.Rovia.PARVIS,n)
 	elif d.lieu=="003.tour": p.entrer(p.Zumfut.PARVIS,n)
 	else: p.entrer(p.Urbus.PARVIS if d.lieu=="002.tour" else 42,n)
@@ -167,9 +174,9 @@ func reprendre(p:Node) -> void:
 	var salle:Node3D=p.salle
 	var q:=salle.position+Vector3(d.x,d.y,d.z)
 	if p.foret: p.foret.suivre(q,q,true)
-	if p.talpha:
+	if p.paysage:
 		p.joueur.placer(q,d.cap,d.tangage,true)
-		p.talpha.suivre(q,q,true)
+		p.paysage.suivre(q,q,true)
 	if p.ruines:
 		p.joueur.placer(q,d.cap,d.tangage,true)
 		p.ruines.suivre(q,q,true)
@@ -191,7 +198,7 @@ func reprendre(p:Node) -> void:
 			p.galerie.fermer(p)
 			p.joueur.placer(salle.position+p.galerie.PORTE+Vector3.UP*.059,PI*.5,-.05,true)
 		if p.canaux: p.vers_rovia(p.Rovia.SEUIL)
-		if p.talpha: p.vers_stachion(p.Stachion.SEUIL)
+		if p.paysage: p.vers_atlas(Atlas.SITES[p.site].SEUIL)
 		if p.ruines: p.vers_karluin(p.Karluin.SEUIL)
 		p.jeu.interface.hud.avis("Appui modifié    ·    Reprise au seuil",4.)
 		return

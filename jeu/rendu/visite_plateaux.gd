@@ -27,6 +27,9 @@ func _trajets() -> Dictionary:
 func _altitude_sonde(_nom:String) -> float:
 	return 125.
 
+func _liaison() -> void:
+	_ok(false,"liaison_non_definie")
+
 func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte:String) -> void:
 	controle=c
 	jeu=c.jeu
@@ -60,7 +63,8 @@ func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte
 	await _attendre(17)
 	_ok(passages.get(propriete)!=null and _memoire_001(),"arrivee")
 	if passages.get(propriete):
-		if "--tour" in c.args: await _tour_plateau(secteur)
+		if "--liaison" in c.args: await _liaison()
+		elif "--tour" in c.args: await _tour_plateau(secteur)
 		elif "--trajets" in c.args: await _parcours_banc(site,propriete)
 		else: await _destinations_banc(ids,site,propriete,rang,secteur,cle_halte)
 	var ancien:Node3D=passages.salle

@@ -1,4 +1,5 @@
 extends Node3D
+const Atlas=preload("res://plateau/atlas.gd")
 ## Boucles indépendantes et pas à la distance parcourue.
 
 var vent := AudioStreamPlayer.new()
@@ -289,7 +290,7 @@ func _ecouter(p: Vector3) -> void:
 
 func passage(nom:String, plan:Dictionary={}) -> void:
 	galerie=nom
-	var dehors:=nom in ["","Urbus","Zumfut","Rovia","Karluin","Stachion"]
+	var dehors:=nom in ["","Urbus","Zumfut","Rovia","Karluin"] or Atlas.SITES.has(nom)
 	sources.clear()
 	echantillon=Vector3.INF
 	if nom=="Grotte":

@@ -3,51 +3,16 @@ import argparse
 from collections import Counter
 from math import tau
 from pathlib import Path
-import zlib
 
 import numpy as np
-from scipy.spatial import Delaunay
 
 from secteurs_plan import Boites, decouper, lire, lisse
 from pepinieres import Pepiniere
+from semis_atlas import PORTEES, appuis
 from stachion_marais_semis import marais
 from stachion_plan import DEMI, N, PAS, Pays, RACINE, RAYON, SEUIL, VILLE
 
 MODELES = lire(Path(__file__).with_name("stachion_sylve.json"))["sujets"]
-# Au loin, le tronc et le volume de la couronne restent solidaires.
-PORTEES = {"Pin": (0, 0, 251, 117, 69), "Charme": (0, 0, 265, 122, 76),
-           "Aubepine": (157, 83, 61), "Schiste": (345,),
-           "Herbes": (52,), "Fougere": (70,), "Asters": (68,)}
-
-
-def appuis(f, fiche, bas, q):
-    adresse, taille, brut, n, indices = fiche[:5]
-    f.seek(adresse)
-    b = zlib.decompress(f.read(taille))
-    if len(b) != brut:
-        raise ValueError(f"Secteur tronqué à {adresse}")
-    xyz = np.frombuffer(b, "<f4", n*3).reshape(-1, 3)
-    faces = np.frombuffer(b, "<i4", indices, 20*n).reshape(-1, 3)
-    t = Delaunay(xyz[:, ::2].astype(float)-bas)
-    presents = None
-    if not np.array_equal(faces, t.simplices):
-        # Aux entrées, la seule différence admise est un sous-ensemble des
-        # mêmes triangles. Ne pas semer dans la découpe des bouches.
-        indices_reels = t.find_simplex(xyz[faces][:, :, ::2].astype(float).mean(axis=1)-bas)
-        if np.any(indices_reels < 0) or not np.array_equal(faces, t.simplices[indices_reels]):
-            raise ValueError("Autre diagonale, contrôler la version de Qhull")
-        presents = np.zeros(len(t.simplices), dtype=bool)
-        presents[indices_reels] = True
-    k = t.find_simplex(q-bas)
-    if np.min(k) < 0:
-        raise ValueError("Plantation hors tuile")
-    a = t.transform[k]
-    uv = np.einsum("ijk,ik->ij", a[:, :2], q-bas-a[:, 2])
-    coins = xyz[t.simplices[k], 1]
-    h = coins[:, 2]+np.sum(uv*(coins[:, :2]-coins[:, 2:]), axis=1)
-    if presents is not None:
-        h[~presents[k]] = np.nan
-    return h
 
 
 def vallon(q):

@@ -1,7 +1,9 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
-// Le rouge des grès à l'ouest, la vase puis les sables entourent la
-// forêt. Les deux masques sont mesurés sur le même terrain que la marche.
+// La ville et les chemins proviennent des deux masques du terrain de marche.
+// Le disque du 006 reste le profil par défaut des scènes déjà enregistrées.
+uniform float rayon_sol=4800.;
+uniform int plateau=6;
 #include "res://rendu/matiere.gdshaderinc"
 #include "res://rendu/air.gdshaderinc"
 uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
@@ -15,7 +17,7 @@ void vertex() {
 
 void fragment() {
 	vec2 p=monde.xz;
-	if (dot(p,p)>4800.*4800.) discard;
+	if (dot(p,p)>rayon_sol*rayon_sol) discard;
 	vec3 face=normalize(normale);
 	vec2 pente=p+monde.y*vec2(.309,.476);
 	float distance_oeil=length(monde-CAMERA_POSITION_WORLD);
@@ -57,6 +59,23 @@ void fragment() {
 	couvert=mix(couvert,vec3(.107,.164,.088),marais);
 	couvert=mix(couvert,vec3(.639,.382,.18),sable);
 	vec3 roche=mix(vec3(.22,.235,.259),vec3(.412,.224,.128),lande);
+	if(plateau==7) {
+		// Prairies couchées par le vent, grève claire au sud et lapiaz de l'ouest.
+		vec2 unite=vec2(.694,.72);
+		float strie=sin(dot(p,unite)*.473+large*5.+feuille*2.);
+		float vent=smoothstep(.183,.79,mixte+strie*.028);
+		float crete=1.-smoothstep(-3590.,-2090.,p.x+155.*large);
+		float estran=smoothstep(3120.,3720.,p.y)*(1.-smoothstep(2.6,6.3,monde.y));
+		float sel=smoothstep(2080.,2310.,p.x)*smoothstep(2690.,3390.,p.y);
+		float vasiere=1.-smoothstep(.59,1.43,monde.y+.21*grain);
+		sable=max(estran,sel);
+		couvert=mix(vec3(.042,.126,.041),vec3(.377,.469,.118),vent);
+		couvert=mix(couvert,vec3(.138,.266,.134),smoothstep(.41,.84,large)*.68);
+		couvert=mix(couvert,mix(vec3(.209,.162,.13),vec3(.595,.536,.338),mixte),crete);
+		couvert=mix(couvert,vec3(.182,.196,.083),vasiere);
+		couvert=mix(couvert,mix(vec3(.753,.559,.279),vec3(.901,.892,.728),sel)*(.65+.35*(1.-vasiere)),sable);
+		roche=mix(vec3(.227,.234,.205),vec3(.551,.491,.397),crete);
+	}
 	vec3 terre=mix(couvert,roche,pente_roche)*(.452+sol.albedo*2.37);
 	float flou=clamp(max(fwidth(p.x),fwidth(p.y)),.001,.4);
 	vec2 dalle=p*2.5;
@@ -67,6 +86,10 @@ void fragment() {
 	ville*=.79+teinte*.33*(1.-smoothstep(.064,.31,flou))-.298*joint;
 	terre=mix(terre,ville*(.69+.99*route.albedo),ralenti*.92);
 	vec3 pierrier=mix(vec3(.27,.172,.122),vec3(.577,.462,.269),mixte);
+	if(plateau==7) {
+		pierrier=mix(vec3(.369,.238,.132),vec3(.645,.506,.273),mixte);
+		pierrier=mix(pierrier,terre,.26+.36*sable);
+	}
 	vec3 ruban=mix(pierrier,ville*1.12,ralenti);
 	float rive=abs(UV.x+.27+.027*(grain-.5));
 	float filet=1.-smoothstep(.052,.182+flou,rive);
@@ -84,6 +107,7 @@ void fragment() {
 	AO=clamp(.24+.76*sol.cavite-.27*joint*ralenti,.16,1.);
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	float nappe=(1.-smoothstep(7.,38.,monde.y))*(1.-smoothstep(621.,814.,length(monde.xz)));
+	if(plateau==7) nappe*=.27;
 	nappe*=1.-smoothstep(42.,292.,CAMERA_POSITION_WORLD.y);
 	nappe*=smoothstep(183.,855.,distance(CAMERA_POSITION_WORLD,monde));
 	FOG=mix(air,vec4(mix(vec3(.695,.825,.858),vec3(.881,.499,.311),soir),.932),nappe);

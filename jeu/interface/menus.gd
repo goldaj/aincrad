@@ -39,8 +39,9 @@ var suivant: Control
 var carte: Control
 const Seuils=preload("res://plateau/passages.gd")
 const CarteInterieurs=preload("res://interface/carte_interieurs_001.gd")
-const SITES=["Grotte","Medai","Tour","Urbus","Zumfut","Rovia","Karluin","Stachion"]
-const TITRES=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut","004   ·   Rovia","005   ·   Karluin","006   ·   Stachion"]
+const Atlas=preload("res://plateau/atlas.gd")
+var sites_passages:Array=["Grotte","Medai","Tour","Urbus","Zumfut","Rovia","Karluin"]+Atlas.SITES.keys()
+var titres_passages:Array=["Grotte d’Horunka","Ruines de Medai","Tour du labyrinthe","002   ·   Urbus","003   ·   Zumfut","004   ·   Rovia","005   ·   Karluin"]+Atlas.titres()
 var passages:Node3D
 var souterrain:=""
 var montrer_trace:=true
@@ -490,7 +491,7 @@ func onglet_carte(sens: int) -> void:
 	if passages and passages.interieurs.lieux.has(souterrain):
 		CarteInterieurs.onglet(self,sens)
 	elif not souterrain.is_empty():
-		choisir_passage(SITES[posmod(SITES.find(souterrain)+sens,SITES.size())])
+		choisir_passage(sites_passages[posmod(sites_passages.find(souterrain)+sens,sites_passages.size())])
 	else:
 		region_plan(region+sens)
 
@@ -515,7 +516,7 @@ func _plan() -> void:
 		var batiments:=_bouton(panneau,"Intérieurs",Rect2(427,28,119,42),func():choisir_passage(passages.interieurs.cles[0]),false,true)
 		batiments.tooltip_text="Bâtiments et souterrains du premier plateau"
 	bouton_passages=_bouton(panneau,"Passages",Rect2(557,28,140,42),func():choisir_passage("Grotte"),false,true)
-	bouton_passages.tooltip_text="Grotte, ruines, tours, Urbus, Zumfut, Rovia, Karluin et Stachion"
+	bouton_passages.tooltip_text="Grotte, ruines, tours et plateaux accessibles"
 	_label(panneau,"Carte du premier plateau",36,13,386,61,35,BLANC,titre)
 	var pas:=1006./Marche.REGIONS.size()
 	for i in Marche.REGIONS.size():
@@ -759,9 +760,9 @@ func _plan_passage() -> void:
 	var dedans:bool=passages and passages.site==souterrain
 	var d:Dictionary
 	if dedans: d=passages.plan
-	elif souterrain in ["Urbus","Zumfut","Rovia","Karluin","Stachion"]: d=du_jeu._json(souterrain.to_lower())
+	elif souterrain in sites_passages.slice(3): d=du_jeu._json(souterrain.to_lower())
 	else: d=du_jeu._json("passages").lieux[souterrain]
-	var indice:=SITES.find(souterrain)
+	var indice:=sites_passages.find(souterrain)
 	var labyrinthe:bool=passages and passages.tour_002()
 	var sombre:bool=passages and passages.tour_003()
 	var propre:bool=passages and passages.tour_propre()
@@ -769,33 +770,44 @@ func _plan_passage() -> void:
 	_label(panneau,"Passages et plateaux",36,13,312,61,27,BLANC,titre)
 	_bouton(panneau,"Masquer le tracé" if montrer_trace else "Afficher le tracé",Rect2(516,28,178,42),_tracer_passage,false,true)
 	_bouton(panneau,"Plateau 001",Rect2(708,28,144,42),func():region_plan(0),false,true)
-	for j in SITES.size():
-		var libelle_onglet:String=TITRES[j]
+	# Les libellés conservent leur corps. Les deux chevrons sautent directement
+	# au groupe voisin et la navigation au clavier garde la liste entière.
+	var pages:=sites_passages.size()>8
+	var limite:=7 if pages else sites_passages.size()
+	var premier:=clampi(indice-3,0,sites_passages.size()-limite)
+	var marge:=43. if pages else 0.
+	if pages:
+		var gauche:=maxi(0,premier-4) if premier>0 else sites_passages.size()-1
+		var droite:=mini(sites_passages.size()-1,premier+limite+3) if premier+limite<sites_passages.size() else 0
+		_bouton(panneau,"‹",Rect2(39,83,37,40),func():choisir_passage(sites_passages[gauche]),false,true)
+		_bouton(panneau,"›",Rect2(1003,83,37,40),func():choisir_passage(sites_passages[droite]),false,true)
+	for j in range(premier,premier+limite):
+		var libelle_onglet:String=titres_passages[j]
 		if labyrinthe and j==2: libelle_onglet="002   ·   Labyrinthe"
 		if sombre and j==2: libelle_onglet="003   ·   Tour sombre"
 		if propre and j==2: libelle_onglet="%03d   ·   %s"%[passages.plateau(),Seuils.TOURS[passages.entree].titre]
 		if passages and passages.tour_005() and j==2: libelle_onglet="005   ·   Cristal noir"
-		var largeur:=1006./SITES.size()
+		var largeur:=(1006.-2.*marge)/float(limite)
 		var px:=13
 		while px>11 and gras.get_string_size(libelle_onglet,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>largeur-18.: px-=1
-		var tab:=_onglet_plan(libelle_onglet,Rect2(39+largeur*j,83,largeur-5.,40),func():choisir_passage(SITES[j]),j==indice,px)
+		var tab:=_onglet_plan(libelle_onglet,Rect2(39+marge+largeur*(j-premier),83,largeur-5.,40),func():choisir_passage(sites_passages[j]),j==indice,px)
 		tab.name="Passage%d"%j
 		tab.clip_text=true
 		tab.size=Vector2(largeur-5.,40)
 		if j==indice: commande=tab
 	carte=preload("res://interface/plan_passage.gd").new()
 	carte.position=Vector2(39,142)
-	var halte:bool=passages!=null and souterrain in ["Tour","Urbus","Zumfut","Rovia","Karluin","Stachion"]
+	var halte:bool=passages!=null and souterrain in sites_passages.slice(2)
 	carte.size=Vector2(581,458 if halte else 509)
-	if halte and souterrain not in ["Zumfut","Rovia","Karluin","Stachion"]: _signet(dedans)
+	if halte and souterrain not in sites_passages.slice(4): _signet(dedans)
 	carte.trace=montrer_trace
 	panneau.add_child(carte)
 	carte.initialiser(d,gras)
 	if d.get("format","")=="aincrad.cristal/1":
 		preload("res://interface/carte_cristal.gd").presenter(self)
 		return
-	if souterrain=="Stachion":
-		preload("res://interface/carte_stachion.gd").presenter(self,dedans)
+	if Atlas.SITES.has(souterrain):
+		Atlas.SITES[souterrain].CARTE.presenter(self,dedans)
 		return
 	if souterrain=="Karluin":
 		preload("res://interface/carte_karluin.gd").presenter(self,dedans)
