@@ -432,6 +432,15 @@ func _voies() -> void:
 					var valide:=absf(joueur.position.y-objectif)<.084
 					if not valide: print(ident," · sol ",indice," à ",joueur.position.y," m au lieu de ",objectif," m")
 					_ok(valide,"cote_%02d"%indice)
+					# Le même angle du puits revient quatre fois à des hauteurs différentes.
+					# Vérifier le choix de la coupe avec le pied réellement atteint.
+					if i==81 and indice>=3 and "--carte" in controle.args:
+						var ici:=Vector2(joueur.position.x,joueur.position.z)
+						var plans:Dictionary=passages.plan
+						var coupe:Dictionary={}
+						if plans.has("releves"):
+							coupe=preload("res://interface/plan_logis.gd").etage(plans,ici,joueur.position.y)
+						_ok(absf(coupe.get("hauteur",-1.)-objectif)<.012 and not coupe.get("escaliers",[]).is_empty(),"palier_%02d"%indice)
 				if total: await _angle_en_marche(prises,i,indice,sens)
 				if i==11 and indice in [8,36,117,185,217,240]:
 					_ok(passages.canaux.galerie.au_sol==(indice>8 and indice<240),"bief_%d"%indice)

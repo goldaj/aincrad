@@ -111,6 +111,65 @@ def embrasure(o,p,u,v,w,h):
     o.bloc(p-Y*.08,(w+.438,.182,.844),SEL,GRÈS,equerre(u))
 
 
+def email_des_heures(o,p,u,v,rayon,quart,phase,voile=False):
+    """Les quatre quarts du jour se lisent depuis les deux volées du palier."""
+    from incrustations import Marqueterie
+
+    r=rayon
+    ciel,astre,mer=[
+        ("397798","ffe0a6","235467"),("276d88","ffbe50","205478"),
+        ("9d4552","ffa047","482d52"),("21345b","fbf1db","131e43"),
+    ][quart%4]
+    disque(o,p+v*.019,v,r,.055,PIERRE,GRÈS,32)
+    a=Marqueterie(o,p+v*.047,DORURE,u,Y,v,pas=.003)
+    def t(x,y):return (u*x+Y*y)*r
+    a.bague(r*.963,r*.963,1,n=36,ton=ciel,mat=ÉMAIL)
+    a.bague(r*.979,r*.062,2,n=36)
+    a.bague(r*.853,r*.015,2,n=36)
+    # La position de l’astre et la phase des ondes suivent le tour du puits.
+    longitude=(quart*4+phase+.5)*tau/16.
+    centre=t(-.445*cos(longitude),.127+.309*sin(longitude*.5))
+    if voile:centre=t(.417,.403)
+    a.bague(r*.218,r*.218,3,centre=centre,n=24,ton=astre,mat=ÉMAIL)
+    if quart%4==3:
+        a.bague(r*.192,r*.192,4,centre=centre+t(.083,.075),n=24,ton=ciel,mat=ÉMAIL)
+    elif not voile:
+        for i in range(8):
+            angle=tau*i/8+longitude
+            a.eclat(centre+a.axe(angle)*(.275*r),angle,.041*r,.018*r,astre,4)
+    for k in range(3):
+        y=-.176-k*.191
+        x=(.756,.654,.51)[k]
+        vague=[t(x*(j/8.-1.),y+.061*sin(j*pi/4.+longitude)) for j in range(17)]
+        a.ruban(vague,.065*r,mer if k!=1 else EMAUX,5,bord=.014*r)
+    if voile:
+        a.facette([t(-.673,-.071),t(-.431,-.276),t(.284,-.276),t(.53,-.071)],DORURE,8)
+        a.facette([t(-.62,-.09),t(-.428,-.228),t(.265,-.228),t(.455,-.09)],CERISE,9)
+        a.ruban([t(-.116,-.081),t(-.116,.764)],.02*r,NOIX,10,bord=.006*r)
+        a.facette([t(-.145,.653),t(-.545,.025),t(-.145,.025)],SEL,11)
+        a.facette([t(-.083,.528),t(-.083,.016),t(.335,.016)],SAFRAN,11)
+        a.facette([t(-.098,.757),t(-.098,.637),t(.164,.701)],CERISE,11)
+    # Les quatre émaux de la bordure se remplissent au fil des volées.
+    for i in range(4):
+        angle=pi*.5+(i-1.5)*.381
+        a.eclat(a.axe(angle)*(.831*r),angle,.073*r,.071*r,SEL if i<=phase else PONANT,13)
+
+
+def jalons(o,q,u,v,i):
+    # Le panneau est ancré dans un trumeau, au-delà des baies.
+    for k in range(VIS.tours):
+        n=k*4+i
+        h=n*VIS.levee
+        a=q-v*.29+Y*(1.794+h)
+        email_des_heures(o,a+u*VIS.rayon,-u,-v,.718,k,i)
+        if n<4*VIS.tours-1:
+            j=n+1
+            email_des_heures(o,a-u*VIS.rayon+Y*VIS.levee,-u,-v,.718,j//4,j%4)
+    if i==3:
+        # Le grand émail sur le quai marque la porte en dessous des fenêtres.
+        email_des_heures(o,q+v*.29+Y*4.113+u*.536,u,v,2.218,1,3,voile=True)
+
+
 def faces(g,o,c,p,r):
     h=HAUT-FUT[1]
     # Chaque fenêtre suit sa volée. L’allège au-dessus des marches met
@@ -164,6 +223,7 @@ def faces(g,o,c,p,r):
         for y in (.322,h-1.065,h-.638):
             for x1,x2 in ([(-2.992,6.07)] if i==3 and y<1. else [(-6.07,6.07)]):
                 o.bloc(q+u*(x1+x2)*.5+Y*y+v*.363,(x2-x1,.512 if y<1. else .231,.266),SEL,GRÈS,axes)
+        jalons(o,q,u,v,i)
         if i==2:
             b=q+v*.381+Y*25.232
             astrolabe(o,b,u,v)

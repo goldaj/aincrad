@@ -29,6 +29,26 @@ class ToitsDuQuatrieme(unittest.TestCase):
         doc=json.loads((JEU/"monde"/"rovia.json").read_text(encoding="utf-8"))
         self.assertEqual(len(doc["cotes_marche"]["81"]),4*VIS.tours*3+8)
 
+    def test_plans_du_puits(self):
+        """Chaque liaison se lit en montant et en redescendant, aux deux bonnes cotes."""
+        from rovia_cadran_plan import FUT, HAUT, VIS, axes
+
+        doc=json.loads((JEU/"monde"/"niveaux_rovia.json").read_text(encoding="utf-8"))
+        (coupe,)=[f["coupes"] for f in doc if f["coupes"][0]["titre"].startswith("Cadran ")]
+        trajet=dict(axes())["cadran"]
+        rampes=[]
+        for (x,y,z),(a,b,c) in zip(trajet,trajet[1:]):
+            if b>y:
+                rampes.append([y,b,x,z,a,c,VIS.largeur])
+        self.assertEqual(len(rampes),4*VIS.tours)
+        self.assertEqual(len(coupe),len(rampes)+1)
+        self.assertEqual([coupe[0]["hauteur"],coupe[-1]["hauteur"]],[FUT[1],HAUT])
+        for i,niveau in enumerate(coupe):
+            with self.subTest(palier=i):
+                self.assertAlmostEqual(niveau["hauteur"],FUT[1]+i*VIS.levee)
+                self.assertEqual(niveau["escaliers"],rampes[max(0,i-1):i+1])
+                self.assertTrue(niveau["formes"][0] and niveau["formes"][2])
+
     def test_pignons(self):
         from rovia_calfat_plan import pignons
         d=json.loads((JEU/"monde"/"rovia.json").read_text(encoding="utf-8"))
