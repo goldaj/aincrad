@@ -197,12 +197,17 @@ def stores(o,p,u,w,d,ton,r,creux=.17):
     for s in (-1.,1.): disque(o,a+u*s*w*.538,u,.071,.061,OR,LAITON,8)
 
 
-def toit(o,d,centre,u,w,l,h,r,ton,pignon=False,teinte="f3ead4",mat=TUILE):
+def toit(o,d,centre,u,w,l,h,r,ton,pignon=False,teinte="f3ead4",mat=TUILE,*,contact=None):
     """Croupes ou deux pignons, arêtiers de tuiles rondes et corniche en retrait."""
     v=u.cross(Y)
     a,b=w*.5+.642,l*.5+.643
     plat=b if pignon else max(.51,b-a*.746)
     def versant(points,uv):
+        if contact is not None:
+            # La face supérieure doit arrêter le rayon avant le plafond.
+            if (points[1]-points[0]).cross(points[2]-points[0]).y<0.:
+                points,uv=points[::-1],uv[::-1]
+            contact.face(points,ton,PLEIN)
         o.face(points,ton,mat,uv)
         o.face([q-Y*.171 for q in reversed(points)],FONCE,BOIS)
     for s in (-1,1):
@@ -214,7 +219,11 @@ def toit(o,d,centre,u,w,l,h,r,ton,pignon=False,teinte="f3ead4",mat=TUILE):
                 o.poutre(t+u*a*signe+Y*.037,q+Y*.037,.164,melange(ton,.914),mat)
         else:
             ancre=centre+v*s*l*.5
-            o.face([ancre-u*w*.5,ancre+u*w*.5,ancre+Y*h],teinte,CHAUX)
+            joue=[ancre-u*w*.5,ancre+u*w*.5,ancre+Y*h]
+            if contact is not None:
+                if s<0:joue.reverse()
+                contact.face(joue,teinte,PLEIN)
+            o.face(joue,teinte,CHAUX)
             for x in (-1.,1.):
                 o.poutre(t+u*a*x-Y*.064,q-Y*.064,.168,FONCE,BOIS)
                 o.poutre(t+u*a*x+Y*.032,q+Y*.032,.123,ton,mat)
@@ -241,6 +250,11 @@ def toit(o,d,centre,u,w,l,h,r,ton,pignon=False,teinte="f3ead4",mat=TUILE):
         m=r.uniform(.652,1.)
         k=h*.683+r.uniform(.191,1.56)
         o.bloc(q+Y*k*.5,(m*.73,k,m*.83),teinte,BLOC,(u,Y,v))
+        if contact is not None:
+            contact.bloc(q+Y*k*.5,(m*.73,k,m*.83),teinte,PLEIN,(u,Y,v))
+            if i%2==0:
+                contact.fut(q+Y*k,q+Y*(k+.876),m*.402,m*.63,ton,PLEIN,8)
+            else:contact.bloc(q+Y*k,(m,.18,m*1.11),ton,PLEIN,(u,Y,v))
         if i%2==0:
             o.fut(q+Y*k,q+Y*(k+.742),m*.402,m*.611,teinte,GRÈS,8)
             o.fut(q+Y*(k+.741),q+Y*(k+.872),m*.649,m*.63,ton,TERRE,8)

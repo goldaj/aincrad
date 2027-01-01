@@ -85,6 +85,11 @@ static func etage(plan:Dictionary,q:Vector2,h:float) -> Dictionary:
 		if not palier.is_empty(): return palier
 	for fiche:Dictionary in plan.releves:
 		if not fiche.cadre.has_point(q): continue
+		if fiche.has("emprise"):
+			# Dans une rue oblique, les coins du cadre englobent la voie.
+			var e:Array=fiche.emprise
+			var local:Vector2=(q-Vector2(e[0],e[1])).rotated(-e[4]).abs()
+			if local.x>e[2]*.5 or local.y>e[3]*.5: continue
 		if h<fiche.coupes[0].hauteur-.21 or h>fiche.coupes[-1].hauteur+2.68: continue
 		var retenu:Dictionary={}
 		var meilleur:=INF

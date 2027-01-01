@@ -91,6 +91,46 @@ func _essayer_onglets(id:int) -> void:
 	ui.panneau.get_node("Onglet%d"%retenu).pressed.emit()
 	_ok(valides and ui.reperes[id].is_visible_in_tree(),"onglets_et_titres")
 
+const DESSUS={
+	512:8.931,    # rampant de la cale
+	538:12.232,   # croupe du logis
+	545:9.881,    # corniche des Aulnes
+	559:37.063,   # chemin de ronde
+	572:25.971    # salon de porcelaine
+}
+
+func _depuis_le_ciel(id:int,actuel:Vector3) -> void:
+	# La touche G vise la première surface accessible. Au-dessus du toit,
+	# contrôler la pose sur la couverture puis reprendre la vue du rez-de-chaussée.
+	var dessus:float=DESSUS[id]
+	var cible:=Vector3(actuel.x,dessus,actuel.z)
+	controle._touche(KEY_F)
+	await _attendre(5)
+	var haut:=maxf(dessus+3.62,actuel.y+13.465)
+	joueur.mobile.global_position=Vector3(actuel.x,haut,actuel.z)
+	await _attendre(5)
+	var avant:Vector3=passages.appui(joueur.mobile.global_position)
+	var vise:bool=avant.is_finite() and absf(avant.y-.061-dessus)<.055
+	controle._touche(KEY_G)
+	await _attendre(15)
+	var juste:bool=vise and not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(cible)<.142
+	if not juste: print(ident," · couverture à ",cible," contact ",avant," pieds ",joueur.position)
+	_ok(juste,"dessus")
+	if album and juste:
+		jeu.interface.hud.hide()
+		_regard(Vector3(-.717,.0,.864),-.294)
+		if id in [512,538]: _regard(Vector3(.181,.0,-1.),-.309)
+		if id==545: _regard(Vector3(-.84,.0,-.294),-.333)
+		if id==559: _regard(Vector3(.622,.0,-.718),-.15)
+		if id==572: _regard(Vector3(-.812,.0,.538),-.273)
+		await controle._images(8)
+		await controle._photo("dessus_%d"%id)
+	if joueur.libre: controle._touche(KEY_F)
+	jeu._repere(id)
+	Engine.max_fps=0
+	await _attendre(32)
+	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(actuel)<.108,"sous_abri")
+
 func _poses(ids:Array) -> void:
 	var precedent:Node3D=passages.salle
 	for id:int in ids:
@@ -117,6 +157,8 @@ func _poses(ids:Array) -> void:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","chateau")
 		if id in [533,577,578,579]:
 			_ok(canaux.abrite(actuel)==(id in [533,579]) and canaux.sol(actuel)=="bois","platelage")
+		if id in [585,586,587]:
+			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="bois","plancher_village")
 		if id in [561,563,564,565]:
 			_ok(canaux.abrite(actuel)==(id!=561) and canaux.sol(actuel)=="pierre","seuil_village")
 		if album:
@@ -129,7 +171,7 @@ func _poses(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-501 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			_ok(ui.carte.pas<5. and ui.carte.centre.distance_to(Vector2(actuel.x,actuel.z))<.32,"zoom")
-			if id in [533,573,574,579,580]:
+			if id in [533,573,574,579,580,585,586,587]:
 				var coupe:Dictionary=preload("res://interface/plan_logis.gd").choisir(ui.carte)
 				_ok(absf(coupe.get("hauteur",-1.)-actuel.y)<.12 and ui.carte.pas*ui.carte.size.y<=55.,"coupe_plan")
 			if album: await controle._photo("plan_%d"%id)
@@ -143,7 +185,7 @@ func _poses(ids:Array) -> void:
 			await arbre.process_frame
 			await arbre.process_frame
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
-			if id in [533,573,574,579,580]:
+			if id in [533,573,574,579,580,585,586,587]:
 				var mini:Control=ui.mini.galerie
 				var niveau:Dictionary=preload("res://interface/plan_logis.gd").choisir(mini)
 				_ok(absf(niveau.get("hauteur",-1.)-actuel.y)<.12,"coupe_mini")
@@ -171,7 +213,15 @@ func _poses(ids:Array) -> void:
 				controle._touche(KEY_F)
 				await _attendre(5)
 				var haut:=1.317 if canaux._logis(actuel) else (3.312 if abri else 13.465)
-				joueur.mobile.global_position=actuel+Vector3.UP*haut
+				if id in DESSUS or id==558:
+					# Monter réellement depuis les yeux, sans injecter la caméra dans
+					# un comble fermé ou dans la dalle du donjon au repère 558.
+					var oeil:Vector3=joueur.mobile.global_position
+					var cible:=actuel+Vector3.UP*haut
+					var plafond:Vector3=passages.deplacement(oeil,cible-oeil)
+					_ok(plafond.y>actuel.y+2. and plafond.y<cible.y-.1,"plafond")
+					joueur.mobile.global_position=plafond
+				else: joueur.mobile.global_position=actuel+Vector3.UP*haut
 				await _attendre(5)
 				_ok(joueur.libre and canaux.galerie.au_sol==abri and canaux.galerie.dedans==abri,"envol")
 				controle._touche(KEY_G)
@@ -180,6 +230,7 @@ func _poses(ids:Array) -> void:
 				if not pose: print(ident," · retour du vol ",joueur.position," visé ",actuel," libre ",joueur.libre)
 				_ok(pose and canaux.galerie.au_sol==abri and canaux.pris==(actuel.y<1.09),"vol_pose")
 				if joueur.libre: controle._touche(KEY_F)
+				if id in DESSUS: await _depuis_le_ciel(id,actuel)
 			if id==ids[-1]:
 				await _verifier_halte()
 				_ok(passages.canaux!=null and passages.halte.lire().get("lieu","")=="004.rovia" and passages.canaux.galerie.au_sol==abri,"halte")

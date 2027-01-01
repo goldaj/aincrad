@@ -246,6 +246,14 @@ def chantier(sortie):
     a=SOL+Y*6.014
     r=g.r
     o.bloc(a+Y*2.177,(25.484,4.461,17.119),"f3e7d3",CHAUX)
+    # Quatre parements sans ajouter un plancher sous les tuiles.
+    for j in range(4):
+        u=radial(j*pi*.5)
+        v=u.cross(Y)
+        w,d=(25.484,17.119) if j%2==0 else (17.119,25.484)
+        q=a+v*d*.5-Y*.061
+        f,g0=q-u*w*.5,q+u*w*.5
+        c.face([f,g0,g0+Y*4.511,f+Y*4.511],PLINTHE,PLEIN)
     o.bloc(a+Y*.072,(26.114,.372,17.765),PLINTHE,GRÈS)
     for j in range(4):
         u=radial(j*pi/2.)
@@ -265,9 +273,9 @@ def chantier(sortie):
             for i in range(8):
                 t=X*cos(tau*i/8)+Y*sin(tau*i/8)
                 o.poutre(p,p+t*.764,.065,OR,LAITON)
-    toit(o,o,a+Y*4.436,Z,17.185,25.572,4.933,r,"994838")
+    toit(o,o,a+Y*4.436,Z,17.185,25.572,4.933,r,"994838",contact=c)
     # Second versant au-dessus du bras d'eau, traversé de fenêtres hautes.
     a=SOL-Z*16.769+Y*5.93
-    toit(o,o,a,Z,16.414,25.717,2.232,r,"674f45",True,"eed7b8",ARDOISE)
+    toit(o,o,a,Z,16.414,25.717,2.232,r,"674f45",True,"eed7b8",ARDOISE,contact=c)
     g.ajouter("atelier_naval",o,c)
     g.finir(SOL,34.)
