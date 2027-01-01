@@ -112,18 +112,24 @@ func _destinations_banc(ids:Array,site:String,propriete:String,rang:int,secteur:
 				_regard(direction,assiette)
 			await _cadres(id,r)
 		if "--vol" in controle.args:
-			controle._touche(KEY_F)
-			await _attendre(6)
-			joueur.mobile.global_position=joueur.position+Vector3.UP*18.
-			controle._touche(KEY_G)
-			await _attendre(12)
-			_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15,"vol_pose")
-			if joueur.libre: controle._touche(KEY_F)
+			await _vol_vertical(id,attendu)
 		if "--carte" in controle.args and id==ids[-1]:
 			await _verifier_halte()
 			_ok(passages.get(propriete)!=null and passages.halte.lire().get("lieu","")==cle_halte,"halte")
 	controle.mesures["etapes_%03d"%rang]=ids.size()
 	if album: jeu.interface.hud.show()
+
+func _vol_vertical(_id:int,attendu:Vector3) -> void:
+	await _poser_vol(attendu,18.,"vol_pose")
+
+func _poser_vol(attendu:Vector3,hauteur:float,libelle:String) -> void:
+	controle._touche(KEY_F)
+	await _attendre(6)
+	joueur.mobile.global_position=joueur.position+Vector3.UP*hauteur
+	controle._touche(KEY_G)
+	await _attendre(12)
+	_ok(not joueur.libre and joueur.is_on_floor() and joueur.position.distance_to(attendu)<.15,libelle)
+	if joueur.libre: controle._touche(KEY_F)
 
 func _parcours_banc(site:String,propriete:String) -> void:
 	var d:Dictionary=passages.plan

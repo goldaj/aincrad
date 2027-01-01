@@ -17,6 +17,24 @@ func _cadres(id:int,r:RefCounted) -> void:
 		jeu._repere(id)
 		await _attendre(18)
 
+func _vol_vertical(id:int,attendu:Vector3) -> void:
+	if id!=ST.SEUIL:
+		await super._vol_vertical(id,attendu)
+		return
+	# Depuis le ciel, le lanternon intercepte le rayon. Vérifier le toit
+	# indépendamment de la pose sous l'auvent et du vol en plein air.
+	var dessus:Vector3=passages.appui(joueur.position+Vector3.UP*18.)
+	print(ident," · couverture ",dessus)
+	_ok(dessus.is_finite() and dessus.y>attendu.y+3. and dessus.y<attendu.y+10.,"couverture")
+	await _poser_vol(attendu,2.4,"sous_auvent")
+	var point:=Vector3(3132.69283,7.,-3495.70675)
+	joueur.placer(point,0.,.0,true)
+	passages.talpha.suivre(point,point,true)
+	await _attendre(16)
+	await _poser_vol(point,18.,"vol_pose")
+	jeu._repere(id)
+	await _attendre(16)
+
 func _altitude_sonde(nom:String) -> float:
 	if nom=="auberge": return 16.
 	if nom=="cascade": return 9.
