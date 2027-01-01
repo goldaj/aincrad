@@ -937,6 +937,20 @@
       },
       "preuve": "docs/plateau/essais.md#tonnellerie-des-sources-e00046--contrôle-final-du-1-janvier-2027",
       "plan_sha256": "e81bdf7d2ad08925cb799c534f6a607498dcf830af32b2e115e976ffd6a65fec"
+    },
+    "E00047": {
+      "checks": {
+        "collisions": true,
+        "assets_graphiques": true,
+        "regression": true,
+        "carte": true,
+        "entree_sortie_E": true
+      },
+      "assets_sha256": {
+        "jeu/art/interieurs_001/e00047.glb": "7618ae0f721ea0e1d9814567b66ba6bcbe32d11d8897399e2ba13c9786ba816f"
+      },
+      "preuve": "docs/plateau/essais.md#logis-des-joncs-souples-e00047--contrôle-final-du-1-janvier-2027",
+      "plan_sha256": "360b5de462e8866cc7b151892f611b33dcb5e74e435ed36c47d8ba82a8781bb3"
     }
   },
   "format": "aincrad.qa-interieurs-001/1"

@@ -1508,3 +1508,7 @@ Adresse originale 100044, intérieur non canonique, carte indépendante, accès 
 ### Tonnellerie des sources (E00046) — 1 janvier 2027
 
 Adresse originale 100046, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/001/e00046.md) et [recette finale](essais.md#tonnellerie-des-sources-e00046--contrôle-final-du-1-janvier-2027).
+
+### Logis des joncs souples (E00047) — 1 janvier 2027
+
+Adresse originale 100047, intérieur non canonique, carte indépendante, accès et retour E. [Fiche](../atelier/interieurs-001-e00047.md) et [recette finale](essais.md#logis-des-joncs-souples-e00047--contrôle-final-du-1-janvier-2027).

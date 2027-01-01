@@ -3688,3 +3688,19 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Tonnellerie des sources : les trois anneaux et trois outils de l'etabli ont ete rearranges sans suppression (427 croisements stricts indesirables cibles elimines), plan et mobilier conserve. Avis artistique independant favorable au standard historique; regression E44 verifiee. Aucune affirmation de zero intersection globale.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `50e8a37ce02ec77a7d9f555d00c92a365eff832ce41a7cdc8cc1730f492710dd`, plan QA `4049d3af372bd66501356a3f294ded624777e734721f709c9977730df3949578`, revue indépendante `94f6b95303fdb1efc7313f9d070357b766a87cdda345a1e287cb2a4d9bd40834`. Reçu de régression prospectif `b4198beef877eb7e6741f2873f7a17bf9e00d852f8953550a6d170784c66c268`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Logis des joncs souples E00047 — contrôle final du 1 janvier 2027
+
+Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et soir, banc graphique isolé ; intégration `cd99833756241382754d9528020606bdcde4fc5a`. [Fiche](../atelier/interieurs-001-e00047.md). GLB `7618ae0f721ea0e1d9814567b66ba6bcbe32d11d8897399e2ba13c9786ba816f`, plan canonique `360b5de462e8866cc7b151892f611b33dcb5e74e435ed36c47d8ba82a8781bb3`. Recette isolée : 971/971 contrôles, 62 nouvelles vues, 498.36 m à pied. Entrée et sortie E et carte propre.
+
+| Banc | Résultat | SHA-256 journal de sortie |
+|---|---|---|
+| geometrie | 91/91, 0 vues | `6bb9b8da8180a28369e426bdc077c39fc2b236c739d771e0bbf372556af4b8ec` |
+| marche | 270/270, 0 vues | `3edbedf53f7abfafd2259b30f4fc0b4db0b62a733d963a8250cff0129af23768` |
+| jour | 305/305, 31 vues | `8b755607ba6fdecfb4b652946b965fd94849e77e0dbca26773df8bcbf7f680ea` |
+| soir | 305/305, 31 vues | `98e15ec216a3374a15108c09b7c2e0d073200f4c677afc8e7863dc2204666190` |
+| Régression E00046 | 170/170 | `557137bae93ed2bdd4f64dc96a98333f474c900d5d1b7febdadf09879beb8fc4` |
+
+Logis des joncs souples : contrôle ciblé des rideaux, des attaches et du pot de joncs, artisanat de vannerie et trois niveaux conservés. Revue indépendante favorable au standard historique, 62 vues jour/soir et régression E46. Aucune affirmation d'absence exhaustive d'intersections ni de qualité AAA.
+
+Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `f582d9d6d9a97cfe8f2a268593bf9852ce7776c9ffefdcf75c56964fffd981d5`, plan QA `0bce07a6e83bec8c6dc0b5eb95ad5706debcb7f643b9991498be4bef25f23b1a`, revue indépendante `36ee69f1989ac61111a515ceb9e4b2349113be0a54b175ce9cfae553370cf25a`. Reçu de régression prospectif `e96c1bf92005c309970211998fc221ad6fdfd522aadc47380e7df1f6125882e9`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.

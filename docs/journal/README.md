@@ -2891,3 +2891,5 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00044** — [Recette finale](../plateau/essais.md#atelier-des-oiseaux-de-cuivre-e00044--contrôle-final-du-1-janvier-2027) : 483/483, 46 nouvelles vues, 168.90 m à pied et régression E00042 256/256. Revue indépendante favorable.
 
 - **Assistant · E00046** — [Recette finale](../plateau/essais.md#tonnellerie-des-sources-e00046--contrôle-final-du-1-janvier-2027) : 620/620, 46 nouvelles vues, 187.04 m à pied et régression E00044 122/122. Revue indépendante favorable.
+
+- **Assistant · E00047** — [Recette finale](../plateau/essais.md#logis-des-joncs-souples-e00047--contrôle-final-du-1-janvier-2027) : 971/971, 62 nouvelles vues, 498.36 m à pied et régression E00046 170/170. Revue indépendante favorable.
