@@ -1,5 +1,23 @@
 # Vérifications de la promenade
 
+## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
+
+Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.
+
+Godot 4.8 a achevé l’import sans diagnostic. Les 79 descripteurs changés uniquement par leurs fins de ligne ont retrouvé leur état de départ après comparaison. Sur cette combinaison, le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) a donné les résultats suivants.
+
+| Arguments de l’atelier | Contrôles | Écarts |
+|---|---:|---:|
+| `--rovia --porte` | 10 | 0 |
+| `--karluin --porte` | 13 | 0 |
+| `--rovia --optique --carte --vol --vues=580,581,515,534` | 55 | 0 |
+| Même série avec `--court --album`, en rendu isolé | 73 | 0 |
+
+La contre-vérification des vues 534 et 581 distingue la montée du fanal, le chemin au jardin et les arches depuis la barque. La grande pente de l’arrière-plan garde une trame répétitive. Le profil de travail sur écran ne mesure ni les performances du casque ni celles du profil Max. La réception par le propriétaire reste distincte.
+
+Les quatre essais de `test_gabarit_trajet.py`, les quatre de `test_raccords_plan.py` et le passage de `karluin_gabarits.py` sur les modèles du 005 réussissent. Les tests de pente portent sur le code ajouté après la première série du moteur. Le contenu chargé en jeu est inchangé depuis cette série. Ces contrôles ne constituent pas une livraison Windows.
+
+
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
 ## Le petit théâtre des coulisses · 31 décembre 2026
@@ -204,6 +222,14 @@ Le [générateur](../../outils/plateau/karluin_emprises.py) lit les surfaces de 
 
 `python -B outils/plateau/karluin_emprises.py --verifier` compare le fichier par octets. Huit niveaux obtenus, deux au Blink & Brink, un au café et cinq entre le plancher des tabletiers et le palier bas. Les quatre volées y sont dans le sens montant. Vérification des 30 et 31 décembre 2026 en UTC avec la copie de raccord. Les cartes des départs 662, 663, 604, 664, 665, 643, 655 et 656 donnent 130 contrôles réussis, puis 75 sur la reprise du mobilier (662, 663, 655, 656). Contre-épreuve sur les plans 533, 573, 574 et 579 du 004, **57 contrôles réussis**. Pour ces essais, utiliser `--karluin --carte --vues=662,663,655,656` ou `--rovia --carte --vues=533,573,574,579`. Ajouter `--album` sur le bureau isolé pour contrôler visuellement les échelles.
 
+
+### Gabarit sur une voie en pente
+
+Depuis la racine, avec NumPy, lancer `python -B outils/tests/test_gabarit_trajet.py`. Quatre essais couvrent un modèle réorienté et étiré, la montée et la descente, un coin vide malgré le recouvrement des boîtes, deux largeurs et le rejet des voies impossibles. Les 18 vérifications de décor de `python -B outils/plateau/karluin_gabarits.py` ont conservé leur résultat au passage à la méthode commune.
+
+Une voie est une suite de points de pied **X, Y vertical, Z** en mètres. Depuis un outil de `outils/plateau`, créer `test = Degagement({"lieu": points})` avec `from gabarit_trajet import Degagement`. Passer le chemin du dossier et les noms sans suffixe à `test.lire(dossier, noms)`. Pour les modèles placés par `Fabrique.pose`, donner en troisième argument le dictionnaire du registre des quartiers. Terminer par `test.verifier("lieu")`. Les sources des modèles et les volumes de contact utilisent les mêmes sept valeurs de pose que le jeu.
+
+La hauteur par défaut est 2,079 m. Pour les contacts, le passage laisse 36,9 cm de part et d’autre de l’axe à partir de 4,2 cm du sol. Le décor visible laisse 54,2 cm par côté au-dessus de 24,5 cm pour tolérer les nez de marche. Les arguments `contact`, `visible` et `hauteur` modifient ces dimensions. Le cisaillement suit la pente entre deux paliers. Les virages restent à contrôler en marchant, tout comme les surfaces de soutien, l’ouverture des portes et la hauteur des rampes.
 
 ## Les huit maisons de métier · 30 décembre 2026
 
