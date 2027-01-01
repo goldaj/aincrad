@@ -4,6 +4,7 @@ from random import Random
 
 X0,Z0=-700.,-2650.
 TERRE=26.
+LONGUEUR=15.4
 RUES=(31.,71.,111.)
 ALLÉES=(51.,91.,131.)
 
@@ -41,6 +42,19 @@ def maisons(d):
         formes[x,z]=forme
         yield forme,x,z,a,w,e,r.uniform(.907,1.053),fx,fz
     assert len(formes)==64 and moulins==3
+
+
+def decalage(k):
+    return (.0,1.83,-1.89,.0)[k%4]
+
+
+def devantures(logis):
+    # Mesurer au milieu des façades et garder une marge pour le déport des portes.
+    # Distinguer décalage, auvent, enseigne et famille de couleur.
+    from variantes_plan import repartition
+    teintes=(0,1,2,0,0,1,2,3,0,1,2,0)
+    traits=[(decalage(k),k%3,k%5,teintes[k]) for k in range(12)]
+    return repartition([(x,z) for *_,x,z in logis],traits,88.)
 
 
 def haies():

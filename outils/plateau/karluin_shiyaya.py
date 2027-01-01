@@ -8,7 +8,7 @@ from karluin_verger import *
 import karluin_shiyaya_plan as bourg
 
 
-LONGUEUR=15.4
+LONGUEUR=bourg.LONGUEUR
 EPAISSEUR=10.6
 CHAULAGE=("d5cf9f","ead6bc","cfd4b9","e9bb8a","b5c5b7","ceada2",
           "efdeb7","d6c3a9","d5d3c5","e1b696","c7cab7","e9c999")
@@ -192,6 +192,31 @@ def tige(o,p,u,v,r,j):
         o.fut(t-Y*.216,t,.037,.086,("af647e","846099","efc347","f2e7ac")[j%4],PETALE,6)
 
 
+def porche(o,d,p,k,ton,fond,r):
+    """Petit pignon à deux pans, rosace de cuivre et gerbes sur les joues."""
+    faîte=p+Y*3.958
+    pied=p+Y*3.457
+    for s in (-1,1):
+        a=pied+X*s*2.087
+        # Cinq planches jointives, lames d'égout et tasseau en sous-face.
+        t=melange(ton,.746)
+        o.poutre(a+Z*.55,faîte+Z*.55,.137,t,BOIS,1.189)
+        o.poutre(a+Z*1.142,faîte+Z*1.142,.11,PEAU,BOIS)
+        for j in range(5):
+            b=Y*.077+Z*.589
+            q=a.lerp(faîte,(j+.028)/5.)
+            fin=a.lerp(faîte,(j+.972)/5.)
+            d.poutre(q+b,fin+b,.061,melange(ton,.81+.05*j),BOIS,1.176)
+        d.poutre(a+Z*1.221,faîte+Z*1.221,.042,ÉCLAT,LAITON)
+        for j in range(2):
+            tige(d,a-X*s*(.183+.29*j)+Z*1.055,X,Z,r,j+k)
+    o.poutre(pied-X*2.02+Z*1.018,pied+X*2.02+Z*1.018,.146,BOISERIE,BOIS)
+    o.poutre(pied+Z*1.032,faîte+Z*1.032,.134,PEAU,BOIS)
+    q=pied+Z*1.202+Y*.163
+    disque(o,q,Z,.212,.142,fond,ÉMAIL,16)
+    rosace(d,q+Z*.078,X,Y,.178,ÉCLAT,LAITON,5+k%4)
+
+
 def herbier(g,k):
     o=motif(g,FAÇADES,"Simples%02d"%k)
     c=g.contact(FAÇADES,o.nom)
@@ -200,7 +225,7 @@ def herbier(g,k):
     fond=BADIGEON[(k+5)%12]
     ton=BADIGEON[k%12]
     gauche=1 if k%2 else -1
-    x=(.0,1.83,-1.89,.0)[k%4]
+    x=bourg.decalage(k)
     p=X*x+Z*.129
     # Appui bas et double vantail en bois teinté sous la lune de cuivre.
     o.bloc(p+Y*1.392,(2.326,2.878,.336),BOISERIE,BOIS)
@@ -222,7 +247,17 @@ def herbier(g,k):
         lumiere_mur(o,a,X,.891,LAIT)
         q=p+X*s*1.739+Y*3.465
         console(o,q,X,Z,.772)
-    if k%3==2:
+    # Les pas de pierre restent au ras de la pelouse, entre le
+    # perron et la limite du dégagement réservé devant la façade.
+    for j in range(3):
+        for i in (-1,1):
+            t=X*(x+.547*i+.031*sin(k+j))+Z*(1.243+j*.214)
+            o.bloc(t-Y*.029,(1.061,.079,.195),melange(CALCAIRE,.81+.056*((i+j+k)%4)),GRÈS)
+    for i in (-1,1):
+        d.bloc(p+Y*.072+X*i*1.289+Z*.617,(.063,.008,.592),fond,ÉMAIL)
+    if k%3==1:
+        porche(o,d,p,k,ton,fond,r)
+    elif k%3==2:
         banne(o,p+Y*3.716,X,4.209,.982,.316,fond,9,True,ECRU,.053)
     else:
         o.poutre(p-X*2.007+Y*3.465+Z*.713,p+X*2.007+Y*3.465+Z*.713,.192,PEAU,BOIS)
@@ -256,17 +291,17 @@ def construire(racine,nom):
     relief=lecture(racine)
     for k in range(15): maison(g,k)
     for k in range(12): herbier(g,k)
-    for k,x,z,a,w,e,h,fx,fz in bourg.maisons(relief.plan):
+    logis=list(bourg.maisons(relief.plan))
+    for (k,x,z,a,w,e,h,fx,fz),n in zip(logis,bourg.devantures(logis),strict=True):
         q=point(fx,bourg.TERRE,fz)
         assert abs(relief.hauteur(fx,fz)-q.y)<.005
         t=point(x,bourg.TERRE,z)
-        r=Random(round(7797*x+221*z))
-        n=r.randrange(12)
         profil=(w/LONGUEUR,h,e/EPAISSEUR)
         face=(profil[0],h,1.)
         g.pose(TERROIR,"Sechoir%02d"%k,t,a,profil)
         g.pose(OUVRAGES+str(k//5),"Lucarnes%02d"%k,t,a,profil,139)
         g.pose(FAÇADES,"Simples%02d"%n,q,a,face,247)
         g.pose(DENTELLES+str(n//4),"PorteSimples%02d"%n,q,a,face,106)
-        g.eclairer(q+Y*2.232*h+radial(a+pi*.5)*.889,CHAUDS[n%len(CHAUDS)],6.42,1.51)
+        seuil=q+radial(a)*(bourg.decalage(n)*profil[0])
+        g.eclairer(seuil+Y*2.232*h+radial(a+pi*.5)*.889,CHAUDS[n%len(CHAUDS)],6.42,1.51)
     g.finir(ZERO,22.,appuis=[TERROIR,FAÇADES])
