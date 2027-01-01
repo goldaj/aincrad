@@ -203,7 +203,7 @@ func _reperes(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-601 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			var logis:=preload("res://interface/plan_logis.gd")
-			var dedans:=id in [604,655,656,662,663,664,665,666,667]
+			var dedans:=id in [604,614,655,656,662,663,664,665,666,667,669,671,672,674,675,676]
 			if dedans:
 				_ok(absf(logis.etage(ui.carte.plan,Vector2(actuel.x,actuel.z),actuel.y).get("hauteur",-INF)-actuel.y)<.108,"coupe")
 				if album: await controle._photo("coupe_%d"%id)

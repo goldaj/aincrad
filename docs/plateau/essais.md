@@ -391,7 +391,7 @@ Le contrôle du dernier palier entre directement par le 311. Il ne valide pas le
 
 Une maquette séparée du marché de Karluin employait `halles.glb`, déjà occupé dans le jeu par les cinq halles de Mananarena. L’essai a permis de changer ce nom avant fabrication sur la branche et de garder le modèle de la mine intact.
 
-Dans une fabrique de quartier, appeler `garde_lots.reserver(racine, plateau, nom, lots)` avant le premier enregistrement. Conserver la liste rendue dans `exports`, comme le fait la fabrique de `karluin_pierre.py`. Aucun import de Blender n’est requis pour tester la réservation. Une scène peut emprunter les modèles d’une autre pour ses propres poses. Elle ne peut pas se les attribuer à l’export. La comparaison ignore la casse. Cette vérification protège les noms dans la copie de travail, elle ne sérialise pas deux écritures concurrentes du registre. Garder une seule fabrication à la fois par dossier.
+Dans une fabrique de quartier, appeler `garde_lots.reserver(racine, plateau, nom, lots, modeles=banques)` avant le premier enregistrement. L’argument `modeles` reçoit les banques déclarées par la recette. Un essai de fabrication des maisons de Shiyaya a révélé que la liste des poses pouvait être complète alors que les modèles n’avaient pas été ajoutés aux volumes à exporter. Le cinquième test ci-dessous intercepte cet oubli avant l’écriture et accepte une recette qui ne fait que placer des modèles existants. Conserver la liste rendue dans `exports`, comme le fait la fabrique de `karluin_pierre.py`. Aucun import de Blender n’est requis pour tester la réservation. Une scène peut emprunter les modèles d’une autre pour ses propres poses. Elle ne peut pas se les attribuer à l’export. La comparaison ignore la casse. Cette vérification protège les noms dans la copie de travail, elle ne sérialise pas deux écritures concurrentes du registre. Garder une seule fabrication à la fois par dossier.
 
 ```powershell
 python -B outils/tests/test_garde_lots.py
@@ -449,6 +449,67 @@ Le 1ᵉʳ janvier, six essais de méthode passent, dont une pointe hors du senti
 ### Volées communes aux marches et aux cartes du 005
 
 Les coupes n’ont besoin que de la cote basse, de la cote haute, des deux positions et de la largeur. Dans [profil_volees.py](../../outils/plateau/profil_volees.py), `profil(debut, fin, marches, largeur, repos)` répartit le giron dans le plan après déduction des repos. Les points sont exprimés en mètres est, altitude, sud. `points(volees)` redonne les arêtes du trajet en montée ou en descente, `volee.coupe()` garde toujours l’ordre bas–haut attendu par `niveaux_plan.batiment`. Les nombres de marches peuvent différer par volée. Le contrôle `python -B -m unittest discover -s outils/tests -p "test_profil_volees.py"` vérifie les repos en diagonale, la descente, les arêtes communes et le rejet des profils impossibles. Quatre essais réussis. Les seuils de pente du lieu et le contrôle en jeu restent à la charge de la recette.
+
+### 005 · Les deux jardins, la loge et les caves du vieux château
+
+Le plan initial réserve le point du château et l’entrée du sous-sol. Le chantier lit les coordonnées du relevé et utilise le même [profil de volée](../../outils/plateau/profil_volees.py) pour répartir les marches à giron constant, réserver la longueur de chaque palier et remettre les extrémités dans l’ordre bas–haut des cartes. Le [contrôle de secteur](../../outils/plateau/karluin_gabarit_site.py) ajoute aux GLB locaux les exemplaires placés dans le registre, y compris les banques réemployées d’un quartier voisin. La [patine des lices](../../outils/plateau/karluin_lichen.py) peut aussi couvrir les murs d’un autre site sans répéter ses lacunes à l’identique. Les choix de couleur, de voûte, de limon et de garde-corps restent dans la fabrique locale. Les 148 marches de la loge gagnent 26,64 m. La descente en compte 64 puis deux fois 28, de 49 à 28,408 m.
+
+Les [exemples d’occlusion de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html) ont servi à interposer des piles et des tympans pleins entre les salles. Pas de calcul d’occlusion précuit. Les [plages de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) servent à séparer les silhouettes lointaines des ferrures, feuillages et joints de proximité. Les [limites du rendu par MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) motivent le découpage des vergers et du mobilier en cellules du registre. Les deux salles enterrées gardent leur portée propre.
+
+```powershell
+python -B -m unittest discover -s outils/tests -p "test_profil_volees.py"
+python -B outils/plateau/karluin_lieux.py
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . fonte courtine
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . donjon preau barbacane
+python -B outils/plateau/karluin_emprises.py
+python -B outils/plateau/karluin_emprises.py --verifier
+python -B outils/plateau/controle_chateau_005.py
+python -B outils/plateau/controle_quartiers_005.py
+```
+
+Après import, les [contrôles isolés](../../outils/README.md#essais-windows-en-arrière-plan) prennent `--karluin --vues=608,668,669,670,671,672,673 --carte --revers` pour le plan, les trois échelles et les retours, puis `--karluin --trajets --voies=5,9,herse,loge_haute,est_ouest,clefs,cloche,aula,carillon,miroirs` pour la marche aller-retour. Pour la contre-revue, ajouter `--album` aux vues en séries courtes et conserver les quatre directions. La surface et les caves se contrôlent séparément.
+
+Le 1ᵉʳ janvier, les 79 contrôles des sept départs, dont les six nouvelles coupes, passent. La contre-revue du jeu a relevé un reflet de maison dans les vitraux de la galerie, une entretoise sans appui et une rosace de façade reportée au sol par erreur. Les vues des caves (51 contrôles) et celles des quatre départs extérieurs (72) ont été reprises après correction. La marche et le contrôle de gabarit ont aussi conduit à dégager les deux jardins et à abaisser deux flèches. Le point culminant est à 105,614 m pour une dalle à 108,44 m. La vérification finale porte sur 2 752 085 triangles et 97 tronçons. 42 scènes, 124 banques et 32 941 poses au registre du plateau.
+
+Avant la dernière reprise des abords, les dix parcours aller-retour totalisaient 16 948,97 m sans choc, perte d’appui ou repositionnement. Après reprise des lices, les huit parcours locaux rejoués dans les deux sens totalisent 2 269,31 m avec un pas vertical maximal de 39,59 mm, sans choc, perte d’appui ou repositionnement (27 contrôles). La vue depuis la herse montre encore le terrain nu au-delà des lices. Ces essais sur PC ne valent ni avis du propriétaire ni test du casque.
+
+### 005 · Appuis sur la pente et cellules de bord de voie
+
+Le [calcul d’assise](../../outils/plateau/assise_sol.py) lit le relief triangulé au centre et sur un quadrillage de la semelle orientée de chaque modèle. Le pas est une borne supérieure. La plus forte cote admissible laisse le minimum de recouvrement sous le point bas. La plus faible cote évite de noyer le modèle au point haut. En cas d’incompatibilité, la place reste libre pour une autre forme. C’est un sondage aux points de la semelle. Il faut ensuite contrôler les volumes rapportés et marcher sur les deux bords.
+
+Le 005 réutilise la [ligne du 004](../../outils/plateau/rovia_lieux.py) et les [cellules comprimées RP01](../../outils/plateau/secteurs_plan.py) des berges. Le [contrôle d’annexe](../../outils/plateau/controle_annexe.py) réemploie le lecteur de blocs et de poses du 004 sans dépendre de ses noms de banque. Il vérifie la continuité des données du fichier, la présence des modèles, l’orientation finie, l’échelle positive et les limites des cases de 76 m. Sur les essais du 1ᵉʳ janvier, les cinq cas d’assise et les trois cas d’annexe passent, y compris les ruptures de niveau, les abscisses négatives et une fin de fichier non référencée. Les [plages de visibilité de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) ont servi à distinguer la portée du gros œuvre de celle des petits reliefs et des pousses. Les réglages de plein détail du joueur restent prioritaires.
+
+```powershell
+python -B outils/tests/test_assise_sol.py
+python -B outils/tests/test_controle_annexe.py
+```
+
+### 005 · Les deux marches sous l’eau, les bains et la place
+
+Les [masques de détail de Godot](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html) ont servi à distinguer le parement de sa couverture végétale. Sur la place moussue, les lacunes du tapis de lichen suivent les lits de pierre et les parapets par morceaux. Le feu et la couleur locale du soir sont indépendants des réglages de la carte. Pour les deux salles d’eau, la [lecture de l’écran en 3D](https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html) montre pourquoi une surface transparente ne peut pas compter sur la présence d’une autre dans la couleur opaque. Les anneaux de bronze et les pierres affleurent réellement. Les filets des robinets et de la vasque partagent le même [profil de chute](../../outils/plateau/karluin_chute.py). La seconde ordonnée de texture du lot d’eau distingue ciel ouvert, réserve sous roche et filets. Les [sorties de matière](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) séparent le poli et le grain du granite de l’opacité de la vapeur. Les deux becs rejoignent la cote de l’eau. Le contrôle de Shiyaya inspecte les trois surfaces transparentes du bain sans les compter comme des obstacles.
+
+```powershell
+python -B outils/plateau/karluin_lieux.py
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . parvis citerne bains
+python -B outils/plateau/karluin_emprises.py
+python -B outils/plateau/karluin_emprises.py --verifier
+python -B outils/plateau/controle_quartiers_005.py
+python -B outils/plateau/karluin_parvis_plan.py
+python -B outils/plateau/karluin_citerne_plan.py
+python -B outils/plateau/karluin_bains_plan.py
+```
+
+Après import, compléter `--karluin` dans le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) avec chacun des arguments suivants.
+
+- `--vues=605,614,626,674,675,676 --carte --revers`
+- `--trajets --rues --voies=ruines_nord,ruines_ouest,travee,foyer,margelle,angle_froid,rue_01,rue_04,rue_05,rue_07`
+- `--trajets --voies=7,acces_citerne,quai_citerne,vasque,citerne_haute`
+- `--trajets --voies=bains,palmes,chaises,pignon`
+- En image, `--album --vues=605,614,676 --revers --carte`, puis `--album --vues=626,674,675 --revers --carte` et `--album --couchant --echantillons --point=feu,378.16,19.74,3552.37,351.76,19.81,3561.43`.
+
+Le 1ᵉʳ janvier, les vérifications ont conduit à écarter le puits du kiosque, à dégager les deux traversées de la place et à déplacer une poterie et des feuillages autour de la citerne. La contre-revue du premier bain montrait des rides sans filet sous les becs. Les filets sont maintenant visibles des deux côtés et la seconde passe a étoffé le contour de la trémie, les canalisations et le seuil du canal. Le paramètre `couches_eau` du matériau partagé reste inactif par défaut. Seul Karluin l’active pour ses toits et ses jets. Le 006 conserve le traitement de ses rives.
+
+Les gabarits de la place, de la réserve et des bains couvrent respectivement 29, 41 et 36 tronçons. 45 sources, 132 banques de modèles, 33 120 poses, 76 départs et 24 coupes dans le registre du 005. Sur PC, les six départs passent 75 contrôles de pose, de vue de retour, de halte et de carte. Vingt trajets à Karluin et dix-huit autour des pièces d’eau, dans les deux sens, donnent 10 666,05 m au cumul des deux séries. Aucun choc, aucune perte d’appui ni reprise. Le plus grand pas vertical mesuré est de 3,82 cm. Contre-revue des captures à hauteur d’œil, dans l’escalier, au bord et dans l’eau. La reprise des becs et celle de la citerne passent 40 contrôles chacune. La place au couchant en passe 37, la vérification des deux extérieurs de jour avec la carte en passe 41. Le dos de la place donne encore sur une rue peu meublée. La sélection explicite des couches a été isolée à la clôture du lot. Vérifier de nouveau les eaux des deux étages dans la recette intégrée. Pas de mesure au casque.
 
 ## Les huit maisons de métier · 30 décembre 2026
 

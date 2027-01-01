@@ -14,7 +14,7 @@ from garde_lots import reserver as reserver_sorties
 class Fabrique(FabriqueCommune):
     """Réserver chaque GLB avant que Blender écrive la scène et ses modèles."""
     def finir(self,centre,distance=31.,**annexes):
-        sorties=reserver_sorties(self.cible,self.plateau,self.nom,self.lots)
+        sorties=reserver_sorties(self.cible,self.plateau,self.nom,self.lots,modeles=self.banques)
         super().finir(centre,distance,exports=sorties,**annexes)
 
 BASALTE="485168"

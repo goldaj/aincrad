@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 
 
-def verifier_sorties(art, chantiers, nom, sorties):
+def verifier_sorties(art, chantiers, nom, sorties, *, modeles=()):
     demandes = {}
     for cle in sorties:
         if not cle or any(x in cle for x in ("/", "\\", ":")) or cle.strip() != cle:
@@ -15,6 +15,11 @@ def verifier_sorties(art, chantiers, nom, sorties):
         if cle.casefold() in demandes:
             raise ValueError(f"{nom} · sortie répétée {cle}")
         demandes[cle.casefold()] = cle
+    # Un lot déclaré comme modèle peut être instancié sans jamais avoir
+    # été ajouté à la scène. Les simples emprunts ne déclarent aucun modèle.
+    absents = sorted(set(modeles) - set(demandes.values()))
+    if absents:
+        raise ValueError(f"{nom} · modèles non exportés {absents}")
     for scene, fiche in chantiers.items():
         if scene == nom:
             continue
@@ -32,9 +37,9 @@ def verifier_sorties(art, chantiers, nom, sorties):
                 raise ValueError(f"{nom} · {f.name} existe déjà dans {f.parent.name}")
 
 
-def reserver(racine, plateau, nom, lots):
+def reserver(racine, plateau, nom, lots, *, modeles=()):
     racine = Path(racine)
     f = racine/"jeu/monde"/f"quartiers_{plateau}.json"
     registre = json.loads(f.read_text(encoding="utf-8"))["chantiers"] if f.is_file() else {}
-    verifier_sorties(racine/"jeu/art"/plateau, registre, nom, lots)
+    verifier_sorties(racine/"jeu/art"/plateau, registre, nom, lots, modeles=modeles)
     return sorted(lots)
