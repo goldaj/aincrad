@@ -1,4 +1,5 @@
 extends Control
+const Cadastre=preload("res://interface/cadastre.gd")
 const ReliefLocal=preload("res://interface/relief_carte.gd")
 const Atlas=preload("res://plateau/atlas.gd")
 ## Carte et mini-carte partagent les mêmes axes que les galeries.
@@ -17,6 +18,7 @@ var trace:=true
 var accent:=-1
 var selection:Array=[]
 var emprise:Rect2
+var cadastre:Cadastre
 var relief_local:ReliefLocal
 var paysage:Array[Texture2D]=[]
 var en_haut:=false
@@ -32,6 +34,7 @@ func effacer() -> void:
 	plan={}
 	en_haut=false
 	paysage.clear()
+	cadastre=null
 	if relief_local: relief_local.vider()
 	queue_redraw()
 
@@ -43,6 +46,7 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	interieur=""
 	en_haut=false
 	paysage.clear()
+	cadastre=null
 	if relief_local: relief_local.vider()
 	if d.get("format","")=="aincrad.zumfut/1":
 		paysage.append(load("res://art/zumfut/carte.png"))
@@ -81,7 +85,9 @@ func quartier(bourg:=false) -> void:
 
 func sous_roche() -> bool:
 	if mini or accent<0: return plan.get("sous_voute",false)
-	return (int(plan.premier)+accent) in plan.get("sous_roche",[])
+	for id in plan.get("sous_roche",[]):
+		if int(id)==int(plan.premier)+accent: return true
+	return false
 
 func cadrer() -> void:
 	interieur=""

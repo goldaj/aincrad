@@ -1,5 +1,6 @@
 extends RefCounted
 ## Plan de plateau. Les groupes de destinations et les légendes appartiennent au lieu.
+const Cadastre=preload("res://interface/cadastre.gd")
 const OR=Color("f8ce81")
 const SOMBRE=Color("0a222d")
 const CLAIR=Color("c4e7d4")
@@ -72,6 +73,13 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 	if c.mini: return
 	var pied:=Vector2(23,c.size.y-24)
 	var pas:=1000 if tout else (100 if c.pas>1. else 50 if c.pas>.45 else 20)
+	if not tout:
+		var fond:=Color(SOMBRE,.84)
+		c.draw_circle(Vector2(36,26),21.,fond,true,-1.,true)
+		var w:=maxf(68.,pas/c.pas+18.)
+		c.draw_rect(Rect2(pied-Vector2(9,29),Vector2(w,38)),fond)
+		for bout:Vector2 in [pied,pied+Vector2.RIGHT*pas/c.pas]:
+			c.draw_line(bout,bout+Vector2.UP*5.,OR,1.5,true)
 	c.draw_string(c.police,Vector2(19,31),"N  ↑",HORIZONTAL_ALIGNMENT_LEFT,65,16,OR)
 	c.draw_line(pied,pied+Vector2.RIGHT*pas/c.pas,OR,2.)
 	c.draw_string(c.police,pied-Vector2(0,8),"%d m"%pas,HORIZONTAL_ALIGNMENT_LEFT,88,14,OR)
@@ -189,37 +197,27 @@ static func presenter(m:Control,dedans:bool,debut:int,groupes:Dictionary,notes:D
 
 # Quatre sommets distincts pour le remplissage. Le contour se ferme après.
 static func emprise(centre:Vector2,t:Array,pas:float) -> PackedVector2Array:
-	var axe:=Vector2.from_angle(t[5])
-	var u:Vector2=axe*.5*t[3]/pas
-	var v:Vector2=Vector2(-axe.y,axe.x)*.5*t[4]/pas
-	return PackedVector2Array([centre-u-v,centre+u-v,centre+u+v,centre-u+v])
+	return Cadastre.emprise(centre,t,pas)
 
 static func dessiner_plateau(c:Control,noms:Dictionary,galeries:=false) -> void:
 	var p:Dictionary=c.plan
 	var tout:bool=c.pas>5.
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas)
-	var coin:Vector2=c.localiser(Vector2(-float(p.rayon),-float(p.rayon)))
-	if not c.relief_local.visible and c.paysage.size()>0 and c.paysage[0]:
+	var sous:bool=galeries and not tout and c.sous_roche()
+	if not sous and not c.relief_local.visible and c.paysage.size()>0 and c.paysage[0]:
+		var coin:Vector2=c.localiser(Vector2(-float(p.rayon),-float(p.rayon)))
 		c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*(float(p.rayon)*2.)/c.pas),false)
 	if tout:
 		c.draw_arc(c.localiser(Vector2.ZERO),float(p.rayon)/c.pas,0.,TAU,240,OR,1.29,true)
+		if c.trace:
+			for i in p.voies.size():
+				var couleur:=Color("d1addd") if p.modes[i]=="souterrain" else Color("d7c6a9")
+				bandeaux(c,chemin(p,i),1.22,couleur)
 	else:
-		for i in p.annexes.size():
-			if galeries and (i>=61 and i<=71)!=p.get("sous_voute",false): continue
-			bandeaux(c,p.annexes[i],maxf(1.2,3.5/c.pas),Color("cab794"))
-		for t:Array in p.batiments:
-			var q:=Vector2(t[1],t[2])
-			# Les grandes tours peuvent déborder de l'écran de plus de 28 m.
-			if not zone.grow(.5*Vector2(t[3],t[4]).length()).has_point(q): continue
-			if galeries and (q.distance_to(Vector2(35.,3230.))<274.)!=p.get("sous_voute",false): continue
-			var centre:Vector2=c.localiser(q)
-			var coins:=emprise(centre,t,c.pas)
-			c.draw_colored_polygon(coins,Color("644435") if t[0]=="toit" else Color("313957"))
-			coins.append(coins[0])
-			c.draw_polyline(coins,Color("d9d3bb"),1.,true)
-	for i in p.voies.size():
-		if tout and not c.trace: continue
-		var couleur:=Color("d1addd") if p.modes[i]=="souterrain" else Color("d7c6a9")
-		bandeaux(c,chemin(p,i),1.22 if tout else maxf(1.65,p.largeurs[i]/c.pas),couleur)
-	if c.trace: bandeaux(c,p.axe,2.38,OR)
-	borner(c,noms)
+		if not c.cadastre:
+			c.cadastre=Cadastre.new()
+			c.cadastre.indexer(p,galeries,chemin)
+		c.cadastre.rues(c,zone,sous)
+		c.cadastre.constructions(c,zone,sous)
+	if c.trace and not sous: bandeaux(c,p.axe,2.38,OR)
+	borner(c,noms,int(sous) if galeries and not tout else -1)
