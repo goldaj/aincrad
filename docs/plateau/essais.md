@@ -1,5 +1,14 @@
 # Vérifications de la promenade
 
+## Neuf cadrages sous le Palais · 1er janvier 2027
+
+Sur `decors/001-interieurs` après `77846edb8`. Les [planches de la galerie et de la chambre blanche](passages.md#sous-le-palais-de-fer-noir) avaient déjà été [confrontées aux angles du jeu](#relecture-du-palais-et-des-douves--1er-janvier-2027). Il manquait la possibilité de les retrouver dans la même série que les vues de surface. Les commandes restent dans l’atelier.
+
+- **Depuis le seuil 1002.** Les sept vues en hauteur ont une position de marche sur leur aplomb. Les vues des colonnes et des briques se prennent à pied. La visée et la focale proviennent des neuf prises de la pièce. Une modification de la banque ne demande donc aucune recopie des axes. La sélection des prises reste dans [la fiche des regards](../../outils/plateau/regards.json).
+- **Pour une autre pièce.** Reprendre la clé du plan dans `interieur`, le repère de la carte dans `repere`, le nom de la vue dans `prise` et la hauteur du sol local dans `sol` uniquement en vol. [Le repère local d’une scène](https://docs.godotengine.org/en/stable/tutorials/3d/using_transforms.html) sert à conserver le bon décalage entre la pièce et le monde. Le [contrôle de projection](https://docs.godotengine.org/en/stable/classes/class_camera3d.html#class-camera3d-method-unproject-position) porte sur la cible après activation de la vraie salle.
+- **Résultat.** 60 stations pour 54 plans et 21 identifiants V2. Les neuf séries de coordonnées des douves et celles du générateur de visées sont identiques. Dans le jeu, les neuf appuis et les neuf directions sont retrouvés sans erreur de salle. Écart maximal de centrage inférieur à 0,001 pixel, écart d’appui inférieur à 0,1 mm. Retour par la place et restitution des options vérifiés. Ces écarts mesurent le fonctionnement du viseur et ne quantifient pas la ressemblance du décor avec l’œuvre.
+- **Direction.** Le raccord au repère du Palais est contrôlé dans la fiche d’échange. L’affichage sur la carte est du ressort du chantier d’intégration. Les écarts de perspective et de matière consignés lors de la relecture restent valables. Aucun changement de moteur, de carte, de rendu ni d’interface du jeu dans cette étape.
+
 ## Grande salle de la tour du 001 · 1er janvier 2027
 
 **But.** Avant cette reprise, cinq cadres désignaient le verre, le sol, l’allée sombre et l’estrade. Les quatre plans supplémentaires de l’épisode 2 demandaient deux vrais seuils, une vue plongeante sur la pierre colorée et une marche latérale que le sol plein de l’estrade ne permettait pas. Les [neuf repères de caméra](passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) se rejoignent dans le même décor. Les références et les prises de vue de travail restent hors du dépôt public.

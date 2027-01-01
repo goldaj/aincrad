@@ -956,6 +956,8 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Assistant.** [Neuf vues du dernier niveau](../plateau/passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) contre cinq auparavant. Les comparaisons successives du jeu et des planches fournies ont conduit à reprendre le sol, le mouvement des portes et l’escalier en biais. Une hauteur de maçonnerie entraînait seize sommets avec un battant. La pierre reste fixe après la correction. Les [contrôles](../plateau/essais.md#grande-salle-de-la-tour-du-001--1er-janvier-2027) mesurent aussi les appuis du fût excentré et la course des ouvrants. Le viseur fonctionne dans l’atelier depuis un fichier de stations extérieur et Blender peut éprouver un secteur sans refaire toute la banque. La prochaine passe porte sur les repos de la tour du 001. Les essais combinés et la livraison restent confiés à l’intégration.
 
+**Assistant.** Sur `decors/001-interieurs`, le [raccord des neuf vues souterraines](../plateau/essais.md#neuf-cadrages-sous-le-palais--1er-janvier-2027) exploite le plan intérieur livré et le repère du Palais. Les deux positions à pied et les sept vues hautes ont été contrôlées dans le jeu. Les séries se préparent sans dupliquer l’installation. La carte et le moteur restent à l’intégration.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.
