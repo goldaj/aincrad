@@ -1,0 +1,1658 @@
+{
+  "schema": "aincrad.authored-stock/2",
+  "owner": "atelier-potions",
+  "reservation_pin": "d590947d6f1ad26a8accc6f90c6cb71eb5e2f420",
+  "reservation_sha256": "47dfd01fec238846c567df6af18806cff80b2b89eee0b7dc63e301208892e4e0",
+  "toolkit_pin": "817e076633d78a16231f258a8daaad2108c82e45",
+  "shared_sources": {
+    "outils/plateau/interieurs_001_batch_tronc.py": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded",
+    "outils/plateau/batch_shared/atelier-potions/commerce_finish_r1.py": "74508b63f8b21d83032d8b6105c1abf2cbac70657b7373e362b3fe98a98aaa05",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r13.py": "45d1215b315a9b8bd073de0bdcbfbf0661f347bafac3862c0eb306aadbfa56d4",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r14.py": "4c79c1b0f6f4da1acaa8e50c98a3baf5f169ffaa27d6f34ec4f1acea56c84161",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r15.py": "f1c3aa0c352c58d4135634463153b7958ce6d1cbba7b835c9a6b79865c27c38b",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r16.py": "046143bf67afe138c2474a09d4e03fd0c939cd1e6116a56486143f65296a4350",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r17.py": "b88efb26603e53acec4d2da265c95e2e931565c250a21926fc3afe2383bc8603",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r18.py": "ee0c84b188e3d12fb0aaa30a789b3c5dcf29d08bbcb7c4bd7452ba3af60b5c93",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r19.py": "22da33236c2b187131997bf3dc3fa9d819eb87e55897dc1e27b55d1b780ca033",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r20.py": "ca8d3cf7a48115706cfa4b4a5edd846d2137d58f61a03d9aac7e32c58c7226e4",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r21.py": "39ace1b67e2e1963884d224aeca24c4f75a3f199be6ae06d69052649a9bfd2cc",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r22.py": "a089b87ae899fec376b80a4a0ecd5b1df57902f009025480f07133a64519273a",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r23.py": "27f3584a2c82e01a0aca0355a4ef7682f9c62ac0a12c3758d35548f74355ea6f",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r24.py": "f9fd2b752a40d8ce28bea4684a7d1fdcfa3d6883d4760a15bef6397c55121501",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r25.py": "46307542eb9e4e2075a63e69f1d6cb08af8a955177d5a7feb0d1a14acd26febb",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r26.py": "3fcd3ab627fdc948c250883634ecd6019ea43071fed8ca5bd0f8179f5366b10e",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r27.py": "4521f40a827f1c6ca9da525a1533736dd2670b4d63b293ab3c1ba0831b009002",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r28.py": "6f8a4b8d91e2fb503accf919450a2b2c41c6a58fd2490c5eae2067640f3367ec",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r28_1.py": "7241a444f675892dc064ccf9d35491e9c9d12fcb222191959caf46298f9e6a5e",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r29.py": "854da8c4da12ec2d5392de539d6c630680966a789e4738e31b20242e640ef01c",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r30.py": "75078837ddb6e684d8df5b2e7ab932ac824046dbf0d7ad8661d23b4680b27d01",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r31.py": "c54657c9a15db0b71ebd1d2b2b043ff8b860a3ba2d4fd25e899acc6a86b26169",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r32.py": "e09dc106d11683251c72d22f3ccd89836f137cc75658e129f1c54ed2d53f478c",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r33.py": "3d57c72caa47284cfb10f9f50cd8072164604aca53579c35524bb8ead8b9ee8f",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r34.py": "0a92a7c37232eca34bc26d9ca895a469445682c1632fafe63e75cb72cf06d8f0",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r35.py": "093afcd94b5060703c7f9c482f645801a9094328cec8087332c0954a47c64f77",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r36.py": "b4ac3e160d2a1633953f60f1f893bd9bbfc5268f5146ef1203691f68e50d1c63",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r37.py": "5c5001ae270ae87da32b1d6209b1a21ca7b882592af6953d655e3502a222a541",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r38.py": "92b09d0d886e72a62acd891a30d5f474fd15fc78bef872bd0f21d2b1db73aea6",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r39.py": "03bcfee7f18175c201a3db8a57bccaa6f3589591e3c3570e6f24cf5b1af49a0c",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r40.py": "100c93080ea7c4a7dde2608d4d742a469f6aad85228a67e16b4de8081d890f93",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r41.py": "640afff55ac2ccc770e2cd9f238339e0334ce7bad9f5ac985956dc2f7927f19a",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r42.py": "8d6355710d2200fc36f0cb6c996e4a41a3466e0ec220274ee49fefaa181c0234",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r43.py": "a9e92fb41c12c794d209cf4bb19d47776befa614b364bf36da91cde19120cd5a",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r44.py": "e8dbce1b059da0bfaba4e350ee0c0fb8ad4b495c8f752faf12f6b630ef24976d",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r45.py": "123250ea60b0c3053bd065ea41f6f86cfd6aa862b412b16423c619826db824e6",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r46.py": "a4ad69307d9c334252fb2e62f1a5fe1f9fa2819758f845a81c91c283e8d3b4a1",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r47.py": "1c9782e49f6c97be824d81f7b66056d0353c28231ada4d120d2f67d79026bbc0",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r48.py": "bddeceea72fda7059ca9dcbd8432199cbdb967fb0f8f6731f1fd1167dc25e2e4",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r49.py": "fc98f274ce06babbee4c159c65e0f15bce2702f613e599c9e3c171aadc9e0182",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r50.py": "89acd7ddd55bf87e57a6fe5e0905cbbdaad37d86ef38b4b07c6871e2a348900e",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r51.py": "f74f86a9eaae0ae914ca0877840024bf423494f812f79fae7c5abbf4eac5a81e",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r52.py": "eb4a464e6a75847e47981d53f595008740a53d354ebc2def423196a48e57a9ff",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r53.py": "07111afc8334c8b8e51a7225d7e8f19a2867ed586f4f646cbaf1f7175398cb7f",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r54.py": "606e25a7f96526629523ef95a2e104ec3a405ddc0de56308849131dedf918616",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r55.py": "eec70375aac99430909c3d8adcf9f67a02d98c1e8daacdc36936792f42121318",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r56.py": "20e9caba246755392f2584a52e6dc23fe47144390f0128bde61a549b5b03c0f2",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r57.py": "43e084c4dc362b02104140cb7ba43826e5ddf8b4e93b30070e0b153c88b0cb4c",
+    "outils/plateau/batch_shared/atelier-potions/commerce_r8.py": "519aea159988bacd7fa9d3a678e37d1d853fb96a2a96a68caa4de61e0ec310b7",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v1.py": "11abd51236d3a703610c16be0c38d2c5f69e05c51fc2edadcf576012b49d36b2",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v2.py": "36f9ce262430bd639a0ba59d33ef88b9bb7caf32eda0a95a39b8f5adf6c337ed",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v3.py": "0db0d20fb71aedc3c907dcfddc2394274d36b43d280cb28133e314d254f69d0a",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v3_1.py": "425a3e4e003fd925e3a5802bf068e4cffcc849e686d351f46aa9685dd09ab66d",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v4.py": "6881f4863f760d3ee595c017fd05c9834e1b9b9fb196e07ee4bbf91e34bc9515",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v5.py": "1d08b8eba4405400cf82241cd2a743472d0071eccf2b0622357d1da31bf15a10",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v5_1.py": "6a1915e23944bf1a7c3aa07ca6abf86a05ebfac587ede8502c07ea3287c383e8",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v6.py": "35cac81ebbdfd683ad3b8c5abb812294a01a8da2fa351ab633f2611cc8b8158b",
+    "outils/plateau/batch_shared/atelier-potions/commerce_v7.py": "38baeab6db2933a582c1666ab397770eb34bf47aa35c8bfb53781a7024c04c54"
+  },
+  "archives": {
+    "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1": {
+      "bytes": 24355238,
+      "members": {
+        "e10004/jeu/art/interieurs_001/e10004.glb": {
+          "sha256": "799d093b57ba2339f91fc933c90a0c9a354ac87e56b9d4a7f30694fba0d66c4f",
+          "bytes": 6037140
+        },
+        "e10004/jeu/monde/interieurs_001_additions/e10004.json": {
+          "sha256": "6394237182dbe245944827cbb138229dd5a6c07ef8052b39e8c8bdfb7af0151a",
+          "bytes": 12144
+        },
+        "e10004/sources/plateau/ServiceE10004.blend": {
+          "sha256": "cb63e1e169804f8162bd68765fe45f512d96afe9703b76b44aa089e982f1c3e6",
+          "bytes": 886546
+        },
+        "e10004/outils/plateau/interieur_e10004.py": {
+          "sha256": "3344b3668340ae994f1aa7d1f4cd75b317ea65d9e7f6adfb2d4f5b64aac4de9b",
+          "bytes": 8136
+        },
+        "e10004/docs/atelier/001/e10004.md": {
+          "sha256": "2f3b48f681e6b5654106b82ad0099934fa3ac5e2f8851c0e9928416c7b347866",
+          "bytes": 2124
+        },
+        "e10122/jeu/art/interieurs_001/e10122.glb": {
+          "sha256": "804d7c282af5eb7b06f0046cae5bc551ed87310c7b567dddc0e67cd8648e2066",
+          "bytes": 8598704
+        },
+        "e10122/jeu/monde/interieurs_001_additions/e10122.json": {
+          "sha256": "cd675ebc7ee7d08fb51245fec4e0e234d8cee033f28c1416b759cb6b7dc0747f",
+          "bytes": 18326
+        },
+        "e10122/sources/plateau/ServiceE10122.blend": {
+          "sha256": "3d0c5355a9f8d745922896167b189d78c45b6c29eb24c0a4df946460a62978e1",
+          "bytes": 1210377
+        },
+        "e10122/outils/plateau/interieur_e10122.py": {
+          "sha256": "41a99df77dc48a9177fca5c9a53bf482b41cdb4ef454f79dd589c83709120188",
+          "bytes": 8107
+        },
+        "e10122/docs/atelier/001/e10122.md": {
+          "sha256": "7e2afcca27c3b97aa2fd3520e64921cd4c624a0db79f3af86ec52c2b2b01cef8",
+          "bytes": 2111
+        },
+        "e10134/jeu/art/interieurs_001/e10134.glb": {
+          "sha256": "c64a5fb99f423e3899c6648c32491a758a3f0d3541aa82a62de0938042f1173e",
+          "bytes": 8252020
+        },
+        "e10134/jeu/monde/interieurs_001_additions/e10134.json": {
+          "sha256": "71efe48d359cc8917d6e3b3287a80670fd83ed474bd6e12eeee36f54ab90fc32",
+          "bytes": 18193
+        },
+        "e10134/sources/plateau/ServiceE10134.blend": {
+          "sha256": "c1b59f664d6db9b9d46f2335c507aa1741e930c93263d5d8ae7262d521e26cda",
+          "bytes": 1178245
+        },
+        "e10134/outils/plateau/interieur_e10134.py": {
+          "sha256": "208cbe07dd5786a63ba66c68f462c22d7cde8422843a1e6fddcadf20b851d4be",
+          "bytes": 8143
+        },
+        "e10134/docs/atelier/001/e10134.md": {
+          "sha256": "9d5eb8766dbef07e1001e78cb9fcc83aaa7b7d0cdbd112e0d96f6b6476dc4431",
+          "bytes": 2126
+        },
+        "e10239/jeu/art/interieurs_001/e10239.glb": {
+          "sha256": "28b740165a99a4b4b21c23d7fd967fb73c9d00ee8a3d3d35d5261112642e742a",
+          "bytes": 10967784
+        },
+        "e10239/jeu/monde/interieurs_001_additions/e10239.json": {
+          "sha256": "579007bbac21bf7d87c6b746aa785e0dd772b68f1acef6c5e65253c4af103254",
+          "bytes": 17502
+        },
+        "e10239/sources/plateau/ServiceE10239.blend": {
+          "sha256": "ff9c7d380be7e5c3662c20a323970a9784490c0786bbaa839f301255e9ccdf1a",
+          "bytes": 1716605
+        },
+        "e10239/outils/plateau/interieur_e10239.py": {
+          "sha256": "daac345051ef02d10eb9ca19c8944046496ec9c0f5303d5fcce984c4f8a43a04",
+          "bytes": 8127
+        },
+        "e10239/docs/atelier/001/e10239.md": {
+          "sha256": "0e3fb5e5e64e342f347aaab7eeb00562b0aa5afd3a1944a66ac3434df838680d",
+          "bytes": 2122
+        },
+        "e10488/jeu/art/interieurs_001/e10488.glb": {
+          "sha256": "c7a7cf9d4c9002ec00e59ebe121251e1d9ed9533674b8a379f7f70fb1b34b976",
+          "bytes": 12915768
+        },
+        "e10488/jeu/monde/interieurs_001_additions/e10488.json": {
+          "sha256": "fd7365cb5682d078cbf6b7a27e1c1ebfc2e8daa2da2a8bf57f09a14964ea1057",
+          "bytes": 19424
+        },
+        "e10488/sources/plateau/ServiceE10488.blend": {
+          "sha256": "992e9847dbec143277e6ca7540cc118aff50d9bef326ff76c50b548c44bd2dc5",
+          "bytes": 2079123
+        },
+        "e10488/outils/plateau/interieur_e10488.py": {
+          "sha256": "ba9427ee4a5e441d5dd8f75dfbd5bdbb5dd16ce2ae62807368c6cf66a8bcb5eb",
+          "bytes": 8124
+        },
+        "e10488/docs/atelier/001/e10488.md": {
+          "sha256": "568689a6b96bb4577d24928555838c6ee3892ff5a2cfab5c0c3ef0349b0ee2ad",
+          "bytes": 2119
+        },
+        "e10748/jeu/art/interieurs_001/e10748.glb": {
+          "sha256": "579e18e75849426f051be036d732ee012fd2d237ce066a9b60ec542c5b76c344",
+          "bytes": 8469600
+        },
+        "e10748/jeu/monde/interieurs_001_additions/e10748.json": {
+          "sha256": "606e8baf13c382392f6241cfd46ce17eb8610029c564eb4d96dc505eb3f913d3",
+          "bytes": 11958
+        },
+        "e10748/sources/plateau/ServiceE10748.blend": {
+          "sha256": "986adc3e5344a6720dd2e503113bb54f75fd56611378d947cf65345a1c768f05",
+          "bytes": 1449848
+        },
+        "e10748/outils/plateau/interieur_e10748.py": {
+          "sha256": "96203a70da7212114b2d589cdf6750897ac079d33386e40bcb002b958f72cf3e",
+          "bytes": 8120
+        },
+        "e10748/docs/atelier/001/e10748.md": {
+          "sha256": "1142b465deb4793dfbb3c55d38075f9ff84c580e67394f4abd2a08ed56d2eff8",
+          "bytes": 2118
+        },
+        "e10775/jeu/art/interieurs_001/e10775.glb": {
+          "sha256": "ce87cbe5912bd8a7d41141bed33bad166813fbb5606309975dc5ede5c5c47480",
+          "bytes": 12683556
+        },
+        "e10775/jeu/monde/interieurs_001_additions/e10775.json": {
+          "sha256": "d2305682580eb92198d87c45802e18584355496525ef6e8f7b8e7191b38f32e3",
+          "bytes": 19649
+        },
+        "e10775/sources/plateau/ServiceE10775.blend": {
+          "sha256": "8db0e927ec58beb16b541260e2745811ad889334ff2d2deaf94a0976e9de3745",
+          "bytes": 1808020
+        },
+        "e10775/outils/plateau/interieur_e10775.py": {
+          "sha256": "390b26a4cd938b6f13dbbc09547873956e0bad1b3771889f076da87c43f115b5",
+          "bytes": 8106
+        },
+        "e10775/docs/atelier/001/e10775.md": {
+          "sha256": "601b4686907aad468496c7db387c2204c16973391eb01f27e4b8032793c04575",
+          "bytes": 2112
+        },
+        "e11110/jeu/art/interieurs_001/e11110.glb": {
+          "sha256": "bfb4b8c9e5ba5fd7c6d7ab4fe9e35f6244ef024e716e7c5107221686c1a79e0c",
+          "bytes": 7924088
+        },
+        "e11110/jeu/monde/interieurs_001_additions/e11110.json": {
+          "sha256": "794f08d6bf507fabdd4e2c215f19a76ef4d78c315ed720adec859dead90c0058",
+          "bytes": 12292
+        },
+        "e11110/sources/plateau/ServiceE11110.blend": {
+          "sha256": "41a7ed977f09c177339c0713ae0194fce6a8edf07a9665d9e9beba6ccd4c5392",
+          "bytes": 1193979
+        },
+        "e11110/outils/plateau/interieur_e11110.py": {
+          "sha256": "d6594dea21ac0929c17ef119fd40d792ca8d5b6f28939c1766e2a3ff677ac2a7",
+          "bytes": 8113
+        },
+        "e11110/docs/atelier/001/e11110.md": {
+          "sha256": "33fdd496b5677b46a9db08ab29280f049fde3940904dfc9d731ca7472a7e2036",
+          "bytes": 2114
+        },
+        "e11249/jeu/art/interieurs_001/e11249.glb": {
+          "sha256": "de367f7e87c1cb48fac1450cd76a69db75dd46ecbb8b3d5f353a65b517c80467",
+          "bytes": 9926276
+        },
+        "e11249/jeu/monde/interieurs_001_additions/e11249.json": {
+          "sha256": "53384f943b1362c26d3b83385e22b6c1b86e65b1e4541ec58b1bbdb745bed691",
+          "bytes": 12297
+        },
+        "e11249/sources/plateau/ServiceE11249.blend": {
+          "sha256": "d0eb1e7e41112ad849e26114457ed43be1d203031e0af5b788e7006a0ffae638",
+          "bytes": 1507896
+        },
+        "e11249/outils/plateau/interieur_e11249.py": {
+          "sha256": "a61dc6ee2c1c4e1113895d37c7893e756a0d086700777590f395fdb83104138d",
+          "bytes": 8120
+        },
+        "e11249/docs/atelier/001/e11249.md": {
+          "sha256": "2e4ce1d29397aa672a0217949f25642c463d1cadf5e180643451d61b91f6a3af",
+          "bytes": 2116
+        },
+        "e11299/jeu/art/interieurs_001/e11299.glb": {
+          "sha256": "9b05b4fef3b27d352a8aff0c998341cb4eec7548b484a9a7376b5754eb8fb12c",
+          "bytes": 5017464
+        },
+        "e11299/jeu/monde/interieurs_001_additions/e11299.json": {
+          "sha256": "0995740872a194b4089164e81033474c1d43ccf898e22369f3db92b7737e8e0f",
+          "bytes": 11633
+        },
+        "e11299/sources/plateau/ServiceE11299.blend": {
+          "sha256": "0f0a8d0664f853fa9256d00201fed628487d3a1a0e4829a3a500013898e9b528",
+          "bytes": 718372
+        },
+        "e11299/outils/plateau/interieur_e11299.py": {
+          "sha256": "5c12123f9e65d5579752acbb49083efcd0781abd92f71c8a5306ed8265c68074",
+          "bytes": 8136
+        },
+        "e11299/docs/atelier/001/e11299.md": {
+          "sha256": "d51f29b10e489b5cf777e7015847fa86c77bb79a154f421bc86944bc6d2b9c34",
+          "bytes": 2125
+        },
+        "chunk-receipt.json": {
+          "sha256": "2663fd9ce45ef6be775517b39222268a282f38865eaf877885ec7c97828e735d",
+          "bytes": 19140
+        }
+      }
+    },
+    "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60": {
+      "bytes": 19308995,
+      "members": {
+        "e11581/jeu/art/interieurs_001/e11581.glb": {
+          "sha256": "2cc9428c4d72c5b938b33d85e47e456e63d29623be9f5beaf54db283c71b3a47",
+          "bytes": 5628864
+        },
+        "e11581/jeu/monde/interieurs_001_additions/e11581.json": {
+          "sha256": "bcc22264e2c5294390076a59fb6b90bb204bf943f15d0d712d789dbe8968a742",
+          "bytes": 12714
+        },
+        "e11581/sources/plateau/ServiceE11581.blend": {
+          "sha256": "26e6c192266fd8509a83b11e289c3b99aceefe9d3c91998fc6cd2e57157d1ab6",
+          "bytes": 846905
+        },
+        "e11581/outils/plateau/interieur_e11581.py": {
+          "sha256": "c869d41e65d3c01314bd085b6ad50d59d2c165b86c0caf6585b42fda9471a3fd",
+          "bytes": 8142
+        },
+        "e11581/docs/atelier/001/e11581.md": {
+          "sha256": "fb90ea2f6f274d80cfc0d601b27529c227caf14b70f39c3faa6b061e7a9af15f",
+          "bytes": 2127
+        },
+        "e11710/jeu/art/interieurs_001/e11710.glb": {
+          "sha256": "d19c261b7aa63a5c2a9e92b9a71d31672ba18abcd8a781d933fe7c135a6a4e49",
+          "bytes": 8411408
+        },
+        "e11710/jeu/monde/interieurs_001_additions/e11710.json": {
+          "sha256": "637a4ff52f5dc9b110fbb167b6f2c8e5a116fc26a0e991252a093b2f11973160",
+          "bytes": 18710
+        },
+        "e11710/sources/plateau/ServiceE11710.blend": {
+          "sha256": "5711a7b4abef29c69aa4a9334bdfbd449141431aea87f9068ae707e608afe2de",
+          "bytes": 1153194
+        },
+        "e11710/outils/plateau/interieur_e11710.py": {
+          "sha256": "77a7c07bb3e56c20a694dba6789b9954a8f0fce771eb00d0dc762f375bf64abe",
+          "bytes": 8126
+        },
+        "e11710/docs/atelier/001/e11710.md": {
+          "sha256": "76136646666ac03358caa9ed4d22f6f258ea6523a19048c25c09a7738f1119c0",
+          "bytes": 2121
+        },
+        "e12077/jeu/art/interieurs_001/e12077.glb": {
+          "sha256": "53dece33e720515ad0dde0b910594a780771d8d4a5535c0c96b0f0677b477071",
+          "bytes": 7419280
+        },
+        "e12077/jeu/monde/interieurs_001_additions/e12077.json": {
+          "sha256": "12d6a7a772f029a4d7839c016f9f91af72109e207fc7e838dd345ed446094d0f",
+          "bytes": 19289
+        },
+        "e12077/sources/plateau/ServiceE12077.blend": {
+          "sha256": "b1001cbe2a3432626de3d1c6d4c93bba2aea39a22fe97f94176e76245728931b",
+          "bytes": 1039987
+        },
+        "e12077/outils/plateau/interieur_e12077.py": {
+          "sha256": "ffa80d4d19ef265ad020fbd799912ba260d2712a2beb3ebc34bad1557cb3d2a6",
+          "bytes": 8133
+        },
+        "e12077/docs/atelier/001/e12077.md": {
+          "sha256": "8c37155e43a8a0d2f296b13d2d575f801d9b4c6c8463c5d0cb4a8529f33947a3",
+          "bytes": 2125
+        },
+        "e12148/jeu/art/interieurs_001/e12148.glb": {
+          "sha256": "16b6ec58fe909c43759b685206afae185db3b97bd59044f91c33c5c754760a73",
+          "bytes": 4725756
+        },
+        "e12148/jeu/monde/interieurs_001_additions/e12148.json": {
+          "sha256": "1b58075e6d664cc186a1544a70a9ce76abfd79a55062209690f7e8981aa5c4bc",
+          "bytes": 12333
+        },
+        "e12148/sources/plateau/ServiceE12148.blend": {
+          "sha256": "1191e8aa6a319c237518918b633213c0e82b9bbb67008eed4a58d51c24f7d33f",
+          "bytes": 688589
+        },
+        "e12148/outils/plateau/interieur_e12148.py": {
+          "sha256": "08ac9f147c729ced0d3439a985ab9ba1f65c3460a963e004d232deb935a5b60b",
+          "bytes": 8112
+        },
+        "e12148/docs/atelier/001/e12148.md": {
+          "sha256": "cb7af1d468c508d8aa971c6cba3172ed5843d779aeaa343b61669294acdd8e35",
+          "bytes": 2111
+        },
+        "e12345/jeu/art/interieurs_001/e12345.glb": {
+          "sha256": "2ed3b655f3fef8a43f76d73b7af7569de30f3e4ee189156e338cdad98c46de49",
+          "bytes": 6523144
+        },
+        "e12345/jeu/monde/interieurs_001_additions/e12345.json": {
+          "sha256": "8dd4245718aa973aaed052b3102b2b41080a3270bb35c1957f34ca8bfb673741",
+          "bytes": 18717
+        },
+        "e12345/sources/plateau/ServiceE12345.blend": {
+          "sha256": "20eec9ce85651cdf9ea082a2e7fcca95ebd795e1333856d6860124c5fc65bb38",
+          "bytes": 952026
+        },
+        "e12345/outils/plateau/interieur_e12345.py": {
+          "sha256": "78183f38fb6f765c5e5eba8cb69a7cc4e9ebe969389990c279e2c06362799183",
+          "bytes": 8122
+        },
+        "e12345/docs/atelier/001/e12345.md": {
+          "sha256": "33882c125f7521fd518e4024d64f633662c235164a692a12f057693b89e142c5",
+          "bytes": 2116
+        },
+        "e12363/jeu/art/interieurs_001/e12363.glb": {
+          "sha256": "ad44d15fa93d8befaa1844ca64f2fb5db6fc13c7a189e9873339e861f93858eb",
+          "bytes": 5557308
+        },
+        "e12363/jeu/monde/interieurs_001_additions/e12363.json": {
+          "sha256": "f5787189406d23f64c55a6683da44cb3f120baec88d5822e3f033ec1a9919ea7",
+          "bytes": 12571
+        },
+        "e12363/sources/plateau/ServiceE12363.blend": {
+          "sha256": "f7338d38aa5bee88f2349f588893b556cff948a87e583150a3e6e5369916739f",
+          "bytes": 838397
+        },
+        "e12363/outils/plateau/interieur_e12363.py": {
+          "sha256": "79ae474f7a7c07d8316c60db91cce60ecb135beb0a196188fd9343a78218f2f1",
+          "bytes": 8092
+        },
+        "e12363/docs/atelier/001/e12363.md": {
+          "sha256": "8d79ef98da7abc6187efb4a11a5650e3bf86f7e4cdbcf4e898277f0d280f5632",
+          "bytes": 2100
+        },
+        "e12771/jeu/art/interieurs_001/e12771.glb": {
+          "sha256": "b962c64f89cf937f7b717d794a93331eb045d5b4bdc683b38505590c65222b25",
+          "bytes": 7194716
+        },
+        "e12771/jeu/monde/interieurs_001_additions/e12771.json": {
+          "sha256": "7bc9586cd0ee058747be8ad5d8ba561e16211cc9fb0bd23d429ff3f9fd928692",
+          "bytes": 18662
+        },
+        "e12771/sources/plateau/ServiceE12771.blend": {
+          "sha256": "4b95327fdf66be1775a7ced6c93019b0a98467374b10e24ce9bf557def27affd",
+          "bytes": 989549
+        },
+        "e12771/outils/plateau/interieur_e12771.py": {
+          "sha256": "eff23a9692a596594f90e9346df8758db555e0d048b64826794e341d55faa947",
+          "bytes": 8116
+        },
+        "e12771/docs/atelier/001/e12771.md": {
+          "sha256": "fe48c6d56daf438b01c766bff65f35faa7934f577c52d1990232a469f2a782d6",
+          "bytes": 2115
+        },
+        "e12911/jeu/art/interieurs_001/e12911.glb": {
+          "sha256": "f0fa3acd214ed2b2f45dcc50de03ce44449ddba8da077a8875da40fcb3046520",
+          "bytes": 7281608
+        },
+        "e12911/jeu/monde/interieurs_001_additions/e12911.json": {
+          "sha256": "26af7160efad3b854bde16d31ea256ba6b81eaed9022d79ff6d46f9adce16365",
+          "bytes": 17711
+        },
+        "e12911/sources/plateau/ServiceE12911.blend": {
+          "sha256": "b8177d9814eb0e55a762631f6f2bf075ae2b9c0f100a531322fa8b0ee8312967",
+          "bytes": 983281
+        },
+        "e12911/outils/plateau/interieur_e12911.py": {
+          "sha256": "d4cc17e5d6d913ebff42a9770f3e3e057ec3ccefeec8b1e584fd47af3616ad34",
+          "bytes": 8105
+        },
+        "e12911/docs/atelier/001/e12911.md": {
+          "sha256": "8bfac0465420d20d554bf85971be180467a979239518d4c851d013962ee6fd95",
+          "bytes": 2109
+        },
+        "e13161/jeu/art/interieurs_001/e13161.glb": {
+          "sha256": "ce6a7e97bedc8fe3256198a11eae87cf0742cc0e0fb58d048d19dd5646b397df",
+          "bytes": 9792996
+        },
+        "e13161/jeu/monde/interieurs_001_additions/e13161.json": {
+          "sha256": "d1e40a87356d3d911de5155145759fd32af4f5e69e30fa269ae5a969137eef00",
+          "bytes": 17645
+        },
+        "e13161/sources/plateau/ServiceE13161.blend": {
+          "sha256": "04c8ae7457d71a8b8881f9d1f13cf2c13ba85abc4a517a376bfd1c6b154d781b",
+          "bytes": 1340165
+        },
+        "e13161/outils/plateau/interieur_e13161.py": {
+          "sha256": "a5c70d88841add64bdd6b3ca68c067f15d2ed5d3ae1fedd1c1adfe1db02844ef",
+          "bytes": 8112
+        },
+        "e13161/docs/atelier/001/e13161.md": {
+          "sha256": "508ef9f1602bbb5408139be2788326c964196733cf1b3483511efbd6f689523a",
+          "bytes": 2114
+        },
+        "e13208/jeu/art/interieurs_001/e13208.glb": {
+          "sha256": "6ce078e3383955b87d601145f7a38840ae2f6c0f1cafbcd353ed0b5d5c9561fd",
+          "bytes": 13334124
+        },
+        "e13208/jeu/monde/interieurs_001_additions/e13208.json": {
+          "sha256": "8d98794dec3a65c4b1de5c9af397cbf7ef2e212c35fb948005244237da692b08",
+          "bytes": 19824
+        },
+        "e13208/sources/plateau/ServiceE13208.blend": {
+          "sha256": "926887e6a9f273d7f8d13d61857d30863dbaf8000f5076f3f0bdb06991a4b38e",
+          "bytes": 1884760
+        },
+        "e13208/outils/plateau/interieur_e13208.py": {
+          "sha256": "de2cf76e2fbf2537883bd3ea4451276507985df820ce7a01a571b9555aab0946",
+          "bytes": 8133
+        },
+        "e13208/docs/atelier/001/e13208.md": {
+          "sha256": "868e3ab139047090c429c6c5a75166d43f43fcbd1331d9e8481ffb5f10a6493c",
+          "bytes": 2126
+        },
+        "chunk-receipt.json": {
+          "sha256": "27a49d341aa917196dd61df81ca1267ff906c4026757a3bb30feaf38c2247d9a",
+          "bytes": 19062
+        }
+      }
+    },
+    "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199": {
+      "bytes": 19751905,
+      "members": {
+        "e13282/jeu/art/interieurs_001/e13282.glb": {
+          "sha256": "e884215fcde4b323f9ef0542bae78b76573706fb45285d43076bb096750f05b3",
+          "bytes": 9640716
+        },
+        "e13282/jeu/monde/interieurs_001_additions/e13282.json": {
+          "sha256": "365decf93a59582d688e182326718f7c2c6f9af1d1e68b3b18e0de11f7cbd948",
+          "bytes": 12350
+        },
+        "e13282/sources/plateau/ServiceE13282.blend": {
+          "sha256": "89f819f130abe9b415edba0ae2fd693589bd5e60587ce5a27ba362f12ebb4924",
+          "bytes": 1400387
+        },
+        "e13282/outils/plateau/interieur_e13282.py": {
+          "sha256": "81a81fdfbbad379a276deaac1e46f0d4e8fac27b268df499d0ecf4950a4ebeb6",
+          "bytes": 8124
+        },
+        "e13282/docs/atelier/001/e13282.md": {
+          "sha256": "6018caeb760d23dca17a8304bc4534377d3f3ba8e1def59cdfc09787dbe6c51c",
+          "bytes": 2117
+        },
+        "e13464/jeu/art/interieurs_001/e13464.glb": {
+          "sha256": "928df698a35a680feaade25f0713f276b4ec76825d9b9d277820518929a0947e",
+          "bytes": 4864580
+        },
+        "e13464/jeu/monde/interieurs_001_additions/e13464.json": {
+          "sha256": "662f63c01a9c9873d17bb441da8c29a3ef671dfe524399e83ccce88d82402861",
+          "bytes": 12292
+        },
+        "e13464/sources/plateau/ServiceE13464.blend": {
+          "sha256": "be8e3df5b1a7e4b7a4a06121a187d53254d12521105db7b841873356b4c0a21d",
+          "bytes": 695278
+        },
+        "e13464/outils/plateau/interieur_e13464.py": {
+          "sha256": "3d52fcdc811334ce1c199cc68db78f3dc268c71f5617220590e99efce0676b3c",
+          "bytes": 8110
+        },
+        "e13464/docs/atelier/001/e13464.md": {
+          "sha256": "32407e0aae7cad1380b203390e7157bd9e904c6aa013b3d00d8d0f883a429a44",
+          "bytes": 2112
+        },
+        "e13632/jeu/art/interieurs_001/e13632.glb": {
+          "sha256": "0e4bdf11bb1cbaaa226e5dbfc2e59c0f2b126bb77fe9e077a2234f32ef9b8dea",
+          "bytes": 5428024
+        },
+        "e13632/jeu/monde/interieurs_001_additions/e13632.json": {
+          "sha256": "7fd38e6011c0fbb213bf15eb3e3626de70eabcca391f2a95f38836e9d05dbde0",
+          "bytes": 12353
+        },
+        "e13632/sources/plateau/ServiceE13632.blend": {
+          "sha256": "f131d6a6154b2b16fdd5942975e78c295c64f271bc6ac41f8c717f18e59a58b8",
+          "bytes": 787107
+        },
+        "e13632/outils/plateau/interieur_e13632.py": {
+          "sha256": "76d40294035a0aabbc0639c2c33af945d1401d129daac78814479a97d48397f0",
+          "bytes": 8133
+        },
+        "e13632/docs/atelier/001/e13632.md": {
+          "sha256": "4b795db70eb24f943523b2c83101ee90d9661492eda0616219d905216e5d9afe",
+          "bytes": 2122
+        },
+        "e13737/jeu/art/interieurs_001/e13737.glb": {
+          "sha256": "db23c182359710cf197e7014c7b5daef2aa864a5467c0e72b254a40dd5ccbb9c",
+          "bytes": 4877980
+        },
+        "e13737/jeu/monde/interieurs_001_additions/e13737.json": {
+          "sha256": "ef6756d5e6b41d1600cdbccd6539b4736ae67e1a86b1b49844b3cd1954588a2b",
+          "bytes": 11346
+        },
+        "e13737/sources/plateau/ServiceE13737.blend": {
+          "sha256": "bde495839f5ee4df578009e20dfedfef1528bd28af2de385d561402140b3a392",
+          "bytes": 733443
+        },
+        "e13737/outils/plateau/interieur_e13737.py": {
+          "sha256": "a52958cef76795614f5aee3f8d508fa5625713b40d07b15ab96ff471647f393b",
+          "bytes": 8143
+        },
+        "e13737/docs/atelier/001/e13737.md": {
+          "sha256": "f48d7a4e2dd83c6ca9831f8bab12d9cb1ffbd2d6f1d89f633b9ed12b88898c69",
+          "bytes": 2129
+        },
+        "e14140/jeu/art/interieurs_001/e14140.glb": {
+          "sha256": "b5f8d05fdd04d20d06ff98f9293d304932705a1780805783aaed75a4a5637cb9",
+          "bytes": 10353516
+        },
+        "e14140/jeu/monde/interieurs_001_additions/e14140.json": {
+          "sha256": "8b9fc1c3be1a836a8713dfb312245b03c5e20e808696f58a35b3b648e09b5b3c",
+          "bytes": 17585
+        },
+        "e14140/sources/plateau/ServiceE14140.blend": {
+          "sha256": "2eb41190fa5832075900bceee70121af03c66859f1cebbd4d0d0654e963aaab1",
+          "bytes": 1538665
+        },
+        "e14140/outils/plateau/interieur_e14140.py": {
+          "sha256": "dafae2872357d1ec93ebb1e4600d137c9ae2287c3e801ed24106357d21677724",
+          "bytes": 8110
+        },
+        "e14140/docs/atelier/001/e14140.md": {
+          "sha256": "d1af6ac5693c5ea27dd2f2089d33adbdb367fc0e4ad5250a906b6eb29697ca47",
+          "bytes": 2109
+        },
+        "e14270/jeu/art/interieurs_001/e14270.glb": {
+          "sha256": "5a848bd8ebf5e13815122e8e16e60c8b1ca869dd9f0d46b26e7c8ed8c6ad290e",
+          "bytes": 8231668
+        },
+        "e14270/jeu/monde/interieurs_001_additions/e14270.json": {
+          "sha256": "919aa1037a9567dc86e625023373c5c3453c66d9153bb084809bcd2eb5345425",
+          "bytes": 11738
+        },
+        "e14270/sources/plateau/ServiceE14270.blend": {
+          "sha256": "df7119a7f45675a7e2cfbade9d770e0761f8dfd2ac9337528a21d1a98e502050",
+          "bytes": 1343646
+        },
+        "e14270/outils/plateau/interieur_e14270.py": {
+          "sha256": "0da16deda1ba546d9184f5b86b9841eab9e96a94cda98ee9ceeaff684aac896b",
+          "bytes": 8117
+        },
+        "e14270/docs/atelier/001/e14270.md": {
+          "sha256": "b3856e3acc8128c33760a9be8a8a17883a555caa10a27e4a503f48d386430c50",
+          "bytes": 2111
+        },
+        "e14366/jeu/art/interieurs_001/e14366.glb": {
+          "sha256": "93a06ae0b14711a6cdcd5ffd5fd7642436e7e2d49a2c9b1f01070a405f8f3d42",
+          "bytes": 9590856
+        },
+        "e14366/jeu/monde/interieurs_001_additions/e14366.json": {
+          "sha256": "4354ac447495d10c699664f71e541bf7595d9a4aeb708ab6770256c6a0bb6488",
+          "bytes": 11749
+        },
+        "e14366/sources/plateau/ServiceE14366.blend": {
+          "sha256": "bd95e0acdc5d73499b2db1c52c627d56f703349a9581728121e4bc605a52284c",
+          "bytes": 1611732
+        },
+        "e14366/outils/plateau/interieur_e14366.py": {
+          "sha256": "d668f7e848a66282d10dfe195048a9f46bf1c7658ddc5d320bb81e2657a9ed43",
+          "bytes": 8110
+        },
+        "e14366/docs/atelier/001/e14366.md": {
+          "sha256": "d8426ca209ae51367d697f2e2debaddeb97a2e52fa7605e8e20018ba24c9f715",
+          "bytes": 2107
+        },
+        "e14484/jeu/art/interieurs_001/e14484.glb": {
+          "sha256": "9afd70221e55bc93aec2b07f83b12bffb11626d842f44740993dffea4da95ad6",
+          "bytes": 4836256
+        },
+        "e14484/jeu/monde/interieurs_001_additions/e14484.json": {
+          "sha256": "f1cbb6165945d3ad0205bab33bb7e52cd80ecaf88f7021adb9aad9bd46ccfb95",
+          "bytes": 11661
+        },
+        "e14484/sources/plateau/ServiceE14484.blend": {
+          "sha256": "bafad448def5f284f5567e8258ae936c361dd0fd1427ff90d1bdd3f850311777",
+          "bytes": 712023
+        },
+        "e14484/outils/plateau/interieur_e14484.py": {
+          "sha256": "10f830e6d499d6a9f6caec7ef6e66caf8998f40ab50aa3f65a15159c64b7f8fb",
+          "bytes": 8127
+        },
+        "e14484/docs/atelier/001/e14484.md": {
+          "sha256": "a81355df8dd5eed9447494ee60ce7406205c063662cc6a5f4efb5a2351eb7734",
+          "bytes": 2116
+        },
+        "e14730/jeu/art/interieurs_001/e14730.glb": {
+          "sha256": "a4aa818f88c1564cdad5c62d5f5b6dfe9e3ec0749acb500631df7badf789a77a",
+          "bytes": 7375068
+        },
+        "e14730/jeu/monde/interieurs_001_additions/e14730.json": {
+          "sha256": "681e3331e0b7212b96ddf49fe305b3073dc4c2edf2d552bfb42463815af05bce",
+          "bytes": 17800
+        },
+        "e14730/sources/plateau/ServiceE14730.blend": {
+          "sha256": "a957d707fbfcbe32dc1dbda6bcfef2a1d5070e3e16de5d1f04f196f212bb2261",
+          "bytes": 1044931
+        },
+        "e14730/outils/plateau/interieur_e14730.py": {
+          "sha256": "bf1b02eeb702eb0716d9bbb8d8719a3ee04dbdb00d359cfbbc71564c4eab928f",
+          "bytes": 8112
+        },
+        "e14730/docs/atelier/001/e14730.md": {
+          "sha256": "6f22f64ea84b5e535fe22f023ae4599822fcebfa2357a36ccc65357250b72e04",
+          "bytes": 2110
+        },
+        "e14754/jeu/art/interieurs_001/e14754.glb": {
+          "sha256": "14aae2bcdb1e23a5dce7a1be8f80d0b690ec7d6232ad3a165b7ff46ac6e02048",
+          "bytes": 7982816
+        },
+        "e14754/jeu/monde/interieurs_001_additions/e14754.json": {
+          "sha256": "ee032e9bd80425d2f93aec14866fc5bed72c095733273895d724db347565dc2e",
+          "bytes": 19515
+        },
+        "e14754/sources/plateau/ServiceE14754.blend": {
+          "sha256": "691307f496b981bb20beee33cc6c8bb6e70813d510b21205d0cdd53262acbc4a",
+          "bytes": 1087524
+        },
+        "e14754/outils/plateau/interieur_e14754.py": {
+          "sha256": "a2f93ecf0e3c6fbf90f92bcedf0a3562482705c8ae2a70ceba5815955645ec71",
+          "bytes": 8141
+        },
+        "e14754/docs/atelier/001/e14754.md": {
+          "sha256": "ec1e6f6aef206568b87dbfd108805738a8b4e819ce934747026fba3f2e56fafa",
+          "bytes": 2124
+        },
+        "chunk-receipt.json": {
+          "sha256": "2dcb6f62a4513da365fe34ae46436087abc039d88a182c3aac2a5567487e3f85",
+          "bytes": 21402
+        }
+      }
+    }
+  },
+  "records": {
+    "e10004": {
+      "jeu/art/interieurs_001/e10004.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10004/jeu/art/interieurs_001/e10004.glb",
+        "sha256": "799d093b57ba2339f91fc933c90a0c9a354ac87e56b9d4a7f30694fba0d66c4f",
+        "bytes": 6037140
+      },
+      "jeu/monde/interieurs_001_additions/e10004.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10004/jeu/monde/interieurs_001_additions/e10004.json",
+        "sha256": "6394237182dbe245944827cbb138229dd5a6c07ef8052b39e8c8bdfb7af0151a",
+        "bytes": 12144
+      },
+      "sources/plateau/ServiceE10004.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10004/sources/plateau/ServiceE10004.blend",
+        "sha256": "cb63e1e169804f8162bd68765fe45f512d96afe9703b76b44aa089e982f1c3e6",
+        "bytes": 886546
+      },
+      "outils/plateau/interieur_e10004.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10004/outils/plateau/interieur_e10004.py",
+        "sha256": "3344b3668340ae994f1aa7d1f4cd75b317ea65d9e7f6adfb2d4f5b64aac4de9b",
+        "bytes": 8136
+      },
+      "docs/atelier/001/e10004.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10004/docs/atelier/001/e10004.md",
+        "sha256": "2f3b48f681e6b5654106b82ad0099934fa3ac5e2f8851c0e9928416c7b347866",
+        "bytes": 2124
+      }
+    },
+    "e10122": {
+      "jeu/art/interieurs_001/e10122.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10122/jeu/art/interieurs_001/e10122.glb",
+        "sha256": "804d7c282af5eb7b06f0046cae5bc551ed87310c7b567dddc0e67cd8648e2066",
+        "bytes": 8598704
+      },
+      "jeu/monde/interieurs_001_additions/e10122.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10122/jeu/monde/interieurs_001_additions/e10122.json",
+        "sha256": "cd675ebc7ee7d08fb51245fec4e0e234d8cee033f28c1416b759cb6b7dc0747f",
+        "bytes": 18326
+      },
+      "sources/plateau/ServiceE10122.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10122/sources/plateau/ServiceE10122.blend",
+        "sha256": "3d0c5355a9f8d745922896167b189d78c45b6c29eb24c0a4df946460a62978e1",
+        "bytes": 1210377
+      },
+      "outils/plateau/interieur_e10122.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10122/outils/plateau/interieur_e10122.py",
+        "sha256": "41a99df77dc48a9177fca5c9a53bf482b41cdb4ef454f79dd589c83709120188",
+        "bytes": 8107
+      },
+      "docs/atelier/001/e10122.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10122/docs/atelier/001/e10122.md",
+        "sha256": "7e2afcca27c3b97aa2fd3520e64921cd4c624a0db79f3af86ec52c2b2b01cef8",
+        "bytes": 2111
+      }
+    },
+    "e10134": {
+      "jeu/art/interieurs_001/e10134.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10134/jeu/art/interieurs_001/e10134.glb",
+        "sha256": "c64a5fb99f423e3899c6648c32491a758a3f0d3541aa82a62de0938042f1173e",
+        "bytes": 8252020
+      },
+      "jeu/monde/interieurs_001_additions/e10134.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10134/jeu/monde/interieurs_001_additions/e10134.json",
+        "sha256": "71efe48d359cc8917d6e3b3287a80670fd83ed474bd6e12eeee36f54ab90fc32",
+        "bytes": 18193
+      },
+      "sources/plateau/ServiceE10134.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10134/sources/plateau/ServiceE10134.blend",
+        "sha256": "c1b59f664d6db9b9d46f2335c507aa1741e930c93263d5d8ae7262d521e26cda",
+        "bytes": 1178245
+      },
+      "outils/plateau/interieur_e10134.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10134/outils/plateau/interieur_e10134.py",
+        "sha256": "208cbe07dd5786a63ba66c68f462c22d7cde8422843a1e6fddcadf20b851d4be",
+        "bytes": 8143
+      },
+      "docs/atelier/001/e10134.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10134/docs/atelier/001/e10134.md",
+        "sha256": "9d5eb8766dbef07e1001e78cb9fcc83aaa7b7d0cdbd112e0d96f6b6476dc4431",
+        "bytes": 2126
+      }
+    },
+    "e10239": {
+      "jeu/art/interieurs_001/e10239.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10239/jeu/art/interieurs_001/e10239.glb",
+        "sha256": "28b740165a99a4b4b21c23d7fd967fb73c9d00ee8a3d3d35d5261112642e742a",
+        "bytes": 10967784
+      },
+      "jeu/monde/interieurs_001_additions/e10239.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10239/jeu/monde/interieurs_001_additions/e10239.json",
+        "sha256": "579007bbac21bf7d87c6b746aa785e0dd772b68f1acef6c5e65253c4af103254",
+        "bytes": 17502
+      },
+      "sources/plateau/ServiceE10239.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10239/sources/plateau/ServiceE10239.blend",
+        "sha256": "ff9c7d380be7e5c3662c20a323970a9784490c0786bbaa839f301255e9ccdf1a",
+        "bytes": 1716605
+      },
+      "outils/plateau/interieur_e10239.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10239/outils/plateau/interieur_e10239.py",
+        "sha256": "daac345051ef02d10eb9ca19c8944046496ec9c0f5303d5fcce984c4f8a43a04",
+        "bytes": 8127
+      },
+      "docs/atelier/001/e10239.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10239/docs/atelier/001/e10239.md",
+        "sha256": "0e3fb5e5e64e342f347aaab7eeb00562b0aa5afd3a1944a66ac3434df838680d",
+        "bytes": 2122
+      }
+    },
+    "e10488": {
+      "jeu/art/interieurs_001/e10488.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10488/jeu/art/interieurs_001/e10488.glb",
+        "sha256": "c7a7cf9d4c9002ec00e59ebe121251e1d9ed9533674b8a379f7f70fb1b34b976",
+        "bytes": 12915768
+      },
+      "jeu/monde/interieurs_001_additions/e10488.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10488/jeu/monde/interieurs_001_additions/e10488.json",
+        "sha256": "fd7365cb5682d078cbf6b7a27e1c1ebfc2e8daa2da2a8bf57f09a14964ea1057",
+        "bytes": 19424
+      },
+      "sources/plateau/ServiceE10488.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10488/sources/plateau/ServiceE10488.blend",
+        "sha256": "992e9847dbec143277e6ca7540cc118aff50d9bef326ff76c50b548c44bd2dc5",
+        "bytes": 2079123
+      },
+      "outils/plateau/interieur_e10488.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10488/outils/plateau/interieur_e10488.py",
+        "sha256": "ba9427ee4a5e441d5dd8f75dfbd5bdbb5dd16ce2ae62807368c6cf66a8bcb5eb",
+        "bytes": 8124
+      },
+      "docs/atelier/001/e10488.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10488/docs/atelier/001/e10488.md",
+        "sha256": "568689a6b96bb4577d24928555838c6ee3892ff5a2cfab5c0c3ef0349b0ee2ad",
+        "bytes": 2119
+      }
+    },
+    "e10748": {
+      "jeu/art/interieurs_001/e10748.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10748/jeu/art/interieurs_001/e10748.glb",
+        "sha256": "579e18e75849426f051be036d732ee012fd2d237ce066a9b60ec542c5b76c344",
+        "bytes": 8469600
+      },
+      "jeu/monde/interieurs_001_additions/e10748.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10748/jeu/monde/interieurs_001_additions/e10748.json",
+        "sha256": "606e8baf13c382392f6241cfd46ce17eb8610029c564eb4d96dc505eb3f913d3",
+        "bytes": 11958
+      },
+      "sources/plateau/ServiceE10748.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10748/sources/plateau/ServiceE10748.blend",
+        "sha256": "986adc3e5344a6720dd2e503113bb54f75fd56611378d947cf65345a1c768f05",
+        "bytes": 1449848
+      },
+      "outils/plateau/interieur_e10748.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10748/outils/plateau/interieur_e10748.py",
+        "sha256": "96203a70da7212114b2d589cdf6750897ac079d33386e40bcb002b958f72cf3e",
+        "bytes": 8120
+      },
+      "docs/atelier/001/e10748.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10748/docs/atelier/001/e10748.md",
+        "sha256": "1142b465deb4793dfbb3c55d38075f9ff84c580e67394f4abd2a08ed56d2eff8",
+        "bytes": 2118
+      }
+    },
+    "e10775": {
+      "jeu/art/interieurs_001/e10775.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10775/jeu/art/interieurs_001/e10775.glb",
+        "sha256": "ce87cbe5912bd8a7d41141bed33bad166813fbb5606309975dc5ede5c5c47480",
+        "bytes": 12683556
+      },
+      "jeu/monde/interieurs_001_additions/e10775.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10775/jeu/monde/interieurs_001_additions/e10775.json",
+        "sha256": "d2305682580eb92198d87c45802e18584355496525ef6e8f7b8e7191b38f32e3",
+        "bytes": 19649
+      },
+      "sources/plateau/ServiceE10775.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10775/sources/plateau/ServiceE10775.blend",
+        "sha256": "8db0e927ec58beb16b541260e2745811ad889334ff2d2deaf94a0976e9de3745",
+        "bytes": 1808020
+      },
+      "outils/plateau/interieur_e10775.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10775/outils/plateau/interieur_e10775.py",
+        "sha256": "390b26a4cd938b6f13dbbc09547873956e0bad1b3771889f076da87c43f115b5",
+        "bytes": 8106
+      },
+      "docs/atelier/001/e10775.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e10775/docs/atelier/001/e10775.md",
+        "sha256": "601b4686907aad468496c7db387c2204c16973391eb01f27e4b8032793c04575",
+        "bytes": 2112
+      }
+    },
+    "e11110": {
+      "jeu/art/interieurs_001/e11110.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11110/jeu/art/interieurs_001/e11110.glb",
+        "sha256": "bfb4b8c9e5ba5fd7c6d7ab4fe9e35f6244ef024e716e7c5107221686c1a79e0c",
+        "bytes": 7924088
+      },
+      "jeu/monde/interieurs_001_additions/e11110.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11110/jeu/monde/interieurs_001_additions/e11110.json",
+        "sha256": "794f08d6bf507fabdd4e2c215f19a76ef4d78c315ed720adec859dead90c0058",
+        "bytes": 12292
+      },
+      "sources/plateau/ServiceE11110.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11110/sources/plateau/ServiceE11110.blend",
+        "sha256": "41a7ed977f09c177339c0713ae0194fce6a8edf07a9665d9e9beba6ccd4c5392",
+        "bytes": 1193979
+      },
+      "outils/plateau/interieur_e11110.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11110/outils/plateau/interieur_e11110.py",
+        "sha256": "d6594dea21ac0929c17ef119fd40d792ca8d5b6f28939c1766e2a3ff677ac2a7",
+        "bytes": 8113
+      },
+      "docs/atelier/001/e11110.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11110/docs/atelier/001/e11110.md",
+        "sha256": "33fdd496b5677b46a9db08ab29280f049fde3940904dfc9d731ca7472a7e2036",
+        "bytes": 2114
+      }
+    },
+    "e11249": {
+      "jeu/art/interieurs_001/e11249.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11249/jeu/art/interieurs_001/e11249.glb",
+        "sha256": "de367f7e87c1cb48fac1450cd76a69db75dd46ecbb8b3d5f353a65b517c80467",
+        "bytes": 9926276
+      },
+      "jeu/monde/interieurs_001_additions/e11249.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11249/jeu/monde/interieurs_001_additions/e11249.json",
+        "sha256": "53384f943b1362c26d3b83385e22b6c1b86e65b1e4541ec58b1bbdb745bed691",
+        "bytes": 12297
+      },
+      "sources/plateau/ServiceE11249.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11249/sources/plateau/ServiceE11249.blend",
+        "sha256": "d0eb1e7e41112ad849e26114457ed43be1d203031e0af5b788e7006a0ffae638",
+        "bytes": 1507896
+      },
+      "outils/plateau/interieur_e11249.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11249/outils/plateau/interieur_e11249.py",
+        "sha256": "a61dc6ee2c1c4e1113895d37c7893e756a0d086700777590f395fdb83104138d",
+        "bytes": 8120
+      },
+      "docs/atelier/001/e11249.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11249/docs/atelier/001/e11249.md",
+        "sha256": "2e4ce1d29397aa672a0217949f25642c463d1cadf5e180643451d61b91f6a3af",
+        "bytes": 2116
+      }
+    },
+    "e11299": {
+      "jeu/art/interieurs_001/e11299.glb": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11299/jeu/art/interieurs_001/e11299.glb",
+        "sha256": "9b05b4fef3b27d352a8aff0c998341cb4eec7548b484a9a7376b5754eb8fb12c",
+        "bytes": 5017464
+      },
+      "jeu/monde/interieurs_001_additions/e11299.json": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11299/jeu/monde/interieurs_001_additions/e11299.json",
+        "sha256": "0995740872a194b4089164e81033474c1d43ccf898e22369f3db92b7737e8e0f",
+        "bytes": 11633
+      },
+      "sources/plateau/ServiceE11299.blend": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11299/sources/plateau/ServiceE11299.blend",
+        "sha256": "0f0a8d0664f853fa9256d00201fed628487d3a1a0e4829a3a500013898e9b528",
+        "bytes": 718372
+      },
+      "outils/plateau/interieur_e11299.py": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11299/outils/plateau/interieur_e11299.py",
+        "sha256": "5c12123f9e65d5579752acbb49083efcd0781abd92f71c8a5306ed8265c68074",
+        "bytes": 8136
+      },
+      "docs/atelier/001/e11299.md": {
+        "archive_sha256": "2485de6d91eddc80566ece167370e7b8f78557156342d98cef28217e707d6ec1",
+        "member": "e11299/docs/atelier/001/e11299.md",
+        "sha256": "d51f29b10e489b5cf777e7015847fa86c77bb79a154f421bc86944bc6d2b9c34",
+        "bytes": 2125
+      }
+    },
+    "e11581": {
+      "jeu/art/interieurs_001/e11581.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11581/jeu/art/interieurs_001/e11581.glb",
+        "sha256": "2cc9428c4d72c5b938b33d85e47e456e63d29623be9f5beaf54db283c71b3a47",
+        "bytes": 5628864
+      },
+      "jeu/monde/interieurs_001_additions/e11581.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11581/jeu/monde/interieurs_001_additions/e11581.json",
+        "sha256": "bcc22264e2c5294390076a59fb6b90bb204bf943f15d0d712d789dbe8968a742",
+        "bytes": 12714
+      },
+      "sources/plateau/ServiceE11581.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11581/sources/plateau/ServiceE11581.blend",
+        "sha256": "26e6c192266fd8509a83b11e289c3b99aceefe9d3c91998fc6cd2e57157d1ab6",
+        "bytes": 846905
+      },
+      "outils/plateau/interieur_e11581.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11581/outils/plateau/interieur_e11581.py",
+        "sha256": "c869d41e65d3c01314bd085b6ad50d59d2c165b86c0caf6585b42fda9471a3fd",
+        "bytes": 8142
+      },
+      "docs/atelier/001/e11581.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11581/docs/atelier/001/e11581.md",
+        "sha256": "fb90ea2f6f274d80cfc0d601b27529c227caf14b70f39c3faa6b061e7a9af15f",
+        "bytes": 2127
+      }
+    },
+    "e11710": {
+      "jeu/art/interieurs_001/e11710.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11710/jeu/art/interieurs_001/e11710.glb",
+        "sha256": "d19c261b7aa63a5c2a9e92b9a71d31672ba18abcd8a781d933fe7c135a6a4e49",
+        "bytes": 8411408
+      },
+      "jeu/monde/interieurs_001_additions/e11710.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11710/jeu/monde/interieurs_001_additions/e11710.json",
+        "sha256": "637a4ff52f5dc9b110fbb167b6f2c8e5a116fc26a0e991252a093b2f11973160",
+        "bytes": 18710
+      },
+      "sources/plateau/ServiceE11710.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11710/sources/plateau/ServiceE11710.blend",
+        "sha256": "5711a7b4abef29c69aa4a9334bdfbd449141431aea87f9068ae707e608afe2de",
+        "bytes": 1153194
+      },
+      "outils/plateau/interieur_e11710.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11710/outils/plateau/interieur_e11710.py",
+        "sha256": "77a7c07bb3e56c20a694dba6789b9954a8f0fce771eb00d0dc762f375bf64abe",
+        "bytes": 8126
+      },
+      "docs/atelier/001/e11710.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e11710/docs/atelier/001/e11710.md",
+        "sha256": "76136646666ac03358caa9ed4d22f6f258ea6523a19048c25c09a7738f1119c0",
+        "bytes": 2121
+      }
+    },
+    "e12077": {
+      "jeu/art/interieurs_001/e12077.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12077/jeu/art/interieurs_001/e12077.glb",
+        "sha256": "53dece33e720515ad0dde0b910594a780771d8d4a5535c0c96b0f0677b477071",
+        "bytes": 7419280
+      },
+      "jeu/monde/interieurs_001_additions/e12077.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12077/jeu/monde/interieurs_001_additions/e12077.json",
+        "sha256": "12d6a7a772f029a4d7839c016f9f91af72109e207fc7e838dd345ed446094d0f",
+        "bytes": 19289
+      },
+      "sources/plateau/ServiceE12077.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12077/sources/plateau/ServiceE12077.blend",
+        "sha256": "b1001cbe2a3432626de3d1c6d4c93bba2aea39a22fe97f94176e76245728931b",
+        "bytes": 1039987
+      },
+      "outils/plateau/interieur_e12077.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12077/outils/plateau/interieur_e12077.py",
+        "sha256": "ffa80d4d19ef265ad020fbd799912ba260d2712a2beb3ebc34bad1557cb3d2a6",
+        "bytes": 8133
+      },
+      "docs/atelier/001/e12077.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12077/docs/atelier/001/e12077.md",
+        "sha256": "8c37155e43a8a0d2f296b13d2d575f801d9b4c6c8463c5d0cb4a8529f33947a3",
+        "bytes": 2125
+      }
+    },
+    "e12148": {
+      "jeu/art/interieurs_001/e12148.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12148/jeu/art/interieurs_001/e12148.glb",
+        "sha256": "16b6ec58fe909c43759b685206afae185db3b97bd59044f91c33c5c754760a73",
+        "bytes": 4725756
+      },
+      "jeu/monde/interieurs_001_additions/e12148.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12148/jeu/monde/interieurs_001_additions/e12148.json",
+        "sha256": "1b58075e6d664cc186a1544a70a9ce76abfd79a55062209690f7e8981aa5c4bc",
+        "bytes": 12333
+      },
+      "sources/plateau/ServiceE12148.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12148/sources/plateau/ServiceE12148.blend",
+        "sha256": "1191e8aa6a319c237518918b633213c0e82b9bbb67008eed4a58d51c24f7d33f",
+        "bytes": 688589
+      },
+      "outils/plateau/interieur_e12148.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12148/outils/plateau/interieur_e12148.py",
+        "sha256": "08ac9f147c729ced0d3439a985ab9ba1f65c3460a963e004d232deb935a5b60b",
+        "bytes": 8112
+      },
+      "docs/atelier/001/e12148.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12148/docs/atelier/001/e12148.md",
+        "sha256": "cb7af1d468c508d8aa971c6cba3172ed5843d779aeaa343b61669294acdd8e35",
+        "bytes": 2111
+      }
+    },
+    "e12345": {
+      "jeu/art/interieurs_001/e12345.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12345/jeu/art/interieurs_001/e12345.glb",
+        "sha256": "2ed3b655f3fef8a43f76d73b7af7569de30f3e4ee189156e338cdad98c46de49",
+        "bytes": 6523144
+      },
+      "jeu/monde/interieurs_001_additions/e12345.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12345/jeu/monde/interieurs_001_additions/e12345.json",
+        "sha256": "8dd4245718aa973aaed052b3102b2b41080a3270bb35c1957f34ca8bfb673741",
+        "bytes": 18717
+      },
+      "sources/plateau/ServiceE12345.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12345/sources/plateau/ServiceE12345.blend",
+        "sha256": "20eec9ce85651cdf9ea082a2e7fcca95ebd795e1333856d6860124c5fc65bb38",
+        "bytes": 952026
+      },
+      "outils/plateau/interieur_e12345.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12345/outils/plateau/interieur_e12345.py",
+        "sha256": "78183f38fb6f765c5e5eba8cb69a7cc4e9ebe969389990c279e2c06362799183",
+        "bytes": 8122
+      },
+      "docs/atelier/001/e12345.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12345/docs/atelier/001/e12345.md",
+        "sha256": "33882c125f7521fd518e4024d64f633662c235164a692a12f057693b89e142c5",
+        "bytes": 2116
+      }
+    },
+    "e12363": {
+      "jeu/art/interieurs_001/e12363.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12363/jeu/art/interieurs_001/e12363.glb",
+        "sha256": "ad44d15fa93d8befaa1844ca64f2fb5db6fc13c7a189e9873339e861f93858eb",
+        "bytes": 5557308
+      },
+      "jeu/monde/interieurs_001_additions/e12363.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12363/jeu/monde/interieurs_001_additions/e12363.json",
+        "sha256": "f5787189406d23f64c55a6683da44cb3f120baec88d5822e3f033ec1a9919ea7",
+        "bytes": 12571
+      },
+      "sources/plateau/ServiceE12363.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12363/sources/plateau/ServiceE12363.blend",
+        "sha256": "f7338d38aa5bee88f2349f588893b556cff948a87e583150a3e6e5369916739f",
+        "bytes": 838397
+      },
+      "outils/plateau/interieur_e12363.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12363/outils/plateau/interieur_e12363.py",
+        "sha256": "79ae474f7a7c07d8316c60db91cce60ecb135beb0a196188fd9343a78218f2f1",
+        "bytes": 8092
+      },
+      "docs/atelier/001/e12363.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12363/docs/atelier/001/e12363.md",
+        "sha256": "8d79ef98da7abc6187efb4a11a5650e3bf86f7e4cdbcf4e898277f0d280f5632",
+        "bytes": 2100
+      }
+    },
+    "e12771": {
+      "jeu/art/interieurs_001/e12771.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12771/jeu/art/interieurs_001/e12771.glb",
+        "sha256": "b962c64f89cf937f7b717d794a93331eb045d5b4bdc683b38505590c65222b25",
+        "bytes": 7194716
+      },
+      "jeu/monde/interieurs_001_additions/e12771.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12771/jeu/monde/interieurs_001_additions/e12771.json",
+        "sha256": "7bc9586cd0ee058747be8ad5d8ba561e16211cc9fb0bd23d429ff3f9fd928692",
+        "bytes": 18662
+      },
+      "sources/plateau/ServiceE12771.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12771/sources/plateau/ServiceE12771.blend",
+        "sha256": "4b95327fdf66be1775a7ced6c93019b0a98467374b10e24ce9bf557def27affd",
+        "bytes": 989549
+      },
+      "outils/plateau/interieur_e12771.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12771/outils/plateau/interieur_e12771.py",
+        "sha256": "eff23a9692a596594f90e9346df8758db555e0d048b64826794e341d55faa947",
+        "bytes": 8116
+      },
+      "docs/atelier/001/e12771.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12771/docs/atelier/001/e12771.md",
+        "sha256": "fe48c6d56daf438b01c766bff65f35faa7934f577c52d1990232a469f2a782d6",
+        "bytes": 2115
+      }
+    },
+    "e12911": {
+      "jeu/art/interieurs_001/e12911.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12911/jeu/art/interieurs_001/e12911.glb",
+        "sha256": "f0fa3acd214ed2b2f45dcc50de03ce44449ddba8da077a8875da40fcb3046520",
+        "bytes": 7281608
+      },
+      "jeu/monde/interieurs_001_additions/e12911.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12911/jeu/monde/interieurs_001_additions/e12911.json",
+        "sha256": "26af7160efad3b854bde16d31ea256ba6b81eaed9022d79ff6d46f9adce16365",
+        "bytes": 17711
+      },
+      "sources/plateau/ServiceE12911.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12911/sources/plateau/ServiceE12911.blend",
+        "sha256": "b8177d9814eb0e55a762631f6f2bf075ae2b9c0f100a531322fa8b0ee8312967",
+        "bytes": 983281
+      },
+      "outils/plateau/interieur_e12911.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12911/outils/plateau/interieur_e12911.py",
+        "sha256": "d4cc17e5d6d913ebff42a9770f3e3e057ec3ccefeec8b1e584fd47af3616ad34",
+        "bytes": 8105
+      },
+      "docs/atelier/001/e12911.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e12911/docs/atelier/001/e12911.md",
+        "sha256": "8bfac0465420d20d554bf85971be180467a979239518d4c851d013962ee6fd95",
+        "bytes": 2109
+      }
+    },
+    "e13161": {
+      "jeu/art/interieurs_001/e13161.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13161/jeu/art/interieurs_001/e13161.glb",
+        "sha256": "ce6a7e97bedc8fe3256198a11eae87cf0742cc0e0fb58d048d19dd5646b397df",
+        "bytes": 9792996
+      },
+      "jeu/monde/interieurs_001_additions/e13161.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13161/jeu/monde/interieurs_001_additions/e13161.json",
+        "sha256": "d1e40a87356d3d911de5155145759fd32af4f5e69e30fa269ae5a969137eef00",
+        "bytes": 17645
+      },
+      "sources/plateau/ServiceE13161.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13161/sources/plateau/ServiceE13161.blend",
+        "sha256": "04c8ae7457d71a8b8881f9d1f13cf2c13ba85abc4a517a376bfd1c6b154d781b",
+        "bytes": 1340165
+      },
+      "outils/plateau/interieur_e13161.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13161/outils/plateau/interieur_e13161.py",
+        "sha256": "a5c70d88841add64bdd6b3ca68c067f15d2ed5d3ae1fedd1c1adfe1db02844ef",
+        "bytes": 8112
+      },
+      "docs/atelier/001/e13161.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13161/docs/atelier/001/e13161.md",
+        "sha256": "508ef9f1602bbb5408139be2788326c964196733cf1b3483511efbd6f689523a",
+        "bytes": 2114
+      }
+    },
+    "e13208": {
+      "jeu/art/interieurs_001/e13208.glb": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13208/jeu/art/interieurs_001/e13208.glb",
+        "sha256": "6ce078e3383955b87d601145f7a38840ae2f6c0f1cafbcd353ed0b5d5c9561fd",
+        "bytes": 13334124
+      },
+      "jeu/monde/interieurs_001_additions/e13208.json": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13208/jeu/monde/interieurs_001_additions/e13208.json",
+        "sha256": "8d98794dec3a65c4b1de5c9af397cbf7ef2e212c35fb948005244237da692b08",
+        "bytes": 19824
+      },
+      "sources/plateau/ServiceE13208.blend": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13208/sources/plateau/ServiceE13208.blend",
+        "sha256": "926887e6a9f273d7f8d13d61857d30863dbaf8000f5076f3f0bdb06991a4b38e",
+        "bytes": 1884760
+      },
+      "outils/plateau/interieur_e13208.py": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13208/outils/plateau/interieur_e13208.py",
+        "sha256": "de2cf76e2fbf2537883bd3ea4451276507985df820ce7a01a571b9555aab0946",
+        "bytes": 8133
+      },
+      "docs/atelier/001/e13208.md": {
+        "archive_sha256": "d775d00359c410c39b3f8d2f9572e08528d12c4079e69acf73a15b6de170ad60",
+        "member": "e13208/docs/atelier/001/e13208.md",
+        "sha256": "868e3ab139047090c429c6c5a75166d43f43fcbd1331d9e8481ffb5f10a6493c",
+        "bytes": 2126
+      }
+    },
+    "e13282": {
+      "jeu/art/interieurs_001/e13282.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13282/jeu/art/interieurs_001/e13282.glb",
+        "sha256": "e884215fcde4b323f9ef0542bae78b76573706fb45285d43076bb096750f05b3",
+        "bytes": 9640716
+      },
+      "jeu/monde/interieurs_001_additions/e13282.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13282/jeu/monde/interieurs_001_additions/e13282.json",
+        "sha256": "365decf93a59582d688e182326718f7c2c6f9af1d1e68b3b18e0de11f7cbd948",
+        "bytes": 12350
+      },
+      "sources/plateau/ServiceE13282.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13282/sources/plateau/ServiceE13282.blend",
+        "sha256": "89f819f130abe9b415edba0ae2fd693589bd5e60587ce5a27ba362f12ebb4924",
+        "bytes": 1400387
+      },
+      "outils/plateau/interieur_e13282.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13282/outils/plateau/interieur_e13282.py",
+        "sha256": "81a81fdfbbad379a276deaac1e46f0d4e8fac27b268df499d0ecf4950a4ebeb6",
+        "bytes": 8124
+      },
+      "docs/atelier/001/e13282.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13282/docs/atelier/001/e13282.md",
+        "sha256": "6018caeb760d23dca17a8304bc4534377d3f3ba8e1def59cdfc09787dbe6c51c",
+        "bytes": 2117
+      }
+    },
+    "e13464": {
+      "jeu/art/interieurs_001/e13464.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13464/jeu/art/interieurs_001/e13464.glb",
+        "sha256": "928df698a35a680feaade25f0713f276b4ec76825d9b9d277820518929a0947e",
+        "bytes": 4864580
+      },
+      "jeu/monde/interieurs_001_additions/e13464.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13464/jeu/monde/interieurs_001_additions/e13464.json",
+        "sha256": "662f63c01a9c9873d17bb441da8c29a3ef671dfe524399e83ccce88d82402861",
+        "bytes": 12292
+      },
+      "sources/plateau/ServiceE13464.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13464/sources/plateau/ServiceE13464.blend",
+        "sha256": "be8e3df5b1a7e4b7a4a06121a187d53254d12521105db7b841873356b4c0a21d",
+        "bytes": 695278
+      },
+      "outils/plateau/interieur_e13464.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13464/outils/plateau/interieur_e13464.py",
+        "sha256": "3d52fcdc811334ce1c199cc68db78f3dc268c71f5617220590e99efce0676b3c",
+        "bytes": 8110
+      },
+      "docs/atelier/001/e13464.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13464/docs/atelier/001/e13464.md",
+        "sha256": "32407e0aae7cad1380b203390e7157bd9e904c6aa013b3d00d8d0f883a429a44",
+        "bytes": 2112
+      }
+    },
+    "e13632": {
+      "jeu/art/interieurs_001/e13632.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13632/jeu/art/interieurs_001/e13632.glb",
+        "sha256": "0e4bdf11bb1cbaaa226e5dbfc2e59c0f2b126bb77fe9e077a2234f32ef9b8dea",
+        "bytes": 5428024
+      },
+      "jeu/monde/interieurs_001_additions/e13632.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13632/jeu/monde/interieurs_001_additions/e13632.json",
+        "sha256": "7fd38e6011c0fbb213bf15eb3e3626de70eabcca391f2a95f38836e9d05dbde0",
+        "bytes": 12353
+      },
+      "sources/plateau/ServiceE13632.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13632/sources/plateau/ServiceE13632.blend",
+        "sha256": "f131d6a6154b2b16fdd5942975e78c295c64f271bc6ac41f8c717f18e59a58b8",
+        "bytes": 787107
+      },
+      "outils/plateau/interieur_e13632.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13632/outils/plateau/interieur_e13632.py",
+        "sha256": "76d40294035a0aabbc0639c2c33af945d1401d129daac78814479a97d48397f0",
+        "bytes": 8133
+      },
+      "docs/atelier/001/e13632.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13632/docs/atelier/001/e13632.md",
+        "sha256": "4b795db70eb24f943523b2c83101ee90d9661492eda0616219d905216e5d9afe",
+        "bytes": 2122
+      }
+    },
+    "e13737": {
+      "jeu/art/interieurs_001/e13737.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13737/jeu/art/interieurs_001/e13737.glb",
+        "sha256": "db23c182359710cf197e7014c7b5daef2aa864a5467c0e72b254a40dd5ccbb9c",
+        "bytes": 4877980
+      },
+      "jeu/monde/interieurs_001_additions/e13737.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13737/jeu/monde/interieurs_001_additions/e13737.json",
+        "sha256": "ef6756d5e6b41d1600cdbccd6539b4736ae67e1a86b1b49844b3cd1954588a2b",
+        "bytes": 11346
+      },
+      "sources/plateau/ServiceE13737.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13737/sources/plateau/ServiceE13737.blend",
+        "sha256": "bde495839f5ee4df578009e20dfedfef1528bd28af2de385d561402140b3a392",
+        "bytes": 733443
+      },
+      "outils/plateau/interieur_e13737.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13737/outils/plateau/interieur_e13737.py",
+        "sha256": "a52958cef76795614f5aee3f8d508fa5625713b40d07b15ab96ff471647f393b",
+        "bytes": 8143
+      },
+      "docs/atelier/001/e13737.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e13737/docs/atelier/001/e13737.md",
+        "sha256": "f48d7a4e2dd83c6ca9831f8bab12d9cb1ffbd2d6f1d89f633b9ed12b88898c69",
+        "bytes": 2129
+      }
+    },
+    "e14140": {
+      "jeu/art/interieurs_001/e14140.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14140/jeu/art/interieurs_001/e14140.glb",
+        "sha256": "b5f8d05fdd04d20d06ff98f9293d304932705a1780805783aaed75a4a5637cb9",
+        "bytes": 10353516
+      },
+      "jeu/monde/interieurs_001_additions/e14140.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14140/jeu/monde/interieurs_001_additions/e14140.json",
+        "sha256": "8b9fc1c3be1a836a8713dfb312245b03c5e20e808696f58a35b3b648e09b5b3c",
+        "bytes": 17585
+      },
+      "sources/plateau/ServiceE14140.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14140/sources/plateau/ServiceE14140.blend",
+        "sha256": "2eb41190fa5832075900bceee70121af03c66859f1cebbd4d0d0654e963aaab1",
+        "bytes": 1538665
+      },
+      "outils/plateau/interieur_e14140.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14140/outils/plateau/interieur_e14140.py",
+        "sha256": "dafae2872357d1ec93ebb1e4600d137c9ae2287c3e801ed24106357d21677724",
+        "bytes": 8110
+      },
+      "docs/atelier/001/e14140.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14140/docs/atelier/001/e14140.md",
+        "sha256": "d1af6ac5693c5ea27dd2f2089d33adbdb367fc0e4ad5250a906b6eb29697ca47",
+        "bytes": 2109
+      }
+    },
+    "e14270": {
+      "jeu/art/interieurs_001/e14270.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14270/jeu/art/interieurs_001/e14270.glb",
+        "sha256": "5a848bd8ebf5e13815122e8e16e60c8b1ca869dd9f0d46b26e7c8ed8c6ad290e",
+        "bytes": 8231668
+      },
+      "jeu/monde/interieurs_001_additions/e14270.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14270/jeu/monde/interieurs_001_additions/e14270.json",
+        "sha256": "919aa1037a9567dc86e625023373c5c3453c66d9153bb084809bcd2eb5345425",
+        "bytes": 11738
+      },
+      "sources/plateau/ServiceE14270.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14270/sources/plateau/ServiceE14270.blend",
+        "sha256": "df7119a7f45675a7e2cfbade9d770e0761f8dfd2ac9337528a21d1a98e502050",
+        "bytes": 1343646
+      },
+      "outils/plateau/interieur_e14270.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14270/outils/plateau/interieur_e14270.py",
+        "sha256": "0da16deda1ba546d9184f5b86b9841eab9e96a94cda98ee9ceeaff684aac896b",
+        "bytes": 8117
+      },
+      "docs/atelier/001/e14270.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14270/docs/atelier/001/e14270.md",
+        "sha256": "b3856e3acc8128c33760a9be8a8a17883a555caa10a27e4a503f48d386430c50",
+        "bytes": 2111
+      }
+    },
+    "e14366": {
+      "jeu/art/interieurs_001/e14366.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14366/jeu/art/interieurs_001/e14366.glb",
+        "sha256": "93a06ae0b14711a6cdcd5ffd5fd7642436e7e2d49a2c9b1f01070a405f8f3d42",
+        "bytes": 9590856
+      },
+      "jeu/monde/interieurs_001_additions/e14366.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14366/jeu/monde/interieurs_001_additions/e14366.json",
+        "sha256": "4354ac447495d10c699664f71e541bf7595d9a4aeb708ab6770256c6a0bb6488",
+        "bytes": 11749
+      },
+      "sources/plateau/ServiceE14366.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14366/sources/plateau/ServiceE14366.blend",
+        "sha256": "bd95e0acdc5d73499b2db1c52c627d56f703349a9581728121e4bc605a52284c",
+        "bytes": 1611732
+      },
+      "outils/plateau/interieur_e14366.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14366/outils/plateau/interieur_e14366.py",
+        "sha256": "d668f7e848a66282d10dfe195048a9f46bf1c7658ddc5d320bb81e2657a9ed43",
+        "bytes": 8110
+      },
+      "docs/atelier/001/e14366.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14366/docs/atelier/001/e14366.md",
+        "sha256": "d8426ca209ae51367d697f2e2debaddeb97a2e52fa7605e8e20018ba24c9f715",
+        "bytes": 2107
+      }
+    },
+    "e14484": {
+      "jeu/art/interieurs_001/e14484.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14484/jeu/art/interieurs_001/e14484.glb",
+        "sha256": "9afd70221e55bc93aec2b07f83b12bffb11626d842f44740993dffea4da95ad6",
+        "bytes": 4836256
+      },
+      "jeu/monde/interieurs_001_additions/e14484.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14484/jeu/monde/interieurs_001_additions/e14484.json",
+        "sha256": "f1cbb6165945d3ad0205bab33bb7e52cd80ecaf88f7021adb9aad9bd46ccfb95",
+        "bytes": 11661
+      },
+      "sources/plateau/ServiceE14484.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14484/sources/plateau/ServiceE14484.blend",
+        "sha256": "bafad448def5f284f5567e8258ae936c361dd0fd1427ff90d1bdd3f850311777",
+        "bytes": 712023
+      },
+      "outils/plateau/interieur_e14484.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14484/outils/plateau/interieur_e14484.py",
+        "sha256": "10f830e6d499d6a9f6caec7ef6e66caf8998f40ab50aa3f65a15159c64b7f8fb",
+        "bytes": 8127
+      },
+      "docs/atelier/001/e14484.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14484/docs/atelier/001/e14484.md",
+        "sha256": "a81355df8dd5eed9447494ee60ce7406205c063662cc6a5f4efb5a2351eb7734",
+        "bytes": 2116
+      }
+    },
+    "e14730": {
+      "jeu/art/interieurs_001/e14730.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14730/jeu/art/interieurs_001/e14730.glb",
+        "sha256": "a4aa818f88c1564cdad5c62d5f5b6dfe9e3ec0749acb500631df7badf789a77a",
+        "bytes": 7375068
+      },
+      "jeu/monde/interieurs_001_additions/e14730.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14730/jeu/monde/interieurs_001_additions/e14730.json",
+        "sha256": "681e3331e0b7212b96ddf49fe305b3073dc4c2edf2d552bfb42463815af05bce",
+        "bytes": 17800
+      },
+      "sources/plateau/ServiceE14730.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14730/sources/plateau/ServiceE14730.blend",
+        "sha256": "a957d707fbfcbe32dc1dbda6bcfef2a1d5070e3e16de5d1f04f196f212bb2261",
+        "bytes": 1044931
+      },
+      "outils/plateau/interieur_e14730.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14730/outils/plateau/interieur_e14730.py",
+        "sha256": "bf1b02eeb702eb0716d9bbb8d8719a3ee04dbdb00d359cfbbc71564c4eab928f",
+        "bytes": 8112
+      },
+      "docs/atelier/001/e14730.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14730/docs/atelier/001/e14730.md",
+        "sha256": "6f22f64ea84b5e535fe22f023ae4599822fcebfa2357a36ccc65357250b72e04",
+        "bytes": 2110
+      }
+    },
+    "e14754": {
+      "jeu/art/interieurs_001/e14754.glb": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14754/jeu/art/interieurs_001/e14754.glb",
+        "sha256": "14aae2bcdb1e23a5dce7a1be8f80d0b690ec7d6232ad3a165b7ff46ac6e02048",
+        "bytes": 7982816
+      },
+      "jeu/monde/interieurs_001_additions/e14754.json": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14754/jeu/monde/interieurs_001_additions/e14754.json",
+        "sha256": "ee032e9bd80425d2f93aec14866fc5bed72c095733273895d724db347565dc2e",
+        "bytes": 19515
+      },
+      "sources/plateau/ServiceE14754.blend": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14754/sources/plateau/ServiceE14754.blend",
+        "sha256": "691307f496b981bb20beee33cc6c8bb6e70813d510b21205d0cdd53262acbc4a",
+        "bytes": 1087524
+      },
+      "outils/plateau/interieur_e14754.py": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14754/outils/plateau/interieur_e14754.py",
+        "sha256": "a2f93ecf0e3c6fbf90f92bcedf0a3562482705c8ae2a70ceba5815955645ec71",
+        "bytes": 8141
+      },
+      "docs/atelier/001/e14754.md": {
+        "archive_sha256": "bbce7716e8a4513d3927f208f8d274c0bdf6c00f8ede5aacea744b45482e7199",
+        "member": "e14754/docs/atelier/001/e14754.md",
+        "sha256": "ec1e6f6aef206568b87dbfd108805738a8b4e819ce934747026fba3f2e56fafa",
+        "bytes": 2124
+      }
+    }
+  }
+}
