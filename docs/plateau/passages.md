@@ -1634,6 +1634,23 @@ python -B outils/plateau/stachion_auberge_controle.py
 
 **Vérifications de fabrication.** Le contrôle de la source Blender et l’audit des quatre GLB réussissent, avec 13 maillages et 91 870 triangles, appuis compris. Les 9 516 sondages aller-retour du trajet et du détour, le passage du gabarit de 31 cm de rayon et 1,79 m de haut et les deux dégagements à hauteur d’œil ont été contrôlés sur ces exports. Les aperçus Cycles sur processeur ont servi à séparer le lit, le rideau et la couverture, à éclairer le comptoir et à asseoir les deux poutres sur les consoles. Ils isolent le bâtiment. L’éclairage du jeu, le panorama, le raccord au terrain et la marche réelle avec chargement et déchargement dépendent de la vérification d’ensemble.
 
+### Abords de Stachion, de la place à l’auberge
+
+Les vues 702 et 704 et leurs contrechamps en jeu montraient les commerces isolés sur des étendues de pierre grise, particulièrement aux croisements de l’est. La reprise garde les [voies et largeurs du plan](../cartes/006-v1/donnees/traces.json), les [emprises](../cartes/006-v1/donnees/implantations.csv) et les bâtiments en place. Lire les [relevés du projet](../cartes/006-v1/donnees/lectures.csv) L001, L002 et L011 pour la pierre lustrée, l’auberge à l’est et le damier, L019 pour la végétation au nord et le bois au sud, à confirmer en japonais, et L041 pour les toits plats. Cette dernière lecture vient du [manga Canon 1 de 霧月, chapitre 001, aperçu KadoComi, écran 11, pp. 20–21](https://comic-walker.com/detail/KC_002830_S/episodes/KC_0028300000100012_E). Le cadrage ne donne aucune distance mesurable. Les aménagements et leurs couleurs sont inventés.
+
+En s’engageant vers l’est, les frises de neuf carreaux mènent des potiers aux drapiers et aux étals de fruits. Les petites halles restent traversables. Les cyprès en bacs distinguent les passages latéraux. Les loges, les ombrières et les arbres ménagent des haltes. Les corniches et claustras s’appuient sur les terrasses existantes. Face à la porte de l’auberge, le comptoir sous toile lie-de-vin se détache devant un arbre. En regardant vers le sud, on retrouve la fontaine aux neuf becs, dont les filets d’eau sont fixes.
+
+**Réemploi.** `stachion_abords_plan.Reserve` réserve l’emprise des bâtiments, les seuils et les largeurs de circulation, y compris les segments obliques. Sa méthode `proposer` essaie des décalages et des modèles plus petits depuis une orientation fixée par quarts de tour. Elle renonce à la pose si le passage n’est pas libre. La [leçon Blender sur les duplications liées](https://docs.blender.org/manual/en/4.4/scene_layout/object/editing/duplicate_linked.html) inspire la séparation entre les modèles éditables et leurs transformations. `AbordsStachion` emploie deux banques, `abords_treilles` pour les silhouettes et contacts, `abords_email` pour le détail proche. Les deux utilisent les mêmes poses. Aucune nouvelle commande ni modification du chemin vers la 201.
+
+Depuis la racine du dépôt, après inscription de la scène sous `stachion`, avec Agent Toolkit, NumPy et Shapely disponibles, relancer la fabrication Blender puis le contrôle.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . abords
+python -B outils/plateau/stachion_abords_controle.py
+```
+
+**Contrôle.** Source Blender vérifiée. Les deux exports réunissent 102 maillages et 130 000 triangles de prototypes avec contacts. Les 333 implantations comprennent 172 tronçons de frise, 70 corniches sur 35 bâtiments et 91 aménagements. Aucun ajout ne pénètre dans le carré central de 50 m. Les 16 voies de la zone gardent leur largeur plus une marge minimale de 30 cm aux contacts et frises. L’aller-retour depuis le bord est du damier en (2225 / 15 / −2420) jusqu’au seuil en (2432,50 / 15 / −2438) via (2442 / 15 / −2420) et (2442 / 15 / −2438) passe les 7 632 sondages de marche. Les essais négatifs détectent une voie diagonale occupée et un doublon de pose. Les rendus Cycles sur processeur ont servi à décaler le vase et la lanterne qui se superposaient au fond depuis l’auberge. Ils simplifient les feuillages, les matières, la surface du plateau et le portail. Revoir en jeu les vues 702 et 704 dans les quatre directions, la rue à hauteur d’œil et le coût des instances.
+
 ### Les abris de la lisière
 
 Le [repère lisiere et sa provenance F016](../cartes/006-v1/donnees/reperes.csv) reprend une idée de [Living in Aincrad, site tenu par Dlayeth](https://lia-rp.weebly.com/floors.html), étudiée dans la [fiche 006](../../etages/006.md). Cet apport de lecteurs suggère des abris de bois et de toile en bord de forêt. La [carte du projet](../cartes/006-v1/donnees/traces.json) situe le détour au bout de la voie 9. L’implantation, les volumes et les vues sont inventés. Le secteur boisé ne reçoit ici ni bourg ni construction permanente. Trois tentes à pans tendus et une halle démontable abritent un atelier de teinture, des écheveaux, un métier à tisser et des couchettes. Deux passerelles en bois et corde rejoignent un carillon muet sous le grand pin puis la tente sur tréteaux. Les damiers tissés font écho à Stachion.
@@ -1747,6 +1764,32 @@ python -B outils/plateau/stachion_quais_controle.py .
 Fabrication vérifiée sous Blender 4.5.17 sans écran sur un fil CPU. Les 17 banques regroupent 49 maillages et 381 831 triangles avant répétition. Le registre local porte 447 poses. Le contrôle a relu la source Blender et les GLB, éprouvé l’espace au-dessus des cinq passages, sondé 11 886 appuis sur les quais et leurs raccords puis 4 899 sur les accès au logis et au belvédère. Au-delà des 3 m de chaque demi-rue, les marges géométriques les plus faibles mesurent 0,494 m à l’ouest et 0,867 m à l’est. L’élargissement des extrémités, le déplacement d’un coffre et la mise en commun des suspensions et des bacs ont suivi la première revue.
 
 Dix angles Cycles, dont six repris après corrections, ont servi au contrôle de forme. Depuis le belvédère, six rayons vers le pont et l’eau ont été vérifiés contre le bâti de `SuribusStachion` et les parties fixes de l’auberge. Ils ne rencontrent aucun obstacle sur le trajet. Le feuillage distant, les ombres, la restitution nocturne, la marche avec capsule et les performances demandent une vérification dans le jeu.
+
+Le contrôle au niveau du pont a révélé une rive presque noire en plein jour. L’orientation de chaque profil suit désormais son côté du canal. Le générateur oriente le trottoir vers le ciel, les murs vers l’extérieur et rejette une traverse croisée. Les départs de marche sur un ouvrage emploient sa cote si elle dépasse celle du lit triangulé. Le contrôle de vol distingue le salon de l’auberge et son belvédère, 16,48 m au-dessus.
+
+### Aralo, les toiles du puits
+
+Les [lectures L003, L007 et L012](../cartes/006-v1/donnees/lectures.csv) consignent les passages japonais consultés sur le bourg du deuxième secteur, les collines et leur végétation. L042 et la [fiche 006](../../etages/006.md) relèvent dans le manga Canon 2, chapitre 006, pages 14–15, les cactus à bras et les buttes aplaties. Aucune image identifiée du bourg dans l’animé. La situation entre deux buttes vient du [repère aralo](../cartes/006-v1/donnees/reperes.csv). Le grès stratifié, les tours à vent, les teintures et le kiosque à deux clepsydres sont une interprétation.
+
+Les [32 empreintes](../cartes/006-v1/donnees/implantations.csv) comportent 24 toits, 5 arbres, un grenier, un kiosque et un puits. Celui-ci coïncide avec le croisement des [voies 2 et 11](../cartes/006-v1/donnees/traces.json) et des rues 56 à 58. Sa grille affleure le pavage et la poulie reste au-dessus du passage. Les six pieds des toiles sont décalés entre les rayons. Les voies de 6 m traversent le bourg. Deux ateliers ouvrent de part en part. Les autres maisons ont leurs portes fermées. Le grenier se visite par l’escalier arrière. Les rues 59 et 60 forment les deux anneaux.
+
+| Lieu | Positions XYZ en mètres |
+|---|---|
+| Route venant des gorges | Œil (−1379.44, 16.65, −2746.02), viser (−1399.3, 18.54, −2726.4) |
+| Puits | Œil (−1475, 16.66, −2656.7), viser (−1460, 18.1, −2670) |
+| Teinturerie | Pieds (−1438.358, 15.03, −2653.331) à (−1429.762, 15.03, −2646.709) |
+| Fours | Pieds (−1487.751, 15.03, −2666.097) à (−1496.089, 15.03, −2664.923) |
+| Kiosque | Pieds (−1403.372, 15.038, −2602.925) à (−1397.708, 15.038, −2596.216) |
+| Grenier | Départ (−1545.315, 15, −2622.764), palier (−1549.416, 18.583, −2631.226), coude (−1549.657, 18.583, −2631.722), terrasse (−1542.318, 18.583, −2635.279) |
+
+Le [guide Godot sur les MultiMeshInstance3D](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) a servi au choix des poses liées. La banque **aralo_terres_seches** reçoit 16 sujets modulaires, dont trois cierges, deux raquettes, trois aloès et trois joubarbes. Les modèles et portées de `stachion_aralo.json` sont additifs, au même emplacement et à la même échelle, pied au sol. Le contact suit le premier modèle. `PerlesCierge*` est facultatif. Sur les grands spécimens à échelle 1, les épines atteignent 9,9 cm et les fruits rouges sphériques ont 2 cm de diamètre près des aréoles. La présence ponctuelle des fruits est figurée par une sélection fixe. Leur apparition dans le temps et la centaine visible depuis un point des collines restent à traiter séparément.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . aralo
+python -B outils/plateau/stachion_aralo_controle.py .
+```
+
+Source Blender vérifiée, 8 banques, 96 maillages et 232 462 triangles avant les 896 poses. Neuf cadrages Cycles puis six reprises ont conduit à compléter le marché et les départs de route. Les contrôles relisent les sept tracés, les contacts, les volumes et 1 632 appuis dans les trois traversées et au grenier. Les pierres des accotements ont été écartées des voies 2 et 11. La réserve mesurée au-delà des 3 m de demi-chaussée est de 26,4 cm au moins sur ces accotements. Rendu final du sol, marche sur les raccords et éclairage dans Godot restent à contrôler.
 
 ### Préparer et vérifier le trajet
 

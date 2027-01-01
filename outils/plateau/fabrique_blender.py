@@ -231,6 +231,7 @@ class Fabrique:
         masques=("Contacts",) if any(o.name.startswith("Appuis") for objets in self.lots.values() for o in objets) else ()
         livrer(self.nom,self.plateau,self.lots,(centre[0],-centre[2],centre[1]),distance,masques)
         fichier=self.cible/f"jeu/monde/quartiers_{self.plateau}.json"
+        fichier.parent.mkdir(parents=True,exist_ok=True)
         registre=json.loads(fichier.read_text(encoding="utf-8")) if fichier.exists() else {}
         sources=registre.get("chantiers",{})
         sources[self.nom]=dict(lots=self.limites,lumieres=self.lumieres,sources=self.sources,

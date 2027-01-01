@@ -33,12 +33,18 @@ def quai(o, c, profils, *, teinte, pierre, fond, rng, passerelle, rive, base=-.4
     for (a,x),(b,y) in zip(profils,profils[1:]):
         if (b-a).length<.05 or (x-a).length<.18 or (y-b).length<.18:
             raise ValueError(f"Traverse de quai trop courte en {a}")
-        sens = 1 if (b-a).cross(Y).dot(x-a)<0. else -1
+        # Retourner les deux profils ensemble sur la rive opposée.
+        # La face éclairée reste au-dessus de la chaussée et les murs
+        # donnent vers l'extérieur, quel que soit le sens du cours d'eau.
+        if (b-a).cross(x-a).dot(Y) < 0:
+            a, x, b, y = b, y, a, x
+        if (b-a).cross(x-a).dot(Y) <= 0 or (y-b).cross(x-b).dot(Y) <= 0:
+            raise ValueError(f"Quai retourné ou croisé en {a}")
         haut = [a,b,y,x]
         bas = [p+Y*(base-p.y) for p in haut]
         c.face(haut)
         for k in (0,2):
-            pts = [haut[k],haut[k+1],bas[k+1],bas[k]]
+            pts = [haut[k+1],haut[k],bas[k],bas[k+1]]
             o.face(pts,fond,BLOC)
             c.face(pts)
         # Joints continus dans le repère du quartier.
@@ -46,9 +52,7 @@ def quai(o, c, profils, *, teinte, pierre, fond, rng, passerelle, rive, base=-.4
         v = (x-a).normalized()
         w = (y-b).normalized()
         for d,e,col in ((.33,.092,fond),(.52,.111,pierre[0])):
-            o.face([a+v*d+Y*.006,a+v*(d+e)+Y*.006,b+w*(d+e)+Y*.006,b+w*d+Y*.006],col,GRÈS)
-        if sens<0:
-            a,b=b,a
+            o.face([a+v*d+Y*.006,b+w*d+Y*.006,b+w*(d+e)+Y*.006,a+v*(d+e)+Y*.006],col,GRÈS)
         parement(o,a,b,teinte,pierre,fond,rng)
         if not passerelle((a+b)*.5):
             c.face([a-Y*.1,b-Y*.1,b+Y*1.03,a+Y*1.03],fond)

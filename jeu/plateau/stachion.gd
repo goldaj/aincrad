@@ -52,6 +52,7 @@ static func dans_auberge(q:Vector3) -> bool:
 	return absf(q.x-2420.)<11.95 and absf(q.z+2438.)<8.08 and q.y>=14.9 and q.y<22.6
 
 func lieu(q:Vector3) -> String:
+	if Vector2(q.x+1460.,q.z+2670.).length()<113.: return "Aralo"
 	if dans_auberge(q):
 		if q.y>18.8 and q.x>2427.37 and q.z>-2434.3: return "Chambre 201"
 		return "Auberge de l’Est"
