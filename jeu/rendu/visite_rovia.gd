@@ -117,6 +117,8 @@ func _poses(ids:Array) -> void:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="pierre","chateau")
 		if id in [533,577,578,579]:
 			_ok(canaux.abrite(actuel)==(id in [533,579]) and canaux.sol(actuel)=="bois","platelage")
+		if id in [585,586,587]:
+			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="bois","plancher_village")
 		if id in [561,563,564,565]:
 			_ok(canaux.abrite(actuel)==(id!=561) and canaux.sol(actuel)=="pierre","seuil_village")
 		if album:
@@ -129,7 +131,7 @@ func _poses(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-501 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			_ok(ui.carte.pas<5. and ui.carte.centre.distance_to(Vector2(actuel.x,actuel.z))<.32,"zoom")
-			if id in [533,573,574,579,580]:
+			if id in [533,573,574,579,580,585,586,587]:
 				var coupe:Dictionary=preload("res://interface/plan_logis.gd").choisir(ui.carte)
 				_ok(absf(coupe.get("hauteur",-1.)-actuel.y)<.12 and ui.carte.pas*ui.carte.size.y<=55.,"coupe_plan")
 			if album: await controle._photo("plan_%d"%id)
@@ -143,7 +145,7 @@ func _poses(ids:Array) -> void:
 			await arbre.process_frame
 			await arbre.process_frame
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
-			if id in [533,573,574,579,580]:
+			if id in [533,573,574,579,580,585,586,587]:
 				var mini:Control=ui.mini.galerie
 				var niveau:Dictionary=preload("res://interface/plan_logis.gd").choisir(mini)
 				_ok(absf(niveau.get("hauteur",-1.)-actuel.y)<.12,"coupe_mini")

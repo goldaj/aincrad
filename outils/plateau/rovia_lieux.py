@@ -737,6 +737,18 @@ def completer(d):
     vers_fanal(d)
     anse_des_vents(d)
     taillis(d)
+    import rovia_voiles_plan as sud
+    for _,nom,points,hauteurs in sud.entrees(d):
+        d["detours"][nom]=points
+        d["sondes"][nom]=sud.PLANCHER+.837
+        cotes(d,nom,dict(enumerate(hauteurs)))
+    for vue in sud.vues(d): halte(d,*vue)
+    rue=Ligne(d["voies"][13])
+    x,z=rue.travers(246.64,-.361)
+    a,b=rue.travers(258.43,6.212)
+    halte(d,"corderie","La corderie",
+          "Au-dessus des rails, trois torons se rejoignent dans le guide en bois. En remontant la piste, les toits du village prennent la forme de coques renversées.",
+          (x,19.86,z),(a,.068,b))
     for k in (0,4):
         vus=set()
         for station in d["stations"]:
