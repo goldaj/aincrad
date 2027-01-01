@@ -510,10 +510,59 @@ def vers_fanal(d):
     d["poses"][33]=[3715.421,33.46,757.571,3790.,790.,.252]
     halte(d,"lampe_fanal","Le cœur du feu",
           "Trois tours de marches débouchent sur le chemin de ronde. Autour du feu, le verre et le cuivre glissent dans une cage ajourée.",
-          tour_de_feu(27,9.428,True),fanal(.362,.0,.317))
+          tour_de_feu(27,10.085,True),fanal(.362,.0,.368))
     halte(d,"crique_fanal","L’anse du fanal",
           "Au pied du signal, une volée d’arches suit la falaise jusqu’à la jetée.",
           (3794.,1.,912.),fanal(-11.,24.,.25))
+
+
+# Après la clairière des Ours, la ligne des souches fait le coude entre
+# les deux à-pics. Les racines, les affleurements et les haltes partagent
+# cet axe avec le banc de marche.
+NEF_DES_BOIS=[[2230,-1760],[2230,-1766],[2229.6,-1771.9],[2230.144,-1777.1],
+             [2230.611,-1784],[2231.7,-1789],[2230.1,-1796],[2229.6,-1801.8],
+             [2231,-1809],[2231.1,-1814.54],[2236.782,-1814.91],[2242.135,-1814.53],
+             [2251,-1814],[2258,-1813],[2271,-1816],[2278,-1817],
+             [2283,-1821],[2292,-1828],[2301,-1831],[2309,-1824],
+             [2315,-1820],[2325,-1819],[2331,-1815],[2335,-1805],
+             [2347,-1802],[2350.65,-1798.377],[2352.297,-1794.236],[2354.798,-1795.969],
+             [2357.13,-1796.198]]
+# Cotes du terrain aux 29 repères. La dernière trouée passe entre le
+# hêtre et la dalle sommitale de la falaise au lieu de heurter son front.
+HAUTEURS_NEF=(47.,47.,47.,47.,47.,46.98,47.01,47.01,47.14,47.03,47.1,47.18,47.19,
+              47.4,47.67,47.53,47.48,47.26,47.31,46.62,46.15,46.45,46.64,46.76,
+              47.,47.,47.,47.,47.)
+SUR_LE_FUT=[[2251,-1814],[2257.7,-1818.6],[2259.3,-1823.6],[2258.6,-1830.1],[2258.5,-1835.5],[2258.11,-1839.2],[2258,-1844.7]]
+HAUTEURS_FUT=(47.19,47.305,47.183,48.361,48.834,49.332,49.716)
+
+
+def taillis(d):
+    d["poses"][13]=[2230.,47.,-1760.,2230.,-1795.,.126]
+    d["detours"]["nef_des_bois"]=NEF_DES_BOIS
+    d["sondes"]["nef_des_bois"]=47.85
+    cotes(d,"nef_des_bois",dict(enumerate(HAUTEURS_NEF)))
+    d["detours"]["sur_le_fut"]=SUR_LE_FUT
+    d["sondes"]["sur_le_fut"]=48.18
+    cotes(d,"sur_le_fut",dict(enumerate(HAUTEURS_FUT)))
+    halte(d,"sur_le_fut","Le hêtre couché",
+          "Le tronc se prolonge au-delà de la falaise nord. Des nappes d’eau tombent de part et d’autre dans le ravin.",
+          (2258.,49.716,-1844.7),(2236.,-.221,-1911.11))
+    halte(d,"sous_les_branches","Les racines hautes",
+          "Les hêtres ont poussé sur un arbre disparu. Sous les racines qui se rejoignent, le chemin tourne vers la rivière.",
+          (2230.276,47.,-1779.05),(2231.,.136,-1807.))
+
+
+def anse_des_vents(d):
+    halte(d,"arche_percee","La roche percée",
+          "Le vent passe entre les deux cloches. Sous la grande arche, le mât d’une barque dépasse du récif.",
+          (3270.,1.,858.),(3364.,.214,859.))
+    # Le retour autour de l'épave rejoint le chenal par la rive abritée.
+    chemin="etrave_du_recif"
+    d["detours"][chemin]=[[3270.,858.],[3292.,865.],[3313.,871.],[3324.,877.],
+                           [3334.,879.],[3347.,877.],[3359.,872.],[3375.,868.],
+                           [3397.,871.],[3423.,867.],[3449.,868.]]
+    cotes(d,chemin,1.)
+    d["sondes"][chemin]=1.64
 
 
 def ailes_du_lac(d):
@@ -686,6 +735,8 @@ def completer(d):
     miroirs(d)
     vers_viviers(d)
     vers_fanal(d)
+    anse_des_vents(d)
+    taillis(d)
     for k in (0,4):
         vus=set()
         for station in d["stations"]:

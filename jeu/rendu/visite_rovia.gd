@@ -37,7 +37,9 @@ func verifier(c:Node) -> void:
 			await _franchir_barque()
 		elif "--granit" in c.args: await _granit()
 		elif "--trajets" in c.args: await _voies()
-		elif "--echantillons" in c.args: await _echantillons()
+		elif "--echantillons" in c.args:
+			if album and "--reperes" in c.args: await _poses(ids)
+			await _echantillons()
 		else:
 			await _poses(ids)
 			if ids.size()==passages.plan.stations.size() and "--carte" in controle.args:
@@ -148,6 +150,24 @@ func _poses(ids:Array) -> void:
 			if album: await controle._photo("mini_%d"%id)
 			controle._touche(KEY_TAB)
 			if "--vol" in controle.args:
+				if id==584:
+					# Le regard porte à travers les racines depuis une trouée.
+					# Entre deux fourches le vol peut également traverser le
+					# volume. Aucun disque intérieur ne doit servir de palier.
+					var tronc:=Vector3(2230.611,47.,-1784.)
+					var au_dessous:Vector3=passages.appui(tronc+Vector3.UP*3.312)
+					_ok(au_dessous.distance_to(tronc)<.151 and joueur.accessible(au_dessous),"sous_la_fourche")
+					# Le rayon seul peut toucher le dessous de l'écorce.
+					# Vérifier la commande réelle, y compris sa capsule.
+					controle._touche(KEY_F)
+					await _attendre(5)
+					joueur.mobile.global_position=tronc+Vector3.UP*13.465
+					await _attendre(5)
+					controle._touche(KEY_G)
+					await _attendre(15)
+					_ok(joueur.libre and joueur.position.distance_to(actuel)<.151,"tronc_sans_palier")
+					if joueur.libre: controle._touche(KEY_F)
+					await _attendre(5)
 				controle._touche(KEY_F)
 				await _attendre(5)
 				var haut:=1.317 if canaux._logis(actuel) else (3.312 if abri else 13.465)
@@ -363,46 +383,63 @@ func _voies() -> void:
 		ident="rovia"
 		_ok(tous,"itineraires")
 
+const ProfilDeMarche=preload("res://rendu/profil_de_marche.gd")
+
+
 func _echantillons() -> void:
-	# La carte ne suffit pas pour examiner ce qui sépare deux destinations.
-	# Échantillons en abscisse curviligne, à hauteur des yeux. Le trajet
-	# continu reste testé séparément dans les deux sens.
+	# L'étage choisit le niveau à sonder et les conditions du décor.
+	# Le profil mesure les distances horizontales, même en escalier.
+	var chemins:Array=passages.plan.voies+passages.plan.detours.values()
+	var retour:bool="--inverse" in controle.args
+	var series:=0
 	for arg in controle.args:
 		if not arg.begins_with("--coupes="): continue
 		var reglages:PackedStringArray=arg.get_slice("=",1).split(",")
-		if reglages.size()<2:
+		if reglages.size()<2 or reglages.size()>6 or not reglages[0].is_valid_int():
 			_ok(false,"coupes_arguments")
 			return
+		for k in range(1,reglages.size()):
+			if not reglages[k].is_valid_float() or not is_finite(reglages[k].to_float()):
+				_ok(false,"coupes_nombre")
+				return
 		var i:=reglages[0].to_int()
 		var pas:=reglages[1].to_float()
-		if i<0 or i>=passages.plan.voies.size() or pas<1.:
+		if i<0 or i>=chemins.size() or pas<1.:
 			_ok(false,"coupes_trajet")
 			return
-		var depuis:=reglages[2].to_float() if reglages.size()>2 else pas*.5
+		var d:=reglages[2].to_float() if reglages.size()>2 else pas*.5
 		var fin:=reglages[3].to_float() if reglages.size()>3 else INF
 		var angle:=deg_to_rad(reglages[4].to_float()) if reglages.size()>4 else .0
-		var sens:float=-1. if "--inverse" in controle.args else 1.
-		var ligne:=Curve2D.new()
-		ligne.bake_interval=1.
-		for pt:Array in passages.plan.voies[i]: ligne.add_point(Vector2(pt[0],pt[1]))
-		var longueur:=ligne.get_baked_length()
-		var fond:bool=passages.plan.modes[i] in ["canal","barque","souterrain"]
-		var d:=depuis
+		var lever:=deg_to_rad(reglages[5].to_float()) if reglages.size()>5 else .0
+		if d<.0 or fin<=d or absf(lever)>deg_to_rad(85.):
+			_ok(false,"coupes_bornes")
+			return
+		var detour:bool=i>=passages.plan.voies.size()
+		var nom:String=passages.plan.detours.keys()[i-passages.plan.voies.size()] if detour else str(i)
+		var cotes:Dictionary=passages.plan.get("cotes_marche",{}).get(str(i),{}) if detour else {}
+		var profil:=ProfilDeMarche.new()
+		if not profil.preparer(chemins[i],cotes,detour):
+			print("Trace ou hauteurs incomplètes · utiliser --trajets --angle pour ",nom)
+			_ok(false,"coupes_cotes")
+			return
+		var fond:bool=not detour and passages.plan.modes[i] in ["canal","barque","souterrain"]
 		var n:=0
-		while d<minf(longueur,fin):
+		while d<minf(profil.longueur,fin):
 			ident="coupe_%02d_%05d"%[i,roundi(d)]
-			var p:=ligne.sample_baked(d)
-			var direction:Vector2=(ligne.sample_baked(minf(longueur,d+12.))-ligne.sample_baked(maxf(.0,d-4.))).normalized().rotated(angle)*sens
-			var q:=Vector3(p.x,2.211 if fond else 187.,p.y)
+			var direction:=profil.direction(d,angle,retour)
+			var q:=profil.position_a(d)
+			var cote:=q.y
+			if detour: fond=cote<=1.079
+			q.y=cote+.862 if detour else (2.211 if fond else 187.)
 			joueur.placer(q,0.,.0,true)
-			passages.canaux.galerie.placer(i==11 and d>162. and d<2717.)
+			passages.canaux.galerie.placer(nom in passages.plan.detours_couverts or (i==11 and d>162. and d<2717.))
 			passages.canaux.suivre(q,q,true)
 			await _attendre(4)
 			var sol:Vector3=passages.appui(q)
 			_ok(sol.is_finite(),"depart")
 			if sol.is_finite():
 				joueur.placer(sol,0.,.0,true)
-				_regard(Vector3(direction.x,.0,direction.y),.074 if fond else .026)
+				_regard(Vector3(direction.x,.0,direction.y),lever if reglages.size()>5 else (.074 if fond else .026))
 				await _attendre(14)
 				if album:
 					jeu.interface.hud.hide()
@@ -410,9 +447,12 @@ func _echantillons() -> void:
 					await controle._photo(ident)
 				print(ident," · ",joueur.position)
 				_ok(joueur.is_on_floor(),"appui")
+				if detour: _ok(absf(joueur.position.y-cote)<.178,"niveau")
 				n+=1
 			d+=pas
 		_ok(n>0,"serie")
+		series+=1
+	_ok(series>0,"coupes_presentes")
 	if album: jeu.interface.hud.show()
 
 func _granit() -> void:
