@@ -1091,6 +1091,33 @@ python -B outils/horunka/controle_isole.py $editeur "$essai\calfats" --projet je
 python -B outils/horunka/controle_isole.py $editeur "$essai\venelles" --projet jeu --delai 7200 -- --rovia --album --vues=589 --trajets --voies=19,20,78,79,80 --angle=19,76,180,4 --angle=20,1,-1,8,1 --angle=78,10,71,7 --angle=78,25,33,6 --angle=79,5,-120,-5 --angle=79,8,103,7,1 --angle=80,8,-100,4
 ```
 
+### L’anse de l’escalier, depuis la corniche et la grève
+
+Deux lectures parallèles de la [fiche 004](../../etages/004.md) guident l’approche du nouveau plateau. Dans [Progressive 3, § 1, aperçu japonais](https://ebookstore.sony.jp/title/10237007/id/LT000060776000574706/), un sentier de mousse descend le flanc sud. Un seul feuillu surmonte le pavillon, en retrait au nord. Le fond de sable clair reste visible à travers l’eau. Les embruns cachent la partie haute des parois. Retenir la pente humide même si la [peinture de travail, quart supérieur droit](../cartes/004-v1/ambiances.webp), propose un escalier. La couleur, le degré d’érosion de la roche et la courbure des rives sont des décisions d’atelier.
+
+Reprendre la vue de la grève (502) et le balcon des embruns (536) dans les deux sens. Le premier cadre confronte la couronne et le toit au dessin de [Barcarolle 1, chapitre 001, aperçu japonais](https://booklive.jp/product/index/title_id/572067/vol_no/001), vers la page 15. La double page 4–5 porte sur les remous, les ruptures de falaise et la variété de largeur des chutes près de l’arrivée. La vue d’en haut est une invention qui rend ces volumes lisibles ensemble. Le contrôle des références fournies du 1er janvier n’a pas identifié de vue de la série 2012 localisée sur cet îlot.
+
+Sept des seize sources du pourtour traversent neuf vasques intermédiaires. Le [profil des jets](../../outils/plateau/profil_chute.py) accepte une série de niveaux, des largeurs relatives à la source et des longueurs de replat. Les positions des décharges, des lèvres, des embruns et des dalles d’appui en découlent. Les points de départ et les choix de calcaire restent dans [les corniches du 004](../../outils/plateau/rovia_corniches.py). Les jets hauts ont leur brumisation au niveau de la vasque. Seule la chute basse peut recevoir une source sonore. Les épaules de roche autour de la butte dégagent un bord de sable et laissent ouvert le chemin d’embarquement.
+
+Le [tutoriel sur les caustiques](https://godotshaders.com/shader/water-with-caustics/) a servi à distinguer la lecture du lit sous-marin de celle des vaguelettes. La teinte dépend de la distance à la butte et la part du reflet baisse juste au bord dans l’eau peu profonde. Le réseau de lumière conserve le relief du fond et les rides en surface. La [fiche horticole de la fausse capillaire](https://www.rhs.org.uk/plants/1731/asplenium-trichomanes/details) a suggéré la nervure brun sombre et les pennes arrondies. Les frondes sont amplifiées pour les voir depuis la barque et le chemin opposé. Elles poussent sur la branche au-dessus du balcon et restent présentes au retour.
+
+Le 1er janvier, la première relecture au ras de la barque et le retour depuis le balcon rocheux ont mis en évidence trois défauts. La tranche de chaque vasque barrait le filet inférieur d’un trait noir, l’écume se voyait par-dessous et certains filets latéraux s’arrêtaient en l’air. Les lèvres sont désormais ébréchées et les jets repartent de la cote de chaque bassin. Les deux piédroits descendent sous le niveau du plan d’eau.
+
+Un autre défaut persistait à la sortie du défilé. Un bouquet vu de très bas dessinait une poche noire sur le calcaire. Le contrôle dans l’axe du regard, à hauteur des yeux dans la barque (1,12 m au-dessus de l’eau), a permis de retrouver la plante à 19 m du bateau, dans une cellule de rive. Les 142 bouquets de la même famille au pied de la butte et au droit des deux passes utilisent désormais le relief et la teinte de la mousse humide. Les 82 153 positions, orientations et dimensions du fichier de rive sont inchangées. Les 78 tableaux de sommets, d’attributs et d’indices relus sur les anciens modèles de fougères et de chutes sont identiques après ajout des variantes.
+
+L’avance de 41,5 cm du point 536 dégage l’anneau de sable. La lecture de la peinture et celle du jeu restent distinctes. Les falaises du projet enferment davantage la scène, le feuillage de l’arbre passe au-dessus du pavillon et les fleurs du balcon se voient dans le contrechamp. Les deux bras du ruisselet sur la dent orientale sont une composition de l’atelier. L’accès depuis la porte du 003, le sentier et les premiers coups de rame gardent leurs cotes. La roche du premier plan, son contour sur la carte et les points d’appui sont tirés des mêmes plans de fracture.
+
+La dernière passe sur PC réunit 130 contrôles sans écart. Onze concernent les trajets 0, 3 et 21 à l’aller et au retour, 34 la progression de la barque sur huit vues du tronçon 2 et 85 les points 501, 502, 536 et 503 avec la carte, le vol et les contrechamps. Les trois essais du calcul des profils passent également. Les essais précédents couvrent le franchissement de la porte du 003, le sentier et les vues du couchant. Les images du jeu restent à soumettre au propriétaire. Aucun essai au casque physique dans ce lot.
+
+```powershell
+python -B outils/plateau/test_profil_chute.py
+python -B outils/plateau/produire_004.py berges lieux balcon canopee corniches goulets --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/horunka/controle_isole.py $editeur "$essai\butte" --projet jeu --delai 7200 -- --rovia --album --carte --vol --revers --vues=501,502,536,503,505,545
+python -B outils/horunka/controle_isole.py $editeur "$essai\anse" --projet jeu --delai 7200 -- --rovia --trajets --voies=0,1,2,3,21 --vues=536
+python -B outils/horunka/controle_isole.py $editeur "$essai\passe" --projet jeu --delai 7200 -- --rovia --album --echantillons --vues=536 --coupes=2,12,1904,1959,0,9 --coupes=2,16,1963.8,1969,-57,10 --coupes=2,8,1967,1980,0,8
+python -B outils/horunka/controle_isole.py $editeur "$essai\revers" --projet jeu --delai 7200 -- --rovia --album --trajets --voies=2,21 --couchant --vues=536 --angle=2,164,151,9,0 --angle=2,166,-23,10,1 --angle=21,68,-31,1,0
+```
+
 ## Le pays des ruines
 
 **Chantier du 005.** Au sud, deux colonnes brisées laissent voir le quartier bas de Karluin au nord-est. La [carte du 005](../cartes/005-v1/donnees/README.md) fixe le pavillon à (−180, 4 510) et la tour à (3 150, −3 500). Son rayon de 4 840 m vient du choix de conception. Les 10 km du récit restent dans [les observations et les variantes](../../etages/005.md). Le repère du jeu conserve l’est sur X, le sud sur Z et porte l’altitude locale sur Y. La traversée du plafond sépare les deux zéros de hauteur.

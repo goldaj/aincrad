@@ -56,7 +56,7 @@ def touffe(g,p,r,e=1.,a=None,fleuri=False):
         g.pose("frondes","CanopTapis%d"%r.randrange(4),p-Y*.043,a,e*.818,185)
 
 
-def calotte(g,p,u,w,d,r,taille=1.,fleuri=False,portee=184):
+def calotte(g,p,u,w,d,r,taille=1.,fleuri=False,portee=184,*,humide=False):
     """Dôme affleurant et fougères au nez d'une strate, normale +Z vers l'eau."""
     v=Y.cross(u)
     a=angle(v)
@@ -65,7 +65,8 @@ def calotte(g,p,u,w,d,r,taille=1.,fleuri=False,portee=184):
         t=p+v*w*((i+.5)/n-.5)
         e=taille*r.uniform(.747,1.123)
         z=t-u*d*r.uniform(.004,.163)
-        g.pose("fougeres","Vire%d"%r.randrange(4),z,a+r.uniform(-.24,.24),
+        modele="VireHumide%d" if humide else "Vire%d"
+        g.pose("fougeres",modele%r.randrange(4),z,a+r.uniform(-.24,.24),
                (w/(2.07*n),e*r.uniform(.77,1.436),e),portee)
         if r.random()<.673:
             touffe(g,z+v*.189-u*d*.026,r,e,angle(u)+.243,fleuri)
@@ -74,14 +75,14 @@ def calotte(g,p,u,w,d,r,taille=1.,fleuri=False,portee=184):
                    (e*.868,e*.496,e*.846),portee*2)
 
 
-def banquette(g,p,u,w,h,d,r,fleuri=False,sombre=False,nu=False):
+def banquette(g,p,u,w,h,d,r,fleuri=False,sombre=False,nu=False,*,humide=False):
     """p en haut sur la lèvre, u tourné vers l'eau, d vers l'intérieur."""
     a=angle(u)
     q=p-Y*(h*.957)-u*d*.383
     g.pose("pierres","Falaise%d"%r.randrange(6 if sombre else 0,9 if sombre else 6),
            q,a-pi*.5,(w,h,d))
     if not nu:
-        calotte(g,p,u,w*.861,d,r,min(1.37,max(.37,w*.214)),fleuri)
+        calotte(g,p,u,w*.861,d,r,min(1.37,max(.37,w*.214)),fleuri,humide=humide)
 
 
 def projetee(g,p,a,h,largeur,jet,r,son=True):

@@ -31,6 +31,11 @@ void fragment() {
 	float humide=1.-smoothstep(.88,1.94,h+.23*(mousse-.5));
 	float ile=1.-smoothstep(16.2,23.,length(p-vec2(-1080.,-4140.)));
 	float sable=1.-smoothstep(1.23,1.87,h+.22*(pan-.5)+.22*grain-.14*ile);
+	// Le cordon de sable se lit depuis la vire et derrière le feuillu.
+	// L'écume suit la profondeur au lieu de cette limite des lichens.
+	float grevillon=smoothstep(11.02,13.43,length(p-vec2(-1080.,-4140.))+
+		.91*(mousse-.5)+.73*(grain-.5)+.772*(pan-.5));
+	sable=mix(sable,max(sable,grevillon),ile);
 	float chemin=UV.y+(.19*pan+.21*mousse+.26*grain-.35);
 	float route=1.-smoothstep(-.45,.52,chemin);
 	float talus=1.-smoothstep(.1,2.45,chemin);
@@ -78,6 +83,7 @@ void fragment() {
 		}
 		vec3 plage=vec3(.86,.817,.662)*(.695+.271*grain+.394*axe.albedo.r);
 		plage=mix(plage,galet.albedo*1.76,.11*graviers);
+		plage*=mix(vec3(1.),vec3(1.24,1.257,1.255),ile);
 		ton=mix(mix(ton,ocre,venelle),plage,sable);
 		relief=mix(relief,vec3(axe.pente.x,.0,axe.pente.y)*.47,max(venelle,sable));
 	}
@@ -111,6 +117,8 @@ void fragment() {
 		ao=mix(ao,roc.cavite,a);
 	}
 	ton*=mix(vec3(1.),vec3(.642,.749,.743),humide);
+	// La grève pâle renvoie la lumière de la lagune sous la couronne.
+	EMISSION=ton*vec3(.317,.286,.247)*ile*sable*(1.-.91*soir);
 	ALBEDO=ton;
 	NORMAL=normalize(mat3(VIEW_MATRIX)*(face+relief-face*dot(face,relief)));
 	ROUGHNESS=mix(.894,.35,humide);

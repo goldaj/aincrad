@@ -66,7 +66,7 @@ def vire(t):
 def au_bord():
     x,y,z=vire(1.)
     a=55.*pi/180
-    return (x-1.411*cos(a),y,z-1.411*sin(a))
+    return (x-1.826*cos(a),y,z-1.826*sin(a))
 
 
 VIRE=au_bord()
