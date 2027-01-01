@@ -50,6 +50,23 @@ class Git:
  def file(self,pin,path):
   d=self.tree(pin,path);need(set(d)=={path},'regular exact path absent: '+path);oid,size=d[path];return self.blobs([(oid,size)])[oid]
 
+def piece_storeys(plan,row):
+ # Flights are not levels: two folded half-flights may reach one storey.
+ pieces=plan.get('pieces');need(type(pieces)is list and pieces,'stock plan pieces required for storey count')
+ levels=set()
+ for piece in pieces:
+  need(type(piece)is list and len(piece)==5,'stock piece must declare exact elevation')
+  y=piece[4];need(type(y)in(int,float),'invalid stock piece elevation')
+  try:finite=math.isfinite(y)
+  except OverflowError:finite=False
+  need(finite and y>=0,'invalid stock piece elevation')
+  levels.add(y)
+ need(0 in levels,'stock plan ground piece missing')
+ count=len(levels)
+ if type(row)is dict and 'storeys'in row:
+  v=row['storeys'];need((type(v)is int and v==count)or(type(v)is str and v==str(count)),'recipe declared storeys differ from plan levels')
+ return count
+
 def recipe_meta(raw,fiche,plan,shared):
  t=ast.parse(raw.decode('utf8'));literal={};families=set()
  for n in t.body:
@@ -74,7 +91,7 @@ def recipe_meta(raw,fiche,plan,shared):
   text=fiche.decode('utf8');m=re.search(r'métier\s+`([^`]+)`',text,re.I)or re.search(r'Occupants\s*:\s*([^\.\r\n]+)',text,re.I)
   if m:role=m.group(1).strip();origin='authored_fiche'
  if role is None and type(row)is dict and type(row.get('role_hint'))is str:role=row['role_hint'];origin='inventory_hint'
- return {'recipe_family':family,'family_candidates':modules,'role':role,'role_provenance':origin,'role_program_index':literal.get('ROLE_INDEX',literal.get('INDEX')),'title':plan.get('nom'),'storeys':len(plan.get('volees',[]))+1,'origin':row.get('origin')if type(row)is dict else None,'entrance_id':row.get('entrance_id')if type(row)is dict else None}
+ return {'recipe_family':family,'family_candidates':modules,'role':role,'role_provenance':origin,'role_program_index':literal.get('ROLE_INDEX',literal.get('INDEX')),'title':plan.get('nom'),'storeys':piece_storeys(plan,row),'origin':row.get('origin')if type(row)is dict else None,'entrance_id':row.get('entrance_id')if type(row)is dict else None}
 
 def verify_receipt(x,r,msha):
  need(type(r)is dict and r.get('manifest_sha256')==msha and r.get('reservation_sha256')==x['reservation_sha256'] and r.get('reservation_pin')==x['reservation_pin']and r.get('owner')==x['owner']and r.get('keys')==sorted(x['records']),'receipt identity mismatch')
