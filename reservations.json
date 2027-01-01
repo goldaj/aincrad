@@ -1219,11 +1219,31 @@
           "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
           "reason": "Dry-run observed published candidate, not QA validation",
           "utc_ns": 1798721658058562609
+        },
+        {
+          "asset_sha256": "861f90869593e13e10a8f3e650e7d24d82ef8c377b4d940484a14ebb949d822e",
+          "coordinator": "coordinateur",
+          "inventory_sha256": "c551ab0bc7e262e620b7b41915047fc8341a4c24f6e9baaa0fb78d84c5b9a7d2",
+          "inventory_source_commit": "c17a4ac69f42b81cbde1f9b13ef858370a86fa1e",
+          "inventory_summary_sha256": "c9af03ccc85ad3dfb28d15e6f781ec08b1c79e5511b593b440a0c5afff6fa11d",
+          "main_pin": "f362392edfedb59eb7b856a80c7bfbe3130af75f",
+          "nonce": "5eb2ed3c9106433588278aac4e2d1268",
+          "op": "coordinator_claim_known_candidate",
+          "owner": "maison-residentielle",
+          "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
+          "plan_sha256": "8b0fdce2f2d5fdd6167a5117e2b1e329b1e6c37254c8be97b0b2a0489f853e8d",
+          "prior_candidate_pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
+          "prior_owner": "unassigned",
+          "prior_registry_pin": "bff61aad9157e5fc16be7be67e76167711e7837f",
+          "reason": "Reprise coordonnee E63 laverie historique, owner residence delegue, source historique exacte sans adaptation; QA native et artistique a faire, aucune validation inferee.",
+          "refs_sha256": "5ab1b03237299aa3bdbb02b17e25a63d58195d7ff76c7d7df7891b0c167020f2",
+          "source_ref": "refs/heads/dot/interieurs001-artisan-18-e00063",
+          "utc_ns": 1798765355594310800
         }
       ],
-      "owner": "unassigned",
+      "owner": "maison-residentielle",
       "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
-      "status": "known_candidate"
+      "status": "candidate"
     },
     "e00064": {
       "history": [
