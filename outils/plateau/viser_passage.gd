@@ -1,18 +1,23 @@
 extends SceneTree
-## Même entrée et mêmes matériaux que la promenade. Les huit premiers nombres
+## Entrées du 001 et matériaux du jeu. Les huit premiers nombres
 ## sont ceux de viser.gd dans le repère du passage. Le neuvième est le roulis
-## en degrés. Le dixième indique si le visiteur allume sa lanterne.
+## en degrés. Le dixième indique si le marcheur allume sa lanterne.
+## --axe=0,2,4 prend des regards à hauteur d’œil aux jalons indiqués.
+## --retour inverse le sens. --lanterne éclaire tous les jalons.
+## --entree=17 ou 33 pour la grotte, 49 ou 50 pour Medai, 42 pour la tour.
+## Pour plusieurs niveaux de la tour, une série peut avoir les numéros pour
+## clefs et un dictionnaire de poses par niveau. Un seul chargement du jeu.
 
 class Visite extends "res://horunka.gd":
 	func _ready() -> void:
-		# Laisser l'appareil, le profil personnel et l'état de la promenade intacts.
+		# Conserver le profil personnel et la position du joueur.
 		set_process(false)
 		set_physics_process(false)
 		set_process_input(false)
 		set_process_unhandled_input(false)
 		test = true
 
-	func installer(n: int, qualite: int) -> void:
+	func installer(n: int, qualite: int, acces: int) -> void:
 		profil = Preferences.new(true)
 		profil.qualite(qualite)
 		profil.appliquer(get_viewport(),false,true)
@@ -20,7 +25,7 @@ class Visite extends "res://horunka.gd":
 		village.construire()
 		village.regler(profil.donnees)
 		add_child(joueur)
-		joueur.installer(village,profil.donnees,false,42)
+		joueur.installer(village,profil.donnees,false,acces)
 		add_child(son)
 		son.regler(0.,true)
 		son.installer(village.donnees,village.plateau)
@@ -32,7 +37,7 @@ class Visite extends "res://horunka.gd":
 		passages.installer(self)
 		joueur.passages = passages
 		interface.passages = passages
-		passages.entrer(42,n)
+		passages.entrer(acces,n)
 
 func _initialize() -> void:
 	_lancer.call_deferred()
@@ -85,17 +90,68 @@ func _marcher(visite: Visite, centre: Vector3) -> bool:
 			aile.append(Vector3(s*(1.813+3.377*sin(angle)),k*1.8/10.,-42.+3.377*cos(angle)))
 		aile.append(Vector3(s*5.16,1.8,-43.27))
 		if not await _parcourir(visite,centre,"Aile "+str(s),aile): ok=false
+	# De la sortie de l'aile ouest à la baie haute, sans couper par le siège.
+	var chapelle: Array[Vector3] = [
+		Vector3(-5.16,1.8,-43.27),Vector3(-4.52,1.8,-43.603),
+		Vector3(-4.52,.9,-45.002),Vector3(-4.52,0,-46.4),
+		Vector3(-4.59,0,-46.83),Vector3(-4.32,0,-49.25),
+		Vector3(-4.0455,0,-51.559),Vector3(-4.447,.9,-52.902),
+		Vector3(-4.848,1.8,-54.246),Vector3(-4.812,1.8,-55.15),
+		Vector3(-2.898,1.8,-55.147),Vector3(0,1.8,-55.3),Vector3(0,1.8,-57.79)
+	]
+	if not await _parcourir(visite,centre,"Chapelle basse",chapelle): ok=false
+	# La nef donne aussi accès au fond de la cour par la travée extérieure.
+	var bas_cote: Array[Vector3] = [
+		Vector3(-9.284,0,-34.17),Vector3(-9.284,0,-37.9),
+		Vector3(-9.284,0,-42.96),Vector3(-8.118,0,-47.48),Vector3(-4.59,0,-46.83)
+	]
+	if not await _parcourir(visite,centre,"Bas-côté",bas_cote): ok=false
 	return ok
+
+# Les jalons viennent du tracé qu'utilise la marche. Les prises de vue de
+# référence, plus précises, restent du ressort des séries explicites.
+func _jalons(plan: Dictionary, liste: String, retour: bool, lampe: bool) -> Dictionary:
+	var poses := {}
+	var limite := mini(plan.axe.size(),plan.cotes.size())
+	var pas := -1 if retour else 1
+	for numero in liste.split(",",false):
+		if not numero.is_valid_int(): return {}
+		var i := int(numero)
+		var j := i+pas
+		if mini(i,j)<0 or maxi(i,j)>=limite: return {}
+		var a: Array = plan.axe[i]
+		var b: Array = plan.axe[j]
+		if a[0]==b[0] and a[1]==b[1]: return {}
+		var nom := "axe_%02d%s" % [i,"_retour" if retour else ""]
+		poses[nom]=[a[0],plan.cotes[i]+1.67,a[1],b[0],plan.cotes[j]+1.48,b[1],65.,0.,0.,int(lampe)]
+	return poses
 
 func _lancer() -> void:
 	var args := {}
 	for arg in OS.get_cmdline_user_args():
 		if arg.contains("="): args[arg.get_slice("=",0)] = arg.substr(arg.find("=")+1)
-	var poses = JSON.parse_string(FileAccess.get_file_as_string(args.get("--serie","")))
+	var jalons := String(args.get("--axe",""))
+	var marche := "--sol" in OS.get_cmdline_user_args()
+	var poses = {} if marche or not jalons.is_empty() or not args.has("--serie") else JSON.parse_string(FileAccess.get_file_as_string(args.get("--serie","")))
 	var sortie: String = args.get("--sortie","")
-	var n := int(args.get("--niveau","20"))
-	if not poses is Dictionary or poses.is_empty() or sortie.is_empty() or n<1 or n>20:
-		printerr("Préciser --serie, --sortie et un niveau de tour valide")
+	var acces := int(args.get("--entree","42"))
+	var n := int(args.get("--niveau","20" if acces == 42 else "1"))
+	var incorrect := acces not in [17,33,49,50,42] or (acces!=42 and n!=1)
+	var groupes := {}
+	var prefixe := false
+	if poses is Dictionary and not poses.is_empty() and poses.values()[0] is Dictionary:
+		incorrect = incorrect or acces!=42 or args.has("--niveau")
+		prefixe = true
+		for k in poses:
+			if not String(k).is_valid_int() or int(k)<1 or int(k)>20 or groupes.has(int(k)) or not poses[k] is Dictionary or poses[k].is_empty():
+				printerr("Niveau ou série incorrecte ",k)
+				quit(2)
+				return
+			groupes[int(k)]=poses[k]
+		n=groupes.keys()[0]
+	incorrect = incorrect or (not jalons.is_empty() and args.has("--serie")) or (marche and n!=20)
+	if not poses is Dictionary or (poses.is_empty() and jalons.is_empty() and not marche) or sortie.is_empty() or n<1 or n>20 or incorrect:
+		printerr("Préciser --serie ou --axe, --sortie, une entrée du 001 et, pour la tour, --niveau de 1 à 20")
 		quit(2)
 		return
 	if DirAccess.make_dir_recursive_absolute(sortie)!=OK:
@@ -111,47 +167,81 @@ func _lancer() -> void:
 	OS.add_logger(anomalies)
 	var visite := Visite.new()
 	root.add_child(visite)
-	visite.installer(n,profil)
+	visite.installer(n,profil,acces)
 	Engine.max_fps = clampi(int(args.get("--cadence","15")),1,30)
 	var secteur = visite.passages
-	if secteur.niveau!=n or secteur.salle==null:
+	if secteur.entree!=acces or secteur.niveau!=(n if acces==42 else 0) or secteur.salle==null:
 		printerr("Passage non chargé")
 		quit(3)
 		return
+	if not jalons.is_empty():
+		var options := OS.get_cmdline_user_args()
+		poses=_jalons(secteur.plan,jalons,"--retour" in options,"--lanterne" in options)
+		if poses.is_empty():
+			printerr("Jalon sans direction ou sans hauteur disponible ",jalons)
+			OS.remove_logger(anomalies)
+			await visite._fermer(2)
+			return
 	var camera := visite.joueur.mobile
 	camera.current = true
 	var centre: Vector3 = secteur.salle.global_position
-	print("Salle ", n," · centre ",centre," · profil ",profil," · ",root.size)
-	if "--sol" in OS.get_cmdline_user_args():
+	print(secteur.site," · ", n," · centre ",centre," · profil ",profil," · ",root.size)
+	if marche:
 		Engine.max_fps = 0
 		var ok := n==20 and await _marcher(visite,centre)
 		OS.remove_logger(anomalies)
 		await visite._fermer(0 if ok and anomalies.bilan().scripts==0 else 3)
 		return
+	if not prefixe:
+		groupes[n]=poses
+	if not jalons.is_empty(): await physics_frame
+	for niveau in groupes:
+		if prefixe and niveau!=secteur.niveau:
+			secteur.liberer(true)
+			secteur.entrer(42,niveau)
+			for i in 6: await physics_frame
+			if secteur.entree!=42 or secteur.niveau!=niveau or secteur.salle==null:
+				printerr("Niveau non chargé ",niveau)
+				OS.remove_logger(anomalies)
+				await visite._fermer(3)
+				return
+			centre=secteur.salle.global_position
+		var texte := "tour%02d_"%int(niveau) if prefixe else ""
+		var resultat := await _photographier(groupes[niveau],secteur,camera,centre,not jalons.is_empty(),objectif,profil,sortie,texte,maxi(4,int(args.get("--stabilisation","12"))))
+		if resultat!=0:
+			OS.remove_logger(anomalies)
+			await visite._fermer(resultat)
+			return
+	var bilan := anomalies.bilan()
+	OS.remove_logger(anomalies)
+	await visite._fermer(9 if bilan.shaders>0 or bilan.scripts>0 else 0)
+
+func _photographier(poses:Dictionary,secteur:Variant,camera:Camera3D,centre:Vector3,appui:bool,objectif:GDScript,profil:int,sortie:String,prefixe:String,attente:int) -> int:
 	for nom in poses:
 		var p = poses[nom]
 		if not p is Array or p.size()<8 or p.size()>10 or not String(nom).is_valid_filename():
 			printerr("Pose incorrecte ",nom)
-			quit(2)
-			return
+			return 2
 		var point := centre+Vector3(p[0],p[1],p[2])
 		var but := centre+Vector3(p[3],p[4],p[5])
+		if appui:
+			var pied: Vector3 = secteur.appui(point)
+			if not pied.is_finite() or absf(point.y-1.67-pied.y)>.39:
+				printerr("Appui à vérifier ",nom)
+				return 3
+			point.y=pied.y+1.67
 		camera.global_position = point
 		camera.look_at(but)
 		objectif.cadrer(camera,p[6],p[7],p[8] if p.size()>=9 else 0.)
 		if camera.unproject_position(but).distance_to(root.get_visible_rect().size*.5)>.44:
 			printerr("Axe incorrect ",nom)
-			quit(3)
-			return
+			return 3
 		if secteur.lampe_allumee!=(p.size()>9 and p[9]!=0): secteur.basculer_lanterne()
 		secteur.suivre(point,point,true)
-		for i in maxi(4,int(args.get("--stabilisation","12"))): await process_frame
+		for i in attente: await process_frame
 		await RenderingServer.frame_post_draw
 		var image := root.get_texture().get_image()
-		if image.save_png(sortie.path_join(str(profil)+"-"+String(nom)+".png"))!=OK:
-			quit(4)
-			return
-		print("Capture ",nom," ",image.get_size())
-	var bilan := anomalies.bilan()
-	OS.remove_logger(anomalies)
-	await visite._fermer(9 if bilan.shaders>0 or bilan.scripts>0 else 0)
+		if image.save_png(sortie.path_join(str(profil)+"-"+prefixe+String(nom)+".png"))!=OK:
+			return 4
+		print("Capture ",prefixe,nom," ",image.get_size())
+	return 0

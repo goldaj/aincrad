@@ -125,6 +125,47 @@ python -B outils/plateau/chemins.py
 
 La [scène Blender éditable](../../sources/plateau/LogisHorunka.blend) et [les formes du jeu](../../jeu/monde/logis.json) sont les deux sorties liées. Une retouche en mode Édition peut être [réexportée](../plateau/fabrication.md#réexporter-une-retouche-blender) avec `LogisHorunka`. Si l’emprise change, reprendre aussi les contacts. La répartition des fleurs est enregistrée dans `pieces.bin` par [le générateur des jardins](../../outils/horunka/jardins.py) lors de la [fabrication du village](fabrication.md). La génération isolée des logis conserve ces plantations.
 
+## Finitions des dix maisons · 1er janvier 2027
+
+Les gestes du métier servent de repères dès la porte. Dans les six maisons à étage, le départ de l’escalier en bois reste à gauche. Les étals proches, leurs points d’appui et les passages libres permettent de vérifier les compositions au pas. La [provenance des dix bâtiments](#visite-des-dix-bâtiments) reste celle des fiches de lieux. Aucune planche consultée ne fixe le dessin des luminaires, des placards ou des ouvrages des artisans. Ces ajouts et les paysages en marqueterie sont des compositions d’Aincrad.
+
+| Pièce | Détail à chercher à hauteur des yeux |
+| --- | --- |
+| Restaurant | Les pommes du feston répondent à la tarte du passe-plat. Un verre soufflé à cinq pans surplombe le long tapis. |
+| Auberge | Une rangée de casiers porte les clés en métal. Au-dessus du repas, la grande roue porte toujours ses six feux. |
+| Logement | Les petites poignées des tiroirs, les feuillages de la rampe et les tons de feuille sèche annoncent l’herbier. |
+| Boutique d’armes | Deux hampes croisées et des rémiges de métal entourent une pierre turquoise au-dessus des épées. |
+| Étable | Le rebord du fenil retient une partie de la paille. La poulie, la corde en boucles et le crochet pendent en retrait de l’allée. |
+| Maison de l’ouest | Sept faïences entre le bleu et l’ocre donnent le nuancier des émaux. Leur profil se lit de biais, depuis le tour. |
+| Maison du sud | Deux gerbes encadrent la roue à huit rayons du farinier. Le cuivre et la teinte chaude des rideaux reprennent les tons du four. |
+| Maison du verger | Une pomme sculptée, des branches chargées de fruits et les pichets du service répondent au pressoir. |
+| Boutique d’objets | La sphère armillaire et la marqueterie nocturne annoncent les guides et le bureau. |
+| Maison de l’est | Huit écheveaux descendent sous l’escalier, au-dessus des bobines. Les doubles ourlets de l’étage reprennent les nuances du métier. |
+
+### Fabrication et éclairage
+
+- La [menuiserie](../../outils/plateau/logis_blender.py) réutilise la découpe des baies pour le parement interne, garde les vitrages libres et sépare les meubles des [ornements](../../outils/plateau/ornements_logis.py). Les [paysages sous cadre](../../outils/plateau/marqueteries_logis.py) superposent ciel, collines, lacs, arbres et incrustations dans quelques centimètres. Les [grilles et coordonnées UV de Blender](https://docs.blender.org/manual/en/4.5/modeling/geometry_nodes/mesh/primitives/grid.html) ont guidé les grilles paramétriques des plis et des ourlets. La [feuillure à épaisseur régulière](https://docs.blender.org/manual/en/4.5/modeling/meshes/editing/face/inset_faces.html) a guidé les contours emboîtés des cadres. La [réponse du tissu à la lumière rasante](https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html#rim) complète la trame des tapis.
+- [Le calcul de lumière](../../outils/plateau/soleil_logis.py) relit les volumes effectivement exportés en GLB. Une grille de sept cellules par mètre garde le dégagement, la proximité du verre et la lumière dans l’air pour deux directions de soleil. Le [principe de l’occlusion ambiante](https://docs.blender.org/manual/en/4.5/render/shader_nodes/input/ao.html) a servi à distinguer le contact court du retour d’ombre plus large. Deux cartes de hauteur mesurent la première surface atteinte depuis le ciel au-dessus de chaque pièce. Le verre, les contacts de sol et les pièces de mobilier ont des rôles distincts. Les battants sont calculés dans la position fermée. Les ombres de mobilier et la lumière diffuse se combinent avec les éclairages directs du moteur.
+- Le format interne `JOU1` est en ordre petit-boutiste. Il associe trois dimensions, l’origine, le pas du volume, deux descripteurs de projection et des plans compressés ensemble par zlib. [Le lecteur](../../jeu/rendu/lumiere_logis.gd) décompresse en avance une seule maison à la fois, puis les [textures en volume](https://docs.godotengine.org/en/stable/classes/class_imagetexture3d.html) sont construites sur le fil principal, conformément aux [précautions de Godot](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html). Le [matériau](../../jeu/rendu/boiseries.gdshader) s’applique aux pièces, meubles et ornements de ces dix maisons. Les façades à distance, le verre et les contacts gardent leurs propres matériaux. Les données quittent la mémoire avec les maisons actives ou à l’éloignement.
+- Après toute retouche directe de `LogisHorunka.blend`, réexporter les modèles puis relancer `python -B outils/plateau/soleil_logis.py`. Le [générateur complet](#implantation-et-fabrication) fait déjà les deux opérations. Un ou plusieurs identifiants en argument limitent le calcul aux pièces concernées. L’option `--epreuve` teste une grille de contrôle et deux rotations. L’option `--verifier` compare l’en-tête et les octets décompressés à ceux du nouveau calcul sans réécrire les données.
+
+
+### Tisser à la taille du meuble
+
+Quatre dessins partagent un même métier. Les losanges annoncent les hampes de l’armurerie et les navettes de la maison de l’est. La rose des vents de la boutique d’objets reste ronde sur un tapis long. Les épis reprennent la courbe des gerbes du fournil. Le fleuron du restaurant rappelle ses suspensions. Pour changer le dessin d’une seule pièce, modifier la paire rez-de-chaussée et étage dans `TISSAGES` et ses couleurs dans `GAMMES`. Le dessus transmet les demi-dimensions en mètres et un entier dans UV2.y. Soustraire 32 puis lire les unités pour le nombre de pétales, la dizaine modulo deux pour le galon de passage et le quotient entier par 20 pour le dessin. Les lisières, les franges et le dessous restent séparés de cette face.
+
+### Relire la lumière dans le jeu
+
+Depuis la racine, lancer `python -B outils/plateau/soleil_logis.py --epreuve` avant un nouveau réglage. Avec les dépendances Python de l’atelier, `python -B outils/plateau/soleil_logis.py --verifier restaurant maison-est` vérifie les maillages et recalcule les deux éclairages sans toucher aux fichiers.
+
+La commande `python -B outils/plateau/soleil_logis.py --regards D:\Codex\tmp\regards-logis-001.json restaurant maison-est` prépare un fichier neuf pour [viser.gd](../../outils/plateau/viser.gd) et le [bureau de contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan). Lui passer le chemin avec `--serie`, un dossier de travail avec `--sortie`, puis `--profils=2` et `--soir=0` ou `--soir=1`. Sans noms de maison, les 52 positions couvrent les dix pièces principales, six étages et dix ouvrages. Le catalogue `OUVRAGES` ne contient que les cadrages des détails. La conversion en coordonnées de rue réutilise la position, la rotation de la façade, les murs et la présence d’un étage. Les autres pièces peuvent donc être relues avant de choisir leur cadrage de détail. Compléter par le test de marche `--controle --logis` pour franchir les portes et les escaliers.
+
+**Dix pièces témoin.** Après production dans Blender 4.5, le recalcul avec une autre installation Python retrouve à l’octet près les dix en-têtes et les données décompressées. Les grilles et les ombres occupent ensemble 5 608 468 octets compressés, en dix fichiers indépendants. Les 77 maillages des dix GLB comprennent 1 705 177 triangles. La vérification des surfaces n’a pas relevé de triangle sans aire ni de face identique dans un même maillage. Les ombres calculées à l’avance gardent la position fermée des battants. Les rideaux et les ornements restent fixes.
+
+**Relecture de l’atelier.** Après les 52 vues du jour et une sélection au soir, la lampe masquait le soleil des armes, trois émaux perdaient leur dessin sous le reflet et le pied de la sphère armillaire dépassait du plateau. Les deux suspensions latérales libèrent le soleil dès la porte. Une lumière haute et oblique conserve la séparation des couleurs sur la faïence et sur la pomme du verger. Le nouveau plateau s’appuie sur deux joues de bois. Les gros plans montrent aussi les brins des écheveaux, le fil descendu jusqu’aux bobines, les trois fers du foyer et la clef émaillée du linteau.
+
+**Circulation.** En mode sans écran, `--controle --logis` valide les dix entrées, les six escaliers, le chargement de la lumière et sa libération. Après les corrections, les 125 contrôles passent sur 470,90 m à pied sans choc ni perte de sol. L’écart vertical maximal observé est de 4,39 cm. La marche et les vues en Équilibré sous Godot 4.8 concernent le projet du 001. La revue d’intégration, l’avis du joueur et la réalité virtuelle restent distincts.
+
 ## Revue de direction sur PC
 
 ### 0.4.1 · Village complet · 28 décembre 2026

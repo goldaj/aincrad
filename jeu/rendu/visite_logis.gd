@@ -1,6 +1,7 @@
 extends RefCounted
 ## Tester par la commande du marcheur. Seuls les voyages entre maisons
 ## utilisent la carte. Ni les perrons ni les escaliers ne déplacent la capsule.
+const Lumiere = preload("res://rendu/lumiere_logis.gd")
 const Marche = preload("res://marche.gd")
 var controle:Node
 var jeu:Node3D
@@ -83,6 +84,12 @@ func _trajet(id:int) -> void:
 	perdus=0
 	_ok(a.physique and a.ouverture==0. and joueur.is_on_floor() and depart.z>b+3.4,"perron")
 	_ok(not jeu.village.get_node("Village").find_child("Maison_"+ident,true,false).visible,"coque_unique")
+	if logis.rendu:
+		_ok(a.surface != logis.monde.enduit and a.surface.get_shader_parameter("air_piece") != null,"lumiere")
+	else:
+		var lumiere:=Lumiere.new(ident,true)
+		lumiere.attendre()
+		_ok(lumiere.valide,"lumiere")
 	await _vue("rue",0.,b,.104)
 	if absf(depart.x)>.12:
 		_ok(await _vers(Vector2(0.,b+2.688)),"approche")
@@ -186,5 +193,9 @@ func verifier(c:Node) -> void:
 	jeu._repere(Marche.DEPART)
 	for i in 180:
 		await controle._images(1)
-		if not logis.charge and i>=14: break
+		if not logis.charge and logis.preparation == null and i>=14: break
 	_ok(logis.actifs.is_empty() and not logis.charge and controle._sur_la_place(),"retour_cite")
+	var relache:bool=logis.preparation==null
+	for d:Dictionary in logis.fiches.values():
+		if d.has("lumiere"): relache=false
+	_ok(relache,"retour_lumieres")
