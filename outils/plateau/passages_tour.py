@@ -390,24 +390,22 @@ def motifs_plafond(o, courbe):
         for e, ep, h, c, m in [(0, 0.207, 0, "677983", GRÈS), (0.096, 0.049, -0.129, OR, LAITON)]:
             p = t - u * e + Y * h
             o.poutre(p - n * 5.79, p + n * 5.79, ep, c, m, 0.264 if e == 0 else 0.058)
-        for k in (-1, 1):
-            t = q + u * 5.69 + n * 5.69 * k
-            a = t - 2.455 * u
-            b = t - n * k * 2.455
-            o.poutre(a, b, 0.203, "496179", ARDOISE, 0.201)
-            o.poutre(a - Y * 0.114, b - Y * 0.114, 0.027, OR, CUIVRE)
-            p = t - (u + n * k) * 0.733
-            facette(o, p, u * 0.494, n * 0.494, NUIT, ÉMAIL, -Y * 0.135)
-            facette(o, p - Y * 0.163, u * 0.258, n * 0.258, CLAIR, LAITON, -Y * 0.071)
-            if k == -1:
-                continue
-            if courbe:
-                a = q + (u + n) * 2.399
-                b = q + (u + n) * 4.645
-                o.poutre(a, b, 0.183, "566d87", GRÈS, 0.281)
-                o.poutre(a - Y * 0.12, b - Y * 0.12, 0.04, OR, LAITON, 0.061)
-            else:
-                o.poutre(q + u * 2.951 + n * 2.951, q + (u + n) * 4.685, 0.214, "788797", GRÈS, 0.224)
+        # Un angle par côté. Le suivant appartient à la travée voisine.
+        t = q + u * 5.69 + n * 5.69
+        a = t - 2.455 * u
+        b = t - n * 2.455
+        o.poutre(a, b, 0.203, "496179", ARDOISE, 0.201)
+        o.poutre(a - Y * 0.114, b - Y * 0.114, 0.027, OR, CUIVRE)
+        p = t - (u + n) * 0.733
+        facette(o, p, u * 0.494, n * 0.494, NUIT, ÉMAIL, -Y * 0.135)
+        facette(o, p - Y * 0.163, u * 0.258, n * 0.258, CLAIR, LAITON, -Y * 0.071)
+        if courbe:
+            a = q + (u + n) * 2.399
+            b = q + (u + n) * 4.645
+            o.poutre(a, b, 0.183, "566d87", GRÈS, 0.281)
+            o.poutre(a - Y * 0.12, b - Y * 0.12, 0.04, OR, LAITON, 0.061)
+        else:
+            o.poutre(q + u * 2.951 + n * 2.951, q + (u + n) * 4.685, 0.214, "788797", GRÈS, 0.224)
         if courbe:
             for j in range(7):
                 a = (j + 0.5) * pi / 14 + i * pi / 2

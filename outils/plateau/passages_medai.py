@@ -23,6 +23,8 @@ from maillage import (
     melange,
 )
 
+from passages_bronzes import pan_cisele
+
 PIERRE = "94aea4"
 VERT = "36817a"
 OR = "bc945b"
@@ -37,9 +39,8 @@ def palmette(o, q, u, n, large, ton):
         p = q + d * large * 0.421
         t = q + d * large * (1.0 - abs(j - 3) * 0.073)
         for k in (-1, 1):
-            o.face(
-                [q, p + v * k * large * 0.119, t, p + n * 0.044], ton if k > 0 else melange(ton, 0.62), ÉMAIL
-            )
+            pan_cisele(o, [q, p + v * k * large * 0.119, t], p + n*0.044, n,
+                        ton if k > 0 else melange(ton, 0.62), ÉMAIL)
         o.poutre(q + n * 0.029, t + n * 0.009, 0.019, "d7b572", CUIVRE)
     o.fut(q, q + n * 0.062, 0.098, 0.07, "bf9c55", LAITON, 8)
 

@@ -110,11 +110,19 @@ class Galerie:
             bas = [plancher[a] for a in reversed(face)]
             haut = [plafond[a] for a in face]
             # La collision conserve une rampe uniforme sous chaque escalier.
-            self.sol.face(
-                bas,
-                mat=TERRE if p.naturel else BLOC,
-                tons=[melange(teinte_sol, 0.73 if a in normales else 1.0) for a in reversed(face)],
-            )
+            tons = [melange(teinte_sol, 0.73 if a in normales else 1.0) for a in reversed(face)]
+            # Au droit d'une coupe rabattue sur le bord de la maille,
+            # conserver le point de couture et choisir l'autre diagonale.
+            pli = None
+            if p.naturel and len(bas) == 4:
+                pli = next((i for i, t in enumerate(bas)
+                           if (bas[i-1]-t).cross(bas[(i+1)%4]-t).length_squared < 1e-16), None)
+            if pli is None:
+                self.sol.face(bas, mat=TERRE if p.naturel else BLOC, tons=tons)
+            else:
+                for j in (0, 2):
+                    indices = [(pli + j + k) % 4 for k in range(3)]
+                    self.sol.face([bas[k] for k in indices], mat=TERRE, tons=[tons[k] for k in indices])
             self.sol.face(haut, teinte_ciel, ROC if p.naturel else ARDOISE)
         for a, b in rives:
             ga, gb = bords[a], bords[b]
@@ -243,10 +251,10 @@ class Galerie:
                 for k, ep, ton in [(0.0, 0.37, "68767a"), (0.175, 0.217, "b1ada1")]:
                     self.art.poutre(a + q + Y * k, b + q + Y * k, ep, ton, GRÈS, 0.325)
                 if p.tour:
-                    for m, n in ((a + q, b + q), (b + q, b + q - Z * 2.93)):
+                    for rang, (m, n) in enumerate(((a + q, b + q), (b + q, b + q - Z * 2.93))):
                         for dy in (0.37, 1.06):
                             self.art.poutre(m + Y * dy, n + Y * dy, 0.129, "d7ad66", LAITON)
-                        for i in range(5):
+                        for i in range(rang, 5):
                             t = m.lerp(n, i * 0.25)
                             self.art.fut(t, t + Y * 1.12, 0.091, 0.073, "526573", FER, 8)
                             self.art.boule(t + Y * 1.146, (0.119, 0.16, 0.119), "f2d89e", LAITON, 8)

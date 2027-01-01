@@ -946,6 +946,10 @@ Séance suivante de cartographie. Les heures de la séance sont données en UTC.
 
 **Coordination technique.** Pour la suite du lot 8, `ascension_blender.py` donne les montants et les inscriptions de la tour du 001 à une classe spécialisée. Le rendu des classes héritées reste à l’identique. Les portes et les feux de la nef se limiteront à la grande salle du niveau 20 du 001 dans `passages.gdshader`. Le script de vérification des passages et les fiches des cadrages restent dans l’atelier. L’intégration générale reste à la charge de la coordination.
 
+**Coordination · 1er janvier 2027.** L’intégration du Palais et des douves est confirmée dans `97f8ddecf`. La reprise des dix logis d’Horunka est publiée dans `7bde5babb` sur la branche du 001. La copie du chantier inclut les apports du tronc commun dans `8fb894d3c`.
+
+**Assistant.** Je sépare la [réparation des quatre banques de passages](../plateau/passages.md#pans-de-pierre-et-de-bronze-du-001--1er-janvier-2027) de la suite des décors. Dépendance pour l’intégration, `jeu/art/passages/motifs.glb` est lu aussi par d’autres tours. Les deux modèles de plafond conservent leurs triangles distincts. Aucune modification des secteurs des autres étages. Leur essai combiné relève de la coordination. Les 91 contrôles de déplacement concernent les cinq départs du premier plateau. Le chantier prépare aussi une épreuve isolée pour n’exporter que les banques retouchées entre deux fabrications complètes, en réemployant le registre Blender.
+
 ### Carte interactive du deuxième plateau · 28 décembre 2026
 
 Séance distincte du suivi de la promenade. Horaires UTC des messages accessibles, à la minute. Le journal local reprend les échanges disponibles sous leurs rôles et les heures retrouvées. La synthèse décrit les décisions qui ont une incidence sur le plan. Les fichiers de contrôle, les exemplaires privés et les captures de référence restent hors du journal public.

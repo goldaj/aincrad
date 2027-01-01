@@ -224,6 +224,18 @@ Plans de [l’épisode 12 de 2012](https://www.swordart-online.net/aincrad/story
 
 Sources dans [Douves001.blend](../../sources/plateau/Douves001.blend), [la géométrie des douves](../../outils/plateau/interieur_douves.py), [l’appareil de pierre](../../outils/plateau/appareil_interieur.py) et [la matière des intérieurs](../../jeu/plateau/interieurs_001.gdshader). Le [contrôle de passage](../../outils/plateau/verifier_acces_001.gd) emploie la commande de jeu et refait le chemin en sens inverse.
 
+## Pans de pierre et de bronze du 001 · 1er janvier 2027
+
+Les cinq seuils et leurs plans restent identiques. Dans la [galerie](../../outils/plateau/passages_blender.py), une couture peut tomber entre deux sommets alignés. Relier cette couture au coin opposé conserve le raccord et évite un triangle plat. Une [demi-feuille ciselée](../../outils/plateau/passages_bronzes.py) part de son arête et suit son bord ouvert. La palmette de Medai et les roses du sol emploient cette même taille. Aux virages des garde-corps et des voûtes, un seul tronçon possède l’angle.
+
+**Essai court depuis la racine** avec Python et NumPy.
+
+```powershell
+python -B -c "import sys,pathlib as p; sys.path.insert(0,'outils/plateau'); from surfaces import verifier_surfaces; [verifier_surfaces(p.Path('jeu/art/passages')/(cle+'.glb')) for cle in ('grotte','medai','tour','motifs')]"
+```
+
+**Contre-vérification.** Après la reprise dans Blender 4.5, les 91 maillages des quatre banques donnent 459 690 triangles. Le premier relevé isolait 7 triangles écrasés et 439 doublons orientés. Le second n’en relève aucun. Dans la bibliothèque de 68 motifs, `Coupole` et `Caissons` perdent chacun 128 copies. L’ensemble des triangles distincts par position et matière y est conservé. La description `passages.json` est identique octet pour octet. Contrôle du déplacement sous Godot 4.8 avec `--headless --path jeu --audio-driver Dummy --xr-mode off -- --controle --passages` après import. Les cinq départs donnent 91 contrôles sans écart, 2 694,38 m cumulés sans choc ni perte d’appui, pas vertical maximal de 3,96 cm. Ce relevé porte sur la géométrie des passages initiaux. La finition de chaque région se poursuit séparément.
+
 ## Tour du labyrinthe
 
 [Entrée méridionale de la tour, battants bruns et deux feux](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/tour.png)
