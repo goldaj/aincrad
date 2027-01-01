@@ -2990,3 +2990,7 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00074** — [Recette finale](../plateau/essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027) : 447/447, 44 nouvelles vues, 114.86 m à pied et régression E00070 112/112. Revue indépendante favorable.
 
 - **Assistant · E00063** — [Recette finale](../plateau/essais.md#laverie-des-mouettes-e00063--contrôle-final-du-1-janvier-2027) : 654/654, 54 nouvelles vues, 204.68 m à pied et régression E00074 112/112. Revue indépendante favorable.
+
+### Fin des lots de volumes du 008 · 1er janvier 2027
+
+- **Assistant** — Rassemble sur `decors/008-friben` les neuf ensembles du lac, de la couronne et du domaine intérieur, leurs contrôles et les sources éditables, dont les derniers prés, rameaux et chemins de l’est. La branche ne modifie à ce stade aucun accès. La station 28 et la vérification en jeu restent ouvertes. Les équipes locales clôturent les chantiers. Les détails et limites figurent dans [les passages du 008](../plateau/passages.md#le-lac-annulaire-et-les-quartiers-de-friben--008).

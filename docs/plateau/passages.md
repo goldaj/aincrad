@@ -2626,3 +2626,55 @@ python -B outils/plateau/friben_chateau_controle.py
 ### Bois de la couronne et du domaine intérieur
 
 Les [semis de l’anneau](../../outils/plateau/friben_bois.py) utilisent les appuis du disque partagé avec le jeu, les travées du lac, la découpe des voies et les réserves des quartiers. Le domaine royal ménage l’axe de l’eau, les deux chaussées, les contrôles et les terrasses basses. La forêt se referme à l’est et découvre les prés du sud. Sur la révision du disque à 37 813 195 octets, le semis initial comprend 96 742 charmes, 14 122 pins et 404 saules. Avec les brins et les éléments de chaque sujet, il produit 654 371 poses sur 9 831 cellules. Les banques du 006 sont partagées. Lancer `python -B outils/plateau/friben_bois.py` après toute modification du terrain, des voies ou des emprises.
+
+### Du seuil du septième aux prés de la couronne
+
+D’après les [relevés L004–L007, L009, L018 et L022](../cartes/008-v1/donnees/lectures.csv) et le [dossier du roman](../sources/progressive-9-10.md), *Progressive* 10 §11 et la planche japonaise situent l’issue du septième près de Friben, le pré derrière le rocher de la ville, la parcelle abandonnée à proximité du petit bois et les anciens seuils dans la couronne ouest. La planche traduite par des fans sert de comparaison. Le travail de volume repose sur ces relevés, sans nouvelle consultation des originaux. Aucune vue d’animé des six lieux n’y est établie.
+
+Les implantations du [tracé du 008](../cartes/008-v1/donnees/traces.json) restent des choix du projet. Le bâti en ruine garde une arase de 2,86 m de côté, le plancher, trois poteaux pourris et un battant sur pentures, à ciel ouvert et sans murs. Son décalage de 54 cm vers le sud libère les 3 m de la voie 8. Cinq anciens seuils ras de moins de 10 cm portent chacun un seul piquet. L’arche au soleil, la charrette, les ruches, le chantier du bois et les deux fenêtres de pierre vers l’anneau sont des compositions originales.
+
+Le départ 901 reste en (−2568, 12, 3624). Le centre de la porte est en (−2568.92474733, 12, 3622.81896555), 1,50 m en arrière selon la direction (0.6164982214, 0, 0.7873562999) du premier segment de la voie 0. L’ouverture accueille aussi la voie 9. La scène ne modifie aucun passage du jeu. Les réserves de semis sont de 78 m autour du départ et de 96 m aux repères 3 à 7.
+
+La classe `Clairiere` de `friben_pres_plan.py` reprend le recul des relais et les principes du [guide Blender sur la distribution des points](https://docs.blender.org/manual/en/3.0/modeling/geometry_nodes/point/distribute_points_on_faces.html). Chaque zone reçoit sa propre graine, un espacement minimal réglé par la taille et une densité localisée. Les axes et les détours sont réservés en premier. Les couronnes réutilisent les feuillages de Karluin.
+
+Depuis le projet configuré avec le disque du 008, produire la scène et relire les surfaces, emprises et passages avec ces commandes.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import friben_pres; friben_pres.construire(pathlib.Path.cwd())" -- .
+python -B outils/plateau/friben_pres_controle.py
+```
+
+Le contrôle couvre 119 tronçons et détours sur 1 495,80 m, avec 981 842 triangles après réimplantation. L’arrivée, la chaussée et le couloir de vue depuis (−1920, 58.61, 3900) vers la ruine restent libres sur le relief et le décor de ce lot. La pente maximale mesurée entre points du disque atteint 22,71 % sur un segment de la voie 8, contrôlé sur tout son dénivelé. Six secteurs et trois banques occupent 9,64 Mo en GLB. Les vues Blender de contrôle partent de (−2556, 13.67, 3639.2) et (−2580.22, 13.67, 3612.6) vers l’arche, de (−1483, 11.07, 4227.2) vers la porte et de (−1328, 17, 4164.25) vers le bois. Reste à vérifier dans le moteur le raccord des sols, le masque des feuillages rendu opaque dans l’aperçu, la vue complète avec la ville, le passage, les lumières et la VR.
+
+### Rameaux, cinq détours du 008
+
+D’après la [fiche du 008](../../etages/008.md) et les [lectures L003, L011, L012 et L020](../cartes/008-v1/donnees/lectures.csv), la carte japonaise place un petit sanctuaire de la clé à l’est du château. Le [dossier D250](../divergences.md#d250) réserve le rapprochement avec la stèle et la chapelle du récit des origines. La forêt soignée, les champignons, la mousse et les terres cuites sont repris d’une traduction de travail. Le souvenir traduit de *The Day After* évoque une ascension jusqu’à la sous-face de l’étage suivant. Japonais narratif à contrôler. Aucune vue d’animé confirmée pour ces lieux.
+
+Les [implantations du projet](../cartes/008-v1/donnees/implantations.csv) guident les plans. Les volumes, usages et parcours relèvent de la conception.
+
+- Entrer au sanctuaire par le nord. La clé suspendue fait face aux deux râteliers de l’est. Les deux volées de chaque galerie donnent un contrechamp à 43,064 m.
+- Au cœur du grand arbre, traverser la souche dans l’axe du chemin. Deux spirales et une traverse en S forment une boucle de 345,05 m. Palier à Y 83,462 m. La cime reste sous la limite du décor à Y 97 m. La possibilité de toucher la sous-face reste hors de cette réalisation.
+- Dans le domaine intérieur, le rond de culture montre les bonnets, les souches et la mousse. Les serres rayonnent autour de la fontaine du levant. Aux trois pierres, le dernier palier domine l’ouest à Y 28,74 m.
+
+Après le disque et les sources du mail, déclarer `SCENES["RameauxFriben"]="friben"`, puis appeler `friben_rameaux.construire(racine, "RameauxFriben")`. Les profils de `gradins_blender` et les passages du 007 sont réemployés. Le [tutoriel Godot sur les collisions](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) guide la séparation des ornements et des contacts statiques. Essai par `python -B outils/plateau/friben_rameaux_controle.py .` sur les GLB et leurs poses. Revue Cycles sur le relief, éclairage d’atelier, feuillage et eau simplifiés. Le rendu et la marche dans le moteur, ainsi que le casque, restent à vérifier.
+
+Blender 4.5.17 sur un cœur. Source, onze GLB et cinq départs contrôlés sur le deuxième disque. Le lot laisse libres les trois voies 5, 6 et 7. Le sommet mesuré atteint 94,899 m. Sur les ouvrages, 19 143 appuis avec un écart maximal de 2,75 cm dans la double spirale. Le contrôle distinct sur le terrain du rond de culture couvre 85,66 m. Le décor compte 536 972 triangles sources et 3 488 788 en situation toutes portées confondues.
+
+### Couronne extérieure du 008 · Palier suspendu, planches et Trois Chênes
+
+Le [relevé du 008](../../etages/008.md) distingue les propositions de lecteurs de la géographie officielle. Pour la station 24, l’idée d’une alvéole dans un tronc vient de [Living in Aincrad, Dlayeth](https://lia-rp.weebly.com/floors.html), F018. Le long passage du 25 reprend le principe de [Sword Art Offline, Team Offline](https://wiki.aincrad-guide.com/floor/8), F028. L’implantation dépend de la [carte du projet](../cartes/008-v1/), sans reprendre les autres mondes, leurs personnages ou leurs modèles. Composition, coupes et mobilier sont inventés. Le hameau du 26 est une proposition du projet.
+
+- **24.** Du sentier (3716, 1230) vers l’ouest, franchir le seuil (3712, 1230), gagner le centre (3690, 14.05, 1230). Atteindre (3700.48, 14.05, 1232.81) puis (3699.91, 14.05, 1234.41) pour la volée de 120 marches. Elle s’enroule sur 300° autour du collecteur de résine et atteint Y 32.45. Passer par (3700.85, 32.45, 1230) vers le couchage suspendu à l’ouest ou le balcon à l’est. Pour voir la chambre, regarder depuis (3698, 32.45, 1230) vers (3690, 34.45, 1230).
+- **25.** La passerelle de 170 m suit X 3895 entre Z −175 et −345 à l’ouest de la voie 10. Les paliers et quatre portées en creux ménagent un repos couvert. Pose sur le tablier (3895, 20.01, −260), regard vers (3895, 20.19, −298). Depuis la station au sol (3910, 12.55, −260), viser (3895, 20.46, −260).
+- **26.** Les 27 toits, 3 loges et 2 arbres indiqués au plan entourent un puits couvert d’une grille affleurante pour libérer le passage. Trois autres chênes portent l’ombre sur le centre. Du puits (−2700, −2930), contourner le chêne ouest par le sud, rejoindre (−2722.64, −2940.34), puis entrer dans le gîte au plancher Y 17.742. Les autres logis restent fermés.
+
+**Atelier.** Le [guide Blender sur les profils de courbe](https://docs.blender.org/manual/nl/4.5/modeling/geometry_nodes/curve/operations/curve_to_mesh.html) a servi au choix des rayons successifs et de la fermeture des branches. Les appuis suivent le disque par `Relief.depuis_disque`. Les contrôles reprennent les gabarits de passage du 006 et les sondes d’hélice du 007. Reproduction depuis la racine, avec le disque du 008, les modules de Suruva et l’atelier configuré.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python-expr "import sys,pathlib; sys.path.insert(0,'outils/plateau'); import friben_orients; friben_orients.construire(pathlib.Path.cwd())"
+python -B outils/plateau/friben_orients_controle.py
+```
+
+**Portée du contrôle.** Source Blender et 6 GLB relus, 22 maillages, 461 887 triangles, 8 axes, 43 764 sondages d’appui aller-retour. Point le plus haut à Y 93.346, soit 19.654 m sous la dalle à Y 113. Les aperçus sur processeur ont servi à revoir la lumière du tronc. La découpe animée du feuillage, l’éclairage final et la marche dans Godot restent à éprouver. Ce lot s’arrête aux stations 24 à 26. Le relais des géodes du 28 reste à construire.
+
+Les trois derniers contrôles rejoués dans la branche du 008 emploient `friben_pres_controle.py`, `friben_rameaux_controle.py` et `friben_orients_controle.py` depuis `outils/plateau`. Chacun relit le disque et les volumes de sa zone. L’atelier conserve la pente ponctuelle de 22,71 % sur le sentier de la prairie comme témoin en marche. Le repère 28 du plan, le Relais des géodes, reste à construire. Les vues des trois ateliers sont des revues de travail et les branchements du jeu restent à vérifier.
