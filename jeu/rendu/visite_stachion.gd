@@ -39,6 +39,8 @@ func _altitude_sonde(nom:String) -> float:
 	if nom=="auberge": return 16.
 	if nom=="cascade": return 9.
 	if nom=="residence": return 25.
+	if nom in ["logis","balcons","restaurant"]: return 3.2
+	if nom=="tisserands": return 12.4
 	return 26. if nom.begins_with("rue_") else 125.
 
 func _repere_initial(nom:String) -> int:
@@ -54,4 +56,20 @@ func _trajets() -> Dictionary:
 		[2429.6,-2435.6],[2429.6,-2433.64],[2429.6,-2432.08]]
 	chemins["cascade"]=[[582.61,-4341.93],[570.29,-4341.75],[540.01,-4348.36],
 		[539.43,-4345.72],[540.01,-4348.36],[506.79,-4355.60]]
+	chemins["restaurant"]=[[683.353,-2734.991],[678.604,-2734.929],[670.89,-2734.828],
+		[670.867,-2736.559],[679.539,-2736.672],[679.501,-2739.565],[674.667,-2739.502],[674.628,-2742.481]]
+	chemins["logis"]=[[719.981,-2776.843],[720.893,-2762.593],[721.001,-2760.896],
+		[716.69,-2760.62],[716.834,-2758.375],[696.166,-2757.052]]
+	var balcons:=[[791.65,-2879.58],[797.91,-2879.58],[797.91,-2887.55]]
+	for i in 4:
+		var est:=i%2==0
+		var z:float=-2887.55 if est else -2884.83
+		var sens:float=1. if est else -1.
+		if i>0: balcons.append([805.-7.09*sens,z])
+		for x in [-5.85,5.85,7.09]: balcons.append([805.+x*sens,z])
+	balcons.append_array([[797.91,-2872.134],[792.987,-2872.134]])
+	chemins["balcons"]=balcons
+	chemins["tisserands"]=[[3390.,-1440.],[3388.,-1440.],[3381.,-1440.],[3378.,-1440.],
+		[3378.,-1432.],[3378.,-1421.],[3378.,-1417.5],[3385.,-1417.5],[3394.,-1417.5],
+		[3398.,-1417.5],[3398.,-1421.],[3398.,-1429.],[3398.,-1437.],[3390.,-1440.]]
 	return chemins

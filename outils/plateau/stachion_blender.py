@@ -13,7 +13,10 @@ from ensembles_blender import SCENES  # noqa: E402
 RECETTES = {"seuil": "SeuilStachion", "place": "PlaceStachion", "sylve": "SylveStachion", "rues": "RuesStachion",
             "residence": "ResidenceStachion",
             "auberge": "AubergeStachion",
-            "cascade": "CascadeStachion"}
+            "cascade": "CascadeStachion",
+            "suribus": "SuribusStachion",
+            "detour": "DetourStachion",
+            "quais": "QuaisStachion"}
 
 
 def main():

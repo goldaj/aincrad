@@ -2,6 +2,7 @@ extends "res://plateau/secteurs_mailles.gd"
 ## Premier secteur du sixième plateau. L'axe du passage est distinct
 ## de la limite du disque et des axes de la ville en damier.
 const SEUIL=701
+const PARVIS=707
 const RAYON=4800.
 const PORTE=Vector3(3150.,7.04,-3500.)
 const SORTIE=Vector3(-.89442719,0.,.44721360)
@@ -37,6 +38,8 @@ func proche(p:Vector3) -> int:
 
 func abrite(q:Vector3) -> bool:
 	if dans_auberge(q): return true
+	if absf(q.x-805.)<13.7 and absf(q.z+2880.)<9.3 and q.y<18.6: return true
+	if absf(q.x-707.)<12.5 and absf(q.z+2760.)<3. and q.y>7.5: return true
 	var a:=q-PORTE
 	return absf(a.dot(SORTIE))<3.6 and absf(a.dot(SORTIE.cross(Vector3.UP)))<6.4 and a.y<5.4
 
@@ -50,6 +53,10 @@ func lieu(q:Vector3) -> String:
 	if Vector2(q.x-2200.,q.z+2675.).length()<57.: return "Résidence haute"
 	if Vector2(q.x-560.,q.z+4440.).length()<56.: return "Pilier du nord"
 	if Vector2(q.x-536.,q.z+4330.).length()<76.: return "Cascade de Suribus"
+	if Vector2(q.x-3390.,q.z+1440.).length()<44.: return "Les abris de la lisière"
+	if absf(q.x-805.)<14. and absf(q.z+2880.)<9.6: return "Auberge des balcons"
+	if absf(q.x-707.)<13. and absf(q.z+2760.)<3.6: return "Pont habité"
+	if Vector2(q.x-735.,q.z+2720.).length()<239.: return "Suribus"
 	if q.distance_to(PORTE)<28.: return "Pavillon de la Pluie"
 	if maxf(absf(q.x-2200.),absf(q.z+2420.))<339.: return "Stachion"
 	return ""

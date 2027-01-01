@@ -1,16 +1,22 @@
 extends RefCounted
 ## Le même cadre en mètres pour M et Tab, avec les rues visibles de près.
 const Plan=preload("res://interface/carte_etage.gd")
-const NOMBRE=6
-const GROUPES={"Stachion":[0,1,2,3],"Rivière":[4,5]}
-const NOMS={0:["Pavillon",-70,-8],1:["Stachion",-72,15],2:["Résidence",10,-9],3:["Auberge",9,14],4:["Cascade",11,15],5:["Pilier",11,-8]}
+const NOMBRE=11
+const GROUPES={"Stachion":[0,1,2,3,7],"Suribus":[8,9,10,4,5],"Désert":[6]}
+const NOMS={0:["Pavillon",-70,-8],1:["Stachion",-72,15],2:["Résidence",10,-9],3:["Auberge",9,14],4:["Cascade",11,15],5:["Pilier",11,-8],
+	6:["Tour des dunes",9,-9],7:["Abris",10,-7],8:["Suribus",12,16],9:["Pont",-48,-6],10:["Balcons",10,-8]}
 const NOTES={
 	0:"Le sentier franchit la lisière au sud-ouest du pavillon. Suis les lacets sous les pins pour gagner la porte nord de Stachion.",
 	1:"Dans le damier, les joints épais dessinent de petits carrés de neuf cases de côté. Les dalles s’interrompent au pied du portail bleu.",
 	2:"Deux volées de pierre mènent à la galerie. Sous la rosace, la grande allée se prolonge vers la cour des fontaines.",
 	3:"À l’est de la place, pousse la découverte jusqu’à la chambre d’angle. Les deux baies donnent sur les toits et la lisière.",
 	4:"L’eau tombe par degrés. Un pont passe derrière la lame claire avant de rejoindre la rive ouest.",
-	5:"Sous la voûte, les neuf gouttes de nacre signalent la traversée. Le pilier marque le nord du plateau."
+	5:"Sous la voûte, les neuf gouttes de nacre signalent la traversée. Le pilier marque le nord du plateau.",
+	6:"Les pistes des dunes se rejoignent près du parvis de la tour.",
+	7:"Le carillon du grand pin domine la halte des tisserands. Le pont de bois monte de l’atelier vers sa couronne.",
+	8:"Les deux rives se répondent par les passerelles. À l’ouest, deux escaliers mènent à un restaurant sans enseigne.",
+	9:"Depuis la rive est, un escalier extérieur gagne les fenêtres du pont habité. Le passage se prolonge au-dessus de l’eau.",
+	10:"L’auberge domine la rive gauche. Du salon bas au belvédère, ses terrasses s’ouvrent sur le couchant."
 }
 
 static func presenter(m:Control,dedans:bool) -> void:
