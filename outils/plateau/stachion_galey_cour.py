@@ -115,8 +115,10 @@ def source(lot):
         for s in (-1,1):
             t=p+v*r.uniform(4.261,8.74)+u*s*r.uniform(.953,1.979)
             seq=[p+Y*4.4,p+v*1.117+Y*1.871,p+v*3.097+u*s*.924+Y*.617,t,t+v*1.68-Y*.583]
-            o.courbe(seq,(1.099,1.057,.608,.319,.074),BRUN if s>0 else CHENE,TRONC,10,lisser=True)
-            lot.c.courbe(seq,(1.111,1.069,.611,.341,.074),BRUN,PLEIN,7)
+            # Deux racines divergent du même collet. Un seul disque ferme le départ.
+            o.courbe(seq,(1.099,1.057,.608,.319,.074),BRUN if s>0 else CHENE,TRONC,10,
+                     lisser=True,fermer_debut=s<0)
+            lot.c.courbe(seq,(1.111,1.069,.611,.341,.074),BRUN,PLEIN,7,fermer_debut=s<0)
             racines.append(seq)
     o.fut(P(0.,-.249),P(0.,23.),3.147,1.693,NOYER,TRONC,12)
     q=P(0.,4.794,3.994)

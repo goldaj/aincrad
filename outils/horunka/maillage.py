@@ -239,7 +239,7 @@ class Lot:
         self.face(haut, ton, mat)
         self.face(bas[::-1], ton, mat)
 
-    def courbe(self, points, rayons, ton, mat=BOIS, n=7, cap=True, vent=0.0, lisser=False):
+    def courbe(self, points, rayons, ton, mat=BOIS, n=7, cap=True, vent=0.0, lisser=False, *, fermer_debut=True):
         """Anneaux continus transportés le long d'une fibre ou d'une branche."""
         pts = [V(q) for q in points]
         if isinstance(rayons, (int, float)):
@@ -280,7 +280,7 @@ class Lot:
                         normales=[anorm[a], anorm[b], norm[b], norm[a]] if lisse else None,
                     )
                 ordonnée -= pas
-            elif cap:
+            elif cap and fermer_debut:
                 self.face(cercle[::-1], ton, mat)
             avant = cercle
             if lisse:

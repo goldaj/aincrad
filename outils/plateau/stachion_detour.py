@@ -11,6 +11,7 @@ from pathlib import Path
 from random import Random
 
 from fabrique_blender import (
+    premier_montant,
     Fabrique, point, X, Y, Z, equerre, disque, anneau, pale, cable, lanterne, melange,
     BOIS, TRONC, ÉTOFFE, ÉMAIL, LAITON, FER, TOILE, PLEIN, LIMBE,
 )
@@ -76,6 +77,8 @@ def lisse(o, d, c, a, b, souple=False):
     n = max(1, ceil(v.length / 2.31))
     for k in range(n + 1):
         t = a.lerp(b, k / n)
+        if not premier_montant(o, t, "lisse_camp"):
+            continue
         o.fut(t - Y * .148, t + Y * 1.211, .082, .07, CHENE, BOIS, 8)
         ligature(d, t + Y * .999, .079)
         disque(d, t + Y * 1.215, Y, .078, .041, CUIVRE, LAITON, 8)
@@ -130,7 +133,8 @@ def plateforme(r, o, d, c, pieux, x0, x1, z0, z1, h, ouvertures, *, jupe=False):
                     a0 = q1 - Y * .176
                     o.poutre(b0, a0, .142, CHENE)
                     c.poutre(b0, a0, .142, CHENE)
-                    ligature(d, b0, .197, CORD)
+                    if premier_montant(d, b0, 'ligature_pied'):
+                        ligature(d, b0, .197, CORD)
     # Chaque côté mémorise une ou plusieurs ouvertures en mètres du plan.
     for i, (debut, fin) in enumerate(((x0, x1), (z0, z1), (x0, x1), (z0, z1))):
         def seuil(t):
@@ -201,6 +205,8 @@ def passage(o, d, c, a, b, fleche=.0):
             m = 1 if fleche else 5
             for k in range(m + (i == n - 1)):
                 t = x.lerp(z, k / m)
+                if not premier_montant(o, t, "passage"):
+                    continue
                 o.fut(t - Y * .146, t + Y * 1.16, .063, .059, NOYER, BOIS, 8)
                 for h in (.208, 1.036):
                     ligature(d, t + Y * h, .073, GARANCE if h < .3 else CORD)

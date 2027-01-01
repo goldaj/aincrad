@@ -95,6 +95,20 @@ class Appuis(unittest.TestCase):
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
                 self.comparer(self.glb(), self.glb(**changement))
 
+    def test_faces_uniques(self):
+        points = np.asarray([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, -0., 0]], dtype="f4")
+        tri = np.array([[0, 1, 2], [1, 2, 3]], dtype="u2")
+        mat = np.array([3, 5, 6, 3], dtype="f4")
+        avant = points, tri, mat
+        apres = points[:3], np.array([[2, 0, 1]], dtype="u4"), mat[:3]
+        self.assertTrue(surfaces._copies_seules(avant, apres))
+        self.assertFalse(surfaces._copies_seules(avant, avant))
+        self.assertFalse(surfaces._copies_seules(avant, (points, tri[:1, ::-1], mat)))
+        self.assertFalse(surfaces._copies_seules(avant, (points, tri[:1], mat+1)))
+        self.assertFalse(surfaces._copies_seules(avant, (points+.00001, tri[:1], mat)))
+        deux_sens = (points, np.array([[0, 1, 2], [2, 1, 0]]), mat)
+        self.assertFalse(surfaces._copies_seules(deux_sens, apres))
+
     def test_flux_git(self):
         git = SimpleNamespace(stdin=BytesIO(), stdout=BytesIO(b"abc blob 3\na\nb\nabc blob 1\nc\n"))
         for nom, donnees in [("lac bleu", b"a\nb"), ("tour", b"c")]:

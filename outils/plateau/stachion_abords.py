@@ -8,6 +8,7 @@ from math import cos, sin, tau, pi
 from random import Random
 
 from fabrique_blender import (
+    losange_creux,
     Fabrique, point, X, Y, Z, pale, disque, anneau, lanterne, radial, equerre,
     feuille, PLEIN, BOIS, FER, LAITON, ÉMAIL, ÉTOFFE, GRÈS, TERRE, TRONC,
     TOILE, FRUIT, CUIVRE, ROOT,
@@ -386,7 +387,8 @@ def corniche(o, d, c, k, couleurs, r):
             disque(d, q + Y*.966, Y, .116, .117, OR, LAITON, 6)
             if i < 4:
                 h = .756 - .089 * (i % 2)
-                anneau(d, q + X*.642 + Y*.623, X, Y, .535, .032, t, ÉMAIL, 4, rayon_v=.391)
+                losange_creux(d, q + X*.642 + Y*.623, X, Y, Z,
+                              (.589, .431), (.481, .351), .032, t, ÉMAIL)
                 disque(o, q + X*.642 + Y*h, Z, .171, .069, a, ÉMAIL, 4)
         o.bloc(Y * 1.074 + Z * .423, (10.511, .093, .163), a, BOIS)
         c.bloc(Y * .643 + Z * .439, (10.434, .931, .103), NOYER)

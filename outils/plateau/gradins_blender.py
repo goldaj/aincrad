@@ -18,7 +18,7 @@ def parcours(points):
 
 
 def gradins(o,c,points,largeur,*,teinte="99a8af",socle="5c727c",nez="e0d4b8",
-            bas=-1.98,hauteur=.156,pente=.037,bord=.27,dalles=2.43,revers=True):
+            bas=-1.98,hauteur=.156,pente=.037,bord=.27,dalles=2.43,revers=True,fermer_debut=True):
     """Une surface de contact jointive et de vraies marches pour l'image.
 
     Le nez le plus proche est à mi-hauteur de la capsule. La garde de sol
@@ -63,7 +63,8 @@ def gradins(o,c,points,largeur,*,teinte="99a8af",socle="5c727c",nez="e0d4b8",
                     o.poutre(x1-Y*.162,x2-Y*.162,.109,socle,BLOC,bord*.741)
             if bas is None:o.face([v-Y*.46 for v in [A,D,C,B]],socle,GRÈS)
     if bas is not None:
-        for a,u,_ in [trajet[0],trajet[-1]]:
+        extremites=(trajet[0],trajet[-1]) if fermer_debut else (trajet[-1],)
+        for a,u,_ in extremites:
             b=a-Y*(a.y-bas)
             for lot in (c,o):lot.face([a-u*r,a+u*r,b+u*r,b-u*r],socle,CHAUX)
     return trajet

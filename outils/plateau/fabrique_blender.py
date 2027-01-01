@@ -28,6 +28,41 @@ ECRU="f4dfaa"
 MER="356c77"
 
 
+def premier_montant(lot,p,modele,*dimensions):
+    """Un seul montant à la jonction de deux lisses du même maillage.
+
+    Coordonnées exactes, sans arrondi qui réunirait des départs voisins.
+    La lame de contact et les traverses restent propres à chaque travée.
+    """
+    if not hasattr(lot,"_montants"):
+        lot._montants=set()
+    cle=(modele,tuple(p),dimensions)
+    if cle in lot._montants:
+        return False
+    lot._montants.add(cle)
+    return True
+
+SEL="d8cdbb"
+CENDRE="9d9398"
+POUSSIERE="baa99a"
+GAZE="b7c1bc"
+PLIS=("b8aa9b","d1c5af","c6b8a8","c3c0b7","beb1a0","c9c4b5")
+
+
+def losange_creux(o,centre,u,v,normal,exterieur,interieur,ep,ton,mat):
+    """Quatre côtés à onglet, même avec deux diagonales de longueurs différentes."""
+    avant=normal*ep
+    coins=(u,v,-u,-v)
+    for i,a in enumerate(coins):
+        b=coins[(i+1)%4]
+        p,q=centre+a*exterieur[i%2],centre+b*exterieur[1-i%2]
+        r,s=centre+a*interieur[i%2],centre+b*interieur[1-i%2]
+        o.face([p+avant,q+avant,s+avant,r+avant],ton,mat)
+        o.face([p-avant,r-avant,s-avant,q-avant],ton,mat)
+        o.face([p-avant,q-avant,q+avant,p+avant],ton,mat)
+        o.face([r-avant,r+avant,s+avant,s-avant],ton,mat)
+
+
 def point(x,y,z):
     return V((x,y,z))
 

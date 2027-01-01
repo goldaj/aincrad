@@ -70,17 +70,44 @@ def _appuis(chemin, contenu):
     return resultat
 
 
-def comparer_appuis(chemin, origine):
+def _cles_faces(coins, tri):
+    """Séquence canonique par rotation des sommets, sans renverser la face."""
+    vecteurs = coins.view(np.dtype((np.void, coins.strides[0]))).reshape(-1)
+    _, identifiants = np.unique(vecteurs, return_inverse=True)
+    t = identifiants.reshape(-1)[tri]
+    sommets = (np.argmin(t, axis=1)[:, None]+np.arange(3)[None, :])%3
+    faces = np.take_along_axis(t, sommets, axis=1)
+    return np.ascontiguousarray(faces).view(np.dtype((np.void, faces.itemsize*3)))
+
+
+def _copies_seules(avant, apres):
+    # Identifiants communs aux deux exports, indépendants du découpage UV.
+    # Inclure le matériau à chaque coin. Aucun arrondi des coordonnées.
+    a, ia, ma = avant
+    b, ib, mb = apres
+    coins = np.vstack((np.column_stack((a, ma)), np.column_stack((b, mb)))).astype("<f4")
+    coins[coins == 0] = 0
+    tri = np.vstack((ia, ib.astype(np.int64) + len(a)))
+    cle = _cles_faces(coins, tri)
+    unique = np.unique(cle[:len(ia)])
+    return len(unique) == len(ib) and np.array_equal(unique, np.unique(cle[len(ia):]))
+
+
+def comparer_appuis(chemin, origine, *, sans_doublons=False):
     """Refuser aussi les inversions de faces et les changements de matériau."""
     avant = _appuis(chemin, origine)
     apres = _appuis(chemin, chemin.read_bytes())
     for nom in sorted(avant.keys() | apres.keys()):
         if nom not in avant or nom not in apres:
             raise ValueError(f"{nom} · appui ajouté ou retiré")
+        if sans_doublons:
+            if not _copies_seules(avant[nom], apres[nom]):
+                raise ValueError(f"{nom} · faces ou matériaux d’appui différents")
+            continue
         for label, a, b in zip(("sommets", "triangles", "matériaux"), avant[nom], apres[nom]):
             if not np.array_equal(a, b):
                 raise ValueError(f"{nom} · {label} des appuis modifiés")
-    return len(avant), sum(len(t) for _, t, _ in avant.values())
+    return len(apres), sum(len(t) for _, t, _ in apres.values())
 
 
 def _origine(git, commit, nom):
@@ -135,13 +162,7 @@ def _reprises(pts, tri):
     """
     coins = np.ascontiguousarray(pts, dtype="<f4").copy()
     coins[coins == 0] = 0  # +0 et -0 décrivent la même position.
-    vecteurs = coins.view(np.dtype((np.void, 12))).reshape(-1)
-    _, identifiants = np.unique(vecteurs, return_inverse=True)
-    t = identifiants.reshape(-1)[tri]
-    # Commencer par le plus petit indice, en gardant le sens du tour.
-    sommets = (np.argmin(t, axis=1)[:, None]+np.arange(3)[None, :])%3
-    faces = np.take_along_axis(t, sommets, axis=1)
-    cle = np.ascontiguousarray(faces).view(np.dtype((np.void, faces.itemsize*3)))
+    cle = _cles_faces(coins, tri)
     doubles = len(tri)-len(np.unique(cle))
     if not doubles:
         return 0, None
@@ -171,11 +192,15 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("banques", nargs="*", type=Path, help="Fichiers GLB à relire")
     parser.add_argument("--depuis", help="Inclure les GLB ajoutés ou modifiés sous jeu/art depuis ce commit, même non suivis")
-    parser.add_argument("--appuis-identiques", action="store_true",
+    appuis_git = parser.add_mutually_exclusive_group()
+    appuis_git.add_argument("--appuis-identiques", action="store_true",
                         help="Exiger les mêmes appuis que dans le commit --depuis")
+    appuis_git.add_argument("--appuis-sans-doublons", action="store_true",
+                            help="Conserver une occurrence de chaque face orientée avec ses matériaux")
     args = parser.parse_args()
-    if args.appuis_identiques and not args.depuis:
-        parser.error("--appuis-identiques exige --depuis avec un commit de référence.")
+    comparer = args.appuis_identiques or args.appuis_sans_doublons
+    if comparer and not args.depuis:
+        parser.error("La comparaison des appuis exige --depuis avec un commit de référence.")
     banques = set(p.resolve() for p in args.banques)
     if args.depuis:
         racine = Path(__file__).resolve().parents[2]
@@ -184,7 +209,7 @@ def main():
             return subprocess.check_output(["git", *options], cwd=racine)
 
         base = git("rev-parse","--verify","--end-of-options",args.depuis+"^{commit}").decode().strip()
-        filtre = "AMTD" if args.appuis_identiques else "AMT"
+        filtre = "AMTD" if comparer else "AMT"
         suivis = git("diff","--no-renames","--name-only","--diff-filter="+filtre,"-z",base,"--","jeu/art")
         nouveaux = git("ls-files","--others","--exclude-standard","-z","--","jeu/art")
         for nom in (suivis+nouveaux).decode("utf-8").split("\0"):
@@ -196,7 +221,7 @@ def main():
         print("Aucune banque GLB modifiée")
         return 0
     flux = nullcontext()
-    if args.appuis_identiques:
+    if comparer:
         flux = subprocess.Popen(["git", "cat-file", "--batch"], cwd=racine,
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     echecs = maillages = triangles = appuis = contacts = 0
@@ -206,7 +231,8 @@ def main():
                 n, t = bilan_surfaces(fichier)
                 if objets is not None:
                     nom = fichier.relative_to(racine).as_posix()
-                    a, c = comparer_appuis(fichier, _origine(objets, base, nom))
+                    a, c = comparer_appuis(fichier, _origine(objets, base, nom),
+                                           sans_doublons=args.appuis_sans_doublons)
                     appuis += a
                     contacts += c
             except (ValueError, KeyError, OSError, IndexError, struct.error) as erreur:
@@ -215,11 +241,12 @@ def main():
             else:
                 maillages += n
                 triangles += t
-    if args.appuis_identiques:
+    if comparer:
         if flux.returncode:
             print("Échec du lecteur Git", file=sys.stderr)
             return 1
-        print(f"{appuis} maillages d’appui comparés · {contacts} triangles identiques")
+        bilan = "faces uniques conservées" if args.appuis_sans_doublons else "triangles identiques"
+        print(f"{appuis} maillages d’appui comparés · {contacts} {bilan}")
     print(f"{len(banques)} banques · {maillages} maillages et {triangles} triangles conformes · {echecs} banques à revoir")
     return int(bool(echecs))
 

@@ -85,8 +85,10 @@ def fleche(lot,canop,p,u,e,col,r):
         t1=a+w*.438*e
         s=Y.cross(w).normalized()*.168*e
         j=t1-Y*.063*e
-        for sign in (-1,1):
-            lot.d.face([a,t1+s*sign,q,j],teinte,LIMBE,vent=13.)
+        # La nervure a-j-q sépare les deux moitiés de la feuille pliée.
+        # Imposer la diagonale du bord à j évite une troisième aile au centre.
+        for points in ([a,t1-s,j],[j,t1-s,q],[a,j,t1+s],[j,q,t1+s]):
+            lot.d.face(points,teinte,LIMBE,vent=13.)
         if i%2:
             lot.d.boule(q-Y*.045*e,(.063*e,.106*e,.063*e),LIN,ÉMAIL,6,4)
             lot.d.boule(q+v*.028*e,(.03*e,.032*e,.029*e),"fff6bb",LAMPE,5,3)

@@ -105,7 +105,8 @@ def gradation(g):
     o=lot.o
     for i,(a,b) in enumerate(zip(GRANDE_RUE,GRANDE_RUE[1:])):
         if i not in (1,3,5):
-            lot.vol(P(*a),P(*b),5.6,8.87,main=i<7)
+            # À la dernière jonction, la volée précédente ferme déjà le socle.
+            lot.vol(P(*a),P(*b),5.6,8.87,main=i<7,fermer_debut=i!=7)
             continue
         z,h=PALIERS[i]
         z1=PALIERS[i+1][0]

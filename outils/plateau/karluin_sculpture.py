@@ -4,27 +4,7 @@ Les deux statues funéraires sont des créations de l'atelier. Le socle
 porte le poids des ailes. La pierre reste mate sous les éclats de bronze.
 """
 from karluin_rue import *
-
-
-def premier_montant(lot,p,modele,*dimensions):
-    """Un seul montant à la jonction de deux lisses du même maillage.
-
-    Coordonnées exactes, sans arrondi qui réunirait des départs voisins.
-    La lame de contact et les traverses restent propres à chaque travée.
-    """
-    if not hasattr(lot,"_montants"):
-        lot._montants=set()
-    cle=(modele,tuple(p),dimensions)
-    if cle in lot._montants:
-        return False
-    lot._montants.add(cle)
-    return True
-
-SEL="d8cdbb"
-CENDRE="9d9398"
-POUSSIERE="baa99a"
-GAZE="b7c1bc"
-PLIS=("b8aa9b","d1c5af","c6b8a8","c3c0b7","beb1a0","c9c4b5")
+from fabrique_blender import premier_montant
 
 
 def profil(o,p,u,v,coupes,ton,mat=GRÈS,n=20,plis=0):

@@ -2,7 +2,7 @@
 from math import sin, cos, tau, pi  # noqa: F401
 from random import Random
 from fabrique_blender import (  # noqa: F401
-    Fabrique, point as P, X,Y,Z, melange, radial, equerre, ROOT,
+    Fabrique, premier_montant, point as P, X,Y,Z, melange, radial, equerre, ROOT,
     cintre, feuille, FRUIT, TERRE, ÉMAIL, GRÈS, BOIS, FER, LAITON, TRONC, PLEIN,
     LAMPE, ÉTOFFE, TOILE, CUIVRE, CHAUX, VITRE, disque, anneau, pale, lanterne, cable,
 )
@@ -53,7 +53,8 @@ class Lot:
         self.o.poutre(a+Y*.206,b+Y*.206,.118,MOKA)
         for i in range(n+1):
             t=a.lerp(b,i/n)
-            self.o.poutre(t-Y*.037,t+Y*(h+.034),.101,MOKA)
+            if premier_montant(self.o,t,'damier',h):
+                self.o.poutre(t-Y*.037,t+Y*(h+.034),.101,MOKA)
             if i==n:
                 continue
             c=t+v*(.5/n)+Y*(h+.183)*.5
@@ -62,9 +63,9 @@ class Lot:
             self.d.poutre(c-v*(.43/n)+Y*.271,c+v*(.43/n)-Y*.271,.033,MIEL)
             disque(self.d,c,m,.098,.127,OR,LAITON,4)
 
-    def vol(self,a,b,l,bas,main=True):
+    def vol(self,a,b,l,bas,main=True,*,fermer_debut=True):
         gradins(self.o,self.c,[a,b],l,teinte=PLANCHE,socle=MOKA,nez=MIEL,
-                bas=bas,bord=.161,revers=True)
+                bas=bas,bord=.161,revers=True,fermer_debut=fermer_debut)
         if main:
             u=(b-a).cross(Y).normalized()
             for s in (-1,1):
