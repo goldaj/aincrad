@@ -4196,3 +4196,24 @@ Pour reproduire, fabriquer avec `python -B outils/plateau/produire_004.py lieux 
 --angle=81,3,179,6,0 --angle=81,9,-90,3,0 --angle=81,19,0,9,0 --angle=81,31,0,8,0
 --angle=81,43,0,9,0 --angle=81,52,45,-8,0 --angle=81,53,128,-28,1 --angle=81,26,-32,15,1
 ```
+
+## Les jardins flottants du 004 · 1er janvier 2027
+
+Sur `coordination/reprise-004`, après `68a4c802d`, la [route d’Usco](passages.md#le-lac-en-croissant-et-usco) relie le restaurant, la maison des semences, la treille et la mise à l’eau. La scène [Usco](../../sources/plateau/Usco.blend) se refait par `produire_004.py lieux usco` avec Blender et le cache de projection. Vérifier les emprises par `rovia_emprises.py --verifier` et les passages par `rovia_gabarits.py usco`. Les autres chantiers du registre gardent leurs poses. 202 lots fixes, 8 228 emprises, 31 coupes. Les 92 départs sont répartis sur 16 onglets.
+
+- **Fabrication.** Premier export refusé sur 7 674 triangles répétés. Deux pièces de la ferme créaient la même ligature et les deux cosses recréaient la tige. Après partage des pièces communes, 10 banques, 30 maillages et 1 777 514 triangles sans répétition orientée ni face écrasée. Le contrôle de hauteur libre examine 4 012 040 triangles sur 64 tronçons.
+- **Retour du vol.** Au 519, la première face touchée était bien à 6,640 m mais sa normale verticale de 0,484 ne permettait aucune pose. Le départ se déplace de 36 cm vers le nord et de 48 cm vers l’est, soit 60 cm en tout. Le pan long donne 6,827 m et une normale verticale de 0,834. La visée reste sur le même point. Les onze essais de `test_rovia_toits.py` comprennent l’ancien cas refusé et les retours du restaurant et de la graineterie. Le seuil du jeu reste de 0,75.
+- **Jeu Windows.** 1 089 contrôles sur les départs du plateau avec carte et vol, 102 sur les sept témoins rapprochés, 100 sur les voies 22 à 25 et 82 à 84, 225 sur le cadran et ses paliers. Avec rendu, 131 contrôles sur six destinations et 144 en chemin. Total de 1 791 contrôles sans écart. Les sept voies du lac parcourues en deux sens couvrent 864,617 m, sans choc, perte d’appui ni reprise, avec un pas vertical maximal de 2,23 cm. Les prises de vues sur six de ces voies reprennent 789,972 m de ce parcours. Les 345,017 m de la voie 81 au cadran restent praticables dans les deux sens.
+- **Relecture de 62 images.** Les deux portes cadrent la succession du lac, de la boutique et du jardin. Les tables se contournent, les suspensions dégagent le regard vers les bambous et la falaise dépasse le faîte des maisons. Le poteau proche est visible en tournant à droite au 519. La table du restaurant se voit en entier au 541. Les silhouettes répétées des cabanes restent visibles de l’autre rive. Le rapprochement porte sur l’étude peinte du projet. L’avis du propriétaire, la navigation au casque et les performances en qualité maximale restent ouverts.
+
+Arguments du banc de rendu pour les 23 vues en chemin, à réunir dans un même appel.
+
+```text
+--rovia --album --trajets --voies=22,24,25,82,83,84 --vues=519
+--angle=24,2,20,6,0 --angle=25,2,0,9,0 --angle=22,30,87,9,0 --angle=22,14,-10,5,0
+--angle=82,0,-12,6,0 --angle=82,2,-17,2,0 --angle=82,3,7,-4,0 --angle=82,4,91,-4,0
+--angle=82,5,-104,-13,0 --angle=82,6,56,2,0 --angle=82,8,-2,4,0 --angle=82,10,-10,5,0
+--angle=82,13,28,2,0 --angle=82,15,88,-12,0 --angle=82,17,3,6,0 --angle=82,20,-154,3,0
+--angle=83,4,-78,-6,0 --angle=83,8,133,2,0 --angle=84,3,0,-9,0 --angle=84,5,170,8,1
+--angle=82,12,-169,6,1 --angle=82,9,180,4,1 --angle=82,3,162,9,1
+```
