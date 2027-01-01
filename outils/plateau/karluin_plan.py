@@ -73,9 +73,11 @@ def ecrire(f, d):
 def plans(atlas):
     """Les deux départs du dédale ont chacun leur altitude et leur seuil."""
     v = [a["trace"][:] for a in atlas.voies]
-    v[0] = v[0][:-2]+[[3140.0,-3481.2],[3138.75,-3485.0]]
+    # La V1 conduit jusqu'aux gonds. La capsule doit s'arrêter devant
+    # les battants sans faire demi-tour dans le relief de la porte.
+    v[0] = v[0][:-3]+[[3140.0,-3481.2],[3138.75,-3485.0]]
     v[3] = [[-229.5,340.],[-227.25,335.5]]+v[3][3:]
-    v[10] = v[10][:193]
+    v[10] = v[10][:192]+[[3165.,-3488.75]]
     return v
 
 

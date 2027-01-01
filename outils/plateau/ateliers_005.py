@@ -32,6 +32,10 @@ SCENES_005 = {
     "loggias": "LoggiasDesQuatreAngles005",
     "toiles": "ToilesEtCuirsDeKarluin005",
     "fete": "LampionsDeLaGrandeRue005",
+    "cristal": "CristalNoir005",
+    "fut": "TourDuNordEst005",
+    "rempart": "CheminDeRonde005",
+    "dedale": "GrandeEnceinte005",
 }
 
 

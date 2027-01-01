@@ -93,7 +93,9 @@ func suivre(p:Vector2,direction:float,niveau:int,haut:=false) -> void:
 	if niveau==2:
 		cadrer()
 	else:
-		if plan.get("format","")=="aincrad.interieur/1":
+		if plan.get("format","")=="aincrad.cristal/1":
+			pas=(13. if niveau==0 else 24.)/size.x
+		elif plan.get("format","")=="aincrad.interieur/1":
 			pas=(22. if niveau==0 else 47.)/size.x
 		else:
 			pas=(72. if niveau==0 else 178.)/size.x
@@ -288,6 +290,9 @@ func _plan_chambre(voie:Array) -> void:
 func _draw() -> void:
 	if plan.is_empty(): return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+	if plan.get("format","")=="aincrad.cristal/1":
+		preload("res://interface/carte_cristal.gd").dessiner(self)
+		return
 	if plan.get("format","")=="aincrad.karluin/1":
 		preload("res://interface/carte_karluin.gd").dessiner(self)
 		return
