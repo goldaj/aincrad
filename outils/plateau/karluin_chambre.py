@@ -118,7 +118,7 @@ def baldaquin(o,d,c,r,p):
                 disque(d,t+Y*h,Y,.132,.103,BRONZE,LAITON,13)
             d.boule(t+Y*3.411,(.104,.129,.104),REFLET,LAITON,11,6)
             rideau(o,d,t+u*s*.021,-u*k,-s*k,1,3.199,COCHENILLE if k>0 else DAMAS)
-            disque(o,t+Y*3.171-Y*.007-v*1.644*k,v,.049,3.449,BRONZE,LAITON)
+        disque(o,p+u*1.417*s+Y*3.164,v,.049,3.449,BRONZE,LAITON)
         for a,b,l,e in ((u,v,3.17,3.479),(v,-u,3.479,3.17)):
             t=p+b*(e*.5-.065)*s+Y*3.183
             o.bloc(t,(l,.157,.129),NOYER,BOIS,equerre(a))

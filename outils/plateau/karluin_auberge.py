@@ -204,8 +204,8 @@ def battant(o,d,c,p,u,l,h,s):
         t0=q+Y*2.044+v*.051*k
         disque(d,t0,v,.318,.083,BRONZE,LAITON,12)
         rosace(d,t0+v*.053*k,u*k,Y,.276,PORPHYRE,ÉMAIL,7,OR_PALE)
-        for y in (.433,1.822,2.66):
-            disque(o,p+Y*y,Y,.137,.226,MÉTAL,FER,10)
+    for y in (.433,1.822,2.66):
+        disque(o,p+Y*y,Y,.137,.226,MÉTAL,FER,10)
 
 
 def lanterne_entree(g,o,d,c,r):

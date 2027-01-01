@@ -61,11 +61,13 @@ def huisserie(o,d,c,p,u,l,r):
                 d.bloc(t+Y*y,(.307,.073,.206),OR,LAITON,equerre(u))
                 clou(d,t+Y*y+v*k*.108,v*k,.033,FER_NOIR)
             t=p+v*k*.241+Y*2.554
-            cintre(d,t,u,v,l*.5+.121,.768,.058,.081,FAIENCE,ÉMAIL,21)
+            # Un seul arc et une seule rosace par face de porte.
+            if s==1:
+                cintre(d,t,u,v,l*.5+.121,.768,.058,.081,FAIENCE,ÉMAIL,21)
+                rosace(d,p+v*k*.244+Y*3.546,u,Y,.285,FAIENCE,ÉMAIL,8)
             for i in range(5):
                 a=(i+.48)/10.*pi
                 disque(d,t+v*k*.059+u*s*cos(a)*(l*.5+.063)+Y*.723*sin(a),v,.025,.052,OR,LAITON,6)
-            rosace(d,p+v*k*.244+Y*3.546,u,Y,.285,FAIENCE,ÉMAIL,8)
 
 
 def jour(o,d,c,p,u,l,r,n=3,ouvert=False):
@@ -121,11 +123,11 @@ def murs(g,o,d,c,r):
         for z in (-5.146,-.728,3.677,5.146):
             t=lieu(x,z)
             axe_bois(o,d,t,u,4.459,.461,BOIS_OMBRE)
-        for z in (-5.29,5.29):
-            q=lieu(0.,z)
-            o.bloc(q+Y*4.144,(16.313,.422,.429),MELASSE,BOIS)
-            for k in (-1,1):
-                frise(d,q+Y*4.143+Z*k*.239,X,Z*k,16.176,.192,CHANT,BOIS_OMBRE,34)
+    for z in (-5.29,5.29):
+        q=lieu(0.,z)
+        o.bloc(q+Y*4.144,(16.313,.422,.429),MELASSE,BOIS)
+        for k in (-1,1):
+            frise(d,q+Y*4.143+Z*k*.239,X,Z*k,16.176,.192,CHANT,BOIS_OMBRE,34)
     for x,z in [(-6.744,-5.279),(-2.882,-5.279),(.673,-5.279),(1.75,-5.279),
                 (5.093,-5.279),(-7.1,5.279),(-2.184,5.279),(2.184,5.279),(7.1,5.279)]:
         q=lieu(x,z)

@@ -107,9 +107,9 @@ def sous_face(g,o,d,c,r):
         colonne(o,c,q,.919,9.371,MURS[3],False,20,True)
         applique(g,o,d,q+Y*4.391-X*1.103,Z,1.983,LUMIERE,2.782)
         flamme(o,q+Y*14.113-X*1.327,Z,-X,1.43,7.443,SOIE,REFLET,.21)
-        x0=lieu(BORD-.367,TABLE-.548)
-        for j in range(3):
-            frise(d,x0-Y*.343*j,Z,-X,17.356,.291,(BOUTON,NACRE,CALADES[1])[j],PORPHYRE,28)
+    x0=lieu(BORD-.367,TABLE-.548)
+    for j in range(3):
+        frise(d,x0-Y*.343*j,Z,-X,17.356,.291,(BOUTON,NACRE,CALADES[1])[j],PORPHYRE,28)
     for x1 in (304.414,311.913,318.607):
         t=lieu(x1,TABLE-5.181,.0)
         baladeuse(g,o,d,t,X,2.384,COUCHER[0],2.171,14.861,3.271)

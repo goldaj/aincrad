@@ -107,7 +107,8 @@ def rubans(o,c,p,q,ta,tb,wa,wb,i):
             o.poutre(a+Y*.898,b+Y*.898,.071,BRONZE,GRAVURE,.074)
             for k in range(9):
                 t=a.lerp(b,k/8)
-                o.poutre(t,t+Y*.91,.061,SOMBRE,FER)
+                if premier_montant(o,t,'galerie'):
+                    o.poutre(t,t+Y*.91,.061,SOMBRE,FER)
 
 
 def troncon(g,o,c,p,q,t,u,v,i):
