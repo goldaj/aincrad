@@ -783,6 +783,9 @@ def construire(racine, nom):
         raise ValueError("Le dessin de Stachion a changé. Vérifier les emprises avant de reposer les îlots.")
     for parcelle in parcelles:
         i, typ, x, z, l, e = parcelle
+        # La façade et ses appuis appartiennent à la scène traversable.
+        if typ == "auberge":
+            continue
         cle, q, angle, sx, sz, profil, porte = plan.implantation(parcelle)
         p = point(*q)
         taille = (sx,1.,sz)

@@ -98,6 +98,11 @@ def fabriquer(racine=RACINE):
             loin = (np.hypot(x, z) < RAYON-12.) & (x > .119*z+68) & (z < -.21*x-302.)
             garde = loin & (stachion > 352.) & (np.hypot(x-SEUIL[0], z-SEUIL[1]) > 28.)
             garde &= (h > 2.85) & (h < 58.) & (eau > 19.) & (d > np.where(grand, 2.75, .21))
+            # Dégagement du pilier, des tables de la cascade et de l’accès au fût.
+            nord = (z+4440.)*.977 - (x-560.)*.213
+            flanc = (x-560.)*.977 + (z+4440.)*.213
+            garde &= (nord < -45.) | (nord > 118.) | (np.abs(flanc) > 42.)
+            garde &= np.hypot(x-3390., z+1440.) > 48.
             for v in p.villes:
                 garde &= np.hypot(x-v["x"], z-v["y"]) > v["r"]+18
             for k in np.flatnonzero(garde):

@@ -14,6 +14,7 @@ from scipy.spatial import cKDTree
 
 from secteurs_plan import Atlas, Tuile, decouper, lisse, meler, verifier_joint
 from rovia_normales import lisser
+from nappes_plan import emprise
 
 RACINE = Path(__file__).resolve().parents[2]
 RAYON, PAS, N = 4800, 320, 32
@@ -21,11 +22,16 @@ DEMI = PAS*N//2
 VILLE = (2200., -2420.)
 SEUIL = (3150., -3500.)
 TOUR = (3360., 2720.)
+EAU = .55
 
 # Est, hauteur d'appui, sud, point visé dans le plan et inclinaison.
 DEPARTS = {
     "seuil": (3147.6745, 7.04, -3498.8372, 3139.15, -3494.7, -.033),
-    "stachion": (2192., 15.052, -2402., 2200., -2420., .09),
+    "stachion": (2188., 15.052, -2402., 2200., -2420., .09),
+    "residence": (2200., 24., -2621.48, 2200., -2675., .191),
+    "auberge": (2436., 15., -2438., 2432., -2438., .048),
+    "cascade": (573.48, 6.53, -4346.99, 554.46, -4414.60, .187),
+    "pilier": (570.39, 9.93, -4394.74, 559.15, -4436.09, .12),
 }
 
 
@@ -86,8 +92,21 @@ class Pays:
         bancs = np.sin(.021*x + .018*z) * np.cos(.034*z + np.sin(.024*x))
         mousses = np.cos(.084*z + .07*x) * np.sin(.077*x - .062*z)
         h += lisse(.55, 37., d) * (2.77*bancs + .58*mousses) * lisse(1.5, 9., h)
+        # Le plan en relief marque les cuvettes à +1 m. Dégager l'épaisseur
+        # immergée uniquement au voisinage des bassins de cette édition.
+        cuvette = np.zeros_like(h)
+        for _, u, v, a, b, _ in self.a.traces["lacs"]:
+            r = max(a, b)
+            if u-1.42*r <= x.max() and x.min() <= u+1.42*r and v-1.42*r <= z.max() and z.min() <= v+1.42*r:
+                cuvette = np.maximum(cuvette, lisse(1.42, 1.12, np.hypot(x-u, z-v)/r))
+        h -= .93 * cuvette * lisse(3., 1., h)
         eau = self.eau.query(q, distance_upper_bound=55.)[0]
         h = meler(h, .27 + .48*lisse(6., 12., eau), lisse(15., 10., eau))
+        # Lit de 24 m au droit des quais. Le sommet du mur de rive
+        # prolonge exactement le trottoir. Fond assez bas pour rester sous l'eau.
+        bord = lisse(10.75, 12.35, eau)
+        port = np.hypot(x-735., z+2720.)
+        h = meler(h, .14+2.06*bord, lisse(307., 242., port))
         ville = np.maximum(abs(x-VILLE[0]), abs(z-VILLE[1]))
         plateau = 15. + 9.*lisse(-2490., -2576., z) - 6.*lisse(-2330., -2265., z)
         h = meler(h, plateau, lisse(403., 335., ville))
@@ -104,19 +123,23 @@ class Pays:
         t.xyz[:, 1] = np.round(h, 3)
         x, z = t.q.T
         jardin = lisse(344., 326., np.maximum(abs(x-VILLE[0]), abs(z-VILLE[1])))
+        jardin = np.maximum(jardin, .58*lisse(239., 197., np.hypot(x-735.,z+2720.)))
         t.masques = np.column_stack((d.clip(-9., 51.), jardin))
         return t
 
 
-def carte(pays, secteurs):
+def carte(pays, secteurs, nappes):
     a = pays.a
     stations = {t[4]: t for t in a.stations(a.lieux)}
+    axe = pays.voies[0]
+    cible = [stations["stachion"][1], stations["stachion"][2]]
+    centre = next(i for i, t in enumerate(axe) if list(t) == cible)
     return dict(format="aincrad.stachion/1", nom="006   ·   Les cinq rives de Talpha",
-                centre=[0, 0, 0], rayon=RAYON, taille=PAS, cote=N, secteurs=secteurs,
+                centre=[0, 0, 0], rayon=RAYON, nappes=nappes, niveau_eau=EAU, taille=PAS, cote=N, secteurs=secteurs,
                 stations=[stations[k] for k in DEPARTS], poses=list(DEPARTS.values()),
                 batiments=a.bati, pieces=[], lumieres=[], premier=701, sous_roche=[],
                 contour=[[round(RAYON*cos(i*tau/360), 3), round(RAYON*sin(i*tau/360), 3)] for i in range(360)],
-                voies=pays.voies, annexes=pays.rues, axe=pays.voies[0][:167],
+                voies=pays.voies, annexes=pays.rues, axe=axe[:centre+1],
                 largeurs=[v["largeur"] for v in a.voies], modes=[v["mode"] for v in a.voies],
                 rivieres=a.traces["rivieres"], lacs=a.traces["lacs"], massifs=a.traces["massifs"])
 
@@ -124,6 +147,9 @@ def carte(pays, secteurs):
 def fabriquer(cible):
     p=Pays()
     secteurs={}
+    nappes={}
+    debut, suite=p.a.traces["rivieres"][0][1][:2]
+    amont=(debut,np.subtract(suite,debut))
     bords={}
     tmp=cible/"terrain.tmp"
     with tmp.open("wb") as f:
@@ -134,13 +160,15 @@ def fabriquer(cible):
             for i in range(N):
                 if hypot((i+.5)*PAS-DEMI,(j+.5)*PAS-DEMI)>RAYON+PAS*.708: continue
                 t=p.tuile(i,j)
+                surface=emprise(t,EAU,RAYON-80.,amont if j*PAS-DEMI<-4320 else None)
+                if surface: nappes[str(j*N+i)]=surface
                 verifier_joint(t,PAS,i,j,bords)
                 secteurs[str(j*N+i)]=t.ecrire(f,t.masques,[])+[False,[]]
             if j%4==3: print(j+1,"rangées",f.tell(),"octets",flush=True)
     lisser(tmp,cible/"stachion.bin",secteurs)
     tmp.unlink()
     with (cible/"stachion.bin").open("r+b") as f: f.write(b"ST6N")
-    d=carte(p,secteurs)
+    d=carte(p,secteurs,nappes)
     (cible/"stachion.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
     print(len(secteurs),"secteurs",sum(x[3] for x in secteurs.values()),"sommets",
           sum(x[4]//3 for x in secteurs.values()),"triangles",len(d["poses"]), "départs")
@@ -149,12 +177,22 @@ def fabriquer(cible):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verifier",action="store_true")
+    parser.add_argument("--departs",action="store_true",help="Reprendre les poses sans reconstruire le disque")
     parser.add_argument("--sortie",type=Path,default=RACINE/"jeu/monde")
     args=parser.parse_args()
     args.sortie.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(prefix="relief-006-", dir=args.sortie) as tmp:
         cible=Path(tmp)
-        fabriquer(cible)
+        if args.departs:
+            ancien = json.loads((args.sortie/"stachion.json").read_bytes())
+            nouveau = carte(Pays(), ancien["secteurs"], ancien["nappes"])
+            # Refuser une mise à jour partielle si le plan ou le tracé a changé.
+            for cle, valeur in nouveau.items():
+                if cle not in {"poses", "stations"} and ancien.get(cle) != json.loads(json.dumps(valeur)):
+                    raise ValueError(f"{cle} modifié, refaire le relief")
+            (cible/"stachion.json").write_text(json.dumps(nouveau, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n", encoding="utf-8", newline="\n")
+        else:
+            fabriquer(cible)
         for fichier in cible.iterdir():
             sortie=args.sortie/fichier.name
             if args.verifier:

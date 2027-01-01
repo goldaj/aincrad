@@ -16,7 +16,7 @@ sys.path.insert(0, str(RACINE / "outils"))
 from atelier3d.commun import scene_assets  # noqa: E402
 
 
-def triangles(path):
+def triangles(path, origine=(2200., 15., -2420.)):
     data = path.read_bytes()
     taille = struct.unpack_from("<I", data, 12)[0]
     doc = json.loads(data[20:20 + taille])
@@ -38,7 +38,7 @@ def triangles(path):
         for part in doc["meshes"][node["mesh"]]["primitives"]:
             positions = canal(part["attributes"]["POSITION"]).reshape(-1, 3).astype(float)
             assert np.isfinite(positions).all() and part.get("mode", 4) == 4
-            faces = positions[canal(part["indices"])].reshape(-1, 3, 3) - [2200., 15., -2420.]
+            faces = positions[canal(part["indices"])].reshape(-1, 3, 3) - origine
             yield node["name"], faces
 
 

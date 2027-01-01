@@ -1559,12 +1559,104 @@ Lancer `python -B outils/plateau/stachion_place_controle.py` depuis la racine po
 
 [Les empreintes](../cartes/006-v1/donnees/implantations.csv) et [les voies](../cartes/006-v1/donnees/traces.json) guident les [parcelles](../../outils/plateau/stachion_parcelles.py) et [leur construction](../../outils/plateau/stachion_rues.py). [RuesStachion.blend](../../sources/plateau/RuesStachion.blend) contient les formes à répéter. Le [registre des quartiers](../../jeu/monde/quartiers_stachion.json) les place en mètres. Le [relevé L001](../cartes/006-v1/donnees/lectures.csv) motive le gris de pierre et les joints à pas de 20 cm. L002 situe l’auberge à l’est de la place. L005 place les grandes fenêtres de la 201 à l’est et au sud. La porte extérieure tournée vers l’est est un choix de projet. Les indications traduites L019, L020 et L028 motivent les petits blocs de bois au sud, les étals vers l’est et le grand hôtel clair au nord. L041 concerne les étagements de linteaux, les piles et les toits plats de deux à quatre niveaux. Les teintes, consoles, ateliers, échoppes, motifs de jeu, toitures et mesures locales relèvent de la conception. Textes de la fiche consultés, images originales et japonais non revus. Le [tutoriel Godot sur MultiMesh](https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html) guide l'instanciation par cellule de 76 m déjà gérée par le 005. La portée maximale reste à éprouver en jeu.
 
-Blender 4.5.17 LTS, CPU, un fil. L’export, la relecture des maillages et du registre et l’audit de source passent. Sur 330 implantations hors place, 191 maisons de pierre, 122 de bois, deux auberges et 15 halles. Les 315 maisons et auberges ont chacune une terrasse, 84 porches se doublent d’un étal. L’enceinte comprend 52 passages et 108 piles avec les quatre angles. Les 171 maillages, dont 48 `Appuis`, représentent 163 388 triangles sur disque. Le détail instancié ramène les GLB de 26,27 à 16,27 Mo. Le registre de 1,25 Mo comprend 21 709 poses sur 99 cellules et 140 foyers lumineux. Aucun chiffrage de performances en jeu.
+Blender 4.5.17 LTS, CPU, un fil. L’export, la relecture des maillages et du registre et l’audit de source passent. Sur les 330 implantations du premier export hors place, 191 maisons de pierre, 122 de bois, deux auberges et 15 halles. Les 315 maisons et auberges ont chacune une terrasse, 84 porches se doublent d’un étal. L’enceinte comprend 52 passages et 108 piles avec les quatre angles. Les 171 maillages, dont 48 `Appuis`, représentent 163 388 triangles sur disque. Le détail instancié ramène les GLB de 26,27 à 16,27 Mo. Le registre de 1,25 Mo comprend 21 709 poses sur 99 cellules et 140 foyers lumineux. Aucun chiffrage de performances en jeu.
 
-Les contrôles ont transformé les triangles GLB aux poses du registre. Aucun obstacle de contact entre le sol et 2,65 m et aucune saillie visuelle sous 2,45 m sur les 28 axes de rue, les voies 0, 7 et 8 et un disque de rayon 3,50 m en (2110, −2750). La marge la plus étroite de la voie 0 est de 0,618 m au-delà de sa demi-largeur.
+Cet essai précède l’ouverture de la chambre 201. Le modèle extérieur de la parcelle orientale a ensuite cédé sa place à l’auberge visitable. Les contrôles ont transformé les triangles GLB aux poses du registre. Aucun obstacle de contact entre le sol et 2,65 m et aucune saillie visuelle sous 2,45 m sur les 28 axes de rue, les voies 0, 7 et 8 et un disque de rayon 3,50 m en (2110, −2750). La marge la plus étroite de la voie 0 est de 0,618 m au-delà de sa demi-largeur.
+
+### La résidence haute
+
+[La résidence](../../sources/plateau/ResidenceStachion.blend) est issue de [la recette des jardins](../../outils/plateau/stachion_residence.py). Le lot réemploie les menuiseries et les lanternes des rues, ainsi que les jarres de Karluin. Les deux banques, la lumière et les contacts passent par le chargement habituel des quartiers et de `vestiges.gd`.
+
+Le centre choisi dans `006-v1/donnees/reperes.csv` est à (2200, −2675). La fiche [006](../../etages/006.md) et les relevés L019 et L036, issus des traductions chinoises, situent la résidence et la cour. Le relevé du projet pour le [manga Canon 1](https://comic-walker.com/detail/KC_002830_S/episodes/KC_0028300000100012_E) situe aux écrans 17 à 20, pages 32 à 39, le rectangle bâti, la vaste montée, les piles, les grilles, les croisillons et les arbres. Fiches françaises consultées, images et témoins japonais non revus. La galerie solaire franchit la rue centrale de huit mètres pour préserver son tracé. La rosace de cuivre, les deux escaliers latéraux, les vasques, les berceaux fleuris et la sphère sur socle sont des créations du projet. Les portes restent closes. Les deux accès du dédale sont à maintenir distincts lors de la reprise des intérieurs, conformément à [D283](../divergences.md#d283) et à [Canon II §10](../sources/progressive-6.md). Le socle côté cour reste immobile. Aucun souterrain n'est ouvert.
+
+**Reproduction après intégration** avec les dépendances existantes NumPy et Shapely et le terrain du 006 déjà exporté.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . residence
+python -B outils/plateau/stachion_residence_controle.py
+```
+
+Le [guide Godot sur les formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) a servi pour les contacts simplifiés du décor statique. Chaque volée de vingt marches possède un plan continu de 7,68 m de profondeur et de 3,20 m de dénivelé. Le module commun `degagements_quartiers` réemploie le lecteur `surfaces.py`. Il applique les matrices du registre aux maillages visibles et aux appuis, vérifie les marges par boîtes des triangles sur un palier puis suit le profil des escaliers. Les autres plateaux peuvent fournir leurs axes et leur hauteur. Une saillie signalée par une boîte demande une inspection, surtout en diagonale.
+
+**Contrôles de l’export**
+
+Les 5 848 triangles du sol sous l'emprise et ses abords sont à 24 m. Les six rues proches, la voie 7 et les trois détours restent libres. La plus petite marge visuelle sur rue vaut 26,5 cm au-delà de sa demi-largeur. Elle atteint 1,36 m sous le porche central. Les trois détours conservent 65 cm de chaque côté, avec au moins 8 cm supplémentaires. Les deux volées passent sur 260 mesures chacune jusqu’au palier à 27,20 m. Vérifications négatives sur la traversée d'une pile et sur une volée omise. Export CPU Blender 4.5.17 LTS de 42 maillages, dont 14 contacts, 64 304 triangles, 332 poses, 19 lumières. Six cadrages de travail CPU, avec un sol de substitution et sans les autres quartiers. Revue en jeu, marche et validation artistique encore à réaliser.
+
+**Points de contrôle**
+
+Positions à hauteur d’appui en mètres X, Y, Z et points visés à hauteur réelle.
+
+| Vue | Départ | Regard |
+|---|---|---|
+| Allée et rosace | 2200, 24, −2621,48 | 2200, 36,64, −2675 |
+| Montée est | 2220, 24, −2661,44 | 2220, 30,23, −2675 |
+| Galerie haute | 2200, 24, −2670,80 | 2200, 30,28, −2683,62 |
+| Retour de la cour | 2175,54, 24, −2694,67 | 2169, 27,56, −2703,24 |
+
+Détour depuis l’allée jusqu’à la sculpture, en X/Z à Y = 24 m. Suivre (2200, −2661), (2200, −2697,92), (2175, −2697,92), (2175, −2696,75), (2169, −2696,75), (2169, −2700,10). Les deux itinéraires d’ombre qui longent les vasques sont consignés dans le test.
+
+### Auberge orientale de Stachion, chambre 201
+
+Les [relevés L002 et L005](../cartes/006-v1/donnees/lectures.csv) consignent l’ouverture japonaise de *Canon I*, section 1, dans [Progressive 5](../sources/progressive-5.md) ([aperçu BJP5](https://booklive.jp/product/index/title_id/382778/vol_no/005)). Le modèle s’appuie sur cette lecture du projet. Les trois minutes à l’est indiquent un trajet. La parcelle de 24 × 16,32 m centrée en (2420, −2438) vient du [plan V1](../cartes/006-v1/donnees/implantations.csv). Son adresse précise, sa façade et la vue de jour restent des choix du projet. Le dehors est sombre dans le texte et aucune image de référence n’est attribuée à cet angle.
+
+La porte en bois donne sur le comptoir. La volée monte au deuxième niveau du bâtiment. Dans la galerie nue de 2 m, la 202 fermée précède la 201 d’angle. Sa plaque de seize cases reste statique et la porte ouverte. Les baies au sud et à l’est encadrent le coin salon, le lit et le bureau. Les dix tatamis approximatifs ont guidé le choix de 4,20 × 4 m. Le sol de bois sombre compte 21 × 20 carrés de 20 cm. Les trois clefs de l’enseigne, les casiers, le timbre du comptoir, la salle du petit déjeuner, les stores, la marqueterie et le mobilier détaillé sont des inventions. Les locaux de service et la 202 restent fermés.
+
+**Marche.** Coordonnées X/Y/Z en mètres. Rejoindre (2436 / 15 / −2438) face à l’ouest. Monter la pente douce de 6 cm sur 49,5 cm au seuil X 2432. Suivre le tapis jusqu’à (2409,30 / 15,06 / −2438), tourner vers Z −2435,60 puis vers l’est. La volée part de X 2410,60 et débouche à X 2421,80, Y 19,06. Continuer jusqu’à X 2429,60 et prendre au sud. Au seuil intérieur (2429,60 / 19,06 / −2433,64), regarder vers le sud en baissant le regard de 0,23 radian. À Z −2432,08, regarder successivement au sud et à l’est. Pour le détour, rejoindre le comptoir en (2425,60 / 15,06 / −2439,32), traverser les tables au sud jusqu’à Z −2430,99, longer les fenêtres vers l’ouest jusqu’à X 2409,30 puis rejoindre la volée au nord. Les deux parcours se font aussi en sens inverse.
+
+**Fabrication.** La recette [de l’auberge](../../outils/plateau/stachion_auberge.py) produit [AubergeStachion](../../sources/plateau/AubergeStachion.blend) et quatre banques dédiées. Elle remplace la parcelle `ChambresEst` des rues. Le [guide Blender du chanfrein](https://docs.blender.org/manual/nb/2.83/modeling/modifiers/generate/bevel.html) a inspiré la limitation du profil à 29 % de la plus petite section pour éviter les recouvrements. Les profils sont directement maillés. Pour une autre montée entre murs, `volee(o, d, c, pied, haut, largeur)` aligne les mains courantes sur le tracé de `gradins`, commun aux marches et à l’appui incliné. Les deux paliers et la trémie suivent le plan du bâtiment. `verifier_trajet(faces, points)` accepte des triangles et un chemin XYZ dans le même repère. Il balaye le volume au-dessus des pieds et sonde trois lignes d’appuis espacées le long du trajet de 5 cm au plus.
+
+Lancer avec Blender 4.5 en arrière-plan, Agent Toolkit, NumPy et Shapely.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . auberge
+python -B outils/plateau/stachion_auberge_controle.py
+```
+
+**Vérifications de fabrication.** Le contrôle de la source Blender et l’audit des quatre GLB réussissent, avec 13 maillages et 91 870 triangles, appuis compris. Les 9 516 sondages aller-retour du trajet et du détour, le passage du gabarit de 31 cm de rayon et 1,79 m de haut et les deux dégagements à hauteur d’œil ont été contrôlés sur ces exports. Les aperçus Cycles sur processeur ont servi à séparer le lit, le rideau et la couverture, à éclairer le comptoir et à asseoir les deux poutres sur les consoles. Ils isolent le bâtiment. L’éclairage du jeu, le panorama, le raccord au terrain et la marche réelle avec chargement et déchargement dépendent de la vérification d’ensemble.
+
+### Du pilier du nord à la rivière de Suribus
+
+La [fiche 006](../../etages/006.md) et la [lecture L021](../cartes/006-v1/donnees/lectures.csv) décrivent la source au pilier du bord nord et le cours jusqu’au lac central. La formulation française repose sur un extrait chinois de Canon I. Original japonais à contrôler. Les [repères pilier et cascade](../cartes/006-v1/donnees/reperes.csv) proposent les deux positions et deux tables. Aucune vue de référence identifiée pour le site. La nef traversante, les orgues de tuf, les nervures en cuivre, les neuf gouttes de nacre et le balcon sont des créations du projet. Les lampes de la nef évoquent celles décrites à Suribus.
+
+Le chemin de la rive traverse la nef sous le fût en **(560, 9.28, −4440)**. Le courant prend naissance à 67 m, tombe à 35 m, se sépare avant la seconde table à 13,70 m puis s’ouvre sur le balcon. La vasque amortit la chute à 0,94 m. Son aval rejoint à 0,55 m le départ du tracé en **(536, 0.55, −4330)** sur une section de 19 m orthogonale au premier bras. Les hauteurs des berges et du chemin sont relues dans le relief triangulé du jeu.
+
+Détour à pied en XYZ, en mètres. Depuis la rive est (582.61, 8.15, −4341.93), gagner (570.29, 5.20, −4341.75). Suivre le tablier à Y 5.08 jusqu’à (540.01, 5.08, −4348.36), avancer dans l’encorbellement à (539.43, 5.08, −4345.72), revenir à l’axe, rejoindre l’ouest à (506.79, 5.08, −4355.60) puis prolonger au sol. Revenir par le même pont. La galerie sous la lame reste libre sur les deux trajets.
+
+| Regard | Œil XYZ | Viser XYZ |
+|---|---|---|
+| Deux tables et arrivée au pilier | 573.48, 8.21, −4346.99 | 554.46, 21.50, −4414.60 |
+| Porche depuis la voie | 570.39, 11.61, −4394.74 | 559.15, 16.80, −4436.09 |
+| Sous la lame | 549.78, 6.76, −4346.22 | 539.91, 6.49, −4347.94 |
+| Ouverture sur la rivière | 539.86, 6.76, −4347.70 | 537.62, 6.91, −4337.41 |
+| Neuf gouttes au retour | 539.43, 6.76, −4345.72 | 540.45, 7.74, −4350.40 |
+
+#### Fabrication
+
+Le [guide Godot sur les shaders spatiaux](https://docs.godotengine.org/en/stable/tutorials/shaders/your_first_shader/your_first_3d_shader.html) a servi pour la séparation du déplacement des sommets et de la couleur du fragment, avec un repère de texture commun. La classe réutilisable `chutes_blender.Chute` reçoit un lot, une origine métrique, un axe horizontal et une graine. `nappe` relie des profils de berge à berge. `rideau` calcule le jet parabolique selon l’altitude, la portée, la dérive et l’ouverture. `ressac` dispose les retours d’écume et les gouttes. La composante V des UV porte le temps de vol dans les chutes. UV2.y différencie table, rideau, écume et gouttes. Le matériau garde la jonction aval fixe et utilise le bruit et la brume du plateau.
+
+[La recette du pilier](../../outils/plateau/stachion_cascade.py) produit [CascadeStachion](../../sources/plateau/CascadeStachion.blend). Relancer après le calcul du relief.
+
+```powershell
+blender --background --threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . cascade
+```
+
+Six banques et une scène Blender éditable. Le préfixe `SourceStachion` emploie `res://plateau/cascade_stachion.gdshader`. Fournir `bruit`, `soir`, `soleil` et `limite`, désactiver les ombres portées de ces seuls volumes. Le reste utilise les matériaux et contacts courants. La lumière du décor est inscrite dans le registre. Aucun son ajouté.
+
+
+```powershell
+python -B outils/plateau/stachion_cascade_controle.py .
+```
+
+Le contrôle court réemploie le lecteur de triangles de `stachion_place_controle.py` avec origine paramétrable, le relief de jeu et la vérification des banques de la révision 3D du projet. Il sonde les deux accès au tablier, son encorbellement, la fin de la voie 10 et la traversée nord.
+
+Fabrication testée dans Blender 4.5.17 sans écran sur un fil CPU. Les six GLB totalisent 21 maillages, 218 112 triangles d’aspect et 9 397 de contact. La source éditable a passé le contrôle de lecture. Les 13 sommets au raccord s’écartent du plan de moins de 0,17 mm. Quatre nouveaux cadrages ont complété les neuf vues initiales après reprise des porches, des filets d’eau et du passage. Les sondes complémentaires sur la géométrie exportée ne relèvent plus de traversée du gabarit entre 12 cm et 2,35 m sur 4 180 positions de la voie et de la nef et 1 134 positions du pont. Ces vues Cycles et mesures statiques laissent à contrôler en jeu les mouvements d’eau, la brume, la lumière, les contacts dynamiques et la jonction avec le reste du cours.
 
 ### Préparer et vérifier le trajet
 
 Pour le [maillage au chargement](../../jeu/plateau/secteurs_mailles.gd), le [guide ArrayMesh](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) précise le sens des faces et les attributs des sommets. Les [portées de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) ont guidé le découpage des détails. Le couvert, les appuis et les petits ornements ont un pivot commun. Le [semis de la lisière](../../outils/plateau/stachion_bois.py) prend la hauteur directement sur les triangles du jeu. La proximité des chemins réserve le passage du joueur et la vue à hauteur des yeux.
 
-Depuis la racine, lancer Blender en arrière-plan avec `--threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . seuil place sylve rues`. Refaire le relief par `python -B outils/plateau/stachion_plan.py`, puis le sous-bois par `python -B outils/plateau/stachion_bois.py`. Le contrôle `--verifier` du relief compare une seconde fabrication dans un dossier temporaire. Garder les nouvelles banques dans `jeu/art/stachion` et importer en mode sans écran avant de lancer les essais de l’atelier. L’exploration reste libre.
+Depuis la racine, lancer Blender en arrière-plan avec `--threads 1 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/stachion_blender.py -- . seuil place sylve rues residence auberge cascade`. Refaire le relief par `python -B outils/plateau/stachion_plan.py`, puis le sous-bois par `python -B outils/plateau/stachion_bois.py`. Le contrôle `--verifier` du relief compare une seconde fabrication dans un dossier temporaire. Garder les nouvelles banques dans `jeu/art/stachion` et importer en mode sans écran avant de lancer les essais de l’atelier. L’exploration reste libre.
+
+Pour une modification des points de départ seuls, `python -B outils/plateau/stachion_plan.py --departs` conserve le relief et vérifie que le plan et ses voies sont restés identiques. Ajouter `--verifier` pour comparer sans réécrire. Un changement des hauteurs, des secteurs ou de l’eau exige une fabrication complète. Le [calcul de la surface d’eau](../../outils/plateau/nappes_plan.py) réunit les faces immergées par secteur et coupe le premier plan à la sortie de la vasque. Les nappes occupent 64 secteurs à la cote de projet de 0,55 m, du pilier jusqu’au lac de Talpha et dans les bassins des marais. Les [six cas synthétiques](../../outils/tests/test_nappes_plan.py) couvrent entre autres le bord du plateau, un raccord de secteurs et deux orientations de la source.
+
+Le [banc des plateaux](../../jeu/rendu/visite_plateaux.gd) centralise la marche dans les deux sens, le changement de carte, les trois échelles en marche, le vol, la halte et la libération au retour. Pour un autre lieu, reprendre uniquement les paramètres et les itinéraires de [l’exemple du 006](../../jeu/rendu/visite_stachion.gd). Dans le contrôle isolé, ajouter `--stachion --carte --vol` pour les départs ou `--stachion --trajets --voies=lisiere,residence,auberge,cascade` pour les appuis. L’option `--rues` sélectionne la voirie du plateau. Les vues de l’atelier ne donnent lieu à aucune commande en jeu.

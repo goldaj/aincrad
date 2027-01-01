@@ -10,7 +10,10 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ensembles_blender import SCENES  # noqa: E402
 
-RECETTES = {"seuil": "SeuilStachion", "place": "PlaceStachion", "sylve": "SylveStachion", "rues": "RuesStachion"}
+RECETTES = {"seuil": "SeuilStachion", "place": "PlaceStachion", "sylve": "SylveStachion", "rues": "RuesStachion",
+            "residence": "ResidenceStachion",
+            "auberge": "AubergeStachion",
+            "cascade": "CascadeStachion"}
 
 
 def main():
