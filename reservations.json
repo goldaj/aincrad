@@ -1396,11 +1396,19 @@
           "pin": "9019012a0f89a76b4783c6f50e9b84e390d5d8cb",
           "reason": "Revision V4b ciblee E70 cinq rideaux/appuis et F1C, delegation technique owner et autorisation coordinateur; plan intact; QA native a refaire.",
           "utc_ns": 1798765102376038500
+        },
+        {
+          "nonce": "8904ed3f0eb84458af9c63ba54586c3d",
+          "op": "merge",
+          "owner": "atelier-artisan",
+          "pin": "d143524a0867bc7cefd1a85455d05693b1d0dffe",
+          "reason": "Publication native E70 V4b 447/447, 44 captures, regression E47 270/270; revue independante bbd82a7c4d74ef3b015076aab030d410869810cf359b5b3f4cb90f301819281f, preuve publication 3264860a96575416403a7df27cb1ab630d9b6b6aae2a1bd84d097f8cb9e2edad.",
+          "utc_ns": 1798765626558346400
         }
       ],
       "owner": "atelier-artisan",
-      "pin": "9019012a0f89a76b4783c6f50e9b84e390d5d8cb",
-      "status": "candidate"
+      "pin": "d143524a0867bc7cefd1a85455d05693b1d0dffe",
+      "status": "merged"
     },
     "e00072": {
       "history": [
