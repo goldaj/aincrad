@@ -1,4 +1,4 @@
-"""Dalhari · concrétions, rives de tuf, fissures humides et végétation des galeries."""
+"""Grotte d’Horunka · concrétions, rives de tuf, fissures humides et végétation des galeries."""
 
 from math import atan2, cos, pi, sin, tau
 from random import Random
@@ -283,9 +283,11 @@ def plafond(g):
     o = g.sol
     arbre = BVHTree.FromPolygons([(x, z, -y) for x, y, z in o.sommets], o.faces)
 
-    def toit(x, z):
+    def toit(x, z, *, obligatoire=False):
         pied = g.point(x, z, 1.31)
         t, _, _, _ = arbre.ray_cast(pied, Y, 20.0)
+        if t is None and obligatoire:
+            raise ValueError(f"Plafond absent à l’attache {x:.2f} {z:.2f}")
         return t if t is not None else pied + Y * (g.p.plafond(x, z) - 1.31)
 
     return toit
@@ -311,7 +313,10 @@ def vasque(g, x, z, w, d):
         bord.append(p)
     # La seconde coordonnée UV suit la profondeur optique de la rive au fond.
     # Elle ne dépend pas de la triangulation des dalles.
+    # Le dernier tronçon de l'annexe va au centre de la vasque. Il coupe la
+    # lèvre du côté de l'arrivée. Ici, le dépôt cède la place à un gué bas.
     for j, p in enumerate(bord):
+        gue = not g.libre(p.x, p.z, 1.49)
         u = bord[j - 1]
         o.face(
             [q, p, u],
@@ -342,7 +347,7 @@ def vasque(g, x, z, w, d):
             bas, haut = a, b
         if j % 2 == 0:
             t = q.lerp(p, r.uniform(0.96, 1.12))
-            k = r.uniform(0.16, 0.71)
+            k = r.uniform(0.16, 0.71) * (0.32 if gue else 1.0)
             o.boule(
                 t - Y * 0.091,
                 (k * 0.77, k * r.uniform(0.34, 0.91), k),
@@ -357,7 +362,7 @@ def vasque(g, x, z, w, d):
                 "Mousse" + str(1 if j % 5 else 0),
                 t - Y * 0.037,
                 r.random() * tau,
-                r.uniform(0.38, 0.93),
+                r.uniform(0.38, 0.93) * (0.29 if gue else 1.0),
             )
         if j % 13 in (3, 6):
             t = q.lerp(p, 1.076)
@@ -365,11 +370,11 @@ def vasque(g, x, z, w, d):
                 "Fleurs" + str(2 if j % 5 else 1),
                 t - Y * 0.049,
                 r.random() * tau,
-                r.uniform(0.42, 0.84),
+                r.uniform(0.42, 0.84) * (0.24 if gue else 1.0),
             )
         if j in (3, 12, 32, 49, 71):
             t = q.lerp(p, 1.115)
-            g.poser("Druse" + str(j % 3), t - Y * 0.056, j * 0.78, r.uniform(0.57, 1.27))
+            g.poser("Druse" + str(j % 3), t - Y * 0.056, j * 0.78, r.uniform(0.57, 1.27) * (0.17 if gue else 1.0))
     g.info["bassins"].append([round(v, 4) for v in q])
     # Orgues de calcite au-dessus de la source, banquettes étagées et deux filets
     # fracturés sur le gradin. Le côté sud reste libre à l'arrivée du joueur.
@@ -407,7 +412,10 @@ def vasque(g, x, z, w, d):
 
 def galerie(g, rives, normales):
     """Variations de surplomb, petites émergences et raccord des concrétions."""
+    from filons_001 import affleurements
+
     toit = plafond(g)
+    affleurements(g, toit)
     r = Random(1708)
     poses = g.info["motifs"]
     # Lèvres latérales plus fines au contact de l'argile.
@@ -432,6 +440,9 @@ def galerie(g, rives, normales):
         zone = sin(0.134 * x + 0.104 * z) + 0.61 * cos(0.35 * z - 0.126 * x)
         if r.random() < d * 0.448:
             k = r.uniform(0.93, 1.62)
+            # Une banquette oblique suit la paroi sans envahir les petits conduits.
+            if not g.libre(x, z, 2.08):
+                k = min(k, .914)
             j = r.randrange(3)
             g.poser(
                 f"Breche{j}",
@@ -464,7 +475,10 @@ def galerie(g, rives, normales):
             )
         if r.random() < d * 0.133:
             t = q + n * r.uniform(0.21, 0.648)
-            g.poser("Fleurs" + str(0 if z > 105 else 2), t, yaw, r.uniform(0.4, 0.99))
+            taille = r.uniform(0.4, 0.99)
+            if not g.libre(t.x, t.z, 1.68):
+                taille *= .56
+            g.poser("Fleurs" + str(0 if z > 105 else 2), t, yaw, taille)
         if z > 132.0 or z < -151 and abs(x - 84) < 3.0:
             if r.random() < d * 0.39:
                 g.poser("Fronde0", q + n * 0.319, yaw, r.uniform(0.78, 1.39))

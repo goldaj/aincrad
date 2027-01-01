@@ -5,6 +5,7 @@ extends SceneTree
 ## --axe=0,2,4 prend des regards à hauteur d’œil aux jalons indiqués.
 ## --retour inverse le sens. --lanterne éclaire tous les jalons.
 ## --entree=17 ou 33 pour la grotte, 49 ou 50 pour Medai, 42 pour la tour.
+## --trajets=fichier.json joue les allers-retours XYZ exportés par gabarits_001.py.
 ## Pour plusieurs niveaux de la tour, une série peut avoir les numéros pour
 ## clefs et un dictionnaire de poses par niveau. Un seul chargement du jeu.
 
@@ -72,6 +73,26 @@ func _parcourir(visite: Visite, centre: Vector3, nom: String, etapes: Array[Vect
 	print(nom," · ",essai.size()-1," appuis · écart maximal en m ",ecart_max)
 	return true
 
+# Départs éditables en XYZ local. Un aller-retour continu par tracé fourni.
+func _lire_trajets(source: String, niveau: int, acces: int) -> Dictionary:
+	if not FileAccess.file_exists(source): return {}
+	var entree = JSON.parse_string(FileAccess.get_file_as_string(source))
+	if not entree is Dictionary or entree.get("format") != "aincrad.trajets/1": return {}
+	if entree.get("entree") != acces or entree.get("niveau") != niveau: return {}
+	var trajets = entree.get("trajets")
+	if not trajets is Dictionary: return {}
+	var resultat := {}
+	for nom in trajets:
+		if not trajets[nom] is Array or trajets[nom].size() < 2: return {}
+		var trace: Array[Vector3] = []
+		for p in trajets[nom]:
+			if not p is Array or p.size()!=3: return {}
+			for v in p:
+				if not (v is float or v is int) or not is_finite(v): return {}
+			trace.append(Vector3(p[0],p[1],p[2]))
+		resultat[nom] = trace
+	return resultat
+
 func _marcher(visite: Visite, centre: Vector3) -> bool:
 	var chemin: Array[Vector3] = [
 		Vector3(0,0,43.9), Vector3(.087,0,33.097), Vector3(.1077,0,.8601),
@@ -131,7 +152,8 @@ func _lancer() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.contains("="): args[arg.get_slice("=",0)] = arg.substr(arg.find("=")+1)
 	var jalons := String(args.get("--axe",""))
-	var marche := "--sol" in OS.get_cmdline_user_args()
+	var parcours := args.has("--trajets")
+	var marche := parcours or "--sol" in OS.get_cmdline_user_args()
 	var poses = {} if marche or not jalons.is_empty() or not args.has("--serie") else JSON.parse_string(FileAccess.get_file_as_string(args.get("--serie","")))
 	var sortie: String = args.get("--sortie","")
 	var acces := int(args.get("--entree","42"))
@@ -149,12 +171,16 @@ func _lancer() -> void:
 				return
 			groupes[int(k)]=poses[k]
 		n=groupes.keys()[0]
-	incorrect = incorrect or (not jalons.is_empty() and args.has("--serie")) or (marche and n!=20)
-	if not poses is Dictionary or (poses.is_empty() and jalons.is_empty() and not marche) or sortie.is_empty() or n<1 or n>20 or incorrect:
-		printerr("Préciser --serie ou --axe, --sortie, une entrée du 001 et, pour la tour, --niveau de 1 à 20")
+	var trajets := _lire_trajets(args["--trajets"],n,acces) if parcours else {}
+	incorrect = incorrect or (not jalons.is_empty() and args.has("--serie"))
+	incorrect = incorrect or (marche and (not jalons.is_empty() or args.has("--serie")))
+	incorrect = incorrect or (parcours and (trajets.is_empty() or "--sol" in OS.get_cmdline_user_args()))
+	incorrect = incorrect or (marche and not parcours and n!=20)
+	if not poses is Dictionary or (poses.is_empty() and jalons.is_empty() and not marche) or (not marche and sortie.is_empty()) or n<1 or n>20 or incorrect:
+		printerr("Vérifier l’entrée et le niveau du 001, puis choisir une vue avec --serie ou --axe et --sortie, ou une marche avec --trajets ou --sol")
 		quit(2)
 		return
-	if DirAccess.make_dir_recursive_absolute(sortie)!=OK:
+	if not marche and DirAccess.make_dir_recursive_absolute(sortie)!=OK:
 		quit(2)
 		return
 	var objectif := GDScript.new()
@@ -188,7 +214,12 @@ func _lancer() -> void:
 	print(secteur.site," · ", n," · centre ",centre," · profil ",profil," · ",root.size)
 	if marche:
 		Engine.max_fps = 0
-		var ok := n==20 and await _marcher(visite,centre)
+		var ok := true
+		if parcours:
+			for nom in trajets:
+				if not await _parcourir(visite,centre,nom,trajets[nom]): ok=false
+		else:
+			ok = await _marcher(visite,centre)
 		OS.remove_logger(anomalies)
 		await visite._fermer(0 if ok and anomalies.bilan().scripts==0 else 3)
 		return

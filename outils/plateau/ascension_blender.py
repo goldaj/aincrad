@@ -76,6 +76,9 @@ class Niveau:
     def eclairer(self, q, couleur, portee, energie=2.0, frequence=0.0):
         self.d["lumieres"].append([*coord(q), couleur, *coord((portee, energie, frequence))])
 
+    def panneau_du_repos(self, q, n, sens):
+        self.poser("Panneau" + self.famille, q, cap(n))
+
     def coque(self):
         p, r = self.p, self.r
         sols, murs = p.decouper()
@@ -133,7 +136,7 @@ class Niveau:
                 for s in (-1, 1):
                     f = z.dot(u) + s * (4.04 if d < 7 else 3.42)
                     if 1.53 < f < cote - 1.53:
-                        self.poser("Panneau" + self.famille, debut + u * f, cap(n))
+                        self.panneau_du_repos(debut + u * f, n, s)
                         panneau = True
                         if self.famille == "2":
                             self.poser("Jardin" + str(p.n), debut + u * f + n * 0.451, cap(n))
@@ -388,11 +391,17 @@ class Niveau:
         verriere(self, point(p.axe[-1]))
         self.eclairer(a + Y * 2.57, "ffbc83", 8.6, 2.71)
 
+    def second_ouvrage(self, t, q):
+        self.poser("Signature" + str(self.p.n), q, cap((t - q).normalized()), 0.97)
+
+    def assise(self, t, q, i, forme):
+        self.poser(forme, q, cap((t - q).normalized()))
+
     def repos(self):
         p = self.p
         o = self.decor
         t = point(p.stations[1][1:3])
-        self.poser("Mosaique" + self.famille, t, p.n * 0.317)
+        self.pavage(t)
         self.poser("Mosaique" + self.famille, point(p.axe[0]), p.n * 0.214, 0.734)
         depart = point(p.axe[0])
         u = (point(p.axe[1]) - depart).normalized()
@@ -436,15 +445,25 @@ class Niveau:
             self.contact.fut(b - Y * 0.18, b + Y * 4.29, 0.696, 0.593, "ffffff", n=8)
             q = t + v(3.92 * sx, 0, 3.54 * sz)
             if i == (p.n % 4) or i == (p.n + 2) % 4:
-                self.poser("Signature" + str(p.n), q, cap((t - q).normalized()), 0.97)
+                if i == (p.n + 2) % 4:
+                    self.second_ouvrage(t, q)
+                else:
+                    self.poser("Signature" + str(p.n), q, cap((t - q).normalized()), 0.97)
                 self.eclairer(q + Y * 2.311 + (t - q).normalized() * 1.04, self.col, 6.34, 2.4)
                 self.contact.fut(q - Y * 0.13, q + Y * 2.34, 1.09, 0.881, "ffffff", n=8)
             else:
                 forme = "Pupitre" if p.n == 11 or (p.n in (6, 13) and i < 2) else "Banc" + str(p.n % 3)
-                self.poser(forme, q, cap((t - q).normalized()))
+                self.assise(t, q, i, forme)
                 self.contact.fut(q - Y * 0.15, q + Y * 0.96, 1.22, 0.91, "ffffff", n=7)
                 self.eclairer(q + Y * 1.72, "ffb774", 5.91, 1.812, 0.91)
         self.eclairer(t + Y * 3.18, self.col, 8.68, 1.94)
+        self.suspension(t)
+
+    def pavage(self, t):
+        self.poser("Mosaique" + self.famille, t, self.p.n * 0.317)
+
+    def suspension(self, t):
+        p, o = self.p, self.decor
         if self.famille in ("0", "5"):
             for s in (-1, 1):
                 self.poser("Suspendu" + str((p.n + 1) % 4), t + Y * 4.216 + X * 2.679 * s, 0.671 * s, 0.718)
@@ -472,7 +491,42 @@ class Niveau:
 
 
 class TourDuPremier(Niveau):
-    """Les autres générateurs qui héritent de Niveau gardent leurs propres fontes."""
+    """Le dernier vestibule et les générateurs des autres tours gardent leur équipement."""
+
+    def panneau_du_repos(self, q, n, sens):
+        from emaux_repos import EMAUX, baie
+
+        if self.p.n not in EMAUX:
+            return super().panneau_du_repos(q, n, sens)
+        baie(self, q, n, sens)
+
+    def pavage(self, t):
+        if self.p.n == 20:
+            return super().pavage(t)
+        from paves_001 import pierre_du_repos
+
+        pierre_du_repos(self, t)
+
+    def suspension(self, t):
+        if self.p.n == 20:
+            return super().suspension(t)
+        from lumiere_haltes import suspendre
+
+        suspendre(self, t)
+
+    def second_ouvrage(self, t, q):
+        if self.p.n == 20:
+            return super().second_ouvrage(t, q)
+        from revers_haltes import console_du_repos
+
+        console_du_repos(self, t, q)
+
+    def assise(self, t, q, i, forme):
+        if self.p.n == 20 or (forme == "Pupitre" and i < 2):
+            return super().assise(t, q, i, forme)
+        from revers_haltes import siege_du_repos
+
+        siege_du_repos(self, t, q, i)
 
     def inscription(self, origine, u, n, numero, teinte):
         # Un fond en émail et deux rangs de pointes convergent vers le cartouche.

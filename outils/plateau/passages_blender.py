@@ -115,8 +115,14 @@ class Galerie:
             # conserver le point de couture et choisir l'autre diagonale.
             pli = None
             if p.naturel and len(bas) == 4:
-                pli = next((i for i, t in enumerate(bas)
-                           if (bas[i-1]-t).cross(bas[(i+1)%4]-t).length_squared < 1e-16), None)
+                pli = next(
+                    (
+                        i
+                        for i, t in enumerate(bas)
+                        if (bas[i - 1] - t).cross(bas[(i + 1) % 4] - t).length_squared < 1e-16
+                    ),
+                    None,
+                )
             if pli is None:
                 self.sol.face(bas, mat=TERRE if p.naturel else BLOC, tons=tons)
             else:
@@ -443,43 +449,9 @@ class Galerie:
                 self.eclairer(self.point(x, z - 13.0, 4.7), "fff1cf", 16.0, 6.4)
             else:
                 self.eclairer(self.point(x, z, 3.09), "88eaff" if i % 2 else "ffd38c", 10.0, 2.81)
-        # Traces minérales le long du passage principal. La poche des gouttes
-        # et le passage étroit reçoivent une lumière froide plus rare.
-        for j, (a, b, largeur) in enumerate(p.trajets):
-            d = v(b[0] - a[0], 0, b[1] - a[1])
-            n = d.normalized().cross(Y)
-            principal = j < len(p.axe) - 1
-            nombre = max(1, round(d.length / (13.6 if principal else 20.0)))
-            for i in range(nombre):
-                t = (i + 0.49) / nombre
-                m = v(a[0], 0, a[1]) + d * t
-                sens = 1 if (i + j) % 2 else -1
-                m += n * sens * (largeur - 0.637)
-                q = self.point(m.x, m.z)
-                if principal and j > 15:
-                    continue
-                choix = ["Druse1", "FleurDeSel", "Druse0", "Mycenes", "Druse2"][j % 5]
-                self.poser(
-                    choix,
-                    q,
-                    r.uniform(-1.0, 1.0),
-                    r.uniform(0.68, 1.19) if principal else 0.65,
-                )
-                self.eclairer(
-                    q + Y * 0.94 - n * sens * 0.63,
-                    ("86cdff" if j % 3 else "8de7cd") if principal else "b0acff",
-                    9.84 if principal else 7.72,
-                    2.41 if principal else 1.53,
-                    0.39,
-                )
-                for k in range(4):
-                    m = v(a[0], 0, a[1]) + d * r.random() + n * r.uniform(-0.951, 0.951)
-                    self.poser(
-                        "Eclats0",
-                        self.point(m.x, m.z, 0.003),
-                        r.uniform(-pi, pi),
-                        r.uniform(0.087, 0.324),
-                    )
+        from filons_001 import filons
+
+        filons(self)
 
     def libre(self, x, z, marge):
         for (u, vv), (a, b), _ in self.p.trajets:
@@ -929,91 +901,9 @@ class Galerie:
             )
 
     def percee(self):
-        # La salle profonde doit recevoir le jour même si la lampe s'éteint.
-        # Fissure au-dessus de la montée. Les bords masquent la source oblique.
-        q = self.point(84, -135.52, 4.558)
-        a = [
-            -2.814,
-            -2.36,
-            -1.882,
-            -1.49,
-            -1.13,
-            -0.54,
-            -0.26,
-            0.233,
-            0.82,
-            1.485,
-            2.1,
-            2.62,
-            2.99,
-        ]
-        for j in range(len(a) - 1):
+        from filons_001 import faille
 
-            def bord(i, k):
-                x = a[i]
-                return (
-                    q
-                    + X * x
-                    + Y * (0.266 * sin(4.2 * x) + 0.325 * cos(2.94 * x) + k * (2.45 + 0.84 * sin(1.7 * x)))
-                    + Z * (0.67 * k + 0.14 * cos(x))
-                )
-
-            self.art.face(
-                [bord(j, 0), bord(j + 1, 0), bord(j + 1, 1), bord(j, 1)],
-                "ffedbb",
-                LAMPE,
-            )
-            for k in (0, 1):
-                u, w = bord(j, k), bord(j + 1, k)
-                r = v(0.211, (k - 0.5) * 1.76, -0.38)
-                self.art.face([u, w, w + r, u + r], "897559", ROC)
-                self.art.boule(u + r * 0.47, (0.57, 0.79, 0.64), "8c7865", ROC, n=7)
-            if j % 3 == 1:
-                self.poser("Draperie2", bord(j, 1) + Z * 0.37, j, (0.35, 1.66, 0.35))
-        # Deux pieds rocheux et un linteau naturel adossent la fissure à
-        # la voûte. La trouée ne reste pas suspendue au milieu de la nef.
-        pied = self.point(84, -135.52)
-        for sens in (-1, 1):
-            t = pied + X * sens * 4.04
-            self.poser("Crete" + str(sens + 1), t, sens * pi * 0.51, (2.25, 7.88, 1.697))
-            self.obstacle(t, 1.49, 7.4)
-            self.art.boule(t + Y * 6.71 - Z * 0.77, (1.93, 3.8, 2.4), "78695a", ROC, 9, 6)
-            self.art.boule(
-                t + Y * 8.46 + X * sens * 0.53 - Z * 0.24,
-                (3.18, 3.73, 2.28),
-                "867260",
-                ROC,
-                9,
-                6,
-            )
-            self.art.boule(
-                t + Y * 3.594 - X * sens * 1.16 - Z * 0.93,
-                (1.138, 1.016, 1.31),
-                "8e785e",
-                ROC,
-                8,
-                5,
-            )
-        for j in range(5):
-            self.art.boule(
-                pied + X * (j - 2) * 1.12 + Y * (3.92 + 0.137 * cos(j * 1.14)) - Z * 0.793,
-                (1.13, 0.685, 1.39),
-                "857866",
-                ROC,
-                8,
-                5,
-            )
-            self.art.boule(
-                pied + X * (j - 2) * 1.16 + Y * (9.24 + 0.431 * sin(j * 0.99)) - Z * 0.534,
-                (1.617, 2.842, 1.64),
-                "786956",
-                ROC,
-                8,
-                6,
-            )
-        self.eclairer(q + Z * 2.16 + Y * 0.23, "ffe3a3", 14.6, 4.676)
-        self.rayon(q + Y * 0.866 + Z * 0.56, q + v(-1.32, -4.58, 11.38), 2.87, "ffdf99", 1.33)
-        self.rayon(q + Y * 0.723 + Z * 0.285, q + v(2.407, -4.58, 7.77), 1.356, "fff6b8", 0.86)
+        faille(self)
         for k in (-1, 1):
             for i in range(6):
                 x = 84 + k * (6.827 + 0.73 * cos(i * 2.155))
@@ -1221,12 +1111,16 @@ class Galerie:
             self.sculptures(rives)
             if self.p.tour:
                 from passages_tour import galerie
+                from heures_001 import heures
 
                 galerie(self)
+                heures(self)
             else:
                 from passages_medai import nervures
+                from medai_captage import eau_perdue
 
                 nervures(self)
+                eau_perdue(self)
 
 
 def main():

@@ -302,6 +302,39 @@ Dans le même exemplaire, les [marches à 21:00](https://github.com/goldaj/aincr
 
 Sur le [dernier palier](https://github.com/goldaj/aincrad/blob/74b822041ff6ce678b7fd5c86cf204a13116ab88/docs/plateau/passages/tour_sortie.png), les deux vantaux réunissent les moitiés d’un soleil. Leur dessin annonce les cornes du taureau visibles de l’autre côté du seuil. Les proportions de la porte et cet ornement sont libres. Conserver le dégagement de la main courante et l’arrivée à pied devant les poignées.
 
+#### Les ouvrages des dix-huit repos
+
+L’ancienne rose de l’arrivée et les chevrons de cuivre restent visibles depuis la galerie. À mi-chemin, le dessin au sol répond à un ouvrage suspendu. En arrivant par l’autre galerie, chercher le meuble qui en explique l’usage, en face du premier objet sur socle. Leurs emplacements reprennent les quatre angles des plans existants. Ces compositions, leurs noms et le choix des matières sont des inventions de l’atelier. Les images historiques des niveaux 4 et 11 ci-dessus précèdent cette reprise.
+
+| Niveau intérieur | Ce qu’on voit en arrivant | En faisant le tour |
+|---|---|---|
+| 2 · Marées | Deux volutes d’écume et les membrures d’une coque renversée | Un petit cadran de marée et ses vasques |
+| 3 · Braises | Quatre langues de verre et deux corbeilles de métal ajourées | Trois encensoirs de hauteurs différentes |
+| 4 · Racines | Tiges de nacre partant du même nœud et bois fleuri sous la clef | Un berceau de jeune feuillage |
+| 5 · Miroirs | Quatre prismes bleus entre des rangs de miroirs biseautés | Un triptyque à reflets obliques |
+| 6 · Observatoire | Orbites de cuivre et petite armille suspendue | La sphère d’étalonnage face à l’astrolabe |
+| 7 · Cloître | Éventail de notes et portiques de tuyaux autour du bourdon | Un carillon de cinq cloches |
+| 8 · Améthystes | Sept facettes, un foyer central et quinze cristaux inclinés | Une petite couronne de géodes |
+| 9 · Citernes | Coquille en spirale et conduite à gouttes d’azur | Quatre coupes sur des tiges de cuivre |
+| 10 · Bannières | Trois écus au sol sous une traverse de tentures | Les trois couleurs sur le métier |
+| 11 · Bibliothèque | Livre ouvert en pierre claire sous les deux rails de lecture | Rouleaux scellés et livres dans le casier |
+| 12 · Ambre | Alvéoles d’ocre allant de la pierre aux lampes de miel | Une serre au pied des ruches |
+| 13 · Pendule | La course du balancier sous deux crémaillères | Un cadran à deux aiguilles |
+| 14 · Porcelaine | Corolle blanc-bleu et suspensions à col évasé | Piles de coupes et bouteilles à liseré bleu |
+| 15 · Épines | Rinceaux à pointes et berceau de bois épineux | Une pousse rouge sous arceaux |
+| 16 · Givre | Cristal à six branches au sol et en hauteur | Une pierre bleue entre des éclats froids |
+| 17 · Lampes | Sept rosettes et des lanternes laquées en hélice | Des cierges sur trois rayons |
+| 18 · Couchant | Éventail solaire et voiles rouge sombre | Les teintes du dais au-dessus d’une cloche |
+| 19 · Éclipse | Disque sombre et croissant d’or, anneaux de lune inclinés | L’ombre d’une lune sur la suivante |
+
+Les [paysages d’émail](../../outils/plateau/emaux_repos.py) occupent certains panneaux déjà adossés à un mur entier. Dans une même salle, le disque du ciel change de côté d’une baie à l’autre. On voit la voile entre les deux marées, des silhouettes de clochers dans le cloître, un crépuscule derrière les arches, ailleurs un feuillage d’ambre ou les découpes du givre. Ces reliefs sont des images dans la pierre. Ils ne donnent aucune position sur la carte. Aux Améthystes, une arcade laisse voir la suite du chemin. Les rayonnages de la bibliothèque sont restés à leur place. Le même principe de [couleurs de sommet](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/arraymesh.html) rend les ciels continus. Les cadres et plombs s’écartent légèrement du fond pour [éviter le scintillement des plans rapprochés](https://docs.godotengine.org/en/stable/tutorials/3d/3d_rendering_limitations.html).
+
+Les [motifs de sol](../../outils/plateau/paves_001.py) emploient des [filets, secteurs et facettes](../../outils/plateau/incrustations.py) que l’on peut aussi orienter contre une paroi. Le cadran du niveau 13 sert de second exemple. Les [suspensions](../../outils/plateau/lumiere_haltes.py) et les [meubles](../../outils/plateau/revers_haltes.py) se partagent [attaches, verres, drapés et cloches](../../outils/plateau/dais.py). La tige d’une lampe prend appui dans la charpente. Les couleurs viennent du lieu. Pour changer le dessin d’une salle sans changer les autres, partir de son numéro dans `PIERRES` et `MONTAGES`, puis de la fonction `console_du_repos`. Conserver le gabarit du meuble, la ligne de vue entre les portes et la hauteur libre sous les éléments suspendus.
+
+Pour les [sommets colorés et les normales](https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html), la leçon retenue est de définir les attributs avant l’indexation. Une arête en pointe a deux pentes de couleur et deux triangles explicites. Le [regroupement par modèle](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) reste utile pour les colonnes et les motifs répétés. Ici les objets uniques sont fondus dans la sculpture du niveau. D’après le [guide des lumières](https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html), on garde la source locale centrale et la lueur des verres sans multiplier les lampes ponctuelles. Les réservations des montées, les axes de marche, l’accès depuis les deux sens et les positions de halte restent libres. Aucun détail ne demande de charger un autre plan.
+
+Contrôle rapide depuis la racine du dépôt avec `python -B outils/plateau/controle_passages_001.py --repos`. La commande relit les GLB utilisés par le jeu, compare les formes du sol et du plafond autour de chaque station et mesure la hauteur disponible. Pour une variante, éprouver d’abord son seul secteur, par exemple `tour13`, avec la [commande Blender de la grande salle](#retrouver-la-salle-dans-le-dernier-niveau-du-001). Refaire l’ensemble depuis `ascension_blender.py` avant remise.
+
 #### Retrouver la salle dans le dernier niveau du 001
 
 Les neuf plans ci-dessous ont été consultés directement dans le lot privé de l’épisode 2 de l’animé de 2012. Le tableau décrit une seule salle visitable. Sa géométrie, le dessin précis des plombs et le déplacement de la lumière sont des interprétations du projet. Les captures déjà publiées plus haut illustrent l’état antérieur.
