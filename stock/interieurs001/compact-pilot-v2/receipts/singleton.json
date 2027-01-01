@@ -1,0 +1,56 @@
+{
+  "art_qa": false,
+  "candidate_registered": false,
+  "complete_archives": [
+    "9306415c854cb42b3bdcbc16b5885184adb47407d4c2493aa84b6918a0a451a6"
+  ],
+  "keys": [
+    "e08781"
+  ],
+  "manifest_sha256": "1217c613cd96e4fef0c78ad962725a79322116ed5a552f8dfdcf8dc703a9dca3",
+  "members": [
+    {
+      "archive_sha256": "9306415c854cb42b3bdcbc16b5885184adb47407d4c2493aa84b6918a0a451a6",
+      "artifact": "docs/atelier/001/e08781.md",
+      "bytes": 2093,
+      "member": "docs/atelier/001/e08781.md",
+      "sha256": "91e5d159855f56b832bb2abfdb775e744738de77a6e4ec89388b26fa73a4734c"
+    },
+    {
+      "archive_sha256": "9306415c854cb42b3bdcbc16b5885184adb47407d4c2493aa84b6918a0a451a6",
+      "artifact": "jeu/art/interieurs_001/e08781.glb",
+      "bytes": 3527344,
+      "member": "jeu/art/interieurs_001/e08781.glb",
+      "sha256": "2faca5ea60f4cf6460b410e4202fc97b9cb61146901ac7058f5726bdfce4a27d"
+    },
+    {
+      "archive_sha256": "9306415c854cb42b3bdcbc16b5885184adb47407d4c2493aa84b6918a0a451a6",
+      "artifact": "jeu/monde/interieurs_001_additions/e08781.json",
+      "bytes": 10278,
+      "member": "jeu/monde/interieurs_001_additions/e08781.json",
+      "sha256": "cfb4717923df08bc44601ae71e0cafe1b58c6380d8cbda41937261e52993a33e"
+    },
+    {
+      "archive_sha256": "9306415c854cb42b3bdcbc16b5885184adb47407d4c2493aa84b6918a0a451a6",
+      "artifact": "outils/plateau/interieur_e08781.py",
+      "bytes": 11480,
+      "member": "outils/plateau/interieur_e08781.py",
+      "sha256": "c30c7384ed211d4c1dc989174e21141915ceb0a0bf09ef6f8c2974fc9a9d33a0"
+    },
+    {
+      "archive_sha256": "9306415c854cb42b3bdcbc16b5885184adb47407d4c2493aa84b6918a0a451a6",
+      "artifact": "sources/plateau/E08781.blend",
+      "bytes": 545509,
+      "member": "sources/plateau/E08781.blend",
+      "sha256": "632e0597d979736f5304bf3f6a75d1402291ded30bb93cc2fdc5e3a9895864bd"
+    }
+  ],
+  "native_qa": false,
+  "owner": "atelier-artisan",
+  "publication_autorisee": false,
+  "reservation_pin": "ea9bd5bf289c01b9ca7465406547b1408a2a57f4",
+  "reservation_sha256": "62a6dd08f336ff3463409a5962825e4212ffe662fa5321064bdf0476d30ba68f",
+  "schema": "aincrad.authored-stock-archive-check/2",
+  "scope": "all files in required ZIP archives; selected exact five address paths; pinned historical reservation only",
+  "selected_artifacts": 5
+}

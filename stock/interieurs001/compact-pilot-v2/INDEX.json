@@ -1,0 +1,60 @@
+{
+  "addresses": [
+    "e06138",
+    "e06372",
+    "e06589",
+    "e06649",
+    "e07518",
+    "e07739",
+    "e07755",
+    "e08016",
+    "e08781",
+    "e08852",
+    "e09384"
+  ],
+  "art_qa": false,
+  "bounded_independent_actual_physical": {
+    "first3": "77e582afbd6713a6cd502f4023a604b18f62220fab35c8afcff3ab29c3e2b358",
+    "next7": "501e67e022568e64fa7bb9e74740f2aff562d0005f8cd5db003b6202b47b4ff8",
+    "singleton": "c2cce90530c88022577cedd9fdf9851a87e3292228dfe7d492fddec5b1d4d00d"
+  },
+  "compact_files": 33,
+  "dependencies_sha256": "28ef243708911bd45a5ac8ce1fa09f17e60211301291ffc3875b09c036d50bf9",
+  "manifests": {
+    "singleton": {
+      "historical_registry_raw_sha256": "62a6dd08f336ff3463409a5962825e4212ffe662fa5321064bdf0476d30ba68f",
+      "historical_reservation_pin": "ea9bd5bf289c01b9ca7465406547b1408a2a57f4",
+      "keys": [
+        "e08781"
+      ],
+      "manifest_sha256": "1217c613cd96e4fef0c78ad962725a79322116ed5a552f8dfdcf8dc703a9dca3",
+      "receipt_sha256": "351963605b7f861945a8cba7cabb0ee18e906ee33617a763929a43a2524aa2ba"
+    },
+    "ten": {
+      "historical_registry_raw_sha256": "035bc565a746c2146a1f3db239978bde974cd73a4e7c87a2faf565bde7688749",
+      "historical_reservation_pin": "f95585606daaef29c147aeeb3de344893fb977be",
+      "keys": [
+        "e06138",
+        "e06372",
+        "e06589",
+        "e06649",
+        "e07518",
+        "e07739",
+        "e07755",
+        "e08016",
+        "e08852",
+        "e09384"
+      ],
+      "manifest_sha256": "764239bd51cf35bee9a6b981a336e2127141e28dd8565611b2da71323d9e6d43",
+      "receipt_sha256": "1e0f7cf04e07a1bc2212d1ff4813ecd734efb2fb1b0bb629f276be27ede2d2c4"
+    }
+  },
+  "native_qa": false,
+  "owner": "atelier-artisan",
+  "publication_autorisee": false,
+  "raw_artifact_descriptors": 55,
+  "schema": "aincrad.compact-pilot-stock-index/1",
+  "scope": "E08781 singleton plus separate compact10 trial; not a mass wave, do not add to broad wave totals",
+  "source_main_pin": "d76269d05450451d15890b246640a04854e9367a",
+  "source_only": true
+}

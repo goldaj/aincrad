@@ -1,0 +1,84 @@
+"""E08016 original compact artisan pilot, noncanonical. Source-only, no native/art pass.
+Support de tressage, bandes et nœuds de lin; Casiers de bourres et marque-pages; Comptoir à choix de motifs.
+"""
+import math
+ROW={'origin': 'E08016', 'entrance_id': '108016', 'model': 'Cite4', 'bank': 'ville', 'role_hint': 'habitation_polyvalente', 'roof': 'toit_terrasse', 'status': 'a_faire', 'qa_status': 'non_commence', 'existing_key': '', 'existing_entrance_id': '', 'entry_source': '', 'plan_sha256': '', 'lane': '1', 'tile': '+15_+11', 'plan_x': '1210.060000000', 'plan_z': '3045.550000000', 'game_x': '4044.060058594', 'game_y': '0.310000002', 'game_z': '2827.550048828', 'angle_rad': '2.940356180', 'sx': '0.662777772', 'sy': '0.953672051', 'sz': '1.234482761', 'threshold_x': '4042.796700439', 'threshold_z': '2821.357044678', 'outward_x': '-0.199881005', 'outward_z': '-0.979820179', 'shell_width': '11.028622131', 'shell_depth': '12.641103470', 'ground_storey_height': '3.651610285', 'upper_storey_height': '2.965920080', 'storeys': '2', 'door_width': '1.497877765', 'door_height': '2.614968765', 'door_local_x': '0.000000000', 'door_local_z': '6.320551735', 'approach_status': 'aucun_appui_detecte', 'approach_blockers': ''}
+NAME='Atelier des marque-pages à tresse'
+SEED=1
+WOOD='885f47'
+FLOOR='c39b68'
+FLOOR2='885f47'
+WALL='e2cda4'
+ASSETS=[['PosteMetier', 0, 3.6655307013200003, -2.87489654905, [[-0.9500000000000001, 0.36100000000000004, -0.27499999999999997, 0.085, 0.7220000000000001, 0.085, '885f47', 'BOIS', 'bevel'], [-0.9500000000000001, 0.36100000000000004, 0.27499999999999997, 0.085, 0.7220000000000001, 0.085, '885f47', 'BOIS', 'bevel'], [0.9500000000000001, 0.36100000000000004, -0.27499999999999997, 0.085, 0.7220000000000001, 0.085, '885f47', 'BOIS', 'bevel'], [0.9500000000000001, 0.36100000000000004, 0.27499999999999997, 0.085, 0.7220000000000001, 0.085, '885f47', 'BOIS', 'bevel'], [0, 0.762, 0, 2.12, 0.08, 0.7699999999999999, 'c39b68', 'BOIS', 'bevel'], [-0.65, 0.8470000000000001, -0.13, 0.36, 0.09, 0.19, '6d6c82', 'ETOFFE', 'folded_pack'], [-0.22, 0.8220000000000001, 0.13, 0.2, 0.04, 0.2, '644e40', 'ETOFFE', 'ring'], [0.23, 0.877, -0.13, 0.16, 0.15, 0.16, '885f47', 'BOIS', 'spool'], [0.63, 0.8370000000000001, 0.13, 0.3, 0.07, 0.17, 'e2cda4', 'PLEIN', 'ticket_stack']]], ['RayonsPieces', 0, -3.81553070132, -1.38, [[-0.6849999999999999, 0.75, -0.20500000000000002, 0.075, 1.5, 0.075, '885f47', 'BOIS', 'bevel'], [-0.6849999999999999, 0.75, 0.20500000000000002, 0.075, 1.5, 0.075, '885f47', 'BOIS', 'bevel'], [0.6849999999999999, 0.75, -0.20500000000000002, 0.075, 1.5, 0.075, '885f47', 'BOIS', 'bevel'], [0.6849999999999999, 0.75, 0.20500000000000002, 0.075, 1.5, 0.075, '885f47', 'BOIS', 'bevel'], [0, 0.2, 0, 1.47, 0.065, 0.51, 'c39b68', 'BOIS', 'bevel'], [-0.49, 0.26535000000000003, 0, 0.2628, 0.0657, 0.1387, '6d6c82', 'ETOFFE', 'folded_pack'], [0.0, 0.28725, 0, 0.1168, 0.1095, 0.1168, '885f47', 'BOIS', 'spool'], [0.49, 0.25805, 0, 0.219, 0.051100000000000007, 0.1241, 'e2cda4', 'PLEIN', 'ticket_stack'], [0, 0.69, 0, 1.47, 0.065, 0.51, 'c39b68', 'BOIS', 'bevel'], [-0.49, 0.7356999999999999, 0, 0.132, 0.026400000000000003, 0.132, '644e40', 'ETOFFE', 'ring'], [0.0, 0.7455999999999999, 0, 0.198, 0.046200000000000005, 0.11220000000000001, 'e2cda4', 'PLEIN', 'ticket_stack'], [0.49, 0.7521999999999999, 0, 0.2376, 0.0594, 0.1254, '6d6c82', 'ETOFFE', 'folded_pack'], [0, 1.15, 0, 1.47, 0.065, 0.51, 'c39b68', 'BOIS', 'bevel'], [-0.49, 1.23725, 0, 0.1168, 0.1095, 0.1168, '885f47', 'BOIS', 'spool'], [0.0, 1.21535, 0, 0.2628, 0.0657, 0.1387, '6d6c82', 'ETOFFE', 'folded_pack'], [0.49, 1.1970999999999998, 0, 0.146, 0.0292, 0.146, '644e40', 'ETOFFE', 'ring']]], ['CommandesRoute', 0, -3.7655307013200003, -4.15489654905, [[-0.7, 0.3865, -0.24, 0.085, 0.773, 0.085, '885f47', 'BOIS', 'bevel'], [-0.7, 0.3865, 0.24, 0.085, 0.773, 0.085, '885f47', 'BOIS', 'bevel'], [0.7, 0.3865, -0.24, 0.085, 0.773, 0.085, '885f47', 'BOIS', 'bevel'], [0.7, 0.3865, 0.24, 0.085, 0.773, 0.085, '885f47', 'BOIS', 'bevel'], [0, 0.813, 0, 1.6199999999999999, 0.08, 0.7, 'c39b68', 'BOIS', 'bevel'], [-0.48, 0.8755, 0.02, 0.38, 0.045, 0.26, 'e2cda4', 'PLEIN', 'ticket_stack'], [0.05, 0.889, -0.1, 0.288, 0.072, 0.15200000000000002, '6d6c82', 'ETOFFE', 'folded_pack'], [0.47, 0.90925, 0.1, 0.12, 0.11249999999999999, 0.12, '885f47', 'BOIS', 'spool']]], ['LitFoyer', 1, -3.56553070132, -2.22, [[-0.623, 0.16, -0.8950000000000001, 0.11, 0.32, 0.11, '885f47', 'BOIS', 'bevel'], [-0.623, 0.16, 0.8950000000000001, 0.11, 0.32, 0.11, '885f47', 'BOIS', 'bevel'], [0.623, 0.16, -0.8950000000000001, 0.11, 0.32, 0.11, '885f47', 'BOIS', 'bevel'], [0.623, 0.16, 0.8950000000000001, 0.11, 0.32, 0.11, '885f47', 'BOIS', 'bevel'], [0, 0.35, 0, 1.466, 0.1, 2.0500000000000003, 'c39b68', 'BOIS', 'bevel'], [0, 0.49, 0.0225, 1.386, 0.18, 1.9050000000000002, 'e2cda4', 'ETOFFE', 'bevel'], [0, 0.64, -0.9800000000000001, 1.466, 0.52, 0.09, '885f47', 'BOIS', 'bevel'], [0, 0.613, 0.21, 1.3659999999999999, 0.066, 1.47, '6d6c82', 'ETOFFE', 'quilt'], [-0.31, 0.64, -0.75, 0.57, 0.12, 0.32, 'e2cda4', 'ETOFFE', 'pillow'], [0.31, 0.64, -0.75, 0.57, 0.12, 0.32, 'e2cda4', 'ETOFFE', 'pillow']]], ['MalleVoyage', 1, 3.6655307013200003, -1.15, [[-0.5165, 0.1, -0.215, 0.09, 0.2, 0.09, '885f47', 'BOIS', 'bevel'], [-0.5165, 0.1, 0.215, 0.09, 0.2, 0.09, '885f47', 'BOIS', 'bevel'], [0.5165, 0.1, -0.215, 0.09, 0.2, 0.09, '885f47', 'BOIS', 'bevel'], [0.5165, 0.1, 0.215, 0.09, 0.2, 0.09, '885f47', 'BOIS', 'bevel'], [0, 0.4075, 0, 1.1829999999999998, 0.415, 0.58, '885f47', 'BOIS', 'bevel'], [0, 0.65, 0, 1.2129999999999999, 0.07, 0.61, 'c39b68', 'BOIS', 'bevel'], [-0.23, 0.7200000000000001, 0, 0.4, 0.07, 0.31, 'e2cda4', 'ETOFFE', 'folded_pack'], [0.24, 0.7250000000000001, 0, 0.3, 0.08, 0.3, '644e40', 'ETOFFE', 'folded_pack']]], ['RepasPrive', 1, 3.6655307013200003, -3.8548965490500002, [[-0.5700000000000001, 0.34, -0.305, 0.085, 0.68, 0.085, '885f47', 'BOIS', 'bevel'], [-0.5700000000000001, 0.34, 0.305, 0.085, 0.68, 0.085, '885f47', 'BOIS', 'bevel'], [0.5700000000000001, 0.34, -0.305, 0.085, 0.68, 0.085, '885f47', 'BOIS', 'bevel'], [0.5700000000000001, 0.34, 0.305, 0.085, 0.68, 0.085, '885f47', 'BOIS', 'bevel'], [0, 0.72, 0, 1.36, 0.08, 0.83, 'c39b68', 'BOIS', 'bevel'], [-0.31500000000000006, 0.78, 0, 0.31, 0.04, 0.3, 'e2cda4', 'GRÈS', 'plate'], [-0.31500000000000006, 0.806, 0, 0.17, 0.06, 0.16, 'c39b68', 'PLEIN', 'bread'], [0.31500000000000006, 0.78, 0, 0.31, 0.04, 0.3, 'e2cda4', 'GRÈS', 'plate'], [0.31500000000000006, 0.806, 0, 0.15, 0.06, 0.17, '644e40', 'PLEIN', 'bread'], [0, 0.8300000000000001, -0.24, 0.16, 0.14, 0.16, '6d6c82', 'GRÈS', 'bowl']]]]
+STATIONS=[['Entrée et métier', 0.0, -1.72, 0.0], ['Poste de fabrication', 1.7605307013200004, -2.87489654905, 0.0], ['Pièces et stock', -2.23553070132, -1.38, 0.0], ['Comptoir et commande', -2.1105307013200005, -4.15489654905, 0.0], ['Couchage du foyer', -1.9875307013200003, -2.22, 3.651610285], ['Linge et effets personnels', 2.2140307013200005, -1.15, 3.651610285], ['Repas privé', 2.1405307013200003, -3.8548965490500002, 3.651610285]]
+LAMPS=[[-2.55, -2.62, 2.7956102849999995, 3.349610285, 0.44, 'ffca81', 2.24, 5.45, 1.151], [2.55, -2.05, 2.7956102849999995, 3.349610285, 0.44, 'ffd39b', 2.02, 5.15, 0.823], [-3.0, -2.05, 5.915530365, 6.469530365, 0.42, 'f6cf9e', 1.8, 4.85, 0.713], [3.0, -2.05, 5.915530365, 6.469530365, 0.42, 'ffd49a', 1.73, 4.65, 0.661]]
+def draw(m,q):
+ import maillage
+ from profils import tour,cercle
+ x,y,z,w,h,d,c,mat,kind,*args=q;M=getattr(maillage,'ÉTOFFE' if mat=='ETOFFE' else mat)
+ if kind=='ring':
+  ep=h/2;radius=min(w,d)/2-ep
+  if radius<=ep:raise ValueError('ring too small')
+  cercle(m,(x,y,z),radius,ep,c,M,32,frontal=False,pans=8);return
+ if kind=='box':m.bloc((x,y,z),(w,h,d),c,M);return
+ if kind in ('bevel','pillow'):
+  m.taille_douce((x,y,z),(w,h,d),c,M,k=1 if h>max(w,d) else 0,coupe=min(.022 if kind=='bevel' else .04,w*.15,h*.32,d*.15));return
+ if kind=='stitch':m.fut((x-w/2,y,z),(x+w/2,y,z),min(h,d)/2,min(h,d)/2,c,M,n=6);return
+ if kind in ('ticket_stack','folded_pack'):
+  # Closed, individually bevelled thickness layers; abutting without positive overlap.
+  layers=7 if kind=='ticket_stack' else 3
+  for i in range(layers):
+   yy=y-h/2+h*(i+.5)/layers;color=c if i in (0,layers-1) or kind=='folded_pack' else 'e9d8b2'
+   m.taille_douce((x,yy,z),(w*(1-.025*(i%2)),h/layers,d*(1-.02*(i%2))),color,M,k=0,coupe=min(.008,h/layers*.22));
+  return
+ if kind in ('seal','spool','awl_handle','awl_tip'):
+  if kind.startswith('awl'):
+   m.fut((x-w/2,y,z),(x+w/2,y,z),min(h,d)/2,min(h,d)/2*(.15 if kind=='awl_tip' else .72),c,M,n=12);return
+  r=min(w,d)/2;profile=[(-h/2,r*.88),(-h*.37,r),(-h*.22,r*.55),(h*.22,r*.55),(h*.37,r),(h/2,r*.88)]
+  tour(m,(x,y,z),profile,c,M,24,boucher=True);return
+ if kind in ('plate','bowl'):
+  r=min(w,d)/2;profile=[(-h/2,r*.58),(-h*.30,r*.72),(h*.26,r*.96),(h/2,r),(h/2,r*.83),(h*.12,r*.74),(-h*.10,r*.52)]
+  tour(m,(x,y,z),profile,'c3a778' if kind=='plate' else '77896c',maillage.GRÈS,32,boucher=True)
+  # Exact tour(boucher=True) already closes the inner floor; no second disc.
+  return
+ if kind=='bread':m.boule((x,y,z),(w/2,h/2,d/2),c,maillage.PLEIN,n=18,etages=8);return
+ if kind=='quilt':
+  # Fabric volume with shallow drape. Piecewise ruled top, closed matching underside, no mattress crossing.
+  nx,nz=12,16;top=[];bot=[]
+  for i in range(nx+1):
+   a=i/nx;tr=[];br=[]
+   for j in range(nz+1):
+    b=j/nz;xx=x+(a-.5)*w;zz=z+(b-.5)*d;yy=y+h/2-h*.38*(math.sin(a*math.tau*2)**2)*(math.sin(b*math.pi)**2);tr.append((xx,yy,zz));br.append((xx,y-h/2,zz))
+   top.append(tr);bot.append(br)
+  for i in range(nx):
+   for j in range(nz):m.face([top[i][j],top[i][j+1],top[i+1][j+1],top[i+1][j]],c,M);m.face([bot[i][j],bot[i+1][j],bot[i+1][j+1],bot[i][j+1]],c,M)
+  for i in range(nx):
+   for j in (0,nz):m.face([bot[i][j],top[i][j],top[i+1][j],bot[i+1][j]] if j==0 else [bot[i+1][j],top[i+1][j],top[i][j],bot[i][j]],c,M)
+  for j in range(nz):
+   for i in (0,nx):m.face([bot[i][j+1],top[i][j+1],top[i][j],bot[i][j]] if i==0 else [bot[i][j],top[i][j],top[i][j+1],bot[i][j+1]],c,M)
+  return
+ raise ValueError(kind)
+
+def construire():
+ import interieurs_001_batch_tronc_v2 as V2
+ import interieurs_001_batch_tronc as T
+ from charpente_logis import suspension
+ s=T.MaisonSpec.from_row(ROW);state=V2.configurer_coque(s,SEED,(WALL,WALL),WOOD)
+ d=T.Interieur(s.id,NAME,'Porte de '+NAME,s.seuil,s.dehors,ambiance='logis',recul=2.3)
+ hero=ASSETS[0];yaw=math.atan2(hero[2],-hero[3]-1.72)
+ d.plan.update(superpose=True,court=NAME[:26],largeur_entree=max(.48,min(1.32,s.dw*.43)),largeur_sortie=max(.48,min(1.32,s.dw*.43)),portee=3.45,accueil=1.72,orientation_accueil=yaw,eclairage={'fond':WALL,'ambiant':'d9d5c7','energie':.32,'brume':WALL,'densite':.0019,'lueur':.34})
+ V2.coque_batch(d,(WALL,WALL),WOOD,(FLOOR,FLOOR2),(FLOOR2,FLOOR))
+ for lamp in LAMPS:
+  x,z,haut,plafond,taille,teinte,niveau,rayon,mouvement=lamp;suspension(d,x,z,haut,plafond,taille=taille,teinte=teinte,niveau=niveau,rayon=rayon,mouvement=mouvement)
+ for key,level,x,z,descs in ASSETS:
+  def build(m,descs=descs):
+   for q in descs:draw(m,q)
+  T.poser_auto(d,key,build,x,z,state['level_y'][level])
+ entries=[]
+ for i,(title,x,z,y) in enumerate(STATIONS):
+  if i==0:target=(hero[2],.80,hero[3])
+  else:
+   obj=ASSETS[i-1];target=(obj[2],y+.80,obj[3])
+  entries.append((title,'entree' if i==0 else 'station'+str(i),x,z,y,target))
+ T.chemin(d,entries,state['vols']);return d
+# Source-only; no automatic export.
