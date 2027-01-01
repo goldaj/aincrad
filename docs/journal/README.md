@@ -537,6 +537,8 @@ Séance 3D du 005. Échanges accessibles expurgés conservés localement. Les he
 - **Coordination, 1ᵉʳ janvier 2027** — L’intégration prend la liaison effective avec le pavillon du 006 et la mise à jour des contrôles communs. La branche du 005 fournit le fût, ses deux entrées et le retour depuis le dernier palier. Le travail de fabrication réutilisable reste prioritaire.
 - **Assistant, 1ᵉʳ janvier 2027** — Sur `decors/005-karluin`, la [tour du cristal](../plateau/passages.md#du-mur-à-prises-au-cristal-noir) relie les entrées 309 et 310 au palier 311 dans un seul volume. La [contre-vérification](../plateau/essais.md#005--les-deux-entrées-du-dédale-et-la-chambre-de-cristal) inclut les trajets dans les deux sens, le plan, la halte et un appel de retour simulé par `entrer_cristal(311)`. Les adaptations communes portent sur les passages, la halte, les cartes, le registre Blender et l’atelier de contrôle. Les abords et la revue visuelle complète restent en cours. Aucune livraison globale depuis cette branche.
 
+- **Assistant, 1ᵉʳ janvier 2027** — Après reprise de `origin/main` à `5e2e52b1b`, un [contrôle de noms avant export](../plateau/essais.md#005--réserver-les-noms-à-lexport) protège en particulier les cinq halles de la mine. La vérification réutilise les outils du 004. Les autres fabriques peuvent adopter la réservation sans changer leur moteur.
+
 ### Cartes 2D des plateaux documentés · 29 décembre 2026
 
 Séance distincte des lectures en cours. Les horaires UTC indiquent les minutes connues de cette séance, sans reconstituer la chronologie des autres travaux. Le relevé local sépare la demande et les synthèses des réponses.

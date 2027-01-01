@@ -267,6 +267,21 @@ La revue à hauteur d’œil a conduit à avancer les deux huisseries devant le 
 
 Le contrôle du dernier palier entre directement par le 311. Il ne valide pas le franchissement réel depuis le 006. Les essais PC en atelier ne valident ni le casque physique, ni les performances Ultra ou Max, ni l’appréciation du joueur.
 
+### 005 · Réserver les noms à l’export
+
+Une maquette séparée du marché de Karluin employait `halles.glb`, déjà occupé dans le jeu par les cinq halles de Mananarena. L’essai a permis de changer ce nom avant fabrication sur la branche et de garder le modèle de la mine intact.
+
+Dans une fabrique de quartier, appeler `garde_lots.reserver(racine, plateau, nom, lots)` avant le premier enregistrement. Conserver la liste rendue dans `exports`, comme le fait la fabrique de `karluin_pierre.py`. Aucun import de Blender n’est requis pour tester la réservation. Une scène peut emprunter les modèles d’une autre pour ses propres poses. Elle ne peut pas se les attribuer à l’export. La comparaison ignore la casse. Cette vérification protège les noms dans la copie de travail, elle ne sérialise pas deux écritures concurrentes du registre. Garder une seule fabrication à la fois par dossier.
+
+```powershell
+python -B outils/tests/test_garde_lots.py
+python -B outils/plateau/controle_quartiers_005.py
+```
+
+Le premier essai reproduit le conflit, le réexport légitime, la réutilisation de poses et la collision de noms avant import. Quatre essais passés. Le second contrôle chaque recette, sa source Blender, les volumes et modèles employés par le jeu, les contacts de série, les cellules et les transformations. Il réutilise les lectures du 004 dans `verifier_quartiers.py`. L’audit porte sur les en-têtes et les poses. Le contrôle par triangles et la marche restent nécessaires.
+
+Les anciennes recettes ne sont pas toutes réexportées pour enrichir le registre. Leurs lots de terrain restent connus. Leurs modèles déjà présents sur disque sont réservés face à une nouvelle recette. L’attribution individuelle des anciens modèles progresse au fil des réexports.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.
