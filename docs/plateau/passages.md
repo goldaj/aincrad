@@ -1042,6 +1042,21 @@ python -B outils/horunka/controle_isole.py $editeur "$essai\village" --projet je
 python -B outils/horunka/controle_isole.py $editeur "$essai\lin" --projet jeu --delai 7200 -- --rovia --album --vues=587 --trajets --voies=13,75,76,77 --couchant --angle=13,11,-83,9 --angle=13,13,170,11 --angle=13,14,161,9 --angle=13,15,104,11 --angle=13,15,-42,7 --angle=13,18,151,7 --angle=13,21,169,4 --angle=13,22,126,9 --angle=13,24,-170,7 --angle=13,23,41,9,1 --angle=13,21,72,16,1 --angle=13,19,135,13,1 --angle=75,13,-65,4 --angle=76,10,-7,4 --angle=76,11,126,-6,1 --angle=77,11,124,3 --angle=77,14,18,-23,1
 ```
 
+### Sortir des abris et se poser sur les couvertures
+
+Depuis l’atelier (512, 538), la passerelle des Aulnes (545), le chemin sous la muraille (559) et le salon de porcelaine (572), la montée libre rencontre d’abord une voûte, un surplomb ou un plafond. Un second essai aborde les mêmes points par les airs. La pose donne respectivement 8,931 m, 12,232 m, 9,881 m, 37,063 m et 25,971 m. Au 558 on contrôle le plafond de la salle basse. Sur le tablier du 547, les pieds sont à 15,774 m. Il s’agit des cotes du jeu.
+
+La cale laissait entrer dans les tuiles jusqu’à la dalle à 7,48 m. La reprise utilise les arêtes visibles pour les deux pans, les croupes et les loggias. Les murs rejoignent la couverture. Les [formes de collision statiques](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) et [l’orientation des faces](https://docs.godotengine.org/en/stable/classes/class_concavepolygonshape3d.html) ont servi à distinguer le parement du support et à contrôler le sens des triangles. Les deux salons de Yofel et les aiguilles reprennent aussi la nuance de bleu du générateur actuel.
+
+Pour un autre chantier, `appuis_visibles.confronter` prend le GLB fixe, les deux noms de surface et des points de départ en mètres. Il compare le premier impact de chaque rayon vertical dans le décor et dans ses appuis. Les feuillages répétés utilisent en complément `gabarit_trajet` avec leurs transformations réelles. Au 545, deux triangles de feuille empiétaient sur la tête. Les fourches se penchent maintenant vers la chute et laissent la lèvre libre. Les 1 025 contrôles de retour de vol et de carte aux 88 départs passent après correction des surfaces. Les quatre essais sur les modèles confirment la cote du tablier, les deux couvertures de la cale, les salons et le dégagement de la tête aux Aulnes. L’aller-retour sous les aulnes couvre 101 m par sens, sans choc ni perte d’appui.
+
+```powershell
+python -B outils/plateau/produire_004.py lieux chantier loggias goulets --cache "$essai\contours" --blender $blender --godot $godot
+python -B outils/plateau/test_rovia_toits.py
+python -B outils/horunka/controle_isole.py $editeur "$essai\vol" --projet jeu --delai 7200 -- --rovia --carte --vol
+python -B outils/horunka/controle_isole.py $editeur "$essai\couvertures" --projet jeu --delai 7200 -- --rovia --album --vues=545,559,572,512,538,527 --carte --vol --couchant --revers
+```
+
 ## Le pays des ruines
 
 **Chantier du 005.** Au sud, deux colonnes brisées laissent voir le quartier bas de Karluin au nord-est. La [carte du 005](../cartes/005-v1/donnees/README.md) fixe le pavillon à (−180, 4 510) et la tour à (3 150, −3 500). Son rayon de 4 840 m vient du choix de conception. Les 10 km du récit restent dans [les observations et les variantes](../../etages/005.md). Le repère du jeu conserve l’est sur X, le sud sur Z et porte l’altitude locale sur Y. La traversée du plafond sépare les deux zéros de hauteur.

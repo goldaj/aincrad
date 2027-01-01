@@ -94,7 +94,7 @@ DETOURS=[
     ("noria","Roue des Aulnes","Une roue à godets élève l’eau dans la rigole de pierre. En longeant les pieux à l’est, on atteint les passerelles derrière la chute.",
      (-813.71,1.,-3681.446,-791.94,-3692.51,.224)),
     ("pluies","Passerelle des pluies","Au creux du tablier, entre deux pylônes de cuivre, le sentier surplombe la première vasque de l’oratoire.",
-     (-3894.67,15.869,-102.77,-3883.84,2.77,.066)),
+     (-3894.67,15.774,-102.77,-3883.84,2.77,.066)),
     ("pluvium","Vasque de cuivre","Dans l’oratoire, douze chaînes de pluie conduisent l’eau de la corniche aux bassins. Le cuivre est percé au sommet du toit.",
      (-3870.469,19.057,75.471,-3870.,70.,.106)),
 ]

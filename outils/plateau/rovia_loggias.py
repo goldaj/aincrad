@@ -109,13 +109,18 @@ def pignon(g,o,c):
     c.fut(a+Y*8.285,a+Y*17.666,7.11,.126,ALBATRE,PLEIN,12)
 
 
-def cretes(o,p,u,w,d,h):
+def cretes(o,p,u,w,d,h,*,contact=None):
     """Couverture à croupes. Une face par rang de tuiles dans les quatre pans."""
     v=u.cross(Y)
     for s in (-1,1):
         for normal,tan,a,b,x in [(v*s,u*s,w*.5,d*.5,(w-d)*.5),(u*s,v*(-s),d*.5,w*.5,0.)]:
             def rive(t,signe):
                 return p+tan*(signe*(a*(1.-t)+x*t))+normal*(b*(1.-t)+(w-d)*.5*t*abs(normal.dot(u)))+Y*h*t
+            if contact is not None:
+                # Quatre pans plans. Les ardoises seules ont quatorze rangs.
+                bord=[rive(0.,-1.),rive(0.,1.),rive(1.,1.)]
+                if x>.001:bord.append(rive(1.,-1.))
+                contact.face(bord,ARDOISE_NUIT,PLEIN)
             for k in range(14):
                 t=k/14.
                 f=(k+1)/14.
@@ -240,7 +245,7 @@ def salons(g,o,c,s,r):
         for lot in (o,c):lot.bloc(q+Y*5.424,(5.367,10.746,.639),ALBATRE,BLOC)
         for k in (-1,1):
             pose(g,"Baie11",q+Z*.391*k+Y*.867,X*k,(1.287,1.398,1.222))
-    cretes(o,p+Y*12.388,X,30.674,24.874,4.212)
+    cretes(o,p+Y*12.388,X,30.674,24.874,4.212,contact=c)
     o.bloc(p+Y*12.,(29.433,.511,23.318),IVOIRIN,BLOC)
     c.bloc(p+Y*12.,(29.433,.67,23.318),IVOIRIN,PLEIN)
     # Voûte rayonnante au-dessus du médaillon de sol.

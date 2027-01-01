@@ -50,7 +50,9 @@ VISITES_003 = {
     "voies": "--zumfut --route",
 }
 VISITES.update(VISITES_003)
-ESCALES_004 = (502, 505, 519, 527, 536, 551, 554, 573, 574, 575, 533, 576, 577, 579,
+COUVERTURES_004 = (512, 538, 545, 559, 572)
+ESCALES_004 = (502, 505, 519, 527, 536, *COUVERTURES_004, 547, 551, 554, 558,
+               573, 574, 575, 533, 576, 577, 579,
                580, 581, 582, 583, 584, 528, 585, 586, 587, 588)
 VISITES_004 = {
     "barque": "--rovia --porte",
@@ -124,7 +126,10 @@ TEMOINS.update({
                   "canaux_579_coupe_mini", "canaux_580_coupe_plan", "canaux_584_sous_la_fourche",
                   "canaux_584_tronc_sans_palier", "canaux_585_coupe_mini", "canaux_586_coupe_plan",
                   "canaux_587_coupe_mini", "canaux_%d_halte" % ESCALES_004[-1]]
-               + ["canaux_%d_plancher_village" % n for n in (585, 586, 587)],
+               + ["canaux_%d_plancher_village" % n for n in (585, 586, 587)]
+               + ["canaux_%d_%s" % (n, test) for n in COUVERTURES_004
+                  for test in ("plafond", "dessus", "sous_abri")]
+               + ["canaux_558_plafond"],
     "conduits": ["rive_00_0_parcours", "rive_06_1_parcours", "rive_11_0_bief_117",
                  "rive_11_1_bief_240", "rive_34_1_parcours", "rive_43_0_parcours",
                  "rive_48_0_cote_11", "rive_52_1_parcours", "rive_53_0_cote_39",
