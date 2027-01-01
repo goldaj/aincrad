@@ -1083,10 +1083,18 @@
           "pin": "01ee6b4820fb8f2d004581d9082a12558a8f672f",
           "reason": "Reprise historique V2: plan/Appuis exacts, supports structures et plaques mesures; 37/43 payloads exacts, prevol 280 temoins independants et 75 caps/156 bords/144 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
           "utc_ns": 1798750710463837300
+        },
+        {
+          "nonce": "8e6b8ce1ff2647d7aa003adfcdbc54d6",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "fb11995dff1cb5e0533a699fd3517d4e81383e45",
+          "reason": "Revision V3c ciblee E47 rideaux et ligatures de joncs, delegation technique owner et autorisation coordinateur; plan intact; QA native a refaire.",
+          "utc_ns": 1798763604691922300
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "01ee6b4820fb8f2d004581d9082a12558a8f672f",
+      "pin": "fb11995dff1cb5e0533a699fd3517d4e81383e45",
       "status": "candidate"
     },
     "e00049": {
