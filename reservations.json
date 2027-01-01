@@ -211,7 +211,7 @@
           "op": "merge",
           "owner": "atelier-potions",
           "pin": "d2f486147d67a6af6a5d24a741b707c846e57032",
-          "reason": "Art03 revue et natif 582/582, 50 vues, correctifs validés intégration parent",
+          "reason": "Art03 revue et natif 582/582, 50 vues, correctifs valid\u00e9s int\u00e9gration parent",
           "utc_ns": 1798722816505631000
         }
       ],
@@ -240,7 +240,7 @@
           "prior_candidate_pin": "85fe3a9f16074812de52f5d4e341e93f98c99866",
           "prior_owner": "unassigned",
           "prior_registry_pin": "691fc9fbe7e5351d345130f818e055ff2cdb2f96",
-          "qa_proof": "docs/plateau/essais.md#logis-des-sonorités-de-bois-e00027--contrôle-final-du-31-décembre-2026",
+          "qa_proof": "docs/plateau/essais.md#logis-des-sonorit\u00e9s-de-bois-e00027--contr\u00f4le-final-du-31-d\u00e9cembre-2026",
           "qa_registry_sha256": "a7907e94cbe20be0870e3e3aecfb1739950d299e9b5b7a927c334d7e7b14ca69",
           "reason": "Published exact historical candidate after isolated native QA 791/791, 52 reviewed captures, ordinary pre-13:04 rubric, no ownership reassignment before this reconciliation",
           "refs_sha256": "9fc9458f06327c20709370e01154e30a396463c371e9d8972ba3baac1ab1a221",
@@ -367,7 +367,7 @@
           "prior_owner": "unassigned",
           "prior_registry_pin": "6c08a83c6bc4420b3abe6ed2839fedd3e661216f",
           "published_fiche_sha256": "d88e9d3cf80b618436565f7df973cd1209fd1fb4b31e1f77b8494ca263007f07",
-          "qa_proof": "docs/plateau/essais.md#joaillerie-du-trèfle-dargent-e00028--contrôle-final-du-31-décembre-2026",
+          "qa_proof": "docs/plateau/essais.md#joaillerie-du-tr\u00e8fle-dargent-e00028--contr\u00f4le-final-du-31-d\u00e9cembre-2026",
           "qa_proof_sha256": "1ff6af16f1489fcede2c1b3b80b52402e5d0292595b3f02e92e32e4f94e1ac12",
           "qa_registry_sha256": "c5bd8060efaf28b3f50be0d55ecca3f0d69dda3ecebb3ca1fabdb7e9866a9bdd",
           "reason": "E28 V5b exact corrected descendant published a6267765 after 564/564 native and 46 independently reviewed images; 38 gem contacts verified, historical two-commit chain and publication artifacts exact, inventory QA validated, no new owner.",
@@ -405,7 +405,7 @@
           "prior_candidate_pin": "2fbbad968ce44f31b0203ae38140efad473e03d3",
           "prior_owner": "unassigned",
           "prior_registry_pin": "8041038eda611bbb980584256cae399ae06746d5",
-          "reason": "Reprise historique coordonnée E29 après prévol physique exact; corrections appuis et jonction plafond, sans validation automatique.",
+          "reason": "Reprise historique coordonn\u00e9e E29 apr\u00e8s pr\u00e9vol physique exact; corrections appuis et jonction plafond, sans validation automatique.",
           "refs_sha256": "9bcc4c4d7b9088a2eaaf09abc5ac6bacb8109a9ada36a7b3bc512c38d74397e2",
           "source_ref": "refs/heads/dot/interieurs001-artisan-08-e00029",
           "utc_ns": 1798743856736400100
@@ -415,7 +415,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "f5af4533944d6e477ed024ceb19ea8cf5021e321",
-          "reason": "V2 correction ciblée appuis jouets et couronnement, 36 props, 6 points roue/patin et 396 rayons indépendants; revue CPU favorable, native requise.",
+          "reason": "V2 correction cibl\u00e9e appuis jouets et couronnement, 36 props, 6 points roue/patin et 396 rayons ind\u00e9pendants; revue CPU favorable, native requise.",
           "utc_ns": 1798744416235482400
         },
         {
@@ -525,7 +525,7 @@
           "op": "candidate",
           "owner": "atelier-potions",
           "pin": "ecbf27d0702b17d0b9e28a5e0893331a9126d11b",
-          "reason": "V4 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU indépendante 9/9 favorable, branche distante vérifiée, QA native en attente",
+          "reason": "V4 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 9/9 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
           "utc_ns": 1798744504532176400
         },
         {
@@ -566,7 +566,7 @@
           "prior_candidate_pin": "68a631650e118650940edd99e39ef3659b771338",
           "prior_owner": "unassigned",
           "prior_registry_pin": "cca9fde3c3528d91649495f358cd639150863109",
-          "reason": "Claim explicite coordinateur E33 historique, correction 63 appuis et jonction physique mesurée, QA native à venir.",
+          "reason": "Claim explicite coordinateur E33 historique, correction 63 appuis et jonction physique mesur\u00e9e, QA native \u00e0 venir.",
           "refs_sha256": "30b0c51a0dde4f35f524cc86847e4f3e474e219124709fda947dbcf5d7d6e3ab",
           "source_ref": "refs/heads/dot/interieurs001-artisan-10-e00033",
           "utc_ns": 1798744697876465600
@@ -576,7 +576,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "c528503fa3f42fd40f93dbbbf5ecd5154691de3a",
-          "reason": "V4 correction historique appuis confiseries (149 composants, 2656 points), jonction 396 rayons, revues indépendantes numériques et CPU favorables; native requise.",
+          "reason": "V4 correction historique appuis confiseries (149 composants, 2656 points), jonction 396 rayons, revues ind\u00e9pendantes num\u00e9riques et CPU favorables; native requise.",
           "utc_ns": 1798745747961998600
         },
         {
@@ -584,7 +584,7 @@
           "op": "merge",
           "owner": "atelier-artisan",
           "pin": "40d432a8e2a23804256060ce2a5016296a6fe645",
-          "reason": "QA native 704/704, 50 PNG, 239.15 m, revue root et inventaire favorables, régression E5124 178/178; preuve finale 089b73ddfe4cb86060f754b00031a1f61fd9f4c087e6fd07ed3fdf0a0238a04e. Quatre blobs candidats exacts publiés main et dot.",
+          "reason": "QA native 704/704, 50 PNG, 239.15 m, revue root et inventaire favorables, r\u00e9gression E5124 178/178; preuve finale 089b73ddfe4cb86060f754b00031a1f61fd9f4c087e6fd07ed3fdf0a0238a04e. Quatre blobs candidats exacts publi\u00e9s main et dot.",
           "utc_ns": 1798752010420799300
         }
       ],
@@ -627,7 +627,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "89d5c36326f9363672ae195285f80b55bf6fe1f3",
-          "reason": "V3 ciblée: joint plafond, attaches, bases et pieds; plan identique. Contre-revue CPU indépendante favorable, QA native requise.",
+          "reason": "V3 cibl\u00e9e: joint plafond, attaches, bases et pieds; plan identique. Contre-revue CPU ind\u00e9pendante favorable, QA native requise.",
           "utc_ns": 1798748407929068300
         }
       ],
@@ -660,7 +660,7 @@
           "prior_candidate_pin": "7364082b893a2f8bce0d4d69799d972f0b539b9b",
           "prior_owner": "unassigned",
           "prior_registry_pin": "f47e013bcb1626d602d3cb874b2510235cb84832",
-          "reason": "Reprise historique E36 autorisée par coordinateur: fixations lanternes, presse et liasses, matelas et panneaux à appuis mesurés. Géométrie murs, métier, voie et regard conservés, QA native obligatoire.",
+          "reason": "Reprise historique E36 autoris\u00e9e par coordinateur: fixations lanternes, presse et liasses, matelas et panneaux \u00e0 appuis mesur\u00e9s. G\u00e9om\u00e9trie murs, m\u00e9tier, voie et regard conserv\u00e9s, QA native obligatoire.",
           "refs_sha256": "99abaf28e394bf682a491b691b0878b0b7fed8fcedfe865028c40a16c69dfc54",
           "source_ref": "refs/heads/dot/interieurs001-metiers-07",
           "utc_ns": 1798744772089260200
@@ -670,7 +670,7 @@
           "op": "candidate",
           "owner": "atelier-potions",
           "pin": "7c2471687a45c327306f7aca2435b030b8181a15",
-          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU indépendante 7/7 favorable, branche distante vérifiée, QA native en attente",
+          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
           "utc_ns": 1798745240473812100
         },
         {
@@ -785,7 +785,7 @@
           "prior_candidate_pin": "2847190b25651402afc9ad37fd1f40bbd4d5cb58",
           "prior_owner": "unassigned",
           "prior_registry_pin": "058cbac0914f306354608336c242642574e85ca8",
-          "reason": "Reprise historique E41 autorisée par coordinateur: fixations lanternes et panneaux, appuis fauteuils et lits, moule et berceau de découpe décoratifs, objets sur table; arrivée, métier, voie, murs conservés. QA native obligatoire.",
+          "reason": "Reprise historique E41 autoris\u00e9e par coordinateur: fixations lanternes et panneaux, appuis fauteuils et lits, moule et berceau de d\u00e9coupe d\u00e9coratifs, objets sur table; arriv\u00e9e, m\u00e9tier, voie, murs conserv\u00e9s. QA native obligatoire.",
           "refs_sha256": "57a122c01c45c12c02d8f38638ebc036f696ec7b743c00ed59522b5e0fdcac8f",
           "source_ref": "refs/heads/dot/interieurs001-metiers-08",
           "utc_ns": 1798745871555020800
@@ -795,7 +795,7 @@
           "op": "candidate",
           "owner": "atelier-potions",
           "pin": "41d1f1ff0ca9cd4cd86de7bc649ed6171c9beaaf",
-          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU indépendante 7/7 favorable, branche distante vérifiée, QA native en attente",
+          "reason": "V2 historique raccords physiques mesures, no-op/reproduction exacts, revue CPU ind\u00e9pendante 7/7 favorable, branche distante v\u00e9rifi\u00e9e, QA native en attente",
           "utc_ns": 1798746274578408300
         },
         {
@@ -846,7 +846,7 @@
           "op": "candidate",
           "owner": "maison-residentielle",
           "pin": "abf5a45c3a124bffa43e6e3dff021e98718d352b",
-          "reason": "Reprise historique V4: plan/Appuis exacts, supports structures et plaques mesurés; 36/42 payloads exacts, prevol 263 temoins independants et 25 caps/117 bords/24 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
+          "reason": "Reprise historique V4: plan/Appuis exacts, supports structures et plaques mesur\u00e9s; 36/42 payloads exacts, prevol 263 temoins independants et 25 caps/117 bords/24 cloisons; 8 paires CPU blind favorables, natif obligatoire.",
           "utc_ns": 1798749037590976000
         },
         {
@@ -1400,7 +1400,7 @@
           "prior_candidate_pin": "151f8254f5f8bba4f9981c9b5d296f9b079152cc",
           "prior_owner": "unassigned",
           "prior_registry_pin": "c7fa59c8c88cb74f0a1a451d7b36e1ae030dbc8f",
-          "reason": "Claim exclusif du coordinateur : reprise historique ciblée des appuis et jonctions mesurés E70 avant QA native.",
+          "reason": "Claim exclusif du coordinateur : reprise historique cibl\u00e9e des appuis et jonctions mesur\u00e9s E70 avant QA native.",
           "refs_sha256": "112189ee073eb59a2e403c98301de67f6cacea3bf88301782785cddbcfe2ccde",
           "source_ref": "refs/heads/dot/interieurs001-metiers-15",
           "utc_ns": 1798751626026079900
@@ -1410,7 +1410,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "fabdd29f0fd6bc9acddfcfb251c9bbcea133310c",
-          "reason": "Reprise V3 historique ciblée, appuis et anneaux/eau/coins coplanaires corrigés. Rejeu exact source/Blend, revue numérique indépendante ee3b08e4896d674b1605df0e37be968a98d7912a7d14e7d75de57bb75099fd1b et blind favorable 11e63f37105f2ab47f366c2f815e5b7841162e7adeaa82dcd842e01425127a88. Native encore requise.",
+          "reason": "Reprise V3 historique cibl\u00e9e, appuis et anneaux/eau/coins coplanaires corrig\u00e9s. Rejeu exact source/Blend, revue num\u00e9rique ind\u00e9pendante ee3b08e4896d674b1605df0e37be968a98d7912a7d14e7d75de57bb75099fd1b et blind favorable 11e63f37105f2ab47f366c2f815e5b7841162e7adeaa82dcd842e01425127a88. Native encore requise.",
           "utc_ns": 1798752619665980800
         },
         {
@@ -1484,7 +1484,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "17227398d5a50de47a322dc23f7d66f524789adc",
-          "reason": "V2 appuis et lutrin ciblés; controles numeriques et visuels indépendants favorables, qualification native en attente",
+          "reason": "V2 appuis et lutrin cibl\u00e9s; controles numeriques et visuels ind\u00e9pendants favorables, qualification native en attente",
           "utc_ns": 1798752542157165100
         },
         {
@@ -1847,6 +1847,20 @@
       "owner": "unassigned",
       "pin": "8f225368b15a710f32d94797baba79e513b98eb9",
       "status": "known_candidate"
+    },
+    "e00114": {
+      "history": [
+        {
+          "nonce": "565d1bd354fc4638bd4eafc6bbadef55",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
     },
     "e00115": {
       "history": [
@@ -2560,7 +2574,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "a204b62660f7553fcc713dca5bc071530c8a4702",
-          "reason": "V2 retouche preventive des carnets et repas apres pre-revue CPU, plan inchangé, première QA native attendue.",
+          "reason": "V2 retouche preventive des carnets et repas apres pre-revue CPU, plan inchang\u00e9, premi\u00e8re QA native attendue.",
           "utc_ns": 1798733330643821200
         },
         {
@@ -2598,7 +2612,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "e4a3ed97d7ca918d7325081bafb9ca3f5e004968",
-          "reason": "V2 cap ciblé joint 58mm, 44/44 centre; plan et Appuis exacts, contre-revue CPU favorable, QA native requise",
+          "reason": "V2 cap cibl\u00e9 joint 58mm, 44/44 centre; plan et Appuis exacts, contre-revue CPU favorable, QA native requise",
           "utc_ns": 1798736855085546400
         },
         {
@@ -2894,7 +2908,7 @@
           "op": "merge",
           "owner": "atelier-artisan",
           "pin": "77ebb2dcffc444c1ed7638e1ccc7704811865f4f",
-          "reason": "Publication V7c vérifiée: main/dot exact, 661 contrôles natifs sur 661, 54 captures, 192.12 m; GLB et plan canonique validés.",
+          "reason": "Publication V7c v\u00e9rifi\u00e9e: main/dot exact, 661 contr\u00f4les natifs sur 661, 54 captures, 192.12 m; GLB et plan canonique valid\u00e9s.",
           "utc_ns": 1798739943763495700
         }
       ],
@@ -2924,7 +2938,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "b6174b30929a9d0aed5ff2560902113e8ae3122c",
-          "reason": "V6 joint 55/55 et textile 2401/2401; contre-revue CPU indépendante favorable, QA native nécessaire",
+          "reason": "V6 joint 55/55 et textile 2401/2401; contre-revue CPU ind\u00e9pendante favorable, QA native n\u00e9cessaire",
           "utc_ns": 1798736840077903400
         },
         {
@@ -3036,7 +3050,7 @@
           "op": "candidate",
           "owner": "atelier-artisan",
           "pin": "e5862a42a5a5a7edacf273cc40d7c379658096b5",
-          "reason": "V9 correctif ciblé literie après refus natif V7; A/B CPU indépendant favorable, 26/27 payloads exacts dont Appuis, plan inchangé, contrôle analytique et topographie favorables; QA native requise.",
+          "reason": "V9 correctif cibl\u00e9 literie apr\u00e8s refus natif V7; A/B CPU ind\u00e9pendant favorable, 26/27 payloads exacts dont Appuis, plan inchang\u00e9, contr\u00f4le analytique et topographie favorables; QA native requise.",
           "utc_ns": 1798740732672496100
         },
         {
@@ -3044,7 +3058,7 @@
           "op": "merge",
           "owner": "atelier-artisan",
           "pin": "11b22d6e85ea89a49b12f91624b2e7ba1f4ac378",
-          "reason": "Publication V9 vérifiée main/dot exacts, 676/676, 56 captures, 186.44m, régression E31 186/186; GLB et plan canonique validés.",
+          "reason": "Publication V9 v\u00e9rifi\u00e9e main/dot exacts, 676/676, 56 captures, 186.44m, r\u00e9gression E31 186/186; GLB et plan canonique valid\u00e9s.",
           "utc_ns": 1798741445135364100
         }
       ],
@@ -3193,6 +3207,20 @@
       "pin": "157f81d5d0edf6c5650ace9710acd120ae09621b",
       "status": "known_candidate"
     },
+    "e00284": {
+      "history": [
+        {
+          "nonce": "99ba1f4fa51c425bafe5864ba616ffb4",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00287": {
       "history": [
         {
@@ -3314,6 +3342,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 23: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798763319946611500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e00327": {
+      "history": [
+        {
+          "nonce": "639b3ad3aedf48d39942c71f1fd2800e",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
         }
       ],
       "owner": "architecture-interieurs",
@@ -3569,6 +3611,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e00458": {
+      "history": [
+        {
+          "nonce": "ebccb62437014ccdbf167ec47a28f799",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00468": {
       "history": [
         {
@@ -3668,6 +3724,20 @@
       "owner": "unassigned",
       "pin": "a5b1f2c6dc0ee8b36af986de7df7715a8da8cfc4",
       "status": "known_candidate"
+    },
+    "e00540": {
+      "history": [
+        {
+          "nonce": "f643e7d496bd47f3b72bd358bf64df76",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
     },
     "e00546": {
       "history": [
@@ -4611,7 +4681,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "8b77ea0fadea1658d2734e64d9800d5ed938bd1d",
-          "reason": "V7 retouche logis après refus indépendant, 24 maillages exacts, route et stations inchangées; prévol zéro, 23 vues CPU, QA en attente",
+          "reason": "V7 retouche logis apr\u00e8s refus ind\u00e9pendant, 24 maillages exacts, route et stations inchang\u00e9es; pr\u00e9vol z\u00e9ro, 23 vues CPU, QA en attente",
           "utc_ns": 1798726875366367000
         },
         {
@@ -4705,6 +4775,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 23: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798763319946611500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e00952": {
+      "history": [
+        {
+          "nonce": "2cc06ba85c8f43e68c0b92b7344ad620",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
         }
       ],
       "owner": "architecture-interieurs",
@@ -5131,6 +5215,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e01118": {
+      "history": [
+        {
+          "nonce": "6e40696172494a1da87124207d0835f7",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e01122": {
       "history": [
         {
@@ -5377,6 +5475,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 3: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798754438927788400
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e01274": {
+      "history": [
+        {
+          "nonce": "710140d19ba943c7ac5181d527b449bf",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
         }
       ],
       "owner": "architecture-interieurs",
@@ -6724,6 +6836,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e01901": {
+      "history": [
+        {
+          "nonce": "586c3ba6ea334b7aa39d42798393d194",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e01902": {
       "history": [
         {
@@ -7172,6 +7298,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02061": {
+      "history": [
+        {
+          "nonce": "beebe816cbd044618875164d26c9e4b1",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02083": {
       "history": [
         {
@@ -7326,6 +7466,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02135": {
+      "history": [
+        {
+          "nonce": "63a5553507674c3d9e50e283cec05fb2",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02139": {
       "history": [
         {
@@ -7362,6 +7516,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 30: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798766452456186500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e02170": {
+      "history": [
+        {
+          "nonce": "9be509bd4e8c42e1884e5d14aa9bd72d",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
         }
       ],
       "owner": "architecture-interieurs",
@@ -7928,6 +8096,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02515": {
+      "history": [
+        {
+          "nonce": "0e7e42e15c494c7fac15034dcdd6b2c7",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02518": {
       "history": [
         {
@@ -8278,6 +8460,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02669": {
+      "history": [
+        {
+          "nonce": "3d719561da824dbeb7ad43d63a4e8466",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02670": {
       "history": [
         {
@@ -8516,6 +8712,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02779": {
+      "history": [
+        {
+          "nonce": "fa9bf30d88b04ce29874d1d00af9828b",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02782": {
       "history": [
         {
@@ -8580,6 +8790,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 21: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798762489215623500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e02834": {
+      "history": [
+        {
+          "nonce": "03b79a1cc98b49ae857fc56f3f064c96",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
         }
       ],
       "owner": "architecture-interieurs",
@@ -9230,6 +9454,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03130": {
+      "history": [
+        {
+          "nonce": "9f0e26a40b7c4f8cac5f89b97df6a403",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343384832000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03134": {
       "history": [
         {
@@ -9524,6 +9762,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03272": {
+      "history": [
+        {
+          "nonce": "bf216d55a24c4c2caacd679839eb5e7d",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03281": {
       "history": [
         {
@@ -9560,6 +9812,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 35: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798768761411448500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03295": {
+      "history": [
+        {
+          "nonce": "2ec4e05b2cf74d47bcf8b0f6d8032636",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -10253,6 +10519,34 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03529": {
+      "history": [
+        {
+          "nonce": "a0da0919f2cc4200a63f40dbff06c68c",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03534": {
+      "history": [
+        {
+          "nonce": "727e9275398d43ed905ee2f1e00cbca6",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03538": {
       "history": [
         {
@@ -10261,6 +10555,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 27: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798765231266060700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03540": {
+      "history": [
+        {
+          "nonce": "033ef50659bf40689f29cfc7d19b78fd",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -10401,6 +10709,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 20: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798761821798822500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03599": {
+      "history": [
+        {
+          "nonce": "aab6f9b0a41c45cf92a403148e6c141d",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -11583,6 +11905,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e04081": {
+      "history": [
+        {
+          "nonce": "495aa756fb5040c3a12e26b2c99e65c6",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e04086": {
       "history": [
         {
@@ -11689,6 +12025,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 22: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798762908831150100
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e04133": {
+      "history": [
+        {
+          "nonce": "bdeef75a540a445ab3a5e6305e216de7",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -11871,6 +12221,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 26: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798764875244627300
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e04195": {
+      "history": [
+        {
+          "nonce": "16a0757ce43643e39b6ea43fd242b7fe",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -12493,6 +12857,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e04507": {
+      "history": [
+        {
+          "nonce": "a608442c83764a2e8c3695193e2f8ad6",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e04512": {
       "history": [
         {
@@ -12969,6 +13347,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e04739": {
+      "history": [
+        {
+          "nonce": "aa0277cbbe2746fbbed712990a272af9",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e04745": {
       "history": [
         {
@@ -13131,6 +13523,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 1 production originale des interieurs ordinaires; QA native et artistique differes, aucune publication avant validation.",
           "utc_ns": 1798753179150582500
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e04804": {
+      "history": [
+        {
+          "nonce": "599597c410ac4786ba43e3d2f141142b",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -13369,6 +13775,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 31: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798766835058127900
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e04918": {
+      "history": [
+        {
+          "nonce": "868afad7421c4e01bb4d19ea454e8d0f",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "architecture-interieurs",
@@ -13899,7 +14319,7 @@
           "nonce": "908e3a2d71114b7b98bf921b3197f429",
           "op": "reserve",
           "owner": "architecture-interieurs",
-          "reason": "Atelier composition florale et foyer, Cite0, deux niveaux, modele distinct. Fabrication renforcée",
+          "reason": "Atelier composition florale et foyer, Cite0, deux niveaux, modele distinct. Fabrication renforc\u00e9e",
           "utc_ns": 1798724477334618800
         },
         {
@@ -13915,7 +14335,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "57477dbba866cbd70c8092d40f455d174f5b517c",
-          "reason": "V6 prevention ciblée support couette et etole, 26/27 lots exacts et plan identique, CPU A/B independant favorable, QA native requise",
+          "reason": "V6 prevention cibl\u00e9e support couette et etole, 26/27 lots exacts et plan identique, CPU A/B independant favorable, QA native requise",
           "utc_ns": 1798742955109386700
         },
         {
@@ -14007,7 +14427,7 @@
           "nonce": "ba8d97fe25e54392960107dfec292463",
           "op": "reserve",
           "owner": "architecture-interieurs",
-          "reason": "Atelier de cachets décoratifs fictifs, cire et matrices artisanales, foyer Cite8, deux niveaux; finition renforcée",
+          "reason": "Atelier de cachets d\u00e9coratifs fictifs, cire et matrices artisanales, foyer Cite8, deux niveaux; finition renforc\u00e9e",
           "utc_ns": 1798727630398562500
         },
         {
@@ -14023,7 +14443,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "b51d8cecbb2de24d706b67a29bb7ec5ab230df9b",
-          "reason": "V5 prevention ciblée support couette/oreiller, plan exact, 27/28 lots identiques, 8 PNG CPU indépendants favorables, QA native requise",
+          "reason": "V5 prevention cibl\u00e9e support couette/oreiller, plan exact, 27/28 lots identiques, 8 PNG CPU ind\u00e9pendants favorables, QA native requise",
           "utc_ns": 1798742849120925800
         },
         {
@@ -14223,6 +14643,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e05187": {
+      "history": [
+        {
+          "nonce": "93e6baf64854443db499b646c6a890a1",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e05192": {
       "history": [
         {
@@ -14245,6 +14679,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 28: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798765764313507200
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e05204": {
+      "history": [
+        {
+          "nonce": "3423647783ee4a13a49606ed8282f53b",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -14301,7 +14749,7 @@
           "op": "candidate",
           "owner": "architecture-interieurs",
           "pin": "0946449da3981c554b948a7ca5e5ec56dc9a1150",
-          "reason": "V9 prevention ciblée support lit/banc, assemblages repas/chevet et portions, 29/33 lots exacts et plan identique, CPU independant favorable, QA native requise",
+          "reason": "V9 prevention cibl\u00e9e support lit/banc, assemblages repas/chevet et portions, 29/33 lots exacts et plan identique, CPU independant favorable, QA native requise",
           "utc_ns": 1798743655458872500
         },
         {
@@ -14316,6 +14764,20 @@
       "owner": "architecture-interieurs",
       "pin": "cf05a5ad3453a7baad2e090da2258d1649618a80",
       "status": "merged"
+    },
+    "e05221": {
+      "history": [
+        {
+          "nonce": "0f9718983025421dad3c0d2c7d044294",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
     },
     "e05222": {
       "history": [
@@ -14605,6 +15067,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 22: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798762908831150100
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e05302": {
+      "history": [
+        {
+          "nonce": "ef0a07e1a45843388cf60e4e7ca9b2db",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -14905,6 +15381,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e05391": {
+      "history": [
+        {
+          "nonce": "d332881098574244aa27362f1bc5edfb",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e05392": {
       "history": [
         {
@@ -14997,6 +15487,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 27: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798765231267062400
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e05433": {
+      "history": [
+        {
+          "nonce": "4df5c2f80b1e4d858c656c52f0ebeae0",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -15857,6 +16361,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e05666": {
+      "history": [
+        {
+          "nonce": "ad3a9da6ed9e4fd7abe51282bb856534",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e05671": {
       "history": [
         {
@@ -16131,6 +16649,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 7: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755805035006500
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e05763": {
+      "history": [
+        {
+          "nonce": "32b0a2c009dc4f8799c6187644e44884",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -16453,6 +16985,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 37: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798769710837720800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e05840": {
+      "history": [
+        {
+          "nonce": "ee98ce56538b4b3bab50e03cca625add",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -18377,6 +18923,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e06487": {
+      "history": [
+        {
+          "nonce": "da0d3f9aa45c4b7ebac246db0948536a",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e06488": {
       "history": [
         {
@@ -18469,6 +19029,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 10: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798756591404932500
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e06524": {
+      "history": [
+        {
+          "nonce": "d17cb6c49cce4ae9b377ee62e7f42479",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -19959,6 +20533,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e06978": {
+      "history": [
+        {
+          "nonce": "b751cfa2caa5457d905dccb656c6b91a",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e06979": {
       "history": [
         {
@@ -20799,6 +21387,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e07262": {
+      "history": [
+        {
+          "nonce": "8e514368b35d45efaee509a17f25a693",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e07263": {
       "history": [
         {
@@ -20835,6 +21437,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 4: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798754759614986900
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e07269": {
+      "history": [
+        {
+          "nonce": "406f7ae0cca94bbc9b52e833204829ab",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -21507,6 +22123,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 37: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798769710837720800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e07508": {
+      "history": [
+        {
+          "nonce": "dd609f8d48ba4115804e96522ebba77d",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -22535,6 +23165,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e07872": {
+      "history": [
+        {
+          "nonce": "78ec8b9f0eff449c8e3448c35ba16794",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e07877": {
       "history": [
         {
@@ -22725,6 +23369,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 28: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798765764313507200
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e07931": {
+      "history": [
+        {
+          "nonce": "093505e5b0bb41cab9b856390a087e5d",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -22941,6 +23599,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e07992": {
+      "history": [
+        {
+          "nonce": "961e5e3af1884aa1bfdb4b398fea8d18",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e08001": {
       "history": [
         {
@@ -23103,6 +23775,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 11: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798757143610189600
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e08072": {
+      "history": [
+        {
+          "nonce": "1aa9401bfaf244ffa4483028b7871508",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -24075,6 +24761,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e08379": {
+      "history": [
+        {
+          "nonce": "a900f2bc4b184b63b27245b9465f5d7f",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e08385": {
       "history": [
         {
@@ -24153,6 +24853,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 21: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798762489215623500
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e08402": {
+      "history": [
+        {
+          "nonce": "82c601cb96c149fb814eb9bb67d954f3",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -24243,6 +24957,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e08418": {
+      "history": [
+        {
+          "nonce": "e7b113f9768642b7805864938a8d44b8",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e08419": {
       "history": [
         {
@@ -24299,6 +25027,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e08436": {
+      "history": [
+        {
+          "nonce": "2ab0c203dc1f431f83aad33948f41f21",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e08437": {
       "history": [
         {
@@ -24349,6 +25091,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 34: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798768491007215900
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e08451": {
+      "history": [
+        {
+          "nonce": "d3e7e50414304ddd958198acf550e003",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -24579,6 +25335,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e08556": {
+      "history": [
+        {
+          "nonce": "e56bc1ff6cce486ba58f09f3388b56e9",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e08559": {
       "history": [
         {
@@ -24685,6 +25455,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 32: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798767405278746800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e08597": {
+      "history": [
+        {
+          "nonce": "2731bcfb192e476d9c1cd86e3d35f285",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -26049,6 +26833,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e09092": {
+      "history": [
+        {
+          "nonce": "a01c7b66f1ce47d6af27ac42bdf735ce",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e09095": {
       "history": [
         {
@@ -26519,6 +27317,20 @@
           "owner": "atelier-artisan",
           "reason": "Vague 14: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798758485465404200
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e09246": {
+      "history": [
+        {
+          "nonce": "b26d359abd9c42048ef0cf38bbd7bfd2",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-artisan",
@@ -28107,6 +28919,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e09669": {
+      "history": [
+        {
+          "nonce": "40b0354924484606b73fe2084c255fcc",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e09674": {
       "history": [
         {
@@ -28989,6 +29815,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e09929": {
+      "history": [
+        {
+          "nonce": "38a26db1a38e45bfa001d5a49226adc1",
+          "op": "reserve",
+          "owner": "atelier-artisan",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
     "e09937": {
       "history": [
         {
@@ -29305,6 +30145,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 35: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798768761411448500
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e10026": {
+      "history": [
+        {
+          "nonce": "0e660518fbac4e3e9a5239d2fc2705d2",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -29921,6 +30775,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e10190": {
+      "history": [
+        {
+          "nonce": "7c8bdd1c405944c082f9118294fb8d70",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e10197": {
       "history": [
         {
@@ -30293,6 +31161,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 3: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798754438928789200
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e10344": {
+      "history": [
+        {
+          "nonce": "67829cab526d4533a88b6125595cb206",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -31167,6 +32049,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e10617": {
+      "history": [
+        {
+          "nonce": "ff8d1cfbdfb344a39fba7af1cf0e9c95",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e10619": {
       "history": [
         {
@@ -31357,6 +32253,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 10: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798756591404932500
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e10668": {
+      "history": [
+        {
+          "nonce": "d041e906d63a4c05a07358fc5590db25",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -32133,6 +33043,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e10913": {
+      "history": [
+        {
+          "nonce": "6904ccee924e4bf6a47b4cd1e928409b",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e10915": {
       "history": [
         {
@@ -32323,6 +33247,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 5: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755175205492600
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e10976": {
+      "history": [
+        {
+          "nonce": "f275f68d59b648fcbf6d962938099ecd",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -33379,6 +34317,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e11242": {
+      "history": [
+        {
+          "nonce": "e02f588a01d140fb88b23f3fe9dfd46a",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e11250": {
       "history": [
         {
@@ -33499,6 +34451,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 26: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798764875244627300
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e11290": {
+      "history": [
+        {
+          "nonce": "126de0c98fdc48f9890c966f30eab624",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -34583,6 +35549,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e11624": {
+      "history": [
+        {
+          "nonce": "3dfa1fa6f0c74942a2f3632fccdde432",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e11635": {
       "history": [
         {
@@ -35129,6 +36109,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e11786": {
+      "history": [
+        {
+          "nonce": "b5d4ce4f389443a2b226efaf4360c50e",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e11787": {
       "history": [
         {
@@ -35409,6 +36403,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e11886": {
+      "history": [
+        {
+          "nonce": "d8f984017d6e439e9909c6a4ac87143b",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e11903": {
       "history": [
         {
@@ -35557,6 +36565,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 9: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798756393474454900
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e11959": {
+      "history": [
+        {
+          "nonce": "4814555c8dbc47bfb222954746bb9bb7",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -36039,6 +37061,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e12092": {
+      "history": [
+        {
+          "nonce": "f7624dff5f91467cbcaaf40f44b975ba",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e12103": {
       "history": [
         {
@@ -36383,6 +37419,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 29: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798766026230896200
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e12212": {
+      "history": [
+        {
+          "nonce": "efcb30895c164e5ba95ecd4742b717f9",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -37117,6 +38167,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e12443": {
+      "history": [
+        {
+          "nonce": "ec01a204767348659aef51c7be8edd1e",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e12450": {
       "history": [
         {
@@ -37775,6 +38839,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e12664": {
+      "history": [
+        {
+          "nonce": "2d1d05fba4bb40d19e02bc1fd396c631",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e12671": {
       "history": [
         {
@@ -38349,6 +39427,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e12844": {
+      "history": [
+        {
+          "nonce": "6eaef0e3fc8e4ebd93df9729bd7bc485",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e12850": {
       "history": [
         {
@@ -38721,6 +39813,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 8: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798756056532172200
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e12974": {
+      "history": [
+        {
+          "nonce": "ac62a39e94204cb69e02f896b00bf6cb",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -39371,6 +40477,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e13154": {
+      "history": [
+        {
+          "nonce": "442a0fa9913a4ffa9bc299c7a95c882c",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e13164": {
       "history": [
         {
@@ -39679,6 +40799,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e13274": {
+      "history": [
+        {
+          "nonce": "0394d831276c4e819e41a481d0be8064",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e13287": {
       "history": [
         {
@@ -39799,6 +40933,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 37: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798769710837720800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e13334": {
+      "history": [
+        {
+          "nonce": "43cfb45862a742ca9b9ad67a3236e561",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -40449,6 +41597,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e13583": {
+      "history": [
+        {
+          "nonce": "acdab2271cda47478cb0557453c15d88",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e13590": {
       "history": [
         {
@@ -40569,6 +41731,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 23: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798763319947611600
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e13648": {
+      "history": [
+        {
+          "nonce": "b84dd3f1b2334e65a3687357006758c8",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -40835,6 +42011,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 3: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798754438928789200
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e13756": {
+      "history": [
+        {
+          "nonce": "79bfc2aba2784a75ac220dbec0379bb8",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -41737,6 +42927,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e14035": {
+      "history": [
+        {
+          "nonce": "5224bc93381641678c0a3e8899a5face",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e14044": {
       "history": [
         {
@@ -42011,6 +43215,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 32: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798767405278746800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e14102": {
+      "history": [
+        {
+          "nonce": "077dfe9bbf1c46b494eeab7f2299457a",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -42635,6 +43853,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 5: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755175205492600
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e14331": {
+      "history": [
+        {
+          "nonce": "babcd4b1db7747488ff8a535467308b0",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -44601,6 +45833,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e14927": {
+      "history": [
+        {
+          "nonce": "26c8e7dc4f474462a80d43373e7807e2",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
     "e14929": {
       "history": [
         {
@@ -44763,6 +46009,20 @@
           "owner": "atelier-potions",
           "reason": "Vague 7: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755805035006500
+        }
+      ],
+      "owner": "atelier-potions",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e14991": {
+      "history": [
+        {
+          "nonce": "48fcc8a867934483a322522a4349f9fa",
+          "op": "reserve",
+          "owner": "atelier-potions",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "atelier-potions",
@@ -45105,6 +46365,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e15074": {
+      "history": [
+        {
+          "nonce": "84ba4d7b9ab043d6bc248b6af60d94a7",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e15075": {
       "history": [
         {
@@ -45253,6 +46527,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 17: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798760240978384900
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e15104": {
+      "history": [
+        {
+          "nonce": "301d1f2597be4ec7afaf7bfe8d6d9d79",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -45973,6 +47261,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e15244": {
+      "history": [
+        {
+          "nonce": "96ce4f096ebb413b9eb319b49444172f",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e15248": {
       "history": [
         {
@@ -46009,6 +47311,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 26: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798764875245615300
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e15256": {
+      "history": [
+        {
+          "nonce": "be3d2c90ffd04a4dbf9bc7586e301803",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -47345,6 +48661,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e15548": {
+      "history": [
+        {
+          "nonce": "84454b2255514b709466616d9c6c0594",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e15549": {
       "history": [
         {
@@ -47821,6 +49151,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e15690": {
+      "history": [
+        {
+          "nonce": "04093e74d25d4fb19b0bf7455fc3c2a2",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e15696": {
       "history": [
         {
@@ -48081,6 +49425,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 9: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798756393474454900
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e15753": {
+      "history": [
+        {
+          "nonce": "43a3a95762c84b86ab9a23280cbdea53",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -48613,6 +49971,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 29: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798766026230896200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e15859": {
+      "history": [
+        {
+          "nonce": "7973dcf8400441df9a3a510155c19c76",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -49431,6 +50803,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e16078": {
+      "history": [
+        {
+          "nonce": "8fd9f3e5e50a43869251b59b91cd02c5",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e16080": {
       "history": [
         {
@@ -49865,6 +51251,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e16198": {
+      "history": [
+        {
+          "nonce": "761e4dfa56a04a9ea38d781d76d5db9b",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e16200": {
       "history": [
         {
@@ -50075,6 +51475,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e16241": {
+      "history": [
+        {
+          "nonce": "a563559dee004dcd9770875832157930",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e16242": {
       "history": [
         {
@@ -50223,6 +51637,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 34: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798768491008238900
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e16284": {
+      "history": [
+        {
+          "nonce": "b3310007cc054b869ef9eccf19f18886",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -50867,6 +52295,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 13: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798758023275253600
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e16460": {
+      "history": [
+        {
+          "nonce": "96cfe747ebcb433ea799024de5831387",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -52147,6 +53589,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e16816": {
+      "history": [
+        {
+          "nonce": "186020b054a140bc9db3ec5e723a079b",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e16817": {
       "history": [
         {
@@ -52771,6 +54227,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 29: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798766026230896200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e17015": {
+      "history": [
+        {
+          "nonce": "ab12bd3281584ff488451ef159dbf7e8",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -53631,6 +55101,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e17208": {
+      "history": [
+        {
+          "nonce": "bcbead0a6a55458e96189d44e10eddad",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e17209": {
       "history": [
         {
@@ -53947,6 +55431,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 28: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798765764314508100
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e17282": {
+      "history": [
+        {
+          "nonce": "24cba061e1df4a3db77d30cbcb16b4fe",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -54731,6 +56229,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 2: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798753862381106100
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e17483": {
+      "history": [
+        {
+          "nonce": "cb5dd1cc3ee643478e58b70060c33a70",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -55689,6 +57201,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e17727": {
+      "history": [
+        {
+          "nonce": "f32577b5995d459d9c25ef132c5c501c",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e17729": {
       "history": [
         {
@@ -55809,6 +57335,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 23: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798763319947611600
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e17768": {
+      "history": [
+        {
+          "nonce": "0b968d97ffb049c5a0f95891f04f7941",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -56865,6 +58405,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e18036": {
+      "history": [
+        {
+          "nonce": "8cc948b520bf494193982a031b96cc76",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e18042": {
       "history": [
         {
@@ -57153,6 +58707,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 35: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798768761411448500
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e18137": {
+      "history": [
+        {
+          "nonce": "a661a731acee49d9ab182ab8506d72c2",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343385832800
         }
       ],
       "owner": "maison-residentielle",
@@ -58279,6 +59847,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e18433": {
+      "history": [
+        {
+          "nonce": "7d8ffe410e2b45d49191f464af4317a4",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e18435": {
       "history": [
         {
@@ -58315,6 +59897,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 8: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798756056532172200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e18441": {
+      "history": [
+        {
+          "nonce": "6bab252343d0476dab529f28b485e09b",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
         }
       ],
       "owner": "maison-residentielle",
@@ -58469,6 +60065,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 12: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798757630771129200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e18469": {
+      "history": [
+        {
+          "nonce": "50ed7646b85d426a9bf73a0eb378fb87",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
         }
       ],
       "owner": "maison-residentielle",
@@ -58665,6 +60275,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 3: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798754438928789200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e18504": {
+      "history": [
+        {
+          "nonce": "920989b18c494719970753972a26d9d7",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
         }
       ],
       "owner": "maison-residentielle",
@@ -59749,6 +61373,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e18794": {
+      "history": [
+        {
+          "nonce": "948e740bec344a1a92ebf00ab2523088",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e18795": {
       "history": [
         {
@@ -59931,6 +61569,34 @@
       "pin": null,
       "status": "reserved"
     },
+    "e18841": {
+      "history": [
+        {
+          "nonce": "1d381f69826343eb9e446b6a01bb9ae9",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e18842": {
+      "history": [
+        {
+          "nonce": "591e499c5255402fa4f294fa3fcbad49",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e18854": {
       "history": [
         {
@@ -60023,6 +61689,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 6: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755374012772300
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e18868": {
+      "history": [
+        {
+          "nonce": "607dadc52cb54870aa3dcfe917fcab95",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Vague 38: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
+          "utc_ns": 1798770343386832200
         }
       ],
       "owner": "maison-residentielle",
@@ -60432,7 +62112,7 @@
           "op": "merge",
           "owner": "atelier-potions",
           "pin": "eefbaf85aefdfae1bf51f6a3eddbd3b9882e9318",
-          "reason": "Publication L4 V5 main/dot vérifiée, quatre fichiers exacts et fiche préservée; QA native 475/475, 48 vues, 99.28 m, revue favorable",
+          "reason": "Publication L4 V5 main/dot v\u00e9rifi\u00e9e, quatre fichiers exacts et fiche pr\u00e9serv\u00e9e; QA native 475/475, 48 vues, 99.28 m, revue favorable",
           "utc_ns": 1798744138302861000
         }
       ],
