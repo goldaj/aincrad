@@ -1,5 +1,23 @@
 # Vérifications de la promenade
 
+## Grande salle de la tour du 001 · 1er janvier 2027
+
+**But.** Avant cette reprise, cinq cadres désignaient le verre, le sol, l’allée sombre et l’estrade. Les quatre plans supplémentaires de l’épisode 2 demandaient deux vrais seuils, une vue plongeante sur la pierre colorée et une marche latérale que le sol plein de l’estrade ne permettait pas. Les [neuf repères de caméra](passages.md#retrouver-la-salle-dans-le-dernier-niveau-du-001) se rejoignent dans le même décor. Les références et les prises de vue de travail restent hors du dépôt public.
+
+**Essai et mesure.** Blender 4.5.17, un fil. L’export isolé de `tour20` produit le même GLB octet pour octet et les mêmes données de niveau que la reconstruction complète. Il écarte dix-huit autres secteurs et la bibliothèque lors d’un ajustement de sculpture. La [commande de contrôle](passages.md#portes-entrelacs-et-chapelle-basse--1er-janvier-2027) relit les 24 banques des passages et de la montée. Les vingt de l’ascension réunissent 124 maillages et 783 020 triangles. Sur cette série, les triangles superposés à géométrie identique passent de 2 480 à zéro, aucun triangle d’aire nulle. Dans le plan exporté, seules les lumières du niveau 20 ont changé. Les balustres et le dessin des chiffres romains des autres paliers changent dans les maillages du 001.
+
+| Épreuve | Résultat dans la copie du chantier |
+|---|---|
+| Débattement à 33 positions par panneau | 3,075 m libres au seuil bas et 1,980 m au seuil haut. Joints fermés respectifs de 28 et 44 mm. Les battants ne se touchent pas. |
+| Appui de la pierre et des contacts | Vingt pieds relus dans les deux maillages. Le fût étroit à l’ouest est aussi sondé à son emplacement réel. La bande de parement gravé appartient aux sculptures. |
+| Axes, pieds et carte | 51 stations d’atelier, 45 plans distincts et 21 repères V2 sur l’ensemble du plateau. Les neuf vues de ce niveau passent dans le jeu sur PC sans écart de pied. L’erreur de centrage de la visée reste inférieure à 0,001 pixel. |
+| Branches et pieds des colonnes | Les 34 218 sondages hors axe des niveaux 2 à 20, dont 912 au niveau 20, trouvent un appui accessible. |
+| Marche physique en Équilibré sous Godot 4.8 | 18 points sur l’axe, 30 par aile, 24 dans la chapelle basse et 8 dans le bas-côté. 110 appuis aller et retour. Plus grand écart à la cible de 10,31 cm dans la double volée, avec le personnage au sol. |
+
+**Contre-vérification.** En début d’essai, seize sommets d’une paroi à la chaux prenaient la rotation des vantaux. Le code de pivot se confondait avec une hauteur de mur. Le test et le matériau relisent à présent aussi la nature de la surface. Une autre passe a inversé le biais des marches, affiné le fût et reculé le retour du parement qui masquait le premier panneau. Les deux jambages libèrent la vue sur le voile froid dès le plan de 22 min 00 s. La prise de vue à la suite d’un déplacement, les vues latérales et les revers restent indispensables en complément de l’épreuve géométrique.
+
+**Relecture de direction du chantier.** Sous Windows, bureau isolé, son muet, profil Équilibré, 1 280 × 720, sans lanterne dans la nef. Les neuf comparaisons conservent la planche à gauche et le jeu à droite. Les volutes d’améthyste s’enchaînent, les portes s’ouvrent avant le passage et les deux compositions de l’estrade sont accessibles à hauteur d’œil. La retombée du verre, les croisements de rubans, le jour des deux foyers et la largeur du retour de gauche restent interprétés. Il n’y a ni figurants ni combat. L’inclinaison de certains plans et le décentrement de l’optique se reproduisent exactement dans le viseur d’atelier. En jeu libre, le joueur retrouve l’emplacement et la direction. La comparaison artistique du propriétaire et l’essai sur casque restent distincts de cette relecture.
+
 ## Intégration du Palais, de la forêt et du cristal · 1er janvier 2027
 
 Sur la cible `5e2e52b1b`, le lot du Palais `753ed0456`, les sylves du 004 `8b42008d3` et le cristal du 005 `0c65f40b2` ont été repris successivement. La réunion `54d048e45` a été importée sans diagnostic dans Godot 4.8. Sur Windows, les dix exécutions ont totalisé **524 contrôles sans écart**. Le total inclut les contrôles communs aux séries avec et sans rendu.

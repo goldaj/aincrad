@@ -3,7 +3,7 @@ extends Node
 ## Toutes les commandes passent par le joueur et les passages du jeu.
 ## Seul l'objectif est indépendant du champ de vision choisi par le joueur.
 
-const Objectif = preload("res://objectif.gd")
+var objectif: GDScript
 const Options = preload("res://preferences.gd")
 
 var promenade: Array = []
@@ -30,7 +30,10 @@ func _ready() -> void:
 	for arg in args:
 		if arg.begins_with("--regard="):
 			premier = arg.get_slice("=",1)
-	promenade = JSON.parse_string(FileAccess.get_file_as_string("res://monde/regards.json"))
+	if not objectif:
+		objectif = load("res://objectif.gd")
+	if promenade.is_empty():
+		promenade = JSON.parse_string(FileAccess.get_file_as_string("res://monde/regards.json"))
 	for i in promenade.size():
 		if promenade[i].groupe == debuts.size(): debuts.append(i)
 		if promenade[i].id == premier: depart = i
@@ -168,7 +171,7 @@ func visiter(i: int) -> void:
 	add_child(cadre)
 	cadre.global_position = point
 	cadre.look_at(but)
-	Objectif.cadrer(cadre,v.champ,v.get("decentrement",0.),v.get("roulis",0.))
+	objectif.cadrer(cadre,v.champ,v.get("decentrement",0.),v.get("roulis",0.))
 	cadre.make_current()
 	jeu.interface.hud.guide = null
 	jeu.interface.hud.lieu("%02d / %02d   ·   %s"%[i+1,promenade.size(),v.titre])
