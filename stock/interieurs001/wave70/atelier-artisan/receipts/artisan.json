@@ -1,0 +1,1921 @@
+{
+  "art_qa": false,
+  "candidate_registered": false,
+  "complete_archives": [
+    "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+    "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+    "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b"
+  ],
+  "keys": [
+    "e05164",
+    "e05228",
+    "e05325",
+    "e05475",
+    "e05492",
+    "e05518",
+    "e05680",
+    "e05801",
+    "e05986",
+    "e06081",
+    "e06171",
+    "e06212",
+    "e06721",
+    "e07195",
+    "e07257",
+    "e07283",
+    "e07590",
+    "e07596",
+    "e07618",
+    "e08074",
+    "e08130",
+    "e08235",
+    "e08333",
+    "e08483",
+    "e08593",
+    "e08790",
+    "e09164",
+    "e09600",
+    "e09902",
+    "e09928"
+  ],
+  "manifest_sha256": "6212d3b43a88e0307576bca827d5a36d842dfb69f7bde0d2cc16a8f805640a6a",
+  "members": [
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e06171.md",
+      "bytes": 2058,
+      "member": "docs/atelier/001/e06171.md",
+      "sha256": "09c62b0687dab5812cc1f4e68090db085f654e3cbc46ef0fd2ce1485e109a5f4"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e06212.md",
+      "bytes": 2059,
+      "member": "docs/atelier/001/e06212.md",
+      "sha256": "2009fd0a87a968ff0ae195a9e2c77934d1ed9b074b4a07dc9e145a367315cb39"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e06721.md",
+      "bytes": 2081,
+      "member": "docs/atelier/001/e06721.md",
+      "sha256": "f24bf387de0b7e4d460bdaee33d038490fa4c95b0322abc30a93b50951f20a8a"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e07195.md",
+      "bytes": 2064,
+      "member": "docs/atelier/001/e07195.md",
+      "sha256": "56d01e367f849398a6b4a009faf4c8f9054c2eccebd7b27e75d94a490c8a73d8"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e07257.md",
+      "bytes": 2063,
+      "member": "docs/atelier/001/e07257.md",
+      "sha256": "3ef43c72ed7f9c24b3c0307c5b183576918fede780ee5d0776831086ec254a0d"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e07283.md",
+      "bytes": 2080,
+      "member": "docs/atelier/001/e07283.md",
+      "sha256": "b209d40eed891ac669ffe9d4e838fed0b8d090bbcd21623825740bc3971ffb1d"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e07590.md",
+      "bytes": 2063,
+      "member": "docs/atelier/001/e07590.md",
+      "sha256": "9e2a152d246b8a80e4699962a727f945214d2741deb0695296b70c4f9d072301"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e07596.md",
+      "bytes": 2057,
+      "member": "docs/atelier/001/e07596.md",
+      "sha256": "0419921092b7666d46bc5b38bd0d63c62b92abf448ff0d30b08a5d8039f82b5a"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e07618.md",
+      "bytes": 2062,
+      "member": "docs/atelier/001/e07618.md",
+      "sha256": "2cbd83892a215834c03bf043d5837a057dc5d3cba0ce247646ce00bdc0c89bf5"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "docs/atelier/001/e08074.md",
+      "bytes": 2067,
+      "member": "docs/atelier/001/e08074.md",
+      "sha256": "40ce423212cd52c93d7aed976ba795f586c8f66311063716065730e9591b52d0"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e06171.glb",
+      "bytes": 7912840,
+      "member": "jeu/art/interieurs_001/e06171.glb",
+      "sha256": "34aa828d32e9e8db8c1b6233af757bae7e5c9eebe6df5024deba32835d6d023c"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e06212.glb",
+      "bytes": 9779108,
+      "member": "jeu/art/interieurs_001/e06212.glb",
+      "sha256": "7f6f0c9572fd9a2ae042a854de56afa4dd85431de218b8d522d9d687ea7eb349"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e06721.glb",
+      "bytes": 6924436,
+      "member": "jeu/art/interieurs_001/e06721.glb",
+      "sha256": "fa85cddd4b9697fe5211b0be6a62c9f23303027050cacc7475a615b9e593a3ad"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e07195.glb",
+      "bytes": 6764648,
+      "member": "jeu/art/interieurs_001/e07195.glb",
+      "sha256": "a151e68b468e1d883471d380ffee1be86003a897d8e8766a507cfb1331c4a8fe"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e07257.glb",
+      "bytes": 7219592,
+      "member": "jeu/art/interieurs_001/e07257.glb",
+      "sha256": "ea7519f2514569721d8e7275e647a2179cc8eed03d6b1508416526e85e532361"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e07283.glb",
+      "bytes": 7771908,
+      "member": "jeu/art/interieurs_001/e07283.glb",
+      "sha256": "e8db0d5613ca654ad271c0b1c9f98ec171a3a48d676010f08a7d6db5980a8008"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e07590.glb",
+      "bytes": 7648756,
+      "member": "jeu/art/interieurs_001/e07590.glb",
+      "sha256": "996bc7b03bd4f65e750640542feafcce6b5235525f50a2964ab42a6368b2c1b1"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e07596.glb",
+      "bytes": 7011004,
+      "member": "jeu/art/interieurs_001/e07596.glb",
+      "sha256": "f0183174fd6c8f2ff33a609e4297be81c76cc813cfb03f4abde49df68e7fb7df"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e07618.glb",
+      "bytes": 8730944,
+      "member": "jeu/art/interieurs_001/e07618.glb",
+      "sha256": "6be4f82a4d23a9f8470c3985d8e57df90dd4824d6f38072e675a88899bcef960"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/art/interieurs_001/e08074.glb",
+      "bytes": 8836260,
+      "member": "jeu/art/interieurs_001/e08074.glb",
+      "sha256": "a49d42a1a0ed4c92e78f8ced4d7aeb439108a94bbb8b917f0886862d4930c118"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e06171.json",
+      "bytes": 18882,
+      "member": "jeu/monde/interieurs_001_additions/e06171.json",
+      "sha256": "a20a72fccf902a0724a3ab3e3d5ad7425ec9ff4d76f58385225d5d0dede6ecaa"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e06212.json",
+      "bytes": 18927,
+      "member": "jeu/monde/interieurs_001_additions/e06212.json",
+      "sha256": "9cd159b9c9d1eda03978be42f5fa76dc3fd6db3cddbcf149b5a1d3da583f9481"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e06721.json",
+      "bytes": 20020,
+      "member": "jeu/monde/interieurs_001_additions/e06721.json",
+      "sha256": "7c486ecb890ab6e386b34e081e9b08095f249ee3e47a9b3f60f336904a3b7439"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e07195.json",
+      "bytes": 19321,
+      "member": "jeu/monde/interieurs_001_additions/e07195.json",
+      "sha256": "07ea57201eb4c185fb18086aa441d1282a0622a285ff7884b27c1ace503e6439"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e07257.json",
+      "bytes": 19531,
+      "member": "jeu/monde/interieurs_001_additions/e07257.json",
+      "sha256": "1d24721e7e18900f976f44bbd713fe0f9ab3cbed951cd7ebfc9980aefd203c07"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e07283.json",
+      "bytes": 19430,
+      "member": "jeu/monde/interieurs_001_additions/e07283.json",
+      "sha256": "c40467db74b7e420dabd6cddab663a62d8bdcb312a46fd197128c3964662cba8"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e07590.json",
+      "bytes": 19506,
+      "member": "jeu/monde/interieurs_001_additions/e07590.json",
+      "sha256": "9b7676bdd84ef667ba69a8b69e9e304e321835c800b03dd0c19ae7a9f9b839fa"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e07596.json",
+      "bytes": 20599,
+      "member": "jeu/monde/interieurs_001_additions/e07596.json",
+      "sha256": "6706351ab73d314aad6ce2879f078d5282ee015d6cde6e0c623fd30ef6412220"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e07618.json",
+      "bytes": 20140,
+      "member": "jeu/monde/interieurs_001_additions/e07618.json",
+      "sha256": "5cc84ac98b98cda9fa651a746f4546bc95d7f24b2ea87cd23dcf89844be9a692"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "jeu/monde/interieurs_001_additions/e08074.json",
+      "bytes": 20121,
+      "member": "jeu/monde/interieurs_001_additions/e08074.json",
+      "sha256": "70873a1ca1e562a6d5b3ef810bbca321b8dd8308f53e7d831c58a8201945441c"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 40547,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v1.py",
+      "sha256": "626d76ff942883c7c3947b3caf851be80f5ad4e74feff6a1d4d31c5afa5bf120"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 12600,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v11.py",
+      "sha256": "d91f0709198b95cb6975973a8959236d0d5bf95254e578a297515116a9db3c13"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 12814,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v14.py",
+      "sha256": "de1fa78d245588a31e01f2aa5366e92c5732a841bb351b343aa09be79f98a4e6"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 11670,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v15.py",
+      "sha256": "864e7c3741d2573c5e3fadbef0426cc776544983ed6dcf48c2d193bc78fd3be4"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 13591,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v16.py",
+      "sha256": "08c028c70e5bb870234e421788e80260bc863393dd932f9ea3d91d07192b37ad"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 13307,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v17.py",
+      "sha256": "1c9a9ee063431fd32c6f166097a94ed72ab31bdb13e6c1b9436d096b0f1fef08"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 12605,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v18.py",
+      "sha256": "25838895ba33dcb6c01a47aecf87c62a6a9b2c9871edc6d97e9c705b2dab1ccf"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 17653,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v2.py",
+      "sha256": "c4262464390ec961fea0ea57785bffaeeadd5b8a7228ed6079e7bd14a8df5b6b"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 17021,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v23.py",
+      "sha256": "34954ed4c7c8682bb65982bece2ac2e89910fba54ab947765fa4c6c39cd9825c"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 14759,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v3.py",
+      "sha256": "eac3a8ba8185b3885ecdfc40ccd7dc45b610c08720f742843c1623cddf27f4ce"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 15931,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v4.py",
+      "sha256": "18a2573707a31845f33bf90d9c9501a67d86af3bb957bddd30d427007404dc6a"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 17443,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v5.py",
+      "sha256": "3a85092f0c13460f956ab45eb0995ef219d5b49d9d38ce06d8593d6a56f26e51"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 13514,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v6.py",
+      "sha256": "2850c5d51a3616181064fa1a1adf9449483c42e19c737a7566f237d471db9d86"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 15596,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v7.py",
+      "sha256": "c5858fccf93dff3b18c4491b135f1f3b919b752496dbfd04bf0391703f00d260"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 13978,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v70.py",
+      "sha256": "7bbcce5141008d71e9078779f61ee1560f4ab78d36dadac33f770ea14a60ca90"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 20558,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v8.py",
+      "sha256": "c52637bf9133aaa6a7aeb3ed32a90cccd44f9b6eed87a454da6525e2abe0ebb2"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 14556,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v9.py",
+      "sha256": "5e3a758a9f81635f36768a23ed8b69984fc83cbfb384129a07facd8e061b2959"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e06171.py",
+      "bytes": 1616,
+      "member": "outils/plateau/interieur_e06171.py",
+      "sha256": "5caea315c7e2bb5247878c8eb7a4c7ba464a67ae19c0393efbacb23743e35924"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e06212.py",
+      "bytes": 1613,
+      "member": "outils/plateau/interieur_e06212.py",
+      "sha256": "0a4621a2358743152a342cea9bebde27a46424bf7792c97489c952613472000b"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e06721.py",
+      "bytes": 1628,
+      "member": "outils/plateau/interieur_e06721.py",
+      "sha256": "e6cd82a68affb79f78610fbca6a8823a872746664d499b9c7f994d51140e995d"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e07195.py",
+      "bytes": 1618,
+      "member": "outils/plateau/interieur_e07195.py",
+      "sha256": "fe4e91d44f87f195f542e68bccc1baa05c0f1e319798191c6b634c9eb0d4db1f"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e07257.py",
+      "bytes": 1615,
+      "member": "outils/plateau/interieur_e07257.py",
+      "sha256": "90fed87c8e25744883f8b927fb614dedeb0d2e2821dd0b733612afdd24a5c342"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e07283.py",
+      "bytes": 1625,
+      "member": "outils/plateau/interieur_e07283.py",
+      "sha256": "089e23f3da0e2d9faf91c494ec0dd1276f1d3d695caed9fe3a3c6966f59ef926"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e07590.py",
+      "bytes": 1616,
+      "member": "outils/plateau/interieur_e07590.py",
+      "sha256": "4363b69e8a1956b8886efba180b7e46ce53e55e6457933b06bdd7d331ad7321f"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e07596.py",
+      "bytes": 1612,
+      "member": "outils/plateau/interieur_e07596.py",
+      "sha256": "0e773f6a9f4381390fb4f6b8c2a3ddd1e311a821f793fd2a2f91569e36dd9baf"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e07618.py",
+      "bytes": 1619,
+      "member": "outils/plateau/interieur_e07618.py",
+      "sha256": "03c8a068549c98d96c1532c4c1619b0ea37f1b75a9c5d992475294931ad61e58"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "outils/plateau/interieur_e08074.py",
+      "bytes": 1624,
+      "member": "outils/plateau/interieur_e08074.py",
+      "sha256": "728a47da0f3aa446437b854b21d0a4afea46243043ab60c729be203fa2f69b3f"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 16800,
+      "member": "outils/plateau/interieurs_001_batch_tronc.py",
+      "sha256": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 497,
+      "member": "proof/e06171-build.json",
+      "sha256": "038d69431d8929360ce63bfe8d590ec53a206590b0812ec6958b2a06e0a23c35"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4438,
+      "member": "proof/e06171.json",
+      "sha256": "89e1712ff9f18f4d709d361bce56db2308bb26ab56ddb9a0b7b3473bbd1c8bea"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 493,
+      "member": "proof/e06212-build.json",
+      "sha256": "7f525a56729ec52f71e254da4e9af21048c772ea1cee8a665f47606d1a9ffc81"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4470,
+      "member": "proof/e06212.json",
+      "sha256": "56084c3da07a02457b7524dc69e745f2c63c701c8c62fbcb8c6cc57a9d70fd63"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 513,
+      "member": "proof/e06721-build.json",
+      "sha256": "77485781f161152ad822a9078fdc4e811c7e54dbf5d83e1f99f386b5fa221910"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4512,
+      "member": "proof/e06721.json",
+      "sha256": "6e776a4d10dc98164eb57928b31ff291b5aa091d6cf11695254a9b162f178928"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 507,
+      "member": "proof/e07195-build.json",
+      "sha256": "fc6a3d385889d2c42eb88df36e882bc647b77b863b0d82b2dd9525af342338c9"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4461,
+      "member": "proof/e07195.json",
+      "sha256": "4ccc9aeabd0dce7acce09a1a7bb215a08a07010277a2778ccabe202ac4d960e7"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 497,
+      "member": "proof/e07257-build.json",
+      "sha256": "3d141d07ed448daa3c02ea172c14074f38475db63cd15faff3740fb99a39cda2"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4481,
+      "member": "proof/e07257.json",
+      "sha256": "1c5d3d5023b8cbf34da5729291be3997b2f4305f10577b4cc952123e04387923"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 510,
+      "member": "proof/e07283-build.json",
+      "sha256": "bd4a1081b92490b0c0865a54552727d2f0e8674203451bd38e36faf3eae56c96"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4473,
+      "member": "proof/e07283.json",
+      "sha256": "fd4bac94158d12e19edcb166b27f3263fb2e686a6a75c81ba518d18acb626336"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 494,
+      "member": "proof/e07590-build.json",
+      "sha256": "9a69f1dfad42fc7b1dde3ecb00613abead1e125ed0c1ac0752f93a4194d1a0fa"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4475,
+      "member": "proof/e07590.json",
+      "sha256": "890f9e6b4e7a7769e2cb03642376c11acfedc5591f97927882ea6522ced60fe8"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 490,
+      "member": "proof/e07596-build.json",
+      "sha256": "6ded9d203d19e6340ce304653bf9968690e30f97b0b96a530246f91ebb90d000"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4444,
+      "member": "proof/e07596.json",
+      "sha256": "1221811a594e55fdcec343940a49a339bc4788e0e744aef8800c8e8df0e0e7d4"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 497,
+      "member": "proof/e07618-build.json",
+      "sha256": "e301ad9c0031578728152e0ae824ba2d7cf109f6f3cc5ddef30f92ce491bc4db"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4496,
+      "member": "proof/e07618.json",
+      "sha256": "80b2e03b9e192af2aa484eec9c9b92f400f6b382e387351839bd6a13ca069c12"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 505,
+      "member": "proof/e08074-build.json",
+      "sha256": "baddeb9be259493ce41b496b68ec923ff95ba8e6e2ed120e6595fbd34193b3f3"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 4465,
+      "member": "proof/e08074.json",
+      "sha256": "cd9fca24d715a112ce3cc1c62d8b4064d3dbe999d17ba8c15c7249ca7ad90815"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E06171.blend",
+      "bytes": 1213190,
+      "member": "sources/plateau/E06171.blend",
+      "sha256": "b2eff74e734145f6ec8be9c0ddcd4f818bf7c57bd85e7833699ad1fb1cd5986c"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E06212.blend",
+      "bytes": 1402814,
+      "member": "sources/plateau/E06212.blend",
+      "sha256": "0a6789d335868b6acbd0c8e693960ed2919fd9a4eb380878f4c79d832518ca18"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E06721.blend",
+      "bytes": 990521,
+      "member": "sources/plateau/E06721.blend",
+      "sha256": "d0514d4e22872ccb9720d4c811f513770883d9223b8b3f32bff2af753272a805"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E07195.blend",
+      "bytes": 977231,
+      "member": "sources/plateau/E07195.blend",
+      "sha256": "3ebd420fbc584eb16553461d3ef6dba1ab83f9784bbedb23a270190d7c2a842c"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E07257.blend",
+      "bytes": 1041239,
+      "member": "sources/plateau/E07257.blend",
+      "sha256": "79013ea1389b5ab9294edfaa7e6fde3e54d8533eebcf6927fd00315c549a7512"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E07283.blend",
+      "bytes": 1211192,
+      "member": "sources/plateau/E07283.blend",
+      "sha256": "797f618b9da8596f362631a0651fc45c6df69c127a101ffe5a0eb34697f9a4fd"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E07590.blend",
+      "bytes": 1088617,
+      "member": "sources/plateau/E07590.blend",
+      "sha256": "f00b0d684e8a69e58daa9ab181ad1de87b5654e1e85302583d4a68d25f1565f9"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E07596.blend",
+      "bytes": 1014093,
+      "member": "sources/plateau/E07596.blend",
+      "sha256": "f611fd28c6c1cc4baa645538504394fb5128182b90464033d3e39af54bf36e39"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E07618.blend",
+      "bytes": 1200985,
+      "member": "sources/plateau/E07618.blend",
+      "sha256": "fa682d7cebc5cc9a74b6d049cc308031b40522845d59fd97cdb464eb324e852f"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": "sources/plateau/E08074.blend",
+      "bytes": 1207256,
+      "member": "sources/plateau/E08074.blend",
+      "sha256": "33ba57b24982160de45aafe502800cfb96dd608391f7f294fa5b74f4c14a4846"
+    },
+    {
+      "archive_sha256": "0fc88ac94197e00a1283b3e8a5ba3a1638b3669468d1f66be98dd8c16c890deb",
+      "artifact": null,
+      "bytes": 12956,
+      "member": "transfer-manifest.json",
+      "sha256": "1d888221d7bcf4b3da92e4a42332736e77d96a490749732fb671ef2c94017fc8"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05164.md",
+      "bytes": 2059,
+      "member": "docs/atelier/001/e05164.md",
+      "sha256": "6eaff0a805463548295f730475bbd5e6f98e886e187158ba580eaa24516f433e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05228.md",
+      "bytes": 2064,
+      "member": "docs/atelier/001/e05228.md",
+      "sha256": "83742b79b1bd8dfa5b5e042d6f056f72fe08d9d4011e100d47005c56ee453415"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05325.md",
+      "bytes": 2062,
+      "member": "docs/atelier/001/e05325.md",
+      "sha256": "5b0868556a013867c29ee8a64d42bab1fa885af9948a067e50af7673b8afc684"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05475.md",
+      "bytes": 2061,
+      "member": "docs/atelier/001/e05475.md",
+      "sha256": "ab70363b4aa79c501df4a5dfbc07e1891872189d9753050a4504ae27406ef69e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05492.md",
+      "bytes": 2056,
+      "member": "docs/atelier/001/e05492.md",
+      "sha256": "985f68f09414a30d6c1da3181b2a28cff4fb580973d58b407429a59ce8a53543"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05518.md",
+      "bytes": 2074,
+      "member": "docs/atelier/001/e05518.md",
+      "sha256": "2338c50fe1df659dfddd062006c6b938fd598cb1e20592a5c965290a83d72164"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05680.md",
+      "bytes": 2066,
+      "member": "docs/atelier/001/e05680.md",
+      "sha256": "1df9f7a8bf9cf730d804559fb7de998a032c72a64897e3f96f88f0d694e8b93e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05801.md",
+      "bytes": 2063,
+      "member": "docs/atelier/001/e05801.md",
+      "sha256": "2c7327541d7a86a83bfecc294eb0f9223249930f4dbc4c73afa1a22bd34383ca"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e05986.md",
+      "bytes": 2069,
+      "member": "docs/atelier/001/e05986.md",
+      "sha256": "53a62bbab3d084424bc6dc3980ef377abc7989d75f0d4fee24e76652a1ed16a6"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "docs/atelier/001/e06081.md",
+      "bytes": 2070,
+      "member": "docs/atelier/001/e06081.md",
+      "sha256": "235411b1ccd9698c5e707de6dafb3fcaf2300e1c2eb3bb1dcb3fd610223484a8"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05164.glb",
+      "bytes": 6796104,
+      "member": "jeu/art/interieurs_001/e05164.glb",
+      "sha256": "ca783bfe9b3d1f0150ab6fc96081f299c6d58fed387c156225805f3dd0a94065"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05228.glb",
+      "bytes": 7377648,
+      "member": "jeu/art/interieurs_001/e05228.glb",
+      "sha256": "02026d61437c467cac022783a5f9e62d2216e0e04f6da4a26e0d764154b3a9b7"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05325.glb",
+      "bytes": 7815708,
+      "member": "jeu/art/interieurs_001/e05325.glb",
+      "sha256": "f1c7293092d7b0f893ce93e28645c827cbb692a9a5ee15084602f1c3f0d6cdad"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05475.glb",
+      "bytes": 7248020,
+      "member": "jeu/art/interieurs_001/e05475.glb",
+      "sha256": "435ff792e198908ffc4689f1471fc851b1b1fd1f0b1e2fe3301e388507439d95"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05492.glb",
+      "bytes": 7899876,
+      "member": "jeu/art/interieurs_001/e05492.glb",
+      "sha256": "ec295ac2fe1a4d89a7005d46a80acac46aeb9ea5a7b186232bcda19f3207cc82"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05518.glb",
+      "bytes": 6811712,
+      "member": "jeu/art/interieurs_001/e05518.glb",
+      "sha256": "d726f33b94df0c84ad9e144680ddf818e03e7d31ba76c2809c85ecb147e443ab"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05680.glb",
+      "bytes": 9231904,
+      "member": "jeu/art/interieurs_001/e05680.glb",
+      "sha256": "1de4e54327fe2938b3147794a610175531b6b5b20d0c44f73fd8d145621d83c1"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05801.glb",
+      "bytes": 7658072,
+      "member": "jeu/art/interieurs_001/e05801.glb",
+      "sha256": "5529550c37ddf5a39db6fa1c0a340ab454691a578a10a32f81191b6425a5c713"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e05986.glb",
+      "bytes": 9562196,
+      "member": "jeu/art/interieurs_001/e05986.glb",
+      "sha256": "c98e09ea68524697a1b363cf0955047bd80ff10174327a4f0f35546981630291"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/art/interieurs_001/e06081.glb",
+      "bytes": 7445052,
+      "member": "jeu/art/interieurs_001/e06081.glb",
+      "sha256": "b7024c592cb330dcb3ca350d799d4d5cb272359ed40ad624c3e044e12a6b3828"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05164.json",
+      "bytes": 20921,
+      "member": "jeu/monde/interieurs_001_additions/e05164.json",
+      "sha256": "f6623980c4e8dab78b52ef36af343aef6a6d71f4d5767593d5f3cfd4d79227f3"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05228.json",
+      "bytes": 19671,
+      "member": "jeu/monde/interieurs_001_additions/e05228.json",
+      "sha256": "3d44af631c4cd226ce6bc61ae318ad4c564a124e23bed0175e7df517367a569e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05325.json",
+      "bytes": 19233,
+      "member": "jeu/monde/interieurs_001_additions/e05325.json",
+      "sha256": "1f1912e9dcf95667ee081b0d4aa2a6c02e3958fe617e5f8d1abfa459dba7529f"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05475.json",
+      "bytes": 20318,
+      "member": "jeu/monde/interieurs_001_additions/e05475.json",
+      "sha256": "22ab151af7d03dace31a89ae076d44a4aae6c679b98b5393c247b82d3eabbdc5"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05492.json",
+      "bytes": 20481,
+      "member": "jeu/monde/interieurs_001_additions/e05492.json",
+      "sha256": "d559aa1b9d9b71ebe8068dc142e893fac336df35a523fe89e6fbffc6ffb773bc"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05518.json",
+      "bytes": 19946,
+      "member": "jeu/monde/interieurs_001_additions/e05518.json",
+      "sha256": "6b26ac35ac77c312695819c5f5f747094131fba3656e41a43aeb67f39ce92520"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05680.json",
+      "bytes": 19107,
+      "member": "jeu/monde/interieurs_001_additions/e05680.json",
+      "sha256": "f7d3e0e53a16f91489a3b7b13a6cbae1733861fcbbde5d4f40172d551aed7369"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05801.json",
+      "bytes": 18972,
+      "member": "jeu/monde/interieurs_001_additions/e05801.json",
+      "sha256": "f26f7cac767294965bd33cc3c4bcfda6f485c20764b72b85b5a1ef9acde8930a"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e05986.json",
+      "bytes": 19480,
+      "member": "jeu/monde/interieurs_001_additions/e05986.json",
+      "sha256": "88f323fc2a84e69077a6b52422f86c3f617760d3d34604d20a79547f67fbccc2"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "jeu/monde/interieurs_001_additions/e06081.json",
+      "bytes": 19626,
+      "member": "jeu/monde/interieurs_001_additions/e06081.json",
+      "sha256": "143982e8eb6851a8ba236a392b6ec692c89f805a674433d5bb953ad8a46b14ce"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 40547,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v1.py",
+      "sha256": "626d76ff942883c7c3947b3caf851be80f5ad4e74feff6a1d4d31c5afa5bf120"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 12600,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v11.py",
+      "sha256": "d91f0709198b95cb6975973a8959236d0d5bf95254e578a297515116a9db3c13"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 12814,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v14.py",
+      "sha256": "de1fa78d245588a31e01f2aa5366e92c5732a841bb351b343aa09be79f98a4e6"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 11670,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v15.py",
+      "sha256": "864e7c3741d2573c5e3fadbef0426cc776544983ed6dcf48c2d193bc78fd3be4"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 13591,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v16.py",
+      "sha256": "08c028c70e5bb870234e421788e80260bc863393dd932f9ea3d91d07192b37ad"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 13307,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v17.py",
+      "sha256": "1c9a9ee063431fd32c6f166097a94ed72ab31bdb13e6c1b9436d096b0f1fef08"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 12605,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v18.py",
+      "sha256": "25838895ba33dcb6c01a47aecf87c62a6a9b2c9871edc6d97e9c705b2dab1ccf"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 17653,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v2.py",
+      "sha256": "c4262464390ec961fea0ea57785bffaeeadd5b8a7228ed6079e7bd14a8df5b6b"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 17021,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v23.py",
+      "sha256": "34954ed4c7c8682bb65982bece2ac2e89910fba54ab947765fa4c6c39cd9825c"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 14759,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v3.py",
+      "sha256": "eac3a8ba8185b3885ecdfc40ccd7dc45b610c08720f742843c1623cddf27f4ce"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 15931,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v4.py",
+      "sha256": "18a2573707a31845f33bf90d9c9501a67d86af3bb957bddd30d427007404dc6a"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 17443,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v5.py",
+      "sha256": "3a85092f0c13460f956ab45eb0995ef219d5b49d9d38ce06d8593d6a56f26e51"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 13514,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v6.py",
+      "sha256": "2850c5d51a3616181064fa1a1adf9449483c42e19c737a7566f237d471db9d86"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 15596,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v7.py",
+      "sha256": "c5858fccf93dff3b18c4491b135f1f3b919b752496dbfd04bf0391703f00d260"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 13978,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v70.py",
+      "sha256": "7bbcce5141008d71e9078779f61ee1560f4ab78d36dadac33f770ea14a60ca90"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 20558,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v8.py",
+      "sha256": "c52637bf9133aaa6a7aeb3ed32a90cccd44f9b6eed87a454da6525e2abe0ebb2"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 14556,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v9.py",
+      "sha256": "5e3a758a9f81635f36768a23ed8b69984fc83cbfb384129a07facd8e061b2959"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05164.py",
+      "bytes": 1618,
+      "member": "outils/plateau/interieur_e05164.py",
+      "sha256": "23a10c3fbffb972e92c44991c1513555a85cbae0ef80b02de9c642d42dc02ecf"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05228.py",
+      "bytes": 1620,
+      "member": "outils/plateau/interieur_e05228.py",
+      "sha256": "c30ba05c7548ccd23b8f8dad22f1c1e31bc164000d5d1e9bb4b5d24a6b0e2e50"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05325.py",
+      "bytes": 1614,
+      "member": "outils/plateau/interieur_e05325.py",
+      "sha256": "ccfbea853e93fca6da1f54455b5cd3fe897c74c653831593c9ea08a79745747e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05475.py",
+      "bytes": 1614,
+      "member": "outils/plateau/interieur_e05475.py",
+      "sha256": "3539243d40714dc4d0faf8f1c3a2d2add1b33323b54c84cd7f77bdd20e294a71"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05492.py",
+      "bytes": 1613,
+      "member": "outils/plateau/interieur_e05492.py",
+      "sha256": "36980e5aca155d5fac520865c539def81c4419c113eaaad7d1086824fd08c6dc"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05518.py",
+      "bytes": 1620,
+      "member": "outils/plateau/interieur_e05518.py",
+      "sha256": "e09fe3eab9abbc4cb4195a99efba7a22c00df41f9c32c69a3e5212cfb41c9f95"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05680.py",
+      "bytes": 1616,
+      "member": "outils/plateau/interieur_e05680.py",
+      "sha256": "413c47e2ca0e2622ff61d1f26b5d88ae49b2c9e7bdff1b684867e5ae19bd1472"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05801.py",
+      "bytes": 1618,
+      "member": "outils/plateau/interieur_e05801.py",
+      "sha256": "38e4e0e478fbe1c604b0f5f4c75cf917ed156983347d178278e7aa2bff1b0cf9"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e05986.py",
+      "bytes": 1614,
+      "member": "outils/plateau/interieur_e05986.py",
+      "sha256": "7153d8aa5b270a3652d22710db89dd15cff24f7d4607045b02b83d078686d06e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "outils/plateau/interieur_e06081.py",
+      "bytes": 1626,
+      "member": "outils/plateau/interieur_e06081.py",
+      "sha256": "40098d14fa0591044bd604d6715de0ce3be6c3b686634f2ea2c6f3cbd30a3428"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 16800,
+      "member": "outils/plateau/interieurs_001_batch_tronc.py",
+      "sha256": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 498,
+      "member": "proof/e05164-build.json",
+      "sha256": "77b267f4e685c71a9ca74decdf72c86abc4f87d4779018e703c285fc21b2e0ab"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4476,
+      "member": "proof/e05164.json",
+      "sha256": "491983bef416b8edf66ca3be40163382773eedecc7015e9e6a47a2ee08522d4f"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 507,
+      "member": "proof/e05228-build.json",
+      "sha256": "a73fd045dd015f13100a407346be8d8931cf7dbb3b62e0e336645725471aead6"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4461,
+      "member": "proof/e05228.json",
+      "sha256": "eddb7032fc8d1613333a6dbab2a37612a8d520c8ab560a1c1612e8724bd0b08e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 504,
+      "member": "proof/e05325-build.json",
+      "sha256": "9ab52cbf0ec41d868abf9633d562745522fe6e5729b37e1b86976c138f651978"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4434,
+      "member": "proof/e05325.json",
+      "sha256": "3b1e2aa36fbbba966af23b56cb7ceb670a6f3d2eb1d53bb56852a8b4d52285ff"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 497,
+      "member": "proof/e05475-build.json",
+      "sha256": "04a9c3cf632319cc39603a0459c2058075c49c25bce60d8e8358fa02300cde0f"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4494,
+      "member": "proof/e05475.json",
+      "sha256": "a4acb0f0eeab8409214636f6669bb6d0131090fcfd2b55b17206659e4643ed55"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 492,
+      "member": "proof/e05492-build.json",
+      "sha256": "0e53c465fd557bd7660f550e9fad28520ca974b6a65f016d2d25a464693f6882"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4469,
+      "member": "proof/e05492.json",
+      "sha256": "7e9de8ed7dd0b44ce728de78d8c565d3d53cd55cf2d5c19f85e2835e2ef3c70b"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 503,
+      "member": "proof/e05518-build.json",
+      "sha256": "b3113a6f0f94e9eb2205592766308209b453f5c396ecb3b915a118d5d1db2ef6"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4491,
+      "member": "proof/e05518.json",
+      "sha256": "fa7a364daa8e0cf32d5d1f0520d7fa18b439a1d1d03ee7c4a3c95c747eb7c605"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 496,
+      "member": "proof/e05680-build.json",
+      "sha256": "0a0b09298598247bedac30332ce57043c325af141f648a72d78487dcb605f3e3"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4472,
+      "member": "proof/e05680.json",
+      "sha256": "4b8d97d0d9a17a24e2902dc9e9d0deed5203ef374737590a78054d618c577841"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 495,
+      "member": "proof/e05801-build.json",
+      "sha256": "b9f273407acaddeef3a4b809e25f46b46d040f61f873fb87803b03514df66258"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4449,
+      "member": "proof/e05801.json",
+      "sha256": "d7ce88968c97e10842d60082a114eb2affcc93dc6d3bf2b18312e669e423c183"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 496,
+      "member": "proof/e05986-build.json",
+      "sha256": "515aca63f44bc69819a584a0f7b1cb012466099d62ada83774995502642e173c"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4469,
+      "member": "proof/e05986.json",
+      "sha256": "435b355ebc58650c9decd41a754ec592fb0350d2918e60b9eac2b5c3495c3c66"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 509,
+      "member": "proof/e06081-build.json",
+      "sha256": "4d43c3eaeed6b38c4005861d9b231420f1e29d5b9004ced88552d807f917e5fc"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 4506,
+      "member": "proof/e06081.json",
+      "sha256": "5ab29e1417ca5455962c8c51d7a925a721fbfb066af6b8792c7a6c83d2e03068"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05164.blend",
+      "bytes": 985729,
+      "member": "sources/plateau/E05164.blend",
+      "sha256": "c99e0a5036304dc1cb1fb87b1fa1f468c4a9a585abd51399fbe8215275370073"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05228.blend",
+      "bytes": 1066691,
+      "member": "sources/plateau/E05228.blend",
+      "sha256": "c0ce25d82645b41aa6f4901fb2002483d582250b8558ffe3b3589e39654aa49e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05325.blend",
+      "bytes": 1085773,
+      "member": "sources/plateau/E05325.blend",
+      "sha256": "6f48666ed3e2389f1dde3cd72d7e54e53bee56f9c14cdafd682af3d800809d1b"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05475.blend",
+      "bytes": 1008776,
+      "member": "sources/plateau/E05475.blend",
+      "sha256": "d3217cec65cdd046d68bc5f453b11f054745c81cfb04fb8916e9f11dc42d6608"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05492.blend",
+      "bytes": 1132282,
+      "member": "sources/plateau/E05492.blend",
+      "sha256": "fc0271412990997ccbce752614a7a866d91b7908b069df798113af42adaa2230"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05518.blend",
+      "bytes": 975261,
+      "member": "sources/plateau/E05518.blend",
+      "sha256": "80733f587e4bec33f4632b2082b9eee413a0ecc4b3b82f6e4bba9fe867a18fd2"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05680.blend",
+      "bytes": 1324770,
+      "member": "sources/plateau/E05680.blend",
+      "sha256": "2316425d2e5bcbf59048483b9e5fe2d6206f0f00a4dbccab95e3fe363e78ad79"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05801.blend",
+      "bytes": 1102428,
+      "member": "sources/plateau/E05801.blend",
+      "sha256": "e2eeadfb67a44baf4e9726a19a1b994df3ff08526730e46b69256920190be87e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E05986.blend",
+      "bytes": 1380792,
+      "member": "sources/plateau/E05986.blend",
+      "sha256": "f505a107adfed4adf7458649c08f958e68bc28e175b4a8692fdb4ec78a324c6e"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": "sources/plateau/E06081.blend",
+      "bytes": 1063165,
+      "member": "sources/plateau/E06081.blend",
+      "sha256": "0c5c7715dc5dfe0a257fb3979050afaaf4d1cf88cfdf3db25efaabc33c6e6834"
+    },
+    {
+      "archive_sha256": "29aff403f9d9f2aeb41d7eedac614808cdc1ae9c3ce33cea210d0c8e34f93b5a",
+      "artifact": null,
+      "bytes": 12955,
+      "member": "transfer-manifest.json",
+      "sha256": "ecdea0105e285a516f1976a1720bc99b4b0dc0d342846f149fc0df42abdfb793"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e08130.md",
+      "bytes": 2061,
+      "member": "docs/atelier/001/e08130.md",
+      "sha256": "d88fd52d11d69d3c15e238202ba5b8ff2e78bd8b921ea0fafdcbc5cb9a445006"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e08235.md",
+      "bytes": 2069,
+      "member": "docs/atelier/001/e08235.md",
+      "sha256": "066010768f6936a1cc194aa27f2d2a6d78c32121ec2a1f2b3728d19cfdb52ec8"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e08333.md",
+      "bytes": 2057,
+      "member": "docs/atelier/001/e08333.md",
+      "sha256": "f0a1552d25c1f0eceadb846ca9f384a42029e5695b35575faf843bef7d030202"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e08483.md",
+      "bytes": 2051,
+      "member": "docs/atelier/001/e08483.md",
+      "sha256": "35f782a0df42f44f6a3036ee87c9316f56b049d54b837aa7062fc2c9b7388651"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e08593.md",
+      "bytes": 2063,
+      "member": "docs/atelier/001/e08593.md",
+      "sha256": "297244fe06d550f7d77dec638c37b8127c62f5efdf36bb0f5cfb99f373e6ce4a"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e08790.md",
+      "bytes": 2079,
+      "member": "docs/atelier/001/e08790.md",
+      "sha256": "fbf01a12017633d6f0a262a0b4c3e105780f0439abaa241bbef476c6f2435507"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e09164.md",
+      "bytes": 2061,
+      "member": "docs/atelier/001/e09164.md",
+      "sha256": "6c6522601b3ad141cb75e30df8009e9d347038eeacc0d5431f15913026e30329"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e09600.md",
+      "bytes": 2069,
+      "member": "docs/atelier/001/e09600.md",
+      "sha256": "63ad6c87d303cfa5bee96e54b86be13b9538f22c7d5c015201c124eebc7c78fd"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e09902.md",
+      "bytes": 2072,
+      "member": "docs/atelier/001/e09902.md",
+      "sha256": "9daf323fbfb340bb5d2107185443506c3121d3bd4291c3234eb894812ab5b1fc"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "docs/atelier/001/e09928.md",
+      "bytes": 2078,
+      "member": "docs/atelier/001/e09928.md",
+      "sha256": "4dea101a7ae7a138861f6d7660d1f23bbffea8d1250c1114355feb7efba9d50e"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e08130.glb",
+      "bytes": 7270172,
+      "member": "jeu/art/interieurs_001/e08130.glb",
+      "sha256": "8678526ee5ec1256cf96043ed172de90ec0a21fd80fec9d898ab241948e9293b"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e08235.glb",
+      "bytes": 7881268,
+      "member": "jeu/art/interieurs_001/e08235.glb",
+      "sha256": "1a1f059dcb43db7db194ab017b8e656b537cf6fa57c46542db9e11a93638a3b5"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e08333.glb",
+      "bytes": 7237024,
+      "member": "jeu/art/interieurs_001/e08333.glb",
+      "sha256": "2f3d4980704b5756c5f2782930f1c0d5a1cf175b3d3fa58c3966e58eba335541"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e08483.glb",
+      "bytes": 7689212,
+      "member": "jeu/art/interieurs_001/e08483.glb",
+      "sha256": "2a6503956d2a664a39941bff06d239e4878ca7b3790c59991189864555377052"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e08593.glb",
+      "bytes": 8009280,
+      "member": "jeu/art/interieurs_001/e08593.glb",
+      "sha256": "3d58b67cc045ede6701b455add86d12fc72b7b7c06fd53a9eae0965f971c8671"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e08790.glb",
+      "bytes": 7347568,
+      "member": "jeu/art/interieurs_001/e08790.glb",
+      "sha256": "bf868fd0f03cb62b00ab547a2565d520e9e78c0f3998d9388a35493f96ecf3a5"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e09164.glb",
+      "bytes": 7009044,
+      "member": "jeu/art/interieurs_001/e09164.glb",
+      "sha256": "64e15fa60c11116d52b58f9ed0ca36af98308d784593ea11397d71d7134af312"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e09600.glb",
+      "bytes": 8543060,
+      "member": "jeu/art/interieurs_001/e09600.glb",
+      "sha256": "2d406216a08217921c0e62e400d3a68207e36f8339f104f3ec1671301e1baa74"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e09902.glb",
+      "bytes": 7955524,
+      "member": "jeu/art/interieurs_001/e09902.glb",
+      "sha256": "bfcd87038f40d5fff698b3aa12782a870cbdd0a1562e3bfe1f01190fea8b5df9"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/art/interieurs_001/e09928.glb",
+      "bytes": 6936992,
+      "member": "jeu/art/interieurs_001/e09928.glb",
+      "sha256": "8a20da13634a71ad555f14142564c5cf7a0f8c04f92dadc8d3f652b6ab9153aa"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e08130.json",
+      "bytes": 19799,
+      "member": "jeu/monde/interieurs_001_additions/e08130.json",
+      "sha256": "477807d9448b66679fc18aedbf828305b3ffd113f2a009c50c21d7037a2014bd"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e08235.json",
+      "bytes": 19230,
+      "member": "jeu/monde/interieurs_001_additions/e08235.json",
+      "sha256": "b491e6fa66b427b25707664d3b713fe370752e4a4308695975a2b3c4a18b49d2"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e08333.json",
+      "bytes": 19491,
+      "member": "jeu/monde/interieurs_001_additions/e08333.json",
+      "sha256": "84371a824dfbc8b4200d53e7e44fce2cae973a0cab563d9e80478367f047da8e"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e08483.json",
+      "bytes": 19825,
+      "member": "jeu/monde/interieurs_001_additions/e08483.json",
+      "sha256": "a41661158205ca5c8e990c309a53008c74ae4725a034f9cb2405458e5d3c7c1e"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e08593.json",
+      "bytes": 20031,
+      "member": "jeu/monde/interieurs_001_additions/e08593.json",
+      "sha256": "c4756ee486f1195f6dba64d6e27894f93f02b9ca8ec6dc2134ce9bc997c0f537"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e08790.json",
+      "bytes": 19511,
+      "member": "jeu/monde/interieurs_001_additions/e08790.json",
+      "sha256": "2bf6adae0397391ad52b75784c33feafedf6149864f89dc608335023a7d82d58"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e09164.json",
+      "bytes": 19063,
+      "member": "jeu/monde/interieurs_001_additions/e09164.json",
+      "sha256": "4b68f9180ba10c5eb519167c847a8d858d9e938cbb30d9461c1fae8ff6454710"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e09600.json",
+      "bytes": 20192,
+      "member": "jeu/monde/interieurs_001_additions/e09600.json",
+      "sha256": "db038235f6eaf0e64e9fb36da1ec913c6ca9ebefb44bf1b610f7595e9ae5267b"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e09902.json",
+      "bytes": 19525,
+      "member": "jeu/monde/interieurs_001_additions/e09902.json",
+      "sha256": "beb5898084130f5f39571f663f9a9bd71c34aa190e45a3d701d87b2f727f8d95"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "jeu/monde/interieurs_001_additions/e09928.json",
+      "bytes": 19617,
+      "member": "jeu/monde/interieurs_001_additions/e09928.json",
+      "sha256": "304d4384a48029c36c166dc4497ab3a2627f57fc0c5d1acba8cf9670611a6181"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 40547,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v1.py",
+      "sha256": "626d76ff942883c7c3947b3caf851be80f5ad4e74feff6a1d4d31c5afa5bf120"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 12600,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v11.py",
+      "sha256": "d91f0709198b95cb6975973a8959236d0d5bf95254e578a297515116a9db3c13"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 12814,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v14.py",
+      "sha256": "de1fa78d245588a31e01f2aa5366e92c5732a841bb351b343aa09be79f98a4e6"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 11670,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v15.py",
+      "sha256": "864e7c3741d2573c5e3fadbef0426cc776544983ed6dcf48c2d193bc78fd3be4"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 13591,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v16.py",
+      "sha256": "08c028c70e5bb870234e421788e80260bc863393dd932f9ea3d91d07192b37ad"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 13307,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v17.py",
+      "sha256": "1c9a9ee063431fd32c6f166097a94ed72ab31bdb13e6c1b9436d096b0f1fef08"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 12605,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v18.py",
+      "sha256": "25838895ba33dcb6c01a47aecf87c62a6a9b2c9871edc6d97e9c705b2dab1ccf"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 17653,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v2.py",
+      "sha256": "c4262464390ec961fea0ea57785bffaeeadd5b8a7228ed6079e7bd14a8df5b6b"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 17021,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v23.py",
+      "sha256": "34954ed4c7c8682bb65982bece2ac2e89910fba54ab947765fa4c6c39cd9825c"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 14759,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v3.py",
+      "sha256": "eac3a8ba8185b3885ecdfc40ccd7dc45b610c08720f742843c1623cddf27f4ce"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 15931,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v4.py",
+      "sha256": "18a2573707a31845f33bf90d9c9501a67d86af3bb957bddd30d427007404dc6a"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 17443,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v5.py",
+      "sha256": "3a85092f0c13460f956ab45eb0995ef219d5b49d9d38ce06d8593d6a56f26e51"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 13514,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v6.py",
+      "sha256": "2850c5d51a3616181064fa1a1adf9449483c42e19c737a7566f237d471db9d86"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 15596,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v7.py",
+      "sha256": "c5858fccf93dff3b18c4491b135f1f3b919b752496dbfd04bf0391703f00d260"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 13978,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v70.py",
+      "sha256": "7bbcce5141008d71e9078779f61ee1560f4ab78d36dadac33f770ea14a60ca90"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 20558,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v8.py",
+      "sha256": "c52637bf9133aaa6a7aeb3ed32a90cccd44f9b6eed87a454da6525e2abe0ebb2"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 14556,
+      "member": "outils/plateau/batch_shared/atelier-artisan/artisan_v9.py",
+      "sha256": "5e3a758a9f81635f36768a23ed8b69984fc83cbfb384129a07facd8e061b2959"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e08130.py",
+      "bytes": 1619,
+      "member": "outils/plateau/interieur_e08130.py",
+      "sha256": "b7d7703f0197c476e755105ddc30ad8bd1eac9558df596c1e923d227f76bd1b3"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e08235.py",
+      "bytes": 1619,
+      "member": "outils/plateau/interieur_e08235.py",
+      "sha256": "cfd4f7b4d56426aeac14c6b69a257c45c668b629db2aef4a8cd9872f10c68fa2"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e08333.py",
+      "bytes": 1612,
+      "member": "outils/plateau/interieur_e08333.py",
+      "sha256": "41c7704317aa3c4dea1f068adf3fc07df8010cf23bb984f3c8f650fcfc7fd077"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e08483.py",
+      "bytes": 1607,
+      "member": "outils/plateau/interieur_e08483.py",
+      "sha256": "51fa61e8c1831847a3b7b2ce3cf44541ccdf506c7e2021a4aebe6de2e65955cb"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e08593.py",
+      "bytes": 1620,
+      "member": "outils/plateau/interieur_e08593.py",
+      "sha256": "96597cfc8c9f93a9d0e4004236a11684b39c0a4c4c9001dcce09f4cdcbcb9d6e"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e08790.py",
+      "bytes": 1624,
+      "member": "outils/plateau/interieur_e08790.py",
+      "sha256": "1a43986c47d78954208b911e2fb0e8a990ffcb35038b976d849ae05c35846cd7"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e09164.py",
+      "bytes": 1620,
+      "member": "outils/plateau/interieur_e09164.py",
+      "sha256": "310ee15ff8e23ef2b5efd950602972fb4a806fa3f49c03beea1fc0654548067c"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e09600.py",
+      "bytes": 1625,
+      "member": "outils/plateau/interieur_e09600.py",
+      "sha256": "10d4849f81abc3cf728b3fb76df2b39dd2526347d74b04b8deb9bfe4aba422e2"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e09902.py",
+      "bytes": 1629,
+      "member": "outils/plateau/interieur_e09902.py",
+      "sha256": "4ce108c430956ee8205aac963f429386509aed38a278e32b52e49d87af40feae"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "outils/plateau/interieur_e09928.py",
+      "bytes": 1633,
+      "member": "outils/plateau/interieur_e09928.py",
+      "sha256": "ba4407387373f5745e213f1722e753ed29614ffd28d588fdb01fe638178afc00"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 16800,
+      "member": "outils/plateau/interieurs_001_batch_tronc.py",
+      "sha256": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 491,
+      "member": "proof/e08130-build.json",
+      "sha256": "3517c5f78f1139b41bb63bd515b70d79368ecde14dad38cb7dc1ff54e7d0059e"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4491,
+      "member": "proof/e08130.json",
+      "sha256": "61a25f9593d37fbd4a25de1d8542a86914d2d6e6dc3799d5b50b836e4713a636"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 501,
+      "member": "proof/e08235-build.json",
+      "sha256": "0e447aa85c3ae9002ee845e49a48d17bc6548b92d679a07d9ec10d2094b4054a"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4477,
+      "member": "proof/e08235.json",
+      "sha256": "647ebfd53bb204f7ccad5ef1acad73648f44a92b5e608be09cea7321e1928877"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 489,
+      "member": "proof/e08333-build.json",
+      "sha256": "dae94011aa1b813c271abac9f546658836beb1ea2a19448cd768dc088474dbab"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4425,
+      "member": "proof/e08333.json",
+      "sha256": "c2099e08b80dec5a77555f1284a1270c8f5b2d24fb8bc0ef3c4474c9a0a30948"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 485,
+      "member": "proof/e08483-build.json",
+      "sha256": "666c4c3212edd3fcaf17abe59f236975133dbe160ca5155e10d55e5c85b1a85d"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4436,
+      "member": "proof/e08483.json",
+      "sha256": "4fe3e77212b53149006d240949b7ec636cb6628b709b30534b307f7ba3bb17c7"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 498,
+      "member": "proof/e08593-build.json",
+      "sha256": "91c9b77fd4bcbdb2b2567666ddf9a6f37996b48263af9d0c9b5b0a551f818398"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4479,
+      "member": "proof/e08593.json",
+      "sha256": "c180637da8e5b266322059c23507bfe3b516dc9b7a10da05a310bec4c95bac04"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 505,
+      "member": "proof/e08790-build.json",
+      "sha256": "f4c27649ee2b72b168d5fd166b67a6e142590122f2468e5ed05359e129fd20a2"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4517,
+      "member": "proof/e08790.json",
+      "sha256": "5807c3a14916168bc22892413197def570d7b7c8a269f5d9acfac1e1ff893dad"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 508,
+      "member": "proof/e09164-build.json",
+      "sha256": "5cdad9423b6cfd286a3dfe56df1f65bb5e2eba774e383b0c568f89ce61c12f19"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4415,
+      "member": "proof/e09164.json",
+      "sha256": "e2f4fffa27d51f7f139e737259150c8b8fb76ac88b3dabff81d0860e6bac3c0a"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 507,
+      "member": "proof/e09600-build.json",
+      "sha256": "4bee79e3e3cd1fda3f736ddecbd43030ecf36e6611388e4517c719c5d6cc477d"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4490,
+      "member": "proof/e09600.json",
+      "sha256": "e984d54dde59c20ca24d82b927e33a796f3240d5d6fcf9ec2af87280b4f7116a"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 509,
+      "member": "proof/e09902-build.json",
+      "sha256": "4344a4b4dd9ba1c23a201c41467426830e1e476b04b7c25ece606f5d85ced6cb"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4448,
+      "member": "proof/e09902.json",
+      "sha256": "4198d1400f03f6e3c76c9f49fa04a44b6d99d26050f2895ed1b52f171cc8d562"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 509,
+      "member": "proof/e09928-build.json",
+      "sha256": "aa7dbb6d0ca761b6b7a9dffd52fe206f170249ddb036d25cf67c87e43a454398"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 4487,
+      "member": "proof/e09928.json",
+      "sha256": "ace71316612306e6c17005b71f2d926998dff4ff428b26c841752e0783339cbb"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E08130.blend",
+      "bytes": 1036604,
+      "member": "sources/plateau/E08130.blend",
+      "sha256": "3810bf38edf869704d23506e0984defbaddf05e8657c8e8f9375499c5495664a"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E08235.blend",
+      "bytes": 1104324,
+      "member": "sources/plateau/E08235.blend",
+      "sha256": "01f638d0288c50be20a496609b56cc6d2dce097fba52fd3e5ce95c494b368164"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E08333.blend",
+      "bytes": 1046855,
+      "member": "sources/plateau/E08333.blend",
+      "sha256": "868098653ad1a732e9e1b57c820ab76069d7e9117c0196576d1a0b503dc6ed4f"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E08483.blend",
+      "bytes": 1017335,
+      "member": "sources/plateau/E08483.blend",
+      "sha256": "acef04d0515c607ee9a5f1a9da5b57cad4223ca8e7e55982ce219cd607e03259"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E08593.blend",
+      "bytes": 1149513,
+      "member": "sources/plateau/E08593.blend",
+      "sha256": "f214e412eb6c394b6d224d257d7059200f6fa75948877f7f9638fea871bac60b"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E08790.blend",
+      "bytes": 1048239,
+      "member": "sources/plateau/E08790.blend",
+      "sha256": "b4d2ef9d195cb6cc6ffaff24e94070794504c657cc3bace3ddc4d15dee2c7343"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E09164.blend",
+      "bytes": 1022114,
+      "member": "sources/plateau/E09164.blend",
+      "sha256": "1426cbff4f8f6a457bc95ef054bab7d1c22011450dc06f70682fc3a18633b3ef"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E09600.blend",
+      "bytes": 1264854,
+      "member": "sources/plateau/E09600.blend",
+      "sha256": "d4204943dc899d2d6e9516a9451f17711e4d37ca73a1c13ed1f72886232f1c6e"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E09902.blend",
+      "bytes": 1089428,
+      "member": "sources/plateau/E09902.blend",
+      "sha256": "1483f084487093be1b6ab51566e0762f0d60adfbed7f0c9856fd69ec29066555"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": "sources/plateau/E09928.blend",
+      "bytes": 1014017,
+      "member": "sources/plateau/E09928.blend",
+      "sha256": "5c8e278a3d98c431c28aafdd4cf0db20fb7b276abbaf1058012e393645efbe23"
+    },
+    {
+      "archive_sha256": "e27e939e4e08cb7ea14b017fcb02ec1a9abf8902e1b17fe98310f6a1873c916b",
+      "artifact": null,
+      "bytes": 12971,
+      "member": "transfer-manifest.json",
+      "sha256": "072e5bd5143a5f8b5e3d7f3474cab832ee6b0b3a3e470e73f34d1b6cac80339c"
+    }
+  ],
+  "native_qa": false,
+  "owner": "atelier-artisan",
+  "publication_autorisee": false,
+  "reservation_pin": "be8070b04fba75b8d5060559afc682502aa6419b",
+  "reservation_sha256": "0aebd862e7e5920e0e3cf863ac8c78c916b34142db7a909a0cccdba0d66904cc",
+  "schema": "aincrad.authored-stock-archive-check/2",
+  "scope": "all files in required ZIP archives; selected exact five address paths; pinned historical reservation only",
+  "selected_artifacts": 150
+}
