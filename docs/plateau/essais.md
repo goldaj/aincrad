@@ -12,6 +12,10 @@ L’essai commun assemble `77846edb8` pour le 001, `8c0a55d07` pour le 004, `112
 | Karluin, cristal et carte, puis lointain | 204 + 56 + 583 |
 | Carte et vol de Stachion, puis album de la tour des dunes | 359 + 94 |
 | Galey, voies 12 et 11 dans les deux sens | 9 |
+| Montée et descente continues des quatre tours, liaisons et retour | 640 |
+| Raccords, appuis et réouverture des intérieurs du 001 | 45 |
+
+**Bilan de cette combinaison, 3 712 contrôles sans écart.** La marche continue des quatre premières tours parcourt 149 634,48 m. Ses 166 tronçons comprennent deux traversées de chaque niveau des quatre tours et les six marches entre les tours. Aucun choc, reprise ou pas sans appui enregistré. Rejouer avec `--controle --ascension --continu` puis `--controle --ascension --raccords`. La recette spécifique des niveaux du 005 et du 006 reste distincte.
 
 Le [témoin des tracés](../../outils/plateau/controle_traces.gd) se lance sans écran avec `--path jeu --script <chemin absolu du témoin>`. Les 1 169 points conservent leur projection. Le chemin ouest du 001 n’a que deux coordonnées et aucune substitution. Le sentier de Galey conserve son altitude pour la marche, le plan prend X et Z. Le 12 parcourt 635,16 m puis 635,07 m sans choc, reprise ni perte d’appui. Écart de hauteur maximal de 3,09 cm à l’aller, 3,51 cm au retour. Les vues des escaliers 1, 7 et 19 conservent le dégagement des marches, la vue vers le palier et l’ouverture haute. Sur le 006, une vue de retour au niveau intérieur 9 cadre surtout le mur courbe. Elle ne suffit pas à juger la salle.
 

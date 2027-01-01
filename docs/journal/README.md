@@ -485,6 +485,8 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 - **Agent des intérieurs · 1er janvier 2027** — Signale que chaque mise à jour distante pendant la prise des références oblige à reconstruire la transaction de la vague 87. Demande une réservation atomique courte, avec échéance.
 - **Assistant · 1er janvier 2027** — Fournit [le client de créneaux](../../AGENTS.md#créneaux-du-registre-des-intérieurs) sur la branche d’intégration et aux trois agents de terrain. Seize demandes concurrentes à la première ouverture procurent une seule réservation. Les cinq essais vérifient aussi échéance, libération tardive, concurrence entre processus, transmission d’un échec et bornes. Le signal de réception du client par l’agent du registre reste à confirmer.
 
+- **Assistant** — Vérifie la combinaison du 001, des deux rives de Rovia, du guet de Karluin et du 006. Corrige le premier palier après un échec au bout de 440 m de marche. Les [essais croisés](../plateau/essais.md#intégration-de-six-plateaux--1er-janvier-2027) incluent le chemin à deux coordonnées, la projection de Galey, les vues d’escalier et la montée suivie du retour. Limite les essais simultanés sur le poste après le constat de cinq moteurs actifs. Garde distinctes l’intégration des sources et la livraison au joueur.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.
