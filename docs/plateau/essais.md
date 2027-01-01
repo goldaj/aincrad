@@ -205,6 +205,14 @@ Le [générateur](../../outils/plateau/karluin_emprises.py) lit les surfaces de 
 `python -B outils/plateau/karluin_emprises.py --verifier` compare le fichier par octets. Huit niveaux obtenus, deux au Blink & Brink, un au café et cinq entre le plancher des tabletiers et le palier bas. Les quatre volées y sont dans le sens montant. Vérification des 30 et 31 décembre 2026 en UTC avec la copie de raccord. Les cartes des départs 662, 663, 604, 664, 665, 643, 655 et 656 donnent 130 contrôles réussis, puis 75 sur la reprise du mobilier (662, 663, 655, 656). Contre-épreuve sur les plans 533, 573, 574 et 579 du 004, **57 contrôles réussis**. Pour ces essais, utiliser `--karluin --carte --vues=662,663,655,656` ou `--rovia --carte --vues=533,573,574,579`. Ajouter `--album` sur le bureau isolé pour contrôler visuellement les échelles.
 
 
+### Gabarit sur une voie en pente
+
+Depuis la racine, avec NumPy, lancer `python -B outils/tests/test_gabarit_trajet.py`. Quatre essais couvrent un modèle réorienté et étiré, la montée et la descente, un coin vide malgré le recouvrement des boîtes, deux largeurs et le rejet des voies impossibles. Les 18 vérifications de décor de `python -B outils/plateau/karluin_gabarits.py` ont conservé leur résultat au passage à la méthode commune.
+
+Une voie est une suite de points de pied **X, Y vertical, Z** en mètres. Depuis un outil de `outils/plateau`, créer `test = Degagement({"lieu": points})` avec `from gabarit_trajet import Degagement`. Passer le chemin du dossier et les noms sans suffixe à `test.lire(dossier, noms)`. Pour les modèles placés par `Fabrique.pose`, donner en troisième argument le dictionnaire du registre des quartiers. Terminer par `test.verifier("lieu")`. Les sources des modèles et les volumes de contact utilisent les mêmes sept valeurs de pose que le jeu.
+
+La hauteur par défaut est 2,079 m. Pour les contacts, le passage laisse 36,9 cm de part et d’autre de l’axe à partir de 4,2 cm du sol. Le décor visible laisse 54,2 cm par côté au-dessus de 24,5 cm pour tolérer les nez de marche. Les arguments `contact`, `visible` et `hauteur` modifient ces dimensions. Le cisaillement suit la pente entre deux paliers. Les virages restent à contrôler en marchant, tout comme les surfaces de soutien, l’ouverture des portes et la hauteur des rampes.
+
 ## Les huit maisons de métier · 30 décembre 2026
 
 **Décision à vérifier.** Peut-on rouvrir [une maison par façade](passages.md#les-huit-maisons-de-métier) en gardant les dimensions des meubles, les niveaux des fenêtres et les marches praticables malgré les échelles différentes des parcelles ? Lot `decors/001-interieurs` issu de `e0c0fc29`. Cible `main`. Les seuls changements côté jeu sont les seuils, les pièces, leurs données et l’éclairage des baies des intérieurs du 001. Le banc et les recettes Blender reprennent ces mêmes identifiants.

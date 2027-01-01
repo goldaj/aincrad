@@ -12,46 +12,15 @@ import struct
 import numpy as np
 
 from couture_002 import triangles
+from gabarit_trajet import intersection, transformations as appliquer_poses
 from karluin_fosse import ANGLE
 
 RACINE=Path(__file__).resolve().parents[2]
 
 
-def intersection(t,a,b):
-    """Séparation sur les normales de boîte, les faces puis les arêtes croisées."""
-    a,b=np.array(a),np.array(b)
-    if not (b>a).all(): raise ValueError(f"Gabarit mal orienté {a} {b}")
-    selection=(t.max(axis=1)>a).all(axis=1)&(t.min(axis=1)<b).all(axis=1)
-    ids=np.flatnonzero(selection)
-    if not ids.size: return ids
-    p=t[ids]-.5*(a+b)
-    demi=.5*(b-a)
-    aretes=np.roll(p,1,axis=1)-p
-    garder=np.ones(len(p),dtype=bool)
-    def axe(n):
-        marge=np.abs(n)@demi
-        projection=np.einsum("njk,nk->nj",p,n)
-        garder[:]&=(projection.max(axis=1)>=-marge-1.e-7)&(projection.min(axis=1)<=marge+1.e-7)
-    axe(np.cross(aretes[:,0],aretes[:,1]))
-    for j in range(3):
-        for v in np.eye(3):
-            axe(np.cross(aretes[:,j],v))
-    return ids[garder]
-
-
 def transformations(cle):
     registre=json.loads((RACINE/"jeu/monde/quartiers_karluin.json").read_text(encoding="utf-8"))
-    poses={}
-    for zone in registre["chantiers"].values():
-        for case in zone["instances"].get(cle,{}).values():
-            for nom,series in case.items():
-                for serie in series.values():
-                    if len(serie)%7: raise ValueError(nom)
-                    for j in range(0,len(serie),7):
-                        x,y,z,a,l,h,p=serie[j:j+7]
-                        rot=np.array([[cos(a),0.,sin(a)],[0.,1.,0.],[-sin(a),0.,cos(a)]])
-                        poses.setdefault(nom,[]).append((np.diag([l,h,p])@rot,np.array([x,y,z])))
-    return poses
+    return appliquer_poses(registre,cle)
 
 
 def eprouver(cle,azimut,boites,origine=(0.,0.,0.),repetes=False):
@@ -83,10 +52,6 @@ def eprouver(cle,azimut,boites,origine=(0.,0.,0.),repetes=False):
 
 
 def verifier():
-    # La première face traverse la boîte, la seconde passe au-delà de son coin.
-    a,b=(-1.,-1.,-1.),(1.,1.,1.)
-    t=np.array([[[-4.,0.,-4.],[-4.,0.,4.],[4.,0.,0.]],[[.8,1.8,2.1],[2.,.8,2.],[2.,2.,.8]]])
-    assert intersection(t,a,b).tolist()==[0]
     eprouver("filons",ANGLE,[
         ("Allée de l'atelier",(-7.93,.032,117.38),(8.982,1.863,120.938)),
         ("Vue entre les piliers",(-1.819,.941,111.97),(1.964,2.657,117.891)),
