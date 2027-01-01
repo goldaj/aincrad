@@ -79,6 +79,10 @@ func quartier(bourg:=false) -> void:
 	pas=(218. if bourg else 354.)/size.y
 	queue_redraw()
 
+func sous_roche() -> bool:
+	if mini or accent<0: return plan.get("sous_voute",false)
+	return (int(plan.premier)+accent) in plan.get("sous_roche",[])
+
 func cadrer() -> void:
 	interieur=""
 	var marge:=36. if not mini else 17.
@@ -302,7 +306,7 @@ func _draw() -> void:
 	if plan.is_empty(): return
 	var site:=Atlas.depuis_plan(plan)
 	if not site.is_empty() and relief_local:
-		if not relief_local.afficher(plan,site,Atlas.SITES[site].RANG,centre,size,pas):
+		if not relief_local.afficher(plan,site,Atlas.SITES[site].RANG,centre,size,pas,sous_roche()):
 			draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
 		Atlas.SITES[site].CARTE.dessiner(self)
 		return

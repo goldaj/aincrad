@@ -3,7 +3,8 @@ extends Node2D
 ## Une translation du joueur dans les mêmes secteurs ne refait aucun maillage.
 const Bloc=preload("res://plateau/bloc_secteur.gd")
 const Encre=preload("res://interface/relief_carte.gdshader")
-const MAX_SECTEURS=9
+# Le point de vue du lac de Talpha ouvre un rectangle de cinq cases sur trois.
+const MAX_SECTEURS=16
 var flux:FileAccess
 var actifs:={}
 var lectures:=0
@@ -75,8 +76,8 @@ func _ajouter(cle:int,d:Dictionary) -> bool:
 	lectures+=1
 	return true
 
-func afficher(d:Dictionary,site:String,rang:int,centre:Vector2,taille:Vector2,pas:float) -> bool:
-	if pas<=0. or pas>1.2 or d.get("sous_voute",false) or not d.has("secteurs"):
+func afficher(d:Dictionary,site:String,rang:int,centre:Vector2,taille:Vector2,pas:float,sous:bool) -> bool:
+	if pas<=0. or pas>2. or sous or not d.has("secteurs"):
 		if flux: vider()
 		return false
 	var n:=int(d.cote)
@@ -94,7 +95,9 @@ func afficher(d:Dictionary,site:String,rang:int,centre:Vector2,taille:Vector2,pa
 	scale=Vector2.ONE/pas
 	if dernier==limites: return visible
 	if not flux:
-		flux=Bloc.ouvrir(site.to_lower(),"P%03d"%rang,d,d.rayon)
+		# Le premier disque à secteurs précède la convention P007, P008…
+		var signature:="ST6N" if rang==6 else "P%03d"%rang
+		flux=Bloc.ouvrir(site.to_lower(),signature,d,d.rayon)
 		if not flux: return false
 	var vus:={}
 	for j in range(a.y,b.y):
