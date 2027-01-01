@@ -14,6 +14,7 @@ from karluin_degres import marche as marche_des_toiles
 import karluin_vieux_plan as vieux
 import karluin_citerne_plan as citerne
 import karluin_bains_plan as bains
+import karluin_shiyaya_plan as hameau
 import karluin_parvis_plan as parvis
 
 # Est, hauteur, sud, est et sud visés, inclinaison en radians.
@@ -30,7 +31,7 @@ POSES = {
     "mananarena": (.38,53.4,271.061,0.,0.,-.213),
     "mine": (0.,9.,33.2,0.,0.,.244),
     "cafe": (150.86,21.6,-97.16,145.952,-89.1,.138),
-    "shiyaya": (-700.,26.,-2616.,-700.,-2650.,.066),
+    "shiyaya": (-700.,26.,-2616.,-700.,-2650.,.134),
     "bains": bains.VUE_EST,
     "mort": (1960.,33.,-1630.,2110.,-1740.,.031),
     "mur": (3585.5,17.,-3207.5,3585.21,-3215.55,.238),
@@ -130,6 +131,10 @@ AUTRES = [
     *vieux.VUES,
     *citerne.VUES,
     *bains.VUES,
+    ("puits_simples","Le puits aux simples",(-699.53,27.687,-2642.627,-700.,-2650.,.333),
+     "La grille en fonte se trouve au sommet du pré. Au nord-ouest, le sentier des bains quitte le bouquet de maisons."),
+    ("grenier_vent","Le grenier à vent",(-591.83,26.,-2675.04,-596.878,-2676.44,.604),
+     "Une girouette signale les réserves d’herbes. Le passage entre les treilles rejoint les deux autres greniers."),
 ]
 
 
@@ -169,6 +174,7 @@ def parcours(d):
     vieux.decrire(ajouter)
     citerne.decrire(ajouter)
     bains.decrire(ajouter)
+    hameau.decrire(d,ajouter)
     parvis.decrire(ajouter)
     marche_des_toiles(d,ajouter)
     fosse(d,ajouter)

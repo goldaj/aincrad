@@ -46,6 +46,9 @@ SCENES_005 = {
     "parvis": "PlaceMoussue005",
     "citerne": "CiterneDesArcs005",
     "bains": "BainsDeShiyaya005",
+    "shiyaya": "ToituresDeShiyaya005",
+    "simples": "PlantesDeShiyaya005",
+    "puits": "CollineDeShiyaya005",
 }
 
 
