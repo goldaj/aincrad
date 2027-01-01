@@ -66,6 +66,36 @@ func _franchir(cible:Script,id:int,rang_bas:int,dernier:int,banque:String) -> vo
 		_ok(joueur.position.distance_to(cible.position(passages.plan,cible.SEUIL))<.122 and joueur.is_on_floor(),"pied")
 		_ok(passages.trouver()==id and passages._indication(id).is_empty(),"axe")
 
+func _feuilleter(ui:Control,site:String) -> bool:
+	# La carte des passages s'ouvre sur la grotte. Vérifier les vrais boutons,
+	# même quand la destination est au-delà du dernier onglet visible.
+	var n:int=ui.sites_passages.size()
+	var cible:int=ui.sites_passages.find(site)
+	if cible<0 or ui.souterrain!=ui.sites_passages[0]: return false
+	if n>8:
+		for sens in ["PageDroite","PageGauche"]:
+			var vus:={}
+			for tour in range(n):
+				if not _verifier_sites(ui): return false
+				for j in range(n):
+					if ui.panneau.has_node("Passage%d"%j): vus[j]=true
+				if tour>0 and ui.panneau.has_node("Passage0"):
+					ui.panneau.get_node("Passage0").pressed.emit()
+					break
+				var page:Button=ui.panneau.get_node_or_null(sens)
+				if not page or page.disabled or not page.is_visible_in_tree(): return false
+				page.pressed.emit()
+			if vus.size()!=n or ui.souterrain!=ui.sites_passages[0]: return false
+	for tour in range(n):
+		var bouton:Button=ui.panneau.get_node_or_null("Passage%d"%cible)
+		if bouton and bouton.is_visible_in_tree() and not bouton.disabled:
+			bouton.pressed.emit()
+			return ui.souterrain==site and _verifier_sites(ui)
+		var suite:Button=ui.panneau.get_node_or_null("PageDroite")
+		if not suite or suite.disabled or not suite.is_visible_in_tree(): return false
+		suite.pressed.emit()
+	return false
+
 func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte:String) -> void:
 	controle=c
 	jeu=c.jeu
@@ -90,7 +120,9 @@ func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte
 	if "--carte" in c.args:
 		controle._touche(KEY_M)
 		jeu.interface.bouton_passages.pressed.emit()
-		jeu.interface.choisir_passage(site)
+		var pages:=_feuilleter(jeu.interface,site)
+		_ok(pages,"pages_aller_retour")
+		if not pages: jeu.interface.choisir_passage(site)
 		_ok(jeu.interface.reperes.size()==secteur.CARTE.NOMBRE and jeu.interface.reperes.has(ids[0]),"menu")
 		await _onglets(secteur,ids[0],rang)
 		jeu.interface.reperes[ids[0]].pressed.emit()
