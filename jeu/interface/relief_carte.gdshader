@@ -43,7 +43,19 @@ void fragment() {
 		float bord=min(min(dot(q,bords[0]),dot(q,bords[1])),min(dot(q,bords[2]),dot(q,bords[3])));
 		if(bord>=0.) {
 			float fond=niveau-h;
-			vec3 eau=mix(vec3(.257,.683,.703),vec3(.069,.343,.468),smoothstep(0.,2.8,fond));
+			// Le lit des lacs est en partie plan. Les reflets sont un figuré
+			// cartographique fixe et ne représentent pas des sondes de profondeur.
+			float ondes=.5+.24*sin(.058*xz.x+.04*xz.y)+.26*sin(.022*xz.x-.047*xz.y);
+			vec3 eau=mix(vec3(.256,.687,.706),vec3(.049,.296,.448),smoothstep(0.,1.35,fond));
+			eau+=vec3(.026,.079,.065)*(ondes-.5);
+			vec2 vent=vec2(xz.x+.17*xz.y,xz.y+1.27*sin(xz.x*.093));
+			vec2 maille=vec2(23.,10.);
+			vec2 case_eau=floor(vent/maille);
+			float rang=fract(dot(case_eau,vec2(.618,.379)));
+			vec2 motif=fract(vent/maille)-vec2(.27+.46*rang,.78-.56*rang);
+			float brin=motif.y-.023*cos(24.*motif.x);
+			float filet_eau=(1.-smoothstep(.06,.172,abs(motif.x)))*(1.-smoothstep(.008,.045+pas*.05,abs(brin)));
+			eau+=vec3(.24,.25,.226)*filet_eau*smoothstep(.22,.6,rang)*(1.-smoothstep(.46,1.72,pas));
 			eau+=vec3(.062,.092,.084)*filet(fond,.75,dh);
 			sol=mix(sol,eau,smoothstep(-.01,.01,fond));
 			sol=mix(sol,vec3(.88,.888,.73),.87*(1.-smoothstep(.008,.08+dh,abs(fond))));

@@ -49,6 +49,17 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 			if not interieur.has_point(ici): continue
 			q=c.localiser(ici)
 		if not zone.has_point(q): continue
+		var repere:=q
+		if not tout and not c.mini and c.ici.is_finite() and c.cadastre:
+			# Écarter le numéro si la flèche le recouvre. Le trait reste ancré au lieu.
+			var ici:Vector2=c.localiser(c.ici)
+			if ici.distance_to(q)<33.:
+				var axe:=(q-ici).normalized() if ici.distance_to(q)>3. else Vector2(.76,-.65)
+				q=(ici+axe*37.).clamp(Vector2.ONE*17.,c.size-Vector2.ONE*17.)
+				if q.distance_to(ici)<32.: q=ici+ici.direction_to(c.size*.5)*37.
+				c.draw_line(repere,q,SOMBRE,3.8,true)
+				c.draw_line(repere,q,CLAIR,1.8,true)
+				c.draw_circle(repere,2.1,CLAIR,true,-1.,true)
 		var choisi:bool=i==c.accent
 		var rayon:=4.4 if tout else (5. if c.mini else 9.)
 		var ton:Color=CHOIX if choisi else (OR if t[5]!="Extrapolation" else Color("f5a589"))
@@ -66,8 +77,9 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 			var v:Array=c.plan.poses[i]
 			var a:Vector2=c.localiser(Vector2(v[0],v[2]))
 			var visee:=Vector2(v[3]-v[0],v[4]-v[2]).normalized()
-			if a.distance_to(q)>17.:
-				c.draw_dashed_line(q,a,CHOIX,1.5,4.)
+			if a.distance_to(repere)>17.:
+				if c.cadastre: c.draw_dashed_line(repere,a,SOMBRE,3.2,4.)
+				c.draw_dashed_line(repere,a,CHOIX,1.5,4.)
 				c.draw_circle(a,4.,CHOIX,true,-1.,true)
 				c.draw_arc(a,12.,visee.angle()-.51,visee.angle()+.51,12,CHOIX,2.4,true)
 	if c.mini: return
@@ -75,12 +87,18 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 	var pas:=1000 if tout else (100 if c.pas>1. else 50 if c.pas>.45 else 20)
 	if not tout:
 		var fond:=Color(SOMBRE,.84)
-		c.draw_circle(Vector2(36,26),21.,fond,true,-1.,true)
+		var nord:=Vector2(39.,36.)
+		c.draw_circle(nord,25.,fond,true,-1.,true)
+		c.draw_arc(nord,23.,0.,TAU,48,Color(OR,.72),1.,true)
+		c.draw_string(c.police,nord-Vector2(10,6),"N",HORIZONTAL_ALIGNMENT_CENTER,20,13,OR)
+		c.draw_colored_polygon(PackedVector2Array([nord+Vector2.UP*4.,nord+Vector2(8,15),nord+Vector2(0,10),nord+Vector2(-8,15)]),OR)
+		for sens in [-1,1]:
+			c.draw_line(nord+Vector2(sens*17,4),nord+Vector2(sens*10,4),OR,1.45,true)
 		var w:=maxf(68.,pas/c.pas+18.)
 		c.draw_rect(Rect2(pied-Vector2(9,29),Vector2(w,38)),fond)
 		for bout:Vector2 in [pied,pied+Vector2.RIGHT*pas/c.pas]:
 			c.draw_line(bout,bout+Vector2.UP*5.,OR,1.5,true)
-	c.draw_string(c.police,Vector2(19,31),"N  ↑",HORIZONTAL_ALIGNMENT_LEFT,65,16,OR)
+	else: c.draw_string(c.police,Vector2(19,31),"N  ↑",HORIZONTAL_ALIGNMENT_LEFT,65,16,OR)
 	c.draw_line(pied,pied+Vector2.RIGHT*pas/c.pas,OR,2.)
 	c.draw_string(c.police,pied-Vector2(0,8),"%d m"%pas,HORIZONTAL_ALIGNMENT_LEFT,88,14,OR)
 	c._visiteur()
