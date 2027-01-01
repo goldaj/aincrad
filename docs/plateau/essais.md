@@ -1,5 +1,38 @@
 # Vérifications de la promenade
 
+## Intégration du Palais, de la forêt et du cristal · 1er janvier 2027
+
+Sur la cible `5e2e52b1b`, le lot du Palais `753ed0456`, les sylves du 004 `8b42008d3` et le cristal du 005 `0c65f40b2` ont été repris successivement. La réunion `54d048e45` a été importée sans diagnostic dans Godot 4.8. Sur Windows, les dix exécutions ont totalisé **524 contrôles sans écart**. Le total inclut les contrôles communs aux séries avec et sans rendu.
+
+| Vérification sur la copie réunie | Contrôles |
+|---|---:|
+| `controle_interieurs_001.gd` puis `verifier_acces_001.gd` avec `--lieu=palais,douves` | 76 + 111 |
+| `--rovia --porte`, carte aux départs 533, 573, 574 et 579, puis trajets 73 et 74 | 10 + 57 + 77 |
+| `--karluin --porte`, carte et revers aux départs 616 à 621, puis `--karluin --cristal --carte` | 13 + 59 + 49 |
+| Bureau isolé, Rovia en vol et contrechamps 583 et 579, puis traversées et plans du cristal | 24 + 48 |
+
+Les rives de l’escalier des douves ont été mesurées à 0,37 pixel d’écart maximal dans la projection contrôlée. Les deux accès du fût permettent les quatre traversées. La carte montre trois altitudes distinctes à l’entrée, au chemin de ronde et au palier terminal. L’ouverture vers le pavillon du 006 dépend encore de son lot. Les angles examinés à l’écran confirment les garde-corps et plantations de la forêt et le cadrage du port. Les vérifications ne valent ni avis du propriétaire ni test en casque.
+
+Les calculs de dégagement du cristal et de son dédale, les cinq cas d’assise végétale, les quatre cas de gabarit et les quatre cas des raccords de plans passent sur les mêmes sources. Les 30 différences locales d’import à la sortie de Godot portaient sur les fins de ligne.
+
+## 1er janvier 2027 · du jardin de Rovia aux seuils de Karluin
+
+Sur `integration/etages-0101`, base `ced9fb3e`, les lots `a45a25cc` (raccord et optique du fanal), `a3815ea4` (implantation des deux accès du 005) et `30c5fe42` (gabarits sur pente) ont été rapprochés dans cet ordre. Les nouveaux accès du 005 sont à ce stade des ancrages de conception. Le 006 continue sur sa branche.
+
+Godot 4.8 a achevé l’import sans diagnostic. Les 79 descripteurs changés uniquement par leurs fins de ligne ont retrouvé leur état de départ après comparaison. Sur cette combinaison, le [contrôle isolé](../../outils/README.md#essais-windows-en-arrière-plan) a donné les résultats suivants.
+
+| Arguments de l’atelier | Contrôles | Écarts |
+|---|---:|---:|
+| `--rovia --porte` | 10 | 0 |
+| `--karluin --porte` | 13 | 0 |
+| `--rovia --optique --carte --vol --vues=580,581,515,534` | 55 | 0 |
+| Même série avec `--court --album`, en rendu isolé | 73 | 0 |
+
+La contre-vérification des vues 534 et 581 distingue la montée du fanal, le chemin au jardin et les arches depuis la barque. La grande pente de l’arrière-plan garde une trame répétitive. Le profil de travail sur écran ne mesure ni les performances du casque ni celles du profil Max. La réception par le propriétaire reste distincte.
+
+Les quatre essais de `test_gabarit_trajet.py`, les quatre de `test_raccords_plan.py` et le passage de `karluin_gabarits.py` sur les modèles du 005 réussissent. Les tests de pente portent sur le code ajouté après la première série du moteur. Le contenu chargé en jeu est inchangé depuis cette série. Ces contrôles ne constituent pas une livraison Windows.
+
+
 [Point de reprise](../atelier/feuille-de-route-001.md#reprise-par-le-prochain-agent) · [Critères annoncés](README.md#protocole-avant-le-premier-essai--27-décembre-2026) · [Reconstruction](fabrication.md) · [Rapports d’Horunka](../horunka/essais.md)
 
 ## Le petit théâtre des coulisses · 31 décembre 2026
@@ -204,6 +237,50 @@ Le [générateur](../../outils/plateau/karluin_emprises.py) lit les surfaces de 
 
 `python -B outils/plateau/karluin_emprises.py --verifier` compare le fichier par octets. Huit niveaux obtenus, deux au Blink & Brink, un au café et cinq entre le plancher des tabletiers et le palier bas. Les quatre volées y sont dans le sens montant. Vérification des 30 et 31 décembre 2026 en UTC avec la copie de raccord. Les cartes des départs 662, 663, 604, 664, 665, 643, 655 et 656 donnent 130 contrôles réussis, puis 75 sur la reprise du mobilier (662, 663, 655, 656). Contre-épreuve sur les plans 533, 573, 574 et 579 du 004, **57 contrôles réussis**. Pour ces essais, utiliser `--karluin --carte --vues=662,663,655,656` ou `--rovia --carte --vues=533,573,574,579`. Ajouter `--album` sur le bureau isolé pour contrôler visuellement les échelles.
 
+
+### Gabarit sur une voie en pente
+
+Depuis la racine, avec NumPy, lancer `python -B outils/tests/test_gabarit_trajet.py`. Quatre essais couvrent un modèle réorienté et étiré, la montée et la descente, un coin vide malgré le recouvrement des boîtes, deux largeurs et le rejet des voies impossibles. Les 18 vérifications de décor de `python -B outils/plateau/karluin_gabarits.py` ont conservé leur résultat au passage à la méthode commune.
+
+Une voie est une suite de points de pied **X, Y vertical, Z** en mètres. Depuis un outil de `outils/plateau`, créer `test = Degagement({"lieu": points})` avec `from gabarit_trajet import Degagement`. Passer le chemin du dossier et les noms sans suffixe à `test.lire(dossier, noms)`. Pour les modèles placés par `Fabrique.pose`, donner en troisième argument le dictionnaire du registre des quartiers. Terminer par `test.verifier("lieu")`. Les sources des modèles et les volumes de contact utilisent les mêmes sept valeurs de pose que le jeu.
+
+La hauteur par défaut est 2,079 m. Pour les contacts, le passage laisse 36,9 cm de part et d’autre de l’axe à partir de 4,2 cm du sol. Le décor visible laisse 54,2 cm par côté au-dessus de 24,5 cm pour tolérer les nez de marche. Les arguments `contact`, `visible` et `hauteur` modifient ces dimensions. Le cisaillement suit la pente entre deux paliers. Les virages restent à contrôler en marchant, tout comme les surfaces de soutien, l’ouverture des portes et la hauteur des rampes.
+
+### 005 · Les deux entrées du dédale et la chambre de cristal
+
+Base du 1ᵉʳ janvier 2027 sur `decors/005-karluin`. Les sources de travail sont les recettes Blender `cristal fut rempart dedale`, la V1 du 005 et le [dossier de l’étage](../../etages/005.md). Depuis la racine, en reprenant les exécutables et dépendances de [l’atelier](../../outils/README.md), les commandes PowerShell sont les suivantes.
+
+```powershell
+python -B outils/plateau/karluin_plan.py --verifier
+python -B outils/plateau/karluin_carte.py --verifier
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . cristal fut
+& $blender --background --threads 2 -noaudio --factory-startup --python-exit-code 1 --python outils/plateau/karluin_blender.py -- . rempart dedale
+python -B outils/tests/test_gabarit_trajet.py
+python -B outils/plateau/karluin_cristal_plan.py
+python -B outils/plateau/controle_cristal_005.py
+& $godot --headless --path jeu --audio-driver Dummy --xr-mode off --import
+python -B outils/horunka/controle_isole.py $godot $sortie --projet jeu --delai 1200 -- --karluin --cristal --carte
+```
+
+Donner un dossier vide distinct à chaque essai. Après modification du tracé, relancer les deux premières commandes sans `--verifier` avant la fabrication. La ligne des pieds sert au plan, à la mesure des longueurs et au contrôle par triangles. La marche dans le moteur reste libre de prendre ou de perdre appui.
+
+| Contrôle | Constat |
+|---|---|
+| Terrain | 788 secteurs. 40 457 joints, 53 482 sondes et 11 236,91 m du tracé central vérifiés. La régénération retrouve le terrain, les 40 981 sommets de bord, les données du plan et la carte à l’octet près. Les derniers mètres de chaque accès s’arrêtent devant les battants. |
+| Gabarit | 343 tronçons dans le fût et 168 au-dehors. Les deux premiers défauts concernaient l’entrée latérale sur un nez de marche et l’approche du colimaçon. Après correction, 406 286 triangles dans la tour et 6 699 263 dans les décors du dédale et du rempart, sans contact avec les volumes testés. |
+| `--karluin --cristal --epreuves` | 83 contrôles réussis, avec reprise à chaque volée testée. |
+| `--karluin --cristal --carte` | 49 contrôles réussis. Les deux allers et les deux retours passent sans choc, perte d’appui ni reprise. L’écart vertical maximal au palier est 6,7 cm. Les directions au retour sont contrôlées à la fois sur le cap et l’inclinaison. Le premier essai comparait le cap seul à la projection d’un regard incliné. |
+| `--karluin --porte` | 13 contrôles réussis, avec le retour par le 004. |
+| `--karluin --vues=616,617,618,619,620,621 --carte --revers` | 59 contrôles réussis après correction de la cote du chemin devant les coupoles. |
+| `--karluin --trajets --voies=prises,terrasse_du_ciel,dedale` | 12 contrôles réussis. La voie basse depuis le dernier tournant avant les coupoles mesure 1 317 m à l’aller. |
+
+Les recettes s’inscrivent dans le registre commun des ensembles par `ateliers_005.SCENES_005`. Un appel à la fabrication n’a plus à modifier ce registre à la volée. Pour un parcours en hauteur, transmettre à `gabarit_trajet.Degagement` des polylignes nommées en (est, hauteur du pied, sud). Le même contrôle lit les volumes placés à la main et ceux répétés par le registre. Il complète la marche en détectant aussi les triangles décoratifs qui entrent dans le passage.
+
+Les [formes de collision](https://docs.godotengine.org/en/stable/tutorials/physics/collision_shapes_3d.html) ont guidé la séparation des marches visibles et des contacts continus. Les [ombrages spatiaux](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/spatial_shader.html) servent à ramener le regard dans le repère du cristal. Les [plages de visibilité](https://docs.godotengine.org/en/stable/tutorials/3d/visibility_ranges.html) et les [lots de modèles](https://docs.godotengine.org/en/stable/tutorials/3d/using_multi_mesh_instance.html) permettent de séparer les sept portions de rempart et de répartir les 1 175 travées dans les cellules existantes. Les treize murs courbes et leurs refends sont découpés en 186 parois, soit environ 13,94 km. Les moulures sont chargées à proximité. Les grandes masses gardent la portée demandée au jeu.
+
+La revue à hauteur d’œil a conduit à avancer les deux huisseries devant le soubassement, décaler le regard du belvédère, éclairer le pont et mieux cadrer le fût. Les quatre vues extérieures corrigées passent 19 contrôles. Les dix vues du pont au dernier palier en passent 38. La marche au sommet reste visible de chaque côté de la spirale. Le traitement des terrains nus, de l’horizon au belvédère et des abords reste à poursuivre.
+
+Le contrôle du dernier palier entre directement par le 311. Il ne valide pas le franchissement réel depuis le 006. Les essais PC en atelier ne valident ni le casque physique, ni les performances Ultra ou Max, ni l’appréciation du joueur.
 
 ## Les huit maisons de métier · 30 décembre 2026
 
@@ -3772,3 +3849,9 @@ Godot `4.8.stable.official.6b1d9928d`, profil équilibré 1440 × 810 jour et so
 Laverie des mouettes : les cinq noms de vues désormais portables et les trois corrections ciblées (barre de séchage, deux paniers imbriqués sous les tables, cordons des trois piles) sont contrôlés. Plan, adresse, collision et circulation conservés. Revue indépendante favorable au standard historique, 54 nouvelles vues jour/soir, régression E74. Aucun élargissement de la méthode ni de prétention AAA.
 
 Contrôle isolé initial : les quatre phases ont été exécutées sur cette intégration. Aucune capture graphique de lot antérieur n'est revendiquée ni comptée. Rapport isolé `03ab7e1b4d560ebe41b51cea803c665e6d495e078e95c1f8961c84254082808e`, plan QA `8d88bf8755c7c65b3abc641e8980d8c308c8dadc5188117f4912314ea575f3f2`, revue indépendante `d3e97c286f5ae3def391fecaba016d5274ebe9da50870b6156a9d0cb745dc8df`. Reçu de régression prospectif `e0cf54375c5a016bea9121bbf44435e0538aad9249e6eec8711b5ec0feb4e9fc`. Aucune validation utilisateur, Ultra ou VR. Preuves locales non publiées.
+
+## Raccords du plan au terrain · 1er janvier 2027
+
+Les deux cartes de part et d’autre d’une liaison peuvent employer des nords différents. Comparer les coordonnées directement faisait échouer à tort le 006 ↔ 007 et le 007 ↔ 008 dans les deux sens. La vérification emploie la rotation portée par l’entrée du plateau supérieur. Les bâtisseurs conservent leurs coordonnées locales. Au 058, la V2 est l’édition active.
+
+Depuis la racine, `python -B -m unittest discover -s outils/tests -p test_raccords_plan.py` contrôle les 99 jonctions, les repères et les derniers paliers de chaque série disponible sur les plans. Les quatre tests passent, dont les refus d’un décalage de 2,5 cm, d’une transformation déformante et d’une mauvaise édition. Les 97 raccords directs et deux changements d’orientation concordent à moins d’un millimètre. Ces essais de plan laissent à contrôler le contact au sol, la hauteur libre et le passage dans le jeu.

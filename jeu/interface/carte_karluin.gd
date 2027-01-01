@@ -31,7 +31,7 @@ const NOTES={
 	5:"Sous la grande ruine, descends entre les deux statues. Les galeries de la ville se prolongent en direction du puits de remontée.",
 	8:"Les marches débouchent hors du bourg. Le puits de la mine se trouve plus bas, au fond de la cuvette.",
 	9:"Les ruelles circulaires relient les maisons étagées de la mine. Au nord-ouest, le chemin des bains grimpe jusqu’à Shiyaya.",
-	15:"Le mur rencontre ici le bord du plateau. À l’est, la mer de nuages s’étend sous le rempart.",
+	15:"Au pied du mur à prises, emprunte les marches à gauche. Le chemin de ronde surplombe la trouée du ciel.",
 	17:"Les grands battants s’ouvrent au pied de la tour. La porte du chemin de ronde se trouve plus haut sur le flanc voisin."
 }
 
@@ -100,6 +100,45 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 			if c.trace and i<p.voies.size():
 				Plan.bandeaux(c,section[1],2.08 if i==0 else 1.43,couleur)
 
+static func _enceintes(c:Control,zone:Rect2) -> void:
+	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return
+	if not c.plan.has("murs"):
+		var murs:=[]
+		for pan:Array in c.plan.enceintes:
+			var ligne:Array=pan[3]
+			for i in range(0,ligne.size()-1,14):
+				var bout:=ligne.slice(i,i+15)
+				var rect:=Rect2(Vector2(bout[0][0],bout[0][1]),Vector2.ZERO)
+				for p:Array in bout: rect=rect.expand(Vector2(p[0],p[1]))
+				murs.append([rect.grow(6.),bout,pan[2],pan[0]==14])
+		c.plan.murs=murs
+	for mur:Array in c.plan.murs:
+		if not zone.intersects(mur[0]): continue
+		var ep:float=maxf(1.34,mur[2]/c.pas)
+		Plan.bandeaux(c,mur[1],ep+1.6,Color("483846"))
+		Plan.bandeaux(c,mur[1],ep,Color("e3b786" if mur[3] else "d6c3a7"))
+	# Les culées de l'arc sont à cheval sur le débouché du chemin.
+	for q in [Vector2(2858.,-3178.19),Vector2(2839.,-3194.86)]:
+		c.draw_circle(c.localiser(q),6.74/c.pas,Color("796261"))
+
+static func _forteresse(c:Control,zone:Rect2) -> void:
+	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return
+	# Le trait de cuivre garde son altitude. Un liseré sombre le sépare
+	# du chemin bleu au sol quand les passages se superposent.
+	var ronde:Array=c.plan.detours.ronde
+	Plan.bandeaux(c,ronde,maxf(3.,7.36/c.pas),Color("3a3042"))
+	Plan.bandeaux(c,ronde,maxf(2.,5.62/c.pas),Color("c28363"))
+	if c.trace: Plan.bandeaux(c,ronde,1.52,Color("ffe5a0"))
+	var belvedere:Array=c.plan.detours.terrasse_du_ciel[1]
+	c.draw_circle(c.localiser(Vector2(belvedere[0],belvedere[1])),maxf(2.4,6.26/c.pas),Color("d79f6a"))
+	var centre:Vector2=c.localiser(Vector2(3150.,-3500.))
+	c.draw_circle(centre,15.24/c.pas,Color("36405d"))
+	c.draw_arc(centre,15.24/c.pas,.0,TAU,48,Color("f7c889"),1.41,true)
+	for id in [17,19]:
+		var station:Array=c.plan.stations[id]
+		var porte:Vector2=c.localiser(Vector2(station[1],station[2]))
+		c.draw_circle(porte,maxf(1.86,2.77/c.pas),Color("96e1ed") if id==17 else Color("fdaa66"))
+
 static func _ilots(c:Control,zone:Rect2) -> void:
 	for t:Array in c.plan.batiments:
 		var q:=Vector2(t[1],t[2])
@@ -152,6 +191,9 @@ static func dessiner(c:Control) -> void:
 	else:
 		if sous:
 			c.draw_rect(Rect2(Vector2.ZERO,c.size),Color("242340",.88))
-		else: _ilots(c,zone)
+		else:
+			_ilots(c,zone)
+			_enceintes(c,zone)
 		_voies(c,zone,sous)
+		if not sous: _forteresse(c,zone)
 	Plan.borner(c,NOMS,-1 if tout else (1 if sous else 0))
