@@ -32066,11 +32066,19 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 15: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798759210534754800
+        },
+        {
+          "nonce": "ff2882e0218b484bb9833b04bc463942",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "66adfa19f4060cf8ff877c7fc616b7692e31f262",
+          "reason": "authored candidate batch 78285c086022afd16f1f913b033fdb0e2a3e574e00e47ecf1ecff387b1dc0b87",
+          "utc_ns": 1798761983053758400
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "66adfa19f4060cf8ff877c7fc616b7692e31f262",
+      "status": "candidate"
     },
     "l0039": {
       "history": [
