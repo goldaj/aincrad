@@ -411,7 +411,7 @@ func _voies() -> void:
 			if not sol.is_finite(): continue
 			joueur.placer(sol,0.,.0,true)
 		await _attendre(11)
-		var lire_paliers:=i==81 and "--carte" in controle.args
+		var lire_paliers:bool=i==81 and "--carte" in controle.args
 		if lire_paliers:
 			controle._touche(KEY_TAB)
 			await arbre.process_frame
