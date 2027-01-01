@@ -63,7 +63,7 @@ class ToitsDuQuatrieme(unittest.TestCase):
             self.assertGreater(haut,h+6.364)
             self.assertLess(haut,h+8.89)
         for id,fichier,surface,cote in ((591,"graineterie","Semences",9.033),
-                                        (519,"usco","Restaurant",6.64)):
+                                        (519,"usco","Restaurant",6.827)):
             x,h,z=arrivee(id)
             y=dessus(ART/(fichier+".glb"),"Appuis"+surface,Aplomb(x,h+12.,z))
             self.assertAlmostEqual(y,cote,delta=.014)

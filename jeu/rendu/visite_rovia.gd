@@ -99,7 +99,7 @@ const DESSUS={
 	572:25.971,   # salon de porcelaine
 	590:46.816,   # égout du cadran
 	591:9.033,    # panne de la graineterie
-	519:6.640     # croupe du restaurant d’Usco
+	519:6.827     # long pan du restaurant d’Usco
 }
 
 func _depuis_le_ciel(id:int,actuel:Vector3) -> void:
