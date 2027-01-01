@@ -9603,6 +9603,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e01281": {
+      "history": [
+        {
+          "nonce": "f4d42548ebcd498b9772d93d09acbc23",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Diagnostic exact trois logements Cite3 trois niveaux profondeur E01281 E06687 E16985 par maison-residentielle, preuve source et LOD0 independante, sans ouverture de gate generale.",
+          "utc_ns": 1798788315291135500
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "e01283": {
       "history": [
         {
@@ -42454,6 +42468,20 @@
         }
       ],
       "owner": "atelier-artisan",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e06687": {
+      "history": [
+        {
+          "nonce": "f66659316846410888fe07b1e726d493",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Diagnostic exact trois logements Cite3 trois niveaux profondeur E01281 E06687 E16985 par maison-residentielle, preuve source et LOD0 independante, sans ouverture de gate generale.",
+          "utc_ns": 1798788315291135500
+        }
+      ],
+      "owner": "maison-residentielle",
       "pin": null,
       "status": "reserved"
     },
@@ -107931,6 +107959,20 @@
           "owner": "maison-residentielle",
           "reason": "Vague 47: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798774892136470000
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e16985": {
+      "history": [
+        {
+          "nonce": "1444a211cedc4f8ab152a052fcb20d20",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Diagnostic exact trois logements Cite3 trois niveaux profondeur E01281 E06687 E16985 par maison-residentielle, preuve source et LOD0 independante, sans ouverture de gate generale.",
+          "utc_ns": 1798788315291135500
         }
       ],
       "owner": "maison-residentielle",
