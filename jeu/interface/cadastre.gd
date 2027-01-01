@@ -35,7 +35,7 @@ func enregistrer(ligne:Array,largeur:float,ton:Color,bas:bool) -> void:
 
 func indexer(p:Dictionary,galeries:bool,projection:Callable) -> void:
 	for i in p.annexes.size():
-		var bas:=galeries and i>=61 and i<=71
+		var bas:bool=galeries and i>=61 and i<=71
 		enregistrer(p.annexes[i],3.5,ROCHER if bas else RUE,bas)
 	for i in p.voies.size():
 		var mode:String=p.modes[i]
@@ -89,7 +89,7 @@ func constructions(c:Control,zone:Rect2,sous:bool) -> void:
 		var t:Array=c.plan.batiments[i]
 		var q:Vector2=c.localiser(Vector2(t[1],t[2]))
 		var forme:String=t[0]
-		var r:=float(minf(t[3],t[4]))*.5/c.pas
+		var r:float=minf(t[3],t[4])*.5/c.pas
 		if forme in ["arbre","puits","fontaine","tronc"]:
 			var vert:=forme=="arbre" or forme=="tronc"
 			c.draw_circle(q+ombre,r,portee,true,-1.,true)
