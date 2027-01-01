@@ -44,7 +44,9 @@ def chiffre(o, p, u, num, teinte):
             t = a + u * (s * 0.154) + Y * 0.269
             b = a - (u * (s * 0.154) if c == "X" else u * 0) - Y * 0.269
             o.poutre(t, b, 0.067, teinte, LAMPE)
-            for x in (t, b):
+            # Les deux branches du V ont le même pied. Les extrémités du X sont distinctes.
+            bouts = (t,) if c == "V" and s == 1 else (t, b)
+            for x in bouts:
                 o.poutre(x - u * 0.061, x + u * 0.061, 0.04, teinte, LAITON)
 
 

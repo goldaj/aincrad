@@ -206,7 +206,8 @@ def rose(o):
         u,_,v=rotation(k*tau/12)
         a,b,c=u*.193,u*.514,u*(.971 if k%3==0 else .831)
         for s in (-1,1):
-            o.face([p+Y*.008 for p in (a,b+v*(.111*s),c,b)],ACIER if s<0 else OPALE,ÉMAIL)
+            # Le demi-losange s’arrête sur a-c. Le point b est sur cette même arête.
+            o.face([p+Y*.008 for p in (a,b+v*(.111*s),c)],ACIER if s<0 else OPALE,ÉMAIL)
 
 
 def guide(o):
