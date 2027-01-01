@@ -1,5 +1,20 @@
 # Vérifications de la promenade
 
+## Assemblage du 001, du 004 et du 005 avec le 007 · 1er janvier 2027
+
+Sur la cible `3a0d59802`, la copie d’intégration reçoit les douves `778d9ae56`, la butte et les calfats `19543f76c`, les bains et la citerne `d90005fb9`. Les ajouts concurrents de cette fiche ont été conservés. Le nouvel import Godot 4.8 termine sans diagnostic. Les 271 descripteurs réécrits ne diffèrent que par les fins de ligne.
+
+| Épreuve sur la copie assemblée | Contrôles réussis |
+|---|---:|
+| Onze départs autour du chantier, de la butte et du défilé du 004, carte et vol | 143 |
+| Treize départs du 005, des herses à la citerne, carte et halte | 143 |
+| Témoins du plan de Stachion et de la liaison de Lexio | 42 + 13 |
+| Cinq voies du 004 dans les deux sens | 122 |
+| Bains et citerne du 005 dans les deux sens | 15 + 15 |
+| Deux séries sur bureau isolé, six repères du 004 et huit du 005, avec contrechamps | 111 + 144 |
+
+Les **748 contrôles de jeu** passent. Les relevés des 26 tronçons aller et retour totalisent 4 891,37 m sans choc, perte d’appui ou repositionnement. Les vues relues montrent la grève sous le pavillon, les chutes étagées, le quai des calfats, la place de Shiyaya, les claustras des bains et les retombées d’eau de la citerne. Le module du 001 restitue 60 stations. Les dix témoins Python sur les assises, les charpentes navales et les profils de chute passent aussi. Les essais PC sont distincts de la validation des performances, du casque et de l’avis du joueur.
+
 ## Lexio et les liaisons du 007 · 1er janvier 2027
 
 Le lot `33142e614` prolonge le 006 de `046e8e9f1`. Les 14 essais retenus sur PC totalisent **1 128 contrôles sans écart**. Le banc reprend aussi les cartes de Karluin et de Stachion, le trajet du 006 à son parvis, ses dix niveaux et la restitution du plateau voisin. Les 36 destinations du 007, les menus, les atterrissages, la halte, la porte du vent et les vingt niveaux des aiguilles sont éprouvés avec les ressources importées dans Godot 4.8.
