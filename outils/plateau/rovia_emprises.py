@@ -8,12 +8,11 @@ import json
 import mmap
 from pathlib import Path
 import struct
-import tempfile
 
 import numpy as np
 import shapely as sh
 from couture_002 import triangles
-from contours_plan import Contours
+from contours_plan import Contours, enregistrer
 from niveaux_plan import coupes, section
 
 RACINE=Path(__file__).resolve().parents[2]
@@ -174,11 +173,4 @@ if __name__=="__main__":
     sorties={"emprises_rovia.json":produire(args.cache),
              "niveaux_rovia.json":coupes(lire_triangles,json.loads((MONDE/"rovia.json").read_text(encoding="utf-8")))}
     for nom,octets in sorties.items():
-        cible=MONDE/nom
-        if args.verifier:
-            if octets!=cible.read_bytes(): raise ValueError(f"Régénérer {nom}")
-        else:
-            with tempfile.TemporaryDirectory(dir=MONDE) as dossier:
-                f=Path(dossier)/nom
-                f.write_bytes(octets)
-                f.replace(cible)
+        enregistrer(MONDE/nom, octets, args.verifier)

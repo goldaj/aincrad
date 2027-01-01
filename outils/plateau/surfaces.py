@@ -38,20 +38,33 @@ def surfaces(path, prefixe="", *, canal=0):
 
 
 def verifier_surfaces(chemin):
+    bilan_surfaces(chemin)
+
+
+def bilan_surfaces(chemin):
     """Vérifier le relief et les coutures dans les triangles livrés."""
+    maillages = triangles = 0
     for nom,pts,tri,_ in surfaces(chemin):
         # Un coude de ferronnerie à angle droit écrasait sa section
         # lors du transport de la normale. Éprouver le résultat exporté.
         a,b,c = pts[tri].transpose(1,0,2).astype(float)
         aire = np.linalg.norm(np.cross(b-a,c-a),axis=1)
-        if not len(aire) or not np.isfinite(aire).all() or aire.min()<=1e-10:
-            raise ValueError(f"{chemin.name} · surface vide ou triangle écrasé dans {nom}")
-        doubles = faces_reprises(pts,tri)
+        invalides = np.flatnonzero(~np.isfinite(aire) | (aire<=1e-10))
+        if not len(aire):
+            raise ValueError(f"{chemin.name} · surface vide dans {nom}")
+        if len(invalides):
+            raise ValueError(f"{chemin.name} · triangle écrasé dans {nom} · {situer(pts,tri,invalides[0])}")
+        doubles, indice = _reprises(pts,tri)
         if doubles:
-            raise ValueError(f"{chemin.name} · {doubles} faces superposées dans {nom}")
+            raise ValueError(f"{chemin.name} · {doubles} faces superposées dans {nom} · {situer(pts,tri,indice)}")
+        maillages += 1
+        triangles += len(tri)
+    if not maillages:
+        raise ValueError(f"{chemin.name} · aucune surface")
+    return maillages, triangles
 
 
-def faces_reprises(pts, tri):
+def _reprises(pts, tri):
     """Repérer deux triangles de même orientation aux mêmes positions.
 
     Deux pierres accolées peuvent partager un plan. Leurs faces de contact
@@ -67,4 +80,67 @@ def faces_reprises(pts, tri):
     sommets = (np.argmin(t, axis=1)[:, None]+np.arange(3)[None, :])%3
     faces = np.take_along_axis(t, sommets, axis=1)
     cle = np.ascontiguousarray(faces).view(np.dtype((np.void, faces.itemsize*3)))
-    return len(tri)-len(np.unique(cle))
+    doubles = len(tri)-len(np.unique(cle))
+    if not doubles:
+        return 0, None
+    _, indices, comptes = np.unique(cle, return_index=True, return_counts=True)
+    repetees = indices[comptes>1]
+    return doubles, int(repetees.min())
+
+
+def faces_reprises(pts, tri):
+    """Nombre de triangles surnuméraires, comme pour les premières recettes."""
+    return _reprises(pts, tri)[0]
+
+
+def situer(pts, tri, indice):
+    """Repère local GLB en mètres, avant toute transformation de nœud."""
+    x,y,z = pts[tri[indice]].mean(axis=0, dtype="f8")
+    return f"triangle {indice}, centre XYZ ({x:.4f}, {y:.4f}, {z:.4f})"
+
+
+def main():
+    from argparse import ArgumentParser
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("banques", nargs="*", type=Path, help="Fichiers GLB à relire")
+    parser.add_argument("--depuis", help="Inclure les GLB ajoutés ou modifiés sous jeu/art depuis ce commit, même non suivis")
+    args = parser.parse_args()
+    banques = set(p.resolve() for p in args.banques)
+    if args.depuis:
+        racine = Path(__file__).resolve().parents[2]
+
+        def git(*options):
+            return subprocess.check_output(["git", *options], cwd=racine)
+
+        base = git("rev-parse","--verify","--end-of-options",args.depuis+"^{commit}").decode().strip()
+        suivis = git("diff","--no-renames","--name-only","--diff-filter=AMT","-z",base,"--","jeu/art")
+        nouveaux = git("ls-files","--others","--exclude-standard","-z","--","jeu/art")
+        for nom in (suivis+nouveaux).decode("utf-8").split("\0"):
+            if nom.lower().endswith(".glb"):
+                banques.add(racine/nom)
+    if not banques:
+        if not args.depuis:
+            parser.error("Indiquer au moins une banque ou --depuis.")
+        print("Aucune banque GLB modifiée")
+        return 0
+    echecs = 0
+    maillages = triangles = 0
+    for fichier in sorted(banques):
+        try:
+            n, t = bilan_surfaces(fichier)
+        except (ValueError, KeyError, OSError, IndexError, struct.error) as erreur:
+            print(f"{fichier} · {erreur}",file=sys.stderr)
+            echecs += 1
+        else:
+            maillages += n
+            triangles += t
+    print(f"{len(banques)} banques · {maillages} maillages et {triangles} triangles conformes · {echecs} banques à revoir")
+    return int(bool(echecs))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

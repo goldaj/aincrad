@@ -9,12 +9,11 @@ import json
 import mmap
 from pathlib import Path
 import struct
-import tempfile
 
 import numpy as np
 import shapely as sh
 
-from contours_plan import Contours
+from contours_plan import Contours, enregistrer
 from couture_002 import triangles
 
 
@@ -155,21 +154,6 @@ def produire(racine, site, cache=None):
     detail = f" · {contours.lus} repris · {contours.calcules} recalculés" if cache else ""
     print(f"{site} · {len(scene)} lots · {n} formes{detail}", flush=True)
     return (json.dumps(scene, separators=(",", ":"), allow_nan=False)+"\n").encode()
-
-
-def enregistrer(cible, donnees, verifier):
-    if verifier:
-        # Git peut ajouter un CR juste avant l'unique LF final sous Windows.
-        brut = cible.read_bytes()
-        if brut.endswith(b"\r\n"):
-            brut = brut[:-2]+b"\n"
-        if brut != donnees:
-            raise ValueError(f"Régénérer {cible.name}")
-        return
-    with tempfile.TemporaryDirectory(dir=cible.parent) as dossier:
-        f = Path(dossier)/cible.name
-        f.write_bytes(donnees)
-        f.replace(cible)
 
 
 if __name__ == "__main__":

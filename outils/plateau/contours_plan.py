@@ -76,3 +76,19 @@ def controler():
 
 if __name__ == "__main__":
     controler()
+
+
+def enregistrer(cible, donnees, verifier):
+    """Écrire atomiquement un plan compact ou le contrôler sans le modifier."""
+    if verifier:
+        # Git peut ajouter un CR juste avant l'unique LF final sous Windows.
+        brut = cible.read_bytes()
+        if brut.endswith(b"\r\n"):
+            brut = brut[:-2]+b"\n"
+        if brut != donnees:
+            raise ValueError(f"Régénérer {cible.name}")
+        return
+    with tempfile.TemporaryDirectory(dir=cible.parent) as dossier:
+        f = Path(dossier)/cible.name
+        f.write_bytes(donnees)
+        f.replace(cible)
