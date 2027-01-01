@@ -1091,11 +1091,19 @@
           "pin": "fb11995dff1cb5e0533a699fd3517d4e81383e45",
           "reason": "Revision V3c ciblee E47 rideaux et ligatures de joncs, delegation technique owner et autorisation coordinateur; plan intact; QA native a refaire.",
           "utc_ns": 1798763604691922300
+        },
+        {
+          "nonce": "17d943ecd27d4e7a9f05b2c411f4dc5a",
+          "op": "merge",
+          "owner": "maison-residentielle",
+          "pin": "c17a4ac69f42b81cbde1f9b13ef858370a86fa1e",
+          "reason": "Publication native E47 V3c 971/971, 62 captures, regression E46 170/170; revue independante 36ee69f1989ac61111a515ceb9e4b2349113be0a54b175ce9cfae553370cf25a, preuve publication b44c6bcd6f38ea851f699d148e214faf0c013a68260ccc862204ee3c78ae1381.",
+          "utc_ns": 1798764516791605700
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "fb11995dff1cb5e0533a699fd3517d4e81383e45",
-      "status": "candidate"
+      "pin": "c17a4ac69f42b81cbde1f9b13ef858370a86fa1e",
+      "status": "merged"
     },
     "e00049": {
       "history": [
