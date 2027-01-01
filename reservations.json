@@ -9868,11 +9868,19 @@
           "owner": "architecture-interieurs",
           "reason": "Pilote unique haute hauteur Cite5/3 et profil synthetique exact e99793; fabrication originale, validation native et artistique ulterieure obligatoire.",
           "utc_ns": 1798768623755049400
+        },
+        {
+          "nonce": "8e802ca4f51741cf915c93b7265cfcf2",
+          "op": "candidate",
+          "owner": "architecture-interieurs",
+          "pin": "1c77a414fab1a4197a8052dcfeae45655c9fbbc3",
+          "reason": "authored candidate batch f216047ec6b33f4cdabee98d9a8aefeebedb3d377a5483a91a30f6eefa6e80e9",
+          "utc_ns": 1798770782210397300
         }
       ],
       "owner": "architecture-interieurs",
-      "pin": null,
-      "status": "reserved"
+      "pin": "1c77a414fab1a4197a8052dcfeae45655c9fbbc3",
+      "status": "candidate"
     },
     "e03195": {
       "history": [
