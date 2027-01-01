@@ -4,6 +4,8 @@ extends SceneTree
 ## rien écrire. La liste facultative des destinations suit le dossier.
 const Passage=preload("res://interface/plan_passage.gd")
 const Plan=preload("res://interface/carte_etage.gd")
+const Karluin=preload("res://plateau/karluin.gd")
+const Logis=preload("res://interface/plan_logis.gd")
 const Atlas=preload("res://plateau/atlas.gd")
 var ecran:=SubViewport.new()
 var carte:=Passage.new()
@@ -45,6 +47,7 @@ func _regard(d:Dictionary,i:int) -> void:
 	var pose:Array=d.poses[i]
 	var p:=Vector2(pose[0],pose[2])
 	var cap:=(-Vector2(pose[3],pose[4])+p).angle()-PI*.5
+	for c:Control in [carte,rue,quartier]: c.altitude=pose[1]
 	carte.accent=i
 	carte.suivre(p,cap,2)
 	Plan.localiser(carte,i)
@@ -58,9 +61,13 @@ func _verifier_plan(c:Control,sous:bool,id:int) -> void:
 	var r=c.relief_local
 	var n:int=r.actifs.size()
 	maxi=maxi(maxi,n)
-	_verifier(r.visible!=sous and (n==0)==sous and n<=r.MAX_SECTEURS,"Secteurs %d"%id)
-	_verifier(c.cadastre!=null and c.sous_roche()==sous,"Couche %d"%id)
-	if sous: return
+	var karluin:=Karluin.destination(id)
+	var coupe:=karluin and not Logis.choisir(c).is_empty()
+	var masque:=sous or coupe
+	_verifier(r.visible!=masque and (n==0)==masque and n<=r.MAX_SECTEURS,"Secteurs %d"%id)
+	_verifier((karluin or c.cadastre!=null) and c.sous_roche()==sous,"Couche %d"%id)
+	if not coupe: _verifier(c.ouvrages!=null,"Ouvrages %d"%id)
+	if masque: return
 	for coin:Vector2 in [c.ici,c.centre,c.centre+c.size*c.pas*.5]:
 		_verifier((r.transform*coin).distance_to(c.localiser(coin))<.01,"Décalage des axes %d"%id)
 	for cle in r.actifs:
@@ -77,12 +84,13 @@ func _tester(d:Dictionary,i:int,sortie:String) -> void:
 	var apres:=_compter()
 	lectures+=apres-avant
 	var stable:=carte.cadastre
+	var lots:=carte.ouvrages
 	for j in 8:
 		debut=Time.get_ticks_usec()
 		_regard(d,i)
 		await RenderingServer.frame_post_draw
 	relectures+=_compter()-apres
-	_verifier(_compter()==apres and carte.cadastre==stable,"Nouvelle lecture à vue fixe %d"%id)
+	_verifier(_compter()==apres and carte.cadastre==stable and lots==carte.ouvrages,"Nouvelle lecture à vue fixe %d"%id)
 	var image:=ecran.get_texture().get_image()
 	_verifier(image.get_size()==ecran.size,"Dimensions %d"%id)
 	# Une tuile peut déborder sur les marges si la hiérarchie de découpe change.
@@ -90,7 +98,8 @@ func _tester(d:Dictionary,i:int,sortie:String) -> void:
 		var col:=image.get_pixelv(p)
 		_verifier(col.r<.065 and col.g<.12 and col.b<.17,"Débordement %d"%id)
 	if sortie!="-":
-		var fichier:=sortie.path_join(Atlas.depuis_plan(d).to_lower()+"_"+str(id)+".png")
+		var site:="karluin" if Karluin.destination(id) else Atlas.depuis_plan(d).to_lower()
+		var fichier:=sortie.path_join(site+"_"+str(id)+".png")
 		_verifier(image.save_png(fichier)==OK,"Écriture %d"%id)
 	prises+=1
 
@@ -113,12 +122,12 @@ func _lancer() -> void:
 	quartier.draw.connect(_fin)
 	var ids:={}
 	for a in args.slice(1):
-		if not a.is_valid_int() or Atlas.destination(a.to_int())=="":
+		if not a.is_valid_int() or (not Karluin.destination(a.to_int()) and Atlas.destination(a.to_int())==""):
 			push_error("Destination inconnue")
 			quit(2)
 			return
 		ids[a.to_int()]=true
-	for nom:String in Atlas.SITES:
+	for nom:String in ["Karluin"]+Atlas.SITES.keys():
 		var d:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://monde/"+nom.to_lower()+".json"))
 		d.sous_roche=d.get("sous_roche",[]).map(func(id): return int(id))
 		_ouvrir(carte,d,Vector2(4,4),Vector2(581,458),false)

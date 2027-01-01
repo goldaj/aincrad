@@ -1,4 +1,5 @@
 extends Control
+const Ouvrages=preload("res://interface/ouvrages_plan.gd")
 const Cadastre=preload("res://interface/cadastre.gd")
 const ReliefLocal=preload("res://interface/relief_carte.gd")
 const Atlas=preload("res://plateau/atlas.gd")
@@ -18,6 +19,7 @@ var trace:=true
 var accent:=-1
 var selection:Array=[]
 var emprise:Rect2
+var ouvrages:Ouvrages
 var cadastre:Cadastre
 var relief_local:ReliefLocal
 var paysage:Array[Texture2D]=[]
@@ -34,6 +36,7 @@ func effacer() -> void:
 	plan={}
 	en_haut=false
 	paysage.clear()
+	ouvrages=null
 	cadastre=null
 	if relief_local: relief_local.vider()
 	queue_redraw()
@@ -46,6 +49,7 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	interieur=""
 	en_haut=false
 	paysage.clear()
+	ouvrages=null
 	cadastre=null
 	if relief_local: relief_local.vider()
 	if d.get("format","")=="aincrad.zumfut/1":
@@ -54,10 +58,10 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 		paysage.append(load("res://art/rovia/carte.png"))
 		preload("res://interface/carte_rovia.gd").indexer(d)
 	var nom_site:=Atlas.depuis_plan(d)
+	if not relief_local and (not nom_site.is_empty() or d.get("format","")=="aincrad.karluin/1"):
+		relief_local=ReliefLocal.new()
+		add_child(relief_local)
 	if not nom_site.is_empty():
-		if not relief_local:
-			relief_local=ReliefLocal.new()
-			add_child(relief_local)
 		paysage.append(load("res://art/"+nom_site.to_lower()+"/carte.webp"))
 	if d.get("format","")=="aincrad.karluin/1":
 		paysage.append(load("res://art/karluin/carte.png"))
@@ -308,20 +312,27 @@ func _plan_chambre(voie:Array) -> void:
 	draw_string(police,b+Vector2(36.,43.),"Palier    +9,40 m",HORIZONTAL_ALIGNMENT_LEFT,211,15,OR)
 	draw_string(police,a+Vector2(36.,4.),"Rue    +3 m",HORIZONTAL_ALIGNMENT_LEFT,183,15,OR)
 
+func fond_local(site:String,rang:int,masque:bool) -> void:
+	if not relief_local.afficher(plan,site,rang,centre,size,pas,masque):
+		draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+
+func tracer_ouvrages(site:String,zone:Rect2,sous:bool) -> void:
+	if not ouvrages: ouvrages=Ouvrages.new(site)
+	ouvrages.dessiner(self,zone,sous)
+
 func _draw() -> void:
 	if plan.is_empty(): return
 	var site:=Atlas.depuis_plan(plan)
 	if not site.is_empty() and relief_local:
-		if not relief_local.afficher(plan,site,Atlas.SITES[site].RANG,centre,size,pas,sous_roche()):
-			draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+		fond_local(site,Atlas.SITES[site].RANG,sous_roche())
 		Atlas.SITES[site].CARTE.dessiner(self)
+		return
+	if plan.get("format","")=="aincrad.karluin/1":
+		preload("res://interface/carte_karluin.gd").dessiner(self)
 		return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
 	if plan.get("format","")=="aincrad.cristal/1":
 		preload("res://interface/carte_cristal.gd").dessiner(self)
-		return
-	if plan.get("format","")=="aincrad.karluin/1":
-		preload("res://interface/carte_karluin.gd").dessiner(self)
 		return
 	if plan.get("format","")=="aincrad.rovia/1":
 		preload("res://interface/carte_rovia.gd").dessiner(self)

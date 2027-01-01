@@ -3044,6 +3044,10 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 
 - **Assistant** — Sur `coordination/cartes-locales`, conserve les cartes illustrées du disque et ajoute le relief des rues à partir du même maillage que la marche. Les repères ne changent pas de position. Les plans distinguent les rues de surface et celles de Goskai, les bâtiments et les tentes. Le contrôle réutilisable suit les plateaux inscrits dans l’atlas. Le [bilan des cartes](../plateau/essais.md#plans-de-proximité-du-006-au-008--1er-janvier-2027) consigne les mesures, les raccords du 004 au 008 et les grands ouvrages encore à reporter.
 
+- **Assistant** — Après la première intégration `c7b2d2e73`, poursuit sur `coordination/cartes-locales` les contours des décors fixes absents des plans et le report de la méthode au 005. Reprend les appuis des volumes publiés, le lecteur GLB et le cache de contours du 004. Les coupes intérieures restent prioritaires.
+
+- **Assistant** — La même branche livre les [contours des ouvrages](../plateau/essais.md#cartes-et-grands-ouvrages-du-005-au-008--1er-janvier-2027), la lecture du terrain du 005, l’écartement des repères aux entrées proches et le contrôle systématique des coupes et des abords. La projection de la voûte de Goskai est écartée pour conserver les chemins visibles. Les coordonnées des destinations, la marche et les installations du propriétaire sont conservées.
+
 ### Finitions en réserve du 001 · 1er janvier 2027
 
 - **Assistant** — La coordination reprend sur `coordination/reprise-001`, depuis `c7b2d2e73`, les sources laissées en réserve après `778d9ae56`. Les dix-huit repos de la tour, la grotte, Medai et le vestibule restent à produire et à vérifier en copie distincte. Préserver les contacts, les reliefs, les passages au 002 et la copie des auteurs. Les maisons ordinaires du 001 gardent leur circuit de réservation et de validation individuel.

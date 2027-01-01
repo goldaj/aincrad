@@ -35,7 +35,10 @@ void fragment() {
 	vec3 lande=mix(vec3(.415,.587,.466),vec3(.69,.75,.49),smoothstep(1.,23.,h));
 	lande=mix(lande,vec3(.675,.709,.687),smoothstep(21.,64.,h));
 	// Limites du sol de marche (sol_stachion), sans le bruit des textures.
-	if (plateau==6) {
+	if (plateau==5) {
+		lande=mix(vec3(.48,.536,.55),vec3(.733,.70,.639),smoothstep(3.,68.,h));
+		lande=mix(lande,vec3(.548,.56,.597),smoothstep(.24,1.37,length(pente)));
+	} else if (plateau==6) {
 		float angle=atan(xz.y,xz.x+.00001);
 		float ouest=1.-smoothstep(-90.,153.,xz.x);
 		float marais=ouest*smoothstep(-650.,850.,xz.y);

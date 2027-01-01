@@ -73,7 +73,18 @@ func _rues(plan:Dictionary,galeries:bool) -> void:
 			n+=1
 	_verifier(n==index.voies.size(),"Tronçon en trop")
 
+func _numeros() -> void:
+	var taille:=Vector2(581.,458.)
+	for depart:Vector2 in [taille*.5,Vector2(18,16),Vector2(31,430),Vector2(572,18)]:
+		var places:=PackedVector2Array()
+		for i in 5:
+			var p:=Carte.etiquette(depart+Vector2(i,i),taille,depart,places)
+			_verifier(p.distance_to(depart)>=33. and Rect2(Vector2.ZERO,taille).has_point(p),"Flèche sur numéro")
+			for q in places: _verifier(q.distance_to(p)>=28.,"Numéros superposés")
+			places.append(p)
+
 func _initialize() -> void:
+	_numeros()
 	var ouest:Array=JSON.parse_string(FileAccess.get_file_as_string("res://monde/chemins.json")).routes.ouest
 	_tracer({"voies":[ouest]},0,ouest)
 	var tour:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://monde/passages.json")).lieux.Tour

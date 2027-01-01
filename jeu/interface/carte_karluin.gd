@@ -91,6 +91,7 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 		for salle in [Rect2(275.,3152.,20.,16.),Rect2(-247.5,332.5,15.,15.)]:
 			if zone.intersects(salle):
 				c.draw_rect(Rect2(c.localiser(salle.position),salle.size/c.pas),Color("8976ae"))
+	var pistes:=[]
 	for i in p.segments.size():
 		var tunnel:bool=i==2
 		if tunnel!=sous: continue
@@ -98,9 +99,15 @@ static func _voies(c:Control,zone:Rect2,sous:bool) -> void:
 		var largeur:=float(p.largeurs[i]) if i<p.voies.size() else 3.
 		for section:Array in p.segments[i]:
 			if not section[0].intersects(zone): continue
-			Plan.bandeaux(c,section[1],maxf(1.,largeur/c.pas),Color(couleur,.44))
-			if c.trace and i<p.voies.size():
-				Plan.bandeaux(c,section[1],2.08 if i==0 else 1.43,couleur)
+			var w:=maxf(1.,largeur/c.pas)
+			pistes.append([section[1],w,couleur,i])
+			if not sous: Plan.bandeaux(c,section[1],w+1.84,Color("665948"))
+	for ruban:Array in pistes:
+		var j:int=ruban[3]
+		var fond:=Color(ruban[2],.44) if sous else Color("f5e1b5") if j==0 else Color("e4c69d")
+		Plan.bandeaux(c,ruban[0],ruban[1],fond)
+		if c.trace and j<p.voies.size():
+			Plan.bandeaux(c,ruban[0],2.08 if j==0 else 1.43,ruban[2])
 
 static func _enceintes(c:Control,zone:Rect2) -> void:
 	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return
@@ -125,7 +132,7 @@ static func _enceintes(c:Control,zone:Rect2) -> void:
 
 static func _forteresse(c:Control,zone:Rect2) -> void:
 	if not zone.intersects(Rect2(2612.,-3980.,1042.,994.)): return
-	# Le trait de cuivre garde son altitude. Un liseré sombre le sépare
+	# Le ruban de cuivre garde son altitude. Un liseré sombre le sépare
 	# du chemin bleu au sol quand les passages se superposent.
 	var ronde:Array=c.plan.detours.ronde
 	Plan.bandeaux(c,ronde,maxf(3.,7.36/c.pas),Color("3a3042"))
@@ -164,6 +171,8 @@ static func _ilots(c:Control,zone:Rect2) -> void:
 static func dessiner(c:Control) -> void:
 	var p:Dictionary=c.plan
 	var coupe:=Logis.choisir(c)
+	var sous:bool=c.sous_roche()
+	c.fond_local("karluin",5,sous or not coupe.is_empty())
 	if not coupe.is_empty():
 		# La carte d'ensemble cadre chaque pièce. La miniature reste
 		# centrée sur la marche et conserve son échelle.
@@ -179,10 +188,9 @@ static func dessiner(c:Control) -> void:
 		c.pas=pas
 		return
 	var tout:bool=c.pas>5.
-	var sous:bool=(601+c.accent) in p.sous_roche if c.accent>=0 and not c.mini else p.get("sous_voute",false)
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas).grow(18.)
 	var coin:Vector2=c.localiser(Vector2(-5120.,-5120.))
-	if c.paysage.size()>0 and c.paysage[0]:
+	if not c.relief_local.visible and c.paysage.size()>0 and c.paysage[0]:
 		c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*10240./c.pas),false)
 	if tout:
 		c.draw_arc(c.localiser(Vector2.ZERO),4840./c.pas,0.,TAU,240,Plan.OR,1.29,true)
@@ -196,6 +204,7 @@ static func dessiner(c:Control) -> void:
 		else:
 			_ilots(c,zone)
 			_enceintes(c,zone)
+		c.tracer_ouvrages("karluin",zone,sous)
 		_voies(c,zone,sous)
 		if not sous: _forteresse(c,zone)
 	Plan.borner(c,NOMS,-1 if tout else (1 if sous else 0))

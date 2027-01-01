@@ -30,13 +30,36 @@ static func bandeaux(c:Control,points:Array,largeur:float,couleur:Color) -> void
 		dernier=q
 	if t.size()>1: c.draw_polyline(t,couleur,largeur,true)
 
+# Laisser l'ancre sur le lieu. Réserver le numéro choisi, la flèche et la
+# légende avant de disposer les autres numéros autour d'une grappe.
+static func etiquette(ancre:Vector2,taille:Vector2,ici:Vector2,places:PackedVector2Array) -> Vector2:
+	var zone:=Rect2(Vector2.ZERO,taille).grow(-16.)
+	var echelle:=Rect2(0.,taille.y-68.,133.,68.)
+	var depart:=(ancre-ici).angle() if ici.is_finite() and ancre.distance_to(ici)>3. else -.74
+	for rayon:float in [0.,14.,28.,37.,52.,73.,95.]:
+		for i in (1 if rayon==0. else 16):
+			var q:=(ancre+Vector2.from_angle(depart+i*TAU/16.)*rayon).clamp(zone.position,zone.end)
+			if q.distance_to(ici)<33. or q.distance_to(Vector2(39.,36.))<42. or echelle.has_point(q): continue
+			var libre:=true
+			for precedent in places:
+				if q.distance_to(precedent)<28.:
+					libre=false
+					break
+			if libre: return q
+	return ancre
+
 static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur:=Rect2()) -> void:
 	var tout:bool=c.pas>5.
 	var zone:=Rect2(Vector2.ZERO,c.size).grow(14.)
 	var ordre:=range(c.plan.stations.size())
+	var detail:bool=not tout and not c.mini
+	var fleche:Vector2=c.localiser(c.ici) if detail and c.ici.is_finite() else Vector2.INF
+	var places:=PackedVector2Array()
+	var numeros:=[]
 	if c.accent in ordre:
 		ordre.erase(c.accent)
-		ordre.append(c.accent)
+		if detail: ordre.push_front(c.accent)
+		else: ordre.append(c.accent)
 	for i:int in ordre:
 		if is_finite(altitude) and absf(c.plan.poses[i][1]-altitude)>.28: continue
 		if couche>=0 and ((int(c.plan.get("premier",501))+i) in c.plan.sous_roche)!=(couche==1): continue
@@ -50,13 +73,10 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 			q=c.localiser(ici)
 		if not zone.has_point(q): continue
 		var repere:=q
-		if not tout and not c.mini and c.ici.is_finite() and c.cadastre:
-			# Écarter le numéro si la flèche le recouvre. Le trait reste ancré au lieu.
-			var ici:Vector2=c.localiser(c.ici)
-			if ici.distance_to(q)<33.:
-				var axe:=(q-ici).normalized() if ici.distance_to(q)>3. else Vector2(.76,-.65)
-				q=(ici+axe*37.).clamp(Vector2.ONE*17.,c.size-Vector2.ONE*17.)
-				if q.distance_to(ici)<32.: q=ici+ici.direction_to(c.size*.5)*37.
+		if detail:
+			q=etiquette(repere,c.size,fleche,places)
+			places.append(q)
+			if q.distance_to(repere)>1.:
 				c.draw_line(repere,q,SOMBRE,3.8,true)
 				c.draw_line(repere,q,CLAIR,1.8,true)
 				c.draw_circle(repere,2.1,CLAIR,true,-1.,true)
@@ -66,10 +86,17 @@ static func borner(c:Control,noms:Dictionary,couche:=-1,altitude:=-INF,interieur
 			var a:Vector2=c.localiser(Vector2(v[0],v[2]))
 			var visee:=Vector2(v[3]-v[0],v[4]-v[2]).normalized()
 			if a.distance_to(repere)>17.:
-				if c.cadastre: c.draw_dashed_line(repere,a,SOMBRE,3.2,4.)
+				c.draw_dashed_line(repere,a,SOMBRE,3.2,4.)
 				c.draw_dashed_line(repere,a,CHOIX,1.5,4.)
 				c.draw_circle(a,4.,CHOIX,true,-1.,true)
 				c.draw_arc(a,12.,visee.angle()-.51,visee.angle()+.51,12,CHOIX,2.4,true)
+		numeros.append([i,q])
+	# Les traits restent sous les numéros, y compris au croisement de deux renvois.
+	for numero:Array in numeros:
+		var i:int=numero[0]
+		var q:Vector2=numero[1]
+		var t:Array=c.plan.stations[i]
+		var choisi:bool=i==c.accent
 		var rayon:=4.4 if tout else (5. if c.mini else 9.)
 		var ton:Color=CHOIX if choisi else (OR if t[5]!="Extrapolation" else Color("f5a589"))
 		c.draw_circle(q,rayon+2.,SOMBRE,true,-1.,true)
@@ -235,7 +262,7 @@ static func dessiner_plateau(c:Control,noms:Dictionary,galeries:=false) -> void:
 		if not c.cadastre:
 			c.cadastre=Cadastre.new()
 			c.cadastre.indexer(p,galeries,chemin)
-		c.cadastre.rues(c,zone,sous)
+		c.cadastre.rues(c,zone,sous,c.Atlas.depuis_plan(p))
 		c.cadastre.constructions(c,zone,sous)
 	if c.trace and not sous: bandeaux(c,p.axe,2.38,OR)
 	borner(c,noms,int(sous) if galeries and not tout else -1)
