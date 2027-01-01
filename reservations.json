@@ -3365,6 +3365,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e00212": {
+      "history": [
+        {
+          "nonce": "b902841b3e034b9e9e58aeac0c4ef876",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00213": {
       "history": [
         {
@@ -4608,6 +4622,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 81: production originale de 30 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798788839999328700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e00354": {
+      "history": [
+        {
+          "nonce": "4e405b57b0334a04aa175b0e48c73317",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
         }
       ],
       "owner": "architecture-interieurs",
@@ -7538,6 +7566,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e00733": {
+      "history": [
+        {
+          "nonce": "ee7c508fdc9047309b45930279bdb495",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00735": {
       "history": [
         {
@@ -7994,6 +8036,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 20: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798761821797820400
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e00810": {
+      "history": [
+        {
+          "nonce": "ebe25cfedeba4fc7a7c59577acdd5820",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
         }
       ],
       "owner": "architecture-interieurs",
@@ -9309,6 +9365,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e00991": {
+      "history": [
+        {
+          "nonce": "0d0fad2e43ee4732b1b654cba2edd074",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e00993": {
       "history": [
         {
@@ -9471,6 +9541,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 6: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798755374011772400
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e01024": {
+      "history": [
+        {
+          "nonce": "cf08dfa14bc6472fa88f9f8105023351",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
         }
       ],
       "owner": "architecture-interieurs",
@@ -10877,6 +10961,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e01203": {
+      "history": [
+        {
+          "nonce": "e317737b63954c54873f2d12fb891125",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e01204": {
       "history": [
         {
@@ -11921,6 +12019,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 32: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798767405278746800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e01358": {
+      "history": [
+        {
+          "nonce": "8f60090a462f4d89a811a2446ffd05a2",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
         }
       ],
       "owner": "architecture-interieurs",
@@ -13467,6 +13579,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e01567": {
+      "history": [
+        {
+          "nonce": "ff5710861bcf456ab08ba9b8bc6fa6aa",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e01568": {
       "history": [
         {
@@ -13545,6 +13671,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 85: production originale de 30 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798790312581578800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e01575": {
+      "history": [
+        {
+          "nonce": "00ca12e91168407ab9026425cc0bc66b",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
         }
       ],
       "owner": "architecture-interieurs",
@@ -13811,6 +13951,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 29: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798766026229897600
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e01614": {
+      "history": [
+        {
+          "nonce": "f6ac9791d2e84522a3709ea3dc67b8fd",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
         }
       ],
       "owner": "architecture-interieurs",
@@ -16698,6 +16852,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02003": {
+      "history": [
+        {
+          "nonce": "63bb0e0491cd4c67b845906edbf56227",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02005": {
       "history": [
         {
@@ -17832,6 +18000,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02156": {
+      "history": [
+        {
+          "nonce": "490cb776aa04460f805fe2dff57120b3",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904479964200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02157": {
       "history": [
         {
@@ -17980,6 +18162,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 87 alternative combinee prospective : 30 interieurs ordinaires architecture + 10 Cite4 H-only individuellement controles source; QA native et artistique differees; aucun ordre de creation ni approbation CAS.",
           "utc_ns": 1798807568559033612
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e02177": {
+      "history": [
+        {
+          "nonce": "c7084247b63640b9998ce9ea28f8315d",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -18588,6 +18784,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02277": {
+      "history": [
+        {
+          "nonce": "736a669a667f42c1ba46623e7f056542",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02278": {
       "history": [
         {
@@ -19016,6 +19226,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 41: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798771857987521300
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e02343": {
+      "history": [
+        {
+          "nonce": "0d33426c528e474bae78f6673ae26d2e",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -22928,6 +23152,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e02911": {
+      "history": [
+        {
+          "nonce": "0da33992b5b547c68cb5557d17edec10",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e02914": {
       "history": [
         {
@@ -24692,6 +24930,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03154": {
+      "history": [
+        {
+          "nonce": "f7adeaf3dd1d44a78eb622fecc467a76",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03156": {
       "history": [
         {
@@ -25190,6 +25442,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03218": {
+      "history": [
+        {
+          "nonce": "bfd2ddb6f21f40ed837e3b710bf70fb5",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03220": {
       "history": [
         {
@@ -25548,6 +25814,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 52: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798778025955411800
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03269": {
+      "history": [
+        {
+          "nonce": "daa5c4fd1bee431e9529a4ab180189d5",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -26024,6 +26304,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 4: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798754759614986900
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03321": {
+      "history": [
+        {
+          "nonce": "8495408819824415820108673dde5b5c",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -26828,6 +27122,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03430": {
+      "history": [
+        {
+          "nonce": "59e20bb97928460da3e82b147a7acb6c",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03432": {
       "history": [
         {
@@ -26864,6 +27172,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 58: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798780722732761700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03435": {
+      "history": [
+        {
+          "nonce": "8619ba588af949a4b2ecabb24515bb17",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -28593,6 +28915,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e03671": {
+      "history": [
+        {
+          "nonce": "4207a53637e84c268d79e259e12acb2f",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e03672": {
       "history": [
         {
@@ -29581,6 +29917,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 49: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798776744502603200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03810": {
+      "history": [
+        {
+          "nonce": "e95567a3ebd442818159670d9ee21c22",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -30799,6 +31149,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 84: production originale de 30 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798789764847588100
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e03948": {
+      "history": [
+        {
+          "nonce": "ed226352ee7b40c2ad5a2cd4fa1b366b",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -32107,6 +32471,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e04121": {
+      "history": [
+        {
+          "nonce": "678f67665d9346f1baf793893b68ac0e",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e04122": {
       "history": [
         {
@@ -33151,6 +33529,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 77: production originale de 50 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798787234464633000
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e04250": {
+      "history": [
+        {
+          "nonce": "02538014f4fc45f096eaed2638fd9d76",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -35047,6 +35439,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "e04492": {
+      "history": [
+        {
+          "nonce": "f90ae7146718423cb4dc49d5eb8fbc07",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
     "e04495": {
       "history": [
         {
@@ -36441,6 +36847,20 @@
           "owner": "architecture-interieurs",
           "reason": "Vague 67: production originale de 90 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798783782957309200
+        }
+      ],
+      "owner": "architecture-interieurs",
+      "pin": null,
+      "status": "reserved"
+    },
+    "e04686": {
+      "history": [
+        {
+          "nonce": "83670697486c4b77ab5deeb60911018c",
+          "op": "reserve",
+          "owner": "architecture-interieurs",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "architecture-interieurs",
@@ -133790,6 +134210,34 @@
       "pin": null,
       "status": "reserved"
     },
+    "r0872": {
+      "history": [
+        {
+          "nonce": "393b933de85a4a4d8954fc853f147d65",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0874": {
+      "history": [
+        {
+          "nonce": "b901207d1b1c4e01823ea97136fe858e",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "r0877": {
       "history": [
         {
@@ -133798,6 +134246,48 @@
           "owner": "maison-residentielle",
           "reason": "W94 prospective exact 71: architecture 30 locked source-qualified; artisan 12 V3, potions 15 V4 and residence 14 V3 reviewed typed binders. Exact actual CAS, per-address strict source gate before export, independent raw5 audit. Not authorization.",
           "utc_ns": 1798827041495568700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0880": {
+      "history": [
+        {
+          "nonce": "3f8488a6a8b44588ab8212dc1792bb46",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0891": {
+      "history": [
+        {
+          "nonce": "9bff6a80402145658ac6a2e502829691",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0892": {
+      "history": [
+        {
+          "nonce": "2f3f268c0b6c42c6bda45d59e563d3e6",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "maison-residentielle",
@@ -133818,6 +134308,34 @@
       "pin": null,
       "status": "reserved"
     },
+    "r0909": {
+      "history": [
+        {
+          "nonce": "9f841a31440445f3a308d22c8aaed27c",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0913": {
+      "history": [
+        {
+          "nonce": "6409d9bff3824be89cafb667501bece2",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "r0920": {
       "history": [
         {
@@ -133826,6 +134344,76 @@
           "owner": "maison-residentielle",
           "reason": "W94 prospective exact 71: architecture 30 locked source-qualified; artisan 12 V3, potions 15 V4 and residence 14 V3 reviewed typed binders. Exact actual CAS, per-address strict source gate before export, independent raw5 audit. Not authorization.",
           "utc_ns": 1798827041495568700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0921": {
+      "history": [
+        {
+          "nonce": "c84dc061305e4ac7bf9a01bded85254c",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0933": {
+      "history": [
+        {
+          "nonce": "eb219d701b954e0db1d29fe58b8dab2f",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0936": {
+      "history": [
+        {
+          "nonce": "6ee3f8ed00ca4890a5fdaa7e0486b9fb",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0944": {
+      "history": [
+        {
+          "nonce": "a0089683e0b645fcba02ea5f192e0666",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0952": {
+      "history": [
+        {
+          "nonce": "0877285ae38649978c9168e2047ac569",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "maison-residentielle",
@@ -133846,6 +134434,48 @@
       "pin": null,
       "status": "reserved"
     },
+    "r0992": {
+      "history": [
+        {
+          "nonce": "aaf5cc219274441f88f2aeaddec82e9e",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0998": {
+      "history": [
+        {
+          "nonce": "068897b81b1b4f6b87f6bc6a18092bfd",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r0999": {
+      "history": [
+        {
+          "nonce": "ee438db613914c0a981a9c68e7652f1b",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "r1005": {
       "history": [
         {
@@ -133854,6 +134484,34 @@
           "owner": "maison-residentielle",
           "reason": "W94 prospective exact 71: architecture 30 locked source-qualified; artisan 12 V3, potions 15 V4 and residence 14 V3 reviewed typed binders. Exact actual CAS, per-address strict source gate before export, independent raw5 audit. Not authorization.",
           "utc_ns": 1798827041495568700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1008": {
+      "history": [
+        {
+          "nonce": "6c56fb68506347faaf1d95d66e6e5fca",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1022": {
+      "history": [
+        {
+          "nonce": "882294891d20450595c6a9d87a02cbac",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "maison-residentielle",
@@ -133874,6 +134532,104 @@
       "pin": null,
       "status": "reserved"
     },
+    "r1047": {
+      "history": [
+        {
+          "nonce": "e20bf630e1da4664bc9c085433080b3a",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1050": {
+      "history": [
+        {
+          "nonce": "c82b1ecfdbdc4d1fb39c723ea00cb85f",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1077": {
+      "history": [
+        {
+          "nonce": "b7194416bb6244a6900e3e1587250b84",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1078": {
+      "history": [
+        {
+          "nonce": "e1eca885903c4f46ad6e3bfc3ac1b50b",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1090": {
+      "history": [
+        {
+          "nonce": "cb285a32ad9b4730b6cd4cfc9e9434bf",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1092": {
+      "history": [
+        {
+          "nonce": "dff3d25715f64366b681d638c4fd37d7",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1103": {
+      "history": [
+        {
+          "nonce": "6df234ccd7194a7baa06010c00f362b9",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "r1112": {
       "history": [
         {
@@ -133882,6 +134638,20 @@
           "owner": "maison-residentielle",
           "reason": "W94 prospective exact 71: architecture 30 locked source-qualified; artisan 12 V3, potions 15 V4 and residence 14 V3 reviewed typed binders. Exact actual CAS, per-address strict source gate before export, independent raw5 audit. Not authorization.",
           "utc_ns": 1798827041495568700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1160": {
+      "history": [
+        {
+          "nonce": "ef55d56c807d4fa7b8e45b9f615772d0",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "maison-residentielle",
@@ -133910,6 +134680,48 @@
           "owner": "maison-residentielle",
           "reason": "W94 prospective exact 71: architecture 30 locked source-qualified; artisan 12 V3, potions 15 V4 and residence 14 V3 reviewed typed binders. Exact actual CAS, per-address strict source gate before export, independent raw5 audit. Not authorization.",
           "utc_ns": 1798827041495568700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1255": {
+      "history": [
+        {
+          "nonce": "7886b96d020941d5b7defb4c57e8a47e",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1261": {
+      "history": [
+        {
+          "nonce": "8abb7c8271ad4f8dbd89f8c0e3bdf5b3",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1274": {
+      "history": [
+        {
+          "nonce": "853addfcccb54c32a5e3e32871e9e6d0",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "maison-residentielle",
@@ -133958,6 +134770,20 @@
       "pin": null,
       "status": "reserved"
     },
+    "r1366": {
+      "history": [
+        {
+          "nonce": "46281360914c4707a55fa8647db5e934",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
     "r1474": {
       "history": [
         {
@@ -133980,6 +134806,20 @@
           "owner": "maison-residentielle",
           "reason": "W94 prospective exact 71: architecture 30 locked source-qualified; artisan 12 V3, potions 15 V4 and residence 14 V3 reviewed typed binders. Exact actual CAS, per-address strict source gate before export, independent raw5 audit. Not authorization.",
           "utc_ns": 1798827041495568700
+        }
+      ],
+      "owner": "maison-residentielle",
+      "pin": null,
+      "status": "reserved"
+    },
+    "r1558": {
+      "history": [
+        {
+          "nonce": "1ccbf97742ce4f0f98e8bacd48140843",
+          "op": "reserve",
+          "owner": "maison-residentielle",
+          "reason": "Combined exact R30 residential and W98 architecture global indices 60..89, separate literal owner partitions; fresh native dry/CAS before actual per-key strict source gate, failures remain reserved HOLD, no substitution or source/native PASS claim.",
+          "utc_ns": 1798830904480964700
         }
       ],
       "owner": "maison-residentielle",
