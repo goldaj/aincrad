@@ -17,6 +17,10 @@ func _controle_plan(_id:int,_carte:Control,_ici:Vector3) -> void:
 func _repere_initial(_nom:String) -> int:
 	return -1
 
+# Le trait de carte peut aboutir au centre du donjon. À pied, rejoindre la porte.
+func _terminus(_nom:String) -> int:
+	return -1
+
 func _trajets() -> Dictionary:
 	return {}
 
@@ -236,6 +240,22 @@ func _parcours_banc(site:String,propriete:String) -> void:
 		ident=site.to_lower()+"_voie_"+nom
 		var cote:bool=trajet[0].size()==3
 		var debut:int=-1 if cote else _repere_initial(nom)
+		var entree:int=-1 if cote else _terminus(nom)
+		if entree>=0:
+			var cible:Array=d.poses[entree-int(d.premier)]
+			var seuil:=Vector2(cible[0],cible[2])
+			var fin:=Vector2(trajet[-1][0],trajet[-1][1])
+			var coupe:=-1
+			for i in range(trajet.size()-2,-1,-1):
+				var a:=Vector2(trajet[i][0],trajet[i][1])
+				var b:=Vector2(trajet[i+1][0],trajet[i+1][1])
+				if seuil.distance_to(Geometry2D.get_closest_point_to_segment(seuil,a,b))<.3:
+					coupe=i
+					break
+			_ok(coupe>=0 and seuil.distance_to(fin)<36.,"axe_entree")
+			if coupe<0 or seuil.distance_to(fin)>=36.: continue
+			trajet.resize(coupe+1)
+			trajet.append([seuil.x,seuil.y])
 		if debut>=0:
 			# Le trait de carte peut partir du centre d’un vantail fermé.
 			# Partir de la véritable position de voyage dans les deux sens.
@@ -278,3 +298,5 @@ func _parcours_banc(site:String,propriete:String) -> void:
 			print(ident," ",m)
 			_ok(fait and m.chocs==0 and ecart<.19 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
+			if entree>=0 and sens==0:
+				_ok(passages.trouver()==passages.PORTES.find_key(entree) and not passages._indication(passages.trouver()).is_empty(),"porte")

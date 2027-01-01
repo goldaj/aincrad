@@ -32,6 +32,16 @@ func _vol_vertical(id:int,attendu:Vector3) -> void:
 		jeu._repere(id)
 		await _attendre(18)
 		return
+	if id in [715,732]:
+		# La galerie de la porte et l'affût ont une vraie couverture.
+		var haut:Vector3=passages.appui(joueur.position+Vector3.UP*18.)
+		print(ident," · toit sur axe ",haut," depuis ",joueur.position)
+		_ok(haut.is_finite() and haut.y>attendu.y+2.6 and haut.y<attendu.y+18.,"toiture")
+		await _poser_vol(attendu,2.4,"sous_abri")
+		if haut.is_finite(): await _poser_vol(haut,18.,"sur_abri")
+		jeu._repere(id)
+		await _attendre(18)
+		return
 	if id!=ST.SEUIL:
 		await super._vol_vertical(id,attendu)
 		return
@@ -61,6 +71,9 @@ func _altitude_sonde(nom:String) -> float:
 
 func _repere_initial(nom:String) -> int:
 	return ST.SEUIL if nom in ["lisiere","0"] else -1
+
+func _terminus(nom:String) -> int:
+	return ST.PARVIS if nom=="6" else -1
 
 func _trajets() -> Dictionary:
 	var d:Dictionary=passages.plan

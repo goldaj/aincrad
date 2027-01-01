@@ -84,7 +84,9 @@ def main():
         from stachion_strates_plan import CENTRE, MONTEE, PASSAGE, RETOUR, axes
         u,v = axes(terrain.plan["voies"][14])
         detour = []
-        for x,y,z in [(0., -100., -45.), *MONTEE, *PASSAGE[1:], *RETOUR[1:], (0., -100.,42.)]:
+        for x,y,z in [(0., -100., -44.), (13.5, -100., -42.),
+                      *MONTEE, *PASSAGE[1:], *RETOUR[1:],
+                      (-13.5, -100., 42.), (0., -100., 44.)]:
             a,b = (k+i*x+j*z for k,i,j in zip(CENTRE,u,v,strict=True))
             detour.append((a,max(y,terrain.hauteur(a,b)),b))
         ajouter(traces, "strates", detour)
