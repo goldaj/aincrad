@@ -35337,11 +35337,19 @@
           "owner": "atelier-potions",
           "reason": "Vague 20: production originale de 120 interieurs ordinaires; QA native et artistique differes; aucune publication avant validation.",
           "utc_ns": 1798761821798822500
+        },
+        {
+          "nonce": "67760aacb7e045999fb0fcd733f5d421",
+          "op": "candidate",
+          "owner": "atelier-potions",
+          "pin": "81a8f565521716d9877c9e3658767bd8428b8750",
+          "reason": "authored candidate batch b5d2db33998a3c25ccc97a9d5bad068bb34937759bb413fb67d8518033d251f9",
+          "utc_ns": 1798767208925090700
         }
       ],
       "owner": "atelier-potions",
-      "pin": null,
-      "status": "reserved"
+      "pin": "81a8f565521716d9877c9e3658767bd8428b8750",
+      "status": "candidate"
     },
     "e14302": {
       "history": [
