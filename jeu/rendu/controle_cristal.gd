@@ -144,6 +144,41 @@ func verifier(visite:RefCounted) -> void:
 	joueur.fait.disconnect(v._obstacle)
 
 
+func _aller_retour_006() -> bool:
+	# La chambre et le pavillon donnent sur des axes différents.
+	var chambre:Node3D=p.salle
+	v._regard(Vector3.LEFT,.0)
+	c._touche(KEY_E)
+	v._ok(p.bascule<0 and p.tour_005() and p._indication(Tour.SORTIE).is_empty(),"dos_006")
+	v._regard(Vector3.RIGHT,.0)
+	v._ok(not p._indication(Tour.SORTIE).is_empty(),"face_006")
+	c._touche(KEY_E)
+	await v._attendre_seuil()
+	var arrivee:bool=p.talpha!=null and p.plateau()==6
+	v._ok(arrivee and not is_instance_valid(chambre) and not p.banques.has("tour_cristal") and v._memoire_001(),"arrivee_006")
+	if not arrivee: return false
+	var pavillon:Node3D=p.salle
+	var attendu:Vector3=p.Stachion.position(p.plan,p.Stachion.SEUIL)
+	v._ok(joueur.position.distance_to(attendu)<.14 and joueur.is_on_floor(),"pied_006")
+	v._ok(-joueur.camera.global_basis.z.dot(p.Stachion.SORTIE)>.98,"regard_006")
+	if v.album: await c._photo("arrivee_pavillon")
+	var pied:Vector3=p.Stachion.PORTE+p.Stachion.SORTIE*1.35
+	if not await v._suivre(pied):
+		v._ok(false,"approche_005")
+		return false
+	v._regard(p.Stachion.SORTIE,.0)
+	c._pad(JOY_BUTTON_B)
+	v._ok(p.trouver()==Tour.SORTIE and p.bascule<0 and p._indication(Tour.SORTIE).is_empty(),"dos_005")
+	v._regard(-p.Stachion.SORTIE,.0)
+	v._ok(not p._indication(Tour.SORTIE).is_empty(),"face_005")
+	c._pad(JOY_BUTTON_B)
+	await v._attendre_seuil()
+	var retour:bool=p.tour_005() and not p.talpha
+	v._ok(retour and not is_instance_valid(pavillon) and p.trouver()==Tour.SORTIE and joueur.is_on_floor() and v._memoire_001(),"retour_005")
+	if retour:
+		v._ok(joueur.position.distance_to(p.salle.position+Tour.palier(p.plan,Tour.SORTIE))<.14,"pied_005")
+	return retour
+
 func _traversees() -> void:
 	var complet:Array=p.plan.montee.duplicate()
 	var court:Array=p.plan.seconde.duplicate()
@@ -155,15 +190,10 @@ func _traversees() -> void:
 	if not await _marche("montee",complet): return
 	v._regard(Vector3.RIGHT,-.01)
 	v._ok(p.trouver()==Tour.SORTIE,"dernier_palier")
-	c._touche(KEY_E)
-	await v._attendre(4)
-	v._ok(p.tour_005() and p.bascule<0,"limite")
 	await _carte("sortie")
 	await v._verifier_halte()
 	if not p.tour_005(): return
-	p.entrer_cristal(Tour.SORTIE)
-	await v._attendre(20)
-	v._ok(p.tour_005() and p.trouver()==Tour.SORTIE and joueur.is_on_floor() and v._memoire_001(),"retour_006_simule")
+	if not await _aller_retour_006(): return
 	# Le regard porte à l'ouest et vers les marches en contrebas.
 	var regard:=Vector3(-cos(.324),-sin(.324),.0)
 	v._ok(regard.angle_to(-joueur.camera.global_basis.z)<.003,"regard_retour_006")

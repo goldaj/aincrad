@@ -40,7 +40,7 @@ static func indication(p:Node,id:int,bouton:String) -> String:
 	if id==SORTIE and not interieur: return ""
 	var dir:Vector3=VERS_LA_PORTE[id-BAS] if interieur else VERS_LE_FUT[id-BAS]
 	if dir.dot(-p.joueur.camera.global_basis.z)<.09: return ""
-	if id==SORTIE: return "Le passage du 006 est fermé"
+	if id==SORTIE: return bouton+"    Franchir le seuil du pavillon    ·    Plateau 006"
 	if interieur:
 		return bouton+("    Rejoindre le chemin de ronde" if id==RONDE else "    Revenir dans le dédale")
 	return bouton+("    Petite porte de la tour" if id==RONDE else "    Entrer dans la tour du cristal")

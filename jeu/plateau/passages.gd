@@ -225,7 +225,9 @@ func position_seuil(id:int, interieur:bool) -> Vector3:
 func trouver() -> int:
 	if joueur.libre or joueur.mode_vr: return -1
 	if talpha:
-		return TOUR_DUNES if talpha.proche(joueur.position)==Stachion.PARVIS else -1
+		var action:=talpha.proche(joueur.position)
+		if action==Stachion.PARVIS: return TOUR_DUNES
+		return Cristal.SORTIE if action==Stachion.SEUIL else -1
 	if ruines:
 		var action:=ruines.proche(joueur.position)
 		if action==Karluin.PARVIS: return Cristal.BAS
@@ -274,6 +276,8 @@ func _indication(id:int) -> String:
 		var texte:=interieurs.indication(self,id)
 		return bouton+"    "+texte if not texte.is_empty() else ""
 	if Galerie.CONSEILS.has(id): return bouton+"    "+Galerie.CONSEILS[id]
+	if id==Cristal.SORTIE and talpha:
+		return bouton+"    Revenir dans la chambre du cristal    ·    Plateau 005" if joueur.camera.global_basis.z.dot(Stachion.SORTIE)>.09 else ""
 	if id in [Cristal.BAS,Cristal.RONDE,Cristal.SORTIE]: return Cristal.indication(self,id,bouton)
 	if id==PARVIS: return bouton+"    Entrer dans la tour du 002    ·    Niveau 1"
 	if id==FORTERESSE:
@@ -334,7 +338,7 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
-		if bascule==Cristal.SORTIE: bascule=-1
+		if bascule==Cristal.SORTIE and _indication(bascule).is_empty(): bascule=-1
 		if bascule in [BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE,Cristal.BAS,Cristal.RONDE,Cristal.SORTIE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if bascule==Galerie.CACHE:
@@ -361,6 +365,9 @@ func transition(dt:float) -> bool:
 				liberer(true)
 				fondu=etat
 				entrer(PORTES[id])
+			elif id==Cristal.SORTIE:
+				if tour_005(): vers_stachion(Stachion.SEUIL)
+				elif talpha: entrer_cristal(Cristal.SORTIE)
 			elif id in [Cristal.BAS,Cristal.RONDE]:
 				if tour_005(): vers_karluin(Karluin.HAUT if id==Cristal.RONDE else Karluin.PARVIS,true)
 				else: entrer_cristal(id)
