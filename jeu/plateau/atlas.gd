@@ -3,7 +3,8 @@ extends RefCounted
 ## de géométrie. Le plan et les maillages ne s'ouvrent qu'à la première visite.
 const SITES={
 	"Stachion":preload("res://plateau/stachion.gd"),
-	"Lexio":preload("res://plateau/lexio.gd")
+	"Lexio":preload("res://plateau/lexio.gd"),
+	"Friben":preload("res://plateau/friben.gd")
 }
 
 static func destination(id:int) -> String:

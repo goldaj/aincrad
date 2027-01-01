@@ -12,6 +12,7 @@ const Karluin=preload("res://plateau/karluin.gd")
 var ruines:Karluin
 const Stachion=preload("res://plateau/stachion.gd")
 const Lexio=preload("res://plateau/lexio.gd")
+const Friben=preload("res://plateau/friben.gd")
 const Atlas=preload("res://plateau/atlas.gd")
 const Paysage=preload("res://plateau/paysage.gd")
 var paysage:Paysage
@@ -35,14 +36,22 @@ const Cristal=preload("res://plateau/cristal_005.gd")
 const TOUR_DUNES=312
 const PORTE_VENT=313
 const TOUR_AIGUILLES=314
+const PORTE_LAC=315
+const TOUR_NACRES=316
+# Une même entrée fournit le trajet direct, le retour, le texte et l'orientation.
+const RACCORDS={
+	PORTE_VENT:{"depart":Stachion.PARVIS,"arrivee":Lexio,"titre":"du vent"},
+	PORTE_LAC:{"depart":Lexio.PARVIS,"arrivee":Friben,"titre":"du lac"}
+}
 # Les tours à parures propres partagent le lecteur, les paliers, la carte et la halte.
 # Le nombre de niveaux ne modifie jamais le rang du plateau.
 const TOURS={
 	Rovia.PARVIS:{"plateau":4,"serie":"granit","nombre":20,"titre":"Tour du sud","fin":FORTERESSE},
 	Stachion.PARVIS:{"plateau":6,"serie":"dunes","local":true,"nombre":10,"titre":"Tour du désert","fin":PORTE_VENT},
-	Lexio.PARVIS:{"plateau":7,"serie":"aiguilles","local":true,"nombre":20,"titre":"Tour des aiguilles","fin":-1}
+	Lexio.PARVIS:{"plateau":7,"serie":"aiguilles","local":true,"nombre":20,"titre":"Tour des aiguilles","fin":PORTE_LAC},
+	Friben.PARVIS:{"plateau":8,"serie":"nacres","local":true,"nombre":20,"titre":"Tour des Nacres","fin":-1}
 }
-const PORTES={TOUR_AIGUILLES:Lexio.PARVIS,TOUR_GRANIT:Rovia.PARVIS,TOUR_DUNES:Stachion.PARVIS,TOUR_SOMBRE:Zumfut.PARVIS,PARVIS:Urbus.PARVIS}
+const PORTES={TOUR_NACRES:Friben.PARVIS,TOUR_AIGUILLES:Lexio.PARVIS,TOUR_GRANIT:Rovia.PARVIS,TOUR_DUNES:Stachion.PARVIS,TOUR_SOMBRE:Zumfut.PARVIS,PARVIS:Urbus.PARVIS}
 const SEUIL_002:=Vector3(2245.,0.,8120.)
 const AXE_002:=Vector3(.6,0.,.8)
 const CENTRE_002:=Vector3(2320.,0.,8220.)
@@ -127,10 +136,10 @@ func changer_niveau(sens:int) -> void:
 	if porte>=0 and n==0:
 		_vers_parvis(porte,true)
 		return
-	if porte==Stachion.PARVIS and n>nombre_niveaux():
-		vers_atlas(Lexio.SEUIL)
+	if TOURS.has(porte) and TOURS[porte].get("local",false) and n>nombre_niveaux():
+		var fin:int=TOURS[porte].fin
+		if RACCORDS.has(fin): vers_atlas(RACCORDS[fin].arrivee.SEUIL)
 		return
-	if porte==Lexio.PARVIS and n>nombre_niveaux(): return
 	if porte==Rovia.PARVIS and n>nombre_niveaux():
 		vers_karluin(Karluin.SEUIL)
 		return
@@ -178,6 +187,7 @@ func _quitter_palier(n:int,retour:bool) -> void:
 		if n==nombre_niveaux(): aide="Descends le colimaçon    ·    M   Plan" if tour_004() else "Prends le colimaçon à droite    ·    M   Plan"
 		elif n>1: aide="Vers le niveau %d    ·    Tab   Mini-carte"%(n-1)
 		elif entree==Stachion.PARVIS: aide="Retour au désert    ·    M   Plan"
+		elif entree==Friben.PARVIS: aide="Retour au lac    ·    M   Plan"
 		elif entree==Lexio.PARVIS: aide="Retour aux aiguilles    ·    M   Plan"
 		else: aide="Retour au quai du canyon    ·    M   Plan" if tour_004() else "Retour à la porte sud    ·    M   Plan"
 	jeu.interface.hud.avis(aide,3.7)
@@ -243,7 +253,8 @@ func trouver() -> int:
 		var action:=paysage.proche(joueur.position)
 		if action<0: return -1
 		if action==Stachion.SEUIL: return Cristal.SORTIE
-		if action==Lexio.SEUIL: return PORTE_VENT
+		for cle:int in RACCORDS:
+			if action==RACCORDS[cle].arrivee.SEUIL: return cle
 		if PORTES.values().has(action): return PORTES.find_key(action)
 		return -1
 	if ruines:
@@ -302,18 +313,24 @@ func _indication(id:int) -> String:
 		return bouton+"    Franchir la porte de la forteresse    ·    Plateau 005"
 	if id==BARQUE:
 		return bouton+"    Franchir la porte à la barque    ·    Plateau 004" if joueur.camera.global_basis.z.z>.05 else ""
-	if id==PORTE_VENT:
-		if paysage is Lexio:
-			return bouton+"    Revenir dans la tour du désert    ·    Plateau 006" if joueur.camera.global_basis.z.dot(Lexio.SORTIE)>.09 else ""
-		if entree!=Stachion.PARVIS or niveau!=nombre_niveaux(): return ""
+	if RACCORDS.has(id):
+		var lien:Dictionary=RACCORDS[id]
+		var cible:Script=lien.arrivee
+		if paysage and paysage.get_script()==cible:
+			var precedent:Dictionary=TOURS[lien.depart]
+			var retour:="    Revenir dans la %s    ·    Plateau %03d"%[String(precedent.titre).replace("Tour ","tour "),precedent.plateau]
+			return bouton+retour if joueur.camera.global_basis.z.dot(cible.SORTIE)>.09 else ""
+		if entree!=lien.depart or niveau!=nombre_niveaux(): return ""
 		var avant:Array=plan.axe[-2]
 		var dernier:Vector3=_haut()
 		var sens:=Vector3(dernier.x-avant[0],0.,dernier.z-avant[1]).normalized()
-		return bouton+"    Franchir la porte du vent    ·    Plateau 007" if joueur.camera.global_basis.z.dot(sens)<-.04 else ""
-	if id==TOUR_AIGUILLES:
-		return bouton+"    Entrer dans la tour des aiguilles    ·    Niveau 1" if joueur.camera.global_basis.z.dot(Lexio.AXE_TOUR)<-.05 else ""
-	if id==TOUR_DUNES:
-		return bouton+"    Entrer dans la tour du désert    ·    Niveau 1" if joueur.camera.global_basis.z.dot(Stachion.AXE_TOUR)<-.05 else ""
+		var texte_porte:="    Franchir la porte %s    ·    Plateau %03d"%[lien.titre,cible.RANG]
+		return bouton+texte_porte if joueur.camera.global_basis.z.dot(sens)<-.04 else ""
+	if PORTES.has(id) and TOURS.get(PORTES[id],{}).get("local",false):
+		var modele:Script=Atlas.SITES[Atlas.destination(PORTES[id])]
+		var nom_tour:=String(TOURS[PORTES[id]].titre)
+		var etiquette:="    Entrer dans la %s    ·    Niveau 1"%nom_tour.replace("Tour ","tour ")
+		return bouton+etiquette if joueur.camera.global_basis.z.dot(modele.AXE_TOUR)<-.05 else ""
 	if id==TOUR_GRANIT:
 		return bouton+"    Entrer dans la tour du sud    ·    Niveau 1" if joueur.camera.global_basis.z.z<-.05 else ""
 	if id==TOUR_SOMBRE:
@@ -331,10 +348,9 @@ func _indication(id:int) -> String:
 			return bouton+"    Revenir dans la tour du sud    ·    Niveau 20" if joueur.camera.global_basis.z.dot(Karluin.NORD_EST)>.04 else ""
 		if canaux:
 			return bouton+"    Redescendre dans la tour sombre    ·    Niveau 20" if joueur.camera.global_basis.z.z>.05 else ""
-		if entree==Lexio.PARVIS and niveau==1:
-			return bouton+"    Sortir sur le parvis du 007" if joueur.camera.global_basis.z.dot(Lexio.AXE_TOUR)>.05 else ""
-		if entree==Stachion.PARVIS and niveau==1:
-			return bouton+"    Sortir sur le parvis du 006" if joueur.camera.global_basis.z.dot(Stachion.AXE_TOUR)>.05 else ""
+		if niveau==1 and TOURS.get(entree,{}).get("local",false):
+			var modele:Script=Atlas.SITES[Atlas.destination(entree)]
+			return bouton+"    Sortir sur le parvis du %03d"%modele.RANG if joueur.camera.global_basis.z.dot(modele.AXE_TOUR)>.05 else ""
 		if tour_004() and niveau==1:
 			return bouton+"    Sortir sur le parvis du 004" if joueur.camera.global_basis.z.z>.05 else ""
 		if foret:
@@ -368,7 +384,7 @@ func demander() -> void:
 	if fondu<=0. and bascule<0 and joueur.is_on_floor():
 		bascule=trouver()
 		if interieurs.numeros.has(bascule) and _indication(bascule).is_empty(): bascule=-1
-		if bascule in [PORTE_VENT,TOUR_AIGUILLES,BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE,Cristal.BAS,Cristal.RONDE,Cristal.SORTIE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
+		if RACCORDS.has(bascule) or bascule in [TOUR_NACRES,TOUR_AIGUILLES,BARQUE,TOUR_SOMBRE,TOUR_GRANIT,TOUR_DUNES,FORTERESSE,Cristal.BAS,Cristal.RONDE,Cristal.SORTIE] or (bascule==DESCENTE and (ruines or canaux or foret or ((tour_002() or tour_003() or tour_propre()) and niveau==1))):
 			if _indication(bascule).is_empty(): bascule=-1
 		if vallee and bascule==Galerie.CACHE:
 			galerie.ouvrir()
@@ -394,14 +410,15 @@ func transition(dt:float) -> bool:
 				liberer(true)
 				fondu=etat
 				entrer(PORTES[id])
-			elif id==PORTE_VENT:
-				if paysage is Lexio:
+			elif RACCORDS.has(id):
+				var lien:Dictionary=RACCORDS[id]
+				if paysage and paysage.get_script()==lien.arrivee:
 					var etat:=fondu
 					liberer(true)
 					fondu=etat
-					entrer(Stachion.PARVIS,TOURS[Stachion.PARVIS].nombre,true)
+					entrer(lien.depart,TOURS[lien.depart].nombre,true)
 				else:
-					vers_atlas(Lexio.SEUIL)
+					vers_atlas(lien.arrivee.SEUIL)
 			elif id==Cristal.SORTIE:
 				if tour_005(): vers_stachion(Stachion.SEUIL)
 				elif talpha: entrer_cristal(Cristal.SORTIE)

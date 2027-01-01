@@ -76,6 +76,19 @@ void fragment() {
 		couvert=mix(couvert,mix(vec3(.753,.559,.279),vec3(.901,.892,.728),sel)*(.65+.35*(1.-vasiere)),sable);
 		roche=mix(vec3(.227,.234,.205),vec3(.551,.491,.397),crete);
 	}
+	// Le lac annulaire sépare les charmes du domaine et les prés de Friben.
+	if(plateau==8) {
+		float ecorce=smoothstep(.22,.81,large*.34+mixte*.66);
+		float herbage=smoothstep(3580.,4140.,p.y+large*181.)*(1.-smoothstep(-1430.,-840.,p.x));
+		float humide=1.-smoothstep(.59,3.8,monde.y+grain*.42);
+		float jardins=1.-smoothstep(1270.,2880.,length(p));
+		couvert=mix(vec3(.029,.092,.057),vec3(.211,.38,.122),ecorce);
+		couvert=mix(couvert,vec3(.108,.262,.111),.46*jardins);
+		couvert=mix(couvert,mix(vec3(.184,.263,.052),vec3(.49,.53,.127),ecorce),herbage);
+		couvert=mix(couvert,mix(vec3(.107,.124,.091),vec3(.325,.319,.189),mixte),humide);
+		roche=mix(vec3(.149,.176,.208),vec3(.363,.423,.46),mixte);
+		sable=0.;
+	}
 	vec3 terre=mix(couvert,roche,pente_roche)*(.452+sol.albedo*2.37);
 	float flou=clamp(max(fwidth(p.x),fwidth(p.y)),.001,.4);
 	vec2 dalle=p*2.5;
@@ -90,6 +103,7 @@ void fragment() {
 		pierrier=mix(vec3(.369,.238,.132),vec3(.645,.506,.273),mixte);
 		pierrier=mix(pierrier,terre,.26+.36*sable);
 	}
+	if(plateau==8) pierrier=mix(vec3(.177,.133,.079),vec3(.484,.402,.294),mixte);
 	vec3 ruban=mix(pierrier,ville*1.12,ralenti);
 	float rive=abs(UV.x+.27+.027*(grain-.5));
 	float filet=1.-smoothstep(.052,.182+flou,rive);
@@ -108,6 +122,7 @@ void fragment() {
 	vec4 air=air_du_plateau(monde,CAMERA_POSITION_WORLD);
 	float nappe=(1.-smoothstep(7.,38.,monde.y))*(1.-smoothstep(621.,814.,length(monde.xz)));
 	if(plateau==7) nappe*=.27;
+	if(plateau==8) nappe*=.43;
 	nappe*=1.-smoothstep(42.,292.,CAMERA_POSITION_WORLD.y);
 	nappe*=smoothstep(183.,855.,distance(CAMERA_POSITION_WORLD,monde));
 	FOG=mix(air,vec4(mix(vec3(.695,.825,.858),vec3(.881,.499,.311),soir),.932),nappe);

@@ -25,7 +25,7 @@ class Gestes(unittest.TestCase):
         for i, origines in actions.items():
             self.assertEqual(len(origines), 1, (i, origines))
             self.assertIn(i, GESTES[origines[0][0]], (i, origines))
-        self.assertTrue(set(range(301, 313)).issubset(actions))
+        self.assertTrue(set(range(301, 317)).issubset(actions))
         self.assertTrue(set(range(3101, 3107)).issubset(actions))
 
     def test_recouvrement_de_deux_sites(self):

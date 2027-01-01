@@ -18,7 +18,7 @@ func lire() -> Dictionary:
 	if d.niveau!=floorf(d.niveau) or d.niveau<0 or d.niveau>20: return {}
 	if not d.get("lieu") is String: return {}
 	var nom_site:=Atlas.depuis_halte(d.lieu)
-	if (d.niveau==0 and nom_site.is_empty() and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour","005.tour","006.tour","007.tour"]): return {}
+	if (d.niveau==0 and nom_site.is_empty() and d.get("lieu") not in ["002.urbus","003.zumfut","004.rovia","005.karluin"]) or (d.niveau>0 and d.get("lieu") not in ["001.tour","002.tour","003.tour","004.tour","005.tour","006.tour","007.tour","008.tour"]): return {}
 	if absf(d.cap)>TAU or absf(d.tangage)>PI*.5: return {}
 	if d.lieu=="006.tour" and d.niveau>10: return {}
 	if absf(d.y)>150.: return {}
@@ -41,8 +41,10 @@ func titre() -> String:
 	var d:=lire()
 	if d.is_empty(): return ""
 	if d.lieu=="005.tour": return preload("res://plateau/cristal_005.gd").nom(d.y)
-	if d.lieu=="007.lexio":
-		return Atlas.SITES.Lexio.toponyme(Vector3(d.x,d.y,d.z))
+	var paysage:=Atlas.depuis_halte(d.lieu)
+	if not paysage.is_empty() and Atlas.SITES[paysage].RANG>=7:
+		var endroit:String=Atlas.SITES[paysage].toponyme(Vector3(d.x,d.y,d.z))
+		return paysage if endroit.is_empty() else endroit
 	if d.lieu=="006.stachion":
 		if d.y<-.5:
 			return "Goskai" if Vector2(d.x-35.,d.z-3230.).length()<276. else "Galeries de Talpha"
@@ -167,6 +169,7 @@ func reprendre(p:Node) -> void:
 	elif d.lieu=="005.tour": p.entrer_cristal(p.Cristal.BAS)
 	elif d.lieu=="006.tour": p.entrer(p.Stachion.PARVIS,n)
 	elif d.lieu=="007.tour": p.entrer(p.Lexio.PARVIS,n)
+	elif d.lieu=="008.tour": p.entrer(p.Friben.PARVIS,n)
 	elif d.lieu=="004.tour": p.entrer(p.Rovia.PARVIS,n)
 	elif d.lieu=="003.tour": p.entrer(p.Zumfut.PARVIS,n)
 	else: p.entrer(p.Urbus.PARVIS if d.lieu=="002.tour" else 42,n)

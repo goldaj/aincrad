@@ -30,6 +30,42 @@ func _altitude_sonde(_nom:String) -> float:
 func _liaison() -> void:
 	_ok(false,"liaison_non_definie")
 
+func _franchir(cible:Script,id:int,rang_bas:int,dernier:int,banque:String) -> void:
+	ident="liaison_%03d"%cible.RANG
+	var dehors:Node3D=passages.salle
+	_ok(passages.trouver()==id and passages._indication(id).is_empty(),"dos")
+	controle._touche(KEY_E)
+	await _attendre(9)
+	_ok(passages.salle==dehors and passages.plateau()==cible.RANG,"porte_fermee")
+	_regard(-cible.SORTIE,.0)
+	await _attendre(3)
+	_ok(not passages._indication(id).is_empty(),"invite")
+	controle._pad(JOY_BUTTON_B)
+	await _attendre_seuil()
+	var haut:bool=passages.tour_propre() and passages.plateau()==rang_bas and passages.niveau==dernier
+	_ok(haut and not is_instance_valid(dehors) and passages.paysage==null and _memoire_001(),"retour")
+	if not haut: return
+	var salle_haute:Node3D=passages.salle
+	var fin:Vector3=passages._haut()
+	var a:Array=passages.plan.axe[-2]
+	var sens:=Vector3(fin.x-a[0],0.,fin.z-a[1]).normalized()
+	_regard(-sens,.0)
+	await _attendre(4)
+	_ok(passages.trouver()==id and passages._indication(id).is_empty(),"dos_bas")
+	controle._touche(KEY_E)
+	await _attendre(9)
+	_ok(passages.salle==salle_haute and passages.plateau()==rang_bas,"reste_bas")
+	_regard(sens,.0)
+	await _attendre(3)
+	_ok(not passages._indication(id).is_empty(),"invite_bas")
+	controle._touche(KEY_E)
+	await _attendre_seuil()
+	var arrivee:bool=passages.plateau()==cible.RANG and passages.paysage and passages.paysage.get_script()==cible
+	_ok(arrivee and not is_instance_valid(salle_haute) and not passages.banques.has(banque) and _memoire_001(),"arrivee")
+	if arrivee:
+		_ok(joueur.position.distance_to(cible.position(passages.plan,cible.SEUIL))<.122 and joueur.is_on_floor(),"pied")
+		_ok(passages.trouver()==id and passages._indication(id).is_empty(),"axe")
+
 func _banc(c:Node,rang:int,site:String,propriete:String,secteur:Script,cle_halte:String) -> void:
 	controle=c
 	jeu=c.jeu
