@@ -1,4 +1,5 @@
 extends Control
+const ReliefLocal=preload("res://interface/relief_carte.gd")
 const Atlas=preload("res://plateau/atlas.gd")
 ## Carte et mini-carte partagent les mêmes axes que les galeries.
 const ENCRE=Color("0a222d")
@@ -16,6 +17,7 @@ var trace:=true
 var accent:=-1
 var selection:Array=[]
 var emprise:Rect2
+var relief_local:ReliefLocal
 var paysage:Array[Texture2D]=[]
 var en_haut:=false
 var altitude:=0.
@@ -30,6 +32,7 @@ func effacer() -> void:
 	plan={}
 	en_haut=false
 	paysage.clear()
+	if relief_local: relief_local.vider()
 	queue_redraw()
 
 func point(a:Array) -> Vector2:
@@ -40,6 +43,7 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 	interieur=""
 	en_haut=false
 	paysage.clear()
+	if relief_local: relief_local.vider()
 	if d.get("format","")=="aincrad.zumfut/1":
 		paysage.append(load("res://art/zumfut/carte.png"))
 	if d.get("format","")=="aincrad.rovia/1":
@@ -47,6 +51,9 @@ func initialiser(d:Dictionary,texte:Font,petit:=false) -> void:
 		preload("res://interface/carte_rovia.gd").indexer(d)
 	var nom_site:=Atlas.depuis_plan(d)
 	if not nom_site.is_empty():
+		if not relief_local:
+			relief_local=ReliefLocal.new()
+			add_child(relief_local)
 		paysage.append(load("res://art/"+nom_site.to_lower()+"/carte.webp"))
 	if d.get("format","")=="aincrad.karluin/1":
 		paysage.append(load("res://art/karluin/carte.png"))
@@ -293,16 +300,18 @@ func _plan_chambre(voie:Array) -> void:
 
 func _draw() -> void:
 	if plan.is_empty(): return
+	var site:=Atlas.depuis_plan(plan)
+	if not site.is_empty() and relief_local:
+		if not relief_local.afficher(plan,site,Atlas.SITES[site].RANG,centre,size,pas):
+			draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
+		Atlas.SITES[site].CARTE.dessiner(self)
+		return
 	draw_rect(Rect2(Vector2.ZERO,size),ENCRE)
 	if plan.get("format","")=="aincrad.cristal/1":
 		preload("res://interface/carte_cristal.gd").dessiner(self)
 		return
 	if plan.get("format","")=="aincrad.karluin/1":
 		preload("res://interface/carte_karluin.gd").dessiner(self)
-		return
-	var nom_site:=Atlas.depuis_plan(plan)
-	if not nom_site.is_empty():
-		Atlas.SITES[nom_site].CARTE.dessiner(self)
 		return
 	if plan.get("format","")=="aincrad.rovia/1":
 		preload("res://interface/carte_rovia.gd").dessiner(self)

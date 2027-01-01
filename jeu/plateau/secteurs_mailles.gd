@@ -2,25 +2,18 @@ extends "res://plateau/secteurs_hauts.gd"
 ## Chaque bloc comprimé contient positions, masques, indices et normales.
 ## Les collisions conservent les mêmes triangles en mode sans affichage.
 
+const Bloc=preload("res://plateau/bloc_secteur.gd")
+
 func _lire(cle:int) -> Dictionary:
 	var fiche:Array=plan.secteurs.get(str(cle),[])
 	if fiche.is_empty(): return {}
-	flux.seek(int(fiche[0]))
-	var bloc:=flux.get_buffer(int(fiche[1])).decompress(int(fiche[2]),FileAccess.COMPRESSION_DEFLATE)
-	var n:=int(fiche[3])
-	var fin:=20*n+int(fiche[4])*4
-	if bloc.size()!=int(fiche[2]) or bloc.size()!=fin+12*n:
+	var a:=Bloc.lire(flux,fiche,capture)
+	if a.is_empty():
 		push_error("Secteur illisible · "+plan.nom+" · "+str(cle))
 		return {}
 	var objet:=Node3D.new()
 	objet.name="Dalles_%d"%cle
 	salle.add_child(objet)
-	var a:=[]
-	a.resize(Mesh.ARRAY_MAX)
-	a[Mesh.ARRAY_VERTEX]=bloc.slice(0,12*n).to_vector3_array()
-	a[Mesh.ARRAY_TEX_UV]=bloc.slice(12*n,20*n).to_vector2_array()
-	a[Mesh.ARRAY_INDEX]=bloc.slice(20*n,fin).to_int32_array()
-	if capture: a[Mesh.ARRAY_NORMAL]=bloc.slice(fin).to_vector3_array()
 	var sol:=ArrayMesh.new()
 	sol.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
 	if capture:

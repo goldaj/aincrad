@@ -38,9 +38,8 @@ func _ouvrir(d:Dictionary,nom:String,signature:String,nombre:int,rayon:float,sol
 	if d.poses.size()!=nombre or d.stations.size()!=d.poses.size(): return false
 	plan=d
 	plan.sous_roche=plan.get("sous_roche",[]).map(func(id): return int(id))
-	flux=FileAccess.open("res://monde/"+nom+".bin",FileAccess.READ)
-	if not flux or flux.get_buffer(4).get_string_from_ascii()!=signature: return false
-	if flux.get_32()!=int(plan.taille) or flux.get_32()!=int(plan.cote) or flux.get_32()!=int(rayon): return false
+	flux=Bloc.ouvrir(nom,signature,plan,rayon)
+	if not flux: return false
 	terre.shader=sol_local
 	eau.shader=preload("res://plateau/onde_karluin.gdshader")
 	chutes.shader=preload("res://plateau/cascade_stachion.gdshader")

@@ -199,7 +199,7 @@ static func dessiner_plateau(c:Control,noms:Dictionary,galeries:=false) -> void:
 	var tout:bool=c.pas>5.
 	var zone:=Rect2(c.centre-c.size*.5*c.pas,c.size*c.pas)
 	var coin:Vector2=c.localiser(Vector2(-float(p.rayon),-float(p.rayon)))
-	if c.paysage.size()>0 and c.paysage[0]:
+	if not c.relief_local.visible and c.paysage.size()>0 and c.paysage[0]:
 		c.draw_texture_rect(c.paysage[0],Rect2(coin,Vector2.ONE*(float(p.rayon)*2.)/c.pas),false)
 	if tout:
 		c.draw_arc(c.localiser(Vector2.ZERO),float(p.rayon)/c.pas,0.,TAU,240,OR,1.29,true)
