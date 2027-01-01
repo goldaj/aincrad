@@ -764,6 +764,13 @@ def completer(d):
         d["sondes"][nom]=points[0][1]+.871
         cotes(d,nom,{i:y for i,(_,y,_) in enumerate(points)})
     halte(d,*poste())
+    from rovia_semences_plan import axes as jardin, postes
+    for nom,points in jardin():
+        d["detours"][nom]=[[x,z] for x,y,z in points]
+        d["sondes"][nom]=points[0][1]+.871
+        cotes(d,nom,{i:y for i,(_,y,_) in enumerate(points)})
+    for endroit in postes():
+        halte(d,*endroit)
     for k in (0,4):
         vus=set()
         for station in d["stations"]:

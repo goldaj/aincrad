@@ -6,53 +6,100 @@ from rovia_corniches import rideau, groupe
 from relief_jeu import Relief
 from rovia_lieux import USCO, flotter, rives_usco, maison_usco, amarres_usco
 
-FOIN=["cda86d","d7b87d","b68957","c29b61","dab478","bea068"]
+FOIN=["f7d995","f0c983","edc37f","ecc994","f6d69d","e1b979"]
 TENTURES=["ba5731","338b86","ba983d","f1d8a1","ae4445","4793a5"]
 NATURE=["74943d","537f3e","87ad57","528d55","9dbc51"]
 VELUM=["edddb7","eed698","f1e8c9","daada0"]
 CENTRE_USCO=point(*USCO)
 
 
+# Les maisons au bord du lac alternent pignon, demi-croupe et croupe longue.
+# Le restaurant garde son lanternon distinct des douze foyers.
+EXTREMITES=(1.,.762,.485,1.)
+MURS=(3.437,3.554,3.791,3.519)
+
+
+def tabatiere(p,u,h):
+    return p+Y*(h-.189)+u*.797-u.cross(Y)*.143
+
+
+def appui_chaume(c,p,u,w,d,h,k,e=1.):
+    from chaume_blender import ossature
+    v=u.cross(Y)
+    f=EXTREMITES[k]
+    ossature(c,p,u,w*.5,d*.5,h,f,e)
+    c.bloc(p+Y*(h+.19)*e,(w*f+.74,.459*e,.468),FONCE,PLEIN,(u,Y,v))
+    if k==1:
+        q=tabatiere(p,u,h)+Y*((h-.189)*(e-1.))
+        c.bloc(q+Y*.174*e,(1.338,1.715*e,.991),FONCE,PLEIN,(u,Y,v))
+    for s in (-1,1):
+        q=p+u*s*w*.5*f+Y*(h+.208)*e
+        for sign in (-1,1):
+            c.fut(q,q+v*sign*.649+Y*.738*e,.126,.126,TECK[1],PLEIN,6)
+
+
+def ajours(o,p,u,v,d,h,r,teinte):
+    """Le grenier donne sous l'avancée de la panne, au-dessus de la baie."""
+    # Planches verticales, trois recoupes et une claire-voie montant en trapèze.
+    for j in range(-16,17):
+        x=j/16.66
+        a=p+v*d*x
+        t=h*(1.-abs(x))-.19*sin(pi*abs(x))
+        hauteur=t-.212 if abs(j)>3 else 1.29
+        if hauteur>0.:
+            o.bloc(a+Y*(hauteur*.5-.061),(d*.058,.273+hauteur,.094),
+                   melange(CHENE,r.uniform(.79,1.183)),BOIS,(v,Y,u))
+    o.bloc(p+Y*.213+u*.098,(d*1.966,.19,.16),FONCE,TRONC,(v,Y,u))
+    o.bloc(p+Y*(1.82+(h-2.95)*.43)-u*.079,(d*.449,1.24+(h-2.95)*.88,.127),"362926",BOIS,(v,Y,u))
+    for i in range(-4,5):
+        h0=(h-.511)-1.243-.084*abs(i)
+        o.bloc(p+v*i*d*.052+u*.061+Y*(1.243+h0*.5),
+               (.072,h0,.081),teinte,BOIS,(v,Y,u))
+    o.bloc(p+Y*1.266+u*.094,(d*.568,.153,.207),ACAJOU,TRONC,(v,Y,u))
+    for sign in (-1,1):
+        a=p+v*sign*d*.873
+        b=p+Y*(h-.196)
+        o.poutre(a,b,.161,TECK[0],TRONC)
+        o.poutre(p+v*sign*d*.231+Y*.26+u*.085,
+                 p+v*sign*d*.231+Y*(h*.705)+u*.085,.132,FONCE,TRONC)
+        o.poutre(a+Y*.171+u*.109,p+v*sign*d*.254+Y*1.373+u*.109,.121,ACAJOU,TRONC)
+
+
 def croupe(o,p,u,w,d,h,r,k=0):
-    """Chaume par couches. Le bord de chaque rang recouvre le précédent,
-    les liens et la panne de faîtage restent visibles depuis le platelage.
-    """
+    from chaume_blender import faisceaux
     v=u.cross(Y)
     haut=p+Y*h
     w*=.5
     d*=.5
-    hip=[.9,.762,.485,.391][k%4]
+    hip=EXTREMITES[k]
     teinte=FOIN[k%len(FOIN)]
     def rampant(t,a,s):
-        return p+v*s*d*t+u*w*a*(hip+(1.-hip)*t)+Y*(h*(1.-t)+.156*a*a+.03*sin(a*8.+k)-.19*sin(t*pi))
+        return p+v*s*d*t+u*w*a*(hip+(1.-hip)*t)+Y*(h*(1.-t)+.156*a*a+.019*sin(5.*a)-.19*sin(t*pi))
+    faisceaux(o,p,u,w,d,h,hip,Random(9431+k*74+round(w*17)),FOIN[k:]+FOIN[:k])
     for s in (-1,1):
-        for j in range(9):
-            b0=j/9
-            b1=(j+1)/9
-            for i in range(18):
-                a0=i/9-1.
-                a1=(i+1)/9-1.
-                f=r.uniform(.997,1.034)
-                a=rampant(b0,a0,s)
-                b=rampant(b0,a1,s)
-                c=rampant(b1*f,a1,s)
-                d0=rampant(b1*f,a0,s)
-                e=Y*.187
-                o.face([a-Y*.253,b-Y*.253,c-Y*.253,d0-Y*.253],melange(teinte,.444),CHAUME)
-                o.face([a,b,c+e,d0+e],r.choice(FOIN),CHAUME)
-                o.face([d0+e,c+e,c-Y*.111,d0-Y*.093],melange(teinte,.878),CHAUME)
-                if i==0: o.face([d0-Y*.223,d0+e,a,a-Y*.253],teinte,CHAUME)
-                if i==17: o.face([c-Y*.223,c+e,b,b-Y*.253],teinte,CHAUME)
-                if j%3==1:
-                    o.poutre(c+e,d0+e,.061,ACAJOU,BOIS)
-        # Mèches et brins individuels sur l'égout. Leur poids infléchit le
-        # bord du toit dans les intervalles entre perches.
-        for j in range(round(52.*w)):
-            l=r.uniform(-1.,1.)
-            a=rampant(.911,l,s)+Y*r.uniform(-.116,.123)
-            b=rampant(1.038+r.uniform(-.016,.031),l,s)-Y*r.uniform(.09,.338)
-            e=u*r.uniform(.006,.057)
-            o.face([a-e,a+e,b+e*.29,b-u*.018],r.choice(FOIN),CHAUME)
+        # Comme sur un séchoir à poisson, le pignon garde des ajours.
+        # L'arêtier reçoit un toron de roseaux plus épais.
+        if hip==1.:
+            ajours(o,p+u*s*4.137,u*s,v*s,d,h,r,teinte)
+        for sign in (-1,1):
+            arete=[rampant(j/12,s,sign) for j in range(13)]
+            o.courbe([t-Y*.213 for t in arete],.123,FONCE,BOIS,9)
+            o.courbe([t+Y*.068 for t in arete],.179,teinte,CHAUME,11)
+            for i in range(9 if hip==1. else 4):
+                x=r.uniform(-.121,.121)
+                a=r.uniform(.01,.109)
+                verts=[t+u*s*(x+.097)+Y*(a+.092)+v*sign*r.uniform(-.019,.019) for t in arete]
+                o.courbe(verts,r.uniform(.018,.034),r.choice(FOIN),CHAUME,5)
+            if hip==1.:
+                for j in range(100):
+                    a=r.uniform(.014,1.)
+                    q=rampant(a,s,sign)
+                    t=q+u*s*r.uniform(.13,.25)-Y*r.uniform(.093,.413)
+                    z=q+u*s*.093+Y*.223
+                    q1=q-u*.228*s+Y*.111
+                    e=v*sign*r.uniform(.019,.059)
+                    o.face([q1-e,q1+e,z+e,z-e],r.choice(FOIN),CHAUME)
+                    o.face([z-e,z+e,t+e*.29,t-e*.19],r.choice(FOIN),CHAUME)
         for g in range(9):
             a=g*.25-1.
             b=rampant(.0,a,s)-Y*.372
@@ -60,21 +107,6 @@ def croupe(o,p,u,w,d,h,r,k=0):
             c=rampant(1.,a,s)-Y*.337
             o.courbe([b,m,c],.082,ACAJOU,TRONC,8)
             rondin(o,c,(c-m).normalized(),.186,.097,ACAJOU,g%2==0)
-        t=haut+u*s*w*hip
-        b=t+Y*.116
-        a=p+u*s*w
-        for sign in (-1,1):
-            q=a+v*sign*d
-            o.face([b,q,a],teinte,CHAUME)
-            if hip>.6:
-                q0=t-Y*.169
-                o.face([q0,q-Y*.214,a-Y*.214],melange(teinte,.7),BOIS)
-            for i in range(18):
-                z=a.lerp(q,i/17)
-                e=v*r.uniform(.057,.161)
-                o.face([b,z+e+u*.091*s-Y*.071,z-e+u*.101*s-Y*.116],
-                       r.choice(FOIN),CHAUME)
-            o.poutre(q-Y*.086,b+Y*.098,.195,FONCE,BOIS)
         rondin(o,rampant(1.,.0,s)-Y*.267,u,w*2.114,.133,ACAJOU)
         for j in range(9):
             y=rampant(.98,-.929+.241*j,s)+v*.098*s
@@ -86,10 +118,11 @@ def croupe(o,p,u,w,d,h,r,k=0):
             b=q+v*j*.649+Y*.738
             a=q-v*j*1.926-Y*1.638
             rondin(o,(b+a)*.5,(b-a).normalized(),(b-a).length,.126,TECK[k%9])
-            for t in range(5): anneau(o,q+u*i*(.054*t-.121),v,Y,.263,.029,CORDAGE,BOIS,10)
+        # Les deux chevrons partagent une seule ligature au faîte.
+        for t in range(5): anneau(o,q+u*i*(.054*t-.121),v,Y,.263,.029,CORDAGE,BOIS,10)
     if k%3==1:
         # Rivet de la petite lucarne de fumée.
-        h=p+Y*(h-.189)+u*.797-v*.143
+        h=tabatiere(p,u,h)
         o.bloc(h,(1.27,1.377,.913),FONCE,TRONC,(u,Y,v))
         for j in range(5):
             o.bloc(h+Y*(.379+.081*j)+v*.447,(1.015,.043,.091),CIRE,BOIS,(u,Y,v))
@@ -154,7 +187,7 @@ def cabane(g,k):
     nom="ToitUsco%d"%k
     o=g.lot("roseaux",nom,"Sur les grumes",True)
     p=X*0.
-    h=3.437+(.0,.117,.354,.082)[k]
+    h=MURS[k]
     teinte=TENTURES[k]
     bois=TECK[(k*2)%9]
     # Les façades et leurs montants sont centrés sur le bord du soubassement.
@@ -388,6 +421,7 @@ def cuisines(g,o,c,p):
             charge(g,c,p+X*11.454*s+Z*z,pi*.5,1 if z<0 else 0)
     # Faîtage recourbé et deux petites ailes de travail sur les côtés.
     croupe(o,p+Y*4.409,X,18.42,12.181,4.531,r,1)
+    appui_chaume(c,p+Y*4.409,X,18.42,12.181,4.531,1)
     for s in (-1.,1.):
         q=p+X*s*6.721-Z*3.113
         for y in (.924,1.773,2.327):
@@ -421,16 +455,19 @@ def ilot_usco(g,o,c,i):
     u=radial(a)
     v=u.cross(Y)
     r=Random(3117+853*i)
-    k=[2,0,3,1,0,1,2,3,0,3,2,1][i]
+    k=[2,0,3,1,0,1,2,3,0,2,3,1][i]
     e=.97+r.random()*.158
-    g.pose("roseaux","ToitUsco%d"%k,p,a,(1.,e,1.))
-    c.bloc(p+Y*1.733,(8.54,3.456,6.188),ACAJOU,PLEIN,(u,Y,v))
-    g.eclairer(p+Y*(2.482*e)+v*3.57+u*1.337,"ffce89",6.522,1.247,.097)
+    if i!=9:
+        g.pose("roseaux","ToitUsco%d"%k,p,a,(1.,e,1.))
+        hauteur=MURS[k]*e
+        c.bloc(p+Y*hauteur*.5,(8.54,hauteur,6.188),ACAJOU,PLEIN,(u,Y,v))
+        appui_chaume(c,p+Y*hauteur,u,10.521,8.748,2.947+.189*k,k,e)
+        g.eclairer(p+Y*(2.482*e)+v*3.57+u*1.337,"ffce89",6.522,1.247,.097)
     radeau(o,p,u,14.116,14.521,r)
     bassin(c,p,u,14.116,14.521)
     for s in (-1.,1.):
         if i!=11 or s<0.:
-            bastingage(g,o,c,p+u*s*3.621-v*7.024,u,5.837,r)
+            bastingage(g,o,c,p+u*s*(4.013 if i==9 else 3.621)-v*7.024,u,5.041 if i==9 else 5.837,r)
             charge(g,c,p+u*s*2.867-v*5.874,a+pi,(i+int(s)+1)%4)
         bastingage(g,o,c,p+u*s*6.792-v*2.561,v,7.424,r)
         if i!=11 or s<0.:
@@ -456,45 +493,10 @@ def ilot_usco(g,o,c,i):
         cable(o,q-u*2.667+Y*.69,p-u*6.93-v*6.894+Y*.754,.374,.046)
 
 
-def cascade_usco(g):
-    # La lèvre haute surplombe la rive orientale. Les torrents de deux
-    # niveaux rejoignent les criques au-dessous des frondaisons.
-    terrain=Relief(g.cible)
-    r=Random(24603)
-    for z,largeur,haut in [(1583.,3.2,22.),(1592.,5.42,27.),(1602.,2.141,17.92),
-                             (1627.,2.637,32.6),(1636.,7.723,34.4),(1644.,2.221,30.77),
-                             (1679.,3.4,29.52),(1684.,2.991,32.4),(1701.,4.51,25.28),
-                             (1739.,6.467,14.21)]:
-        res=terrain.rive(-2004.,z,1.,0.,166.)
-        if not res: continue
-        p=point(res[0],.0,res[1])
-        a=pi
-        for j in range(3):
-            h=haut*.37
-            q=p-X*(5.-2.5*j)+Y*max(-1.,h*j-2.6)
-            groupe(g,q,a,(largeur+3.965,h+3.819,10.+j*3.45),r,j<2)
-            for s in (-1.,1.):
-                t=q+Z*s*(largeur*.541+2.013)-X*r.uniform(.19,1.631)
-                groupe(g,t,a,(r.uniform(2.6,4.821),h+r.uniform(4.2,9.3),7.42),r,True)
-        rideau(g,p-X*9.137+Y,a,haut*1.132,largeur,r.uniform(4.28,7.437),r,False)
-        for k in range(6):
-            q=p-X*10.116+Z*r.uniform(-3.,3.)+Y*r.uniform(1.,4.21)
-            g.pose("torrents","Brumisation",q,r.uniform(.0,pi),(13.51,4.622,9.713),482)
-    for j in range(71):
-        z=1584.+j*2.47
-        res=terrain.rive(-2000.,z,1.,0.,166.)
-        if not res: continue
-        p=point(res[0],.0,res[1])
-        h=terrain.hauteur(p.x+13.,p.z)
-        for k in range(4):
-            q=p+X*r.uniform(6.,16.)+Z*r.uniform(-1.5,1.5)+Y*(h-r.uniform(1.13,3.82))
-            e=r.uniform(2.441,6.426)
-            g.pose("frondes","Canop%d"%r.randrange(6),q,r.uniform(.0,tau),(e,e*.742,e),651)
-        if j%2==0:
-            g.pose("torrents","Brumisation",p-X*7.13+Y*2.137,r.uniform(.0,tau),(21.,5.437,12.82),603)
+from rovia_croissant import cascade_usco
 
 
-def usco(sortie):
+def usco(sortie,controle=None):
     g=Fabrique("Usco","rovia",sortie)
     for i in range(4): cabane(g,i)
     reserves(g)
@@ -516,5 +518,15 @@ def usco(sortie):
     b=point(*flotter(11,5.364,-7.172))
     passerelle(o,c,a,b,2.241,g.r,.0,False,piquets=False)
     g.ajouter("usco",o,c)
+    from rovia_potagers import graineterie,roseliere,ILE
+    cle="graineterie"
+    o=g.lot(cle,"MaisonDesSemences")
+    c=g.contact(cle,"Semences")
+    graineterie(g,o,c,ILE,Random(140687))
+    g.ajouter(cle,o,c)
+    roseliere(g)
     cascade_usco(g)
-    g.finir(CENTRE_USCO,62.)
+    if controle is not None:
+        controle(g)
+        return
+    g.finir(CENTRE_USCO,106.)

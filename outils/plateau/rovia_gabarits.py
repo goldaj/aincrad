@@ -58,10 +58,19 @@ def cadran(plan,*,verifier_plan=True):
     return chemins
 
 
+def semences(plan,*,verifier_plan=True):
+    from rovia_semences_plan import axes,depuis_restaurant
+    chemins=dict(axes())
+    if verifier_plan: verifier_traces(plan,chemins)
+    chemins["depuis_la_table"]=depuis_restaurant()
+    return chemins
+
+
 ZONES={
     "village":("Dernier village",entrees,SECTEURS),
     "calfat":("Quartier des calfats",venelles,("Calfat004","Chantier004")),
     "cadran":("Chambre des heures",cadran,("Cadran004",)),
+    "usco":("Du restaurant au jardin",semences,("Usco",)),
 }
 
 
@@ -102,4 +111,4 @@ if __name__=="__main__":
     elif len(sys.argv)==1:
         verifier()
     else:
-        raise SystemExit("rovia_gabarits.py [village|calfat|cadran]")
+        raise SystemExit("rovia_gabarits.py [village|calfat|cadran|usco]")

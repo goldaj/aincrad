@@ -127,5 +127,8 @@ def coupes(lire,plan):
     if "cadran" in plan["detours"]:
         from rovia_cadran_plan import palier
         niveaux.append(palier(plan,batiment,lire,rampe))
+    if "usco_semences" in plan["detours"]:
+        from rovia_semences_plan import coupe
+        niveaux.append(coupe(batiment,lire))
     print(sum(len(b["coupes"]) for b in niveaux),"coupes intérieures sur les appuis")
     return (json.dumps(niveaux,ensure_ascii=False,separators=(",",":"))+"\n").encode()

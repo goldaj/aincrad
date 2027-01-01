@@ -49,6 +49,25 @@ class ToitsDuQuatrieme(unittest.TestCase):
                 self.assertEqual(niveau["escaliers"],rampes[max(0,i-1):i+1])
                 self.assertTrue(niveau["formes"][0] and niveau["formes"][2])
 
+    def test_chaumes(self):
+        from rovia_semences_plan import axes, postes
+        from rovia_lieux import maison_usco
+        for ident,_,_,point,_ in postes():
+            self.assertListEqual(arrivee(591 if ident=="graineterie" else 592),list(point))
+        for nom,pts in axes():
+            self.assertLessEqual(max(abs(q[1]-p[1]) for p,q in zip(pts,pts[1:])),.31,nom)
+        for i in range(12):
+            x,h,z,a=maison_usco(i)
+            f,s=("graineterie","Semences") if i==9 else ("usco_%d"%(i//4),"Hameau%d"%(i//4))
+            haut=dessus(ART/(f+".glb"),"Appuis"+s,Aplomb(x,h+12.,z))
+            self.assertGreater(haut,h+6.364)
+            self.assertLess(haut,h+8.89)
+        for id,fichier,surface,cote in ((591,"graineterie","Semences",9.033),
+                                        (519,"usco","Restaurant",6.64)):
+            x,h,z=arrivee(id)
+            y=dessus(ART/(fichier+".glb"),"Appuis"+surface,Aplomb(x,h+12.,z))
+            self.assertAlmostEqual(y,cote,delta=.014)
+
     def test_pignons(self):
         from rovia_calfat_plan import pignons
         d=json.loads((JEU/"monde"/"rovia.json").read_text(encoding="utf-8"))

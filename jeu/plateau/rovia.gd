@@ -88,6 +88,8 @@ func _maison(q:Vector3,portes:Array) -> bool:
 
 func abrite(q:Vector3) -> bool:
 	if _logis(q): return true
+	if q.y>1.3 and q.y<5.61 and absf(q.x+2030.)<4.181 and absf(q.z-1566.8)<3.05: return true
+	if q.y>1.3 and q.y<5.61 and absf(q.x+2030.)<7.98 and absf(q.z-1610.)<5.913: return true
 	if galerie.dedans: return true
 	if absf(q.x+1080.)<4.1 and absf(q.z+4140.)<3.51 and q.y<7.6: return true
 	if absf(q.x+2900.)<14.5 and absf(q.z-3003.6)<14.47 and q.y<35.99: return true
@@ -360,7 +362,7 @@ func _bois(d:Dictionary,_finesse:int) -> void:
 func _matiere(nom:String) -> ShaderMaterial:
 	if nom.begins_with("VeineMinerale") or nom.begins_with("Cristaux"): return veine
 	if nom.begins_with("CanalVoute"): return eau
-	if nom in ["EauxDesBains","EauxDesMiroirs","EauxOratoire","EauxVerriers","EauxDuBief","EauxLavandiere","EauxDesSources"] or nom.begins_with("EauxVannes"): return eau
+	if nom in ["EauxDesBains","EauxDesMiroirs","EauxOratoire","EauxVerriers","EauxDuBief","EauxLavandiere","EauxDesSources","EauxDuCroissant"] or nom.begins_with("EauxVannes"): return eau
 	if nom.begins_with("Flacons"): return flacons
 	if nom=="EclatPortail": return transfert
 	if nom=="VerresDuFeu": return optique

@@ -97,7 +97,9 @@ const DESSUS={
 	545:9.881,    # corniche des Aulnes
 	559:37.063,   # chemin de ronde
 	572:25.971,   # salon de porcelaine
-	590:46.816    # égout du cadran
+	590:46.816,   # égout du cadran
+	591:9.033,    # panne de la graineterie
+	519:6.640     # croupe du restaurant d’Usco
 }
 
 func _depuis_le_ciel(id:int,actuel:Vector3) -> void:
@@ -125,6 +127,8 @@ func _depuis_le_ciel(id:int,actuel:Vector3) -> void:
 		if id==559: _regard(Vector3(.622,.0,-.718),-.15)
 		if id==572: _regard(Vector3(-.812,.0,.538),-.273)
 		if id==590: _regard(Vector3(.402,.0,-1.),-.421)
+		if id==591: _regard(Vector3(.053,.0,-1.),-.279)
+		if id==519: _regard(Vector3(-.442,.0,-1.),-.134)
 		await controle._images(8)
 		await controle._photo("dessus_%d"%id)
 	if joueur.libre: controle._touche(KEY_F)
@@ -175,6 +179,8 @@ func _poses(ids:Array) -> void:
 					await controle._images(7)
 					tourne=premier.distance_to(bras.basis.x)>.00001
 				_ok(tourne,"mouvement")
+		if id in [591,592]:
+			_ok(canaux.abrite(actuel)==(id==591) and canaux.sol(actuel)=="bois","grumes")
 		if id in [585,586,587]:
 			_ok(canaux.abrite(actuel) and canaux.sol(actuel)=="bois","plancher_village")
 		if id in [561,563,564,565]:
@@ -189,7 +195,7 @@ func _poses(ids:Array) -> void:
 			var ui:Control=jeu.interface
 			_ok(ui.carte.plan==passages.plan and ui.carte.accent==id-501 and ui.reperes.has(id) and ui.reperes[id].visible,"plan")
 			_ok(ui.carte.pas<5. and ui.carte.centre.distance_to(Vector2(actuel.x,actuel.z))<.32,"zoom")
-			if id in [533,573,574,579,580,585,586,587,590]:
+			if id in [533,573,574,579,580,585,586,587,590,591]:
 				var coupe:Dictionary=preload("res://interface/plan_logis.gd").choisir(ui.carte)
 				_ok(absf(coupe.get("hauteur",-1.)-actuel.y)<.12 and ui.carte.pas*ui.carte.size.y<=55.,"coupe_plan")
 			if album: await controle._photo("plan_%d"%id)
@@ -203,7 +209,7 @@ func _poses(ids:Array) -> void:
 			await arbre.process_frame
 			await arbre.process_frame
 			_ok(ui.mini.is_visible_in_tree() and ui.mini.galerie.plan==passages.plan,"mini")
-			if id in [533,573,574,579,580,585,586,587,590]:
+			if id in [533,573,574,579,580,585,586,587,590,591]:
 				var mini:Control=ui.mini.galerie
 				var niveau:Dictionary=preload("res://interface/plan_logis.gd").choisir(mini)
 				_ok(absf(niveau.get("hauteur",-1.)-actuel.y)<.12,"coupe_mini")
@@ -452,7 +458,7 @@ func _voies() -> void:
 			var m:={"distance":joueur.distance-initial,"chocs":joueur.nbr_collisions-chocs,"pas_vertical":max_pas,"sans_appui":perdus,"reprises":rattrapages,"dernier":indice}
 			controle.mesures[ident]=m
 			print(ident," ",m)
-			if i in [19,20,78,79,80,81]: _ok(perdus==0,"appui_continu")
+			if i in [19,20,78,79,80,81,82,83,84]: _ok(perdus==0,"appui_continu")
 			_ok(fait and m.chocs==0 and rattrapages==0 and max_pas<.111 and perdus<10,"parcours")
 			if not fait: break
 		if lire_paliers: controle._touche(KEY_TAB)
