@@ -19,10 +19,15 @@ class Aplomb:
         return 0.,-1.,0.
 
 
-def dessus(fichier,surface,sonde):
-    touches,=impacts(sonde,fichier,(0.,0.,0.),[(.5,.5)],surface)
+def dessus(fichier,surface,sonde,*,normale_min=None):
+    """Tester la première face, sans jamais traverser une pente refusée."""
+    if normale_min is not None and not 0. <= normale_min <= 1.:
+        raise ValueError("Seuil de normale verticale hors de [0, 1]")
+    touches,=impacts(sonde,fichier,(0.,0.,0.),[(.5,.5)],surface,normale_y=normale_min is not None)
     if not touches:
         raise ValueError(f"{fichier.stem} · {surface} manque sous {sonde.oeil}")
+    if normale_min is not None and touches[0][5]<normale_min:
+        raise ValueError(f"{fichier.stem} · {surface} sous {sonde.oeil} · normale Y {touches[0][5]:.3f} < {normale_min}")
     return touches[0][4][1]
 
 

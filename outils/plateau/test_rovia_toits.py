@@ -65,8 +65,20 @@ class ToitsDuQuatrieme(unittest.TestCase):
         for id,fichier,surface,cote in ((591,"graineterie","Semences",9.033),
                                         (519,"usco","Restaurant",6.827)):
             x,h,z=arrivee(id)
-            y=dessus(ART/(fichier+".glb"),"Appuis"+surface,Aplomb(x,h+12.,z))
+            y=dessus(ART/(fichier+".glb"),"Appuis"+surface,Aplomb(x,h+12.,z),normale_min=.75)
             self.assertAlmostEqual(y,cote,delta=.014)
+
+    def test_refuser_croupe_trop_raide(self):
+        # Contre-épreuve. Cet ancien départ passe le test d'altitude seul
+        # mais le rayon de Passages.appui refuse le retour du vol.
+        fichier=ART/"usco.glb"
+        sonde=Aplomb(-2039.,13.58,1605.16)
+        self.assertAlmostEqual(dessus(fichier,"AppuisRestaurant",sonde),6.640,delta=.014)
+        with self.assertRaisesRegex(ValueError,"normale Y"):
+            dessus(fichier,"AppuisRestaurant",sonde,normale_min=.75)
+        for valeur in (-.01,1.1,float("nan")):
+            with self.assertRaisesRegex(ValueError,"Seuil"):
+                dessus(fichier,"AppuisRestaurant",sonde,normale_min=valeur)
 
     def test_pignons(self):
         from rovia_calfat_plan import pignons

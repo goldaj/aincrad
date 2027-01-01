@@ -82,12 +82,14 @@ class Cadre:
         return tuple(o + distance * t for o, t in zip(self.oeil, rayon))
 
 
-def impacts(cadre, fichier, origine, reperes, prefixe="", limite=1, angle=0.0):
+def impacts(cadre, fichier, origine, reperes, prefixe="", limite=1, angle=0.0, *, normale_y=False):
     """Premières intersections géométriques d'un GLB de l'atelier dans le repère du modèle.
 
     Le matériau 0 d'une ramure peut être ajouré par le shader. Demander
     plusieurs couches avant d'attribuer le pixel à une surface donnée.
     Les autres lots, les ombres et la transparence ne sont pas simulés.
+    Avec normale_y, ajouter le cosinus vertical signé de la face au résultat.
+    La rotation de pose autour de Y conserve cette composante.
     """
     import numpy as np
     from surfaces import surfaces
@@ -129,9 +131,10 @@ def impacts(cadre, fichier, origine, reperes, prefixe="", limite=1, angle=0.0):
                 for i in np.flatnonzero(
                     (z > 1.0e-5) & (u >= -1.0e-9) & (v >= -1.0e-9) & (u + v <= 1.0 + 1.0e-9)
                 ):
-                    out.append(
-                        (float(z[i]), nom, premier + int(i), int(round(mat[t[i, 0]])), tuple(oeil + z[i] * d))
-                    )
+                    contact = (float(z[i]), nom, premier + int(i), int(round(mat[t[i, 0]])), tuple(oeil + z[i] * d))
+                    if normale_y:
+                        contact += (float(n[i, 1]) / hypot(*n[i]),)
+                    out.append(contact)
     if not present:
         raise ValueError(f"{prefixe!r} absent de {fichier.name}")
     return [sorted(l)[:limite] for l in resultats]
