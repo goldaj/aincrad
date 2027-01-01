@@ -1,5 +1,13 @@
 # Vérifications de la promenade
 
+## Légendes et demi-paliers du 001 · 1er janvier 2027
+
+Sur l’écran d’atelier de 1 440 × 810, les 50 destinations de la maison E00016 réservaient chacune 10,16 unités de hauteur au bouton. Le texte en demandait davantage. Au milieu des volées, le seuil historique de 2,775 m laissait aussi voir deux niveaux ensemble. La revue des images a précédé la correction.
+
+Au-delà de 20 entrées, la légende propose deux colonnes de neuf repères par page. Les flèches permettent de tourner les pages dans les deux sens. La numérotation des repères ne change pas. Le libellé complet reste accessible au survol. Au demi-palier, le plan prend le même étage que l’indication de hauteur. Les marches qui y conduisent restent visibles.
+
+[Essai de disposition](../../outils/plateau/verifier_entete_interieurs_001.gd) avec Godot 4.8 sans écran, polices et boutons du jeu. Treize effectifs de 1 à 73 couvrent les deux bascules de présentation, la dernière page incomplète et le cas de 50 entrées. Le contrôle vérifie les surfaces, la pagination en boucle, la sélection, la place des libellés, les hauteurs et les cinq paliers. 6 187 contrôles passent sans écart, en comptant les témoins préexistants d’entête. Cette épreuve de disposition précède la nouvelle recette des maisons.
+
 ## Intégration de six plateaux · 1er janvier 2027
 
 L’essai commun assemble `77846edb8` pour le 001, `8c0a55d07` pour le 004, `112eaecd9` pour le 005 et `1686755dc` pour le 006. Travail sur PC, avec les sources importées par Godot 4.8. L’essai des quatre lots a révélé une erreur absente de la seule montée du 006. Dans le plan historique du 001, la marche rejoint un point ajouté après les cotes. La généralisation prenait la dernière altitude du couloir à 0 m. Le visiteur arrivait à 4,623 m. Le palier lit désormais la hauteur réelle de la dernière volée à 4,6 m. Les tours suivantes gardent leurs propres hauteurs.

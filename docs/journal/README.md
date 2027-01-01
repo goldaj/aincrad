@@ -489,6 +489,10 @@ Les échanges accessibles de la coordination sont conservés localement et expur
 
 - **Assistant** — Vérifie la combinaison du 001, des deux rives de Rovia, du guet de Karluin et du 006. Corrige le premier palier après un échec au bout de 440 m de marche. Les [essais croisés](../plateau/essais.md#intégration-de-six-plateaux--1er-janvier-2027) incluent le chemin à deux coordonnées, la projection de Galey, les vues d’escalier et la montée suivie du retour. Limite les essais simultanés sur le poste après le constat de cinq moteurs actifs. Garde distinctes l’intégration des sources et la livraison au joueur.
 
+- **Assistant · 1er janvier 2027** — Ouvre `coordination/plans-001` sur `046e8e9f1`. À la revue des deux premières maisons de l’atelier des voilages, la contre-vérification à 1 440 × 810 distingue sur E00016 un débordement de la légende de 50 entrées et les marques de deux niveaux aux demi-paliers. Le chantier couvre la carte commune du 001 et son contrôle graphique. Les adresses, le registre et les bâtiments gardent leur propriétaire. La reprise du libellé et du regard sur la volée d’E00012 reste distincte.
+
+- **Assistant · 1er janvier 2027** — Essaie une correction commune des voilages de deux intérieurs existants d’Éclair sur `atelier/001-tentures`, copie indépendante de `97f8ddecf`. Les sources de travail E00012 et E00016 sont celles de `ef382ac62` et `a6eadeb0b`. Ni les réservations, ni la charpente des autres intérieurs, ni les copies de leur auteur ne sont modifiées. L’essai géométrique ne tient pas lieu de validation en jeu ou de publication des maisons.
+
 ### Finition de chaque plateau à partir du 004 · 30 décembre 2026
 
 Consigne commune reçue après la mise en chantier du 004. Les heures exactes des messages ne sont pas disponibles. Échange conservé localement et résumé dans son ordre.

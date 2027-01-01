@@ -25,10 +25,68 @@ func police(fichier:String,poids:int) -> FontVariation:
 	variante.variation_opentype={TextServerManager.get_primary_interface().name_to_tag("wght"):poids}
 	return variante
 
+func galeries(gras:FontVariation,texte:FontVariation) -> void:
+	var menu:=preload("res://interface/menus.gd").new()
+	menu.texte=texte
+	menu.gras=gras
+	root.add_child(menu)
+	var hauteurs:Array[float]=[0.,1.61,3.39,4.78,6.33]
+	var niveaux:=[0.,3.39,6.33]
+	for total in [1,9,10,11,18,19,20,21,26,36,37,50,73]:
+		var cadre:=Control.new()
+		cadre.size=PANNEAU
+		menu.panneau=cadre
+		menu.add_child(cadre)
+		var d:={"superpose":true,"pieces":[],"stations":[]}
+		for h in hauteurs: d.pieces.append([0.,0.,5.,4.,h])
+		for i in total:
+			d.stations.append(["Salle des gardes et des métiers à tisser %d"%i,4.,1.,niveaux[i%3]])
+		var plan:=preload("res://interface/plan_passage.gd").new()
+		plan.plan=d
+		plan.altitude=niveaux[(total-1)%3]
+		Carte.legende(menu,plan,d,d.stations[-1][0])
+		verifier(plan.accent==total-1,"repère actif "+str(total))
+		var plus:Button
+		var moins:Button
+		for enfant in cadre.get_children():
+			if enfant is Button and enfant.text=="›": plus=enfant
+			if enfant is Button and enfant.text=="‹": moins=enfant
+		var pages:=ceili(total/18.) if total>20 else 1
+		var vus:={}
+		for j in pages:
+			var cellules:Array[Rect2]=[]
+			for b in cadre.get_children():
+				if not b.visible: continue
+				var rect:Rect2=b.get_rect()
+				verifier(Rect2(645,221,397,365).encloses(rect),"cadre "+str(total)+" "+str(rect))
+				for autre in cellules: verifier(not autre.intersects(rect),"recouvrement "+str(rect))
+				cellules.append(rect)
+				if b is Button and String(b.name).begins_with("LieuInterieur"):
+					var k:=int(String(b.name).trim_prefix("LieuInterieur"))
+					verifier(not vus.has(k) and b.tooltip_text==d.stations[k][0],"identité "+str(k))
+					vus[k]=true
+					b.pressed.emit()
+					verifier(plan.accent==k and plan.altitude==niveaux[k%3],"action "+str(k))
+			if plus: plus.pressed.emit()
+		verifier(vus.size()==total and (plus!=null)==(pages>1) and (moins!=null)==(pages>1),"couverture "+str(total))
+		if moins:
+			moins.pressed.emit()
+			verifier(cadre.get_node("LieuInterieur%d"%((pages-2)*18)).visible,"recul")
+		for i in hauteurs.size():
+			var ici:=Carte.niveau_proche(hauteurs,hauteurs[i])
+			for a in d.stations:
+				verifier(Carte.sur_plan(a,3,hauteurs,ici)==(a[3]==hauteurs[i]),"palier "+str(i))
+		plan.free()
+		cadre.free()
+	for a in [menu.hud,menu.fond,menu.corps]:
+		if not a.get_parent(): a.free()
+	menu.free()
+
 func _lancer() -> void:
 	var titre:=police("CormorantGaramond.ttf",600)
 	var texte:=police("Manrope.ttf",540)
 	var gras:=police("Manrope.ttf",700)
+	galeries(gras,texte)
 	var champ:=LineEdit.new()
 	champ.placeholder_text="N° / nom"
 	champ.size=Carte.CADRE_RECHERCHE.size
