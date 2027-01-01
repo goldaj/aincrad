@@ -3,6 +3,7 @@ render_mode unshaded;
 
 // Les hauteurs interpolées sont celles des triangles du jeu.
 // L'emprise seule ne suffit pas à décider de la présence d'eau.
+uniform sampler2D sommets : filter_nearest, repeat_disable;
 uniform float rayon;
 uniform bool nappe=false;
 uniform vec3 bords[4];
@@ -10,7 +11,10 @@ uniform float niveau;
 varying vec2 xz;
 
 void vertex() {
-	xz=VERTEX;
+	vec3 p=texelFetch(sommets,ivec2(VERTEX_ID%256,VERTEX_ID/256),0).rgb;
+	UV=vec2(p.y,VERTEX.y);
+	xz=p.xz;
+	VERTEX=xz;
 }
 
 float filet(float h, float intervalle, float empreinte) {

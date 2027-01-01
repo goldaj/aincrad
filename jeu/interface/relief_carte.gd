@@ -9,7 +9,6 @@ var flux:FileAccess
 var actifs:={}
 var lectures:=0
 var dernier:=Rect2i()
-var matiere:ShaderMaterial
 
 func _init() -> void:
 	show_behind_parent=true
@@ -27,16 +26,12 @@ func vider() -> void:
 		tuile.queue_free()
 	actifs.clear()
 	flux=null
-	matiere=null
 
 func _encre(d:Dictionary,coins:Array) -> ShaderMaterial:
-	if coins.is_empty() and matiere: return matiere
 	var mat:=ShaderMaterial.new()
 	mat.shader=Encre
 	mat.set_shader_parameter("rayon",float(d.rayon))
-	if coins.is_empty():
-		matiere=mat
-		return mat
+	if coins.is_empty(): return mat
 	# Quatre demi-plans, même trapèze ou rectangle que pour l'eau en 3D.
 	var bords:=PackedVector3Array()
 	var milieu:=Vector2.ZERO
@@ -57,20 +52,27 @@ func _ajouter(cle:int,d:Dictionary) -> bool:
 	var eau:Array=d.get("nappes",{}).get(str(cle),[])
 	if a.is_empty() or (not eau.is_empty() and eau.size()!=4): return false
 	var sol:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
-	var masque:PackedVector2Array=a[Mesh.ARRAY_TEX_UV]
-	var points:=PackedVector2Array()
-	points.resize(sol.size())
-	for i in sol.size():
-		var p:=sol[i]
-		points[i]=Vector2(p.x,p.z)
-		masque[i]=Vector2(p.y,masque[i].y)
-	a[Mesh.ARRAY_VERTEX]=points
-	a[Mesh.ARRAY_TEX_UV]=masque
+	# Conserver l'indexation et les flottants XYZ. Le masque (deux valeurs par
+	# sommet) fournit l'attribut VERTEX, le shader retrouve XYZ par VERTEX_ID.
+	# Évite une boucle de projection sur plusieurs centaines de milliers de points.
+	var lignes:=ceili(sol.size()/256.)
+	var source:=sol.to_byte_array()
+	source.resize(lignes*256*12)
+	var image:=Image.create_from_data(256,lignes,false,Image.FORMAT_RGBF,source)
+	var mat:=_encre(d,eau)
+	mat.set_shader_parameter("sommets",ImageTexture.create_from_image(image))
+	a[Mesh.ARRAY_VERTEX]=a[Mesh.ARRAY_TEX_UV]
+	a[Mesh.ARRAY_TEX_UV]=null
 	var forme:=ArrayMesh.new()
 	forme.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,a)
+	# Le masquage hors champ utilise la case en mètres, jamais les UV.
+	var n:=int(d.cote)
+	var cote:=float(d.taille)
+	var pos:=Vector2(cle%n,floori(float(cle)/n))*cote-Vector2.ONE*(n*cote*.5)
+	forme.custom_aabb=AABB(Vector3(pos.x,pos.y,-1.),Vector3(cote,cote,2.))
 	var tuile:=MeshInstance2D.new()
 	tuile.mesh=forme
-	tuile.material=_encre(d,eau)
+	tuile.material=mat
 	add_child(tuile)
 	actifs[cle]=tuile
 	lectures+=1
