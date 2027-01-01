@@ -1,5 +1,13 @@
 # Vérifications de la promenade
 
+## Lexio et les liaisons du 007 · 1er janvier 2027
+
+Le lot `33142e614` prolonge le 006 de `046e8e9f1`. Les 14 essais retenus sur PC totalisent **1 128 contrôles sans écart**. Le banc reprend aussi les cartes de Karluin et de Stachion, le trajet du 006 à son parvis, ses dix niveaux et la restitution du plateau voisin. Les 36 destinations du 007, les menus, les atterrissages, la halte, la porte du vent et les vingt niveaux des aiguilles sont éprouvés avec les ressources importées dans Godot 4.8.
+
+Le premier banc attendait le sol sous deux couvertures et une distance de moins de 36 m entre le parvis et le centre de toute tour. À Pramio et dans l’ouest, le rayon rencontre en réalité les couvertures inclinées. L’essai vérifie leur refus et l’atterrissage dégagé dans le même vol. La voie 3 rejoint le centre du fût à plus de 53 m du parvis. Le [contrôle de l’axe](../../jeu/rendu/visite_plateaux.gd) exige le centre du plan, le passage par le seuil et son recul dans l’axe de la porte. Les deux approches du 006 et du 007 ont été rejouées. Sur les **17 voies de Lexio**, 34 traversées totalisent **80 517,57 m**, sans choc, perte d’appui ou repositionnement.
+
+La lecture des vues de jour montre l’axe d’arrivée et le contrechamp de l’escalier, les verrières de Tripla, les terrasses de Volupta, la roue et les engrenages de Pramio, les passerelles de Harin et les passages du fût. Garder à la reprise la variété des abords du pont, le mobilier de l’écurie, la plage et les deux grands dégagements au débouché des voies. Les rives, les crêtes et les vues du haut de la tour restent à reprendre sous d’autres lumières. Cette intégration technique ne clôt pas la direction artistique et ne vaut ni mesure en casque ni livraison Windows.
+
 ## Légendes et demi-paliers du 001 · 1er janvier 2027
 
 Sur l’écran d’atelier de 1 440 × 810, les 50 destinations de la maison E00016 réservaient chacune 10,16 unités de hauteur au bouton. Le texte en demandait davantage. Au milieu des volées, le seuil historique de 2,775 m laissait aussi voir deux niveaux ensemble. La revue des images a précédé la correction.

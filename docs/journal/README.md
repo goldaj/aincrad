@@ -2994,3 +2994,12 @@ Séance de la promenade 3D. Heure exacte du message indisponible. Échanges acce
 - **Assistant · E00074** — [Recette finale](../plateau/essais.md#maison-des-premiers-savoirs-e00074--contrôle-final-du-1-janvier-2027) : 447/447, 44 nouvelles vues, 114.86 m à pied et régression E00070 112/112. Revue indépendante favorable.
 
 - **Assistant · E00063** — [Recette finale](../plateau/essais.md#laverie-des-mouettes-e00063--contrôle-final-du-1-janvier-2027) : 654/654, 54 nouvelles vues, 204.68 m à pied et régression E00074 112/112. Revue indépendante favorable.
+
+### Clôture de la coordination locale · 1er janvier 2027
+
+- **Utilisateur · 13 h 05 UTC** — « On n'a bientôt plus trop de tokens. Assure toi que tout le monde finisse proprement pour avoir le moins de choses en locales ou cassées quand ça arrivera. Et avoir un max de choses mergées sur main »
+- **Assistant** — Demande la clôture des lots locaux et l'arrêt des extensions. Étend d’abord cette consigne à Éclaire.
+- **Utilisateur · 13 h 07 UTC** — « Non éclaire continue, c'est tokens illimités pour éclaire »
+- **Utilisateur · 13 h 07 UTC** — « C'est les autres qui doivent terminer proprement »
+- **Assistant** — Annule la clôture pour Éclaire. Sa production des intérieurs ordinaires reste indépendante. Les agents des plateaux et des outils finissent leurs lots, publient les éléments cohérents et isolent les travaux non validés.
+- **Assistant** — Réunit les sources du 007, les tests de la carte du 001 et le temps réseau des vagues. Les [14 passages du banc](../plateau/essais.md#lexio-et-les-liaisons-du-007--1er-janvier-2027) totalisent 1 128 contrôles. Sur l’ensemble assemblé, l’entête et les légendes du 001, ses volées et les coordonnées de la tour et de Galey passent respectivement 6 187, 10 et 1 169 contrôles. Les candidats des deux maisons corrigées restent à part. Couverture limitée à la coordination et aux résultats reçus.
