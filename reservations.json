@@ -1239,10 +1239,18 @@
           "refs_sha256": "5ab1b03237299aa3bdbb02b17e25a63d58195d7ff76c7d7df7891b0c167020f2",
           "source_ref": "refs/heads/dot/interieurs001-artisan-18-e00063",
           "utc_ns": 1798765355594310800
+        },
+        {
+          "nonce": "1713dddc508f44e88aec90deb72e20ee",
+          "op": "candidate",
+          "owner": "maison-residentielle",
+          "pin": "ee7717e3816d25d6844ae3baea52327eded6e6a4",
+          "reason": "Revision portabilite ciblee E63 cinq identifiants de vues portables, 19 poses et tous champs hors vues inchanges; GLB/Blend identiques; QA native a faire.",
+          "utc_ns": 1798767559296090900
         }
       ],
       "owner": "maison-residentielle",
-      "pin": "39c88a2083755f2bae3f217686c696006b3eddc2",
+      "pin": "ee7717e3816d25d6844ae3baea52327eded6e6a4",
       "status": "candidate"
     },
     "e00064": {
