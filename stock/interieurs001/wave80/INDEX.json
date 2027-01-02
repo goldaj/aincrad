@@ -1,0 +1,60 @@
+{
+  "art_qa": false,
+  "authored_archived": 30,
+  "historical_reservation_pin": "8d62403fe2186028627c7df64f7dc0d0c81c7942",
+  "native_qa": false,
+  "owners": {
+    "architecture-interieurs": {
+      "chunks": [
+        {
+          "archive_count": 3,
+          "full_members": 237,
+          "label": "architecture",
+          "manifest_sha256": "a841845d39e4248c1053ae7a8c9ecec7c8c5ed520d11a9e7a8e75a8ef796cc0a",
+          "receipt_sha256": "2a8d83a7437df4bc7969825373bc7410a7936bcfc8e739d9c4adea0079d9872e",
+          "selected_artifacts": 150
+        }
+      ],
+      "hold": [],
+      "keys": [
+        "e00159",
+        "e00321",
+        "e00499",
+        "e00713",
+        "e00717",
+        "e00895",
+        "e01071",
+        "e01137",
+        "e01340",
+        "e01476",
+        "e01678",
+        "e01764",
+        "e01973",
+        "e02160",
+        "e02256",
+        "e02420",
+        "e02551",
+        "e02662",
+        "e02840",
+        "e03338",
+        "e03393",
+        "e03686",
+        "e03713",
+        "e04141",
+        "e04144",
+        "e04160",
+        "e04375",
+        "e04408",
+        "e04905",
+        "e04984"
+      ],
+      "reserved_count": 30
+    }
+  },
+  "publication_autorisee": false,
+  "reservation_sha256": "91e2b02075916f3429168e11f694f1c33dfa0b09e541df41735779647779cb00",
+  "reserved": 30,
+  "schema": "aincrad.authored-stock-wave-index/1",
+  "source_artifacts": 90,
+  "wave": "wave80"
+}

@@ -1,0 +1,267 @@
+{
+  "art_qa": false,
+  "covered_wave": 79,
+  "generation_toolkit_pin": "817e076633d78a16231f258a8daaad2108c82e45",
+  "modules": {
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v1.py": {
+      "bytes": 3619,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "f3470e5240d61125f336006b99b3517015a4a6b7a1ae28df3bba31e02ed65f58",
+      "stock_path": "stock/interieurs001/source-dependencies/f3470e5240d61125f336006b99b3517015a4a6b7a1ae28df3bba31e02ed65f58/architecture_logette_assets_v1.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v10.py": {
+      "bytes": 2789,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "877f5ed91c5e64bbb29890fc9902f40deb6d481986945f091411f26112fd1397",
+      "stock_path": "stock/interieurs001/source-dependencies/877f5ed91c5e64bbb29890fc9902f40deb6d481986945f091411f26112fd1397/architecture_logette_assets_v10.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v13.py": {
+      "bytes": 4199,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "8867b4619728ae448b98cb3f7edf2002a70ccbecfd8f02d57233a63cf6f03216",
+      "stock_path": "stock/interieurs001/source-dependencies/8867b4619728ae448b98cb3f7edf2002a70ccbecfd8f02d57233a63cf6f03216/architecture_logette_assets_v13.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v2.py": {
+      "bytes": 6929,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "0ee59fd2c4cda80421091cb1ed990c4dc28bb291f9368d442df72cc2b0f1998f",
+      "stock_path": "stock/interieurs001/source-dependencies/0ee59fd2c4cda80421091cb1ed990c4dc28bb291f9368d442df72cc2b0f1998f/architecture_logette_assets_v2.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v3.py": {
+      "bytes": 7358,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "e2f7cc938884490ef93f76b85c7e5f5c5ca468bad13738750e3b924978a64730",
+      "stock_path": "stock/interieurs001/source-dependencies/e2f7cc938884490ef93f76b85c7e5f5c5ca468bad13738750e3b924978a64730/architecture_logette_assets_v3.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v3_1.py": {
+      "bytes": 1156,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "02103bd49e1624122cf678762db486678a1d7ad62dc5eea7b1fc37f4eb3d11bf",
+      "stock_path": "stock/interieurs001/source-dependencies/02103bd49e1624122cf678762db486678a1d7ad62dc5eea7b1fc37f4eb3d11bf/architecture_logette_assets_v3_1.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v7.py": {
+      "bytes": 4826,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "e8b8c99ff8db53ebd6377d5720732ae54ef7f4a6e65cadc9d9e84d23d643edef",
+      "stock_path": "stock/interieurs001/source-dependencies/e8b8c99ff8db53ebd6377d5720732ae54ef7f4a6e65cadc9d9e84d23d643edef/architecture_logette_assets_v7.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_assets_v9.py": {
+      "bytes": 6075,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "5c0515d5f71549a201ee56721e669f1761d2552ffbad4dbfeeed8688bff781c4",
+      "stock_path": "stock/interieurs001/source-dependencies/5c0515d5f71549a201ee56721e669f1761d2552ffbad4dbfeeed8688bff781c4/architecture_logette_assets_v9.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v1.py": {
+      "bytes": 4426,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "5e65d2e8097b51a515a57493816a53fd90377a80236efc993941feae3670af6e",
+      "stock_path": "stock/interieurs001/source-dependencies/5e65d2e8097b51a515a57493816a53fd90377a80236efc993941feae3670af6e/architecture_logette_batch_v1.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v10.py": {
+      "bytes": 402,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "cdf510756e1364fd5a7702bb57e7abd5a9d3cac795fa98fc90c6b7bd6ce3b50a",
+      "stock_path": "stock/interieurs001/source-dependencies/cdf510756e1364fd5a7702bb57e7abd5a9d3cac795fa98fc90c6b7bd6ce3b50a/architecture_logette_batch_v10.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v10_1.py": {
+      "bytes": 794,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "6d20af8313e8945e881768a72bdaf982705f0ead4863f6007328e2cdac88e5c5",
+      "stock_path": "stock/interieurs001/source-dependencies/6d20af8313e8945e881768a72bdaf982705f0ead4863f6007328e2cdac88e5c5/architecture_logette_batch_v10_1.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v13.py": {
+      "bytes": 858,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "cec0af671173a609a5d44a4509eabc07e5dd4a7beb00467634f29d99f7494277",
+      "stock_path": "stock/interieurs001/source-dependencies/cec0af671173a609a5d44a4509eabc07e5dd4a7beb00467634f29d99f7494277/architecture_logette_batch_v13.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v7.py": {
+      "bytes": 2787,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "a487f171ee7e87a6ad7e90c344ca2acbc1f1b0576d2ee8bacb6af78ec1789cd4",
+      "stock_path": "stock/interieurs001/source-dependencies/a487f171ee7e87a6ad7e90c344ca2acbc1f1b0576d2ee8bacb6af78ec1789cd4/architecture_logette_batch_v7.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v9.py": {
+      "bytes": 5423,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "897926a5abff03627d4fefb257f20b8a6b8fcb2f8426e3a2e0e6c49e65e6285e",
+      "stock_path": "stock/interieurs001/source-dependencies/897926a5abff03627d4fefb257f20b8a6b8fcb2f8426e3a2e0e6c49e65e6285e/architecture_logette_batch_v9.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v9_1.py": {
+      "bytes": 1074,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "cf1b0924c4160dd1667ee3ec96fb4d430b795872cc5b2fcd2569de95f728df2b",
+      "stock_path": "stock/interieurs001/source-dependencies/cf1b0924c4160dd1667ee3ec96fb4d430b795872cc5b2fcd2569de95f728df2b/architecture_logette_batch_v9_1.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_logette_batch_v9_2.py": {
+      "bytes": 1516,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "9b6c6e6713ca0e3a5069482d56d041fd720a86aead1d3f347428763aaa1b883a",
+      "stock_path": "stock/interieurs001/source-dependencies/9b6c6e6713ca0e3a5069482d56d041fd720a86aead1d3f347428763aaa1b883a/architecture_logette_batch_v9_2.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_publique_assets.py": {
+      "bytes": 13901,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "6430d278e273da98b1d72f4c2297bddd2d1976a7715118a1e090e45ee32a36d8",
+      "stock_path": "stock/interieurs001/source-dependencies/6430d278e273da98b1d72f4c2297bddd2d1976a7715118a1e090e45ee32a36d8/architecture_publique_assets.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_publique_assets_v2.py": {
+      "bytes": 7397,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "af451235f4b95b85ec8e7bb7505ba196ddc994409a9a9c72da6326e83ae98fe2",
+      "stock_path": "stock/interieurs001/source-dependencies/af451235f4b95b85ec8e7bb7505ba196ddc994409a9a9c72da6326e83ae98fe2/architecture_publique_assets_v2.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_publique_batch.py": {
+      "bytes": 9546,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "835ad98377c1d6539202142b8ef381f2c8744c7e1c7573a089307f7bf51f3c05",
+      "stock_path": "stock/interieurs001/source-dependencies/835ad98377c1d6539202142b8ef381f2c8744c7e1c7573a089307f7bf51f3c05/architecture_publique_batch.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_publique_batch_v12.py": {
+      "bytes": 2150,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "64e3c8c731dc15775b2c51ba71a491461666235e3ba3a7fa2185ba7fd5757a6d",
+      "stock_path": "stock/interieurs001/source-dependencies/64e3c8c731dc15775b2c51ba71a491461666235e3ba3a7fa2185ba7fd5757a6d/architecture_publique_batch_v12.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_publique_batch_v15.py": {
+      "bytes": 341,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "177a83b5361e12e01d3973da1fdfcae3942db02583dded233fced7d4125b6a1c",
+      "stock_path": "stock/interieurs001/source-dependencies/177a83b5361e12e01d3973da1fdfcae3942db02583dded233fced7d4125b6a1c/architecture_publique_batch_v15.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_publique_batch_v16.py": {
+      "bytes": 435,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "9ecda7782fc356498d47fde7a5bd53c1a64469eef2ab58ea4aec804e5ec956d2",
+      "stock_path": "stock/interieurs001/source-dependencies/9ecda7782fc356498d47fde7a5bd53c1a64469eef2ab58ea4aec804e5ec956d2/architecture_publique_batch_v16.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/architecture_role_assets_v16.py": {
+      "bytes": 4996,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "46878c7384fe3a5d4f36468cc3aa54cc1df06608aacd3129324437c4e6c631a8",
+      "stock_path": "stock/interieurs001/source-dependencies/46878c7384fe3a5d4f36468cc3aa54cc1df06608aacd3129324437c4e6c631a8/architecture_role_assets_v16.py"
+    },
+    "outils/plateau/batch_shared/architecture-interieurs/audit_bed_v9.py": {
+      "bytes": 3740,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "47c5d77568ab573fa359c8b159dfd2b4eb4b64e0bfc1eae4284e1cbc51d59d7c",
+      "stock_path": "stock/interieurs001/source-dependencies/47c5d77568ab573fa359c8b159dfd2b4eb4b64e0bfc1eae4284e1cbc51d59d7c/audit_bed_v9.py"
+    },
+    "outils/plateau/interieurs_001_batch_logette_narrow_v1.py": {
+      "bytes": 8578,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "e9f806e513c89044f6cf5578c6a6478bc114a1a60ce12db3c550b679169f5e79",
+      "stock_path": "stock/interieurs001/source-dependencies/e9f806e513c89044f6cf5578c6a6478bc114a1a60ce12db3c550b679169f5e79/interieurs_001_batch_logette_narrow_v1.py"
+    },
+    "outils/plateau/interieurs_001_batch_logette_v1.py": {
+      "bytes": 2640,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "5097361624278ea523b29a44ce7a9957ad07dc5f0fd5a4f2d917fee7d328c3c8",
+      "stock_path": "stock/interieurs001/source-dependencies/5097361624278ea523b29a44ce7a9957ad07dc5f0fd5a4f2d917fee7d328c3c8/interieurs_001_batch_logette_v1.py"
+    },
+    "outils/plateau/interieurs_001_batch_tronc.py": {
+      "bytes": 16800,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded",
+      "stock_path": "stock/interieurs001/source-dependencies/f3eda43421e0fd149f13188ef4845ac7bddbbc2fdc428f50f28a4b6b2fc9fded/interieurs_001_batch_tronc.py"
+    },
+    "outils/plateau/interieurs_001_batch_tronc_v2.py": {
+      "bytes": 3671,
+      "new_content": false,
+      "referenced_manifest_sha256": [
+        "6fffb977f611c13f5be2dd738d624742215e085b91b4cc28f135747c60c901b4"
+      ],
+      "sha256": "783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90",
+      "stock_path": "stock/interieurs001/source-dependencies/783e0a4fda4ee55ebbe1ba5356dbbfe6322dc9ac3ffe76f751c5ab6331cbff90/interieurs_001_batch_tronc_v2.py"
+    }
+  },
+  "native_qa": false,
+  "new_module_count": 0,
+  "preservation_only": true,
+  "previous_index_sha256": "fcf490f2c6d346742260d447dacf4eb09de10a9469c0242bf42ffaac1ccfcc3c",
+  "previous_module_count": 336,
+  "publication_autorisee": false,
+  "schema": "aincrad.authored-stock-source-dependencies-supplement/1",
+  "unique_module_count_total": 336
+}

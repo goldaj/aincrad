@@ -1,0 +1,106 @@
+{
+  "art_qa": false,
+  "authored_archived": 60,
+  "historical_reservation_pin": "1c48aae2cc443fa933a95c25cd2fb2a644f87918",
+  "native_qa": false,
+  "owners": {
+    "architecture-interieurs": {
+      "chunks": [
+        {
+          "archive_count": 3,
+          "full_members": 237,
+          "label": "architecture",
+          "manifest_sha256": "bf3bfef149ce73c225dbba5d716ece70ec5f46fb302998e4ebb34cdae501d413",
+          "receipt_sha256": "e30f928cec3cad07eb8c20317cf010cc0cd769121f7b3f65712d99df98d6c24c",
+          "selected_artifacts": 150
+        }
+      ],
+      "hold": [],
+      "keys": [
+        "e00230",
+        "e00625",
+        "e00643",
+        "e01154",
+        "e01320",
+        "e01361",
+        "e01684",
+        "e01708",
+        "e01834",
+        "e01880",
+        "e01903",
+        "e01945",
+        "e02095",
+        "e02172",
+        "e02265",
+        "e02302",
+        "e02541",
+        "e02758",
+        "e02890",
+        "e02998",
+        "e03123",
+        "e03253",
+        "e03521",
+        "e03544",
+        "e04414",
+        "e04430",
+        "e04497",
+        "e04565",
+        "e04630",
+        "e04735"
+      ],
+      "reserved_count": 30
+    },
+    "atelier-artisan": {
+      "chunks": [
+        {
+          "archive_count": 3,
+          "full_members": 267,
+          "label": "artisan",
+          "manifest_sha256": "a0a07f61a9d40f7fab149485cdf1487df67566615cf4ec25197225a2ab53762c",
+          "receipt_sha256": "cf5d92225a8045d7300726d2e61f28ed06ee3ad5d4938069a12a59d71e99e55d",
+          "selected_artifacts": 150
+        }
+      ],
+      "hold": [],
+      "keys": [
+        "e05015",
+        "e05203",
+        "e05257",
+        "e05357",
+        "e05375",
+        "e06177",
+        "e06308",
+        "e06508",
+        "e06510",
+        "e06576",
+        "e06647",
+        "e06723",
+        "e06888",
+        "e06896",
+        "e07073",
+        "e07352",
+        "e07581",
+        "e07646",
+        "e07901",
+        "e08165",
+        "e08225",
+        "e08253",
+        "e08295",
+        "e08303",
+        "e08332",
+        "e08538",
+        "e08619",
+        "e08634",
+        "e09011",
+        "e09093"
+      ],
+      "reserved_count": 30
+    }
+  },
+  "publication_autorisee": false,
+  "reservation_sha256": "415870b07094b57e60b623f7662d2f3d8d9c7141597dc676c94d900f17fafed6",
+  "reserved": 60,
+  "schema": "aincrad.authored-stock-wave-index/1",
+  "source_artifacts": 180,
+  "wave": "wave75"
+}
